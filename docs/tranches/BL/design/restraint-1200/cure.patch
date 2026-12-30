@@ -11,7 +11,7 @@ index a3d0817..ff56fdc 100644
  utility shadow-cartoon-hover
  utility shadow-elevated
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index b0f0954..ee28502 100644
+index b0f0954..30aca79 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -44,8 +44,7 @@ write in its place, and there are no aliases.
@@ -24,16 +24,20 @@ index b0f0954..ee28502 100644
  - **The Configurator's stage gives way to its controls.** In one column the controls keep three
    control rows, or 40% of a short Configurator, and scroll in it. The stage takes the rest. In a
    short Configurator the stage used to hold 288 px and push the controls out of it.
-@@ -55,6 +54,48 @@ write in its place, and there are no aliases.
+@@ -55,6 +54,52 @@ write in its place, and there are no aliases.
    about 0.45 s where it took 0.51, and still does not overshoot.
  - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
  
 +### The press, the hover and the light
 +
 +- **A press is tone.** A Button, a menu's row, a Checkbox, a tab, a Chip, a table's header, a
-+  Timeline's mark and every other control outside the dock step their fill or their words past the
-+  hover, and keep their size. A key's press shows as a finger's does, and a tap shows for at
-+  least 120 ms. Under Reduce Motion the press looks the same.
++  Timeline's mark and every other control outside the dock step past the hover, and keep their
++  size. On most of them the step is a layer in the colour of the words, over the fill and under
++  the words, so it shows on a control whose background a site has set as well. A key's press
++  shows as a finger's does, and a tap shows for at least 120 ms. Under Reduce Motion the press
++  looks the same.
++- **A press lets go in WebKit when it turns into a drag.** A control whose words were part of a
++  selection stayed pressed until the next press, since WebKit sends no release for a drag.
 +- **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
 +  Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
 +  A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
@@ -46,7 +50,7 @@ index b0f0954..ee28502 100644
 +  package, with `tap-squish`, `scale-on-hover`, `.glass-specular-track`, `--scale-hover`,
 +  `--scale-press`, `--scale-press-sm` and every `--glass-specular-*`. `--scale-press-dock` is
 +  still declared, at 0.96, for the dock's seats.
-+- **A selected Chip's light dims under a pointer and goes out under a press**, and it comes in over
++- **A selected Chip's light dims under a pointer**, the press lies over it, and it comes in over
 +  200 ms as the Chip is chosen, with no wait. It took longer, after 60 ms.
 +- **`press` is no longer a spring preset.** `springPreset("press")` throws; the curve
 +  `--spring-press` stays in the stylesheet.
@@ -74,7 +78,7 @@ index b0f0954..ee28502 100644
  
  - **`HandMark`** and `./handmark`, with its pen and the `--hm-ink` and `--hm-band` tokens.
 diff --git a/DESIGN.md b/DESIGN.md
-index cde9259..ae96937 100644
+index cde9259..4f1a601 100644
 --- a/DESIGN.md
 +++ b/DESIGN.md
 @@ -79,7 +79,7 @@ The keyframes.js `useSpringOrchestrator` composable (§Composables) accepts both
@@ -94,7 +98,7 @@ index cde9259..ae96937 100644
 +### §L3 — The press is tone
  
 -Every interactive primitive squishes on press. Tap-squish is `transform: scale()`, not opacity, not bg-tint — opacity flips and bg-tints are interactive-rest indicators, not press feedback. No primitive may ship a press-feedback that is NOT squish-press. A held slider is outside this rule: it shows its press in its ink, never in its shape, so its fill's end stays at the thumb (the slider keep-dock-open contract below).
-+Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and deepens the hover's wash; the control keeps its shape. Nothing outside the dock shrinks, lifts, grows or takes a moving highlight.
++Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. Nothing outside the dock shrinks, lifts, grows or takes a moving highlight.
  
 -**Canonical rung — 0.96.** The single canonical press-scale is `0.96` (the iOS `.regular` control rung). Consumers reach for `--scale-press` and get the canonical squish. The substrate ships two adjacent rungs for outlier cases, but the default — and the rung every primitive should pick unless it has a documented reason — is `0.96`:
 +- **It answers at once.** The mark lands on `pointerdown`, or on Enter and Space, and leaves when the pointer lifts, goes or is cancelled.
@@ -299,7 +303,7 @@ index cde9259..ae96937 100644
  Acceptance bar for adding a new heavy-peer subpath: (a) the peer's
  transitive footprint is ≥ ~30 KB gz in the consumer's entry chunk, AND
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 8fba4e2..e1e784a 100644
+index 8fba4e2..c1bf922 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
 @@ -374,15 +374,14 @@ name.
@@ -322,16 +326,40 @@ index 8fba4e2..e1e784a 100644
    ```
  
  - **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
-@@ -428,6 +427,186 @@ name.
+@@ -428,6 +427,214 @@ name.
    name, where it was `{ response, zeta }`. The default is `world`: still no overshoot, and a
    warp lands in about 0.45 s where it took 0.51.
  
 +### The press, the hover and the light
 +
-+- **A control answers a press in tone, at one size.** Its fill or its words step past the hover,
-+  by pointer, finger or key, and nothing shrinks. While a part of glass's is pressed it carries
-+  `data-press`, for at least 120 ms so a tap is seen. A rule of your own reads that, and lists
-+  what it changes in its `transition` so the press eases in:
++- **A control answers a press in tone, at one size.** By pointer, finger or key, a thin layer in
++  the colour of its words fades in over its fill and under those words, and nothing shrinks. The
++  layer is glass's own, so a Button, a Select or a Chip you have painted yourself still answers:
++  your `background`, the shorthand too, leaves the press where it is, and there is nothing to
++  write. While a part is pressed it carries `data-press`, for at least 120 ms so a tap is seen.
++
++- **That layer is the part's `::before`.** If you draw something there, on a Button, a Select's
++  button, a Toggle, a Chip, a row, an Accordion's header or the DarkModeToggle, glass's place,
++  size and clear opacity now reach it, and it can vanish. Move it to `::after`, with `order: -1`
++  where it stood before the words, or start its rule clean and give the press yourself:
++
++  ```diff
++  - .mine::before { content: "↑"; }
++  + .mine::after { content: "↑"; order: -1; }
++  ```
++
++  ```css
++  .mine::before { all: unset; content: "↑"; }
++  .mine:active { background-color: color-mix(in oklab, currentColor 12%, transparent); }
++  ```
++
++  A Chip that is `selectable` draws its light in `::after`, so begin that rule from `all: unset`
++  as well. For no press on one control, write `.mine::before { content: none; }`. Each of these
++  parts is now a positioned box and a stacking context of its own, a quiet Button included: a
++  child you place absolutely stands in it.
++
++- **A control of your own that wore `tap-squish` gives its own answer.** List what it changes in
++  its `transition`, so the press eases in:
 +
 +  ```diff
 +  - <button class="mine tap-squish">
@@ -476,6 +504,10 @@ index 8fba4e2..e1e784a 100644
 +  + .body { max-height: calc(35dvh - 2rem); }
 +  ```
 +
++- **Give a fold its padding by `class`, never by `style`.** `style` lands on the region, whose
++  height goes to 0, and padding there can't close: with 12px all round the fold opens at 24px in
++  its first frame and ends with a cut of as much.
++
 +- **The region runs a transition, not an animation.** Code that waited for its `animationend`
 +  waits for `transitionend`, and reads `event.target === event.currentTarget`. The keyframes
 +  `disclosure-open` and `disclosure-close` are gone.
@@ -509,7 +541,7 @@ index 8fba4e2..e1e784a 100644
  ### Fields and editors
  
  - **`Slider`'s `loupe` is removed.** Delete the prop. A held slider shows its expanded view, and
-@@ -805,6 +984,7 @@ above say more.
+@@ -805,6 +1012,7 @@ above say more.
  | `--radius-panel` | `--radius-surface` |
  | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
  | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
@@ -617,7 +649,7 @@ index b3a6eef..e2eacae 100644
  // alias to the canon interactive scale register (the §6 motion canon's ONE
  // button/interactive scale spring). GENERATING it HERE records the "which spring is
 diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
-index cf07621..6c5c51c 100644
+index cf07621..8862382 100644
 --- a/src/components/_shared/disclosure/disclosure.css
 +++ b/src/components/_shared/disclosure/disclosure.css
 @@ -1,31 +1,5 @@
@@ -658,7 +690,7 @@ index cf07621..6c5c51c 100644
      }
  
 +    .disclosure-group-trigger:is(:active, [data-press]):not(:disabled, [data-disabled]) {
-+        background: color-mix(in oklab, var(--foreground) calc(var(--fill-selected) * 100%), transparent);
++        background: var(--control-surface-bg-hover);
 +    }
 +
      .disclosure-icon {
@@ -1025,10 +1057,24 @@ index 0000000..5669f5a
 +    return scopes;
 +}
 diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
-index 5c52d42..558bb2f 100644
+index 5c52d42..663d69e 100644
 --- a/src/components/_shared/menu/menu.css
 +++ b/src/components/_shared/menu/menu.css
-@@ -47,16 +47,11 @@
+@@ -21,10 +21,12 @@
+        describe the row as "the quiet tier"; it never resolved a tier.) The fill is an
+        ACCENT TINT, the warm amber at the selected fill's alpha: a plate colour over the
+        menu's own plate paints nothing in light and next to nothing in dark, and a plain
+-       ink wash reads as a grey bar. A pressed row takes the tint at twice the alpha. */
++       ink wash reads as a grey bar. A pressed row takes the tint twice. */
+     .glass-menu-row {
+         --menu-row-bg: oklch(from var(--section-color-5) l c h / var(--fill-selected));
+         --menu-row-lift: -1px;
++        --_press: 13.6%;
++        --_press-ink: var(--section-color-5);
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+         --_transition-reduced:
+             --_row-muted var(--duration-control) var(--ease-standard),
+@@ -47,16 +49,11 @@
             `transition` is a SHORTHAND: it RESETS the property list. On every row that
             composes both classes (rowClass.ts, the four DropdownMenu items, CommandItem)
             this list is the one that paints, and any leg missing here is a leg with zero
@@ -1048,7 +1094,7 @@ index 5c52d42..558bb2f 100644
          transition:
              --_row-muted var(--engage-control-engage-release) var(--ease-standard),
              --_row-red var(--engage-control-engage-release) var(--ease-standard),
-@@ -65,8 +60,7 @@
+@@ -65,8 +62,7 @@
              border-color var(--engage-control-engage-release) var(--ease-standard),
              box-shadow var(--engage-control-engage-release) var(--ease-standard),
              outline-color var(--duration-instant) var(--ease-standard),
@@ -1058,7 +1104,7 @@ index 5c52d42..558bb2f 100644
      }
  
      /* The NON-POINTER engaged states. Keyboard highlight changes paint without
-@@ -85,8 +79,7 @@
+@@ -85,8 +81,7 @@
              border-color var(--engage-control-engage-attack) var(--ease-standard),
              box-shadow var(--engage-control-engage-attack) var(--ease-standard),
              outline-color var(--duration-instant) var(--ease-standard),
@@ -1068,7 +1114,7 @@ index 5c52d42..558bb2f 100644
      }
  
      /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
-@@ -146,8 +139,8 @@
+@@ -146,8 +141,8 @@
         stays latched until something else is tapped, so an unguarded hover rung paints a
         tapped row as permanently pointed-at. The touch answer here is `[data-highlighted]`
         above — reka sets and CLEARS it on pointer interaction, so a touch still gets the
@@ -1079,7 +1125,7 @@ index 5c52d42..558bb2f 100644
         by the same law, and lives here rather than in the group above so a keyboard
         highlight never moves the row. */
      @media (hover: hover) {
-@@ -165,18 +158,29 @@
+@@ -165,18 +160,30 @@
                  border-color var(--engage-control-engage-attack) var(--ease-standard),
                  box-shadow var(--engage-control-engage-attack) var(--ease-standard),
                  outline-color var(--duration-instant) var(--ease-standard),
@@ -1090,7 +1136,8 @@ index 5c52d42..558bb2f 100644
      }
  
 +    /* THE PRESS IS TONE. The row takes twice its highlight's tint while pressed, by finger,
-+       pointer or key, on the attack clock. Twice the tint leaves no room for a quieter ink,
++       pointer or key: the highlight, and as much again by the layer (`--_press`,
++       utilities/base.css). Twice the tint leaves no room for a quieter ink,
 +       so while pressed every word on the row takes the row's own. */
 +    .glass-menu-row:is(:active, [data-press]):not([data-disabled]) {
 +        --muted-foreground: var(--accent-foreground);
@@ -1099,7 +1146,7 @@ index 5c52d42..558bb2f 100644
 +        --info: var(--accent-foreground);
 +        --success: var(--accent-foreground);
 +        --warning: var(--accent-foreground);
-+        background: oklch(from var(--section-color-5) l c h / calc(2 * var(--fill-selected)));
++        background: var(--menu-row-bg);
 +        color: var(--accent-foreground);
 +    }
 +
@@ -1114,7 +1161,7 @@ index 5c52d42..558bb2f 100644
              --menu-row-lift: 0px;
              transition:
                  --_row-muted var(--engage-control-engage-release) var(--ease-standard),
-@@ -186,16 +190,6 @@
+@@ -186,16 +193,6 @@
                  border-color var(--engage-control-engage-release) var(--ease-standard),
                  box-shadow var(--engage-control-engage-release) var(--ease-standard);
          }
@@ -1247,10 +1294,10 @@ index c98b816..a2010ff 100644
 +    </div>
  </template>
 diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
-index b3836de..83f2844 100644
+index b3836de..8b7991e 100644
 --- a/src/components/button/Button.vue
 +++ b/src/components/button/Button.vue
-@@ -2,11 +2,10 @@
+@@ -2,11 +2,11 @@
  // BK #80 W-BUTTON — the command. KEEP + RE-SEAT (CWT-3 §LANE button §1).
  //
  // ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner),
@@ -1259,14 +1306,15 @@ index b3836de..83f2844 100644
 -// a ladder rung and a capsule at once: two plate classes on one element is two
 -// materials arguing, and the loser's border/shadow/backdrop die on the cascade with
 -// nobody able to read which one paints.
-+// whose rim is its light. A hover, a press and an on toggle are fill steps
-+// (styles.css); the box never moves. It never composes a ladder rung and a capsule at
-+// once: two plate classes on one element is two materials arguing, and the loser's
-+// border/shadow/backdrop die on the cascade with nobody able to read which one paints.
++// whose rim is its light. A hover and an on toggle are fill steps (styles.css) and a press
++// is a layer over them (utilities/base.css); the box never moves. It never composes a ladder
++// rung and a capsule at once: two plate classes on one element is two materials arguing, and
++// the loser's border/shadow/backdrop die on the cascade with nobody able to read which one
++// paints.
  //
  // THREE STATES THAT DIFFER. `loading` and `disabled` are not the same fact and no
  // longer paint the same: a loading command is FOCUSABLE, reports `aria-busy`, shows
-@@ -21,8 +20,6 @@ import {
+@@ -21,8 +21,6 @@ import {
      watch,
      watchEffect,
      type ButtonHTMLAttributes,
@@ -1275,7 +1323,7 @@ index b3836de..83f2844 100644
      type HTMLAttributes,
  } from "vue";
  import { Primitive } from "reka-ui";
-@@ -31,8 +28,6 @@ import { cn } from "../_shared/class-names";
+@@ -31,8 +29,6 @@ import { cn } from "../_shared/class-names";
  import type { PrimitiveProps } from "../_shared/primitive";
  import { HitArea } from "../_shared/hit/HitArea";
  import DotRing from "../_shared/feedback/DotRing.vue";
@@ -1284,7 +1332,7 @@ index b3836de..83f2844 100644
  import { installPress } from "../../composables/motion/engage/engageMarks";
  
  export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
-@@ -108,22 +103,9 @@ const hostAttrs = computed(() => ({
+@@ -108,22 +104,9 @@ const hostAttrs = computed(() => ({
          !nativeButton.value && activationBlocked.value ? "true" : undefined,
  }));
  
@@ -1308,7 +1356,7 @@ index b3836de..83f2844 100644
          glassMaterial.value && "glass-capsule",
          props.emphasis === "primary" && "glass-deep",
          props.class,
-@@ -174,7 +156,6 @@ installPress();
+@@ -174,7 +157,6 @@ installPress();
  <template>
      <Primitive
          data-engagement="pressed"
@@ -1316,7 +1364,7 @@ index b3836de..83f2844 100644
          :as="as"
          :as-child="asChild"
          data-slot="button"
-@@ -184,21 +165,10 @@ installPress();
+@@ -184,21 +166,10 @@ installPress();
          :data-icon-only="iconOnly || undefined"
          data-control-target=""
          :data-loading="loading || undefined"
@@ -1339,10 +1387,26 @@ index b3836de..83f2844 100644
          <!-- The library's one work-in-flight mark (`DotRing`), in a slot that opens
               and closes with it under the register's <Transition> (`styles.css`): the
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index ee1dd96..e413803 100644
+index ee1dd96..6a7e9a3 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -30,7 +30,7 @@
+@@ -10,11 +10,13 @@
+    secondary-destructive that were pixel-identical modulo one font-weight.
+ 
+    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
+-   selectors. Five carry a HUE and belong to `[data-tone]`: `--button-tone` (the
++   selectors. Six carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+    command's hue at full strength, which the fills and the engaged ink read),
+    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
+    (the receded hue the chromeless arms rest on), the private `--_button-tone-ink`
+-   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`)
++   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`),
++   the private `--_button-press-tone` (the layer a press lays on the quiet arm; unset, its
++   words' ink)
+    and the private `--_button-plate-ink` (the glass arms' words over the tone's plate;
+    unset, they take `--button-tone`).
+    Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
+@@ -30,7 +32,7 @@
     does not transpose — a pad that halved under 768px while the stadium held set the
     label into the curve. The text arm keeps the bare residue; the icon arm keeps no pad.
     Fills read `--fill-hover` / `--fill-selected`, the edge
@@ -1351,7 +1415,17 @@ index ee1dd96..e413803 100644
     `--feedback-tone-strength` — the same knob a destructive ~~Alert~~ Toast reads
     [2026-08-08 · BK #33: Alert stopped composing `.feedback-tone` under R-3 and now
     spends its tone on ink alone, so Toast is the register's one remaining plate
-@@ -62,8 +62,7 @@
+@@ -54,6 +56,9 @@
+         --button-edge: transparent;
+         /* The glass plate's hover step toward the foreground; a press doubles it. */
+         --_button-hover-step: 12%;
++        /* The layer that takes the plate as far again, and the one over a plate that is on. */
++        --_press: 15%;
++        --_button-press-on: 10.5%;
+         /* Alpha a light plate gains while hovered, on top of that step. The plate is the
+            card already, so it gains none unless a site asks. */
+         --button-hover-veil: 0;
+@@ -62,8 +67,7 @@
          --_button-tone-weight: 1;
          /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
             the words, the edge, the lift and its opacity on the control clock and the ring
@@ -1361,7 +1435,7 @@ index ee1dd96..e413803 100644
          --_transition-reduced:
              opacity var(--duration-control) var(--ease-standard),
              background-color var(--duration-control) var(--ease-standard),
-@@ -98,24 +97,13 @@
+@@ -98,24 +102,13 @@
          appearance: none;
          touch-action: manipulation;
          user-select: none;
@@ -1387,7 +1461,7 @@ index ee1dd96..e413803 100644
      }
  
      /* On a light page the plain muted ink read as low as 3.6:1 under a quiet Button's words,
-@@ -125,14 +113,6 @@
+@@ -125,14 +118,6 @@
          --button-quiet-ink: var(--muted-foreground-strong);
      }
  
@@ -1402,7 +1476,25 @@ index ee1dd96..e413803 100644
      /* A glass Button is a positioned box, so a part placed absolutely inside it
         anchors to it and a `z-index` on it applies outside flex and grid. */
      .button.glass-capsule {
-@@ -371,12 +351,12 @@
+@@ -253,6 +238,8 @@
+            red; drawn 30% toward the page's ink, the words read 4.8:1 and up over it on a
+            dark page or card. */
+         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
++        --_button-press-tone: var(--destructive);
++        --_press-ink: var(--foreground);
+         /* The glass arms' words sit on the tone's own plate, which is the red mixed into
+            the veil, so the red at full chroma read as low as 4.4:1 there at rest on a
+            dark paper. They take the quiet arm's engaged ink, which reads 4.6:1 and up there
+@@ -289,6 +276,8 @@
+ 
+     :where(.dark) .button {
+         --_button-hover-step: 8%;
++        --_press: 7.8%;
++        --_button-press-on: 5.2%;
+         --_button-hover-rung: 0;
+     }
+ 
+@@ -371,24 +360,27 @@
          }
      }
  
@@ -1412,25 +1504,47 @@ index ee1dd96..e413803 100644
 -       transient fill under its accent. One drive, three carriers. A held quiet Button's
 -       words take the ink a hover gives them, which a touch has no hover to set. */
 -    .button[data-emphasis="quiet"]:active:not(:disabled, [aria-disabled="true"]) {
-+    /* A press is tone on every arm, by pointer or by key (`data-press`,
-+       composables/motion/engage/engageMarks.ts): the glass arms double the hover's step
-+       (below), the quiet arm steps its fill from the transient rung to the persistent one,
-+       the text arm gains the transient fill under its accent. A held quiet Button's words
-+       take the ink a hover gives them, which a touch has no hover to set. */
-+    .button[data-emphasis="quiet"]:is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
-         --button-ink: var(--_button-tone-ink, var(--button-tone));
-         background: color-mix(
-             in oklab,
-@@ -385,7 +365,7 @@
-         );
+-        --button-ink: var(--_button-tone-ink, var(--button-tone));
+-        background: color-mix(
+-            in oklab,
+-            var(--button-tone) calc(var(--fill-selected) * 100%),
+-            transparent
+-        );
++    /* A press is a layer over the fill (`--_press`, utilities/base.css), by pointer or by key
++       (`data-press`, composables/motion/engage/engageMarks.ts), and under it a Button holds
++       its hover's fill and ink, which a touch has no hover to set. A site that paints a Button
++       itself keeps the press. The layer takes a glass plate as far again as its hover did, a
++       quiet Button from the transient fill to the persistent one, and a text one to the
++       transient one. */
++    .button[data-emphasis="quiet"] {
++        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-hover)) * 100%);
++        --_press-ink: var(--_button-press-tone, currentColor);
++    }
++
++    .button[data-emphasis="text"] {
++        --_press: calc(var(--fill-hover) * 100%);
++        --_press-ink: currentColor;
      }
  
 -    .button[data-emphasis="text"]:active:not(:disabled, [aria-disabled="true"]) {
-+    .button[data-emphasis="text"]:is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
++    .button[data-emphasis="quiet"]:is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
++        --button-ink: var(--_button-tone-ink, var(--button-tone));
          background: color-mix(
              in oklab,
-             var(--button-accent) calc(var(--fill-hover) * 100%),
-@@ -430,7 +410,7 @@
+-            var(--button-accent) calc(var(--fill-hover) * 100%),
++            var(--button-tone) calc(var(--fill-hover) * 100%),
+             transparent
+         );
+     }
+@@ -401,6 +393,7 @@
+        forced colours the fill paints as the page, and the on mark is the 2px Highlight
+        edge every pressed control takes (styles/accessibility.css). */
+     .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
++        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-selected) - var(--fill-hover)) * 100%);
+         background: color-mix(
+             in oklab,
+             var(--button-tone) calc(var(--fill-selected) * 100%),
+@@ -430,55 +423,87 @@
          }
      }
  
@@ -1439,7 +1553,12 @@ index ee1dd96..e413803 100644
              :disabled,
              [aria-disabled="true"],
              [data-loading]
-@@ -442,43 +422,75 @@
+         ) {
+         background: color-mix(
+             in oklab,
+-            var(--button-tone) calc(2 * var(--fill-selected) * 100%),
++            var(--button-tone) calc((var(--fill-selected) + var(--fill-hover)) * 100%),
+             transparent
          );
      }
  
@@ -1451,10 +1570,11 @@ index ee1dd96..e413803 100644
 -        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
 +    /* A glass Button that is on, is the page the reader is on, or holds something open keeps
 +       the press's step, twice the hover's, so a menu's trigger stays as the press left it. A
-+       pointer adds a third of a step over it and a press two thirds, which is as far as the
-+       words go at 4.5:1. One that is loading reads as at rest, as a quiet one does. */
++       pointer adds a third of a step over it and a press lays the layer over it, two thirds
++       of a step, which is as far as the words go at 4.5:1. One that is loading reads as at rest, as a quiet one does. */
 +    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is([aria-pressed="true"], [aria-current="page"], [aria-expanded="true"]):not([data-loading]) {
 +        --_button-step: 2;
++        --_press: var(--_button-press-on);
 +        background-color: color-mix(
 +            in oklab,
 +            var(--glass-capsule-rest),
@@ -1492,9 +1612,8 @@ index ee1dd96..e413803 100644
 -            ):active:not(:disabled, [aria-disabled="true"]) {
 -            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);
 -        }
-+    /* The glass arms' press is a fill step past the hover, twice the hover's: a coarse
-+       pointer has no hover, and a smaller step reads 1.6 to 2.4 in oklab past one, under
-+       what an eye takes for a press. */
++    /* The glass arms hold the hover's step under a press, and the layer takes as much again: a
++       smaller step reads 1.6 to 2.4 in oklab past a hover, under what an eye takes for a press. */
 +    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is(:active, [data-press]):not(
 +            :disabled,
 +            [aria-disabled="true"]
@@ -1503,7 +1622,7 @@ index ee1dd96..e413803 100644
 +        background-color: color-mix(
 +            in oklab,
 +            var(--glass-capsule-rest),
-+            var(--foreground) calc(2 * var(--_button-hover-step))
++            var(--foreground) var(--_button-hover-step)
 +        );
 +    }
  
@@ -1542,7 +1661,7 @@ index ee1dd96..e413803 100644
 +        background-color: color-mix(
 +            in oklab,
 +            var(--glass-capsule-rest),
-+            var(--foreground) calc(2.6 * var(--_button-hover-step))
++            var(--foreground) calc(2 * var(--_button-hover-step))
 +        );
      }
  
@@ -1568,7 +1687,7 @@ index 4440d1b..b388d79 100644
   * `dataHueStrength` are struck: three of them wrote a class a consumer can write
   * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue`+`selected` were one
 diff --git a/src/components/card/styles.css b/src/components/card/styles.css
-index b9dc874..5597bab 100644
+index b9dc874..856653b 100644
 --- a/src/components/card/styles.css
 +++ b/src/components/card/styles.css
 @@ -140,9 +140,7 @@
@@ -1603,7 +1722,7 @@ index b9dc874..5597bab 100644
          }
  
          /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
-@@ -195,27 +190,16 @@
+@@ -195,27 +190,18 @@
          }
      }
  
@@ -1612,10 +1731,10 @@ index b9dc874..5597bab 100644
 -       literal, no composable, no per-atom press token. */
 -    .card[role="option"]:active {
 -        scale: var(--scale-press-sm);
-+    /* A press is a fill step, by pointer or by key: the card takes one hover rung past its
-+       hovered fill, selected or not. */
-+    .card[role="option"]:is(:active, [data-press]) {
-+        --card-fill: oklch(from var(--foreground) l c h / calc(var(--fill-hover) * 2));
++    /* A press lays its layer (`--_press`, utilities/base.css) over the fill the card rests on,
++       selected or not, two hover rungs past it. */
++    .card[role="option"] {
++        --_press: calc(var(--fill-hover) * 200%);
      }
  
 -    /* Under reduced motion a press keeps the card's size, where the scale would land at
@@ -1626,16 +1745,17 @@ index b9dc874..5597bab 100644
 -            scale: 1;
 -            --card-fill: oklch(from var(--foreground) l c h / calc(var(--fill-hover) * 2));
 -        }
--
++    .card[role="option"]:is(:active, [data-press]) {
++        --card-fill: oklch(from var(--foreground) l c h / 0);
++    }
+ 
 -        .card[role="option"][data-selected="true"]:active {
 -            --card-fill: oklch(
 -                from var(--foreground) l c h / calc(var(--fill-hover) * 2 + var(--fill-selected))
 -            );
 -        }
 +    .card[role="option"][data-selected="true"]:is(:active, [data-press]) {
-+        --card-fill: oklch(
-+            from var(--foreground) l c h / calc(var(--fill-hover) * 2 + var(--fill-selected))
-+        );
++        --card-fill: oklch(from var(--foreground) l c h / var(--fill-selected));
      }
  
      /* ── ANATOMY ─────────────────────────────────────────────────────────────── */
@@ -1665,24 +1785,29 @@ index 83d1b97..b487199 100644
 +takes the Chip's hover and press; a chosen one writes `data-selectable` and `data-state="on"` for
 +the band.
 diff --git a/src/components/chip/glass-chip.css b/src/components/chip/glass-chip.css
-index 0b2dee3..80e8d81 100644
+index 0b2dee3..8c22fa0 100644
 --- a/src/components/chip/glass-chip.css
 +++ b/src/components/chip/glass-chip.css
-@@ -73,6 +73,40 @@
+@@ -73,6 +73,49 @@
          --glass-shadow-capsule: 0 0 0 0 oklch(0.9 0.05 75 / 0);
      }
  
 +    /* A Chip that takes a press answers it as a Button does: its plate steps toward the
-+       foreground under a pointer, and twice as far under a press, where the words take the
-+       full ink. The rules hang on the class `chipVariants({ interactive: true })` gives, so
-+       a site's own control built from the recipe answers too. One that is on is lit over
-+       its band: a pointer dims that light, to a quarter or in dark to half, so the press
-+       that puts it out is as wide a step. */
++       foreground under a pointer, and a layer over it steps as far again under a press
++       (`--_press`, utilities/base.css), where the words take the full ink. The rules hang on
++       the class `chipVariants({ interactive: true })` gives, so a site's own control built
++       from the recipe answers too. One that is on is lit over its band: a pointer dims that
++       light, to a quarter or in dark to half, and a press lays the layer over the dimmed
++       one. In dark the layer is light too, so there the band's own light comes back under
++       it, and a press reads past the rest and not back at it. The words turn near white with
++       it, or a light tone's would fall to 4.1:1. */
 +    .glass-chip--interactive {
 +        --_chip-step: 12%;
++        --_press: 15%;
 +    }
 +    .dark .glass-chip--interactive {
 +        --_chip-step: 8%;
++        --_press: 7.8%;
 +    }
 +    @media (hover: hover) {
 +        .glass-chip--interactive:not([data-selectable][data-state="on"], :disabled, [data-disabled]):hover {
@@ -1698,18 +1823,22 @@ index 0b2dee3..80e8d81 100644
 +        }
 +    }
 +    .glass-chip--interactive:not([data-selectable][data-state="on"], :disabled, [data-disabled], :has(> .glass-chip__remove:active)):is(:active, [data-press], :has(> .glass-chip__toggle[data-press])) {
-+        background-color: color-mix(in oklab, var(--glass-capsule-rest), var(--foreground) calc(2 * var(--_chip-step)));
++        background-color: color-mix(in oklab, var(--glass-capsule-rest), var(--foreground) var(--_chip-step));
 +        color: var(--foreground);
 +    }
 +    .glass-chip[data-selectable][data-state="on"]:not(:disabled, [data-disabled], :has(> .glass-chip__remove:active)):is(:active, [data-press], :has(> .glass-chip__toggle[data-press])) {
-+        --_chip-lift: 0%;
++        --_chip-lift: 25%;
 +        color: var(--foreground);
++    }
++    .dark .glass-chip[data-selectable][data-state="on"]:not(:disabled, [data-disabled], :has(> .glass-chip__remove:active)):is(:active, [data-press], :has(> .glass-chip__toggle[data-press])) {
++        --_chip-lift: 100%;
++        color: oklch(from var(--foreground) max(l, 0.985) c h);
 +    }
 +
      /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
         selection, so a full-width Chip never runs wider than its box. The capsule draws
         no border, so the border colour here and in the contrast arm paints nothing. */
-@@ -119,8 +153,8 @@
+@@ -119,8 +162,8 @@
                  0 0
          );
          mix-blend-mode: plus-lighter;
@@ -1720,17 +1849,37 @@ index 0b2dee3..80e8d81 100644
          --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
      }
  
-@@ -211,6 +245,13 @@
+@@ -181,7 +224,15 @@
+         content: "";
+         position: absolute;
+         inset: 0;
++        z-index: -1;
+         border-radius: inherit;
++        background-color: color-mix(in oklab, currentColor var(--_press), transparent);
++        opacity: 0;
++        transition: opacity var(--engage-control-engage-release) var(--ease-standard);
++    }
++    /* The whole Chip is its press target, so the layer of its press is there too. */
++    .glass-chip__toggle:is(:active, [data-press]):not(:disabled)::before {
++        opacity: 1;
+     }
+ 
+     /* Its ring goes round the whole Chip. */
+@@ -197,6 +248,7 @@
+     }
+ 
+     .glass-chip__remove {
++        --_press: 15.5%;
+         position: relative;
+         display: inline-grid;
+         flex: none;
+@@ -211,6 +263,9 @@
          color: currentColor;
          background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
          cursor: pointer;
 +        transition:
 +            background-color var(--duration-fast) var(--ease-standard),
 +            outline-color var(--duration-instant) var(--ease-standard);
-+    }
-+
-+    .glass-chip__remove:is(:active, [data-press]) {
-+        background: color-mix(in srgb, currentColor 24%, oklch(0.9 0.05 75 / 0));
      }
  
      .glass-chip[data-disabled] {
@@ -2061,7 +2210,7 @@ index ab0f3af..aa92fc9 100644
                  @click="emit('reset')"
              >
 diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
-index d8993c9..4a90f0a 100644
+index d8993c9..e225327 100644
 --- a/src/components/configurator/styles.css
 +++ b/src/components/configurator/styles.css
 @@ -271,6 +271,17 @@
@@ -2073,7 +2222,7 @@ index d8993c9..4a90f0a 100644
 +    :is([data-slot="configurator-reset"], .configurator-layer-trigger):is(:active, [data-press]) {
 +        background: color-mix(
 +            in oklab,
-+            var(--foreground) calc(var(--fill-selected) * 100%),
++            var(--foreground) calc(var(--fill-hover) * 100%),
 +            transparent
 +        );
 +        color: var(--foreground);
@@ -2096,7 +2245,7 @@ index d8993c9..4a90f0a 100644
 +        }
 +    }
 +    .configurator-preset-chip:not(.is-active):is(:active, [data-press]) {
-+        background-color: color-mix(in oklab, var(--glass-capsule-rest), var(--foreground) 16%);
++        background-color: color-mix(in oklab, var(--glass-capsule-rest), var(--foreground) 8%);
      }
      .configurator-preset-chip.is-active {
 -        /* the selected rung, in ink, via the documented override hook (NO new composite). */
@@ -2116,7 +2265,7 @@ index d8993c9..4a90f0a 100644
 +        }
 +    }
 +    .configurator-preset-chip.is-active:is(:active, [data-press]) {
-+        --_preset-fill: calc(2 * var(--fill-selected));
++        --_preset-fill: calc(var(--fill-selected) + var(--fill-hover));
 +    }
  
      /* 5. The SIDE FLIP — a data-attr, default RIGHT.
@@ -2163,15 +2312,22 @@ index 584bb7d..6b2e84e 100644
      >
          <svg viewBox="0 0 472.39 472.39" aria-hidden="true">
 diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
-index 99a3c88..e6eda70 100644
+index 99a3c88..cb9278b 100644
 --- a/src/components/dark-mode-toggle/dark-mode-toggle.css
 +++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
-@@ -32,6 +32,11 @@
+@@ -1,5 +1,6 @@
+ @layer components.glass {
+     .dark-mode-toggle-button {
++        --_press: 9%;
+         --dark-mode-toggle-size: 2.25rem;
+         --dark-mode-toggle-padding: 0.375rem;
+         appearance: none;
+@@ -32,6 +33,11 @@
          }
      }
  
 +    .dark-mode-toggle-button:is(:active, [data-press]) {
-+        background: var(--surface-tint-18);
++        background: var(--surface-tint-10);
 +        opacity: 1;
 +    }
 +
@@ -2179,7 +2335,7 @@ index 99a3c88..e6eda70 100644
          outline: var(--focus-ring-width) solid var(--focus-ring-color);
          outline-offset: 2px;
 diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
-index cbabd22..8e7eff2 100644
+index cbabd22..1884af3 100644
 --- a/src/components/data-table/styles.css
 +++ b/src/components/data-table/styles.css
 @@ -110,6 +110,9 @@
@@ -2200,7 +2356,7 @@ index cbabd22..8e7eff2 100644
 +        color: var(--foreground);
 +        background-color: color-mix(
 +            in oklab,
-+            var(--foreground) calc(var(--fill-selected) * 100%),
++            var(--foreground) calc(var(--fill-hover) * 100%),
 +            transparent
 +        );
 +    }
@@ -2319,10 +2475,18 @@ index e2c1e3a..fac917c 100644
  ## Preview authority
  
 diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
-index f8dace8..ba4e7d0 100644
+index f8dace8..e37f540 100644
 --- a/src/components/expandable-container/styles.css
 +++ b/src/components/expandable-container/styles.css
-@@ -140,6 +140,7 @@
+@@ -121,6 +121,7 @@
+ 
+     .expandable-container [data-part="trigger"] {
+         position: absolute;
++        --_press: 12%;
+         inset-block-start: 0.5rem;
+         z-index: 1;
+         display: inline-grid;
+@@ -140,6 +141,7 @@
          outline-offset: 2px;
          transition:
              color var(--duration-fast) var(--ease-standard),
@@ -2330,13 +2494,12 @@ index f8dace8..ba4e7d0 100644
              outline-color var(--duration-instant) var(--ease-standard);
      }
  
-@@ -155,6 +156,11 @@
+@@ -155,6 +157,10 @@
          color: var(--foreground);
      }
  
 +    .expandable-container [data-part="trigger"]:is(:active, [data-press]) {
 +        color: var(--foreground);
-+        background-color: color-mix(in oklab, var(--card), var(--foreground) 12%);
 +    }
 +
      .expandable-container [data-part="trigger"]:focus-visible {
@@ -2426,7 +2589,7 @@ index 5ca4ec6..4b9d9aa 100644
              )
          "
 diff --git a/src/components/select/styles.css b/src/components/select/styles.css
-index 7185b06..e7278e1 100644
+index 7185b06..183cdd8 100644
 --- a/src/components/select/styles.css
 +++ b/src/components/select/styles.css
 @@ -13,4 +13,19 @@
@@ -2446,7 +2609,7 @@ index 7185b06..e7278e1 100644
 +        }
 +    }
 +    .select-scroll-button:is(:active, [data-press]) {
-+        background-color: color-mix(in oklab, var(--foreground) calc(var(--fill-selected) * 100%), transparent);
++        background-color: color-mix(in oklab, var(--foreground) calc(var(--fill-hover) * 100%), transparent);
 +    }
  }
 diff --git a/src/components/sortable-list/motion.ts b/src/components/sortable-list/motion.ts
@@ -2795,7 +2958,7 @@ index f9e4963..4b61c7c 100644
              transition: background-color var(--duration-control) var(--ease-standard) !important;
          }
 diff --git a/src/components/toast/ToastAction.vue b/src/components/toast/ToastAction.vue
-index 72ef839..c192c0e 100644
+index 72ef839..d9f51a0 100644
 --- a/src/components/toast/ToastAction.vue
 +++ b/src/components/toast/ToastAction.vue
 @@ -20,7 +20,7 @@ const props = defineProps<ToastActionProps>();
@@ -2807,7 +2970,7 @@ index 72ef839..c192c0e 100644
                  props.class,
              )
          "
-@@ -28,3 +28,18 @@ const props = defineProps<ToastActionProps>();
+@@ -28,3 +28,21 @@ const props = defineProps<ToastActionProps>();
          <slot />
      </RekaToastAction>
  </template>
@@ -2820,14 +2983,17 @@ index 72ef839..c192c0e 100644
 +        }
 +    }
 +
-+    /* The press deepens the hover's fill, by pointer or by key. */
++    .toast-action {
++        --_press: 13%;
++    }
++
 +    .toast-action:is(:active, [data-press]) {
-+        background-color: color-mix(in oklab, var(--secondary), var(--foreground) 12%);
++        background-color: var(--secondary);
 +    }
 +}
 +</style>
 diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
-index c0b2977..d88d7fb 100644
+index c0b2977..84f1d4d 100644
 --- a/src/components/toggle-group/styles.css
 +++ b/src/components/toggle-group/styles.css
 @@ -55,7 +55,7 @@
@@ -2839,17 +3005,25 @@ index c0b2977..d88d7fb 100644
         `.focus-ring`'s `outline`. This file authors ZERO border values and ZERO
         backdrop-filter, by construction — that is what G-TOGGLE-REGISTER asserts. */
      .toggle-group__item {
-@@ -207,6 +207,16 @@
+@@ -171,6 +171,7 @@
+     .toggle-group__item[data-state="on"] {
+         --_on-fill: 20%;
+         --_on-step: 0%;
++        --_press: 10%;
+         --_on-ink: oklch(
+             from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1
+         );
+@@ -207,6 +208,16 @@
          --control-surface-fill: transparent;
      }
  
-+    /* A press: an item that is off lays the register's deeper wash under full ink, and one
-+       that is on takes its tint one step further. */
++    /* A press lays the register's layer over the fill an item rests on, under full ink on one
++       that is off. */
 +    .toggle-group__item[data-state="off"]:is(:active, [data-press]):not(:disabled) {
 +        color: var(--foreground);
 +    }
 +    .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
-+        --_on-step: 8%;
++        --_on-step: 0%;
 +        --control-surface-fill: transparent;
 +    }
 +
@@ -3273,6 +3447,21 @@ index 659c159..e88edb7 100644
      },
      {
          rung: "engaged",
+diff --git a/src/composables/motion/engage/engageMarks.ts b/src/composables/motion/engage/engageMarks.ts
+index ed753a5..0b55a49 100644
+--- a/src/composables/motion/engage/engageMarks.ts
++++ b/src/composables/motion/engage/engageMarks.ts
+@@ -91,7 +91,9 @@ export function installPress(): void {
+         },
+         passive,
+     );
+-    for (const type of ["pointerup", "pointercancel", "keyup"] as const) {
++    // A native drag takes the pointer over, of a selection that runs through the control's words
++    // for one. Chromium says so with `pointercancel`; WebKit sends `dragstart` and no release.
++    for (const type of ["pointerup", "pointercancel", "dragstart", "keyup"] as const) {
+         document.addEventListener(type, release, passive);
+     }
+     window.addEventListener("blur", lift);
 diff --git a/src/composables/motion/index.ts b/src/composables/motion/index.ts
 index 05fa005..5c0cf59 100644
 --- a/src/composables/motion/index.ts
@@ -3847,37 +4036,77 @@ index d1717b7..8582bfa 100644
              in oklab,
              var(--foreground) calc(var(--fill-selected) * 100%),
 diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
-index bc1b399..7bf2315 100644
+index bc1b399..3f185e0 100644
 --- a/src/styles/glass/control-surfaces.css
 +++ b/src/styles/glass/control-surfaces.css
-@@ -152,6 +152,16 @@
+@@ -152,6 +152,12 @@
      .control-surface:hover:not(:disabled, [data-disabled]) {
          --control-surface-fill: var(--control-surface-bg-hover);
      }
-+    /* The press deepens the hover's wash to the selected rung, by pointer or by key. A field
-+       that wears the surface round its input (the Command's) takes text and not a press, so
-+       it keeps the hover's. */
++    /* Under a press it keeps the hover's wash, which a touch has no hover to set, and the
++       layer (`--_press`, utilities/base.css) steps past it. A field that wears the surface
++       round its input (the Command's) takes text and not a press. */
 +    .control-surface:is(:active, [data-press]):not(:disabled, [data-disabled], :has(> input)) {
-+        --control-surface-fill: color-mix(
-+            in oklab,
-+            var(--foreground) calc(var(--fill-selected) * 100%),
-+            transparent
-+        );
++        --control-surface-fill: var(--control-surface-bg-hover);
 +    }
  
      /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
         or backdrop of its own, and its hover still steps the fill. Its edge is the
-@@ -247,6 +257,10 @@
+@@ -196,6 +202,8 @@
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
++        isolation: isolate;
++        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-hover)) * 100%);
+         --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
+         --_tile-ink: oklch(from var(--_tile-tone) min(l, 0.42) c h / 1);
+         /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
+@@ -234,8 +242,15 @@
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+             box-shadow var(--engage-control-engage-release) var(--ease-standard);
+     }
++    /* The second layer is the press, under the words and in their ink; on a disabled tile it
++       is the dashes instead. */
+     .toggle-group__item[data-shape="cell"]::after {
+-        border: 1px dashed var(--_tile-edge);
++        z-index: -1;
++        border: 1px dashed transparent;
++        background-color: color-mix(in oklab, currentColor var(--_press), transparent);
++    }
++    .toggle-group__item[data-shape="cell"]:is(:active, [data-press]):not(:disabled)::after {
++        opacity: 1;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
+         --control-surface-rim: var(--_tile-ink);
+@@ -247,6 +262,10 @@
          --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 11%, transparent);
          background-color: transparent;
      }
 +    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
-+        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 14%, transparent);
++        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 8%, transparent);
 +        background-color: transparent;
 +    }
      .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
          opacity: 1;
      }
+@@ -257,12 +276,17 @@
+         --_tile-ink: var(--_tile-edge);
+     }
+     .toggle-group__item[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"])::after {
++        border-color: var(--_tile-edge);
++        background-color: transparent;
+         opacity: 1;
+     }
+     @media (forced-colors: active) {
+         .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
+             border-color: Highlight;
+         }
++        .toggle-group__item[data-shape="cell"]:not(:disabled)::after {
++            content: none;
++        }
+         .toggle-group__item[data-shape="cell"]:disabled {
+             border-color: GrayText;
+         }
 diff --git a/src/styles/glass/defined.css b/src/styles/glass/defined.css
 index 9e21382..a86878f 100644
 --- a/src/styles/glass/defined.css
@@ -3894,7 +4123,7 @@ index 9e21382..a86878f 100644
         both legs read it, so the scalar is genuinely load-bearing (dead-knob-proof) and a
         host dials definition on any ancestor.
 diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
-index 920e395..8509ec7 100644
+index 920e395..70abeb0 100644
 --- a/src/styles/glass/dissolve.css
 +++ b/src/styles/glass/dissolve.css
 @@ -51,15 +51,8 @@
@@ -3939,7 +4168,7 @@ index 920e395..8509ec7 100644
         nested glass surface releases on its own recipe, not on its host's. */
      .glass-vaporize[data-state="closed"] > * {
          animation: glass-vaporize-ink var(--vap-clock) var(--vap-curve) both;
-@@ -218,8 +209,26 @@
+@@ -218,8 +209,27 @@
             the high-chroma fill belongs to the status badge (system-owned), and a dismiss
             mark that shouts destructive-red on every toast would be the shadcn palette
             residual by another route. */
@@ -3949,8 +4178,9 @@ index 920e395..8509ec7 100644
 +        --_corner-ink: var(--corner-affordance-ink, var(--background));
 +        background-color: var(--_corner-fill);
 +        color: var(--_corner-ink);
-+        /* A pointer and a press step the disc toward the mark in it, which keeps the disc
-+           opaque and its size, and stays clear of a site's own fill. */
++        /* A pointer steps the disc toward the mark in it, which keeps the disc opaque and its
++           size, and a press lays the layer over that in the mark's ink. */
++        --_press: 19%;
 +        --_transition-reduced:
 +            background-color var(--duration-control) var(--ease-standard),
 +            outline-color var(--duration-instant) var(--ease-standard);
@@ -3964,11 +4194,11 @@ index 920e395..8509ec7 100644
 +        }
 +    }
 +    .glass-corner-affordance:is(:active, [data-press]) {
-+        background-color: color-mix(in oklab, var(--_corner-fill), var(--_corner-ink) 30%);
++        background-color: color-mix(in oklab, var(--_corner-fill), var(--_corner-ink) 14%);
      }
  
      .glass-corner-host[data-corner="top-left"] > .glass-corner-affordance {
-@@ -259,9 +268,8 @@
+@@ -259,9 +269,8 @@
  }
  
  /* ── REDUCED-MOTION CARVE ──────────────────────────────────────────────────────────────
@@ -3980,7 +4210,7 @@ index 920e395..8509ec7 100644
   * simply vanished would be a worse answer for a motion-sensitive reader than one that
   * releases calmly, and WCAG 2.3.3 asks for the motion to go, not the meaning.
   *
-@@ -285,7 +293,7 @@
+@@ -285,7 +294,7 @@
              animation-duration: min(var(--vap-clock), var(--duration-fast)) !important;
          }
          .glass-vaporize[data-state="closed"] > * {
@@ -5293,7 +5523,7 @@ index 114864f..d34aaa9 100644
     utilities.css IMMEDIATELY AFTER base.css — two adjacent same-`@layer
     components` blocks compose identically, so the dist is byte-isomorphic. The
 diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
-index 488b7f3..6183c54 100644
+index 488b7f3..f99fb64 100644
 --- a/src/styles/utilities/base.css
 +++ b/src/styles/utilities/base.css
 @@ -2,8 +2,8 @@
@@ -5371,7 +5601,7 @@ index 488b7f3..6183c54 100644
          }
      }
      /* The same inversion, for the same reason: `.interactive-item` declares its own
-@@ -271,13 +255,9 @@
+@@ -271,13 +255,8 @@
          outline: var(--focus-ring-width) solid var(--focus-ring-color);
          outline-offset: 2px;
      }
@@ -5382,17 +5612,15 @@ index 488b7f3..6183c54 100644
 -           the soft press rung the button + slider recipes consume — ONE press
 -           vocabulary, no per-atom literal. The 0.98→0.97 delta is sub-perceptual. */
 -        scale: var(--scale-press-sm);
-+    /* The press deepens the hover's wash to the whole accent, by pointer or by key. */
 +    .interactive-item:is(:active, [data-press]) {
-+        background-color: var(--accent);
++        background-color: color-mix(in srgb, var(--accent) 50%, transparent);
      }
      .interactive-item:disabled,
      .interactive-item[data-disabled] {
-@@ -285,83 +265,4 @@
-         opacity: var(--opacity-disabled);
+@@ -286,82 +265,67 @@
          cursor: not-allowed;
      }
--
+ 
 -    /* ── Tap-squish — universal press-state choreography ──
 -       This class composes onto every interactive surface that wants the iOS tap-
 -       squish idiom; the press scales to `--scale-press` (0.96, the
@@ -5402,14 +5630,64 @@ index 488b7f3..6183c54 100644
 -       that rung by name. The dock control now
 -       tracks the canonical `--scale-press` (0.96) too (
 -       press canon — NOT a deeper `0.92`; ONE source).
--
++    /* A PRESS IS ONE LAYER, over a control's fill and under its words and icon, in the ink of
++       those words. It is glass's own and not a step of the fill, so a press shows on whatever
++       ground a site gives the control, set by the `background` shorthand or not. It fills the
++       control's border box: it takes the same border, clear, and the same corner, so it draws
++       no edge of its own. While pressed a part holds its hover's fill, and `--_press` is how
++       far the layer steps past it: from the hover's fill to the selected one, unless a part
++       names its own. A part sets that by its state and never by the press, so the layer only
++       fades.
++       Every rule here weighs nothing, so a part keeps its own `position`. A site that draws in
++       `::before` takes the press's place, and starts its rule from `all: unset`. */
++    :where(
++        .button,
++        .control-surface:not(:has(> input), [data-shape="cell"]),
++        .interactive-item,
++        .glass-menu-row,
++        .glass-chip--interactive:not([data-removable]),
++        .glass-chip__remove,
++        .glass-corner-affordance,
++        .select-scroll-button,
++        .disclosure-group-trigger,
++        .dark-mode-toggle-button,
++        .toast-action,
++        .card[role="option"],
++        .configurator-layer-trigger,
++        .configurator-preset-chip,
++        [data-slot="configurator-reset"],
++        .data-table-sort,
++        .expandable-container [data-part="trigger"]
++    ) {
++        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-hover)) * 100%);
++        position: relative;
++        isolation: isolate;
+ 
 -       doctrine — the `scale` register is the ONE button/interactive scale
 -       register `--spring-press`, reached through `--transition-liquid-spatial`
 -       and asserted by the gate across `.button`/`.tap-squish`. The row lands
 -       DEAD by construction (LAW 0): a press's liveliness is the squish and the
 -       light that answers it, never a positional rebound — so press and hover
 -       read as one motion language on the SAME spring.
--
++        &::before {
++            content: "";
++            position: absolute;
++            z-index: -1;
++            top: 50%;
++            left: 50%;
++            box-sizing: content-box;
++            width: 100%;
++            height: 100%;
++            border: inherit;
++            border-color: transparent;
++            border-radius: inherit;
++            translate: -50% -50%;
++            pointer-events: none;
++            background-color: color-mix(in oklab, var(--_press-ink, currentColor) var(--_press), transparent);
++            opacity: 0;
++            transition: opacity var(--engage-control-engage-release) var(--ease-standard);
++        }
+ 
 -       The transition lists the SURFACE legs (bg/border/box-shadow/color/
 -       opacity) on the bezier `--ease-standard` alongside the spring `scale`
 -       leg — the same coherent set `.button` carries. This is load-bearing:
@@ -5421,7 +5699,10 @@ index 488b7f3..6183c54 100644
 -       fade survives. On a non-button press surface the extra legs are inert
 -       unless that prop changes, in which case a smooth cross-fade is the
 -       desired interactive read anyway.
--
++        &:where(:active, [data-press]):where(:not(:disabled, [data-disabled], [aria-disabled="true"]))::before {
++            opacity: 1;
++        }
+ 
 -       Under PRM I retire the press transform entirely and lean on the
 -       consumer's own hover/active bg-tint cascade to acknowledge the
 -       press. */
@@ -5468,8 +5749,13 @@ index 488b7f3..6183c54 100644
 -               press scale is neutralized under PRM. A menu row shows its press by
 -               its fill there (components/_shared/menu/menu.css). */
 -            scale: 1;
--        }
--    }
++        /* Under forced colours a fill paints as the page and a clear border does not stay clear. */
++        @media (forced-colors: active) {
++            &::before {
++                content: none;
++            }
+         }
+     }
 -
  }
 diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
@@ -6478,10 +6764,10 @@ index cc23c18..0000000
 -    });
 -});
 diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
-index d1127c0..6fe7b3d 100644
+index d1127c0..5f58db4 100644
 --- a/tests/components/button/Button.test.ts
 +++ b/tests/components/button/Button.test.ts
-@@ -61,28 +61,19 @@ describe("Button — the command contract", () => {
+@@ -61,28 +61,18 @@ describe("Button — the command contract", () => {
          expect(button.attributes("aria-label")).toBe("Delete item");
      });
  
@@ -6512,16 +6798,15 @@ index d1127c0..6fe7b3d 100644
 +        expect(button.attributes("data-press")).toBe("");
 +        expect(button.attributes("style")).toBeUndefined();
 +        wrapper.unmount();
-+        for (const arm of ["primary", "quiet", "text"]) {
-+            expect(live(STYLES).replace(/\s+/g, " ")).toMatch(
-+                new RegExp(`data-emphasis="${arm}"[^{]*:is\\(:active, \\[data-press\\]\\)[^{]*\\{[^}]*background`),
-+            );
++        // Each arm says how far the press layer steps (utilities/base.css).
++        for (const arm of [".button", '.button\\[data-emphasis="quiet"\\]', '.button\\[data-emphasis="text"\\]']) {
++            expect(live(STYLES)).toMatch(new RegExp(`${arm} \\{[^}]*--_press: `));
          }
 +        expect(live(STYLES)).not.toMatch(/(?:^|[\s{;])(?:scale|transform)\s*:/);
      });
  
      it("normalizes native disabled Booleanish values", async () => {
-@@ -152,7 +143,6 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+@@ -152,7 +142,6 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
                  slots: { default: "Save" },
              }).classes();
              expect(classes).toContain("glass-capsule");
@@ -6529,7 +6814,7 @@ index d1127c0..6fe7b3d 100644
              for (const rung of [
                  "glass-wash",
                  "glass-quiet",
-@@ -306,8 +296,7 @@ describe("Button §5 STATE — three states that differ", () => {
+@@ -306,8 +295,7 @@ describe("Button §5 STATE — three states that differ", () => {
      it("the surface cross-fade survives reduced motion", () => {
          // HEAD zeroed the WHOLE list under PRM on a component that declared no
          // transition of its own, so the rule existed only to clobber the composed
@@ -6539,7 +6824,7 @@ index d1127c0..6fe7b3d 100644
          // eases the in-flight mark's slot (the next case).
          const css = live(STYLES);
          const prm = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)/g)].map((m) => {
-@@ -319,13 +308,10 @@ describe("Button §5 STATE — three states that differ", () => {
+@@ -319,13 +307,10 @@ describe("Button §5 STATE — three states that differ", () => {
              }
              return css.slice(open);
          });
@@ -7061,6 +7346,24 @@ index a206119..62681b4 100644
          ]) {
              expect(stripComments(src(rel))).not.toMatch(/\.glass-material\b/);
          }
+diff --git a/tests/composables/motion/engage-marks.test.ts b/tests/composables/motion/engage-marks.test.ts
+index e737df1..feb45f7 100644
+--- a/tests/composables/motion/engage-marks.test.ts
++++ b/tests/composables/motion/engage-marks.test.ts
+@@ -49,6 +49,13 @@ describe("the press mark", () => {
+         expect(marked()).toEqual([]);
+     });
+ 
++    it("lifts when a native drag takes the pointer, which sends no release", () => {
++        point("pointerdown", el("act"));
++        point("dragstart", el("act"));
++        vi.advanceTimersByTime(130);
++        expect(marked()).toEqual([]);
++    });
++
+     it("marks nothing for a disabled or a static part, a second pointer or another button", () => {
+         point("pointerdown", el("off"));
+         point("pointerdown", el("still"));
 diff --git a/tests/composables/motion/playSpring.test.ts b/tests/composables/motion/playSpring.test.ts
 index 8782f85..564403b 100644
 --- a/tests/composables/motion/playSpring.test.ts
@@ -7264,7 +7567,7 @@ index e7d8a5b..5a6b95f 100644
      });
  
 diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
-index 991beed..68cb397 100644
+index 991beed..b1365f7 100644
 --- a/tests/styles/engage-ladder.test.ts
 +++ b/tests/styles/engage-ladder.test.ts
 @@ -310,26 +310,14 @@ describe("G-ENGAGE-RUNG · ladder arm — §4's checkable seven, given a subject
@@ -7352,14 +7655,14 @@ index 991beed..68cb397 100644
 -        // The slice is BRACE-MATCHED, not run to EOF, and the assertion is one that can
 -        // actually fire: `not.toContain("background-color: none")` names a string that
 -        // is not valid CSS and appears nowhere, so it holds for every possible file.
-+    it("the shared press is a fill, the same in either motion setting", () => {
++    it("the shared press is a layer that fades, the same in either motion setting", () => {
          const base = decomment(BASE);
 -        const prm = braceBlock(base, base.indexOf("@media (prefers-reduced-motion: reduce)"));
 -        const touched = [...prm.matchAll(/(?:^|[{;])\s*([a-z][a-z-]*)\s*:/g)].map((m) => m[1]);
 -        expect(touched.length).toBeGreaterThan(0);
 -        for (const property of touched) expect(property).toBe("scale");
-+        const press = braceBlock(base, base.indexOf(".interactive-item:is(:active, [data-press]) {"));
-+        expect(press).toContain("background-color: var(--accent);");
++        const press = braceBlock(base, base.indexOf("&:where(:active, [data-press])"));
++        expect(press).toContain("opacity: 1;");
 +        expect(base).not.toMatch(/(?:^|[\s{;])scale\s*:/);
      });
  
@@ -7402,12 +7705,85 @@ index 0da2a7c..48a1c4e 100644
 -        expect(enter).not.toMatch(/gl-(cel-slam|cast-lag)[^;]*--spring-/);
 -    });
  });
+diff --git a/tests/styles/press-layer.browser.test.ts b/tests/styles/press-layer.browser.test.ts
+new file mode 100644
+index 0000000..44efb00
+--- /dev/null
++++ b/tests/styles/press-layer.browser.test.ts
+@@ -0,0 +1,67 @@
++// The layer a press lays over a control's fill, on a ground the site paints by the `background`
++// shorthand: under the words, on the control's whole border box and no more, eased, and drawn
++// for every part that takes a press.
++//
++// `GLASS_BROWSER=webkit` runs it in Playwright's WebKit.
++
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { chromium, webkit, type Browser } from "playwright";
++import { afterAll, beforeAll, expect, it } from "vitest";
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const read = (f: string) => readFileSync(join(process.cwd(), "src", f), "utf8").replace(/@import[^;]*;/g, "");
++const PARTS = [
++    'class="button" data-emphasis="secondary"', 'class="button" data-emphasis="quiet"', 'class="button" data-emphasis="text"',
++    'class="control-surface"', 'class="interactive-item"', 'class="glass-menu-row"', 'class="glass-chip--interactive"',
++    'class="glass-chip__remove"', 'class="glass-corner-affordance"', 'class="select-scroll-button"', 'class="disclosure-group-trigger"',
++    'class="dark-mode-toggle-button"', 'class="toast-action"', 'class="card" role="option"', 'class="configurator-layer-trigger"',
++    'class="configurator-preset-chip"', 'data-slot="configurator-reset"', 'class="data-table-sort"',
++];
++const SITE = "button { background: rgb(200, 210, 220) !important; color: rgb(10, 20, 30); border: 3px solid red; border-radius: 9px }";
++const page = `<!doctype html><style>:root { --engage-control-engage-release: 180ms; --ease-standard: ease; --fill-hover: 0.05; --fill-selected: 0.12 } * { box-sizing: border-box } ${SITE}</style>
++    <style>${read("styles/utilities/base.css")}</style><style>${read("components/button/styles.css")}</style>
++    ${PARTS.map((part) => `<button ${part}>x</button>`).join("")}`;
++let browser: Browser;
++
++beforeAll(async () => {
++    browser = await engine.launch();
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++it.each(["no-preference", "reduce"] as const)("a press shows on a site's own ground (%s)", async (reducedMotion) => {
++    const context = await browser.newContext({ reducedMotion });
++    try {
++        const tab = await context.newPage();
++        await tab.setContent(page);
++        const layers = () =>
++            tab.locator("button").evaluateAll((all) =>
++                all.map((control) => {
++                    const layer = getComputedStyle(control, "::before");
++                    const alpha = /[/,]\s*([\d.]+)\)$/.exec(layer.backgroundColor)?.[1];
++                    return {
++                        shown: layer.opacity === "1",
++                        tint: Number(alpha) > 0.04 && Number(alpha) < 0.2,
++                        under: layer.zIndex,
++                        wide: Math.round(parseFloat(layer.width) + 2 * parseFloat(layer.borderLeftWidth)) === Math.round(control.getBoundingClientRect().width),
++                        corner: layer.borderTopLeftRadius === getComputedStyle(control).borderTopLeftRadius,
++                        transition: layer.transitionProperty,
++                        scale: getComputedStyle(control).scale,
++                    };
++                }),
++            );
++        const layer = { tint: true, under: "-1", wide: true, corner: true, transition: "opacity", scale: "none" };
++        expect(await layers()).toEqual(PARTS.map(() => ({ shown: false, ...layer })));
++        await tab.locator("button").evaluateAll((all) => all.forEach((control) => control.setAttribute("data-press", "")));
++        await tab.waitForTimeout(260);
++        expect(await layers()).toEqual(PARTS.map(() => ({ shown: true, ...layer })));
++        await tab.locator("button").evaluateAll((all) => all.forEach((control) => ((control as HTMLButtonElement).disabled = true)));
++        await tab.waitForTimeout(260);
++        expect((await layers()).some((control) => control.shown)).toBe(false);
++    } finally {
++        await context.close();
++    }
++});
 diff --git a/tests/styles/restraint.test.ts b/tests/styles/restraint.test.ts
 new file mode 100644
-index 0000000..bb83751
+index 0000000..78ac8c7
 --- /dev/null
 +++ b/tests/styles/restraint.test.ts
-@@ -0,0 +1,136 @@
+@@ -0,0 +1,145 @@
 +import { execFileSync } from "node:child_process";
 +import { readFileSync } from "node:fs";
 +import { describe, expect, it } from "vitest";
@@ -7522,11 +7898,20 @@ index 0000000..bb83751
 +    it("deepens a Toast's close under a press, and leaves a text field at its hover", () => {
 +        const corner = strip(readFileSync("src/styles/glass/dissolve.css", "utf8"));
 +        expect(corner).toMatch(
-+            /\.glass-corner-affordance:is\(:active, \[data-press\]\)\s*\{\s*background-color: color-mix/,
++            /\.glass-corner-affordance \{[^}]*--_press: \d+%/,
 +        );
 +        const control = strip(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
 +        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-press\]\)[^{]*/m)![0];
 +        expect(pressed).toContain(":has(> input)");
++    });
++
++    it("draws a press in one layer that no fill of a site's covers", () => {
++        const base = strip(readFileSync("src/styles/utilities/base.css", "utf8"));
++        const [, parts] = base.match(/:where\(([^{}]*)\)\s*\{\s*--_press:/)!;
++        for (const part of [".button", ".control-surface", ".glass-menu-row", ".glass-chip--interactive", ".glass-chip__remove", ".glass-corner-affordance", ".select-scroll-button", ".toast-action"])
++            expect(parts).toContain(part);
++        expect(base).toMatch(/&::before\s*\{[^}]*z-index: -1;[^}]*background-color: color-mix\(in oklab, var\(--_press-ink, currentColor\)[^}]*opacity: 0;/);
++        expect(base).toMatch(/&:where\(:active, \[data-press\]\)[^{]*::before\s*\{\s*opacity: 1;/);
 +    });
 +
 +    it("hangs a Chip's hover and press on the recipe's class, which a site's own control wears", () => {

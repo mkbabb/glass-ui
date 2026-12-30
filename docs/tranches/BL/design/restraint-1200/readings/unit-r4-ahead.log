@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 110ms
+     × the eager graph stays under the modulepreload and byte ceilings 4ms
+(node:98781) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:99048) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:99749) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2944) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3052) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 587438 B: expected 587438 to be less than or equal to 577536
+ ❯ tests/gates/boot-graph.test.ts:744:44
+    742|
+    743|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    744|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    745|     });
+    746| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 419 passed (420)
+      Tests  1 failed | 3844 passed | 3 expected fail | 1 skipped (3849)
+   Start at  07:16:04
+   Duration  159.73s (transform 5.86s, setup 16.15s, import 57.37s, tests 117.19s, environment 70.93s)
+

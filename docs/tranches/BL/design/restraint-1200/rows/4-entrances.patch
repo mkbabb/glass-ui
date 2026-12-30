@@ -237,7 +237,7 @@ index a01753a..1cf3020 100644
  /* The data-viz entrance register (`.viz-mark`, `.viz-bar`, `.viz-ripple`). */
  @import "./glass/viz-enter.css";
 diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
-index cd9a6d4..2923c86 100644
+index 4bca58c..88b4427 100644
 --- a/src/styles/glass/dissolve.css
 +++ b/src/styles/glass/dissolve.css
 @@ -44,15 +44,8 @@
@@ -282,7 +282,7 @@ index cd9a6d4..2923c86 100644
         nested glass surface releases on its own recipe, not on its host's. */
      .glass-vaporize[data-state="closed"] > * {
          animation: glass-vaporize-ink var(--vap-clock) var(--vap-curve) both;
-@@ -263,9 +254,8 @@
+@@ -264,9 +255,8 @@
  }
  
  /* ── REDUCED-MOTION CARVE ──────────────────────────────────────────────────────────────
@@ -294,7 +294,7 @@ index cd9a6d4..2923c86 100644
   * simply vanished would be a worse answer for a motion-sensitive reader than one that
   * releases calmly, and WCAG 2.3.3 asks for the motion to go, not the meaning.
   *
-@@ -288,7 +278,7 @@
+@@ -289,7 +279,7 @@
              animation-duration: min(var(--vap-clock), var(--duration-fast)) !important;
          }
          .glass-vaporize[data-state="closed"] > * {

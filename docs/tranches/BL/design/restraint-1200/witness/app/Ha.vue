@@ -39,7 +39,10 @@ const a = ref(true), b = ref(true), c = ref(true);
 .bubble > .glyph { position: relative; z-index: 1; }
 .bubble[data-lamp][data-state="on"]:not([data-gone]) { --bubble-fill: var(--tone); color: #111; }
 .bubble[data-lamp]::before { z-index: 1; }
-.new .bubble[data-lamp][data-state="on"]:active { --bubble-fill: color-mix(in oklab, var(--tone), black 14%); }
+/* the letter's: the disc is the tile's own drawing, so it starts from nothing of glass's and gives the press itself */
+.new .bubble::before { all: unset; content: ""; position: absolute; inset: 0; border-radius: inherit; background-color: var(--bubble-fill); pointer-events: none; box-shadow: inset 0 0 0 4rem transparent; transition: background-color 200ms, box-shadow 200ms; }
+.new .bubble[data-lamp]::before { z-index: 1; }
+.new .bubble:active::before { box-shadow: inset 0 0 0 4rem color-mix(in oklab, currentColor 14%, transparent); }
 .hp-floor-body { color: inherit; }
 /* master, tiles/css/pages.css:296 to :306 */
 .old .hp-floor-body[data-state="closed"] { content-visibility: hidden; block-size: 0; transition: content-visibility var(--spring-present-duration) allow-discrete; }

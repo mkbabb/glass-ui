@@ -1,9 +1,13 @@
 ### The press, the hover and the light
 
 - **A press is tone.** A Button, a menu's row, a Checkbox, a tab, a Chip, a table's header, a
-  Timeline's mark and every other control outside the dock step their fill or their words past the
-  hover, and keep their size. A key's press shows as a finger's does, and a tap shows for at
-  least 120 ms. Under Reduce Motion the press looks the same.
+  Timeline's mark and every other control outside the dock step past the hover, and keep their
+  size. On most of them the step is a layer in the colour of the words, over the fill and under
+  the words, so it shows on a control whose background a site has set as well. A key's press
+  shows as a finger's does, and a tap shows for at least 120 ms. Under Reduce Motion the press
+  looks the same.
+- **A press lets go in WebKit when it turns into a drag.** A control whose words were part of a
+  selection stayed pressed until the next press, since WebKit sends no release for a drag.
 - **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
   Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
   A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
@@ -16,7 +20,7 @@
   package, with `tap-squish`, `scale-on-hover`, `.glass-specular-track`, `--scale-hover`,
   `--scale-press`, `--scale-press-sm` and every `--glass-specular-*`. `--scale-press-dock` is
   still declared, at 0.96, for the dock's seats.
-- **A selected Chip's light dims under a pointer and goes out under a press**, and it comes in over
+- **A selected Chip's light dims under a pointer**, the press lies over it, and it comes in over
   200 ms as the Chip is chosen, with no wait. It took longer, after 60 ms.
 - **`press` is no longer a spring preset.** `springPreset("press")` throws; the curve
   `--spring-press` stays in the stylesheet.

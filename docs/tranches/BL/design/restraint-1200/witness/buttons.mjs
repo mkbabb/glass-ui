@@ -16,7 +16,7 @@ try {
       await p.goto(S.base + "/display/buttons"); await p.waitForSelector("[data-scenario=button-destructive-text]", { timeout: 20000 });
       const html = await p.evaluate(([EM, TO]) => TO.flatMap((t) => EM.map((e) => document.querySelector(`[data-scenario=button-${t}-${e}]`).outerHTML)), [EM, TO]);
       if (route !== "/display/buttons") { await p.goto(S.base + route); await p.waitForSelector("main h1", { timeout: 20000 }); }
-      await p.addStyleTag({ content: `${css}\n[data-at] .button, [data-at] .button *, [data-own] .button, [data-own] .button * { transition: none !important; -webkit-text-fill-color: transparent !important; scale: 1 !important } [data-at] .button svg, [data-own] .button svg { visibility: hidden }` }); await p.waitForTimeout(1200);
+      await p.addStyleTag({ content: `${css}\n[data-at] .button, [data-at] .button::before, [data-at] .button *, [data-own] .button, [data-own] .button::before, [data-own] .button * { transition: none !important; -webkit-text-fill-color: transparent !important; scale: 1 !important } [data-at] .button svg, [data-own] .button svg { visibility: hidden }` }); await p.waitForTimeout(1200);
       const ats = await p.evaluate(([html, w]) => {
         document.querySelector("main").style.visibility = "hidden"; document.querySelectorAll(".glass-dock").forEach((e) => (e.style.visibility = "hidden"));
         const ats = [], put = (host, at, x, y) => { ats.push(at); html.forEach((h, k) => { const d = document.createElement("div"); d.dataset.at = at; d.dataset.k = k; d.style.cssText = `position:${host === document.body ? "fixed" : "absolute"};left:${x + (k % 4) * (w > 600 ? 120 : 88)}px;top:${y + (k > 3 ? 48 : 0)}px;z-index:50`; d.innerHTML = h; host.append(d); }); };

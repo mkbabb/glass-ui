@@ -9,6 +9,7 @@ import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
 import Folds from "./Folds.vue";
 import Rail from "./Rail.vue";
 import Ha from "./Ha.vue";
+import Masks from "./Masks.vue";
 import { h } from "vue";
 import { Command, CommandInput } from "@glass/components/command";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@glass/components/select";
@@ -27,7 +28,7 @@ const TONES = ["", "#c0392b", "#2e86de", "#27ae60", "#f1c40f", "#111111", "#fafa
 </script>
 
 <template>
-    <main style="padding: 24px; max-width: 640px">
+    <main :style="`padding: 24px; max-width: ${scene === 'masks' ? 1150 : 640}px`">
         <Accordion v-if="scene === 'accordion'" type="multiple" data-t="accordion">
             <AccordionItem v-for="i in rows" :key="i" :value="`r${i}`">
                 <AccordionTrigger>Row {{ i }}</AccordionTrigger>
@@ -53,6 +54,7 @@ const TONES = ["", "#c0392b", "#2e86de", "#27ae60", "#f1c40f", "#111111", "#fafa
         <Folds v-else-if="scene === 'folds'" />
         <Rail v-else-if="scene === 'rail'" />
         <Ha v-else-if="scene === 'ha'" />
+        <Masks v-else-if="scene === 'masks'" />
         <div v-else-if="scene === 'marks'" class="grid grid-cols-4 gap-4">
             <template v-for="e in ['primary', 'secondary'] as const" :key="e"><template v-for="t in ['neutral', 'destructive'] as const" :key="t"><Button v-for="[m, a] in MARKS" :key="m" :emphasis="e" :tone="t" v-bind="a" :data-b="`${e} ${t} ${m}`">Menu</Button></template></template>
         </div>

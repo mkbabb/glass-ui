@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+··············x····························································································································································································································································································································································································································································································································································································································································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+AssertionError: expected '| AUTH-3 | `glass/dissolve.css:275-28…' to contain '85d8abbb'
+
+Expected: "85d8abbb"
+Received: "| AUTH-3 | `glass/dissolve.css:275-284` | `.glass-vaporize[data-state="closed"]` + its `> *` | `animation-name` (the panel and its blur / the ink) + `animation-duration: min(var(--vap-clock), var(--duration-fast))` | `480b6485…` |"
+
+ ❯ tests/styles/dissolve.test.ts:490:21
+    488|             DISSOLVE_CSS.search(/^[^\S\n]*@media \(prefers-reduced-mot…
+    489|         );
+    490|         expect(row).toContain(
+       |                     ^
+    491|             createHash("sha256").update(carveText).digest("hex").slice…
+    492|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 56 passed (57)
+      Tests  1 failed | 714 passed (715)
+   Start at  02:47:14
+   Duration  21.79s (transform 1.39s, setup 2.41s, import 4.99s, tests 16.66s, environment 10.55s)
+

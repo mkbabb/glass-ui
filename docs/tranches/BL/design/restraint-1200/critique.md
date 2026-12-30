@@ -159,3 +159,36 @@ If glass can carry it instead, by a channel a site's background doesn't cover, t
 - `buttons.mjs`, `tone.mjs`, `parts.mjs`, `verify:package` and the visual specs were read from the seat's logs, not run again. `letters.py` too.
 
 My tree and builds are deleted and logged. To run the cells again, lay the stack in `trees/c3` with branches `ahead` and `work`, then `bash witness/critic-r3/build.sh` and `node masks.mjs cure` through the guard.
+
+## Round 4
+
+Read 2026-12-30 10:05 by an independent critic (claude-opus-5-6), on its own archive of `3f849818a` with sheets-1200's 03:29 cut and material-1200's 12:06 cut. **Verdict: clean.** Round 3's blocking item is cured at its root. A press shows on every ground a site paints, in both engines, and the two small sets are done. The notes below are lines of documentation or cases no site has today.
+
+### Holds
+
+- **The patches.** `cure.patch` applies on the base. The six rows in order and `cure-on-ahead.patch` give one tree, and all of them are the seat's own trees, hash for hash. The MIGRATION and CHANGELOG records are in the package, line for line.
+- **The layer, on my build.** `masks.mjs`: 164 of 164 in Chromium, light and dark, with motion and under Reduce Motion. In WebKit 163 of 164. The one red is the option Card in dark, whose way in showed 2 steps to the frame clock; its way out showed 12, its press moved 18 of 255, and the seat's run of the same cell showed 7. My page's CSS is the seat's `builds/r5`, line for line but for my own scene, so its green WebKit log stands for this cut. Its log of round 3's cut is red on the same 152 in both engines.
+- **Seats its page has not** (`witness/critic-r4/attack.mjs`, both engines, light and dark): a 6 px border, a dashed one, a Button a site places absolutely, one that scrolls, a text Button that wraps over two lines, a disabled one, an `aria-disabled` one, a Button in a menu's row. In Chromium the layer covers each box, stays inside it, and is silent on the two that are off. At rest the page looks as it does on the lanes ahead.
+- **The words** (`words.mjs`, Chromium): each part glass paints holds 4.5:1 or more while pressed, on the page and on a Card, light and dark, menu rows, tiles, headers and the Toast's two among them.
+- **The new stacking context.** No site puts a glass control out of `position`, gives one clear words, or relies on a child that anchors past it. A quiet Button under a sticky bar with no `z-index` painted over the bar before this lane too.
+- **`marks.mjs`**: 34 cells, all green in Chromium.
+- **Types are clean.** 804 unit tests over the sheets and the changed files pass; of the three that fail, two want `dist/` and `docs/`, which my tree lacks. The third scrolled off my output and I didn't read its name; the seat's run over the same tree has the boot ceiling alone. The new browser test passes.
+- **The sweep.** I ran `grounds.py` again on this morning's refs, both ways. No new control and no new `::before`; some lines in sci-report moved by two.
+- **The small items.** A fold's padding, the `@starting-style` floor, the Configurator's Reduce Motion row, `pages_wide.css` (309), the route's blur and the ten visual cells are each where they should be.
+
+### Notes
+
+- **A site's `position: static` on a glass control lets the layer out**: it tints the whole of the nearest positioned box, 16 of 255 over 320,000 px in my page. MIGRATION says the parts are positioned now. It should add that they must stay so.
+- **Clear words make a clear layer.** A Button with `color: transparent` over clipped text shows no press. One clause in MIGRATION, with `--_press-ink` left private: such a control gives its own `:active`.
+- **A child that fills the control hides the layer**, by design. value.js's swatches are the one case (`SwatchButton.vue`), and names-1200's letter already gives them a press through the wet edge. That line can read `:is(:active, [data-press])`, which brings back the Enter key it says is lost.
+- **Glass's own `metal-*-border` draws in `::before`**, so on an option Card the rim is gone at rest and stands off the box under a press. On a Button it was already hidden before this lane. No site uses the three classes. Leave a control that wears one out of the layer's list, or say so in MIGRATION.
+- **`--_press-ink` inherits.** A menu's row sets it to its amber, so a Button inside a row takes an amber press. Setting it with `--_press` in the shared rule would end that. No site has such a Button.
+- **The layer adds a border's width to a control's `scrollWidth`**, 1 px on a Button. A test that asks a glass control whether its words are cut with no tolerance would answer yes. I found none.
+- **Refs move.** Home Assistant's branch is at 7ccdf23a8, where `pages_day.css` (172, 192) are (186, 209) and `real_forms.test.ts` (226) is (227); sci-report's `grades-controls.css` (413, 414) now ends at (416). The letters are right at the commits they name, and land-1200 reads them again on the day.
+
+### Not read
+
+- **Why two WebKit cells of mine moved nothing.** In `attack.mjs` the last two controls, a quiet Button and an Accordion's header, showed no press after I slid off the one before. Both kinds pass in `masks.mjs`. The seat's `events-r5-webkit.log` has a like thing six times: after a slide off one control the next press sends `mousedown`, `dragstart` and `dragend` with no `pointerdown`, though `:active` still held there. I take it for that, and did not show it. `seq.mjs` asks each control in its own page and in a row, on this lane and the lanes ahead. I queued it at 08:33, and it had not come up by 10:03, so I took it off the line. land-1200 can run it: `node seq.mjs cure webkit`, `node seq.mjs ahead webkit`.
+- `buttons.mjs`, `parts.mjs`, `region.mjs`, `ha.mjs`, `rows.mjs`, `verify:package` and the visual specs were read from the seat's logs, not run again.
+
+My tree is deleted and logged. `witness/critic-r4/builds` holds the two pages and can go when the lane closes.

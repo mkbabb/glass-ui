@@ -1,6 +1,65 @@
 # The restraint rows and the height engine, for 12.0.0
 
-Built 2026-12-29 by one seat in three rounds, on `release/12.0.0` at `3f849818a`. Nothing was committed on any branch.
+Built 2026-12-29 and 2026-12-30 by one seat in four rounds, on `release/12.0.0` at `3f849818a`. Nothing was committed on any branch.
+
+## Round 4: a press on a ground a site paints
+
+**The root.** Round 3's press was a step of the control's own fill, written by glass on the control. A site that writes the `background` shorthand on that control, or a ground in a later layer, won over the step, and the press then showed nothing. It was so for each of these, and not for Button alone.
+
+**The mechanism.** A press is one layer: the control's `::before`, over its fill and under its words and icon, in the ink of its words. It is one rule in `utilities/base.css` for 17 parts, and it only fades, `opacity` 0 to 1 and back, over 180 ms, 150 under Reduce Motion. It takes the control's border, clear, and its corner, so it has no edge of its own; nothing scales or moves. Under forced colours it isn't drawn. While pressed a part holds its hover's fill, so no control is darkened twice, and `--_press` says how far the layer steps. Every rule of it weighs nothing.
+
+**What it costs.** No nodes. One pseudo-element's box for each of those controls, clear at rest, and a stacking context (`isolation`) with `position: relative` on each. The bytes are under Bytes.
+
+**What was tried and left.** A background image over the fill goes with the shorthand, which resets it. An inset shadow is lost to a site's `box-shadow` and dies with glass's own on the quiet arm. The layer's opacity travels and not its colour, since the browser can fade a layer without painting it again.
+
+| Part | On round 3's cut, under a site's ground | Now |
+| --- | --- | --- |
+| Button, every emphasis | silent | the layer |
+| Chip, its two-button form, its remove and `chipVariants` | silent | the layer; the two-button form draws it on its toggle |
+| Toggle, a tile (`data-shape="cell"`), Select's trigger, `.control-surface` | silent | the layer; a tile draws it in `::after`, since its `::before` is the tile's light |
+| Menu, Select and Command rows, `.interactive-item` | silent | the layer |
+| The Toast's close and action | silent | the layer |
+| The Select's two ends | silent | the layer |
+| The Accordion's header, the theme toggle, a Card as an option, the Configurator's four, a DataTable's sort, the ExpandableContainer's trigger | silent | the layer |
+| Checkbox, Radio, Switch, the Timeline's marks, PagerDots, the Dialog's close | never silent: each draws its press in a part inside it | as they were |
+| A DataTable's row | silent under a site's ground on the row, never a scale | left, since it never shrank: its press is a step of the row's own fill. sci-report's `GradesTable.vue` (241) paints over it |
+| A segmented tab | answers in ink, never a scale; a site that fixes its ink silences it | left. sci-report's `grades-controls.css` (69) does it |
+
+**Read** with `witness/masks.mjs`, new: 41 controls under the sites' own rules, hovered to pressed, light and dark, with motion and under Reduce Motion. A cell is red under 8 of 255, on a scale, on any change outside the box, on an edge that differs from the middle, and on a press that lands or leaves in one frame.
+
+| | Round 3's cut | This one |
+| --- | --- | --- |
+| Sites' controls, Chromium | **152 of 164 red**, each at 0 of 255 | 164 of 164, 13 to 34 of 255 |
+| Glass's own, Chromium, on the page, a Card and a grey ground | read for the steps | 192 of 192 |
+| A Button glass paints itself, pressed (`moves.mjs`) | | within 2 of 255 on every channel, every emphasis, tone and state, both themes, three grounds |
+| Sites' controls, WebKit | **152 of 164 red** | 164 of 164, 13 to 34 of 255 |
+| Glass's own on the page, WebKit | not run | 64 of 64 |
+
+The twelve that pass on round 3 are the three controls whose site sets a colour and not the shorthand.
+
+What moved past 2 of 255 outside Button: a chosen Chip in dark (24 of 255 under a press where it was 11: its light comes back under the finger and no longer goes out, and its words turn near white so they hold 4.5:1), a Toggle and a Select's trigger (13 to 15, was 8 to 10), the Accordion's header (16, was 10), and the Toast's two within 5.
+
+**A press that stayed, found by it.** In WebKit, two controls kept `data-press` after the release, 12 of 45 presses in `witness/events.mjs`. A drag had begun: the pointer slid off one control, that selected words on the page, and the next press started a native drag of the selection. WebKit then sends `dragstart` and `dragend`, and no `pointerup`, `pointercancel` or `mouseup`, so nothing told the mark to lift, and it stood until the next press. The base has it too, where it was a button left small. The one writer of the mark (`engageMarks.ts`) now lets go on `dragstart`; `engage-marks.test.ts` holds it, and in WebKit 0 of 45 presses stay marked now.
+
+**A site that draws in a control's `::before` meets the layer.** Glass's place, size and `opacity: 0` reach into its drawing. Four do, and each letter gives the line: gaggle's arrow over the later days, sci-report's check on a chosen chip, the invitation's admin theme button, Home Assistant's lamp disc (master). MIGRATION has the general rule. `witness/masks.mjs` reads the first three with the letters' lines and `ha.mjs` the fourth.
+
+**The sweep**, every site's newest ref, for a glass control whose ground the site sets (`witness/grounds.py`; the lines are in `readings/grounds-r4.txt`, and the `::before` ones in `readings/grounds-pseudo-r4.txt`):
+
+| Site | Controls |
+| --- | --- |
+| atlas | the filter chips (`PlateFilterChips.vue` 285), the drawer's presets (`FacetRow.vue` 371 to 388), a reading's verb (`ReadoutDrill.vue` 174), the palette's rows (`DockSearchPalette.vue` 303, 317), four bare Collapsible triggers |
+| sci-report | EddieDiff's doors and place chips (`eddiediff-controls.css` 49, 77; `PlaceField.vue` 839), and `grades-controls.css`'s chips (86, 130), quiet Buttons (233), select (238), bar (270 to 288) and 491; `grades-page.css` 425; `OneYear.vue` 251 to 278; `MapLegend.vue` 251; `ListDial.vue` 252; the herbarium's mounts, by an inline style |
+| value.js | `PointerDebugOverlay.vue` 199, `ColorSpaceSelector.vue` 316, `GradientEasingEditor.vue` 321, the three admin panels' `hover:bg-destructive/10` |
+| keyframes.js | the easing tiles (`EasingCatalogue.vue` 1344), Spring's presets (`SpringPhysicsFacet.vue` 431 to 449), Reverse and its row (`playback-idiom.css` 63, 108), `PlaybackRibbon.vue` 119 |
+| fourier | the like (`GalleryCard.vue` 414, `GalleryCardModal.vue` 270, 277), the search (`GallerySearchBar.vue` 250; `PaperSearchInput.vue` 149, 165), the contents (`PaperTocTree.vue` 235, 240, 246), `EditorControlsDock.vue` 365, the hue chips (`style.css` 394, 403) |
+| invitation | the faces switch (`FacesSwitch.vue` 107), Directions (`Details.vue` 235, 238), `ExtrasPop.vue` 1143, the reply's answers (`RsvpForm.vue` 306, 325), `pictures.css` 38, `styles.css` 2682, 2707, 3963 |
+| Home Assistant | `pages.css` 266 and 288 on master |
+| slides, speedtest | `CodedTurnBank.vue` 141 to 171; `AddressAutocomplete.vue` 69 |
+| gaggle, daraksha, parkway, gregg | none |
+
+A bare Collapsible trigger has no press of glass's, on the lanes ahead or here: it is the site's to dress.
+
+The smaller items: MIGRATION sends a fold's padding to its `class`; the floor of `@starting-style`, the Reduce Motion row and `region.mjs`'s reading of the Configurator's fade are under Height; Home Assistant's `pages_wide.css` line is 309; the route's blur and the ten older visual cells are listed for the owner and for land-1200.
 
 ## Round 3: the critic's five
 
@@ -46,16 +105,18 @@ One claim of round 1 was wrong. It said a section's words were laid out again on
 
 | File | Over | When |
 | --- | --- | --- |
-| `cure-on-ahead.patch` | the base, then sheets-1200's `cure-on-ahead.patch` (12-29 14:16:06, sha256 `7cc5d33dea27…`), then material-1200's (12-29 12:06:24, sha256 `fa2a0f1e5989…`) | the landing's, in PLAN's order |
+| `cure-on-ahead.patch` | the base, then sheets-1200's `cure-on-ahead.patch` (12-30 03:29, sha256 `a661cdf9d6de…`), then material-1200's (12-29 12:06:24, sha256 `fa2a0f1e5989…`) | the landing's, in PLAN's order |
 | `rows/1` to `rows/9`, in number order | the same three | one commit a row; together they are `cure-on-ahead.patch`, tree for tree |
 | `rows/docs.patch` | the branch's `docs/`, after material-1200's `docs-canon.patch` | with row 8: a unit test reads these lines |
 | `cure.patch` | the base alone | only if this lane lands before the two ahead of it |
 
-`cure.patch` is sha256 `54792f3f8af2…`, `cure-on-ahead.patch` `f70edaba0b58…`, both cut 12-29 20:47 by `witness/cut.sh`, and each gives its own tree on an index of what it goes over.
+`cure.patch` is sha256 `62b00a37283b…`, `cure-on-ahead.patch` `7cd0e158da44…`, both cut 12-30 07:14 by `witness/cut.sh`, and each gives its own tree on an index of what it goes over.
 
-**sheets-1200's 14:16 cut applies, with one word and one hunk.** Its lines still say `@layer components`, so it needs the `sed` that land-1200's LANDING gives for older patches. Then one hunk is left, at `dialog/styles.css:372`, the reduced-motion transition of the two plates; `witness/ahead.sh` writes it, as the 10:39 cut had it. On that stack this lane's six rows go on with no conflict, and only sheets' own eight files differ from the stack of round 1.
+**sheets-1200's 03:29 cut, its last, applies clean**, with no `sed` and no hunk by hand, and material-1200's and this lane's go on it with no conflict (`witness/ahead4.sh`, then `ahead5.sh`). Round 4's readings were taken over its 14:16 and 00:20 cuts; they differ from the last in its own ten files, none of them this lane's to change. The types, the library, the package check and the unit run were taken again over the last one.
 
-**The branch's head is `5d01bf65a`**, read at 20:47, three commits past the base. Merged three ways onto it, the whole stack meets no conflict. `git apply` alone still stops at `CHANGELOG.md:44`; there, `CHANGELOG-12.0.0.md` is the text.
+**tile-1200's cut of 12-30 01:09 meets this one in three files**, `card/styles.css`, `toggle-group/styles.css` and `glass/control-surfaces.css`, as sheets-1200's record found. It was cut over round 3's, so it wants cutting again over this one. **The two also ask for one box.** It draws every toggle item's perimeter in the item's `::before`, where a plain Toggle's press layer now is. One of them has to move there: the item can take its press in `::after`, as a tile's does here, if the tile lane leaves that free.
+
+**The branch's head is `5d01bf65a`**, read at 07:14 on 12-30, three commits past the base. Merged three ways onto it, the whole stack meets no conflict. `git apply` alone still stops at `CHANGELOG.md:44`; there, `CHANGELOG-12.0.0.md` is the text.
 
 ## The rows
 
@@ -66,7 +127,7 @@ One claim of round 1 was wrong. It said a section's words were laid out again on
 | §2.1 hover lift | `2-press-hover-tone` | `--scale-hover` and `scale-on-hover` are gone, with the Timeline's, the Dialog close's and PagerDots' growth. The Timeline's meniscus and its mark's swell read a constant, `MAX_SWELL` (1.08) |
 | §2.2 deleted legs | `4-entrances` | no `filter` in an entrance or an exit, the Toast's words included; one movement a surface. Gone: `--lq-enter-blur`, `--lq-enter-origin`, `--lq-stretch-x`, `-y`, `--glass-reveal-blur`, `--enter-overlay-blur`, `--enter-menu-blur`, `--enter-menu-slide`, `--enter-tooltip-blur`, `--top-layer-enter-blur`, `--vap-ink-blur`, `--vap-height`, `.is-cel`, `gl-cel-slam` |
 | Press spring | `2-press-hover-tone` | `press` leaves the presets; the token and its clocks stay, value for value |
-| §2.3 press as tone | `2-press-hover-tone` | `data-press` or `:active` deepens the hover's wash, or gives the words their full ink, on every control outside the dock |
+| §2.3 press as tone | `2-press-hover-tone` | `data-press` or `:active` lays one layer in the words' ink over the control's fill, or gives the words their full ink, on every control outside the dock |
 | §2.7, Z-25, W-F.4 | `7-height-engine` | one engine, `_shared/disclosure/region.ts` with `.disclosure-region`, for the Accordion, the Collapsible and the Configurator's section, and `scope.ts` for the class |
 | Tests | `8-tests` | with `tests/styles/restraint.test.ts`, new |
 | Records | `9-docs-and-records` | MIGRATION, CHANGELOG, DESIGN.md, READMEs, `.published-roster`, `scripts/data/surface.json` |
@@ -90,19 +151,19 @@ One claim of round 1 was wrong. It said a section's words were laid out again on
 
 ### Left as it is, and why
 
-- **The page behind a route change blurs and dims** (`view-transition.css:431`, `:439`, with `--route-world-blur` and `--route-world-dim`). It is a `filter` in motion outside the blob. It isn't in the list of removals, and it belongs to the route's own row. The static test names it as its one exception, so it can't grow a second. **Someone should rule on it.**
 - **The dock's files were not opened for writing.** `controls.css:82` sets `--glass-specular-size` and `sizing.css:247` declares `--dock-control-specular-size` for it. Both are dead now, and dock-plate-1200's to take out. A selected dock control loses the still light and keeps its fill. In a vertical dock the active bar draws `--dock-selected-accent` without the mask it had.
 - **A menu's row still lifts 1px under a pointer.** It is a translate, which no row here names.
 - **Three clocks are shorter than the 167 ms floor for a colour**: `--engage-control-engage-attack` (60 ms), `--duration-instant` (100), `--duration-control` (120). They are the base's, on every control, and not a cut: each runs. Lengthening them changes how the library feels under a hand.
 
 ### For the owner to look at
 
+- **The page behind a route change blurs and dims as it recedes** (`view-transition.css:431`, `:439`, with `--route-world-blur` at 20px and `--route-world-dim`). It is the one `filter` in motion outside the blob. It was ruled not this lane's, and the static test names it as its one exception, so a second can't be added unseen. Does it stay?
 - **The Toast leaves without its blur.** He once asked for that dissolve. Its plate still clears while its words fade.
-- **A selected Chip.** In light it is lit to white, so a deeper tint under the light showed nothing at all. A pointer now dims the light and a press puts it out. A control a site builds with `chipVariants({ interactive: true })` steps its plate the same way, and takes the band and its light if it writes `data-selectable`.
+- **A selected Chip.** In light it is lit to white, so a deeper tint under the light showed nothing at all. A pointer now dims the light, and a press lays its layer over that. A control a site builds with `chipVariants({ interactive: true })` steps its plate the same way, and takes the band and its light if it writes `data-selectable`.
 
 ## The gate
 
-Read on the lanes ahead with this lane on them, round 2's build unless a line says otherwise. Red on the base is `release/12.0.0` at `3f849818a`; for the height engine it is the two lanes ahead.
+Read on the lanes ahead with this lane on them. The Chromium readings of the parts, the words and the height were taken again on round 4's build; a line that is older says so. Red on the base is `release/12.0.0` at `3f849818a`; for the height engine it is the two lanes ahead.
 
 ### Parts
 
@@ -113,8 +174,7 @@ Read on the lanes ahead with this lane on them, round 2's build unless a line sa
 | motion, light, 1440 | 51 red: 20 press scales, 2 hover scales, 26 with no tone past the hover, 2 animated blurs, the removed tokens | 0 |
 | Reduce Motion, light, 1440 | 20 red: 18 with no tone, 1 blur, the tokens | 0 |
 | motion, dark, 390, eight pages (the critic's) | 42 red | 0 |
-| round 3's build: motion and Reduce Motion, both widths, both themes | not run | 0 |
-| the other cells: both widths, both themes, both motion modes | not run | 0 |
+| the other cells: both widths, both themes, both motion modes | not run | 0 of 448 in all eight, round 4's build |
 
 - **Nothing scales, transforms or filters under a hover or a press**, on the control, its first 40 descendants or their `::before` and `::after`, and no page lists an animation of `filter`.
 - **The exceptions, by name.** The dock's icon buttons (a scale to 1.004 by 0.943 and `brightness(0.96)`) and its tabs (0.96), until dock-plate-1200. The blob's own filter. The Slider's growth, a NumberField held and a SortableList's lifted row are let through by name too, and none of them showed one under a plain press.
@@ -125,13 +185,13 @@ Read on the lanes ahead with this lane on them, round 2's build unless a line sa
 
 ### Words
 
-- **Buttons** (`buttons.mjs`, Chromium): 4,640 of 4,640 at 4.5:1 or more, light and dark, both widths, on the page, a Card and three pages' grounds, read again on round 2's build with the on cells as `aria-pressed="true"` and as `aria-current="page"`. The lowest are a destructive primary that is on and held, 4.54 in dark, and a neutral one, 4.82 in light.
-- **Chips, Toggles, Buttons that are on** (`tone.mjs`, Chromium): 48 labels, each with a visible change under a press. One is under 4.5: a Chip toned `#fafafa` in dark reads 3.98 at rest, as it did before, and rises when pressed.
+- **Buttons** (`buttons.mjs`, Chromium): 4,640 of 4,640 at 4.5:1 or more, light and dark, both widths, on the page, a Card and three pages' grounds, read again on round 4's build with the layer under the words. The lowest is a destructive primary that is on and held, 4.60 in dark; in light it is a neutral one, 4.81. Round 2 read the on cells as `aria-current="page"` as well.
+- **Chips, Toggles, Buttons that are on** (`tone.mjs`, Chromium): 48 labels, each with a visible change under a press, on round 4's build. One is under 4.5: a Chip toned `#fafafa` in dark reads 3.98 at rest, as it did before, and 3.97 pressed.
 - **A Toast's close**: its mark on its disc, 7.2:1 or more at rest, hovered and pressed.
 
 ### Height
 
-`region.mjs`, 1440 and 390, light and dark. Chromium 46 of 46 and WebKit 45 of 45, on round 3's build.
+`region.mjs`, 1440 and 390, light and dark. Chromium 46 of 46 on round 4's build and WebKit 45 of 45 on round 3's, whose height engine is the same file for file.
 
 | Reading | The lanes ahead | This lane |
 | --- | --- | --- |
@@ -140,8 +200,12 @@ Read on the lanes ahead with this lane on them, round 2's build unless a line sa
 | The section's words, opening | at their final size from the first frame | the same |
 | Shown again by its tab | plays its opening again, 25 heights | stands |
 | `force-mount`, closed | 22.97 px tall and in reach | 0, `inert`, its words still there |
-| Reduce Motion | pass | full height at once, a fade of 150 ms |
+| Reduce Motion, a Collapsible and a Configurator's section | pass: both fade, the section on the box between its region and its words | full height at once, a fade of 150 ms |
 | A find | pass | full height from the first frame, and fades |
+
+**Below the floor of `@starting-style`** (Safari 17.5, Chrome 117, Firefox 129; the package's floor is Safari 16.4 and Firefox 114) a fold that was hidden opens in one frame, as the overlays' entrances do there. It closes and turns with its motion.
+
+Round 3's reader called the Configurator's section red under Reduce Motion on the lanes ahead. The fade there sits on the box between the region and its words, which the reader skipped. It now reads every box between the two, and the cell passes on both (`region-ahead2-r4reader-chromium.log`).
 
 No frame shows the far end. The most one 120 Hz frame carries is 38 of 352 px, so about a fifth at 60 Hz, over 23 frames.
 
@@ -164,7 +228,19 @@ So the grid row holds its frames and is adopted. `region.mjs` is red on a travel
 
 ### WebKit
 
-Playwright's build, 26.5, on round 3's builds unless a line says otherwise. Every hold came through `guarded --exclusive webkit`, five of them from 20:17 to 20:31.
+Playwright's build, 26.5. Every hold came through `guarded --exclusive webkit`. The first table is round 4's, on its own build.
+
+| Cells, round 4's build | Read |
+| --- | --- |
+| `masks.mjs`, the sites' controls and glass's own | above |
+| `buttons.mjs`, light and dark | 4,640 of 4,640 at 4.5:1 or more |
+| `marks.mjs`, both widths and themes | 34 of 34 |
+| `ha.mjs`, with the letter's lines | 17 of 17 |
+| `parts.mjs`, motion, light 1440 | 57 controls, 0 red |
+| `rows.mjs` | 28 of 28 |
+| `press-layer.browser.test.ts` | 2 of 2 |
+
+Round 3's and older, for what round 4 didn't touch or read again:
 
 | Cells | Read |
 | --- | --- |
@@ -193,7 +269,7 @@ Every removed name, over code and not documents, at each site's newest ref (`wit
 | a fold's measured height | | | | | | | | 3 | | | | | |
 | Accordion or Collapsible regions in use | 3 | 4 | 5 | 2 | 3 | | 1 | 7 | 3 | 1 | 1 | 3 | |
 
-Refs read again for round 3, at 20:12: atlas `u/o95-r13-latch-atlas` f2b9cc20 and `u/r13-k3-atlas` c0a24970; sci-report `u/school-grades-sci` 3795c0459, `u/school-grades-p3` 6b6a2fb96, `u/eddiediff-data` 488f958eb and `u/o95-r13-latch-sci` ff4f32c8f; value.js `origin/master` b447e4304 and `val-431`; keyframes.js `origin/master` fae4b7c4 and `kf662`; fourier `origin/master` and `f62g`; daraksha `origin/master` 33b37e7; gaggle `site-r-w6` 6f267ab9 and `tranche-c`; Home Assistant `apx/union-w12` f77f4ddb6 and master 53ebcc226; slides `npig`; invitation `refine` ee04388 and `notes-1223`; speedtest `glass-10.1`; parkway `npig/v3`; gregg's working tree. The counts are round 2's but for one more line in Home Assistant, whose two refs have parted. A grep for removed names can't see a state rule on a fold's class, so `folds.py` reads those (`readings/folds-r3.txt`): only Home Assistant has any.
+Refs read again for round 4, at 00:30 on 12-30, and the letters' lines with them: atlas `u/o95-r13-latch-atlas` 7020b750; sci-report `u/school-grades-p3` 8c4c10c1d and `u/school-grades-sci` 69fd8cf1b; gaggle `site-r-w6` 97930873; Home Assistant `apx/union-w12` 6b1a2f631 and master acf7a5225. The rest stand where round 3 read them. Refs read again for round 3, at 20:12: atlas `u/o95-r13-latch-atlas` f2b9cc20 and `u/r13-k3-atlas` c0a24970; sci-report `u/school-grades-sci` 3795c0459, `u/school-grades-p3` 6b6a2fb96, `u/eddiediff-data` 488f958eb and `u/o95-r13-latch-sci` ff4f32c8f; value.js `origin/master` b447e4304 and `val-431`; keyframes.js `origin/master` fae4b7c4 and `kf662`; fourier `origin/master` and `f62g`; daraksha `origin/master` 33b37e7; gaggle `site-r-w6` 6f267ab9 and `tranche-c`; Home Assistant `apx/union-w12` f77f4ddb6 and master 53ebcc226; slides `npig`; invitation `refine` ee04388 and `notes-1223`; speedtest `glass-10.1`; parkway `npig/v3`; gregg's working tree. The counts are round 2's but for one more line in Home Assistant, whose two refs have parted. A grep for removed names can't see a state rule on a fold's class, so `folds.py` reads those (`readings/folds-r3.txt`): only Home Assistant has any.
 
 Six things break and are in the letters first: atlas and gregg ask for the `press` preset; Home Assistant's branch uses `data-press` as its own mark; Home Assistant imports `glass-specular-track.css`, which stops its build; value.js and speedtest import `useLiquidPress`, which stops theirs; value.js waits for an `animationend` on a Collapsible, which never comes. Nobody has a `>` rule on an Accordion's slot. gaggle and value.js each place a region in a grid by its class, which now sits one box in; the letters give the line that replaces it.
 
@@ -203,13 +279,14 @@ Six things break and are in the letters first: atlas and gregg ask for the `pres
 
 - **The demo's eager boot script: 586,319 bytes, 281 fewer** than the 586,600 of the lanes ahead. The ceiling is 577,536, so the stack is still 8,783 over and `boot-graph` still fails. This lane can't bring it back: what it removes was mostly CSS and small directives. sheets-1200's newer cut added about 2.4 kB since round 1.
 - The demo's built CSS: 556,499 to 555,119 (121,259 to 120,943 gzipped, a file at a time).
-- The whole change: 130 files, 1,609 lines in and 2,983 out; `src/` alone, 83 files, 859 in and 1,937 out.
+- **Round 4's layer**: 2,079 bytes of CSS in the package (498,983 to 501,062; 616 gzipped, a file at a time), 4,345 in the demo's built sheets (555,164 to 559,509; 559 gzipped), and no script: the boot script is 586,319 before and after. sheets-1200's last cut and the line in `engageMarks.ts` take it to 587,438, 9,902 over the ceiling.
+- The whole change: 133 files, 1,842 lines in and 2,989 out; `src/` alone, 84 files, 978 in and 1,943 out.
 
 ## Tests
 
-- On the lanes ahead: **3,840 pass**, 3 are expected failures, 1 is skipped, and **one fails**: the eager ceiling above (`unit-r3-ahead.log`). A comment in `disclosure.css` and lines in MIGRATION changed after that run; the 627 tests that read them pass on the final tree. The library build, `npm run typecheck` and `npm run verify:package` are clean.
-- `cure.patch` on the bare base, round 3: the types are clean, and of the 657 tests over the sheets and the parts this round touched one fails, the digest named next. Round 2 ran the rest: the library builds, the types are clean, and 3,861 pass with 3 failing: the two boot-graph checks, which read a demo I did not rebuild there, and one digest in `docs/` that describes the Toast's reduced exit as it reads on the lanes ahead (`unit-r2-base.log`). No browser was run on it.
-- **`tests-visual/`, the eight changed specs that check something**, Chromium (`witness/vis.sh`): 13 of their 23 cells failed here, and the same 13 fail on the lanes ahead without this lane, so none is this lane's. Three were the forced-colours cells, which asked for a layer to be hidden that no plate draws; that spec now asks that nothing is drawn, and its four pass. The ten left want an owner: `motion-one-clock` reads `--spring-snappy-duration` and `--spring-bouncy-duration`, which are long gone, and `shadow-grammar` times out looking for its scene. `_wdelta0-capture`, the ninth, takes pictures and asserts nothing; its first two pages never went idle on a dev server, so I stopped it.
+- On the lanes ahead, round 4: **3,844 pass**, 3 are expected failures, 1 is skipped, and **one fails**: the eager ceiling above (`unit-r4-ahead.log`). `tests/styles/press-layer.browser.test.ts` is new and passes in Chromium: 18 parts under a site's `background`, the layer on the whole border box, under the words, eased, and gone when the control is disabled; `GLASS_BROWSER=webkit` runs it in WebKit. The library build, `npm run typecheck` and `npm run verify:package` are clean.
+- `cure.patch` on the bare base, round 4: the types are clean, and of the 715 tests over the sheets, Button, Chip, Card, the toggles and the fold's scopes one fails, the digest named below (`unit-r4-base.log`). Round 3: the types are clean, and of the 657 tests over the sheets and the parts this round touched one fails, the digest named next. Round 2 ran the rest: the library builds, the types are clean, and 3,861 pass with 3 failing: the two boot-graph checks, which read a demo I did not rebuild there, and one digest in `docs/` that describes the Toast's reduced exit as it reads on the lanes ahead (`unit-r2-base.log`). No browser was run on it.
+- **`tests-visual/`, the eight changed specs that check something**, Chromium (`witness/vis.sh`): 13 of their 23 cells failed here, and the same 13 fail on the lanes ahead without this lane, so none is this lane's. Three were the forced-colours cells, which asked for a layer to be hidden that no plate draws; that spec now asks that nothing is drawn, and its four pass. **The ten left go to land-1200's second stage**: `motion-one-clock.spec.ts`, six cells (tab-fling, dialog-open and dock-morph, light and dark), and `shadow-grammar.spec.ts`, four (the loud-CTA pill's cast and the Card's cartoon stamp, light and dark). `motion-one-clock` reads `--spring-snappy-duration` and `--spring-bouncy-duration`, which are long gone, and `shadow-grammar` times out looking for its scene. `_wdelta0-capture`, the ninth, takes pictures and asserts nothing; its first two pages never went idle on a dev server, so I stopped it.
 
 ## Witnesses
 
@@ -226,6 +303,11 @@ Each is run from `witness/` under `guarded`; WebKit under `--exclusive webkit`.
 | `node rows.mjs <demo label> [engine]` | the rows of an open menu and Select, rested, hovered and pressed |
 | `node ha.mjs <build label> <old\|new> [engine]` | Home Assistant's tiles, quiet Buttons, floors and Climate's columns, with its sheet as it stands or as its letter leaves it |
 | `python3 folds.py`, `python3 letters.py <tree> <motion entry>` | every site's rule on a fold's class; atlas's and gregg's motion files before and after their letters |
+| `ONLY=sites TAG=-sites node masks.mjs <build label> [engine]` | round 4's cells: 41 controls a site paints, and glass's own with `ONLY=page,card,grey TAG=-page` |
+| `node moves.mjs <build before> <build after> [engine]` | how far a press takes each control glass paints itself, from the two readings above; red past 2 of 255 on a Button |
+| `node events.mjs <build label> [engine]`, `node leave.mjs <build label> [engine]` | which events a release off a control sends and whether the mark goes with it; the layer frame by frame as it leaves |
+| `python3 grounds.py` | every site's rule that sets the ground of a glass control, or draws in its `::before` |
+| `bash r4-build.sh both` | the witness page over round 3's cut and this one |
 | `node build.mjs <tree> <label>` | the witness page |
 | `bash ahead.sh`, `bash cut.sh` | the stack of the lanes ahead; the row commits, the whole patch and the change carried to the bare base |
 | `bash vis.sh <label>` | the changed visual specs, over the tree as it stands |

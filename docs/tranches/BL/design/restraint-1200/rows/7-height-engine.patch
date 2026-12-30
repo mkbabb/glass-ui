@@ -12,7 +12,7 @@ index ccd94b7..9c2e1e1 100644
          </CollapsibleContent>
      </Collapsible>
 diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
-index cf07621..6c5c51c 100644
+index cf07621..8862382 100644
 --- a/src/components/_shared/disclosure/disclosure.css
 +++ b/src/components/_shared/disclosure/disclosure.css
 @@ -1,31 +1,5 @@
@@ -53,7 +53,7 @@ index cf07621..6c5c51c 100644
      }
  
 +    .disclosure-group-trigger:is(:active, [data-press]):not(:disabled, [data-disabled]) {
-+        background: color-mix(in oklab, var(--foreground) calc(var(--fill-selected) * 100%), transparent);
++        background: var(--control-surface-bg-hover);
 +    }
 +
      .disclosure-icon {

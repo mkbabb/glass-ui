@@ -1,0 +1,7 @@
+// see.mjs <build> <part> <theme> <file> <name>...: pictures of a control at rest, hovered and pressed
+import { HERE, chromium, serve } from "./lib.mjs"; import path from "node:path"; const [label, part, theme, file, ...ks] = process.argv.slice(2); const S = await serve(path.join(HERE, "builds", label)), b = await chromium.launch();
+try { const c = await b.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 3, colorScheme: theme }), p = await c.newPage(); await p.goto(`${S.base}/?scene=masks&part=${part}&theme=${theme}`); await p.waitForFunction(() => window.__ready); await p.waitForTimeout(400); let n = 0;
+for (const k of ks) { const l = p.locator(`[data-k="${k}"]`); const bx = await l.boundingBox(); const clip = { x: bx.x - 8, y: bx.y - 8, width: bx.width + 16, height: bx.height + 16 };
+ for (const s of ["hover", "press"]) { await p.mouse.move(bx.x + bx.width * .25, bx.y + bx.height / 2); if (s === "press") await p.mouse.down(); await p.waitForTimeout(400); await p.screenshot({ clip, path: `${file}-${n}-${s}.png` }); }
+ console.log(k, JSON.stringify(bx), await l.evaluate((e) => [e, ...e.children].slice(0, 3).map((x) => { const s = getComputedStyle(x, "::before"), t = getComputedStyle(x); return [x.className.slice?.(0, 60), x.getAttribute("role"), t.position, t.isolation, s.content, s.position, s.width, s.height, s.top, s.left, s.backgroundColor, s.zIndex, s.translate, x.hasAttribute("data-press")].join(" ; "); }).join("\n   "))); await p.mouse.move(2, 890); await p.mouse.up(); n++; }
+} finally { await b.close(); S.close(); }

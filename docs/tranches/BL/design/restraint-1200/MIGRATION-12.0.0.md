@@ -1,9 +1,33 @@
 ### The press, the hover and the light
 
-- **A control answers a press in tone, at one size.** Its fill or its words step past the hover,
-  by pointer, finger or key, and nothing shrinks. While a part of glass's is pressed it carries
-  `data-press`, for at least 120 ms so a tap is seen. A rule of your own reads that, and lists
-  what it changes in its `transition` so the press eases in:
+- **A control answers a press in tone, at one size.** By pointer, finger or key, a thin layer in
+  the colour of its words fades in over its fill and under those words, and nothing shrinks. The
+  layer is glass's own, so a Button, a Select or a Chip you have painted yourself still answers:
+  your `background`, the shorthand too, leaves the press where it is, and there is nothing to
+  write. While a part is pressed it carries `data-press`, for at least 120 ms so a tap is seen.
+
+- **That layer is the part's `::before`.** If you draw something there, on a Button, a Select's
+  button, a Toggle, a Chip, a row, an Accordion's header or the DarkModeToggle, glass's place,
+  size and clear opacity now reach it, and it can vanish. Move it to `::after`, with `order: -1`
+  where it stood before the words, or start its rule clean and give the press yourself:
+
+  ```diff
+  - .mine::before { content: "↑"; }
+  + .mine::after { content: "↑"; order: -1; }
+  ```
+
+  ```css
+  .mine::before { all: unset; content: "↑"; }
+  .mine:active { background-color: color-mix(in oklab, currentColor 12%, transparent); }
+  ```
+
+  A Chip that is `selectable` draws its light in `::after`, so begin that rule from `all: unset`
+  as well. For no press on one control, write `.mine::before { content: none; }`. Each of these
+  parts is now a positioned box and a stacking context of its own, a quiet Button included: a
+  child you place absolutely stands in it.
+
+- **A control of your own that wore `tap-squish` gives its own answer.** List what it changes in
+  its `transition`, so the press eases in:
 
   ```diff
   - <button class="mine tap-squish">
@@ -147,6 +171,10 @@
   - .panel > .body { flex: 1; min-height: 0; }
   + .body { max-height: calc(35dvh - 2rem); }
   ```
+
+- **Give a fold its padding by `class`, never by `style`.** `style` lands on the region, whose
+  height goes to 0, and padding there can't close: with 12px all round the fold opens at 24px in
+  its first frame and ends with a cut of as much.
 
 - **The region runs a transition, not an animation.** Code that waited for its `animationend`
   waits for `transitionend`, and reads `event.target === event.currentTarget`. The keyframes

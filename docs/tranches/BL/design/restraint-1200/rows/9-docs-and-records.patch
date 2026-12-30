@@ -11,7 +11,7 @@ index a3d0817..ff56fdc 100644
  utility shadow-cartoon-hover
  utility shadow-elevated
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index b0f0954..ee28502 100644
+index b0f0954..30aca79 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -44,8 +44,7 @@ write in its place, and there are no aliases.
@@ -24,16 +24,20 @@ index b0f0954..ee28502 100644
  - **The Configurator's stage gives way to its controls.** In one column the controls keep three
    control rows, or 40% of a short Configurator, and scroll in it. The stage takes the rest. In a
    short Configurator the stage used to hold 288 px and push the controls out of it.
-@@ -55,6 +54,48 @@ write in its place, and there are no aliases.
+@@ -55,6 +54,52 @@ write in its place, and there are no aliases.
    about 0.45 s where it took 0.51, and still does not overshoot.
  - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
  
 +### The press, the hover and the light
 +
 +- **A press is tone.** A Button, a menu's row, a Checkbox, a tab, a Chip, a table's header, a
-+  Timeline's mark and every other control outside the dock step their fill or their words past the
-+  hover, and keep their size. A key's press shows as a finger's does, and a tap shows for at
-+  least 120 ms. Under Reduce Motion the press looks the same.
++  Timeline's mark and every other control outside the dock step past the hover, and keep their
++  size. On most of them the step is a layer in the colour of the words, over the fill and under
++  the words, so it shows on a control whose background a site has set as well. A key's press
++  shows as a finger's does, and a tap shows for at least 120 ms. Under Reduce Motion the press
++  looks the same.
++- **A press lets go in WebKit when it turns into a drag.** A control whose words were part of a
++  selection stayed pressed until the next press, since WebKit sends no release for a drag.
 +- **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
 +  Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
 +  A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
@@ -46,7 +50,7 @@ index b0f0954..ee28502 100644
 +  package, with `tap-squish`, `scale-on-hover`, `.glass-specular-track`, `--scale-hover`,
 +  `--scale-press`, `--scale-press-sm` and every `--glass-specular-*`. `--scale-press-dock` is
 +  still declared, at 0.96, for the dock's seats.
-+- **A selected Chip's light dims under a pointer and goes out under a press**, and it comes in over
++- **A selected Chip's light dims under a pointer**, the press lies over it, and it comes in over
 +  200 ms as the Chip is chosen, with no wait. It took longer, after 60 ms.
 +- **`press` is no longer a spring preset.** `springPreset("press")` throws; the curve
 +  `--spring-press` stays in the stylesheet.
@@ -74,7 +78,7 @@ index b0f0954..ee28502 100644
  
  - **`HandMark`** and `./handmark`, with its pen and the `--hm-ink` and `--hm-band` tokens.
 diff --git a/DESIGN.md b/DESIGN.md
-index 8cb8f12..73506ba 100644
+index 8cb8f12..3194efc 100644
 --- a/DESIGN.md
 +++ b/DESIGN.md
 @@ -79,7 +79,7 @@ The keyframes.js `useSpringOrchestrator` composable (§Composables) accepts both
@@ -94,7 +98,7 @@ index 8cb8f12..73506ba 100644
 +### §L3 — The press is tone
  
 -Every interactive primitive squishes on press. Tap-squish is `transform: scale()`, not opacity, not bg-tint — opacity flips and bg-tints are interactive-rest indicators, not press feedback. No primitive may ship a press-feedback that is NOT squish-press. A held slider is outside this rule: it shows its press in its ink, never in its shape, so its fill's end stays at the thumb (the slider keep-dock-open contract below).
-+Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and deepens the hover's wash; the control keeps its shape. Nothing outside the dock shrinks, lifts, grows or takes a moving highlight.
++Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. Nothing outside the dock shrinks, lifts, grows or takes a moving highlight.
  
 -**Canonical rung — 0.96.** The single canonical press-scale is `0.96` (the iOS `.regular` control rung). Consumers reach for `--scale-press` and get the canonical squish. The substrate ships two adjacent rungs for outlier cases, but the default — and the rung every primitive should pick unless it has a documented reason — is `0.96`:
 +- **It answers at once.** The mark lands on `pointerdown`, or on Enter and Space, and leaves when the pointer lifts, goes or is cancelled.
@@ -299,7 +303,7 @@ index 8cb8f12..73506ba 100644
  Acceptance bar for adding a new heavy-peer subpath: (a) the peer's
  transitive footprint is ≥ ~30 KB gz in the consumer's entry chunk, AND
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 8fba4e2..e1e784a 100644
+index 8fba4e2..c1bf922 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
 @@ -374,15 +374,14 @@ name.
@@ -322,16 +326,40 @@ index 8fba4e2..e1e784a 100644
    ```
  
  - **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
-@@ -428,6 +427,186 @@ name.
+@@ -428,6 +427,214 @@ name.
    name, where it was `{ response, zeta }`. The default is `world`: still no overshoot, and a
    warp lands in about 0.45 s where it took 0.51.
  
 +### The press, the hover and the light
 +
-+- **A control answers a press in tone, at one size.** Its fill or its words step past the hover,
-+  by pointer, finger or key, and nothing shrinks. While a part of glass's is pressed it carries
-+  `data-press`, for at least 120 ms so a tap is seen. A rule of your own reads that, and lists
-+  what it changes in its `transition` so the press eases in:
++- **A control answers a press in tone, at one size.** By pointer, finger or key, a thin layer in
++  the colour of its words fades in over its fill and under those words, and nothing shrinks. The
++  layer is glass's own, so a Button, a Select or a Chip you have painted yourself still answers:
++  your `background`, the shorthand too, leaves the press where it is, and there is nothing to
++  write. While a part is pressed it carries `data-press`, for at least 120 ms so a tap is seen.
++
++- **That layer is the part's `::before`.** If you draw something there, on a Button, a Select's
++  button, a Toggle, a Chip, a row, an Accordion's header or the DarkModeToggle, glass's place,
++  size and clear opacity now reach it, and it can vanish. Move it to `::after`, with `order: -1`
++  where it stood before the words, or start its rule clean and give the press yourself:
++
++  ```diff
++  - .mine::before { content: "↑"; }
++  + .mine::after { content: "↑"; order: -1; }
++  ```
++
++  ```css
++  .mine::before { all: unset; content: "↑"; }
++  .mine:active { background-color: color-mix(in oklab, currentColor 12%, transparent); }
++  ```
++
++  A Chip that is `selectable` draws its light in `::after`, so begin that rule from `all: unset`
++  as well. For no press on one control, write `.mine::before { content: none; }`. Each of these
++  parts is now a positioned box and a stacking context of its own, a quiet Button included: a
++  child you place absolutely stands in it.
++
++- **A control of your own that wore `tap-squish` gives its own answer.** List what it changes in
++  its `transition`, so the press eases in:
 +
 +  ```diff
 +  - <button class="mine tap-squish">
@@ -476,6 +504,10 @@ index 8fba4e2..e1e784a 100644
 +  + .body { max-height: calc(35dvh - 2rem); }
 +  ```
 +
++- **Give a fold its padding by `class`, never by `style`.** `style` lands on the region, whose
++  height goes to 0, and padding there can't close: with 12px all round the fold opens at 24px in
++  its first frame and ends with a cut of as much.
++
 +- **The region runs a transition, not an animation.** Code that waited for its `animationend`
 +  waits for `transitionend`, and reads `event.target === event.currentTarget`. The keyframes
 +  `disclosure-open` and `disclosure-close` are gone.
@@ -509,7 +541,7 @@ index 8fba4e2..e1e784a 100644
  ### Fields and editors
  
  - **`Slider`'s `loupe` is removed.** Delete the prop. A held slider shows its expanded view, and
-@@ -805,6 +984,7 @@ above say more.
+@@ -805,6 +1012,7 @@ above say more.
  | `--radius-panel` | `--radius-surface` |
  | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
  | `--z-index-fullscreen` | 150, or `var(--z-modal)` |

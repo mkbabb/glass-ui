@@ -954,10 +954,10 @@ index cc23c18..0000000
 -    });
 -});
 diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
-index 4b551a0..a6c131c 100644
+index 4b551a0..70750bc 100644
 --- a/tests/components/button/Button.test.ts
 +++ b/tests/components/button/Button.test.ts
-@@ -61,28 +61,19 @@ describe("Button — the command contract", () => {
+@@ -61,28 +61,18 @@ describe("Button — the command contract", () => {
          expect(button.attributes("aria-label")).toBe("Delete item");
      });
  
@@ -988,16 +988,15 @@ index 4b551a0..a6c131c 100644
 +        expect(button.attributes("data-press")).toBe("");
 +        expect(button.attributes("style")).toBeUndefined();
 +        wrapper.unmount();
-+        for (const arm of ["primary", "quiet", "text"]) {
-+            expect(live(STYLES).replace(/\s+/g, " ")).toMatch(
-+                new RegExp(`data-emphasis="${arm}"[^{]*:is\\(:active, \\[data-press\\]\\)[^{]*\\{[^}]*background`),
-+            );
++        // Each arm says how far the press layer steps (utilities/base.css).
++        for (const arm of [".button", '.button\\[data-emphasis="quiet"\\]', '.button\\[data-emphasis="text"\\]']) {
++            expect(live(STYLES)).toMatch(new RegExp(`${arm} \\{[^}]*--_press: `));
          }
 +        expect(live(STYLES)).not.toMatch(/(?:^|[\s{;])(?:scale|transform)\s*:/);
      });
  
      it("normalizes native disabled Booleanish values", async () => {
-@@ -150,7 +141,6 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+@@ -150,7 +140,6 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
                  slots: { default: "Save" },
              }).classes();
              expect(classes).toContain("glass-capsule");
@@ -1005,7 +1004,7 @@ index 4b551a0..a6c131c 100644
              for (const rung of [
                  "glass-wash",
                  "glass-quiet",
-@@ -299,8 +289,7 @@ describe("Button §5 STATE — three states that differ", () => {
+@@ -299,8 +288,7 @@ describe("Button §5 STATE — three states that differ", () => {
      it("the surface cross-fade survives reduced motion", () => {
          // HEAD zeroed the WHOLE list under PRM on a component that declared no
          // transition of its own, so the rule existed only to clobber the composed
@@ -1015,7 +1014,7 @@ index 4b551a0..a6c131c 100644
          // eases the in-flight mark's slot (the next case).
          const css = live(STYLES);
          const prm = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)/g)].map((m) => {
-@@ -312,13 +301,10 @@ describe("Button §5 STATE — three states that differ", () => {
+@@ -312,13 +300,10 @@ describe("Button §5 STATE — three states that differ", () => {
              }
              return css.slice(open);
          });
@@ -1537,6 +1536,24 @@ index 76d8ce0..5db08d1 100644
          ]) {
              expect(stripComments(src(rel))).not.toMatch(/\.glass-material\b/);
          }
+diff --git a/tests/composables/motion/engage-marks.test.ts b/tests/composables/motion/engage-marks.test.ts
+index e737df1..feb45f7 100644
+--- a/tests/composables/motion/engage-marks.test.ts
++++ b/tests/composables/motion/engage-marks.test.ts
+@@ -49,6 +49,13 @@ describe("the press mark", () => {
+         expect(marked()).toEqual([]);
+     });
+ 
++    it("lifts when a native drag takes the pointer, which sends no release", () => {
++        point("pointerdown", el("act"));
++        point("dragstart", el("act"));
++        vi.advanceTimersByTime(130);
++        expect(marked()).toEqual([]);
++    });
++
+     it("marks nothing for a disabled or a static part, a second pointer or another button", () => {
+         point("pointerdown", el("off"));
+         point("pointerdown", el("still"));
 diff --git a/tests/composables/motion/playSpring.test.ts b/tests/composables/motion/playSpring.test.ts
 index 8782f85..564403b 100644
 --- a/tests/composables/motion/playSpring.test.ts
@@ -1739,7 +1756,7 @@ index f73c051..3edeceb 100644
      });
  
 diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
-index 991beed..68cb397 100644
+index 991beed..b1365f7 100644
 --- a/tests/styles/engage-ladder.test.ts
 +++ b/tests/styles/engage-ladder.test.ts
 @@ -310,26 +310,14 @@ describe("G-ENGAGE-RUNG · ladder arm — §4's checkable seven, given a subject
@@ -1827,14 +1844,14 @@ index 991beed..68cb397 100644
 -        // The slice is BRACE-MATCHED, not run to EOF, and the assertion is one that can
 -        // actually fire: `not.toContain("background-color: none")` names a string that
 -        // is not valid CSS and appears nowhere, so it holds for every possible file.
-+    it("the shared press is a fill, the same in either motion setting", () => {
++    it("the shared press is a layer that fades, the same in either motion setting", () => {
          const base = decomment(BASE);
 -        const prm = braceBlock(base, base.indexOf("@media (prefers-reduced-motion: reduce)"));
 -        const touched = [...prm.matchAll(/(?:^|[{;])\s*([a-z][a-z-]*)\s*:/g)].map((m) => m[1]);
 -        expect(touched.length).toBeGreaterThan(0);
 -        for (const property of touched) expect(property).toBe("scale");
-+        const press = braceBlock(base, base.indexOf(".interactive-item:is(:active, [data-press]) {"));
-+        expect(press).toContain("background-color: var(--accent);");
++        const press = braceBlock(base, base.indexOf("&:where(:active, [data-press])"));
++        expect(press).toContain("opacity: 1;");
 +        expect(base).not.toMatch(/(?:^|[\s{;])scale\s*:/);
      });
  
@@ -1890,12 +1907,85 @@ index 0da2a7c..48a1c4e 100644
 -        expect(enter).not.toMatch(/gl-(cel-slam|cast-lag)[^;]*--spring-/);
 -    });
  });
+diff --git a/tests/styles/press-layer.browser.test.ts b/tests/styles/press-layer.browser.test.ts
+new file mode 100644
+index 0000000..44efb00
+--- /dev/null
++++ b/tests/styles/press-layer.browser.test.ts
+@@ -0,0 +1,67 @@
++// The layer a press lays over a control's fill, on a ground the site paints by the `background`
++// shorthand: under the words, on the control's whole border box and no more, eased, and drawn
++// for every part that takes a press.
++//
++// `GLASS_BROWSER=webkit` runs it in Playwright's WebKit.
++
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { chromium, webkit, type Browser } from "playwright";
++import { afterAll, beforeAll, expect, it } from "vitest";
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const read = (f: string) => readFileSync(join(process.cwd(), "src", f), "utf8").replace(/@import[^;]*;/g, "");
++const PARTS = [
++    'class="button" data-emphasis="secondary"', 'class="button" data-emphasis="quiet"', 'class="button" data-emphasis="text"',
++    'class="control-surface"', 'class="interactive-item"', 'class="glass-menu-row"', 'class="glass-chip--interactive"',
++    'class="glass-chip__remove"', 'class="glass-corner-affordance"', 'class="select-scroll-button"', 'class="disclosure-group-trigger"',
++    'class="dark-mode-toggle-button"', 'class="toast-action"', 'class="card" role="option"', 'class="configurator-layer-trigger"',
++    'class="configurator-preset-chip"', 'data-slot="configurator-reset"', 'class="data-table-sort"',
++];
++const SITE = "button { background: rgb(200, 210, 220) !important; color: rgb(10, 20, 30); border: 3px solid red; border-radius: 9px }";
++const page = `<!doctype html><style>:root { --engage-control-engage-release: 180ms; --ease-standard: ease; --fill-hover: 0.05; --fill-selected: 0.12 } * { box-sizing: border-box } ${SITE}</style>
++    <style>${read("styles/utilities/base.css")}</style><style>${read("components/button/styles.css")}</style>
++    ${PARTS.map((part) => `<button ${part}>x</button>`).join("")}`;
++let browser: Browser;
++
++beforeAll(async () => {
++    browser = await engine.launch();
++}, 60_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++it.each(["no-preference", "reduce"] as const)("a press shows on a site's own ground (%s)", async (reducedMotion) => {
++    const context = await browser.newContext({ reducedMotion });
++    try {
++        const tab = await context.newPage();
++        await tab.setContent(page);
++        const layers = () =>
++            tab.locator("button").evaluateAll((all) =>
++                all.map((control) => {
++                    const layer = getComputedStyle(control, "::before");
++                    const alpha = /[/,]\s*([\d.]+)\)$/.exec(layer.backgroundColor)?.[1];
++                    return {
++                        shown: layer.opacity === "1",
++                        tint: Number(alpha) > 0.04 && Number(alpha) < 0.2,
++                        under: layer.zIndex,
++                        wide: Math.round(parseFloat(layer.width) + 2 * parseFloat(layer.borderLeftWidth)) === Math.round(control.getBoundingClientRect().width),
++                        corner: layer.borderTopLeftRadius === getComputedStyle(control).borderTopLeftRadius,
++                        transition: layer.transitionProperty,
++                        scale: getComputedStyle(control).scale,
++                    };
++                }),
++            );
++        const layer = { tint: true, under: "-1", wide: true, corner: true, transition: "opacity", scale: "none" };
++        expect(await layers()).toEqual(PARTS.map(() => ({ shown: false, ...layer })));
++        await tab.locator("button").evaluateAll((all) => all.forEach((control) => control.setAttribute("data-press", "")));
++        await tab.waitForTimeout(260);
++        expect(await layers()).toEqual(PARTS.map(() => ({ shown: true, ...layer })));
++        await tab.locator("button").evaluateAll((all) => all.forEach((control) => ((control as HTMLButtonElement).disabled = true)));
++        await tab.waitForTimeout(260);
++        expect((await layers()).some((control) => control.shown)).toBe(false);
++    } finally {
++        await context.close();
++    }
++});
 diff --git a/tests/styles/restraint.test.ts b/tests/styles/restraint.test.ts
 new file mode 100644
-index 0000000..bb83751
+index 0000000..78ac8c7
 --- /dev/null
 +++ b/tests/styles/restraint.test.ts
-@@ -0,0 +1,136 @@
+@@ -0,0 +1,145 @@
 +import { execFileSync } from "node:child_process";
 +import { readFileSync } from "node:fs";
 +import { describe, expect, it } from "vitest";
@@ -2010,11 +2100,20 @@ index 0000000..bb83751
 +    it("deepens a Toast's close under a press, and leaves a text field at its hover", () => {
 +        const corner = strip(readFileSync("src/styles/glass/dissolve.css", "utf8"));
 +        expect(corner).toMatch(
-+            /\.glass-corner-affordance:is\(:active, \[data-press\]\)\s*\{\s*background-color: color-mix/,
++            /\.glass-corner-affordance \{[^}]*--_press: \d+%/,
 +        );
 +        const control = strip(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
 +        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-press\]\)[^{]*/m)![0];
 +        expect(pressed).toContain(":has(> input)");
++    });
++
++    it("draws a press in one layer that no fill of a site's covers", () => {
++        const base = strip(readFileSync("src/styles/utilities/base.css", "utf8"));
++        const [, parts] = base.match(/:where\(([^{}]*)\)\s*\{\s*--_press:/)!;
++        for (const part of [".button", ".control-surface", ".glass-menu-row", ".glass-chip--interactive", ".glass-chip__remove", ".glass-corner-affordance", ".select-scroll-button", ".toast-action"])
++            expect(parts).toContain(part);
++        expect(base).toMatch(/&::before\s*\{[^}]*z-index: -1;[^}]*background-color: color-mix\(in oklab, var\(--_press-ink, currentColor\)[^}]*opacity: 0;/);
++        expect(base).toMatch(/&:where\(:active, \[data-press\]\)[^{]*::before\s*\{\s*opacity: 1;/);
 +    });
 +
 +    it("hangs a Chip's hover and press on the recipe's class, which a site's own control wears", () => {

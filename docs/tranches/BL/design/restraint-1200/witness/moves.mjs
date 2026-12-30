@@ -1,0 +1,5 @@
+// moves.mjs <build before> <build after> [engine]: how far a press takes the ground of each control glass paints itself, from the readings of masks.mjs. Red past 2 of 255 on a Button.
+import fs from "node:fs"; import path from "node:path"; const [a, b, e = "chromium"] = process.argv.slice(2), HERE = path.dirname(new URL(import.meta.url).pathname), J = (l) => JSON.parse(fs.readFileSync(path.join(HERE, `../readings/moves-${l}-${e}-page.json`))).filter((r) => r.part !== "sites");
+const A = J(a), B = J(b); let red = 0; for (const r of B) { const o = A.find((x) => x.theme === r.theme && x.part === r.part && x.k === r.k); if (!o) continue; const d = r.press.map((v, i) => v - o.press[i]), h = r.hover.map((v, i) => v - o.hover[i]), m = Math.max(...d.map(Math.abs)); const btn = /primary|secondary|quiet|text/.test(r.k);
+  if (btn && m > 2) red++; if (process.env.ALL || m > 2) console.log(`${btn && m > 2 ? "RED " : "    "}${r.theme} ${r.part} ${r.k}: pressed ${o.press} -> ${r.press} (${d}), hovered ${h}, moved ${o.moved} -> ${r.moved}`); }
+console.log(red ? `RED ${red}` : "GREEN"); process.exit(red ? 1 : 0);

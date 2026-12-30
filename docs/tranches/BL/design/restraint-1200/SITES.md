@@ -8,7 +8,7 @@ One a site, for the press, the hover, the light, the entrances and the folds in 
 
 Hi,
 
-In glass 12.0.0 a press is a deeper tint and nothing shrinks. I read `u/o95-r13-latch-atlas` at f2b9cc20, which has `u/r13-k3-atlas` in it.
+In glass 12.0.0 a press is a deeper tint and nothing shrinks. Glass draws it in a layer of its own over whatever ground a part has, so your drawer's presets, the palette's rows and the verbs on a reading answer a finger with nothing for you to write. I read `u/o95-r13-latch-atlas` at 7020b750, which has `u/r13-k3-atlas` in it.
 
 Start here, because it stops the page from loading. `press` is no longer one of glass's spring presets, so `springPreset("press")` throws, and two files call it as they load: `src/motion/motion-director.ts` (304) and `src/motion/variant-registers.ts` (62). `--spring-press` and its clocks stay in the stylesheet, so all you need is the pair in your own code. In `src/motion/springClock.ts`, under the imports:
 
@@ -37,7 +37,7 @@ Then `tap-squish`, which no longer exists. Your rows already wear a fill of thei
 - `src/platform/chrome/dock/components/DockSearch.vue` (252)
 - `src/platform/provenance/ProvenanceBar.vue` (175), (189) and (228)
 
-They'd then show nothing of their own under a finger, so give each an `:active` fill one step past its hover. The dial, the handle and the three provenance links need it most, since the dock's rows at least sit on a plate.
+Those are your own elements, so they'd then show nothing under a finger. Give each an `:active` fill one step past its hover. The dial, the handle and the three provenance links need it most, since the dock's rows at least sit on a plate.
 
 `src/platform/chrome/dock/components/DockCrest.vue` (83) also wears `glass-specular-track`. The light that followed the pointer is gone, so the class can go too.
 
@@ -54,9 +54,12 @@ Mike
 
 Hi,
 
-Two small ones. I read `u/school-grades-sci` at 3795c0459 and `u/school-grades-p3` at 6b6a2fb96, and the lines are the same in both.
+Three edits, and one of them you'd see at once. I read `u/school-grades-sci` at 69fd8cf1b and `u/school-grades-p3` at 8c4c10c1d, and the lines are the same in both.
 
-- `dashboards/school-grades/styles/grades-controls.css` (408) and (409): delete `--glass-specular-intensity-active: 0;` and the comment over it. Nothing follows the pointer across a layer any more, so there's nothing to hold at zero.
+A press no longer shrinks a button. Glass draws it as a thin layer in the colour of the words, over whatever ground the button has. So your quiet buttons, the seats, the select's buttons, the place chips, EddieDiff's doors and the herbarium's mounts all deepen under a finger, on your own colours, and there's nothing to write for them.
+
+- **The check on a chosen chip needs to move.** That layer is the chip's `::before`, which is where `dashboards/school-grades/styles/grades-controls.css` (114) draws the check, so as it stands the check would be lost. Draw it in `::after`: delete the rule at (111) to (113), and in the one at (114) and its chosen half at (135) write `::after` for `::before`. At the head of the first, add `all: unset;` and `order: -1;`, which clear glass's own light out of that layer and keep the check before the words. (Both selectors also want `[data-selectable]` for `[data-mode="selectable"]`, as I wrote about the chips.)
+- The same file, (413) and (414): delete `--glass-specular-intensity-active: 0;` and the comment over it. Nothing follows the pointer across a layer any more, so there's nothing to hold at zero.
 - `dashboards/home/dashboard/RouteReference.vue` (51) and (52): `force-mount` now closes properly, resting at no height and out of the Tab order. The `v-show="open"` inside it can go, and once it has, the sources close with a motion where today the words vanish at once. It works if you leave it, just less well.
 
 The folds in `BeadAwardMap.vue` (464), `UpdateFrontMatter.vue` (118) and `ToolBody.vue` (512) carry on as they are. The grid and gap of `.svf-tool__filesbody` (745) sit on a box inside the region now, and your scoped rule follows the class there.
@@ -80,6 +83,8 @@ There's a second one in the same file, and it's silent. The swatches' region has
 
 As for the folds, a class you give a `CollapsibleContent` now lands on a box inside the region. Your scoped rules follow it there, but a rule that sized or placed the region needs a hand.
 
+The colour space title is a select, and a press now lays a light tint over any select, on whatever ground you've given it. Your own rule for that title is ink and never a surface, so in `demo/shared/ui/ColorSpaceSelector.vue`, beside `.space-trigger` (316), add `.space-trigger::before { content: none; }`.
+
 `demo/picker/debug/PointerDebugOverlay.vue`: the cap belongs on the body now. Without this the list stops scrolling and the buttons under it are cut off. In `.debug-body` (185), `max-height: calc(35dvh - 2rem);` takes the place of `flex: 1;` and `min-height: 0;` at (188) and (189). Then `max-height: 35dvh;` can leave `.debug-overlay` (166), and with it the `max-height: none;` in `.debug-collapsed` (196). The panel stands at the height it had, give or take the odd pixel of the header, and it opens with a motion where it used to appear in one frame.
 
 `demo/workbenches/gradient/GradientVisualizer/GradientEasingEditor.vue` (302): the padding in `.easing-row-body` hasn't applied since 10.0.0, because glass's box didn't carry your scope. It does again, so an open row gets the `--easing-inset` you wrote, in place of glass's 4px at the sides and 16px below. Have a look, and delete the rule if you've grown used to the other.
@@ -95,7 +100,7 @@ Mike
 
 Hi,
 
-You wrote in `EasingField.vue` that the pencil would go back to a real `<Button>` once glass stopped squashing it. It has. Button's press is a tint now, with no change of size in either direction.
+You wrote in `EasingField.vue` that the pencil would go back to a real `<Button>` once glass stopped squashing it. It has. A press is a tint now, with no change of size in either direction. Glass lays it over the button's ground and under its glyph, in the glyph's own colour, so Reverse deepens under a finger over the wash you paint for its hover (`demo/styles/playback-idiom.css` (63)), and over its solid plate when it's on. Spring's presets and the easing tiles, which clear glass's plate, answer as well. I pressed each under your own rules, in both themes.
 
 On master (fae4b7c4), and `kf662` alike, in `demo/components/instrument/pane/channel-controls/EasingField.vue`:
 
@@ -115,7 +120,9 @@ Mike
 
 Hi,
 
-Nothing to change for the press or the entrances. You never used the pieces that left, and `--enter-overlay-slide`, which your sidebar reads at `web/src/components/visualization/VisualizationView.vue` (1373), is still there.
+Nothing to change for the press or the entrances. A press no longer shrinks a button: glass lays a thin tint in the colour of the words over whatever ground the button has. Several of yours clear that ground under the pointer, and they still answer: the like (`GalleryCard.vue` (414)), the search's clear (`PaperSearchInput.vue` (165)), the filters' button and the rows of the contents (`PaperTocTree.vue` (240)). I pressed each under your own rules, in light and dark. In the contents the tint is the link's and not the row's, so the chevron's end of the row stays as it is.
+
+You never used the pieces that left, and `--enter-overlay-slide`, which your sidebar reads at `web/src/components/visualization/VisualizationView.vue` (1373), is still there.
 
 The Configurator's sections and your folds share one engine now. In `ContourSettings.vue` (403) `.advanced-content` lands on a box inside the region, where its `overflow: hidden` still applies and does no harm. Glass clips already, so you could delete it along with the comment about keyframes that aren't there. A closed section still has both `inert` and `aria-hidden`, which `visualization-crud.spec.ts` (620) counts on. `f-w14u-eq.spec.ts` (173) skips the box that clips inside `.configurator-layer-region`, and that box is still there, still the region's child.
 
@@ -143,13 +150,15 @@ Mike
 
 Hi,
 
-This release does what your plate press and page seats were asking of glass, so you mostly get to delete. I read `site-r-w6` at 6f267ab9.
+This release does what your plate press and page seats were asking of glass, so you mostly get to delete. I read `site-r-w6` at 97930873.
 
 `dashboard/src/report/styles/plate.css`:
 
 - (43) and (44), `--scale-press: 1;` and `--scale-press-sm: 1;`, go.
 - The rule from (57) to (59), `scale: none !important;`, and the comment over it from (52) go. Button no longer writes a scale, inline or otherwise.
-- Keep `--fill-hover: 0` and `--fill-selected: 0` if your kit's plate is to stay the only fill. A press is a fill in glass now, and those two hold it off as they did.
+- Keep `--fill-hover: 0` and `--fill-selected: 0` if your kit's plate is to stay the only fill. A press is a tint in glass now, and those two hold it at nothing as well.
+
+`dashboard/src/report/page/ListView.vue` (299): the arrow over the later days. Glass draws a press in a button's `::before` now, so an arrow drawn there would leave its place and vanish. Make it `.r-ls__later::after { content: "↑"; order: -1; }`, and it stands where it does today.
 
 `dashboard/src/report/styles/page-seats.css` (11) to (15): the three `--glass-specular-intensity-*` lines and their comment go.
 
@@ -166,7 +175,7 @@ Mike
 
 Hi,
 
-I read `apx/union-w12` at f77f4ddb6 and master at 53ebcc226. Where they differ I give each one's lines.
+I read `apx/union-w12` at 6b1a2f631 and master at acf7a5225. Where they differ I give each one's lines.
 
 **This stops your build, so start here.** `frontend/src/core/sheet.css` (28) imports `glass-specular-track.css`, and the file is no longer in the package. Delete the line. The `@source` line for `useLiquidPress`, (138) on the branch and (136) on master, goes too. The hashed names on all of those lines change with the release.
 
@@ -175,12 +184,12 @@ I read `apx/union-w12` at f77f4ddb6 and master at 53ebcc226. Where they differ I
 - `press.ts` (23)
 - `frontend/src/tiles/css/pages.css` (96) and (106)
 - `frontend/src/tiles/css/pages_day.css` (172) and (192)
-- `frontend/src/tiles/css/pages_wide.css` (306)
+- `frontend/src/tiles/css/pages_wide.css` (309)
 - `tests/frontend/unit/pages/real_forms.test.ts` (226)
 
 **Your folding floors need new selectors.** The class you give a `CollapsibleContent` now sits on a box inside the region, and `data-state` stays on the region, so `.hp-floor-body[data-state="closed"]` matches nothing. Without the change a folded floor's cards are still drawn, unseen.
 
-On the branch, `frontend/src/tiles/css/pages_home.css` (93 to 96) becomes:
+On the branch, `frontend/src/tiles/css/pages_home.css` (102 to 105) becomes:
 
 ```css
 .hp-floor > [data-state="closed"]:not([data-armed]) > .hp-floor-body {
@@ -204,13 +213,31 @@ Keep that one if the columns should still be dealt at once. The branch has no su
 
 **On master, an open floor in the old sheets keeps its clip.** `frontend/src/tiles/css/head.css` (141) should read `.floor-part > [data-slot="collapsible-content"][data-state="open"][data-still]`, and `tests/frontend/e2e/witness/r14/u2_reads.ts` (234) should look for the same slot. The branch has dropped both.
 
-**The tiles, on master.** `frontend/src/tiles/chip.ts` (34) puts `tap-squish` on a tile built from `chipVariants`. Take it off and write nothing in its place: `glass-chip--interactive`, which the recipe already gives your tile, deepens it under a finger, on and off. At (35), `"data-mode": "selectable"` becomes `"data-selectable": ""`, or a lit tile loses its band. A lit lamp needs a line of its own, because its disc paints the lamp's colour over glass's plate and hides the press. In `frontend/src/tiles/css/bubble.css`, after (83):
+**The tiles, on master.** `frontend/src/tiles/chip.ts` (34) puts `tap-squish` on a tile built from `chipVariants`. Take it off. At (35), `"data-mode": "selectable"` becomes `"data-selectable": ""`, or a lit tile loses its band.
+
+Then the disc, and this one shows at once. A press is a layer glass draws in the tile's `::before`, and that's where `frontend/src/tiles/css/bubble.css` (33) draws your disc, so without a change every lamp's colour is gone. Start that rule from nothing of glass's and let the disc give the press itself, in the glyph's own ink:
 
 ```css
-.bubble[data-lamp][data-state="on"]:active {
-    --bubble-fill: color-mix(in oklab, var(--tone), black 14%);
+.bubble::before {
+    all: unset;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--bubble-fill);
+    box-shadow: inset 0 0 0 4rem transparent;
+    pointer-events: none;
+    transition:
+        background-color var(--l-motion-state) var(--ease-out),
+        box-shadow var(--l-motion-state) var(--ease-out);
+}
+
+.bubble:active::before {
+    box-shadow: inset 0 0 0 4rem color-mix(in oklab, currentColor 14%, transparent);
 }
 ```
+
+`all: unset` also takes away the `z-index` glass gives that layer; yours at (85) comes after it and stands.
 
 Please try it on the phone, where a tap is short: glass's own parts hold their press for at least 120 ms, and a tile you render yourselves only has `:active`. The branch has deleted `chip.ts`, so none of this paragraph applies there.
 
@@ -232,11 +259,17 @@ Mike
 
 Hi,
 
-One line to refresh, on `refine` (ee04388). `src/parts/tokens.css` (92) carries your copy of glass's `glass-reveal-out`, taken from its `animations.css`. The keyframe is shorter now, with no blur and no stretch, so copy it again from the 12.0.0 file. Your old copy won't break: its fallbacks keep it playing with a 6% stretch and a blur that glass itself has stopped doing. The two beside it are unchanged.
+Two edits, on `refine` (ee04388).
+
+The first shows: the star and the crescent on the admin's theme button. Glass draws a press in a control's `::before` now, and `admin/App.vue` (208) draws the star there, so by day it would vanish. Put `all: unset;` at the head of that rule, before `content`, and give the press yourself under the hover's at (194): `.theme:active { background: oklch(from var(--ink) l c h / 0.12); }`.
+
+The second is a refresh. `src/parts/tokens.css` (92) carries your copy of glass's `glass-reveal-out`, taken from its `animations.css`. The keyframe is shorter now, with no blur and no stretch, so copy it again from the 12.0.0 file. Your old copy won't break: its fallbacks keep it playing with a 6% stretch and a blur that glass itself has stopped doing. The two beside it are unchanged.
 
 In the admin, `.drafts-body` (`DraftsCard.vue` (155)) and `.fold-body` (`MessageCard.vue` (345)) work as they are, and so does `.disclosure-content` in `admin/style.css` (242).
 
-Nothing here touches the replies form.
+A button no longer shrinks under a finger. Glass lays a tint in the colour of its words over whatever ground it has, so Directions (`src/parts/Details.vue` (235)), the faces switch and the answers on the replies form all deepen on your own colours. Send reply (`src/parts/RsvpForm.vue` (358)) and the round picture seats (`src/parts/pictures.css` (57)) also shrink by a rule of yours, which still works; drop it if one answer is enough. `.reply-send::after` at (348) can go, since glass draws nothing there.
+
+Nothing here touches what the replies form sends.
 
 Thanks,
 Mike
