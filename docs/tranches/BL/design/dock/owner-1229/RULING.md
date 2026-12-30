@@ -76,3 +76,7 @@ A site's session sent these from its own work in WebKit at 390 px. They are its 
 1. **The first frame is where a move goes wrong.** It cost 50 to 71 ms there until the parts were on their layers beforehand and nothing mounted in that frame. Read the first frame of every motion here by itself, in WebKit, and not only the frames after it. Our bound leaves no `will-change` on at rest, so a layer is raised when a hand arrives (a hover, a press going down) and let go when the part has come to rest.
 2. **One position on one spring**, steered alike by finger, wheel, key and press, and caught at any moment, is what cured its jitter. The strip's lens and the dock's mark each hold to that.
 3. **One gesture has one owner from start to end.** What is under the hand moves while it has somewhere to go; otherwise its container does. A dragged lens in a strip that scrolls needs this rule.
+
+## What the parted piece must hold (from the house session, recorded 2026-12-30 11:09)
+
+The part that stands beside the navigation holds up to four controls on that site, at 390 as well as on a desk. One has an icon with a level drawn round it as a ring, and one has a count badge. Ruled: a level ring is part of the icon and not a mark; the chosen seat's soft fill lies behind the whole of it, and glass draws no ring or edge of its own there, so a seat never shows two rings. The badge stays whole in every frame of the parting: the glass's edge never cuts it while it stands still. Gates: four controls in the parted piece at 390 and 1440, one with a badge, open, folded and between.
