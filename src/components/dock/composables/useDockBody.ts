@@ -983,7 +983,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 const g = regions.get("layers");
                 const v = o.vertical();
                 for (const [s, t] of seats) {
-                    if (!painted0.has(s)) continue;
+                    // A seat that holds two faces changing places does not dip: the leaving one is
+                    // held where it painted and the arriving one stands at its rest.
+                    if (!painted0.has(s) || faces.some((f) => f.el !== s && s.contains(f.el))) continue;
                     const x = t.x.d + (g?.x.d ?? 0) - (v ? 0 : scrollQ.d);
                     const y = t.y.d + (g?.y.d ?? 0) - (v ? scrollQ.d : 0);
                     if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) dipping.set(s, { x, y });
