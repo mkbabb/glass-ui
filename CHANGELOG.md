@@ -77,7 +77,7 @@ Select triggers your own CSS styles. Both are described below.
   round a rule of yours that leaves something undrawn while a unit is out:
   `screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)`.
 
-## 11.4.1 — 2026-12-24
+## 11.4.1 — 2026-12-29
 
 A patch on 11.4.0. Nothing is removed or renamed.
 
