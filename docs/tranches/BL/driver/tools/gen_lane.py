@@ -24,7 +24,7 @@ s = s.replace("return { item: 'bl-1131-mix-crash', rounds }", "return { item: '"
 LAW_SUBS = [
     ("expect claude-opus-5-5", "expect claude-opus-5-6, or claude-opus-5-5"),
     ("The guard refuses runs from a kernel zone of 16M, and refuses browser runs when free disk is under 40 GB (it clears above 60 GB).", "The guard refuses every run from a kernel zone of 20M, and refuses browser runs when free disk is under 30 GB (it clears above 40 GB)."),
-    ("the lock is contended, so queue WebKit early and keep each run short", "the lock is contended, so queue WebKit early, as ONE script a seat that runs its groups in turn in holds under 13 minutes; never put the same run in the line twice: read ps for your own waiting runs before you queue, and stop those whose build is out of date"),
+    ("the lock is contended, so queue WebKit early and keep each run short", "the lock is contended, so queue WebKit early, as ONE script a seat that runs its groups in turn in holds under 13 minutes; never put the same run in the line twice: read ps for your own waiting runs before you queue, and stop those whose build is out of date. A suite that must draw in software (SwiftShader) goes through guarded --exclusive swiftshader, a lock shared with the other sessions, in parts of a few minutes"),
 ]
 for old, new in LAW_SUBS:
     assert s.count(old) == 1, old
