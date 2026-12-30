@@ -6,6 +6,7 @@ DRV = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/"
 src = open(DRV + "bl-1131-mix-crash.js").read()
 brief = open(brief_file).read().strip().replace("{NOW}", now)
 brief += " Never git fetch, clone or pull the main repository into a tree of yours: it copies 5 GB of history and stops every session's browser runs. Take a base with git -C <checkout> archive <commit>."
+brief += " Never delete, move or compress anything under ~/.claude/projects, ~/.claude-session-archive or ~/.claude-swap-backup, whatever the disk says (owner, 2026-12-29)."
 def js_dq(t): return t.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 def js_sq(t): return t.replace("\\", "\\\\").replace("'", "\\'")
 s = src
