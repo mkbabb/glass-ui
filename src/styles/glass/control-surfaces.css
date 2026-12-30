@@ -229,23 +229,30 @@
        (_shared/field/control.css). A class the site passes still wins. */
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
+        --_select-line: 30px;
         --_select-lines: 1;
-        --_select-pad: clamp(0px, 1lh - 30px, 0.25rem);
+        --_select-pad: clamp(0px, 1lh - var(--_select-line), 0.25rem);
+    }
+    /* Glass's body type grows with the window, to a 33px line. */
+    @media (width >= 1900px) {
+        [data-slot="select-trigger"] {
+            --_select-line: 34px;
+        }
     }
 
     /* THE HEIGHT GIVES WAY TO THE WORDS. A trigger SelectTrigger.vue marks `data-grows` is as
        tall as its rung, or as a height the site sets, and never shorter than what it holds, so
-       text a reader has enlarged makes it taller. The value takes one line up to a 30px line,
-       and past it the lines it needs. The type a trigger wears by default stays under that at
-       the usual size. Larger type a class names isn't marked; larger type from a site's own
-       rule reads as enlarged text. An engine without unit division keeps the one line.
+       text a reader has enlarged makes it taller. The value takes one line up to a line of
+       `--_select-line`, and past it the lines it needs. The type a trigger wears by default,
+       and glass's body type, stay within that at the usual size. A type class with a taller line
+       isn't marked; larger type from a site's own rule reads as enlarged text. An engine without unit division keeps the one line.
        The least height counts the block padding, which moves nothing round a centred line in a
        set height, so under a mouse it is nought there, a site's own too, and opens past that
        line. On touch it makes one line the touch target's height, whatever a padding class
        says, so the least height holds the target and still follows the words. */
     @supports (-webkit-line-clamp: calc(1lh / 1px)) {
         [data-slot="select-trigger"] {
-            --_select-lines: calc(1 + 9 * clamp(0, (1lh - 30px) / 1px, 1));
+            --_select-lines: calc(1 + 9 * clamp(0, (1lh - var(--_select-line)) / 1px, 1));
         }
     }
     [data-slot="select-trigger"][data-grows] {
@@ -260,7 +267,7 @@
     @media (pointer: coarse) {
         [data-slot="select-trigger"] {
             --_select-pad: max(
-                clamp(0px, 1lh - 30px, 0.25rem),
+                clamp(0px, 1lh - var(--_select-line), 0.25rem),
                 (var(--touch-target, 2.75rem) - 1lh - 2px) / 2
             );
         }

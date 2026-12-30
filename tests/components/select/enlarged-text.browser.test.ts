@@ -1,9 +1,11 @@
 // A Select trigger is never shorter than its value. At the usual text size each trigger is
 // the height its rung, its class or its site's rule gives it, with the value on one line; at
 // twice the text size the value wraps and all of it shows, but for the few in KEPT. The text
-// alone is enlarged, as a browser's text size does it: rem lengths stay. Light and dark, at
-// 1440 and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
+// alone is enlarged, as a browser's text size does it: rem lengths stay. A trigger in any type
+// class glass publishes, or Tailwind's own, is the rung's height too, on one line. Light and
+// dark, at 1440 and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
 
+import { readFileSync } from "node:fs";
 import type { Browser } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildPage, engineName, launch, type Built } from "../presentations/harness";
@@ -72,11 +74,28 @@ const HEIGHTS: Record<string, readonly [number, number, number]> = {
     heading: [40, 40, 50],
     title: [40, 40, 50],
     "tall lines": [40, 40, 50],
+    "its content's, at least": [42.6, 40, 50],
+    "laid out as a block": [40, 40, 50],
+    "laid out in a column": [40, 40, 50],
+    "sized by its content box": [58, 58, 68],
+    "value at the top": [40, 40, 50],
+    "padded above": [40, 40, 50],
 };
 
 /** The triggers that keep the height they had: a least height of the site's own, a share of
- *  the parent's, and large type a class names, which keeps its one line too. */
-const KEPT = /^(a least height|half of no height|large.*|heading|title|tall lines)$/;
+ *  the parent's, a layout of the site's own, and large type a class names, which keeps its
+ *  one line too. */
+const KEPT = /^(a least height|half of no height|large.*|heading|title|tall lines|laid out.*|sized by.*|value at.*|padded above)$/;
+
+/** Every type class: glass's, from the roster it publishes, and Tailwind's own. Glass clears
+ *  Tailwind's `text-sm` and `text-xs`, so those two are in the roster and make no class. */
+const TYPES = [
+    ...new Set([
+        ...readFileSync(".published-roster", "utf8").matchAll(/^(?:utility |theme --)((?:text|leading)-(?!shadow|sm$|xs$)\S+)/gm),
+    ].map((line) => line[1]!)),
+    ...["xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl", "8xl", "9xl"].map((size) => `text-${size}`),
+    ...["none", "tight", "snug", "normal", "relaxed", "loose", "7", "8", "9", "10"].map((line) => `leading-${line}`),
+];
 
 const CELLS = (["light", "dark"] as const).flatMap((scheme) =>
     ([[1440, false], [390, false], [390, true]] as const).map(([width, touch]) => ({ scheme, width, touch })),
@@ -90,7 +109,15 @@ describe("a Select trigger grows with its text", () => {
                 const page = await context.newPage();
                 await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>${built.sheet}</style></head><body></body></html>`);
                 await page.addScriptTag({ content: built.bundle });
-                await page.evaluate((dark) => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark), scheme === "dark");
+                const mount = (types?: string[]) =>
+                    page.evaluate(
+                        ([dark, names]) => {
+                            document.body.replaceChildren();
+                            (window as unknown as { fixture: { mount(d: boolean, t?: string[]): void } }).fixture.mount(dark as boolean, names as string[] | undefined);
+                        },
+                        [scheme === "dark", types] as const,
+                    );
+                await mount();
                 await page.waitForTimeout(150);
                 expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(touch);
 
@@ -98,7 +125,8 @@ describe("a Select trigger grows with its text", () => {
                 expect(Object.keys(usual)).toEqual(Object.keys(HEIGHTS));
                 for (const [name, trigger] of Object.entries(usual)) {
                     expect(trigger.height, `${name}: its height`).toBeCloseTo(HEIGHTS[name]![touch ? 2 : width === 390 ? 1 : 0], 0);
-                    expect(trigger.lines, `${name}: its lines`).toBe(1);
+                    // In a column of a set height the value gives up its room to the chevron, as it did.
+                    if (name !== "laid out in a column") expect(trigger.lines, `${name}: its lines`).toBe(1);
                 }
 
                 await page.evaluate(enlarge);
@@ -108,6 +136,19 @@ describe("a Select trigger grows with its text", () => {
                     expect(trigger.lines, `${name}: its lines at twice the size`).toBeGreaterThan(1);
                     expect(trigger.cut, `${name}: what is cut at twice the size`).toBeLessThanOrEqual(1);
                 }
+
+                await mount(TYPES);
+                // Glass's body type grows with the window, so a wide one is read too.
+                for (const across of width === 1440 ? [1440, 2560] : [width]) {
+                    await page.setViewportSize({ width: across, height: 900 });
+                    await page.waitForTimeout(150);
+                    const typed = await page.evaluate(read);
+                    expect(Object.keys(typed)).toEqual(TYPES);
+                    const moved = Object.entries(typed).filter(([, t]) => Math.abs(t.height - HEIGHTS.rung![touch ? 2 : 0]) > 0.4 || t.lines !== 1);
+                    expect(moved, `the type classes that move the trigger at ${across}`).toEqual([]);
+                }
+                // Each class is in the page's sheet: a new one is added to enlarged-text.fixture.css.
+                expect(TYPES.filter((name) => !built.sheet.includes(`.${name} {`) && !built.sheet.includes(`.${name}{`))).toEqual([]);
             } finally {
                 await context.close();
             }

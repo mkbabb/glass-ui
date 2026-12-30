@@ -35,16 +35,20 @@ const selectRoot = injectSelectRootContext(null);
  * grows with its text (control-surfaces.css), except where that would move it at rest:
  * - a height that comes from the content, or is a share of the parent's, keeps the padding
  *   that makes it, and a content height grows of itself;
- * - type whose line is past 30px at the usual size keeps one line in the height it had, since
- *   the sheet can't tell it from smaller type a reader has enlarged.
+ * - a layout in which the value isn't one line centred in the height keeps its padding too,
+ *   since there the padding places the value;
+ * - type whose line is past the sheet's `--_select-line` at the usual size keeps one line in
+ *   the height it had, since the sheet can't tell it from smaller type a reader has enlarged.
+ *   `enlarged-text` in the tests holds this list against every type class glass publishes.
  * `data-grows` marks the rest, and says whether the class pads the trigger too. */
-const OWN_HEIGHT = /(?:^|[\s:!])h-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
-const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:heading|title|display|hero|proportional-headline|[2-9]xl)|leading-(?:[89]|\d\d))(?!\w)/;
-const PADDED = /(?:^|[\s:!])p[ytb]?-/;
+const OWN_HEIGHT = /(?:^|[\s:!])(?:min-)?h-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
+const OWN_LAYOUT = /(?:^|[\s:!])(?:(?:(?:inline-)?(?:block|grid)|flow-root|box-content)(?![\w-])|flex-(?:col|wrap)|items-(?!center)|p[tb]-)/;
+const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:(?:sub)?heading|title|display|hero|prose|math-body|mono-prose|proportional|[2-9]xl)|leading-(?:relaxed|loose|prose|[89]|\d\d))(?!\w)/;
+const PADDED = /(?:^|[\s:!])py?-/;
 const siteClass = computed(() => cn(props.class));
 const large = computed(() => LARGE_TYPE.test(siteClass.value));
 const grows = computed(() =>
-    large.value || OWN_HEIGHT.test(siteClass.value)
+    large.value || OWN_HEIGHT.test(siteClass.value) || OWN_LAYOUT.test(siteClass.value)
         ? undefined
         : PADDED.test(siteClass.value)
           ? "padded"
