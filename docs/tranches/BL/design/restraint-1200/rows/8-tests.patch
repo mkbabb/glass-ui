@@ -1292,10 +1292,10 @@ index b00241c..d4fdd69 100644
              dialogCss(),
 diff --git a/tests/components/disclosure-scope/Site.vue b/tests/components/disclosure-scope/Site.vue
 new file mode 100644
-index 0000000..ec37649
+index 0000000..a7b236b
 --- /dev/null
 +++ b/tests/components/disclosure-scope/Site.vue
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,45 @@
 +<script setup lang="ts">
 +import {
 +    Accordion,
@@ -1308,6 +1308,7 @@ index 0000000..ec37649
 +    CollapsibleContent,
 +    CollapsibleTrigger,
 +} from "@glass/components/collapsible";
++import Slotted from "./Slotted.vue";
 +import Wrapper from "./Wrapper.vue";
 +</script>
 +
@@ -1320,6 +1321,9 @@ index 0000000..ec37649
 +        <Collapsible default-open>
 +            <CollapsibleTrigger>Two</CollapsibleTrigger>
 +            <Wrapper class="wrapped">words</Wrapper>
++        </Collapsible>
++        <Collapsible default-open>
++            <Slotted><CollapsibleContent class="held">words</CollapsibleContent></Slotted>
 +        </Collapsible>
 +        <Accordion type="single" default-value="a">
 +            <AccordionItem value="a">
@@ -1334,6 +1338,21 @@ index 0000000..ec37649
 +.files,
 +.wrapped,
 +.row {
++    padding: 1px;
++}
++</style>
+diff --git a/tests/components/disclosure-scope/Slotted.vue b/tests/components/disclosure-scope/Slotted.vue
+new file mode 100644
+index 0000000..b14d2ce
+--- /dev/null
++++ b/tests/components/disclosure-scope/Slotted.vue
+@@ -0,0 +1,9 @@
++<template>
++    <div class="slotted"><slot /></div>
++</template>
++
++<style scoped>
++.slotted :slotted(.held) {
 +    padding: 1px;
 +}
 +</style>
@@ -1357,12 +1376,85 @@ index 0000000..c9f9c51
 +    padding: 1px;
 +}
 +</style>
+diff --git a/tests/components/disclosure-scope/disclosure-scope.ssr.test.ts b/tests/components/disclosure-scope/disclosure-scope.ssr.test.ts
+new file mode 100644
+index 0000000..45c8488
+--- /dev/null
++++ b/tests/components/disclosure-scope/disclosure-scope.ssr.test.ts
+@@ -0,0 +1,67 @@
++// A site's page and its own wrapper, compiled for a server as a prerender's build compiles
++// them. A wrapper compiled so keeps no tree, and Vue adds no attribute when it takes the page
++// over, so the box has to wear every scope in the markup itself.
++import { describe, expect, it } from "vitest";
++import * as Vue from "vue";
++import * as renderer from "vue/server-renderer";
++import { compileTemplate } from "vue/compiler-sfc";
++import { Accordion, AccordionContent, AccordionItem } from "@glass/components/accordion";
++import { Collapsible, CollapsibleContent } from "@glass/components/collapsible";
++
++function forServer(name: string, source: string): Vue.Component {
++    const id = `data-v-${name}`;
++    const { code, errors } = compileTemplate({
++        source,
++        id,
++        filename: `${name}.vue`,
++        scoped: true,
++        ssr: true,
++        ssrCssVars: [],
++        compilerOptions: { mode: "function", scopeId: id },
++    });
++    expect(errors).toEqual([]);
++    const ssrRender = new Function("require", `${code}`)((from: string) =>
++        from === "vue" ? Vue : renderer,
++    );
++    return { name, ssrRender, __scopeId: id } as Vue.Component;
++}
++
++async function prerender(page: string): Promise<string[][]> {
++    const app = Vue.createSSRApp(forServer("site", page));
++    for (const part of [Accordion, AccordionContent, AccordionItem, Collapsible, CollapsibleContent])
++        app.component(part.name!, part);
++    app.component("Fold", forServer("fold", `<CollapsibleContent class="inner"><slot /></CollapsibleContent>`));
++    app.component("Row", forServer("row", `<AccordionContent class="inner"><slot /></AccordionContent>`));
++    app.component("Outer", forServer("outer", `<Fold class="outer"><slot /></Fold>`));
++    const html = await renderer.renderToString(app);
++    const [, region, box] = html.match(
++        /(<div[^>]*\bdisclosure-region\b[^>]*>)(<div[^>]*\bdisclosure-content-body\b[^>]*>)/,
++    )!;
++    expect(html).toContain("words");
++    return [region, box].map((tag) => [...new Set(tag.match(/data-v-\w+/g))].sort());
++}
++
++describe("a fold on a server", () => {
++    it.each([
++        ["a CollapsibleContent", "<CollapsibleContent class='x'>words</CollapsibleContent>", ["data-v-site"]],
++        ["a site's wrapper round it", "<Fold class='x'>words</Fold>", ["data-v-fold", "data-v-site"]],
++        ["a wrapper in a wrapper", "<Outer class='x'>words</Outer>", ["data-v-fold", "data-v-outer", "data-v-site"]],
++    ])("%s: its box wears the region's scopes", async (_name, fold, wanted) => {
++        const [region, box] = await prerender(
++            `<main><Collapsible default-open>${fold}</Collapsible></main>`,
++        );
++        expect(box).toEqual(wanted);
++        expect(box).toEqual(region);
++    });
++
++    it.each([
++        ["an AccordionContent", "<AccordionContent class='x'>words</AccordionContent>", ["data-v-site"]],
++        ["a site's wrapper round it", "<Row class='x'>words</Row>", ["data-v-row", "data-v-site"]],
++    ])("%s: its box wears the region's scopes", async (_name, fold, wanted) => {
++        const [region, box] = await prerender(
++            `<main><Accordion type="single" default-value="a"><AccordionItem value="a">${fold}</AccordionItem></Accordion></main>`,
++        );
++        expect(box).toEqual(wanted);
++        expect(box).toEqual(region);
++    });
++});
 diff --git a/tests/components/disclosure-scope/disclosure-scope.test.ts b/tests/components/disclosure-scope/disclosure-scope.test.ts
 new file mode 100644
-index 0000000..267f045
+index 0000000..38a37da
 --- /dev/null
 +++ b/tests/components/disclosure-scope/disclosure-scope.test.ts
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,34 @@
 +import { mount } from "@vue/test-utils";
 +import { describe, expect, it } from "vitest";
 +import Site from "./Site.vue";
@@ -1388,6 +1480,12 @@ index 0000000..267f045
 +        expect(scopes(box)).toHaveLength(2);
 +        expect(scopes(box)).toContain(own);
 +        // The region is the root, and Vue marks it alike.
++        expect(scopes(box.parentElement!).sort()).toEqual(scopes(box).sort());
++    });
++
++    it("finds it from the slot that holds it, by that slot's `:slotted` rule", () => {
++        const box = wrapper.get(".held").element;
++        expect(scopes(box).filter((n) => n.endsWith("-s"))).toHaveLength(1);
 +        expect(scopes(box.parentElement!).sort()).toEqual(scopes(box).sort());
 +    });
 +});
@@ -1794,13 +1892,14 @@ index 0da2a7c..48a1c4e 100644
  });
 diff --git a/tests/styles/restraint.test.ts b/tests/styles/restraint.test.ts
 new file mode 100644
-index 0000000..51d290f
+index 0000000..bb83751
 --- /dev/null
 +++ b/tests/styles/restraint.test.ts
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,136 @@
 +import { execFileSync } from "node:child_process";
 +import { readFileSync } from "node:fs";
 +import { describe, expect, it } from "vitest";
++import { chipVariants } from "@glass/components/chip";
 +
 +/** A press is tone, a hover is tone, and nothing blurs in or out. The dock keeps its own press. */
 +const files = execFileSync("git", ["ls-files", "src"], { encoding: "utf8" })
@@ -1916,6 +2015,21 @@ index 0000000..51d290f
 +        const control = strip(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
 +        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-press\]\)[^{]*/m)![0];
 +        expect(pressed).toContain(":has(> input)");
++    });
++
++    it("hangs a Chip's hover and press on the recipe's class, which a site's own control wears", () => {
++        expect(chipVariants({ interactive: true })).toContain("glass-chip--interactive");
++        expect(chipVariants()).not.toContain("glass-chip--interactive");
++        const css = strip(readFileSync("src/components/chip/glass-chip.css", "utf8"));
++        const steps = [...css.matchAll(/([^{}]*)\{[^{}]*var\(--_chip-step\)[^{}]*\}/g)].map((m) => m[1].trim());
++        expect(steps).toHaveLength(2);
++        expect(steps[0]).toMatch(/:hover$/);
++        expect(steps[1]).toContain("[data-press]");
++        // Chosen without its attribute, it wears no band, so it steps as one at rest does.
++        for (const step of steps)
++            expect(step).toMatch(
++                /^\.glass-chip--interactive:not\(\[data-selectable\]\[data-state="on"\], :disabled/,
++            );
 +    });
 +});
 diff --git a/tests/styles/spring-authority.test.ts b/tests/styles/spring-authority.test.ts

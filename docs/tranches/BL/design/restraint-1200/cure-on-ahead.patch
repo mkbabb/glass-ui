@@ -11,7 +11,7 @@ index a3d0817..ff56fdc 100644
  utility shadow-cartoon-hover
  utility shadow-elevated
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index b0f0954..d45ceb8 100644
+index b0f0954..ee28502 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -44,8 +44,7 @@ write in its place, and there are no aliases.
@@ -24,7 +24,7 @@ index b0f0954..d45ceb8 100644
  - **The Configurator's stage gives way to its controls.** In one column the controls keep three
    control rows, or 40% of a short Configurator, and scroll in it. The stage takes the rest. In a
    short Configurator the stage used to hold 288 px and push the controls out of it.
-@@ -55,6 +54,47 @@ write in its place, and there are no aliases.
+@@ -55,6 +54,48 @@ write in its place, and there are no aliases.
    about 0.45 s where it took 0.51, and still does not overshoot.
  - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
  
@@ -36,6 +36,7 @@ index b0f0954..d45ceb8 100644
 +  least 120 ms. Under Reduce Motion the press looks the same.
 +- **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
 +  Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
++  A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
 +- **Nothing scales under a pointer.** The Slider's growth in the hand, a NumberField's held value
 +  and a SortableList's lifted row keep theirs, since each follows something you hold.
 +- **The gleam that followed the pointer is gone**, and so is the still light on a control that is
@@ -298,7 +299,7 @@ index 8cb8f12..73506ba 100644
  Acceptance bar for adding a new heavy-peer subpath: (a) the peer's
  transitive footprint is ≥ ~30 KB gz in the consumer's entry chunk, AND
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 8fba4e2..4dba971 100644
+index 8fba4e2..e1e784a 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
 @@ -374,15 +374,14 @@ name.
@@ -321,7 +322,7 @@ index 8fba4e2..4dba971 100644
    ```
  
  - **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
-@@ -428,6 +427,168 @@ name.
+@@ -428,6 +427,186 @@ name.
    name, where it was `{ response, zeta }`. The default is `world`: still no overshoot, and a
    warp lands in about 0.45 s where it took 0.51.
  
@@ -341,6 +342,14 @@ index 8fba4e2..4dba971 100644
 +  .mine { transition: background-color 180ms var(--ease-standard); }
 +  .mine:active { background-color: color-mix(in oklab, var(--foreground) 12%, transparent); }
 +  ```
++
++- **`data-press` on a part of glass's reads as a press**, whatever its value. If you mark a
++  Button, a Chip or a menu's row with that name for a reason of your own, it stands pressed all
++  the time: give your mark another name.
++
++- **A control of your own built from `chipVariants({ interactive: true })` presses as a Chip
++  does.** Take `tap-squish` off it and write nothing in its place. One that is chosen shows it by
++  its band, which wants `data-selectable` beside its `data-state="on"`.
 +
 +- **`useLiquidPress` is removed from `@mkbabb/glass-ui/motion`**, with its types
 +  `UseLiquidPressOptions` and `UseLiquidPressReturn`. Delete the call, its `handlers` and its
@@ -457,14 +466,14 @@ index 8fba4e2..4dba971 100644
 +  one you left there starts to apply. Read it once.
 +
 +- **A class that placed or sized the region does so no longer**, since it is one box in. Put a
-+  `grid-area`, a `grid-column` or a `flex` on the region by `style`. The box keeps its content's
-+  height; where you cap the region and its content scrolls, stretch the box to it:
++  `grid-area`, a `grid-column` or a `flex` on the region by `style`. Where a capped panel held
++  the region and its content scrolled, cap the box. The edge travels to the box's own height, so
++  under a cap on the panel it would head for all of the content and be there in three frames:
 +
 +  ```diff
-+  - <CollapsibleContent class="body">
-+  + <CollapsibleContent class="body" style="flex: 1; min-height: 0">
-+  - .body { flex: 1; min-height: 0; }
-+  + .body { align-self: stretch; min-height: 0; }
++  - .panel { max-height: 35dvh; }
++  - .panel > .body { flex: 1; min-height: 0; }
++  + .body { max-height: calc(35dvh - 2rem); }
 +  ```
 +
 +- **The region runs a transition, not an animation.** Code that waited for its `animationend`
@@ -474,7 +483,17 @@ index 8fba4e2..4dba971 100644
 +- **A region with `force-mount` closes.** It rests at no height and `inert`; it used to come back
 +  to its full height once the close had run. Its content is laid out at full size inside, so a
 +  measurement of `.disclosure-content-body` still reads it. To show it closed, hold it open and
-+  draw your own state.
++  draw your own state. If you skipped a closed one's drawing yourself, drop the `block-size: 0`
++  and skip it once it rests. The region carries `data-armed` while its edge travels, and content
++  skipped before then takes the height with it in one frame:
++
++  ```diff
++  - .rooms[data-state="closed"] { content-visibility: hidden; block-size: 0; }
++  + [data-state="closed"]:not([data-armed]) > .rooms { content-visibility: hidden; }
++  ```
++
++- **To open and close with no motion**, write `transition: none` on the region,
++  `[data-slot="collapsible-content"]`, where it used to be `animation: none`.
 +
 +- **A Configurator's section moves on `--spring-present`**, the clock the other two use, where it
 +  read `--spring-dock`.
@@ -490,7 +509,7 @@ index 8fba4e2..4dba971 100644
  ### Fields and editors
  
  - **`Slider`'s `loupe` is removed.** Delete the prop. A held slider shows its expanded view, and
-@@ -805,6 +966,7 @@ above say more.
+@@ -805,6 +984,7 @@ above say more.
  | `--radius-panel` | `--radius-surface` |
  | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
  | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
@@ -598,7 +617,7 @@ index b3a6eef..e2eacae 100644
  // alias to the canon interactive scale register (the §6 motion canon's ONE
  // button/interactive scale spring). GENERATING it HERE records the "which spring is
 diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
-index cf07621..50880cc 100644
+index cf07621..6c5c51c 100644
 --- a/src/components/_shared/disclosure/disclosure.css
 +++ b/src/components/_shared/disclosure/disclosure.css
 @@ -1,31 +1,5 @@
@@ -645,7 +664,7 @@ index cf07621..50880cc 100644
      .disclosure-icon {
          flex: none;
          inline-size: 1rem;
-@@ -105,51 +83,74 @@
+@@ -105,51 +83,77 @@
          rotate: 180deg;
      }
  
@@ -674,8 +693,11 @@ index cf07621..50880cc 100644
  
 -    .disclosure-content[data-disclosure="collapsible"] {
 -        --disclosure-content-size: var(--reka-collapsible-content-height);
++    /* Closing, the region is as tall as its row and no taller: a grid or a flex row that
++       stretched it would show the words below the edge until the end. */
 +    .disclosure-region[data-state="closed"] {
 +        grid-template-rows: minmax(0, 0fr);
++        block-size: max-content;
      }
  
 -    /* `--collapsible-gap` is the space between the trigger and the content: the region's
@@ -726,8 +748,8 @@ index cf07621..50880cc 100644
 -    .disclosure-content:not([data-armed])[data-state] {
 -        animation-name: none;
 +    /* The body keeps its own height, whatever the row's, so a row of it centred or a list in
-+       it never moves as the edge travels. Where a site bounds the region (a capped column),
-+       `align-self: stretch; min-block-size: 0` on the body gives it the region's. */
++       it never moves as the edge travels. A site caps the body and not the region: the edge
++       heads for the body's height, and one stopped short of it arrives in a few frames. */
 +    .disclosure-region > .disclosure-content-body {
 +        align-self: start;
 +    }
@@ -753,7 +775,7 @@ index cf07621..50880cc 100644
      }
  
      /* CLOSED AND STILL IN THE PAGE. The region rests as `hidden="until-found"`: the
-@@ -160,7 +161,7 @@
+@@ -160,7 +164,7 @@
         a width, that of its nearest positioned ancestor or the window's, so a part inside that
         measures itself has a line to measure; opening gives it the width of its own place.
         Where the engine cannot find hidden content, the same rule still hides it. */
@@ -762,7 +784,7 @@ index cf07621..50880cc 100644
          position: absolute !important;
          content-visibility: hidden !important;
          contain-intrinsic-inline-size: 100vw;
-@@ -173,44 +174,52 @@
+@@ -173,44 +177,52 @@
  
      /* OPENED BY A FIND OR A FAILED CHECK (`found.ts`). The browser scrolls to the words as it
         shows them, so the region has its full height from that frame and fades in. */
@@ -962,10 +984,10 @@ index 0000000..799b283
 +}
 diff --git a/src/components/_shared/disclosure/scope.ts b/src/components/_shared/disclosure/scope.ts
 new file mode 100644
-index 0000000..d72bf56
+index 0000000..5669f5a
 --- /dev/null
 +++ b/src/components/_shared/disclosure/scope.ts
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,36 @@
 +import { Comment, Fragment, getCurrentInstance, type VNode } from "vue";
 +
 +/** In development a comment beside a template's one root makes a fragment of the two. */
@@ -977,6 +999,9 @@ index 0000000..d72bf56
 +    return nodes.find((node) => node.type !== Comment) ?? tree;
 +}
 +
++/** The scopes of a slot's `:slotted` rules, which Vue's types leave out. */
++type Slotted = { slotScopeIds?: string[] | null };
++
 +/**
 + * The scope attributes Vue puts on this component's root for the `<style scoped>` of the
 + * templates that use it. A part whose `class` lands on a box inside its root binds them on
@@ -985,11 +1010,16 @@ index 0000000..d72bf56
 +export function useScopeAttrs(): Record<string, ""> {
 +    const scopes: Record<string, ""> = {};
 +    let instance = getCurrentInstance();
++    // On a server a compiled wrapper keeps no tree to walk, and Vue hands the scopes the
++    // wrapper stands in down to its root as attributes.
++    for (const name of Object.keys(instance?.attrs ?? {}))
++        if (name.startsWith("data-v-")) scopes[name] = "";
 +    while (instance) {
 +        const { vnode, parent }: typeof instance = instance;
 +        if (vnode.scopeId) scopes[vnode.scopeId] = "";
++        for (const id of (vnode as Slotted).slotScopeIds ?? []) scopes[id] = "";
 +        // A wrapper whose one root is this part hands on the scope it stands in.
-+        if (!parent || rootOf(parent.subTree) !== vnode) break;
++        if (!parent?.subTree || rootOf(parent.subTree) !== vnode) break;
 +        instance = parent;
 +    }
 +    return scopes;
@@ -1630,26 +1660,40 @@ index e139651..4a0b8f8 100644
          :class="props.class"
          @update:model-value="set($event as CheckedState)"
      >
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 83d1b97..b487199 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -38,3 +38,7 @@ independent from geometry:
+ An unplated glyph is ordinary DOM. Interactive icon-only chips need an accessible
+ name on their actual button. Use ToggleGroup or SegmentedTabs when the owner requires
+ exclusive selection or roving focus rather than coordinating independent chips by hand.
++
++`chipVariants` is the recipe without the part. With `interactive: true` a control of your own
++takes the Chip's hover and press; a chosen one writes `data-selectable` and `data-state="on"` for
++the band.
 diff --git a/src/components/chip/glass-chip.css b/src/components/chip/glass-chip.css
-index 0b2dee3..6bccbe0 100644
+index 0b2dee3..80e8d81 100644
 --- a/src/components/chip/glass-chip.css
 +++ b/src/components/chip/glass-chip.css
-@@ -73,6 +73,35 @@
+@@ -73,6 +73,40 @@
          --glass-shadow-capsule: 0 0 0 0 oklch(0.9 0.05 75 / 0);
      }
  
 +    /* A Chip that takes a press answers it as a Button does: its plate steps toward the
 +       foreground under a pointer, and twice as far under a press, where the words take the
-+       full ink. One that is on is lit over its band: a pointer dims that light to a
-+       quarter and a press puts it out. */
-+    .glass-chip:is([data-selectable], [data-action]) {
++       full ink. The rules hang on the class `chipVariants({ interactive: true })` gives, so
++       a site's own control built from the recipe answers too. One that is on is lit over
++       its band: a pointer dims that light, to a quarter or in dark to half, so the press
++       that puts it out is as wide a step. */
++    .glass-chip--interactive {
 +        --_chip-step: 12%;
 +    }
-+    .dark .glass-chip:is([data-selectable], [data-action]) {
++    .dark .glass-chip--interactive {
 +        --_chip-step: 8%;
 +    }
 +    @media (hover: hover) {
-+        .glass-chip:is([data-selectable], [data-action]):not([data-state="on"], :disabled, [data-disabled]):hover {
++        .glass-chip--interactive:not([data-selectable][data-state="on"], :disabled, [data-disabled]):hover {
 +            background-color: color-mix(in oklab, var(--glass-capsule-rest), var(--foreground) var(--_chip-step));
 +            color: var(--muted-foreground-strong);
 +        }
@@ -1657,8 +1701,11 @@ index 0b2dee3..6bccbe0 100644
 +            --_chip-lift: 25%;
 +            color: var(--foreground);
 +        }
++        .dark .glass-chip[data-selectable][data-state="on"]:not(:disabled, [data-disabled]):hover {
++            --_chip-lift: 50%;
++        }
 +    }
-+    .glass-chip:is([data-selectable], [data-action]):not([data-state="on"], :disabled, [data-disabled], :has(> .glass-chip__remove:active)):is(:active, [data-press], :has(> .glass-chip__toggle[data-press])) {
++    .glass-chip--interactive:not([data-selectable][data-state="on"], :disabled, [data-disabled], :has(> .glass-chip__remove:active)):is(:active, [data-press], :has(> .glass-chip__toggle[data-press])) {
 +        background-color: color-mix(in oklab, var(--glass-capsule-rest), var(--foreground) calc(2 * var(--_chip-step)));
 +        color: var(--foreground);
 +    }
@@ -1670,7 +1717,7 @@ index 0b2dee3..6bccbe0 100644
      /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
         selection, so a full-width Chip never runs wider than its box. The capsule draws
         no border, so the border colour here and in the contrast arm paints nothing. */
-@@ -119,8 +148,8 @@
+@@ -119,8 +153,8 @@
                  0 0
          );
          mix-blend-mode: plus-lighter;
@@ -1681,7 +1728,7 @@ index 0b2dee3..6bccbe0 100644
          --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
      }
  
-@@ -211,6 +240,13 @@
+@@ -211,6 +245,13 @@
          color: currentColor;
          background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
          cursor: pointer;
@@ -6775,10 +6822,10 @@ index b00241c..d4fdd69 100644
              dialogCss(),
 diff --git a/tests/components/disclosure-scope/Site.vue b/tests/components/disclosure-scope/Site.vue
 new file mode 100644
-index 0000000..ec37649
+index 0000000..a7b236b
 --- /dev/null
 +++ b/tests/components/disclosure-scope/Site.vue
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,45 @@
 +<script setup lang="ts">
 +import {
 +    Accordion,
@@ -6791,6 +6838,7 @@ index 0000000..ec37649
 +    CollapsibleContent,
 +    CollapsibleTrigger,
 +} from "@glass/components/collapsible";
++import Slotted from "./Slotted.vue";
 +import Wrapper from "./Wrapper.vue";
 +</script>
 +
@@ -6803,6 +6851,9 @@ index 0000000..ec37649
 +        <Collapsible default-open>
 +            <CollapsibleTrigger>Two</CollapsibleTrigger>
 +            <Wrapper class="wrapped">words</Wrapper>
++        </Collapsible>
++        <Collapsible default-open>
++            <Slotted><CollapsibleContent class="held">words</CollapsibleContent></Slotted>
 +        </Collapsible>
 +        <Accordion type="single" default-value="a">
 +            <AccordionItem value="a">
@@ -6817,6 +6868,21 @@ index 0000000..ec37649
 +.files,
 +.wrapped,
 +.row {
++    padding: 1px;
++}
++</style>
+diff --git a/tests/components/disclosure-scope/Slotted.vue b/tests/components/disclosure-scope/Slotted.vue
+new file mode 100644
+index 0000000..b14d2ce
+--- /dev/null
++++ b/tests/components/disclosure-scope/Slotted.vue
+@@ -0,0 +1,9 @@
++<template>
++    <div class="slotted"><slot /></div>
++</template>
++
++<style scoped>
++.slotted :slotted(.held) {
 +    padding: 1px;
 +}
 +</style>
@@ -6840,12 +6906,85 @@ index 0000000..c9f9c51
 +    padding: 1px;
 +}
 +</style>
+diff --git a/tests/components/disclosure-scope/disclosure-scope.ssr.test.ts b/tests/components/disclosure-scope/disclosure-scope.ssr.test.ts
+new file mode 100644
+index 0000000..45c8488
+--- /dev/null
++++ b/tests/components/disclosure-scope/disclosure-scope.ssr.test.ts
+@@ -0,0 +1,67 @@
++// A site's page and its own wrapper, compiled for a server as a prerender's build compiles
++// them. A wrapper compiled so keeps no tree, and Vue adds no attribute when it takes the page
++// over, so the box has to wear every scope in the markup itself.
++import { describe, expect, it } from "vitest";
++import * as Vue from "vue";
++import * as renderer from "vue/server-renderer";
++import { compileTemplate } from "vue/compiler-sfc";
++import { Accordion, AccordionContent, AccordionItem } from "@glass/components/accordion";
++import { Collapsible, CollapsibleContent } from "@glass/components/collapsible";
++
++function forServer(name: string, source: string): Vue.Component {
++    const id = `data-v-${name}`;
++    const { code, errors } = compileTemplate({
++        source,
++        id,
++        filename: `${name}.vue`,
++        scoped: true,
++        ssr: true,
++        ssrCssVars: [],
++        compilerOptions: { mode: "function", scopeId: id },
++    });
++    expect(errors).toEqual([]);
++    const ssrRender = new Function("require", `${code}`)((from: string) =>
++        from === "vue" ? Vue : renderer,
++    );
++    return { name, ssrRender, __scopeId: id } as Vue.Component;
++}
++
++async function prerender(page: string): Promise<string[][]> {
++    const app = Vue.createSSRApp(forServer("site", page));
++    for (const part of [Accordion, AccordionContent, AccordionItem, Collapsible, CollapsibleContent])
++        app.component(part.name!, part);
++    app.component("Fold", forServer("fold", `<CollapsibleContent class="inner"><slot /></CollapsibleContent>`));
++    app.component("Row", forServer("row", `<AccordionContent class="inner"><slot /></AccordionContent>`));
++    app.component("Outer", forServer("outer", `<Fold class="outer"><slot /></Fold>`));
++    const html = await renderer.renderToString(app);
++    const [, region, box] = html.match(
++        /(<div[^>]*\bdisclosure-region\b[^>]*>)(<div[^>]*\bdisclosure-content-body\b[^>]*>)/,
++    )!;
++    expect(html).toContain("words");
++    return [region, box].map((tag) => [...new Set(tag.match(/data-v-\w+/g))].sort());
++}
++
++describe("a fold on a server", () => {
++    it.each([
++        ["a CollapsibleContent", "<CollapsibleContent class='x'>words</CollapsibleContent>", ["data-v-site"]],
++        ["a site's wrapper round it", "<Fold class='x'>words</Fold>", ["data-v-fold", "data-v-site"]],
++        ["a wrapper in a wrapper", "<Outer class='x'>words</Outer>", ["data-v-fold", "data-v-outer", "data-v-site"]],
++    ])("%s: its box wears the region's scopes", async (_name, fold, wanted) => {
++        const [region, box] = await prerender(
++            `<main><Collapsible default-open>${fold}</Collapsible></main>`,
++        );
++        expect(box).toEqual(wanted);
++        expect(box).toEqual(region);
++    });
++
++    it.each([
++        ["an AccordionContent", "<AccordionContent class='x'>words</AccordionContent>", ["data-v-site"]],
++        ["a site's wrapper round it", "<Row class='x'>words</Row>", ["data-v-row", "data-v-site"]],
++    ])("%s: its box wears the region's scopes", async (_name, fold, wanted) => {
++        const [region, box] = await prerender(
++            `<main><Accordion type="single" default-value="a"><AccordionItem value="a">${fold}</AccordionItem></Accordion></main>`,
++        );
++        expect(box).toEqual(wanted);
++        expect(box).toEqual(region);
++    });
++});
 diff --git a/tests/components/disclosure-scope/disclosure-scope.test.ts b/tests/components/disclosure-scope/disclosure-scope.test.ts
 new file mode 100644
-index 0000000..267f045
+index 0000000..38a37da
 --- /dev/null
 +++ b/tests/components/disclosure-scope/disclosure-scope.test.ts
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,34 @@
 +import { mount } from "@vue/test-utils";
 +import { describe, expect, it } from "vitest";
 +import Site from "./Site.vue";
@@ -6871,6 +7010,12 @@ index 0000000..267f045
 +        expect(scopes(box)).toHaveLength(2);
 +        expect(scopes(box)).toContain(own);
 +        // The region is the root, and Vue marks it alike.
++        expect(scopes(box.parentElement!).sort()).toEqual(scopes(box).sort());
++    });
++
++    it("finds it from the slot that holds it, by that slot's `:slotted` rule", () => {
++        const box = wrapper.get(".held").element;
++        expect(scopes(box).filter((n) => n.endsWith("-s"))).toHaveLength(1);
 +        expect(scopes(box.parentElement!).sort()).toEqual(scopes(box).sort());
 +    });
 +});
@@ -7277,13 +7422,14 @@ index 0da2a7c..48a1c4e 100644
  });
 diff --git a/tests/styles/restraint.test.ts b/tests/styles/restraint.test.ts
 new file mode 100644
-index 0000000..51d290f
+index 0000000..bb83751
 --- /dev/null
 +++ b/tests/styles/restraint.test.ts
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,136 @@
 +import { execFileSync } from "node:child_process";
 +import { readFileSync } from "node:fs";
 +import { describe, expect, it } from "vitest";
++import { chipVariants } from "@glass/components/chip";
 +
 +/** A press is tone, a hover is tone, and nothing blurs in or out. The dock keeps its own press. */
 +const files = execFileSync("git", ["ls-files", "src"], { encoding: "utf8" })
@@ -7399,6 +7545,21 @@ index 0000000..51d290f
 +        const control = strip(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
 +        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-press\]\)[^{]*/m)![0];
 +        expect(pressed).toContain(":has(> input)");
++    });
++
++    it("hangs a Chip's hover and press on the recipe's class, which a site's own control wears", () => {
++        expect(chipVariants({ interactive: true })).toContain("glass-chip--interactive");
++        expect(chipVariants()).not.toContain("glass-chip--interactive");
++        const css = strip(readFileSync("src/components/chip/glass-chip.css", "utf8"));
++        const steps = [...css.matchAll(/([^{}]*)\{[^{}]*var\(--_chip-step\)[^{}]*\}/g)].map((m) => m[1].trim());
++        expect(steps).toHaveLength(2);
++        expect(steps[0]).toMatch(/:hover$/);
++        expect(steps[1]).toContain("[data-press]");
++        // Chosen without its attribute, it wears no band, so it steps as one at rest does.
++        for (const step of steps)
++            expect(step).toMatch(
++                /^\.glass-chip--interactive:not\(\[data-selectable\]\[data-state="on"\], :disabled/,
++            );
 +    });
 +});
 diff --git a/tests/styles/spring-authority.test.ts b/tests/styles/spring-authority.test.ts

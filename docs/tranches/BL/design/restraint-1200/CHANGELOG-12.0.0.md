@@ -6,6 +6,7 @@
   least 120 ms. Under Reduce Motion the press looks the same.
 - **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
   Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
+  A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
 - **Nothing scales under a pointer.** The Slider's growth in the hand, a NumberField's held value
   and a SortableList's lifted row keep theirs, since each follows something you hold.
 - **The gleam that followed the pointer is gone**, and so is the still light on a control that is

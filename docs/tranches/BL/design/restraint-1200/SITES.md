@@ -54,7 +54,7 @@ Mike
 
 Hi,
 
-Two small ones. I read `u/school-grades-sci` at 3795c0459, and `u/o45-sci` and `u/school-grades-p3` stand on the same commit.
+Two small ones. I read `u/school-grades-sci` at 3795c0459 and `u/school-grades-p3` at 6b6a2fb96, and the lines are the same in both.
 
 - `dashboards/school-grades/styles/grades-controls.css` (408) and (409): delete `--glass-specular-intensity-active: 0;` and the comment over it. Nothing follows the pointer across a layer any more, so there's nothing to hold at zero.
 - `dashboards/home/dashboard/RouteReference.vue` (51) and (52): `force-mount` now closes properly, resting at no height and out of the Tab order. The `v-show="open"` inside it can go, and once it has, the sources close with a motion where today the words vanish at once. It works if you leave it, just less well.
@@ -80,7 +80,7 @@ There's a second one in the same file, and it's silent. The swatches' region has
 
 As for the folds, a class you give a `CollapsibleContent` now lands on a box inside the region. Your scoped rules follow it there, but a rule that sized or placed the region needs a hand.
 
-`demo/picker/debug/PointerDebugOverlay.vue`: the panel is a capped column and the region has to be the part of it that gives way. Without this the list stops scrolling and the buttons under it are cut off. At (22), `<CollapsibleContent class="debug-body" style="flex: 1; min-height: 0">`, and in `.debug-body` swap `flex: 1;` at (188) for `align-self: stretch;`. Keep its `min-height: 0`.
+`demo/picker/debug/PointerDebugOverlay.vue`: the cap belongs on the body now. Without this the list stops scrolling and the buttons under it are cut off. In `.debug-body` (185), `max-height: calc(35dvh - 2rem);` takes the place of `flex: 1;` and `min-height: 0;` at (188) and (189). Then `max-height: 35dvh;` can leave `.debug-overlay` (166), and with it the `max-height: none;` in `.debug-collapsed` (196). The panel stands at the height it had, give or take the odd pixel of the header, and it opens with a motion where it used to appear in one frame.
 
 `demo/workbenches/gradient/GradientVisualizer/GradientEasingEditor.vue` (302): the padding in `.easing-row-body` hasn't applied since 10.0.0, because glass's box didn't carry your scope. It does again, so an open row gets the `--easing-inset` you wrote, in place of glass's 4px at the sides and 16px below. Have a look, and delete the rule if you've grown used to the other.
 
@@ -143,7 +143,7 @@ Mike
 
 Hi,
 
-This release does what your plate press and page seats were asking of glass, so you mostly get to delete. I read `site-r-w6` at 718052e1.
+This release does what your plate press and page seats were asking of glass, so you mostly get to delete. I read `site-r-w6` at 6f267ab9.
 
 `dashboard/src/report/styles/plate.css`:
 
@@ -166,7 +166,7 @@ Mike
 
 Hi,
 
-I read `apx/union-w12` at a58d5936d and master at a5e39f9bc. Both moved today, so where they differ I give each one's lines.
+I read `apx/union-w12` at f77f4ddb6 and master at 53ebcc226. Where they differ I give each one's lines.
 
 **This stops your build, so start here.** `frontend/src/core/sheet.css` (28) imports `glass-specular-track.css`, and the file is no longer in the package. Delete the line. The `@source` line for `useLiquidPress`, (138) on the branch and (136) on master, goes too. The hashed names on all of those lines change with the release.
 
@@ -183,19 +183,17 @@ I read `apx/union-w12` at a58d5936d and master at a5e39f9bc. Both moved today, s
 On the branch, `frontend/src/tiles/css/pages_home.css` (93 to 96) becomes:
 
 ```css
-.hp-floor > [data-state="closed"] > .hp-floor-body {
+.hp-floor > [data-state="closed"]:not([data-armed]) > .hp-floor-body {
     content-visibility: hidden;
-    transition: content-visibility var(--spring-present-duration) allow-discrete;
 }
 ```
 
-The `block-size: 0` goes, since glass closes the region itself now and that line would drop the height in one frame. The transition keeps the cards in view until the edge has closed over them.
+The `block-size: 0` goes, since glass closes the region itself now and that line would drop the height in one frame. Glass keeps `data-armed` on the region while its edge travels, so the cards stay in view until it has closed over them, on an iPhone as well.
 
 On master it's `frontend/src/tiles/css/pages.css`. (296 to 300) becomes the same rule, and the one that stops the motion on a wide page (303 to 306) becomes:
 
 ```css
-.hp:not([data-size="phone"]) .hp-floor > [data-slot="collapsible-content"],
-.hp:not([data-size="phone"]) .hp-floor > [data-state="closed"] > .hp-floor-body {
+.hp:not([data-size="phone"]) .hp-floor > [data-slot="collapsible-content"] {
     transition: none;
 }
 ```

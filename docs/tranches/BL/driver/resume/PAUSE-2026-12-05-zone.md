@@ -718,3 +718,5 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - **2026-12-29 20:59, dock pass 15 closed.** Its verify upholds NOT READY and adds a regression: after the page moves a resting dock, a change of seats throws the dock to its old place in one frame (40 px, 280 px when sticky). **Pass 16 started** (`wf_514ea933-50e`), scoped to that, gaggle's search bar, gregg's word, atlas's Filters seat, the nested announcement, one spec and the record.
 
 - 2026-12-29 22:26: the owner ruled on the dock (RULING.md); the design run `wf_69b1a59a-9f3` started as a seventh seat, since restraint is in its last review; atlas and the house session told; the house's questions answered in its own GLASS-UI.md.
+
+- 2026-12-29 22:51: restraint-1200's third review held after fixes with one item (a Button whose ground a site paints answers no press); a scoped fourth round is live on the same run. The ten older visual cells and the route change's blur go to stage B and the owner.

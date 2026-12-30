@@ -12,7 +12,7 @@ index ccd94b7..9c2e1e1 100644
          </CollapsibleContent>
      </Collapsible>
 diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
-index cf07621..50880cc 100644
+index cf07621..6c5c51c 100644
 --- a/src/components/_shared/disclosure/disclosure.css
 +++ b/src/components/_shared/disclosure/disclosure.css
 @@ -1,31 +1,5 @@
@@ -59,7 +59,7 @@ index cf07621..50880cc 100644
      .disclosure-icon {
          flex: none;
          inline-size: 1rem;
-@@ -105,51 +83,74 @@
+@@ -105,51 +83,77 @@
          rotate: 180deg;
      }
  
@@ -88,8 +88,11 @@ index cf07621..50880cc 100644
  
 -    .disclosure-content[data-disclosure="collapsible"] {
 -        --disclosure-content-size: var(--reka-collapsible-content-height);
++    /* Closing, the region is as tall as its row and no taller: a grid or a flex row that
++       stretched it would show the words below the edge until the end. */
 +    .disclosure-region[data-state="closed"] {
 +        grid-template-rows: minmax(0, 0fr);
++        block-size: max-content;
      }
  
 -    /* `--collapsible-gap` is the space between the trigger and the content: the region's
@@ -140,8 +143,8 @@ index cf07621..50880cc 100644
 -    .disclosure-content:not([data-armed])[data-state] {
 -        animation-name: none;
 +    /* The body keeps its own height, whatever the row's, so a row of it centred or a list in
-+       it never moves as the edge travels. Where a site bounds the region (a capped column),
-+       `align-self: stretch; min-block-size: 0` on the body gives it the region's. */
++       it never moves as the edge travels. A site caps the body and not the region: the edge
++       heads for the body's height, and one stopped short of it arrives in a few frames. */
 +    .disclosure-region > .disclosure-content-body {
 +        align-self: start;
 +    }
@@ -167,7 +170,7 @@ index cf07621..50880cc 100644
      }
  
      /* CLOSED AND STILL IN THE PAGE. The region rests as `hidden="until-found"`: the
-@@ -160,7 +161,7 @@
+@@ -160,7 +164,7 @@
         a width, that of its nearest positioned ancestor or the window's, so a part inside that
         measures itself has a line to measure; opening gives it the width of its own place.
         Where the engine cannot find hidden content, the same rule still hides it. */
@@ -176,7 +179,7 @@ index cf07621..50880cc 100644
          position: absolute !important;
          content-visibility: hidden !important;
          contain-intrinsic-inline-size: 100vw;
-@@ -173,44 +174,52 @@
+@@ -173,44 +177,52 @@
  
      /* OPENED BY A FIND OR A FAILED CHECK (`found.ts`). The browser scrolls to the words as it
         shows them, so the region has its full height from that frame and fades in. */
@@ -376,10 +379,10 @@ index 0000000..799b283
 +}
 diff --git a/src/components/_shared/disclosure/scope.ts b/src/components/_shared/disclosure/scope.ts
 new file mode 100644
-index 0000000..d72bf56
+index 0000000..5669f5a
 --- /dev/null
 +++ b/src/components/_shared/disclosure/scope.ts
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,36 @@
 +import { Comment, Fragment, getCurrentInstance, type VNode } from "vue";
 +
 +/** In development a comment beside a template's one root makes a fragment of the two. */
@@ -391,6 +394,9 @@ index 0000000..d72bf56
 +    return nodes.find((node) => node.type !== Comment) ?? tree;
 +}
 +
++/** The scopes of a slot's `:slotted` rules, which Vue's types leave out. */
++type Slotted = { slotScopeIds?: string[] | null };
++
 +/**
 + * The scope attributes Vue puts on this component's root for the `<style scoped>` of the
 + * templates that use it. A part whose `class` lands on a box inside its root binds them on
@@ -399,11 +405,16 @@ index 0000000..d72bf56
 +export function useScopeAttrs(): Record<string, ""> {
 +    const scopes: Record<string, ""> = {};
 +    let instance = getCurrentInstance();
++    // On a server a compiled wrapper keeps no tree to walk, and Vue hands the scopes the
++    // wrapper stands in down to its root as attributes.
++    for (const name of Object.keys(instance?.attrs ?? {}))
++        if (name.startsWith("data-v-")) scopes[name] = "";
 +    while (instance) {
 +        const { vnode, parent }: typeof instance = instance;
 +        if (vnode.scopeId) scopes[vnode.scopeId] = "";
++        for (const id of (vnode as Slotted).slotScopeIds ?? []) scopes[id] = "";
 +        // A wrapper whose one root is this part hands on the scope it stands in.
-+        if (!parent || rootOf(parent.subTree) !== vnode) break;
++        if (!parent?.subTree || rootOf(parent.subTree) !== vnode) break;
 +        instance = parent;
 +    }
 +    return scopes;

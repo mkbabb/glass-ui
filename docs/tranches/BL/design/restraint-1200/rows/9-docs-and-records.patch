@@ -11,7 +11,7 @@ index a3d0817..ff56fdc 100644
  utility shadow-cartoon-hover
  utility shadow-elevated
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index b0f0954..d45ceb8 100644
+index b0f0954..ee28502 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -44,8 +44,7 @@ write in its place, and there are no aliases.
@@ -24,7 +24,7 @@ index b0f0954..d45ceb8 100644
  - **The Configurator's stage gives way to its controls.** In one column the controls keep three
    control rows, or 40% of a short Configurator, and scroll in it. The stage takes the rest. In a
    short Configurator the stage used to hold 288 px and push the controls out of it.
-@@ -55,6 +54,47 @@ write in its place, and there are no aliases.
+@@ -55,6 +54,48 @@ write in its place, and there are no aliases.
    about 0.45 s where it took 0.51, and still does not overshoot.
  - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
  
@@ -36,6 +36,7 @@ index b0f0954..d45ceb8 100644
 +  least 120 ms. Under Reduce Motion the press looks the same.
 +- **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
 +  Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
++  A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
 +- **Nothing scales under a pointer.** The Slider's growth in the hand, a NumberField's held value
 +  and a SortableList's lifted row keep theirs, since each follows something you hold.
 +- **The gleam that followed the pointer is gone**, and so is the still light on a control that is
@@ -298,7 +299,7 @@ index 8cb8f12..73506ba 100644
  Acceptance bar for adding a new heavy-peer subpath: (a) the peer's
  transitive footprint is ≥ ~30 KB gz in the consumer's entry chunk, AND
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 8fba4e2..4dba971 100644
+index 8fba4e2..e1e784a 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
 @@ -374,15 +374,14 @@ name.
@@ -321,7 +322,7 @@ index 8fba4e2..4dba971 100644
    ```
  
  - **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
-@@ -428,6 +427,168 @@ name.
+@@ -428,6 +427,186 @@ name.
    name, where it was `{ response, zeta }`. The default is `world`: still no overshoot, and a
    warp lands in about 0.45 s where it took 0.51.
  
@@ -341,6 +342,14 @@ index 8fba4e2..4dba971 100644
 +  .mine { transition: background-color 180ms var(--ease-standard); }
 +  .mine:active { background-color: color-mix(in oklab, var(--foreground) 12%, transparent); }
 +  ```
++
++- **`data-press` on a part of glass's reads as a press**, whatever its value. If you mark a
++  Button, a Chip or a menu's row with that name for a reason of your own, it stands pressed all
++  the time: give your mark another name.
++
++- **A control of your own built from `chipVariants({ interactive: true })` presses as a Chip
++  does.** Take `tap-squish` off it and write nothing in its place. One that is chosen shows it by
++  its band, which wants `data-selectable` beside its `data-state="on"`.
 +
 +- **`useLiquidPress` is removed from `@mkbabb/glass-ui/motion`**, with its types
 +  `UseLiquidPressOptions` and `UseLiquidPressReturn`. Delete the call, its `handlers` and its
@@ -457,14 +466,14 @@ index 8fba4e2..4dba971 100644
 +  one you left there starts to apply. Read it once.
 +
 +- **A class that placed or sized the region does so no longer**, since it is one box in. Put a
-+  `grid-area`, a `grid-column` or a `flex` on the region by `style`. The box keeps its content's
-+  height; where you cap the region and its content scrolls, stretch the box to it:
++  `grid-area`, a `grid-column` or a `flex` on the region by `style`. Where a capped panel held
++  the region and its content scrolled, cap the box. The edge travels to the box's own height, so
++  under a cap on the panel it would head for all of the content and be there in three frames:
 +
 +  ```diff
-+  - <CollapsibleContent class="body">
-+  + <CollapsibleContent class="body" style="flex: 1; min-height: 0">
-+  - .body { flex: 1; min-height: 0; }
-+  + .body { align-self: stretch; min-height: 0; }
++  - .panel { max-height: 35dvh; }
++  - .panel > .body { flex: 1; min-height: 0; }
++  + .body { max-height: calc(35dvh - 2rem); }
 +  ```
 +
 +- **The region runs a transition, not an animation.** Code that waited for its `animationend`
@@ -474,7 +483,17 @@ index 8fba4e2..4dba971 100644
 +- **A region with `force-mount` closes.** It rests at no height and `inert`; it used to come back
 +  to its full height once the close had run. Its content is laid out at full size inside, so a
 +  measurement of `.disclosure-content-body` still reads it. To show it closed, hold it open and
-+  draw your own state.
++  draw your own state. If you skipped a closed one's drawing yourself, drop the `block-size: 0`
++  and skip it once it rests. The region carries `data-armed` while its edge travels, and content
++  skipped before then takes the height with it in one frame:
++
++  ```diff
++  - .rooms[data-state="closed"] { content-visibility: hidden; block-size: 0; }
++  + [data-state="closed"]:not([data-armed]) > .rooms { content-visibility: hidden; }
++  ```
++
++- **To open and close with no motion**, write `transition: none` on the region,
++  `[data-slot="collapsible-content"]`, where it used to be `animation: none`.
 +
 +- **A Configurator's section moves on `--spring-present`**, the clock the other two use, where it
 +  read `--spring-dock`.
@@ -490,7 +509,7 @@ index 8fba4e2..4dba971 100644
  ### Fields and editors
  
  - **`Slider`'s `loupe` is removed.** Delete the prop. A held slider shows its expanded view, and
-@@ -805,6 +966,7 @@ above say more.
+@@ -805,6 +984,7 @@ above say more.
  | `--radius-panel` | `--radius-surface` |
  | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
  | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
@@ -541,6 +560,18 @@ index 521d45a..7c2d68c 100644
          "motionWeightOf",
          "readReducedMotion",
          "routeNav",
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 83d1b97..b487199 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -38,3 +38,7 @@ independent from geometry:
+ An unplated glyph is ordinary DOM. Interactive icon-only chips need an accessible
+ name on their actual button. Use ToggleGroup or SegmentedTabs when the owner requires
+ exclusive selection or roving focus rather than coordinating independent chips by hand.
++
++`chipVariants` is the recipe without the part. With `interactive: true` a control of your own
++takes the Chip's hover and press; a chosen one writes `data-selectable` and `data-state="on"` for
++the band.
 diff --git a/src/components/easing/README.md b/src/components/easing/README.md
 index e2c1e3a..fac917c 100644
 --- a/src/components/easing/README.md

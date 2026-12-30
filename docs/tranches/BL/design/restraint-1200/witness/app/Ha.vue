@@ -45,9 +45,8 @@ const a = ref(true), b = ref(true), c = ref(true);
 .old .hp-floor-body[data-state="closed"] { content-visibility: hidden; block-size: 0; transition: content-visibility var(--spring-present-duration) allow-discrete; }
 .old:not([data-size="phone"]) .hp-floor-body { transition: none; animation: none; }
 /* the letter's; apx/union-w12 has no rule that stops the motion on a wide page (`moves`) */
-.new .hp-floor > [data-state="closed"] > .hp-floor-body { content-visibility: hidden; transition: content-visibility var(--spring-present-duration) allow-discrete; }
-.new:not([data-size="phone"], .moves) .hp-floor > [data-slot="collapsible-content"],
-.new:not([data-size="phone"], .moves) .hp-floor > [data-state="closed"] > .hp-floor-body { transition: none; }
+.new .hp-floor > [data-state="closed"]:not([data-armed]) > .hp-floor-body { content-visibility: hidden; }
+.new:not([data-size="phone"], .moves) .hp-floor > [data-slot="collapsible-content"] { transition: none; }
 /* union-w12, tiles/css/pages_wide.css:114 to :127 */
 .hp-climate-floors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
 .hp-climate-floors > * { display: grid; grid-template-rows: auto minmax(0, 1fr); }

@@ -1,0 +1,9 @@
+// masks.mjs <build> [chromium|webkit]: a glass control a site paints itself, hovered then pressed: the pixels that change past the hover, and the scale.
+import path from "node:path"; import { HERE, chromium, read, serve, webkit } from "./lib.mjs";
+const [label, engine = "chromium"] = process.argv.slice(2), S = await serve(path.join(HERE, "builds", label));
+const b = await (engine === "webkit" ? webkit : chromium).launch();
+try { for (const theme of ["light", "dark"]) { const c = await b.newContext({ viewport: { width: 1200, height: 400 } }); try { const p = await c.newPage(); await p.goto(`${S.base}/?scene=masks&theme=${theme}`); await p.waitForFunction(() => window.__ready); await p.waitForTimeout(400);
+  for (const k of await p.$$eval("[data-k]", (e) => e.map((x) => x.dataset.k))) { const l = p.locator(`[data-k="${k}"]`), bx = await l.boundingBox(), clip = { x: bx.x - 4, y: bx.y - 4, width: bx.width + 8, height: bx.height + 8 }; const shot = async () => read(await p.screenshot({ clip })), diff = (m, n) => { let d = 0; for (let i = 0; i < m.data.length; i++) d = Math.max(d, Math.abs(m.data[i] - n.data[i])); return d; };
+    await p.mouse.move(5, 390); await p.waitForTimeout(350); const rest = await shot(); await p.mouse.move(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.waitForTimeout(400); const hover = await shot(); await p.mouse.down(); await p.waitForTimeout(350); const press = await shot(); const sc = await l.evaluate((e) => [getComputedStyle(e).scale, getComputedStyle(e).transform, e.hasAttribute("data-press")]); await p.mouse.move(5, 390); await p.mouse.up(); await p.keyboard.press("Escape"); await p.waitForTimeout(300);
+    console.log(`${label} ${engine} ${theme} ${k}: rest to hover ${diff(rest, hover)}, hover to press ${diff(hover, press)} of 255; scale ${sc.join(" ")}`); }
+} finally { await c.close(); } } } finally { await b.close(); S.close(); }

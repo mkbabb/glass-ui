@@ -109,3 +109,53 @@ The letter has to give the lines: the state read from the region, `[data-state="
 
 - Any WebKit, by me. Items 1 to 4 are about markup and selectors and don't depend on the engine.
 - `buttons.mjs`, `tone.mjs`, `parts.mjs` and the visual specs were read from the seat's logs, not run again. `verify:package` too.
+
+## Round 3
+
+Read 2026-12-29 22:55 by an independent critic (claude-opus-5-6), on its own archive of `3f849818a` with sheets-1200's 14:16 cut and material-1200's 12:06 cut. **Verdict: holds after fixes.** Round 2's five are cured, and the engine held in every seat I put it in. One thing is left, and it comes from the row itself: a Button that a site paints by its own rule used to shrink under a press, and now does nothing at all. Nobody told the sites.
+
+### Blocking
+
+**1. A Button whose fill a site writes itself no longer answers a press.** The shrink was the one answer that didn't depend on the fill. A site's `<style scoped>`, and any sheet outside a layer, beats every fill in `@layer components.glass`, so the hover's paint covers the press's. A quiet Button's words take the same ink hovered and pressed, so nothing else changes either. I put five sites' own rules on glass's Button (`witness/critic-r3/masks.mjs`, Chromium, a held pointer, the greatest change from hovered to pressed). The figures are the same in light and dark:
+
+| Site's Button | Lanes ahead | This lane |
+| --- | --- | --- |
+| keyframes.js, Reverse (`demo/styles/playback-idiom.css:63`) | scale 0.97 | 0 of 255, no scale |
+| sci-report, every quiet Button on the grades routes (`grades-controls.css:233`) | scale 0.97 | 0, no scale |
+| fourier, a card's like (`GalleryCard.vue:414`) | scale 0.97 | 0, no scale |
+| fourier, the search's clear (`PaperSearchInput.vue:165`) | scale 0.97 | 0, no scale |
+| glass's own quiet Button, for comparison | scale 0.97 | 16 in light, 15 in dark |
+
+`data-press` is written on each, so a rule can read it. Three letters say otherwise. fourier's says "Nothing to change for the press". sci-report's says "Two small ones" and names neither. keyframes.js's says "Button's press is a tint now". MIGRATION tells a site what to do with a control of its own and with `tap-squish`, and nothing about a glass part it has painted over. This is the brief's own line, that a pressed part must still answer the finger at once.
+
+What to do:
+- A paragraph in MIGRATION: a rule of yours that sets a glass control's background outside a layer covers its press, so give it an `:is(:active, [data-press])` step past its hover.
+- The line for each in the three letters.
+- A sweep of every site for the rest. `masks.py` lists the classes a site gives a glass control that set a background and have no `:active`. It finds classes only, so a rule on `.button` or a `data-slot` needs its own look. It also turned up, read and not run: fourier's `PaperTocTree.vue:240`, and the invitation's Directions (`Details.vue:238`, `background: none`), whose letter says one line to refresh.
+- `masks.mjs` or its like among the landing's witnesses. `parts.mjs` reads glass's own page, where nobody paints over anything, so it can't see this.
+
+If glass can carry it instead, by a channel a site's background doesn't cover, that is better than five letters. It mustn't be a scale.
+
+### Holds
+
+- **The patches.** `cure.patch` applies on the base. The six rows in order and `cure-on-ahead.patch` give one tree, and it is the seat's. The MIGRATION and CHANGELOG records are in the package, line for line.
+- **Round 2's items 1 to 4.** The server render's five tests pass. On my own build in Chromium `ha.mjs` is 17 of 17 and `marks.mjs` 34 of 34. The second `row("press")` is in atlas's letter with its lines.
+- **`region.mjs`** on my build: green, and the lanes ahead jump in all eight turns at 70 ms. While the edge travels at four times the CPU cost the longest of 127 frames was 16.5 ms, and 10.2 on the lanes ahead.
+- **The engine in seats it hadn't been read in** (`attack.mjs`, Chromium, with and without Reduce Motion): in a flex column, with margins of its own, wider than its parent, inside another fold that closes as it opens, six turns 30 ms apart, hidden by KeepAlive half-way, disabled and then opened by its model, in a Dialog. All end where they should with no page error. Margins given by class now travel with the edge; before, the last 32 px went in one frame.
+- **Types** are clean. Of 1,031 unit tests over the sheets and the parts touched, 10 fail on my tree, each for want of `dist/` or `docs/`, which it doesn't have.
+- **The letters' lines**: about 75 checked at the commits named, and all stand. gaggle's gives `data.css` with no path; it is in `dashboard/src/report/styles/`.
+
+### Notes
+
+- **Padding on the region by `style` cuts.** The old keyframe took the region's padding from 0. Now a region with `style="padding: 12px"` and a 1 px border opens at 26 px in its first frame and closes with a last step of 26 (2 px before). MIGRATION sends a site to `style` for placing the region, so add that padding goes in the `class`. No site does this today.
+- **The library's floor is Safari 16.4 and Firefox 114, and neither has `@starting-style`.** There a fold that was hidden opens in one frame, where the keyframes played. The overlays' entrances already behave so. LANDING should say it.
+- **`region.mjs` in its present form is red on the lanes ahead for the Configurator's section under Reduce Motion**, and LANDING's table has "pass". The fade there sits on the box between the region and the body, which the reader skips. The table is right and the reader isn't.
+- Home Assistant's branch has moved to dac773922: `pages_wide.css` (306) is (309) now.
+- A `.rail-fill` section still goes from 343 to 76 px in one frame as it closes, and opens in one, as on the lanes ahead. It isn't this lane's.
+
+### Not read
+
+- **WebKit, by me.** I queued one hold at 22:17 and it hadn't come by 22:50, so I took it off the line. Item 1 is about which rule wins and doesn't depend on the engine. The seat's WebKit logs are there and green: Buttons in both themes, the parts cells, `region`, `ha`, and the capped panel after its cure.
+- `buttons.mjs`, `tone.mjs`, `parts.mjs`, `verify:package` and the visual specs were read from the seat's logs, not run again. `letters.py` too.
+
+My tree and builds are deleted and logged. To run the cells again, lay the stack in `trees/c3` with branches `ahead` and `work`, then `bash witness/critic-r3/build.sh` and `node masks.mjs cure` through the guard.

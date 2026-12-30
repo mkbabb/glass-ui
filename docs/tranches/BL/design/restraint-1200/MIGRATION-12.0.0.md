@@ -15,6 +15,14 @@
   .mine:active { background-color: color-mix(in oklab, var(--foreground) 12%, transparent); }
   ```
 
+- **`data-press` on a part of glass's reads as a press**, whatever its value. If you mark a
+  Button, a Chip or a menu's row with that name for a reason of your own, it stands pressed all
+  the time: give your mark another name.
+
+- **A control of your own built from `chipVariants({ interactive: true })` presses as a Chip
+  does.** Take `tap-squish` off it and write nothing in its place. One that is chosen shows it by
+  its band, which wants `data-selectable` beside its `data-state="on"`.
+
 - **`useLiquidPress` is removed from `@mkbabb/glass-ui/motion`**, with its types
   `UseLiquidPressOptions` and `UseLiquidPressReturn`. Delete the call, its `handlers` and its
   `pressStyle`, and give the element an `:active` fill as above.
@@ -130,14 +138,14 @@
   one you left there starts to apply. Read it once.
 
 - **A class that placed or sized the region does so no longer**, since it is one box in. Put a
-  `grid-area`, a `grid-column` or a `flex` on the region by `style`. The box keeps its content's
-  height; where you cap the region and its content scrolls, stretch the box to it:
+  `grid-area`, a `grid-column` or a `flex` on the region by `style`. Where a capped panel held
+  the region and its content scrolled, cap the box. The edge travels to the box's own height, so
+  under a cap on the panel it would head for all of the content and be there in three frames:
 
   ```diff
-  - <CollapsibleContent class="body">
-  + <CollapsibleContent class="body" style="flex: 1; min-height: 0">
-  - .body { flex: 1; min-height: 0; }
-  + .body { align-self: stretch; min-height: 0; }
+  - .panel { max-height: 35dvh; }
+  - .panel > .body { flex: 1; min-height: 0; }
+  + .body { max-height: calc(35dvh - 2rem); }
   ```
 
 - **The region runs a transition, not an animation.** Code that waited for its `animationend`
@@ -147,7 +155,17 @@
 - **A region with `force-mount` closes.** It rests at no height and `inert`; it used to come back
   to its full height once the close had run. Its content is laid out at full size inside, so a
   measurement of `.disclosure-content-body` still reads it. To show it closed, hold it open and
-  draw your own state.
+  draw your own state. If you skipped a closed one's drawing yourself, drop the `block-size: 0`
+  and skip it once it rests. The region carries `data-armed` while its edge travels, and content
+  skipped before then takes the height with it in one frame:
+
+  ```diff
+  - .rooms[data-state="closed"] { content-visibility: hidden; block-size: 0; }
+  + [data-state="closed"]:not([data-armed]) > .rooms { content-visibility: hidden; }
+  ```
+
+- **To open and close with no motion**, write `transition: none` on the region,
+  `[data-slot="collapsible-content"]`, where it used to be `animation: none`.
 
 - **A Configurator's section moves on `--spring-present`**, the clock the other two use, where it
   read `--spring-dock`.
@@ -159,4 +177,3 @@
 | `--reka-accordion-content-height` | nothing, as above |
 | `--reka-accordion-content-width` | nothing, as above |
 | `--disclosure-content-size` | nothing |
-
