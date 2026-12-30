@@ -124,11 +124,20 @@ describe("a Dialog turns where it stands", () => {
                     await press(page, cell, '[data-testid="trigger"]');
                     await page.waitForSelector(SURFACE);
                     await page.waitForTimeout(1200);
+                    const box = (await page.locator('[data-testid="trigger"]').boundingBox())!;
                     await startSampling(page, SURFACE, 1500);
                     await page.waitForTimeout(30);
+                    // The press comes on the first frame that has begun to fade, and not after a
+                    // set wait: under Reduce Motion the fade is 150 ms, and a busy machine spent
+                    // it before the press.
+                    const fading = page.waitForFunction(
+                        (sel) => Number(getComputedStyle(document.querySelector(sel)!).opacity) < 0.95,
+                        SURFACE,
+                        { polling: "raf", timeout: 2000 },
+                    );
                     await page.keyboard.press("Escape");
-                    await page.waitForTimeout(70);
-                    await press(page, cell, '[data-testid="trigger"]');
+                    await fading;
+                    await pressAt(page, cell, box.x + box.width / 2, box.y + box.height / 2);
                     const frames = await collect(page);
                     const last = frames[frames.length - 1];
                     const reading = {
