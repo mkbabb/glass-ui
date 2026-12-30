@@ -5,7 +5,8 @@ import "./enlarged-text.fixture.css";
 import { createApp, h } from "vue";
 import { Select, SelectTrigger, SelectValue } from "@glass/components/select";
 
-type Props = { class?: string; style?: string };
+/** `in` is the style of the box the trigger stands in. */
+type Props = { class?: string; style?: string; in?: string };
 
 const TRIGGERS: Record<string, Props> = {
     rung: {},
@@ -37,6 +38,17 @@ const TRIGGERS: Record<string, Props> = {
     "sized by its content box": { class: "box-content" },
     "value at the top": { class: "items-start" },
     "padded above": { class: "pt-3" },
+    "a least height, by class": { class: "min-h-[44px]" },
+    "no least height": { class: "min-h-0" },
+    "a least height over a set one": { class: "h-8 min-h-[44px]" },
+    "a least height, none by rule": { style: "min-height: 0" },
+    "its content's by rule, over a least": { style: "height: auto; min-height: 44px; padding: 0 8px" },
+    "its content's, over a taller least": { class: "h-auto min-h-[44px]" },
+    "its content's, at most": { class: "h-auto max-h-8" },
+    "at most, by rule": { style: "max-height: 40px" },
+    "all of a set height": { class: "h-full", in: "height: 40px" },
+    "its content's in a wide window": { class: "h-8 sm:h-auto" },
+    "a least height in a wide window": { class: "sm:min-h-[44px]" },
 };
 
 export function mount(dark: boolean, types?: string[]): void {
@@ -49,8 +61,8 @@ export function mount(dark: boolean, types?: string[]): void {
         h(
             "div",
             { style: "display: grid; grid-template-columns: 100%; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
-            Object.entries(triggers).map(([name, props]) =>
-                h("div", { key: name, id: name }, [
+            Object.entries<Props>(triggers).map(([name, { in: style, ...props }]) =>
+                h("div", { key: name, id: name, style }, [
                     h(Select, { modelValue: "a" }, () => h(SelectTrigger, { "aria-label": name, ...props }, () => h(SelectValue, null, () => "Every county in the state"))),
                 ]),
             ),

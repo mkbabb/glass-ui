@@ -8,7 +8,7 @@ export interface SelectTriggerProps {
 </script>
 
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, onMounted, ref, useAttrs, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
@@ -54,6 +54,20 @@ const grows = computed(() =>
           ? "padded"
           : "",
 );
+/* A value takes a second line only in a trigger that can hold it: one whose least height
+ * follows its content, or whose height does with no `max-height`. A class or a rule of the
+ * site's own can change either, so the browser is asked. An engine that can't say keeps the
+ * one line. */
+const trigger = ref<{ $el: HTMLElement } | null>(null);
+const canGrow = ref(true);
+function readGrowth(): void {
+    const style = trigger.value?.$el.computedStyleMap?.();
+    const says = (name: string) => String(style?.get(name));
+    canGrow.value =
+        /content$/.test(says("min-height")) || (/^auto$|content$/.test(says("height")) && says("max-height") === "none");
+}
+onMounted(readGrowth);
+watch(siteClass, readGrowth, { flush: "post" });
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
     return forwarded;
@@ -76,6 +90,7 @@ const forwardedAttrs = computed(() => {
        without it a trigger a host sets lower (a compact `h-8`) painted under the touch
        target on a phone. -->
     <RekaSelectTrigger
+        ref="trigger"
         data-slot="select-trigger"
         data-control-target
         :data-grows="grows"
@@ -93,7 +108,7 @@ const forwardedAttrs = computed(() => {
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
                 'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
-                large ? '[&>span]:line-clamp-1' : '[&>span]:line-clamp-(--_select-lines)',
+                large || !canGrow ? '[&>span]:line-clamp-1' : '[&>span]:line-clamp-(--_select-lines)',
                 grows === undefined && 'py-2',
                 props.class,
             )

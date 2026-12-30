@@ -239,8 +239,10 @@
        tall as its rung, or as a height the site sets, and never shorter than what it holds, so
        text a reader has enlarged makes it taller. The value takes one line up to a line of
        `--_select-line`, and past it the lines it needs. The type a trigger wears by default,
-       and glass's body type, stay within that at the usual size. A type class with a taller line
-       isn't marked; larger type from a site's own rule reads as enlarged text. An engine without unit division keeps the one line.
+       and glass's body type, stay within that at the usual size. A type class with a taller
+       line isn't marked; larger type from a site's own rule reads as enlarged text. A
+       `min-height` of the site's own replaces the least height here, and there
+       SelectTrigger.vue keeps the value on one line. So does an engine without unit division.
        The least height counts the block padding, which moves nothing round a centred line in a
        set height, so under a mouse it is nought there, a site's own too, and opens past that
        line. On touch it makes one line the touch target's height, whatever a padding class
