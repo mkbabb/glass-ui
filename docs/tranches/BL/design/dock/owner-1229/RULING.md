@@ -68,3 +68,11 @@ What that settles, and what the orchestrator rules from it:
 4. **Motion is to be liquid.** The parting as one shape, with a neck that thins and lets go, comes back as a requirement and is no longer an extra that ships only if there is room. It may not cost the frame rate on Safari on iOS.
 5. **The segmented strip gets the same mark as a lens** that can be dragged, by choice of the site, with rounder ends. It is drawn in the same run as the dock, since it is one mark; the warm track gives only its corner.
 6. A dock that shows a title and two arrows needs an order of its own: which part names the place, which part moves, and what groups them.
+
+## Three findings from a site built on glass, for the motion (recorded 2026-12-30 08:08)
+
+A site's session sent these from its own work in WebKit at 390 px. They are its readings; none was repeated here.
+
+1. **The first frame is where a move goes wrong.** It cost 50 to 71 ms there until the parts were on their layers beforehand and nothing mounted in that frame. Read the first frame of every motion here by itself, in WebKit, and not only the frames after it. Our bound leaves no `will-change` on at rest, so a layer is raised when a hand arrives (a hover, a press going down) and let go when the part has come to rest.
+2. **One position on one spring**, steered alike by finger, wheel, key and press, and caught at any moment, is what cured its jitter. The strip's lens and the dock's mark each hold to that.
+3. **One gesture has one owner from start to end.** What is under the hand moves while it has somewhere to go; otherwise its container does. A dragged lens in a strip that scrolls needs this rule.
