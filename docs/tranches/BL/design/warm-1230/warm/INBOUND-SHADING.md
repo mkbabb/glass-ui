@@ -7,3 +7,10 @@ Read `/Users/mkbabb/Programming/.u-build/o1230-proto/shading/FOUND.md` before th
 - The side dock's fault, with its cause and cure, is in the same file.
 
 Until the law of `~/.dev-logs/glass-studies-1230/SURFACES.md` stands: one flat fill, one 1 px edge equal on four sides, no shadow on anything that sits in the page. Whether a floating part has a small one is for that law.
+
+Added 14:46, from the four tool sites (`~/.dev-logs/glass-studies-1230/tools-sites.md`):
+
+- `<Card :shadow="false">` still draws a rim and a shadow. The source agrees: `.glass-resting` sets both (`src/styles/glass/ladder.css`), and `.card[data-shadow]` only replaces them. Cure it here: `false` means no shadow and no rim, the even edge kept.
+- A button sits in the page, so it has no shadow. Today it casts the floating plate's.
+- Off is `0 0 #0000`, never `none`: `none` inside a shadow list voids the declaration.
+- keyframes copies the dock's halo for its page changes. Name the halo's change in the CHANGELOG and MIGRATION, or its copy flashes.
