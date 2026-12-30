@@ -44,10 +44,10 @@ Select triggers your own CSS styles. Both are described below.
   from its classes (`h-8`, `h-auto`, `text-prose`), with four exceptions, all from what your
   page adds:
   - **Type with a line over 30px, set in your own CSS or by an arbitrary class such as
-    `text-[24px]/8`.** In a window 1,900px wide or more the limit is 34px. Past it the type
-    reads as enlarged text, so a long value wraps and the trigger grows:
-    24px type on a 32px line goes from 40px to 102px where the value takes three lines. For one
-    line in type of your own, set `-webkit-line-clamp: 1` on the trigger's `span`.
+    `text-[24px]/8`.** In a window past 1,850px the limit rises, to 34px. Past it the type
+    reads as enlarged text, so a long value wraps and the trigger grows: 24px type on a 32px
+    line goes from 40px to 102px where the value takes three lines. For one line in type of
+    your own, set `-webkit-line-clamp: 1` on the trigger's `span`.
   - **`height: auto` in your own CSS, or a percentage of a parent with no height.** Under a
     mouse the trigger loses its block padding, so 42.6px becomes 26.6px. Use the class
     `h-auto` or `h-full` and it keeps its height, or set the `min-height` you want. On touch,
