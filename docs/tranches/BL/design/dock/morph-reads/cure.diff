@@ -1,0 +1,13 @@
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ hostStyle, in attach() @@
+-            hostStyle = new MutationObserver(() => {
++            // The morph writes `--dock-morph-t` here on every frame. That record is no host's
++            // move, and answering it read the page's style and layout once a frame.
++            const withoutMorph = (style: string | null) => (style ?? "").replace(/--dock-morph-t:[^;]*;?\s*/, "").trim();
++            hostStyle = new MutationObserver((records) => {
++                const now = withoutMorph(root.getAttribute("style"));
++                if (records.every((r) => r.attributeName === "style" && withoutMorph(r.oldValue) === now)) return;
+@@
+-            hostStyle.observe(root, { attributes: true, attributeFilter: ["style", "class"] });
++            hostStyle.observe(root, { attributes: true, attributeOldValue: true, attributeFilter: ["style", "class"] });
