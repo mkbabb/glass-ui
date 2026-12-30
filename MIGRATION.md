@@ -73,8 +73,10 @@ the new ink unless it sets that too.
   the content (`height: auto`) and pads it takes the class `h-auto`, and keeps the padding.
 - **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem.
 - **A Select trigger whose own CSS gives it a line over 30px grows with a long value**, as enlarged text does.
-  For one line, set `-webkit-line-clamp: 1` on the trigger's `span`, or use a class: `text-2xl` and up,
-  `text-heading`, `text-title` and `leading-8` and up keep the height and the one line.
+  For one line, set `-webkit-line-clamp: 1` on the trigger's `span`, or use a class: glass's larger
+  type classes, `text-2xl` and up and `leading-8` and up keep the height and the one line.
+- **A box that scrolls counts a Slider's 24px target.** With a mouse, one that ends at a small slider's own edge
+  can scroll 6px, and at a medium one's 2px. 6px of padding round the slider stops it.
 - **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
   target as an area around them. A `glass-hit` element after a Button's content carries it, so a rule on
   a Button's `:last-child` or `space-x-*` finds one more child.

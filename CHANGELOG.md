@@ -445,6 +445,10 @@ Fixed:
   The small slider's was 12px. Nothing moves: the box, the band and the thumb keep their size.
   The target reaches past the small slider's box, so a control 4px away gives up 2 or 3px of
   its near edge to it.
+  A box that scrolls counts that target. With a mouse, one that ends at a small slider's own edge can now
+  scroll 6px, and at a medium one's 2px; where scrollbars take up room, one appears and the slider gets
+  narrower. Give the box 6px of padding above and below the slider, or beside a vertical one, and nothing
+  scrolls or moves.
   A spectrum slider's thumb now has its full 44px on touch, where it had 40.
   In a range whose ends are close, a press goes to the end it is nearer, as it does on touch.
 - **A mark you draw in a Slider thumb's `::after` stays where you put it**, with a mouse and on touch,
@@ -460,13 +464,17 @@ Fixed:
   CSS (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes. A trigger with
   a `min-height` of your own and no height keeps to it when the text grows; add `h-auto` and it grows. One
   with `h-full` grows only where its parent does.
-  - **Large type by a class keeps its height and its one line**: `text-heading`, `text-title`,
-    `text-display*`, `text-2xl` and up, and `leading-8` and up. It doesn't grow with the text either.
+  - **Large type by a class keeps its height and its one line**: `text-prose`, `text-math-body`,
+    `text-mono-prose`, `text-subheading`, `text-heading`, `text-title`, `text-hero`, `text-display*`,
+    `text-proportional-*`, `text-2xl` and up, `leading-relaxed`, `leading-loose`, `leading-prose` and
+    `leading-8` and up. It doesn't grow with the text either.
+  - **So does a layout by a class**: `block`, `grid`, `flex-col`, `flex-wrap`, `box-content`,
+    `items-start` and the like, or padding on one side (`pt-3`).
 
   These heights move with a mouse, all from what your page adds:
   - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`.** It reads
     as enlarged text, so a value too long for one line wraps: 24px type on a 32px line goes from 40px to
-    102px where the value takes three lines. For one line always, set `-webkit-line-clamp: 1` on the
+    102px where the value takes three lines. In a window past 1,850px the limit rises, to 34px. For one line always, set `-webkit-line-clamp: 1` on the
     trigger's `span`.
   - **`height: auto` in your own CSS, or a percentage of a parent with no height.** The trigger loses its
     block padding, so 42.6px becomes 26.6px. Use the class `h-auto` or `h-full` and it keeps it.
