@@ -10,14 +10,9 @@ name: release
 # routed to the GATES band at P-CLOSE-BATTERY — see
 # docs/tranches/BJ/formation/stability/TERMINAL-ROUTINGS.md §GESTALT-1 INC-2.
 #
-# [2026-09-22 · BK register wave N-5] TRUSTED PUBLISHING. The publish step is ready for npm's
-# OIDC trusted publisher (npm >= 11.5.1; `id-token: write` is already granted). The owner's
-# one web act finishes it: npmjs.com → @mkbabb/glass-ui → Settings → Trusted Publisher →
-# GitHub Actions, with organization or user `mkbabb`, repository `glass-ui`, workflow
-# filename `release.yml`, environment name left blank → Set up connection. npm tries OIDC
-# before the token, so `NODE_AUTH_TOKEN` stays until the first OIDC publish succeeds; then
-# the `NPM_TOKEN` secret is deleted and the `env:` line with it. Removing the token BEFORE
-# the publisher is enabled breaks the next cut.
+# TRUSTED PUBLISHING. npm publishes by its trusted publisher (OIDC), since 2026-12-29: the
+# package's settings on npmjs.com name this repository and this file, `release.yml`, and the
+# job's `id-token: write` signs the request. It needs npm >= 11.5.1 and no token.
 on:
     push:
         tags:
@@ -88,5 +83,3 @@ jobs:
                   echo "tag=$T" >> "$GITHUB_OUTPUT"
             - name: publish
               run: npm publish --ignore-scripts --access public --provenance --tag "${{ steps.tag.outputs.tag }}"
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
