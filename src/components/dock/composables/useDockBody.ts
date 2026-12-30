@@ -282,6 +282,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     // O-268: whether the root or an ancestor is `position: fixed`, read once and again on a resize.
     let fixedLayer: boolean | null = null;
     function readLayer(el: HTMLElement, again: boolean): void {
+        Z = (el as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
         if (fixedLayer === null || again) {
             fixedLayer = false;
             for (let a: Element | null = el; a && !fixedLayer; a = a.parentElement) fixedLayer = getComputedStyle(a).position === "fixed";
@@ -809,8 +810,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         }
         const el = root();
         if (!el || !el.isConnected) return;
-        Z = (el as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
         readLayer(el, reason === "resize");
+        if (reason === "ro" || reason === "exchange") followPage(el);
         const reduce = o.reducedMotion();
         const prevPainted = painted();
         // The trigger frame reads the new layout once. The flags that change layout
@@ -1527,17 +1528,39 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             });
         });
     }
-    /** The stale box, read once at layout with no travel, where a travel is asked. The page can
-     *  also move a resting dock with no resize (a block above it, a font): its place is
-     *  compared with the one it was read at, so the travel starts from where it stands. */
-    function readStale(): void {
-        if (raf !== null || travelling) return;
-        const el = root();
-        if (!stale && el && layout) {
-            readLayer(el, false);
-            const b = rectOf(el);
-            if (Math.abs(b.l + layoutShed - layout.l) <= 0.5 && Math.abs(b.t - layout.t) <= 0.5) return;
+    /** The page can move a dock with no resize (a block above it, a font, a scroll under a sticky
+     *  dock): all that is held in the page's px goes with it, so nothing is carried from the place it
+     *  left. A change of the seats is seen after it has happened, and it can move the dock too. A root
+     *  whose growth from its start, its middle or its end does not say where it stands is read once
+     *  more at its old size: that is where it stood. */
+    function followPage(el: HTMLElement): void {
+        const was = layout;
+        if (!was || stale) return;
+        readLayer(el, false);
+        let b = rectOf(el);
+        const w = was.r - was.l + 2 * layoutShed;
+        const h = was.b - was.t;
+        const dw = b.r - b.l - w;
+        const dh = b.b - b.t - h;
+        const holds = (d: number, s: number) => [0, 0.5, 1].some((k) => Math.abs(d + k * s) <= 0.5);
+        if (holds(b.l + layoutShed - was.l, dw) && holds(b.t - was.t, dh)) return;
+        if (Math.abs(dw) > 0.5 || Math.abs(dh) > 0.5) {
+            const css = el.style.cssText;
+            el.style.cssText = `${css};transition:none;box-sizing:border-box;flex:none;min-width:0;max-width:none;min-height:0;max-height:none;width:${w}px;height:${h}px`;
+            b = rectOf(el);
+            el.style.cssText = css;
         }
+        const x = b.l + layoutShed - was.l;
+        const y = b.t - was.t;
+        layout = { l: was.l + x, t: was.t + y, r: was.r + x, b: was.b + y };
+        for (const t of regions.values()) (t.cx += x), (t.cy += y);
+        for (const t of seats.values()) (t.ox += x), (t.oy += y);
+    }
+    /** The box read where a travel is asked, before it: a stale one at layout, with no travel. */
+    function readStale(): void {
+        const el = root();
+        if (el && layout && !stale) return followPage(el);
+        if (raf !== null || travelling) return;
         stale = false;
         resized = true;
         sync("resize");
@@ -1564,6 +1587,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             mo = new MutationObserver((recs) => {
                 // The run's mark drawn or taken off is no change of content.
                 if (recs.every(isMarkRecord)) return;
+                const el = root();
+                if (el) followPage(el);
                 onRunRecords(recs);
                 sync("content");
             });
