@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/t16
+
+ ❯ tests/styles/dissolve.test.ts (22 tests | 1 failed) 107ms
+     × owns the root's OWN reduced-motion exit — the material release and the fade survive 5ms
+(node:60168) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/t16/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+ ❯ read tests/styles/dissolve.test.ts:47:39
+     45|
+     46| const REPO_ROOT = process.cwd();
+     47| const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel…
+       |                                       ^
+     48| const readStyle = (rel: string): string => read(join("src/styles", rel…
+     49|
+ ❯ tests/styles/dissolve.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 84 passed (85)
+      Tests  1 failed | 923 passed | 2 expected fail (926)
+   Start at  05:00:49
+   Duration  28.34s (transform 1.79s, setup 3.21s, import 9.87s, tests 17.32s, environment 14.46s)
+

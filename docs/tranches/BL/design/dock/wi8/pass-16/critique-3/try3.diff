@@ -1,0 +1,39 @@
+diff -ru src/components/dock/GlassDock.vue try/src/components/dock/GlassDock.vue
+--- src/components/dock/GlassDock.vue	2026-12-30 05:19:13
++++ try/src/components/dock/GlassDock.vue	2026-12-30 06:38:45
+@@ -427,8 +427,8 @@
+         const leave = open ? summaryEl.value : fullEl.value;
+         const enter = open ? fullEl.value : summaryEl.value;
+         body.postureFaces(fullEl.value, summaryEl.value);
+-        body.exchange(leave, enter, "layers");
+         dockEl.value?.setAttribute("data-morphing", "");
++        body.exchange(leave, enter, "layers");
+         outerLeavingLayer.value = outerCurrentLayer.value;
+         outerCurrentLayer.value = open ? "full" : "summary";
+         body.onSettle(() => {
+diff -ru src/components/dock/composables/useDockBody.ts try/src/components/dock/composables/useDockBody.ts
+--- src/components/dock/composables/useDockBody.ts	2026-12-30 05:19:13
++++ try/src/components/dock/composables/useDockBody.ts	2026-12-30 06:38:45
+@@ -850,7 +850,7 @@
+         const el = root();
+         if (!el || !el.isConnected) return;
+         readLayer(el, reason === "resize");
+-        if (reason === "ro" || reason === "exchange" || reason === "posture") followPage(el);
++        if (reason === "ro" || reason === "exchange") followPage(el);
+         const reduce = o.reducedMotion();
+         const prevPainted = painted();
+         // The trigger frame reads the new layout once. The flags that change layout
+@@ -1611,13 +1611,9 @@
+         if (holds(b.l + layoutShed - was.l, dw) && holds(b.t - was.t, dh)) return;
+         if (Math.abs(dw) > 0.5 || Math.abs(dh) > 0.5) {
+             const css = el.style.cssText;
+-            const cls = el.className;
+-            el.classList.toggle("expanded", lastPosture);
+-            el.classList.toggle("collapsed", !lastPosture);
+             el.style.cssText = `${css};box-sizing:border-box;width:${w}px;min-width:${w}px;height:${h}px;min-height:${h}px`;
+             b = rectOf(el);
+             el.style.cssText = css;
+-            el.className = cls;
+         }
+         const x = b.l + layoutShed - was.l;
+         const y = b.t - was.t;

@@ -1,0 +1,53 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/c3/try
+
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts (104 tests | 4 failed) 206472ms
+       × the page moves the dock in one flush with the change: folded, open 1338ms
+       × the page moves the dock in one flush with the change: folded, open 1341ms
+       × the page moves the dock in one flush with the change: folded, open 1303ms
+       × the page moves the dock in one flush with the change: folded, open 1294ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 40.00035095214844 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:208:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:202:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 40.00043487548828 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:208:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:202:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 40.00027847290039 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:208:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:202:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 40.00047302246094 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:208:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:202:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 100 passed (104)
+   Start at  06:44:17
+   Duration  207.35s (transform 43ms, setup 67ms, import 365ms, tests 206.47s, environment 286ms)
+

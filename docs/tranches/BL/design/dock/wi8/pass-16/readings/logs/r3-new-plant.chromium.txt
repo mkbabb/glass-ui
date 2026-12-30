@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/t16/plant
+
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts (104 tests | 4 failed | 80 skipped) 47244ms
+       × what the posture eases on the dock's root turns back from the value it shows 1300ms
+       × what the posture eases on the dock's root turns back from the value it shows 1306ms
+       × what the posture eases on the dock's root turns back from the value it shows 1311ms
+       × what the posture eases on the dock's root turns back from the value it shows 1316ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > what the posture eases on the dock's root turns back from the value it shows
+AssertionError: expected 0.720993 to be greater than 0.9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:312:45
+    310|                 const frames = await film(page, "open", 250, false, 0);
+    311|                 expect(Math.min(...frames.map((f) => f.fade))).toBeLes…
+    312|                 expect(frames.at(-1)!.fade).toBeGreaterThan(0.9);
+       |                                             ^
+    313|                 expect(step(frames, (f) => f.fade)).toBeLessThanOrEqua…
+    314|             });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:308:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > what the posture eases on the dock's root turns back from the value it shows
+AssertionError: expected 0.736212 to be greater than 0.9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:312:45
+    310|                 const frames = await film(page, "open", 250, false, 0);
+    311|                 expect(Math.min(...frames.map((f) => f.fade))).toBeLes…
+    312|                 expect(frames.at(-1)!.fade).toBeGreaterThan(0.9);
+       |                                             ^
+    313|                 expect(step(frames, (f) => f.fade)).toBeLessThanOrEqua…
+    314|             });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:308:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > what the posture eases on the dock's root turns back from the value it shows
+AssertionError: expected 0.725088 to be greater than 0.9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:312:45
+    310|                 const frames = await film(page, "open", 250, false, 0);
+    311|                 expect(Math.min(...frames.map((f) => f.fade))).toBeLes…
+    312|                 expect(frames.at(-1)!.fade).toBeGreaterThan(0.9);
+       |                                             ^
+    313|                 expect(step(frames, (f) => f.fade)).toBeLessThanOrEqua…
+    314|             });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:308:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > what the posture eases on the dock's root turns back from the value it shows
+AssertionError: expected 0.737765 to be greater than 0.9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:312:45
+    310|                 const frames = await film(page, "open", 250, false, 0);
+    311|                 expect(Math.min(...frames.map((f) => f.fade))).toBeLes…
+    312|                 expect(frames.at(-1)!.fade).toBeGreaterThan(0.9);
+       |                                             ^
+    313|                 expect(step(frames, (f) => f.fade)).toBeLessThanOrEqua…
+    314|             });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:94:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:308:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 20 passed | 80 skipped (104)
+   Start at  04:30:21
+   Duration  47.95s (transform 43ms, setup 64ms, import 311ms, tests 47.24s, environment 171ms)
+

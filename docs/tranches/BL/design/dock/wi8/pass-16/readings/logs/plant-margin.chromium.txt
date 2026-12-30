@@ -1,0 +1,73 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/t16/base
+
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts (30 tests | 4 failed) 62067ms
+       × the folded face an open leaves holds its place 1406ms
+       × the folded face an open leaves holds its place 1365ms
+       × the folded face an open leaves holds its place 1400ms
+       × the folded face an open leaves holds its place 1367ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.000434875488281 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:158:112
+    156|             await onPage("folded", motion, width, async (page) => {
+    157|                 const frames = await film(page, "open");
+    158|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    159|             });
+    160|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:76:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:156:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.000423431396484 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:158:112
+    156|             await onPage("folded", motion, width, async (page) => {
+    157|                 const frames = await film(page, "open");
+    158|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    159|             });
+    160|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:76:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:156:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.00039291381836 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:158:112
+    156|             await onPage("folded", motion, width, async (page) => {
+    157|                 const frames = await film(page, "open");
+    158|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    159|             });
+    160|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:76:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:156:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.0003662109375 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:158:112
+    156|             await onPage("folded", motion, width, async (page) => {
+    157|                 const frames = await film(page, "open");
+    158|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    159|             });
+    160|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:76:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:156:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 26 passed (30)
+   Start at  23:13:17
+   Duration  63.76s (transform 69ms, setup 99ms, import 685ms, tests 62.07s, environment 627ms)
+

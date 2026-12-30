@@ -47,3 +47,24 @@ The iOS 26.5 simulator's iPhone 17 Pro (29E78A18-51C9-484E-B53C-DCB762606D59) is
 3. Firm or frosted is the owner's, on pictures and a live page of both. Until the owner answers, neither arm lands on the branch. The words of 29 December ("glass-items should all be IOS 27 inspiried") are newer than O-260, so the frosted arm is built as a full candidate and not as a comparison made to lose.
 4. The status dot's `online` as one filled dot rides pass 17 as its own commit, if the owner does not say otherwise.
 5. The house session was asked on 2026-12-29 which "item" gets the aurora, and for the reading of the page's jump.
+
+## The owner's answers on the frosted page, 2026-12-30, 07:34 to 07:36 EST
+
+Said to atlas's session while trying port 5615, and passed on by it at once; recorded here 2026-12-30 07:38. Its file: `/Users/mkbabb/Programming/sci-report/atlas/docs/tranches/U/design/owner-1230/ORDER.md`, rows 31 to 34, pictures `shots/dock-0734*.png` to `dock-0736*.png`.
+
+> [the nav dock: Home, Reports, People, Settings, a line, the moon, search] this is OK, but the other two control item shsould be FISSIONED out--and our animations much smoother, more glassy and liquid, and more well defined
+
+> [the small dock "Navigation" with back and forward] more structure here; and I think I prefer somesort of blend between frosted and firm.
+
+> [Mark, Soft chosen] and the mark as soft
+
+> [the demo's own segmented tabs] too, I think these glass tabs should be better, more draggable optionally as a lens on top, more animated, and a bit more rounded, too.
+
+What that settles, and what the orchestrator rules from it:
+
+1. **Controls leave the navigation's capsule.** What moves between places is one capsule. What acts (theme, search) stands beside it as glass of its own, with no line between. They part from it and join it by one liquid motion.
+2. **The glass lies between firm and frosted.** The exact point is the owner's, by eye: the next page shows three close steps, the middle one the designer's choice.
+3. **The mark is soft.** This settles the question of the full mark. The soft one as built told the chosen seat at 1.42 to 1 and less (`frosted/FROSTED.md`), and the owner's order of 15 December for WCAG AA stands beside this one. So the soft fill stays soft, and the state is told at 3 to 1 or more by something else that is part of the same shape: the word and icon. Never a ring, a line or a second edge.
+4. **Motion is to be liquid.** The parting as one shape, with a neck that thins and lets go, comes back as a requirement and is no longer an extra that ships only if there is room. It may not cost the frame rate on Safari on iOS.
+5. **The segmented strip gets the same mark as a lens** that can be dragged, by choice of the site, with rounder ends. It is drawn in the same run as the dock, since it is one mark; the warm track gives only its corner.
+6. A dock that shows a title and two arrows needs an order of its own: which part names the place, which part moves, and what groups them.

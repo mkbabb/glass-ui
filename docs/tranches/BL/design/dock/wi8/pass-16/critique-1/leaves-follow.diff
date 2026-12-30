@@ -1,0 +1,10 @@
+--- /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/c16/src/components/dock/composables/useDockBody.ts	2026-12-29 23:33:24
++++ /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/c16/fix/src/components/dock/composables/useDockBody.ts	2026-12-30 00:05:16
+@@ -1557,6 +1557,7 @@
+         layout = { l: was.l + x, t: was.t + y, r: was.r + x, b: was.b + y };
+         for (const t of regions.values()) (t.cx += x), (t.cy += y);
+         for (const t of seats.values()) (t.ox += x), (t.oy += y);
++        for (const { rect } of pendingLeaves) (rect.l += x), (rect.r += x), (rect.t += y), (rect.b += y);
+     }
+     /** The box read where a travel is asked, before it: a stale one at layout, with no travel. */
+     function readStale(): void {

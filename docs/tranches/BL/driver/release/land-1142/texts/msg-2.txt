@@ -1,0 +1,3 @@
+fix(select): a Select grows with its text
+
+At twice the text size the value was cut at 40px. The trigger's height is now its least height, and past a 30px line the value wraps. At the usual sizes every height stays, a trigger with h-auto or h-fit included, whether or not a site pads the trigger.

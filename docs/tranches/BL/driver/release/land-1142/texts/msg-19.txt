@@ -1,0 +1,5 @@
+fix(select): a type or layout class keeps the height it had
+
+The list of larger type classes left out text-prose, text-math-body, text-mono-prose, text-subheading, text-proportional-kicker and leading-loose, so a trigger in one of them grew at the usual text size: text-prose went from 40px to 75.8px. The list now holds them, and the witness mounts a trigger in every type class glass publishes and every one of Tailwind's, from the roster.
+
+Three more cases it turned up. In a wide window glass's body type has a line of up to 33px, past the 30px the sheet took for enlarged text, so at 2560 a text-body trigger went from 40px to 104px; from 1,900px up the limit is now 34px. leading-relaxed or leading-prose beside a text class passes the limit, so those two hold too. And a trigger laid out by its class (block, flex-col, items-start, box-content, min-h-fit, padding on one side) lost the padding that placed its value.

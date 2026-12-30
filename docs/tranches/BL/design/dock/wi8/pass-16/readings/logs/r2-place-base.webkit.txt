@@ -1,0 +1,534 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/t16/base
+
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts (80 tests | 68 failed) 130384ms
+       × a dock moved by a block above it changes where it stands: folded 1948ms
+       × a dock moved by a scroll under it changes where it stands: folded 1683ms
+       × a scroll under a travel, and the change turned back: folded 1488ms
+       × a scroll under a travel, and the change turned back: faces 1471ms
+       × the page moves the dock in one flush with the change: folded, seat 1468ms
+       × the page moves the dock in one flush with the change: folded, open 1481ms
+       × the page moves the dock in one flush with the change: faces, swap 1458ms
+       × the page moves the dock in one flush with the change: kept, swap 1432ms
+       × a change turned back after 50 ms goes on from what it shows: faces 1458ms
+       × a change turned back after 50 ms goes on from what it shows: kept 1471ms
+       × a change turned back after 150 ms goes on from what it shows: kept 1444ms
+       × a dock right to left changes its seats and its faces with no jump, the window resized before 1714ms
+       × a dock pinned at its right changes its seats and its faces with no jump, the window resized before 1723ms
+       × what stands beside two faces in their seat does not jump: ltr 1481ms
+       × what stands beside two faces in their seat does not jump: rtl 1466ms
+       × the folded face an open leaves holds its place 1458ms
+       × a dock moved by a block above it changes where it stands: folded 1686ms
+       × a dock moved by a scroll under it changes where it stands: folded 1679ms
+       × a scroll under a travel, and the change turned back: folded 1480ms
+       × a scroll under a travel, and the change turned back: faces 1429ms
+       × the page moves the dock in one flush with the change: folded, seat 1428ms
+       × the page moves the dock in one flush with the change: folded, open 1440ms
+       × the page moves the dock in one flush with the change: faces, swap 1431ms
+       × the page moves the dock in one flush with the change: kept, swap 1440ms
+       × a change turned back after 50 ms goes on from what it shows: faces 1463ms
+       × a change turned back after 50 ms goes on from what it shows: kept 1498ms
+       × a change turned back after 150 ms goes on from what it shows: kept 1429ms
+       × a dock right to left changes its seats and its faces with no jump, the window resized before 1646ms
+       × a dock pinned at its right changes its seats and its faces with no jump, the window resized before 1656ms
+       × what stands beside two faces in their seat does not jump: ltr 1464ms
+       × what stands beside two faces in their seat does not jump: rtl 1431ms
+       × the folded face an open leaves holds its place 1457ms
+       × a dock moved by a block above it changes where it stands: folded 1623ms
+       × a dock moved by a scroll under it changes where it stands: folded 1643ms
+       × a scroll under a travel, and the change turned back: folded 1429ms
+       × a scroll under a travel, and the change turned back: faces 1440ms
+       × the page moves the dock in one flush with the change: folded, seat 1427ms
+       × the page moves the dock in one flush with the change: folded, open 1419ms
+       × the page moves the dock in one flush with the change: faces, swap 1440ms
+       × the page moves the dock in one flush with the change: kept, swap 1475ms
+       × a change turned back after 50 ms goes on from what it shows: faces 1469ms
+       × a change turned back after 50 ms goes on from what it shows: kept 1442ms
+       × a change turned back after 150 ms goes on from what it shows: kept 1446ms
+       × a dock right to left changes its seats and its faces with no jump, the window resized before 1650ms
+       × a dock pinned at its right changes its seats and its faces with no jump, the window resized before 1630ms
+       × what stands beside two faces in their seat does not jump: ltr 1479ms
+       × what stands beside two faces in their seat does not jump: rtl 1510ms
+       × the folded face an open leaves holds its place 1465ms
+       × two faces change places with no travel: faces 1441ms
+       × two faces change places with no travel: kept 1468ms
+       × a dock moved by a block above it changes where it stands: folded 1634ms
+       × a dock moved by a scroll under it changes where it stands: folded 1703ms
+       × a scroll under a travel, and the change turned back: folded 1430ms
+       × a scroll under a travel, and the change turned back: faces 1471ms
+       × the page moves the dock in one flush with the change: folded, seat 1499ms
+       × the page moves the dock in one flush with the change: folded, open 1500ms
+       × the page moves the dock in one flush with the change: faces, swap 1470ms
+       × the page moves the dock in one flush with the change: kept, swap 1483ms
+       × a change turned back after 50 ms goes on from what it shows: faces 1469ms
+       × a change turned back after 50 ms goes on from what it shows: kept 1501ms
+       × a change turned back after 150 ms goes on from what it shows: kept 1480ms
+       × a dock right to left changes its seats and its faces with no jump, the window resized before 1674ms
+       × a dock pinned at its right changes its seats and its faces with no jump, the window resized before 1674ms
+       × what stands beside two faces in their seat does not jump: ltr 1471ms
+       × what stands beside two faces in their seat does not jump: rtl 1490ms
+       × the folded face an open leaves holds its place 1464ms
+       × two faces change places with no travel: faces 1469ms
+       × two faces change places with no travel: kept 1472ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 68 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a dock moved by a block above it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a dock moved by a block above it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a dock moved by a block above it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a dock moved by a block above it changes where it stands: folded
+AssertionError: expected 40 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:165:92
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:158:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a dock moved by a scroll under it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a dock moved by a scroll under it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a dock moved by a scroll under it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a dock moved by a scroll under it changes where it stands: folded
+AssertionError: expected 900 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:165:92
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:158:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a scroll under a travel, and the change turned back: folded
+AssertionError: expected 900 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:177:84
+    175|             await onPage(form, motion, width, async (page) => {
+    176|                 const frames = await film(page, act, 80);
+    177|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    178|             });
+    179|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:175:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 882.53125 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:177:84
+    175|             await onPage(form, motion, width, async (page) => {
+    176|                 const frames = await film(page, act, 80);
+    177|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    178|             });
+    179|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:175:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the page moves the dock in one flush with the change: folded, seat
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the page moves the dock in one flush with the change: faces, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the page moves the dock in one flush with the change: kept, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the page moves the dock in one flush with the change: folded, seat
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the page moves the dock in one flush with the change: faces, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the page moves the dock in one flush with the change: kept, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the page moves the dock in one flush with the change: folded, seat
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the page moves the dock in one flush with the change: faces, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the page moves the dock in one flush with the change: kept, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the page moves the dock in one flush with the change: folded, seat
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the page moves the dock in one flush with the change: faces, swap
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the page moves the dock in one flush with the change: kept, swap
+AssertionError: expected 40 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:190:117
+    188|                 for (const by of act === "open" ? [40] : [40, -40]) {
+    189|                     const frames = await film(page, act, 0, true);
+    190|                     if (act !== "open") expect(Math.max(...frames.slic…
+       |                                                                                                                     ^
+    191|                     // An open also grows the row, which moves the sea…
+    192|                     for (const [name, ink] of Object.entries(frames[0]…
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:187:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 48.00049591064453 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:193:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:187:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a change turned back after 50 ms goes on from what it shows: faces
+AssertionError: Grid: expected 90.2149658203125 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:213:17
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:211:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a change turned back after 50 ms goes on from what it shows: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a change turned back after 150 ms goes on from what it shows: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a change turned back after 50 ms goes on from what it shows: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a change turned back after 150 ms goes on from what it shows: kept
+AssertionError: Toggle: expected 92 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:213:17
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:211:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a dock right to left changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 28.1875 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a dock pinned at its right changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 554.875 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > what stands beside two faces in their seat does not jump: ltr
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > what stands beside two faces in their seat does not jump: rtl
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > what stands beside two faces in their seat does not jump: ltr
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > what stands beside two faces in their seat does not jump: rtl
+AssertionError: Toggle: expected 92 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:254:105
+    252|                         } else {
+    253|                             const off = (f: Frame) => ((name === "Back…
+    254|                             expect(Math.max(...frames.map((f) => Math.…
+       |                                                                                                         ^
+    255|                         }
+    256|                     }
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:236:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.000190734863281 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:264:112
+    262|             await onPage("folded", motion, width, async (page) => {
+    263|                 const frames = await film(page, "open");
+    264|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    265|             });
+    266|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:262:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 875.453125 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:177:84
+    175|             await onPage(form, motion, width, async (page) => {
+    176|                 const frames = await film(page, act, 80);
+    177|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    178|             });
+    179|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:175:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 48.00044631958008 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:193:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:187:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a change turned back after 50 ms goes on from what it shows: faces
+AssertionError: Grid: expected 92.00003051757812 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:213:17
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:211:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a dock right to left changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 28 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a dock pinned at its right changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 34.25 to be less than or equal to 25
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.00035285949707 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:264:112
+    262|             await onPage("folded", motion, width, async (page) => {
+    263|                 const frames = await film(page, "open");
+    264|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    265|             });
+    266|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:262:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 843.125 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:177:84
+    175|             await onPage(form, motion, width, async (page) => {
+    176|                 const frames = await film(page, act, 80);
+    177|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    178|             });
+    179|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:175:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 48.00039863586426 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:193:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:187:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a change turned back after 50 ms goes on from what it shows: faces
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a change turned back after 50 ms goes on from what it shows: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a change turned back after 150 ms goes on from what it shows: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a change turned back after 50 ms goes on from what it shows: faces
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a change turned back after 50 ms goes on from what it shows: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a change turned back after 150 ms goes on from what it shows: kept
+AssertionError: Grid: expected 46 to be less than or equal to 0.5
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:213:17
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:211:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a dock right to left changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 28.18798828125 to be less than or equal to 0.5
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a dock pinned at its right changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 554.875 to be less than or equal to 0.5
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > what stands beside two faces in their seat does not jump: ltr
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > what stands beside two faces in their seat does not jump: rtl
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > what stands beside two faces in their seat does not jump: ltr
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > what stands beside two faces in their seat does not jump: rtl
+AssertionError: Toggle: expected 1 to be less than or equal to 0.4
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:249:116
+    247|                                 const ink = f.ink[name]!;
+    248|                                 const was = frames[i - 1]?.ink[name];
+    249|                                 if (was && Math.abs(ink[0] - was[0]) >…
+       |                                                                                                                    ^
+    250|                                 if (ink[2] >= 0.05) expect(Math.min(..…
+    251|                             }
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:236:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.00040054321289 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:264:112
+    262|             await onPage("folded", motion, width, async (page) => {
+    263|                 const frames = await film(page, "open");
+    264|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    265|             });
+    266|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:262:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > two faces change places with no travel: faces
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > two faces change places with no travel: kept
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > two faces change places with no travel: faces
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > two faces change places with no travel: kept
+AssertionError: Grid leaves: expected 46 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:273:101
+    271|                     for (const [leaves, comes] of [["Grid", "Two"], ["…
+    272|                         const frames = await film(page, "swap");
+    273|                         expect(strays(frames, leaves, frames[0]!.ink[l…
+       |                                                                                                     ^
+    274|                         expect(strays(frames, comes, frames.at(-1)!.in…
+    275|                     }
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:270:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 836.78125 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:177:84
+    175|             await onPage(form, motion, width, async (page) => {
+    176|                 const frames = await film(page, act, 80);
+    177|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    178|             });
+    179|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:175:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the page moves the dock in one flush with the change: folded, open
+AssertionError: face: expected 48.00047302246094 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:193:228
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:187:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a dock right to left changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 28 to be less than or equal to 0.5
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a dock pinned at its right changes its seats and its faces with no jump, the window resized before
+AssertionError: Back: expected 34.25 to be less than or equal to 0.5
+ ❯ steady tests/components/custom/dock/dock-place.browser.test.ts:145:90
+    143|             const was = frames[i - 1]?.ink[name];
+    144|             if (!was) continue;
+    145|             if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0…
+       |                                                                                          ^
+    146|             // One slow frame of a 100 ms fade is under 0.35; a flash …
+    147|             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - …
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:229:82
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:221:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/68]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.000415802001953 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:264:112
+    262|             await onPage("folded", motion, width, async (page) => {
+    263|                 const frames = await film(page, "open");
+    264|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    265|             });
+    266|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:87:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:262:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/68]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  68 failed | 12 passed (80)
+   Start at  02:43:20
+   Duration  131.15s (transform 43ms, setup 65ms, import 340ms, tests 130.38s, environment 198ms)
+

@@ -723,13 +723,24 @@ Added 24 December (00:29), from the fourteenth rulings. The images above show th
 
 This build drops the form that opened over its row, so a dock in a row behaves as it does today. It carries 11.4.0 (its corners and its solid switch) and 11.4.1's dock fixes. 11.4.1 itself shipped on the afternoon of 29 December, after this build was made, so its slider fix isn't in it yet.
 
-It isn't ready to merge. These stand in the way, in both browsers unless named:
+**Cured that night, after the build was measured.** The strips below show nothing of these; each has a test that failed before and passes now.
 
-- **The dock's code is 1,978 lines over the budget**: 6,719 against 11.1.0's 4,741, and 233 under the 6,952 you have today in 11.4.1 (question 26).
-- **A page that uses the dock loads 9,028 bytes more than on 11.1.0** (113,325 compressed against 104,297), and 5,208 fewer than on 11.4.0. The library's start-up bundle is 6,793 bytes over its own ceiling, which is set again at a release.
-- **gaggle's search bar.** It works as another face of the dock, and nothing jumps the way it did. A few words and icons still move unevenly by a pixel or two, up to 5 px in one frame in Chrome. Under Reduce Motion the words beside the bar jump about 10 px in one frame as it opens and closes. That one I hadn't read before.
+- **The dock jumped back to its old place.** If the page had moved the dock since it last changed, by something loading above it or by scrolling under a dock that sticks, then a button arriving or leaving threw the glass and every icon to the old place in one frame, 40 px for a 40 px block and 280 px or more after a scroll. It then eased back. 11.4.0 doesn't do this. The dock now goes with the page and stays where it stands, also when the page scrolls while the dock is still moving, and when the page moves it in the same moment as the change. The same jump came after the window was resized, and it's gone too.
+- **Buttons beside a face that changes.** value.js's dock is built this way: a Back button, then the part that swaps, then a toggle, all in one group. On a swap the toggle jumped up to 92 px. It now glides with the dock's end. Under Reduce Motion both buttons fade out, land and fade back in.
+- **A swap turned back at once.** Pressed twice within a tenth of a second, the returning face appeared 91 px away and slid back. It now carries on from where it was.
+- **A dock held at its right edge, or in a right-to-left page.** Every button in it jumped 48 px when one arrived or left. They now glide, or fade under Reduce Motion.
+- **gaggle's search bar under Reduce Motion.** The words beside the bar jumped about 10 px as it opened and closed. Now the words that leave fade where they stood and the ones that come fade in where they stay.
+- **gregg's figure dock.** Its folded word and arrow stepped 1 px aside each time the dock opened. They now hold still.
+- **A dock inside another dock**, as atlas has them, told a screen reader about one press twice, the first time with the button's old name. It now says it once, with the new name.
+- **The older test** below has its new point, and passes.
+
+It isn't ready to merge. These stood in the way when it was measured, in both browsers unless named:
+
+- **The dock's code is 2,064 lines over the budget**: 6,805 against 11.1.0's 4,741, and 147 under the 6,952 you have today in 11.4.1 (question 26). The night's cures are 86 of those lines.
+- **A page that uses the dock loads 9,958 bytes more than on 11.1.0** (114,255 compressed against 104,297), and 4,278 fewer than on 11.4.0. The library's start-up bundle is 6,793 bytes over its own ceiling, which is set again at a release.
+- **gaggle's search bar.** It works as another face of the dock, and nothing jumps the way it did. My reader also marked a few words and icons in it as moving too far in a frame. Read again, they move exactly with the glass: they fade in or out part of the way along, and the reader took that part for the whole. The jump under Reduce Motion is cured, above.
 - **atlas's figure header on a phone.** When the Table button leaves the folded dock, the title unwraps and the header moves 60 px in one frame. It's the page's own line break and does the same today.
-- **One older test** taps a fixed point to close a menu on a phone. The menu's button is taller now, the list sits 6 px lower, and the tap lands in the list's last 2 px. The test needs a new point; the menu closes as it should.
+- **One older test** taps a fixed point to close a menu on a phone. The menu's button is taller now, the list sits 6 px lower, and the tap lands in the list's last 2 px. The menu closes as it should, and the test now finds its point from the list.
 - **Still owed in WebKit's test build:** 78 of the checks that prove each test can fail. All of them ran in Chrome's engine. The tests themselves ran in both.
 
 These read well:
@@ -743,35 +754,35 @@ These read well:
 
 Your questions, with strips from this build. In Chrome's engine every frame shows the glass's blur; frames marked WebKit are its test build, which draws none, so please look in Safari itself before the release. Each question has a default, and the work goes on with it unless you say otherwise.
 
-10. **A firmer dock in dark.** The dock takes the third of five steps, because you found it a bit too transparent: 1.44 to 1 off the warm page where today's is 1.01. On a page with something behind it, it reads as smoked glass. On the plain warm page it reads closer to a brown card, and the second step reads more like glass there but fainter. Default: the third step.
+10. **A firmer dock in dark.** The dock takes the third of five steps, because you found it a bit too transparent: 1.44 to 1 off the warm page, where 11.0.2's dock, the one you were looking at, is 1.01. On a page with something behind it, it reads as smoked glass. On the plain warm page it reads closer to a brown card, and the second step reads more like glass there but fainter. Default: the third step.
 
-    ![the third step, the second and today's dock on the warm page in dark](fold/strip-q10-warm-15.chromium.png)
+    ![the third step, the second and 11.0.2's dock on the warm page in dark](fold/strip-q10-warm-16.chromium.png)
 
-    ![the dock on the grid page in dark, today's and this build's](fold/strip-q10-grid-15.chromium.png)
+    ![the dock on the grid page in dark, 11.0.2's and this build's](fold/strip-q10-grid-16.chromium.png)
 
 12. **The dock's search slot.** The new dock has dropped it. Two of your sites use it: the wedding tracker, and gaggle, whose dock turns into a search bar as you asked on 4 December. gaggle's bar now works as another face of the dock, with the small unevenness above still to settle. The tracker's live site keeps working either way, and its desk gets the steps for its next rebuild. Default: the slot stays out once gaggle's bar is settled.
 
 21. **The selected tab in dark (a notice, nothing to answer).** In dark the selected tab takes a hovered button's fill, so its words read at least 4.5 to 1. The two fills look the same; the current page shows by its thin outline.
 
-    ![the selected tab in dark, beside a hover](fold/strip-q23-beside-q21-15.chromium.png)
+    ![the selected tab in dark, beside a hover](fold/strip-q23-beside-q21-16.chromium.png)
 
 23. **A hover beside the current page.** In light a hovered button stands about 1.1 from the current page's fill, and the current page also has a thin outline. In dark the two fills are the same and the outline alone tells them apart. On the last build one side of that outline fell to 2.9 to 1 on the dials, where I ask 3: the line landed between two pixels. It now sits on whole pixels, and the lowest side reads 4.3. Default: 6.5 % in light and 5 % in dark.
 
     ![a hover beside the current page](fold/strip-q23-15.chromium.png)
 
-24. **Icons at nine tenths in a rounded-square button.** 40 px buttons with 11.4.0's 6 px corner. The grid icon draws its own frame, so where it's current you see a box in a box. The ways out are an icon without a frame for that button, or no outline. Default: both stay.
+24. **Icons at nine tenths in a rounded-square button.** 40 px buttons with a 6 px corner in a dock at 10 px, the corners a dock now has by default. The grid icon draws its own frame, so where it's current you see a box in a box. The ways out are an icon without a frame for that button, or no outline. Default: both stay.
 
-    ![the grid and the pencil, beside the current tool and a hover](fold/strip-q24-beside-q23zpair-15.chromium.png)
+    ![the grid and the pencil, beside the current tool and a hover](fold/strip-q24-beside-q23zpair-16.chromium.png)
 
-26. **The dock's size.** The new dock is 6,719 lines of code against 4,741 in 11.1.0, the limit you set, and 6,952 in the 11.4.1 you have today. 11.4.1's fixes took 66 lines and dropping the form that opened over its row gave back 33. A page that uses it loads 113 KB, 9 KB over 11.1.0 and 5 KB under 11.4.0. I recommend D, which makes the dock you have today the limit, so the new one passes and can't grow past it. B and C are still yours to pick: B drops parts no app uses, about 90 lines, and C counts the few hundred lines your apps can delete, but neither closes the gap alone. Default: A, the release waits.
+26. **The dock's size.** The new dock is 6,805 lines of code against 4,741 in 11.1.0, the limit you set, and 6,952 in the 11.4.1 you have today. 11.4.1's fixes took 66 lines, the cures above 86, and dropping the form that opened over its row gave back 33. A page that uses it loads 114 KB, 10 KB over 11.1.0 and 4 KB under 11.4.0. I recommend D, which makes the dock you have today the limit, so the new one passes and can't grow past it. B and C are still yours to pick: B drops parts no app uses, about 90 lines, and C counts the few hundred lines your apps can delete, but neither closes the gap alone. Default: A, the release waits.
 
-29. **A dock beside other things in its row.** It does what it does today: it takes its open width in the row, which moves what's beside it at once (33 px here). None of your sites shows that, since atlas lifts its dock out of the row and gregg keeps the room for it, and the dock's guide now says how. Default: A, as today.
+29. **A dock beside other things in its row.** It does what it does today: it takes its open width in the row, which moves what's beside it at once (33 px here). None of your sites shows that, since atlas lifts its dock out of the row and gregg keeps the room for it, and the dock's guide now says how. The strip now draws atlas's header with the 10 px corner it has in production; the one before had round ends. Default: A, as today.
 
-    ![a dock in a row, and atlas's figure header](fold/strip-q29-15.chromium.png)
+    ![a dock in a row, and atlas's figure header](fold/strip-q29-16.chromium.png)
 
     ![its first frames](fold/strip-q29-first-15.chromium.png)
 
-31. **The dock on a phone.** Your row of pages with two buttons in the capsule, drawn as a dock that keeps round ends, which a site gets by setting one corner token; the last row shows the default 10 px corner. Default: 44 px buttons, the largest odd number of whole pages that fits, the glass as long as what it shows.
+31. **The dock on a phone.** Your row of pages with two buttons in the capsule, drawn as a dock that keeps round ends, which a site gets by setting one corner token; the last row shows the default 10 px corner. Default: 44 px buttons, an odd number of whole pages where three or more fit and two whole pages where only two do, as at 360 px, with the glass as long as what it shows.
 
     ![the dock on a phone at 390](fold/strip-q31-390-15.chromium.png)
 

@@ -1,0 +1,348 @@
+From b6bbe4eecb791d3017a4e52fb8cdd57e3bff6621 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Tue, 29 Dec 2026 04:27:37 -0500
+Subject: [PATCH] fix(data-table): the row a key moves to comes into view
+
+ArrowUp, ArrowDown, Home and End focused the next row and scrolled nothing, so at 1440 thirty presses left the focus far below the window. The row now comes in by the least distance, in the table's own box and then in each box out to the page, clear of the sticky header, at once, and with nothing moved sideways. A press on a row scrolls nothing, as before.
+---
+ src/components/data-table/DataTable.vue       |  10 +-
+ .../data-table/composables/revealRow.ts       |  57 +++++++
+ tests/components/presentations/harness.ts     |   5 +-
+ .../ui/data-table/key-row.browser.test.ts     | 156 ++++++++++++++++++
+ .../ui/data-table/key-row.fixture.ts          |  46 ++++++
+ 5 files changed, 271 insertions(+), 3 deletions(-)
+ create mode 100644 src/components/data-table/composables/revealRow.ts
+ create mode 100644 tests/components/ui/data-table/key-row.browser.test.ts
+ create mode 100644 tests/components/ui/data-table/key-row.fixture.ts
+
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index 0f9b6f3..ffcc510 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -32,6 +32,7 @@ import {
+ } from "./composables/useDataTableRowIdentity";
+ import { useDataTableResponsive } from "./composables/useDataTableResponsive";
+ import { useDataTableFit } from "./composables/useDataTableFit";
++import { revealRow } from "./composables/revealRow";
+ import { cn } from "../_shared/class-names";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+@@ -307,7 +308,14 @@ function onRowKeydown(event: KeyboardEvent, entry: RowEntry<T>): void {
+     if (!next) return;
+     event.preventDefault();
+     emit("update:tabbableRowId", next.key);
+-    void nextTick(() => rowEls.get(next.key)?.focus({ preventScroll: true }));
++    void nextTick(() => {
++        const row = rowEls.get(next.key);
++        if (!row) return;
++        // The focus scrolls nothing itself: the browser's own reveal puts a row under the
++        // sticky header and moves the table sideways.
++        row.focus({ preventScroll: true });
++        revealRow(row);
++    });
+ }
+ 
+ const tabbableKey = computed<PropertyKey | null>(() => {
+diff --git a/src/components/data-table/composables/revealRow.ts b/src/components/data-table/composables/revealRow.ts
+new file mode 100644
+index 0000000..c9a1153
+--- /dev/null
++++ b/src/components/data-table/composables/revealRow.ts
+@@ -0,0 +1,57 @@
++/**
++ * Bring a row a key has moved to into view, by the least distance, in every box that
++ * scrolls it up and down, from the table's own out to the page. A row in view moves
++ * nothing, and no box moves sideways. In the box the header sticks to, the row clears the
++ * header. A box's `scroll-padding` and the row's `scroll-margin` count, as they do for
++ * `scrollIntoView`; a margin that already clears the header is not added to it. The move
++ * is made at once, whatever `scroll-behavior` a box has, so a held key queues none.
++ */
++export function revealRow(row: HTMLElement): void {
++    const doc = row.ownerDocument;
++    const page = doc.scrollingElement ?? doc.documentElement;
++    const root = getComputedStyle(doc.documentElement);
++    // The body's overflow is the page's while the root's is visible on both axes.
++    const bodyIsPage = root.overflowX === "visible" && root.overflowY === "visible";
++    const margin = getComputedStyle(row);
++    // The header's cells stick in the first box round them that scrolls.
++    let head = row.closest("table")?.querySelector("thead th");
++    if (head && getComputedStyle(head).position !== "sticky") head = undefined;
++
++    for (let box = parentOf(row); box; box = parentOf(box)) {
++        const isPage = box === page || (box === doc.body && bodyIsPage);
++        const style = getComputedStyle(isPage ? page : box);
++        const overflow = !isPage ? style.overflowY : (bodyIsPage ? getComputedStyle(doc.body) : root).overflowY;
++        const held = overflow === "hidden" || overflow === "clip";
++        if (isPage ? !held : overflow === "auto" || overflow === "scroll") {
++            const port = isPage ? page : box;
++            const height = port.clientHeight;
++            const top = isPage ? 0 : box.getBoundingClientRect().top + box.clientTop;
++            let above = px(style.scrollPaddingTop, height) + px(margin.scrollMarginTop);
++            if (head)
++                above = Math.max(above, px(getComputedStyle(head).top, height) + head.getBoundingClientRect().height);
++            const below = px(style.scrollPaddingBottom, height) + px(margin.scrollMarginBottom);
++            const rect = row.getBoundingClientRect();
++            const start = rect.top - top - above;
++            const end = rect.bottom - top - height + below;
++            // Hidden past one end alone; a row that covers the box stays.
++            const by =
++                start < -0.5 && end < 0
++                    ? Math.floor(Math.max(start, end))
++                    : end > 0.5 && start > 0
++                      ? Math.ceil(Math.min(start, end))
++                      : 0;
++            if (by) port.scrollTo({ top: port.scrollTop + by, behavior: "instant" });
++        }
++        if (overflow !== "visible" && overflow !== "clip") head = undefined;
++        // No box past a fixed one moves it.
++        if (isPage || style.position === "fixed") return;
++    }
++}
++
++/** A computed length or percentage in px; `auto` is none. */
++const px = (value: string, whole = 0): number =>
++    (parseFloat(value) || 0) * (value.endsWith("%") ? whole / 100 : 1);
++
++/** The element round `el` in the page as drawn: its slot, its parent, or its shadow host. */
++const parentOf = (el: Element): Element | null =>
++    el.assignedSlot ?? el.parentElement ?? (el.getRootNode() as ShadowRoot).host ?? null;
+diff --git a/tests/components/presentations/harness.ts b/tests/components/presentations/harness.ts
+index 01a0bca..6db2ce6 100644
+--- a/tests/components/presentations/harness.ts
++++ b/tests/components/presentations/harness.ts
+@@ -19,7 +19,8 @@ export interface Built {
+     sheet: string;
+ }
+ 
+-export async function buildPage(minify = false): Promise<Built> {
++/** Builds the page of one fixture: this folder's, or the one `entry` names from here. */
++export async function buildPage(minify = false, entry = "./presentations.fixture.ts"): Promise<Built> {
+     const out = await build({
+         configFile: false,
+         logLevel: "silent",
+@@ -30,7 +31,7 @@ export async function buildPage(minify = false): Promise<Built> {
+             write: false,
+             minify,
+             cssCodeSplit: false,
+-            lib: { entry: at("./presentations.fixture.ts"), formats: ["iife"], name: "fixture" },
++            lib: { entry: at(entry), formats: ["iife"], name: "fixture" },
+             rollupOptions: { output: { inlineDynamicImports: true } },
+         },
+     });
+diff --git a/tests/components/ui/data-table/key-row.browser.test.ts b/tests/components/ui/data-table/key-row.browser.test.ts
+new file mode 100644
+index 0000000..501b81a
+--- /dev/null
++++ b/tests/components/ui/data-table/key-row.browser.test.ts
+@@ -0,0 +1,156 @@
++// The row a key moves to is in view: wholly inside the table's own box and the window, and
++// under no header. It comes by the least distance, at once, and nothing moves sideways; a
++// row in view moves nothing, and a press on a row half in view scrolls nothing. As a table
++// and as cards, in a box of its own, in the page, and under a header a site pins to the
++// window. Light and dark, at 1440 and 390, in the engine `GLASS_BROWSER` names.
++
++import type { Browser, Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import { buildPage, engineName, launch, type Built } from "../../presentations/harness";
++import type { Kind } from "./key-row.fixture";
++
++let browser: Browser;
++let built: Built;
++
++beforeAll(async () => {
++    built = await buildPage(false, "../ui/data-table/key-row.fixture.ts");
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** The focused row's index and how much of it is hidden at each end, by the table's box, the
++ *  window or the header, and where every box is scrolled. */
++const read = (page: Page) =>
++    page.evaluate(() => {
++        const rows = [...document.querySelectorAll<HTMLElement>('tbody > tr, .data-table-card')];
++        const row = document.activeElement as HTMLElement;
++        const view = document.querySelector<HTMLElement>(".data-table-viewport")!;
++        const r = row.getBoundingClientRect();
++        const v = view.getBoundingClientRect();
++        const pinned = getComputedStyle(view).overflowY === "visible";
++        const head = view.querySelector("thead th")?.getBoundingClientRect();
++        const top = Math.max(0, pinned ? 0 : v.top, head ? head.bottom : 0);
++        const bottom = Math.min(innerHeight, pinned ? innerHeight : v.bottom);
++        return {
++            row: rows.indexOf(row),
++            above: Math.max(0, top - r.top),
++            below: Math.max(0, r.bottom - bottom),
++            page: scrollY,
++            box: view.scrollTop,
++            sideways: [scrollX, view.scrollLeft],
++        };
++    });
++
++const inView = (at: Awaited<ReturnType<typeof read>>, row: number, step: string) => {
++    expect(at.row, `${step}: the focused row`).toBe(row);
++    expect(at.above, `${step}: hidden at its head`).toBeLessThanOrEqual(0.5);
++    expect(at.below, `${step}: hidden at its foot`).toBeLessThanOrEqual(0.5);
++};
++
++const KINDS: [Kind, boolean][] = [
++    ["box", false],
++    ["page", false],
++    ["pinned", false],
++    ["smooth", false],
++    ["box", true],
++    ["page", true],
++];
++
++describe("the row a key moves to is in view", () => {
++    for (const scheme of ["light", "dark"] as const)
++        for (const width of [1440, 390] as const)
++            for (const [kind, cards] of KINDS) {
++                const name = `${kind}${cards ? " cards" : ""}, ${engineName} ${scheme} ${width}`;
++                const open = async (body: (page: Page) => Promise<void>) => {
++                    const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } });
++                    try {
++                        const page = await context.newPage();
++                        await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
++                        await page.addScriptTag({ content: built.bundle });
++                        await page.evaluate(
++                            ([k, c, d]) => (window as unknown as { fixture: { mount(k: Kind, c: boolean, d: boolean): void } }).fixture.mount(k, c, d),
++                            [kind, cards, scheme === "dark"] as const,
++                        );
++                        await page.waitForTimeout(150);
++                        await body(page);
++                    } finally {
++                        await context.close();
++                    }
++                };
++                const ROW = 'tbody > tr, .data-table-card';
++
++                it(`keys, ${name}`, async () => {
++                    await open(async (page) => {
++                        await page.locator(ROW).first().focus();
++                        // Sideways first, where the table is wider than its box: no key undoes it.
++                        await page.evaluate(() => {
++                            document.querySelector(".data-table-viewport")!.scrollTo({ left: 40, behavior: "instant" });
++                            scrollTo({ left: 24, top: scrollY, behavior: "instant" });
++                        });
++                        const { sideways } = await read(page);
++                        for (let n = 1; n <= 30; n++) {
++                            await page.keyboard.press("ArrowDown");
++                            inView(await read(page), n, `ArrowDown ${n}`);
++                        }
++                        // A row above that is still in view moves nothing.
++                        const before = await read(page);
++                        await page.keyboard.press("ArrowUp");
++                        const after = await read(page);
++                        inView(after, 29, "back one");
++                        expect([after.page, after.box], "a row in view moves nothing").toEqual([before.page, before.box]);
++                        await page.keyboard.press("End");
++                        inView(await read(page), 59, "End");
++                        await page.keyboard.press("Home");
++                        inView(await read(page), 0, "Home");
++                        await page.keyboard.press("End");
++                        for (let n = 58; n >= 28; n--) {
++                            await page.keyboard.press("ArrowUp");
++                            inView(await read(page), n, `ArrowUp to ${n}`);
++                        }
++                        const last = await read(page);
++                        expect(last.sideways, "nothing moved sideways").toEqual(sideways);
++                        // Nothing is still on its way.
++                        await page.waitForTimeout(250);
++                        const rest = await read(page);
++                        expect([rest.page, rest.box]).toEqual([last.page, last.box]);
++                    });
++                }, 60_000);
++
++                it(`a held key, ${name}`, async () => {
++                    await open(async (page) => {
++                        await page.locator(ROW).first().focus();
++                        for (let n = 0; n < 40; n++) await page.keyboard.down("ArrowDown");
++                        inView(await read(page), 40, "held");
++                        await page.keyboard.up("ArrowDown");
++                    });
++                }, 60_000);
++
++                it(`a press on a row half in view, ${name}`, async () => {
++                    await open(async (page) => {
++                        // The window's foot, or the box's, cuts a row in half.
++                        const at = await page.evaluate(() => {
++                            const view = document.querySelector<HTMLElement>(".data-table-viewport")!;
++                            const boxed = view.scrollHeight > view.clientHeight + 1 && getComputedStyle(view).overflowY !== "visible";
++                            const foot = boxed ? view.getBoundingClientRect().bottom : innerHeight;
++                            const rows = [...document.querySelectorAll<HTMLElement>("tbody > tr, .data-table-card")];
++                            const row = rows.find((r) => r.getBoundingClientRect().bottom > foot + 1)!;
++                            const r = row.getBoundingClientRect();
++                            const by = r.top + r.height / 2 - foot;
++                            if (boxed) view.scrollTo({ top: view.scrollTop + by, behavior: "instant" });
++                            else scrollTo({ top: scrollY + by, behavior: "instant" });
++                            const now = row.getBoundingClientRect();
++                            return { x: Math.max(now.left, 0) + 60, y: now.top + 6, row: rows.indexOf(row), page: scrollY, box: view.scrollTop };
++                        });
++                        await page.mouse.click(at.x, at.y);
++                        await page.waitForTimeout(250);
++                        const now = await read(page);
++                        expect(now.row).toBe(at.row);
++                        expect(now.below, "the row is still cut").toBeGreaterThan(2);
++                        expect([now.page, now.box]).toEqual([at.page, at.box]);
++                    });
++                }, 60_000);
++            }
++});
+diff --git a/tests/components/ui/data-table/key-row.fixture.ts b/tests/components/ui/data-table/key-row.fixture.ts
+new file mode 100644
+index 0000000..37f8ef4
+--- /dev/null
++++ b/tests/components/ui/data-table/key-row.fixture.ts
+@@ -0,0 +1,46 @@
++// The page the key-row witness drives: a table of sixty rows in one of the boxes a site puts
++// one in, each at a width its columns run past, so a sideways move would show.
++
++import "../../presentations/presentations.fixture.css";
++import { createApp, h, ref } from "vue";
++import { DataTable } from "@glass/components/data-table";
++
++/** `box` scrolls its rows in a box of its own, `page` with the page, `pinned` with the page
++ *  under a header the site pins to the window; `smooth` is a box with `scroll-behavior`. */
++export type Kind = "box" | "page" | "pinned" | "smooth";
++
++const SHEET = `
++    body { margin: 0; }
++    main { padding: 200px 24px 400px; }
++    .box, .smooth { block-size: 420px; }
++    .smooth .data-table-viewport { scroll-behavior: smooth; }
++    html:has(.smooth) { scroll-behavior: smooth; }
++    .pinned .table-container { overflow: visible; }
++    .data-table td, .data-table th { white-space: nowrap; }
++`;
++const COLUMNS = Array.from({ length: 14 }, (_, i) => ({ key: `c${i}`, label: `Column ${i}`, sortable: i === 0 }));
++const ROWS = Array.from({ length: 60 }, (_, r) => ({
++    _id: `r${r}`,
++    ...Object.fromEntries(COLUMNS.map((c, i) => [c.key, `Row ${r}, value ${i}`])),
++}));
++
++export function mount(kind: Kind, cards: boolean, dark: boolean): void {
++    document.documentElement.classList.toggle("dark", dark);
++    document.head.appendChild(document.createElement("style")).textContent = SHEET;
++    const selected = ref<PropertyKey | null>(null);
++    const host = document.body.appendChild(document.createElement("main"));
++    createApp(() =>
++        h("div", { class: kind }, [
++            h(DataTable, {
++                columns: cards ? COLUMNS.slice(0, 4) : COLUMNS,
++                rows: ROWS,
++                ariaLabel: "Rows",
++                selectable: true,
++                responsive: cards,
++                cardBreakpoint: 4000,
++                selectedRowId: selected.value,
++                "onUpdate:selectedRowId": (id: PropertyKey) => void (selected.value = id),
++            }),
++        ]),
++    ).mount(host);
++}
+-- 
+2.50.1 (Apple Git-155)
+

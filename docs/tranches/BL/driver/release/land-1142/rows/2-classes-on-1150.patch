@@ -1,0 +1,210 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 4990811..6736b26 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -445,6 +445,10 @@ Fixed:
+   The small slider's was 12px. Nothing moves: the box, the band and the thumb keep their size.
+   The target reaches past the small slider's box, so a control 4px away gives up 2 or 3px of
+   its near edge to it.
++  A box that scrolls counts that target. With a mouse, one that ends at a small slider's own edge can now
++  scroll 6px, and at a medium one's 2px; where scrollbars take up room, one appears and the slider gets
++  narrower. Give the box 6px of padding above and below the slider, or beside a vertical one, and nothing
++  scrolls or moves.
+   A spectrum slider's thumb now has its full 44px on touch, where it had 40.
+   In a range whose ends are close, a press goes to the end it is nearer, as it does on touch.
+ - **A mark you draw in a Slider thumb's `::after` stays where you put it**, with a mouse and on touch,
+@@ -460,11 +464,16 @@ Fixed:
+   CSS (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes. A trigger with
+   a `min-height` of your own and no height keeps to it when the text grows; add `h-auto` and it grows. One
+   with `h-full` grows only where its parent does.
+-  - **Large type by a class keeps its height and its one line**: `text-heading`, `text-title`,
+-    `text-display*`, `text-2xl` and up, and `leading-8` and up. It doesn't grow with the text either.
++  - **Large type by a class keeps its height and its one line**: `text-prose`, `text-math-body`,
++    `text-mono-prose`, `text-subheading`, `text-heading`, `text-title`, `text-hero`, `text-display*`,
++    `text-proportional-*`, `text-2xl` and up, `leading-relaxed`, `leading-loose`, `leading-prose` and
++    `leading-8` and up. It doesn't grow with the text either.
++  - **So does a layout by a class**: `block`, `grid`, `flex-col`, `flex-wrap`, `box-content`,
++    `items-start` and the like, or padding on one side (`pt-3`).
+ 
+   These heights move with a mouse, all from what your page adds:
+-  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`.** It reads
++  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`.** In a window
++    past 1,850px the limit rises, to 34px. Past it the type reads
+     as enlarged text, so a value too long for one line wraps: 24px type on a 32px line goes from 40px to
+     102px where the value takes three lines. For one line always, set `-webkit-line-clamp: 1` on the
+     trigger's `span`.
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 0dfd3a1..e24e17d 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -30,25 +30,29 @@ defineOptions({ name: "SelectTrigger", inheritAttrs: false });
+ 
+ const props = defineProps<SelectTriggerProps>();
+ 
+-/* One line at the shipped sizes; past a 30px line, text a reader has enlarged, the value
+- * takes the lines it needs. An engine without unit division keeps the one line. */
++/* One line at the shipped sizes; past the sheet's `--_select-line`, text a reader has
++ * enlarged, the value takes the lines it needs. An engine without unit division keeps the one line. */
+ const VALUE_LINES =
+-    "[&>span]:line-clamp-1 [&>span]:[-webkit-line-clamp:calc(1_+_9_*_clamp(0,_(1lh_-_30px)/1px,_1))]";
++    "[&>span]:line-clamp-1 [&>span]:[-webkit-line-clamp:calc(1_+_9_*_clamp(0,_(1lh_-_var(--_select-line))/1px,_1))]";
+ 
+ /* What the site's class says of the height. The trigger's least height is its value's, so it
+  * grows with its text (control-surfaces.css), except where that would move it at rest:
+  * - a height that comes from the content, or is a share of the parent's, keeps the padding
+  *   that makes it, and a content height grows of itself;
+- * - type whose line is past 30px at the usual size keeps one line in the height it had, since
+- *   the sheet can't tell it from smaller type a reader has enlarged.
++ * - a layout in which the value isn't one line centred in the height keeps its padding too,
++ *   since there the padding places the value;
++ * - type whose line is past the sheet's `--_select-line` at the usual size keeps one line in
++ *   the height it had, since the sheet can't tell it from smaller type a reader has enlarged.
++ *   `enlarged-text` in the tests holds this list against every type class glass publishes.
+  * `data-grows` marks the rest, and says whether the class pads the trigger too. */
+-const OWN_HEIGHT = /(?:^|[\s:!])(?:h|size)-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
+-const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:heading|title|display|hero|proportional-headline|[2-9]xl)|leading-(?:[89]|\d\d))(?!\w)/;
+-const PADDED = /(?:^|[\s:!])p[ytb]?-/;
++const OWN_HEIGHT = /(?:^|[\s:!])(?:(?:min-)?h|size)-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
++const OWN_LAYOUT = /(?:^|[\s:!])(?:(?:(?:inline-)?(?:block|grid)|flow-root|box-content)(?![\w-])|flex-(?:col|wrap)|items-(?!center)|p[tb]-)/;
++const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:(?:sub)?heading|title|display|hero|prose|math-body|mono-prose|proportional|[2-9]xl)|leading-(?:relaxed|loose|prose|[89]|\d\d))(?!\w)/;
++const PADDED = /(?:^|[\s:!])py?-/;
+ const siteClass = computed(() => cn(props.class));
+ const large = computed(() => LARGE_TYPE.test(siteClass.value));
+ const grows = computed(() =>
+-    large.value || OWN_HEIGHT.test(siteClass.value)
++    large.value || OWN_HEIGHT.test(siteClass.value) || OWN_LAYOUT.test(siteClass.value)
+         ? undefined
+         : PADDED.test(siteClass.value)
+           ? "padded"
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index d334ea7..ed0bcb3 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -357,7 +357,9 @@
+         /* Its rung, and the block padding a trigger keeps that isn't marked `data-grows`. */
+         block-size: var(--control-h-md);
+         padding-block: 0.5rem;
+-        --_select-pad: clamp(0px, 1lh - 30px, 0.25rem);
++        /* It follows glass's body type, whose line grows with the window to 33px. */
++        --_select-line: clamp(30px, 22.5px + 0.405vw, 34px);
++        --_select-pad: clamp(0px, 1lh - var(--_select-line), 0.25rem);
+ 
+         /* As wide as the value it shows, and never wider than its container, where the
+            value ends in an ellipsis. `w-full` fills a container. */
+@@ -370,7 +372,7 @@
+        than what it holds, so text a reader has enlarged makes it taller. Larger type a class
+        names isn't marked; larger type from a site's own rule reads as enlarged text. The least
+        height counts the block padding, which paints nothing round a centred line in a set
+-       height, so there it is nought and opens past a 30px line alone. A padding class of the
++       height, so there it is nought and opens past `--_select-line` alone. A padding class of the
+        site's doesn't change that, nor under a mouse does its CSS. */
+     [data-slot="select-trigger"][data-grows] {
+         min-block-size: fit-content;
+diff --git a/tests/components/select/enlarged-text.browser.test.ts b/tests/components/select/enlarged-text.browser.test.ts
+index e39398b..e8919e7 100644
+--- a/tests/components/select/enlarged-text.browser.test.ts
++++ b/tests/components/select/enlarged-text.browser.test.ts
+@@ -1,9 +1,11 @@
+ // A Select trigger is never shorter than its value. At the usual text size each trigger is
+ // the height its rung, its class or its site's rule gives it, with the value on one line; at
+ // twice the text size the value wraps and all of it shows, but for the few in KEPT. The text
+-// alone is enlarged, as a browser's text size does it: rem lengths stay. Light and dark, at
+-// 1440 and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
++// alone is enlarged, as a browser's text size does it: rem lengths stay. A trigger in any type
++// class glass publishes, or Tailwind's own, is the rung's height too, on one line. Light and
++// dark, at 1440 and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
+ 
++import { readFileSync } from "node:fs";
+ import type { Browser } from "playwright";
+ import { afterAll, beforeAll, describe, expect, it } from "vitest";
+ import { buildPage, engineName, launch, type Built } from "../presentations/harness";
+@@ -85,6 +87,16 @@ const HEIGHTS: Record<string, readonly [number, number, number]> = {
+  *  the parent's, and large type a class names, which keeps its one line too. */
+ const KEPT = /^(a least height|half of no height|large type|larger type.*|large type, .*|heading|title|tall lines)$/;
+ 
++/** Every type class: glass's, from the roster it publishes, and Tailwind's own. Glass clears
++ *  Tailwind's `text-sm` and `text-xs`, so those two are in the roster and make no class. */
++const TYPES = [
++    ...new Set([
++        ...readFileSync(".published-roster", "utf8").matchAll(/^(?:utility |theme --)((?:text|leading)-(?!shadow|sm$|xs$)\S+)/gm),
++    ].map((line) => line[1]!)),
++    ...["xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl", "8xl", "9xl"].map((size) => `text-${size}`),
++    ...["none", "tight", "snug", "normal", "relaxed", "loose", "7", "8", "9", "10"].map((line) => `leading-${line}`),
++];
++
+ const CELLS = (["light", "dark"] as const).flatMap((scheme) =>
+     ([[1440, false], [390, false], [390, true]] as const).map(([width, touch]) => ({ scheme, width, touch })),
+ );
+@@ -97,7 +109,15 @@ describe("a Select trigger grows with its text", () => {
+                 const page = await context.newPage();
+                 await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>${built.sheet}</style></head><body></body></html>`);
+                 await page.addScriptTag({ content: built.bundle });
+-                await page.evaluate((dark) => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark), scheme === "dark");
++                const mount = (types?: string[]) =>
++                    page.evaluate(
++                        ([dark, names]) => {
++                            document.body.replaceChildren();
++                            (window as unknown as { fixture: { mount(d: boolean, t?: string[]): void } }).fixture.mount(dark as boolean, names as string[] | undefined);
++                        },
++                        [scheme === "dark", types] as const,
++                    );
++                await mount();
+                 await page.waitForTimeout(150);
+                 expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(touch);
+ 
+@@ -115,6 +135,19 @@ describe("a Select trigger grows with its text", () => {
+                     expect(trigger.lines, `${name}: its lines at twice the size`).toBeGreaterThan(1);
+                     expect(trigger.cut, `${name}: what is cut at twice the size`).toBeLessThanOrEqual(1);
+                 }
++
++                await mount(TYPES);
++                // Glass's body type grows with the window, so a wide one is read too.
++                for (const across of width === 1440 ? [1440, 2560] : [width]) {
++                    await page.setViewportSize({ width: across, height: 900 });
++                    await page.waitForTimeout(150);
++                    const typed = await page.evaluate(read);
++                    expect(Object.keys(typed)).toEqual(TYPES);
++                    const moved = Object.entries(typed).filter(([, t]) => Math.abs(t.height - HEIGHTS.rung![touch ? 2 : 0]) > 0.4 || t.lines !== 1);
++                    expect(moved, `the type classes that move the trigger at ${across}`).toEqual([]);
++                }
++                // Each class is in the page's sheet: a new one is added to enlarged-text.fixture.css.
++                expect(TYPES.filter((name) => !built.sheet.includes(`.${name} {`) && !built.sheet.includes(`.${name}{`))).toEqual([]);
+             } finally {
+                 await context.close();
+             }
+diff --git a/tests/components/select/enlarged-text.fixture.css b/tests/components/select/enlarged-text.fixture.css
+index 6bae5b0..ec6dc6b 100644
+--- a/tests/components/select/enlarged-text.fixture.css
++++ b/tests/components/select/enlarged-text.fixture.css
+@@ -1,3 +1,5 @@
+ /* glass's sheet for the enlarged-text page, with the classes its triggers wear. */
+ @import "../presentations/presentations.fixture.css";
+-@source inline("{h-1/2,h-6,h-8,h-9,h-12,h-auto,h-fit,h-full,size-fit,min-h-8,p-0,p-2,py-0,py-2,py-3,leading-10,text-2xl,text-3xl,text-heading,text-title}");
++@source inline("{h-1/2,h-6,h-8,h-9,h-12,h-auto,h-fit,h-full,size-fit,min-h-8,p-0,p-2,py-0,py-2,py-3,leading-10}");
++@source inline("text-{2xl,3xl,4xl,5xl,6xl,7xl,8xl,9xl,base,body,caption,display,display-1,display-2,display-3,display-4,display-5,display-audacious,display-hero,display-mega,dropdown,dropdown-secondary,heading,hero,lg,math,math-body,micro,mono-caption,mono-micro,mono-prose,mono-small,proportional-headline,proportional-kicker,prose,small,subheading,title,xl}");
++@source inline("leading-{body,caption,display,heading,micro,prose,small,none,tight,snug,normal,relaxed,loose,7,8,9}");
+diff --git a/tests/components/select/enlarged-text.fixture.ts b/tests/components/select/enlarged-text.fixture.ts
+index c178b52..d1de32f 100644
+--- a/tests/components/select/enlarged-text.fixture.ts
++++ b/tests/components/select/enlarged-text.fixture.ts
+@@ -39,7 +39,8 @@ const TRIGGERS: Record<string, Props> = {
+     "two lines of its own": { lines: true },
+ };
+ 
+-export function mount(dark: boolean): void {
++export function mount(dark: boolean, types?: string[]): void {
++    const triggers: Record<string, Props> = types ? Object.fromEntries(types.map((name) => [name, { class: name }])) : TRIGGERS;
+     document.documentElement.classList.toggle("dark", dark);
+     const sheet = document.head.appendChild(document.createElement("style"));
+     // The site's own rule.
+@@ -48,8 +49,8 @@ export function mount(dark: boolean): void {
+     createApp(() =>
+         h(
+             "div",
+-            { style: "display: grid; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
+-            Object.entries(TRIGGERS).map(([name, { lines, ...props }]) =>
++            { style: "display: grid; grid-template-columns: 100%; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
++            Object.entries(triggers).map(([name, { lines, ...props }]) =>
+                 h("div", { key: name, id: name }, [
+                     h(Select, { modelValue: "a" }, () => h(SelectTrigger, { "aria-label": name, ...props }, () => (lines ? h("div", [h("div", "Every county"), h("div", "in the state")]) : h(SelectValue, null, () => "Every county in the state")))),
+                 ]),

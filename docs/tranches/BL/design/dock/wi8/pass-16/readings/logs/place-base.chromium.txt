@@ -1,0 +1,205 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/dock/wi8/pass-16/trees/t16/base
+
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts (30 tests | 22 failed) 53165ms
+       × a dock moved by a block above it changes where it stands: folded 1634ms
+       × a dock moved by a scroll under it changes where it stands: folded 1597ms
+       × a scroll under a travel, and the change turned back: folded 1385ms
+       × a scroll under a travel, and the change turned back: faces 1374ms
+       × the folded face an open leaves holds its place 1379ms
+       × a dock moved by a block above it changes where it stands: folded 1569ms
+       × a dock moved by a scroll under it changes where it stands: folded 1580ms
+       × a scroll under a travel, and the change turned back: folded 1365ms
+       × a scroll under a travel, and the change turned back: faces 1369ms
+       × the folded face an open leaves holds its place 1375ms
+       × a dock moved by a block above it changes where it stands: folded 1571ms
+       × a dock moved by a scroll under it changes where it stands: folded 1576ms
+       × a scroll under a travel, and the change turned back: folded 1366ms
+       × a scroll under a travel, and the change turned back: faces 1366ms
+       × the folded face an open leaves holds its place 1374ms
+       × two faces change places with no travel 1402ms
+       × a dock moved by a block above it changes where it stands: folded 1632ms
+       × a dock moved by a scroll under it changes where it stands: folded 1591ms
+       × a scroll under a travel, and the change turned back: folded 1373ms
+       × a scroll under a travel, and the change turned back: faces 1383ms
+       × the folded face an open leaves holds its place 1397ms
+       × two faces change places with no travel 1376ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/custom/dock/run-status.browser.test.ts (8 tests | 8 failed) 10700ms
+     × chromium light 1440 no-preference 978ms
+     × chromium light 1440 reduce 967ms
+     × chromium light 390 no-preference 841ms
+     × chromium light 390 reduce 817ms
+     × chromium dark 1440 no-preference 931ms
+     × chromium dark 1440 reduce 923ms
+     × chromium dark 390 no-preference 820ms
+     × chromium dark 390 reduce 803ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a dock moved by a block above it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a dock moved by a block above it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a dock moved by a block above it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a dock moved by a block above it changes where it stands: folded
+AssertionError: expected 40 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:140:92
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:133:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a dock moved by a scroll under it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a dock moved by a scroll under it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a dock moved by a scroll under it changes where it stands: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a dock moved by a scroll under it changes where it stands: folded
+AssertionError: expected 900 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:140:92
+
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:133:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > a scroll under a travel, and the change turned back: faces
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a scroll under a travel, and the change turned back: folded
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 900 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:152:84
+    150|             await onPage(form, motion, width, async (page) => {
+    151|                 const frames = await film(page, act, 80);
+    152|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    153|             });
+    154|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:150:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 1440 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.000436782836914 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:159:112
+    157|             await onPage("folded", motion, width, async (page) => {
+    158|                 const frames = await film(page, "open");
+    159|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    160|             });
+    161|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:157:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 885.96875 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:152:84
+    150|             await onPage(form, motion, width, async (page) => {
+    151|                 const frames = await film(page, act, 80);
+    152|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    153|             });
+    154|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:150:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion no-preference > at 390 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.00030517578125 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:159:112
+    157|             await onPage("folded", motion, width, async (page) => {
+    158|                 const frames = await film(page, "open");
+    159|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    160|             });
+    161|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:157:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > a scroll under a travel, and the change turned back: faces
+AssertionError: expected 853.0625 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:152:84
+    150|             await onPage(form, motion, width, async (page) => {
+    151|                 const frames = await film(page, act, 80);
+    152|                 expect(Math.max(...frames.map((f) => Math.abs(f.glass …
+       |                                                                                    ^
+    153|             });
+    154|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:150:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > the folded face an open leaves holds its place
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > the folded face an open leaves holds its place
+AssertionError: face: expected 8.000389099121094 to be less than or equal to 0.25
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:159:112
+    157|             await onPage("folded", motion, width, async (page) => {
+    158|                 const frames = await film(page, "open");
+    159|                 for (const name of ["face", "word"]) expect(strays(fra…
+       |                                                                                                                ^
+    160|             });
+    161|         });
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:157:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 1440 px > two faces change places with no travel
+ FAIL  tests/components/custom/dock/dock-place.browser.test.ts > motion reduce > at 390 px > two faces change places with no travel
+AssertionError: Grid leaves: expected 46 to be less than or equal to 0.5
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:168:101
+    166|                     for (const [leaves, comes] of [["Grid", "Two"], ["…
+    167|                         const frames = await film(page, "swap");
+    168|                         expect(strays(frames, leaves, frames[0]!.ink[l…
+       |                                                                                                     ^
+    169|                         expect(strays(frames, comes, frames.at(-1)!.in…
+    170|                     }
+ ❯ onPage tests/components/custom/dock/dock-place.browser.test.ts:77:9
+ ❯ tests/components/custom/dock/dock-place.browser.test.ts:165:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium light 1440 no-preference
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium light 1440 reduce
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium light 390 no-preference
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium light 390 reduce
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium dark 1440 no-preference
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium dark 1440 reduce
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium dark 390 no-preference
+ FAIL  tests/components/custom/dock/run-status.browser.test.ts > a dock names the seat a press ends on, once > chromium dark 390 reduce
+AssertionError: a press in the inner dock: expected [ 'outer: Play', 'inner: Play', …(2) ] to deeply equal [ 'inner: Pause' ]
+
+- Expected
++ Received
+
+  [
+-   "inner: Pause",
++   "outer: Play",
++   "inner: Play",
++   "outer: Play",
++   "inner: Play",
+  ]
+
+ ❯ tests/components/custom/dock/run-status.browser.test.ts:58:86
+     56|                     await page.mouse.up();
+     57|                 };
+     58|                 expect(await said(page, press("play")), "a press in th…
+       |                                                                                      ^
+     59|                 expect(await said(page, press("play")), "the press aft…
+     60|                 expect(await said(page, press("next")), "a seat that k…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  30 failed | 8 passed (38)
+   Start at  23:27:15
+   Duration  69.66s (transform 126ms, setup 289ms, import 1.63s, tests 63.87s, environment 2.83s)
+

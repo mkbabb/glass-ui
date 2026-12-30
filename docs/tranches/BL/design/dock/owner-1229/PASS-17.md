@@ -29,6 +29,17 @@ The patch touches four of the five, so it does not apply as it is. Its hunks in 
 
 Pass 17's records go where pass 16's are, in `docs/tranches/BL/design/dock/wi8/pass-17/`.
 
+## What pass 16 left, and what the owner answered (orchestrator, 2026-12-30 07:39)
+
+**Pass 16 is closed at `a5407cb16`**, this pass's base. Its third critic found two faults (`wi8/pass-16/critique.md`, round 3; probes and a tried cure in `critique-3/`). Both live in `useDockBody.ts`, which this pass deletes, so no fourth round is run on it. They are owed here as cells, red first, in both engines, with motion and under Reduce Motion:
+
+1. **A site that answers the dock's opening in the same flush.** A title in the row that leaves as the dock opens, and a class on the wrapper that takes it from a corner to the centre: the glass glides from where it was drawn and never jumps there in one frame. Read at 66 and 659 px on `a5407cb16`, 7.8 and 49 on `ff630cb33`.
+2. **Atlas's header at 390 on a fold**, placed by `[data-expanded]` above the root (`ChartFrame.css:473-508` and `StoryCard.vue:391` at atlas `be90b8da`): 60 px in one frame on `ff630cb33`, 4 to 9 on `a5407cb16`. Ruled: the dock is drawn from where it last stood on the screen, whoever moved it; only a move of the page itself (a scroll, a block above it that is not an answer to the dock) is followed at once. The cell that opens in one flush with a 40 px block is kept if the carrier can tell the two apart, and otherwise goes with a line saying so.
+
+Also carried: a seat that arrives in one flush with a crossfade swap fades in, and does not stand at full opacity from its first frame.
+
+**The owner's answers of 2026-12-30** (`RULING.md`, last section) change S: controls stand apart from the navigation, glass lies between firm and frosted, the mark is soft, the parting is one liquid shape. `liquid/DESIGN.md` and `liquid/LIQUID.md` say how, once their run closes (`driver/dock-liquid-1230.js`); S is not started before that and the owner's choice of step. Where they and the text below differ, they win.
+
 ## R. Readings first, on the prototype's tree. No source on the branch
 
 Each reading ends in one line: it holds, or a fault with its cause. R1 to R3 decide what S builds, so all three are read before S starts.

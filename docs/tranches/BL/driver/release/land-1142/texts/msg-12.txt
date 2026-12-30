@@ -1,0 +1,3 @@
+fix(select): a trigger's class keeps the height it had
+
+Large type, h-full, and a content height with a padding class moved a trigger at the usual text size. SelectTrigger reads its class once and marks the triggers that grow; the rest keep 11.4.1's padding and, for large type, its one line.

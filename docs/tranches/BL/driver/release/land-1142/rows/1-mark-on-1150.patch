@@ -1,0 +1,292 @@
+From 6ccde442f5322f45ad90f8c6241a8a9ca4203439 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Tue, 29 Dec 2026 05:11:35 -0500
+Subject: [PATCH] fix(slider): a mark a site draws in the thumb keeps its place
+
+The thumb's reach under a mouse is its ::after, at the same weight as a site's own rule there, so a mark a site draws in it moved to the thumb's corner wherever glass's sheet came second. The reach now weighs nothing, and the site's rule wins in either order.
+---
+ src/components/slider/styles.css              |  16 +--
+ tests/components/a11y/coarse-target.test.ts   |   4 +-
+ tests/components/presentations/harness.ts     |   5 +-
+ .../ui/slider/mouse-target.browser.test.ts    | 108 ++++++++++++++++++
+ .../ui/slider/mouse-target.fixture.ts         |  56 +++++++++
+ 5 files changed, 177 insertions(+), 12 deletions(-)
+ create mode 100644 tests/components/ui/slider/mouse-target.browser.test.ts
+ create mode 100644 tests/components/ui/slider/mouse-target.fixture.ts
+
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 91b0a8d..5e5f8e3 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -140,8 +140,8 @@
+    UNDER A MOUSE THE FLOOR IS 24PX (WCAG 2.5.8) and only the targets take it: the box keeps
+    the band's height, so nothing beside the slider moves, and the band's own reach (the
+    root's `::before`) and each thumb's run past it, unseen. A thumb's reach is placed by its
+-   insets here, not by `translate`, so a site that draws in this pseudo, or sets its own
+-   reach there, replaces all of it with `inset`. */
++   insets here, not by `translate`, and under `:where()`, so a site that draws in this
++   pseudo, or sets its own reach there, wins with any rule of its own, in either order. */
+ .glass-slider {
+     --slider-target-floor: max(var(--slider-track-height, 0.375rem), 24px);
+     --slider-end-slop: calc(
+@@ -150,19 +150,19 @@
+ }
+ 
+ @media not (pointer: coarse) {
+-    .glass-slider::before {
++    :where(.glass-slider)::before {
+         content: "";
+         position: absolute;
+         inset-block: calc(-0.5 * var(--slider-end-slop));
+         inset-inline: 0;
+     }
+ 
+-    .glass-slider[data-orientation="vertical"]::before {
++    :where(.glass-slider[data-orientation="vertical"])::before {
+         inset-block: 0;
+         inset-inline: calc(-0.5 * var(--slider-end-slop));
+     }
+ 
+-    .glass-slider .slider-thumb::after {
++    :where(.glass-slider) .slider-thumb::after {
+         --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+         --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+         --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+@@ -172,16 +172,16 @@
+         inset-inline: var(--slider-reach-back) var(--slider-reach-on);
+     }
+ 
+-    .glass-slider[data-inverted] .slider-thumb::after {
++    :where(.glass-slider[data-inverted]) .slider-thumb::after {
+         inset-inline: var(--slider-reach-on) var(--slider-reach-back);
+     }
+ 
+-    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
++    :where(.glass-slider[data-orientation="vertical"]) .slider-thumb::after {
+         inset-block: var(--slider-reach-on) var(--slider-reach-back);
+         inset-inline: var(--slider-reach-across);
+     }
+ 
+-    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
++    :where(.glass-slider[data-orientation="vertical"][data-inverted]) .slider-thumb::after {
+         inset-block: var(--slider-reach-back) var(--slider-reach-on);
+     }
+ }
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index b51c896..5c74d4d 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -177,9 +177,9 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+     it("under a mouse the floor is 24 px, taken by the targets and never by the box", () => {
+         const mouse = live.slice(0, live.indexOf("@media (pointer: coarse)"));
+         expect(mouse).toMatch(/--slider-target-floor:\s*max\(var\(--slider-track-height, 0\.375rem\), 24px\)/);
+-        expect(mouse).toMatch(/\.glass-slider::before\s*\{[^}]*inset-block:\s*calc\(-0\.5 \* var\(--slider-end-slop\)\)/);
++        expect(mouse).toMatch(/:where\(\.glass-slider\)::before\s*\{[^}]*inset-block:\s*calc\(-0\.5 \* var\(--slider-end-slop\)\)/);
+         expect(mouse).not.toMatch(/min-(?:block|inline)-size:\s*var\(--slider-target-floor\)/);
+-        // Insets alone, so a site that sets `inset` on this pseudo has all of its place.
++        // Insets alone, so a site that sets its place on this pseudo has all of it.
+         expect(mouse).not.toMatch(/\.slider-thumb::after\s*\{[^}]*translate:/);
+     });
+ 
+diff --git a/tests/components/presentations/harness.ts b/tests/components/presentations/harness.ts
+index 01a0bca..6db2ce6 100644
+--- a/tests/components/presentations/harness.ts
++++ b/tests/components/presentations/harness.ts
+@@ -19,7 +19,8 @@ export interface Built {
+     sheet: string;
+ }
+ 
+-export async function buildPage(minify = false): Promise<Built> {
++/** Builds the page of one fixture: this folder's, or the one `entry` names from here. */
++export async function buildPage(minify = false, entry = "./presentations.fixture.ts"): Promise<Built> {
+     const out = await build({
+         configFile: false,
+         logLevel: "silent",
+@@ -30,7 +31,7 @@ export async function buildPage(minify = false): Promise<Built> {
+             write: false,
+             minify,
+             cssCodeSplit: false,
+-            lib: { entry: at("./presentations.fixture.ts"), formats: ["iife"], name: "fixture" },
++            lib: { entry: at(entry), formats: ["iife"], name: "fixture" },
+             rollupOptions: { output: { inlineDynamicImports: true } },
+         },
+     });
+diff --git a/tests/components/ui/slider/mouse-target.browser.test.ts b/tests/components/ui/slider/mouse-target.browser.test.ts
+new file mode 100644
+index 0000000..47adce6
+--- /dev/null
++++ b/tests/components/ui/slider/mouse-target.browser.test.ts
+@@ -0,0 +1,108 @@
++// Under a mouse a Slider takes a press at least 24 px across, on its band and on each
++// thumb, and nothing it draws is larger: the band, the thumb and the box keep their sizes.
++// Read by what the engine finds under a point, and by a press past the small band's edge.
++// Light and dark, at 1440 and 390, in the engine `GLASS_BROWSER` names.
++
++import type { Browser, Page } from "playwright";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import { buildPage, engineName, launch, type Built } from "../../presentations/harness";
++
++let browser: Browser;
++let built: Built;
++
++beforeAll(async () => {
++    built = await buildPage(false, "../ui/slider/mouse-target.fixture.ts");
++    browser = await launch();
++}, 180_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++/** Each slider's box, band and thumbs, and how far a press reaches each on either axis. */
++const read = (page: Page) =>
++    page.evaluate(() => {
++        const run = (x: number, y: number, dx: number, dy: number, hit: (el: Element | null) => boolean) => {
++            let n = 0;
++            while (n < 200 && hit(document.elementFromPoint(x + dx * n * 0.25, y + dy * n * 0.25))) n++;
++            return n * 0.25;
++        };
++        return Object.fromEntries(
++            [...document.querySelectorAll<HTMLElement>("main .glass-slider")].map((root) => {
++                root.scrollIntoView({ block: "center", behavior: "instant" });
++                const upright = root.dataset.orientation === "vertical";
++                const box = root.getBoundingClientRect();
++                const band = root.querySelector(".slider-track")!.getBoundingClientRect();
++                const on = (el: Element | null) => !!el && root.contains(el);
++                const at = upright
++                    ? { x: band.x + band.width / 2, y: band.y + band.height * 0.5 }
++                    : { x: band.x + band.width * 0.5, y: band.y + band.height / 2 };
++                const [dx, dy] = upright ? [1, 0] : [0, 1];
++                return [
++                    root.parentElement!.id,
++                    {
++                        box: upright ? box.width : box.height,
++                        band: run(at.x, at.y, dx, dy, on) + run(at.x, at.y, -dx, -dy, on),
++                        thumbs: [...root.querySelectorAll(".slider-thumb")].map((thumb) => {
++                            const t = thumb.getBoundingClientRect();
++                            const [x, y] = [t.x + t.width / 2, t.y + t.height / 2];
++                            const mine = (el: Element | null) => !!el && thumb.contains(el);
++                            return {
++                                drawn: t.width,
++                                wide: run(x, y, 1, 0, mine) + run(x, y, -1, 0, mine),
++                                tall: run(x, y, 0, 1, mine) + run(x, y, 0, -1, mine),
++                            };
++                        }),
++                    },
++                ];
++            }),
++        );
++    });
++
++const DRAWN: Record<string, number> = { medium: 20, large: 28, marked: 36 };
++
++describe("a Slider under a mouse", () => {
++    for (const scheme of ["light", "dark"] as const)
++        for (const width of [1440, 390] as const)
++            it(`takes a press 24 px across, ${engineName} ${scheme} ${width}`, async () => {
++                const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } });
++                try {
++                    const page = await context.newPage();
++                    await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
++                    await page.addScriptTag({ content: built.bundle });
++                    await page.evaluate((dark) => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark), scheme === "dark");
++                    await page.waitForTimeout(150);
++                    expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(false);
++
++                    const all = await read(page);
++                    expect(Object.keys(all)).toHaveLength(12);
++                    for (const [name, slider] of Object.entries(all)) {
++                        const drawn = DRAWN[name] ?? 12;
++                        expect(slider.box, `${name}: its box`).toBe(drawn);
++                        expect(slider.band, `${name}: its band's target`).toBeGreaterThanOrEqual(23.5);
++                        // A site's own mark there is the thumb's reach.
++                        if (name === "marked") continue;
++                        for (const thumb of slider.thumbs) {
++                            expect(thumb.drawn, `${name}: a thumb`).toBe(drawn);
++                            expect(Math.min(thumb.wide, thumb.tall), `${name}: a thumb's target`).toBeGreaterThanOrEqual(23.5);
++                        }
++                    }
++
++                    // A site's mark in a thumb's pseudo-element stands where the site put it.
++                    const mark = await page.evaluate(() => {
++                        const { left, top, width, height } = getComputedStyle(document.querySelector("#marked .slider-thumb")!, "::after");
++                        return [left, top, width, height].map(parseFloat);
++                    });
++                    expect(mark).toEqual([16, 16, 1, expect.closeTo(13.4, 0)]);
++
++                    // A press 11 px from the small band's middle, 5 px past its edge, is the slider's.
++                    const small = page.locator("#small .glass-slider");
++                    await small.scrollIntoViewIfNeeded();
++                    const box = (await small.boundingBox())!;
++                    await page.mouse.click(box.x + box.width * 0.8, box.y + box.height / 2 - 11);
++                    await expect.poll(() => page.locator('#small [role="slider"]').getAttribute("aria-valuenow")).toMatch(/^(79|8[0-3])$/);
++                } finally {
++                    await context.close();
++                }
++            }, 60_000);
++});
+diff --git a/tests/components/ui/slider/mouse-target.fixture.ts b/tests/components/ui/slider/mouse-target.fixture.ts
+new file mode 100644
+index 0000000..f92ee12
+--- /dev/null
++++ b/tests/components/ui/slider/mouse-target.fixture.ts
+@@ -0,0 +1,56 @@
++// The page the mouse-target witness reads: every shape of Slider, well apart.
++
++import "../../presentations/presentations.fixture.css";
++import { createApp, h, ref } from "vue";
++import { Slider } from "@glass/components/slider";
++
++type Props = Record<string, unknown>;
++
++export const SLIDERS: Record<string, Props> = {
++    small: { size: "sm" },
++    medium: { size: "md" },
++    large: { size: "lg" },
++    "at the start": { size: "sm", modelValue: [0] },
++    "at the end": { size: "sm", modelValue: [100] },
++    range: { size: "sm", modelValue: [20, 80] },
++    inverted: { size: "sm", modelValue: [30], inverted: true },
++    "right to left": { size: "sm", modelValue: [30], dir: "rtl" },
++    vertical: { size: "sm", modelValue: [30], orientation: "vertical" },
++    "vertical inverted": { size: "sm", modelValue: [30], orientation: "vertical", inverted: true },
++    spectrum: { size: "sm", variant: "spectrum" },
++    marked: { size: "lg", variant: "spectrum", class: "marked" },
++};
++
++export function mount(dark: boolean): void {
++    document.documentElement.classList.toggle("dark", dark);
++    // A mark a site draws in the thumb's pseudo-element, its sheet ahead of glass's.
++    const own = document.createElement("style");
++    own.textContent =
++        '.marked .slider-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 42%; background: currentColor }';
++    document.head.prepend(own);
++    const host = document.body.appendChild(document.createElement("main"));
++    createApp(() =>
++        h(
++            "div",
++            { style: "display: grid; gap: 48px; padding: 48px; justify-items: start" },
++            Object.entries(SLIDERS).map(([name, props]) => h(One, { key: name, name, options: props })),
++        ),
++    ).mount(host);
++}
++
++const One = {
++    props: ["name", "options"],
++    setup(own: { name: string; options: Props }) {
++        const value = ref((own.options.modelValue as number[] | undefined) ?? [50]);
++        const vertical = own.options.orientation === "vertical";
++        return () =>
++            h("div", { id: own.name, dir: own.options.dir, style: vertical ? "block-size: 160px" : "inline-size: 240px" }, [
++                h(Slider, {
++                    "aria-label": own.name,
++                    ...own.options,
++                    modelValue: value.value,
++                    "onUpdate:modelValue": (next?: number[] | null) => void (value.value = next ?? []),
++                }),
++            ]);
++    },
++};
+-- 
+2.50.1 (Apple Git-155)
+

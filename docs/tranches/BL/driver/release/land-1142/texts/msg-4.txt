@@ -1,0 +1,3 @@
+fix(data-table): the row a key moves to comes into view
+
+ArrowUp, ArrowDown, Home and End focused the next row and scrolled nothing, so at 1440 thirty presses left the focus far below the window. The row now comes in by the least distance, in the table's own box and then in each box out to the page, clear of the sticky header, at once, and with nothing moved sideways. A press on a row scrolls nothing, as before.

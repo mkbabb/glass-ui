@@ -728,3 +728,5 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - 2026-12-30 06:05: sheets-1200's fourth review: two of three cured, three items left in the moments round a rest; a scoped fifth round is live on the same run.
 
 - 2026-12-30 07:32: the owner's order of the morning (glass went square and cold in 11.4.0) recorded; the warm track launched, `wf_10507662-dcc`; atlas given the three token lines and the split of the design work.
+
+- 2026-12-30 07:39: the owner answered on the dock (by atlas, rows 31 to 34); `dock-liquid-1230.js` launched, `wf_874b16d6-f5b`. 11.4.2's third critic blocked on a Select whose words spill at enlarged text; round 4, scoped, runs under the same id and also prepares the tag (merge of v11.4.1, OIDC only). Pass 16 closed at a5407cb16.
