@@ -35,3 +35,7 @@ The redesign (ff630cb33) has a different second outline: `--_dock-current-edge`,
 ## What it reverses in the 12.0.0 plan
 
 `v1200/PLAN.md`, "Question 7, the dock's half", removed `shape="pill"` and put every dock on the 10 px surface corner. That is reversed: the capsule stays the default. Atlas was told on 2026-12-29 to pass no `shape` on a one-row dock (v11.4.1's default is the capsule, `useDockShellProps.ts:175`), and `--radius-dock: 28px` on a dock that opens to a second row, because there the corner is half the measured height (`run.css:801`). The design must keep both of those working, or say what atlas changes.
+
+## Reading it on iOS Safari
+
+The iOS 26.5 simulator's iPhone 17 Pro (29E78A18-51C9-484E-B53C-DCB762606D59) is kept for this. The prototype's gates on motion and shape are read there too, beside Playwright's WebKit: boot it with `xcrun simctl boot`, never the Simulator app, through `guarded --exclusive webkit`, and shut it down in a finally. It shows iOS Safari's behaviour, not an iPhone's speed, so a frame time from it is never quoted as a phone's.
