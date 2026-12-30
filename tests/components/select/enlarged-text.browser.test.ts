@@ -1,9 +1,10 @@
 // A Select trigger is never shorter than its value. At the usual text size each trigger is
 // the height its rung, its class or its site's rule gives it, with the value on one line; at
-// twice the text size the value wraps and all of it shows, but for the few in KEPT. The text
-// alone is enlarged, as a browser's text size does it: rem lengths stay. A trigger in any type
-// class glass publishes, or Tailwind's own, is the rung's height too, on one line. Light and
-// dark, at 1440 and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
+// twice the text size the value wraps and all of it shows, but for the triggers in HELD, which
+// keep one line and let it stand no further out. The text alone is enlarged, as a browser's
+// text size does it: rem lengths stay. A trigger in any type class glass publishes, or
+// Tailwind's own, is the rung's height too, on one line. Light and dark, at 1440 and at 390
+// under a mouse and a finger, in the engine `GLASS_BROWSER` names.
 
 import { readFileSync } from "node:fs";
 import type { Browser } from "playwright";
@@ -22,8 +23,8 @@ afterAll(async () => {
     await browser?.close();
 });
 
-/** Each trigger's height, how many lines its value takes, and how much of the value is cut
- *  by the value's own box or stands outside the trigger. */
+/** Each trigger's height, how many lines its value takes, how much of the value its own
+ *  box cuts, and how far it stands outside the trigger. */
 const read = () =>
     Object.fromEntries(
         [...document.querySelectorAll<HTMLElement>('[data-slot="select-trigger"]')].map((trigger) => {
@@ -35,7 +36,8 @@ const read = () =>
                 {
                     height: Math.round(box.height * 10) / 10,
                     lines: Math.round(value.clientHeight / parseFloat(getComputedStyle(value).lineHeight)),
-                    cut: Math.max(value.scrollHeight - value.clientHeight, box.top - own.top, own.bottom - box.bottom),
+                    cut: value.scrollHeight - value.clientHeight,
+                    out: Math.round(Math.max(box.top - own.top, own.bottom - box.bottom, 0) * 10) / 10,
                 },
             ];
         }),
@@ -81,11 +83,40 @@ const HEIGHTS: Record<string, readonly [number, number, number]> = {
     "large type by rule": [102, 102, 102],
     "its content's by rule": [26.6, 23, 26],
     "two lines of its own": [51.2, 44, 50],
+    "a least height, by class": [44, 44, 50],
+    "no least height": [40, 40, 50],
+    "a least height over a set one": [44, 44, 44],
+    "a least height, none by rule": [40, 40, 50],
+    "its content's by rule, over a least": [44, 44, 44],
+    "its content's, over a taller least": [44, 44, 44],
+    "its content's, at most": [32, 32, 32],
+    "at most, by rule": [40, 40, 40],
+    "all of a set height": [40, 40, 40],
+    "laid out as a block": [40, 40, 50],
+    "value at the top": [40, 40, 50],
 };
 
-/** The triggers that keep the height they had: a least height of the site's own, a share of
- *  the parent's, and large type a class names, which keeps its one line too. */
-const KEPT = /^(a least height|half of no height|large type|larger type.*|large type, .*|heading|title|tall lines)$/;
+/** The triggers that can't follow their text, or whose class names large type: how far the one
+ *  line they keep stands outside each at twice the size, at the same three. */
+const HELD: Record<string, readonly [number, number, number]> = {
+    "a least height": [2.6, 0, 0],
+    "all of no height": [0, 0, 0],
+    "half of no height": [7.8, 6, 7.5],
+    "large type": [12, 12, 7],
+    "larger type, set by class": [12, 12, 12],
+    "large type, its content's": [0, 0, 0],
+    heading: [11.1, 11.1, 6.1],
+    title: [19.5, 19.5, 14.5],
+    "tall lines": [20, 20, 15],
+    "a least height, by class": [2.6, 0, 0],
+    "no least height": [4.6, 1, 0],
+    "a least height over a set one": [2.6, 0, 2],
+    "a least height, none by rule": [4.6, 1, 0],
+    "its content's, at most": [8.6, 5, 8],
+    "all of a set height": [4.6, 1, 4],
+    "laid out as a block": [18.2, 11, 7],
+    "value at the top": [18.2, 11, 7],
+};
 
 /** Every type class: glass's, from the roster it publishes, and Tailwind's own. Glass clears
  *  Tailwind's `text-sm` and `text-xs`, so those two are in the roster and make no class. */
@@ -131,9 +162,14 @@ describe("a Select trigger grows with its text", () => {
                 await page.evaluate(enlarge);
                 const twice = await page.evaluate(read);
                 for (const [name, trigger] of Object.entries(twice)) {
-                    if (KEPT.test(name)) continue;
+                    const held = HELD[name]?.[touch ? 2 : width === 390 ? 1 : 0];
+                    if (held !== undefined) {
+                        expect(trigger.lines, `${name}: its lines at twice the size`).toBeLessThanOrEqual(1);
+                        expect(trigger.out, `${name}: how far it stands out at twice the size`).toBeLessThanOrEqual(held + 1);
+                        continue;
+                    }
                     expect(trigger.lines, `${name}: its lines at twice the size`).toBeGreaterThan(1);
-                    expect(trigger.cut, `${name}: what is cut at twice the size`).toBeLessThanOrEqual(1);
+                    expect(Math.max(trigger.cut, trigger.out), `${name}: what is cut or stands out at twice the size`).toBeLessThanOrEqual(1);
                 }
 
                 await mount(TYPES);

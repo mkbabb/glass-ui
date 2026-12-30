@@ -8,7 +8,7 @@ export interface SelectTriggerProps {
 </script>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useAttrs, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
@@ -67,6 +67,19 @@ const forwardedAttrs = computed(() => {
     return openInput?.invalid.value ? { ...forwarded, "aria-invalid": "true" } : forwarded;
 });
 const triggerRef = ref();
+/* A value takes a second line only in a trigger that can hold it: one whose least height
+ * follows its content, or whose height does with no `max-height`. A class or a rule of the
+ * site's own can change either, so the browser is asked. An engine that can't say keeps the
+ * one line. */
+const canGrow = ref(true);
+function readGrowth(): void {
+    const style = partElement(triggerRef.value)?.computedStyleMap?.();
+    const says = (name: string) => String(style?.get(name));
+    canGrow.value =
+        /content$/.test(says("min-height")) || (/^auto$|content$/.test(says("height")) && says("max-height") === "none");
+}
+onMounted(readGrowth);
+watch(siteClass, readGrowth, { flush: "post" });
 onMounted(() => openInput && (openInput.trigger.value = partElement(triggerRef.value)));
 onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
 </script>
@@ -105,7 +118,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
                 'tap-squish focus-ring flex cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
-                large ? '[&>span]:line-clamp-1' : VALUE_LINES,
+                large || !canGrow ? '[&>span]:line-clamp-1' : VALUE_LINES,
                 props.class,
             )
         "
