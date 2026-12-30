@@ -39,7 +39,8 @@ const TRIGGERS: Record<string, Props> = {
     "two lines of its own": { lines: true },
 };
 
-export function mount(dark: boolean): void {
+export function mount(dark: boolean, types?: string[]): void {
+    const triggers: Record<string, Props> = types ? Object.fromEntries(types.map((name) => [name, { class: name }])) : TRIGGERS;
     document.documentElement.classList.toggle("dark", dark);
     const sheet = document.head.appendChild(document.createElement("style"));
     // The site's own rule.
@@ -48,8 +49,8 @@ export function mount(dark: boolean): void {
     createApp(() =>
         h(
             "div",
-            { style: "display: grid; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
-            Object.entries(TRIGGERS).map(([name, { lines, ...props }]) =>
+            { style: "display: grid; grid-template-columns: 100%; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
+            Object.entries(triggers).map(([name, { lines, ...props }]) =>
                 h("div", { key: name, id: name }, [
                     h(Select, { modelValue: "a" }, () => h(SelectTrigger, { "aria-label": name, ...props }, () => (lines ? h("div", [h("div", "Every county"), h("div", "in the state")]) : h(SelectValue, null, () => "Every county in the state")))),
                 ]),

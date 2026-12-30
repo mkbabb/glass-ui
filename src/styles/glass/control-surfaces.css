@@ -357,7 +357,9 @@
         /* Its rung, and the block padding a trigger keeps that isn't marked `data-grows`. */
         block-size: var(--control-h-md);
         padding-block: 0.5rem;
-        --_select-pad: clamp(0px, 1lh - 30px, 0.25rem);
+        /* It follows glass's body type, whose line grows with the window to 33px. */
+        --_select-line: clamp(30px, 22.5px + 0.405vw, 34px);
+        --_select-pad: clamp(0px, 1lh - var(--_select-line), 0.25rem);
 
         /* As wide as the value it shows, and never wider than its container, where the
            value ends in an ellipsis. `w-full` fills a container. */
@@ -370,7 +372,7 @@
        than what it holds, so text a reader has enlarged makes it taller. Larger type a class
        names isn't marked; larger type from a site's own rule reads as enlarged text. The least
        height counts the block padding, which paints nothing round a centred line in a set
-       height, so there it is nought and opens past a 30px line alone. A padding class of the
+       height, so there it is nought and opens past `--_select-line` alone. A padding class of the
        site's doesn't change that, nor under a mouse does its CSS. */
     [data-slot="select-trigger"][data-grows] {
         min-block-size: fit-content;
