@@ -45,8 +45,14 @@ describe("a dock names the seat a press ends on, once", () => {
                 const page = await context.newPage();
                 await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
                 await page.addScriptTag({ content: built.bundle });
-                await page.evaluate((dark) => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark), cell.scheme === "dark");
-                await page.waitForTimeout(400);
+                const mount = async () => {
+                    await page.evaluate((dark) => {
+                        document.body.replaceChildren();
+                        (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark);
+                    }, cell.scheme === "dark");
+                    await page.waitForTimeout(400);
+                };
+                await mount();
                 const press = (id: string) => async () => {
                     if (touch) return page.tap(`#${id}`);
                     const box = (await page.locator(`#${id}`).boundingBox())!;
@@ -63,6 +69,9 @@ describe("a dock names the seat a press ends on, once", () => {
                 expect(await said(page, () => page.keyboard.press("Enter")), "a key's press").toEqual(["inner: Pause"]);
                 expect(await said(page, () => page.keyboard.press("ArrowRight")), "a key's move").toEqual(["inner: Next"]);
                 expect(await said(page, press("leave")), "a seat that leaves").toEqual([]);
+                // The focus left with that seat, so the docks soon fold: a fresh page for the last press.
+                await mount();
+                expect(await said(page, press("next")), "a press before one in the outer dock").toEqual(["inner: Next"]);
                 // The press outside the inner dock folds it, and it hands the focus to its folded face.
                 expect(await said(page, press("mute")), "a press in the outer dock").toEqual(["outer: Unmute"]);
             } finally {
