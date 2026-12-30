@@ -229,15 +229,10 @@
        (_shared/field/control.css). A class the site passes still wins. */
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
-        --_select-line: 30px;
+        /* It follows glass's body type, whose line grows with the window to 33px. */
+        --_select-line: clamp(30px, 22.5px + 0.405vw, 34px);
         --_select-lines: 1;
         --_select-pad: clamp(0px, 1lh - var(--_select-line), 0.25rem);
-    }
-    /* Glass's body type grows with the window, to a 33px line. */
-    @media (width >= 1900px) {
-        [data-slot="select-trigger"] {
-            --_select-line: 34px;
-        }
     }
 
     /* THE HEIGHT GIVES WAY TO THE WORDS. A trigger SelectTrigger.vue marks `data-grows` is as
