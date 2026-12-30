@@ -1,0 +1,17 @@
+[guarded] waiting for the 'webkit' lock
+cure Tab ["BUTTON.dialog-close|Close|true","DIV.sheet-detent-handle||true","INPUT.||true","BODY.|OpenPage lin|false","DIV.sheet-detent-handle||true","INPUT.||true","BODY.|OpenPage lin|false"]
+PASS tab Tab 
+cure Alt+Tab ["BUTTON.dialog-close|Close|true","DIV.sheet-detent-handle||true","INPUT.||true","BUTTON.|Done|true","BODY.|OpenPage lin|false","BUTTON.|Done|true","BODY.|OpenPage lin|false"]
+PASS tab Alt+Tab 
+cure Shift+Tab ["BUTTON.dialog-close|Close|true","BUTTON.|Done|true","INPUT.||true","DIV.sheet-detent-handle||true","BODY.|OpenPage lin|false","INPUT.||true","DIV.sheet-detent-handle||true"]
+PASS tab Shift+Tab 
+tab cure webkit: 3 of 3 pass
+[guarded] waiting for the 'webkit' lock
+base1 Tab ["BUTTON.dialog-close|Close|true","DIV.sheet-detent-handle||true","INPUT.||true","BODY.|OpenPage lin|false","DIV.sheet-detent-handle||true","INPUT.||true","BODY.|OpenPage lin|false"]
+PASS tab Tab 
+base1 Alt+Tab ["BUTTON.dialog-close|Close|true","DIV.sheet-detent-handle||true","INPUT.||true","BUTTON.|Done|true","BODY.|OpenPage lin|false","BUTTON.|Done|true","BODY.|OpenPage lin|false"]
+PASS tab Alt+Tab 
+base1 Shift+Tab ["BUTTON.dialog-close|Close|true","BUTTON.|Done|true","INPUT.||true","DIV.sheet-detent-handle||true","BODY.|OpenPage lin|false","INPUT.||true","DIV.sheet-detent-handle||true"]
+PASS tab Shift+Tab 
+tab base1 webkit: 3 of 3 pass
+done

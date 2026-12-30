@@ -1,0 +1,5 @@
+import{D as e,k as t,mt as n,qt as r,v as i,vn as a}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as o,t as s}from"./StoryCode-CA0hrzR5.js";import{t as c}from"./StoryPage-DYqfV5OQ.js";import{n as l,t as u}from"./StoryVariantRow-D6zQuHOf.js";import{t as d}from"./pager.stage-CqVI4PVn.js";var f=`<GlassDock :collapse="false" fit-content aria-label="Pages">
+    <DockControl aria-label="Previous page" @click="prev"><ChevronLeft /></DockControl>
+    <PagerDots v-model:active="page" :count="5" :ring="false" aria-label="Pages" />
+    <DockControl aria-label="Next page" @click="next"><ChevronRight /></DockControl>
+</GlassDock>`,p=t({__name:`pager`,setup(t){let p=a(`dots`);return(t,a)=>(n(),i(c,null,{stage:r(()=>[e(o,{size:`tall`,field:``},{default:r(()=>[e(d,{form:p.value},null,8,[`form`])]),_:1})]),variants:r(()=>[e(l,null,{default:r(()=>[e(u,{modelValue:p.value,"onUpdate:modelValue":a[0]||=e=>p.value=e,label:`Form`,options:[{value:`dots`,label:`Dots`},{value:`steps`,label:`Steps`}]},null,8,[`modelValue`])]),_:1})]),code:r(()=>[e(s,{code:f})]),_:1}))}});export{p as default};

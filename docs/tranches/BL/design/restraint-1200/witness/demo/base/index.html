@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- The demo dogfoods the library DEFAULT register with zero override. The
+     library default IS the brand register (Plus Jakarta Sans text + display,
+     Fira Code mono) — no typography preset, no sans-indirection token. What the
+     demo renders is exactly what a consumer of the default tokens receives. -->
+<html lang="en">
+    <head>
+      <style>html{background-color:rgb(252 241 230)}html.dark{background-color:rgb(43 34 27)}</style>
+      <script>(function(){try{try{var m=localStorage.getItem("vueuse-color-scheme")}catch(_){}var d=m==="dark"||((m==null||m==="auto")&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light";}catch(_){}})();</script>
+
+        <meta charset="UTF-8" />
+        <!-- `viewport-fit=cover` is the switch that makes `env(safe-area-inset-*)`
+             resolve to anything but 0. Without it every `max(rung, env(...))` in the
+             demo chassis computes the rung and the notch/home-indicator gutters are
+             inert — the shell reads correct on a desktop and clips on a phone. -->
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <meta
+            name="description"
+            content="Glassmorphic design system — Vue 3.5 components, glass tokens, motion primitives."
+        />
+        <!-- The icon set lives in demo/public/icons/. A root path that names a file
+             answers from that folder, or a 404 (demo/public/_redirects). -->
+        <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <link rel="manifest" href="/icons/manifest.webmanifest" />
+        <title>Glass UI</title>
+
+        <!-- Brand faces (Plus Jakarta Sans + Fira Code) are the PUBLISHED
+             corpus — self-hosted woff2 from `src/fonts/` (the same binaries the
+             `./styles/fonts` export ships). No external font-host
+             preconnect/stylesheet wiring is needed; the demo dogfoods exactly
+             what a consumer of `@mkbabb/glass-ui/styles/fonts` receives. -->
+        <!-- What the first screen paints: Latin text in the text face on every
+             route, and on a few (the home page, the tables, the metrics) figures
+             or code in the code face. No first screen uses a Latin-ext character,
+             so the Latin text face is declared and preloaded here, the Latin code
+             face is added from script by demo/chassis/code/code-face.ts (which says
+             why), and the two Latin-ext faces stay in demo.css. Every face is
+             `font-display: swap`: text paints at once in a stand-in as wide as the
+             face and takes the face when it arrives. A page whose first screen sets
+             the code face says so in its route row (`codeFace`), and the router
+             starts the face's load as a navigation to it starts, beside its chunks;
+             elsewhere the face loads when code first appears. -->
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            crossorigin
+            href="/assets/plus-jakarta-sans-latin-eXO_dkmS.woff2"
+        />
+        <style>
+            @font-face {
+                font-family: "Plus Jakarta Sans";
+                font-style: normal;
+                font-weight: 200 800;
+                font-display: swap;
+                src: url("/assets/plus-jakarta-sans-latin-eXO_dkmS.woff2")
+                    format("woff2");
+                unicode-range:
+                    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+            }
+        </style>
+      <script type="module" crossorigin src="/assets/index-DeSMx1IY.js"></script>
+      <link rel="modulepreload" crossorigin href="/assets/runtime-core.esm-bundler-BKdLzFmX.js">
+      <link rel="modulepreload" crossorigin href="/assets/runtime-dom.esm-bundler-C7vCU_EZ.js">
+      <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+      <link rel="modulepreload" crossorigin href="/assets/dist-BV1WUjhN.js">
+      <link rel="modulepreload" crossorigin href="/assets/Primitive-jPkom1bT.js">
+      <link rel="modulepreload" crossorigin href="/assets/createContext-D0A4ZeyQ.js">
+      <link rel="modulepreload" crossorigin href="/assets/ConfigProvider-dXyOAO4C.js">
+      <link rel="modulepreload" crossorigin href="/assets/Presence-CPCjQKtG.js">
+      <link rel="modulepreload" crossorigin href="/assets/vue-router-WbOsZJBY.js">
+      <link rel="modulepreload" crossorigin href="/assets/getActiveElement-DWEoD8ZB.js">
+      <link rel="modulepreload" crossorigin href="/assets/useForwardProps-B_p8dQuo.js">
+      <link rel="modulepreload" crossorigin href="/assets/useForwardPropsEmits-7_zDNdCd.js">
+      <link rel="modulepreload" crossorigin href="/assets/useForwardExpose-CWXoRGXk.js">
+      <link rel="modulepreload" crossorigin href="/assets/root-scroll-lock-DVz6MGHa.js">
+      <link rel="modulepreload" crossorigin href="/assets/outside-B6N7zdW1.js">
+      <link rel="modulepreload" crossorigin href="/assets/contract-Bw_Rn9Cz.js">
+      <link rel="modulepreload" crossorigin href="/assets/focus-XuijD50A.js">
+      <link rel="modulepreload" crossorigin href="/assets/layer-Fjsn-O9w.js">
+      <link rel="modulepreload" crossorigin href="/assets/handleAndDispatchCustomEvent-Bng2rRDf.js">
+      <link rel="modulepreload" crossorigin href="/assets/nullish-DHihWhf5.js">
+      <link rel="modulepreload" crossorigin href="/assets/Teleport-dzEEkU39.js">
+      <link rel="modulepreload" crossorigin href="/assets/utils-DTWskMUQ.js">
+      <link rel="modulepreload" crossorigin href="/assets/class-names-DFDhnEr7.js">
+      <link rel="modulepreload" crossorigin href="/assets/engageMarks-_X89Cz1V.js">
+      <link rel="modulepreload" crossorigin href="/assets/springPresets-CjH0RoYD.js">
+      <link rel="modulepreload" crossorigin href="/assets/OverlayLayer-Cvdgldsh.js">
+      <link rel="modulepreload" crossorigin href="/assets/exitClock-DpSszV8V.js">
+      <link rel="modulepreload" crossorigin href="/assets/sequence-D3AzY05y-ijXBnHFw.js">
+      <link rel="modulepreload" crossorigin href="/assets/motionTempo-D7oTUy_6.js">
+      <link rel="modulepreload" crossorigin href="/assets/useLiquidFlex-CAlLAZaY.js">
+      <link rel="modulepreload" crossorigin href="/assets/useLiquidPress-BxenrxHg.js">
+      <link rel="modulepreload" crossorigin href="/assets/DialogDescription-Dp8QUZBj.js">
+      <link rel="modulepreload" crossorigin href="/assets/useDirection-DSQ7p4Kx.js">
+      <link rel="modulepreload" crossorigin href="/assets/createContext-EuCC_P1f.js">
+      <link rel="modulepreload" crossorigin href="/assets/dockContext-BJs8uATL.js">
+      <link rel="modulepreload" crossorigin href="/assets/participation-DAJ6gadR.js">
+      <link rel="modulepreload" crossorigin href="/assets/PopperContent-26rTXMmo.js">
+      <link rel="modulepreload" crossorigin href="/assets/useGraceArea-Czn0_vRw.js">
+      <link rel="modulepreload" crossorigin href="/assets/VisuallyHidden-Cn4C7d9T.js">
+      <link rel="modulepreload" crossorigin href="/assets/placement-DdzAOnu5.js">
+      <link rel="modulepreload" crossorigin href="/assets/TooltipProvider-9ad32yo0.js">
+      <link rel="modulepreload" crossorigin href="/assets/useHydrating-C-kyOa0b.js">
+      <link rel="modulepreload" crossorigin href="/assets/useReducedMotion-VtRPycYO.js">
+      <link rel="modulepreload" crossorigin href="/assets/resolve-B-8TOHYK.js">
+      <link rel="modulepreload" crossorigin href="/assets/exit-press-YAT1ptEC.js">
+      <link rel="modulepreload" crossorigin href="/assets/useResizeObserver-C71BNQ0c.js">
+      <link rel="modulepreload" crossorigin href="/assets/useResolveTokenColor-CbeaPdov.js">
+      <link rel="modulepreload" crossorigin href="/assets/useIntersectionPause-CIxsUnE5.js">
+      <link rel="modulepreload" crossorigin href="/assets/fieldPaint-e6VtSFsK.js">
+      <link rel="modulepreload" crossorigin href="/assets/useGlassBackdropLuminance-CWzUptbA.js">
+      <link rel="modulepreload" crossorigin href="/assets/ownAnimation-D-C_GVVT.js">
+      <link rel="modulepreload" crossorigin href="/assets/DockControl-9gXGjPaA.js">
+      <link rel="modulepreload" crossorigin href="/assets/tab-loop-eNDFUmcr.js">
+      <link rel="modulepreload" crossorigin href="/assets/origin-DW1loTIk.js">
+      <link rel="modulepreload" crossorigin href="/assets/useMotionAxis--SqpwHv7.js">
+      <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
+      <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DD5RgTL8.js">
+      <link rel="modulepreload" crossorigin href="/assets/compass-D5vSpLNp.js">
+      <link rel="modulepreload" crossorigin href="/assets/shapes-C0tNc-5L.js">
+      <link rel="modulepreload" crossorigin href="/assets/sparkles-CzkZc5PB.js">
+      <link rel="modulepreload" crossorigin href="/assets/manifest-D9agIxXZ.js">
+      <link rel="modulepreload" crossorigin href="/assets/useDirection-Q1Jyxlip.js">
+      <link rel="modulepreload" crossorigin href="/assets/presets-CBWp2R-t.js">
+      <link rel="modulepreload" crossorigin href="/assets/value-63f-UEfS.js">
+      <link rel="modulepreload" crossorigin href="/assets/color-UAVgltfz.js">
+      <link rel="modulepreload" crossorigin href="/assets/useGlobalDark-CGn67IsC.js">
+      <link rel="modulepreload" crossorigin href="/assets/landing-Cfj8j7ii.js">
+      <link rel="modulepreload" crossorigin href="/assets/_plugin-vue_export-helper-BDNMzG2s.js">
+    </head>
+    <body>
+        <!-- What paints before any script or stylesheet arrives: the shell's own frame,
+             the rail, the pager and a page of placeholder lines, on the ground colour
+             vite.dark-stamp.ts sets. Vue's mount replaces it. The numbers are the shell's
+             (demo/shell/dock-nav.css) and the colours are the light and dark plate and
+             ink of the tokens, written out because no token is loaded yet. It is an SVG
+             because a browser counts painted shapes as the page's first content and a
+             box's background as nothing. -->
+        <div id="app">
+            <style>
+                .boot {
+                    position: fixed;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    fill: hsl(24 10% 10% / 0.08);
+                }
+                .boot .boot-plate {
+                    fill: hsl(30 85% 97% / 0.89);
+                }
+                .dark .boot {
+                    fill: hsl(36 14% 90% / 0.1);
+                }
+                .dark .boot .boot-plate {
+                    fill: oklch(0.17 0.03 70 / 0.5);
+                }
+                .boot-page rect {
+                    x: 16px;
+                    width: calc((100% - 32px) * var(--part));
+                }
+                .boot-rail {
+                    display: none;
+                }
+                @media (width > 48rem) and (orientation: landscape) {
+                    .boot-rail {
+                        display: inline;
+                        height: calc(100% - 32px);
+                    }
+                    .boot-page rect {
+                        x: 100px;
+                        width: calc((100% - 120px) * var(--part));
+                    }
+                }
+            </style>
+            <svg class="boot" aria-hidden="true">
+                <rect class="boot-plate boot-rail" x="8" y="16" width="64" height="90%" rx="32" />
+                <g class="boot-page">
+                    <rect style="--part: 0.45" y="20" height="36" rx="12" />
+                    <rect style="--part: 0.75" y="72" height="16" rx="8" />
+                    <rect style="--part: 1" y="112" height="320" rx="16" />
+                </g>
+                <svg x="50%" y="100%" overflow="visible">
+                    <rect class="boot-plate" x="-150" y="-72" width="300" height="60" rx="30" />
+                </svg>
+            </svg>
+        </div>
+      <link rel="stylesheet" crossorigin href="/assets/DialogDescription-txV0h35y.css">
+      <link rel="stylesheet" crossorigin href="/assets/DockControl-DIRCjd26.css">
+      <link rel="stylesheet" crossorigin href="/assets/index-BwkMbAOJ.css">
+<script>(function(){try{var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(g){var x=g.getExtension("WEBGL_lose_context");x&&x.loseContext()}else document.documentElement.setAttribute("data-glass-power","low")}catch(_){}})();</script>
+    </body>
+</html>

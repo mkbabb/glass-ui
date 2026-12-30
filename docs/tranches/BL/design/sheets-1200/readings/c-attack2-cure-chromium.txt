@@ -1,0 +1,22 @@
+PASS A1 · a tapped control sets detent 0.85, on touch · light 
+PASS A1 · a tapped control sets detent 0.85, on touch · dark 
+PASS A1 · the same under Reduce Motion 
+PASS A1 · a tap swaps the detents and the detent, as a sheet fitted to its content does 
+PASS A2 · 240 px more by tap, then less · no detents 
+PASS A2 · 240 px more by script, then less · no detents 
+PASS A2 · 240 px more by tap, then less · detents 0.4 and 0.9 at 0.9, a short body 
+PASS A2 · 240 px more by script, then less · detents 0.4 and 0.9 at 0.9, a short body 
+PASS A2 · 240 px more by tap, then less · detents 0.4 and 0.9 at 0.9, 7 rows 
+PASS A2 · 240 px more by script, then less · detents 0.4 and 0.9 at 0.9, 7 rows 
+FAIL A3 · focus on a row past the edge glides {"a":{"all":0,"hi":506,"lo":506,"big":0,"moved":0}}
+PASS A4 · a row focused under the foot is seen · light 
+PASS A4 · a row focused under the foot is seen · dark 
+PASS A5 · a wheel up on the sheet at its lowest rung leaves it on the screen · modal 
+PASS A5 · a wheel up on the sheet at its lowest rung leaves it on the screen · live 
+PASS A5 · a list wheeled to its top, then wheeled again: the sheet stays 
+PASS A6 · a list inside a wrapper: a finger on it at half raises the sheet 
+PASS A6 · a list inside a wrapper, contain: a finger on it at half raises the sheet 
+PASS A7 · rows drawn again under a moving finger; raised, it rests and says so 
+PASS A7 · rows drawn again under a moving finger; dragged shut, it closes 
+FAIL A8 · reduced motion, a body that grows {"a":{"all":240,"hi":524,"lo":284,"big":1,"moved":1},"o":{"all":1,"hi":1,"lo":0,"big":0.131,"moved":18}}
+attack2 cure chromium: 19 of 21 pass

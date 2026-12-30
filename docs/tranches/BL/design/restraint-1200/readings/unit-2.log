@@ -1,0 +1,183 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+(node:73985) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/dark-mode-toggle.contract.test.ts (3 tests | 1 failed) 19ms
+     × runs a wrapper's own pointer, key and blur handlers beside the press 4ms
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 92ms
+     × the eager graph stays under the modulepreload and byte ceilings 4ms
+ ❯ tests/public-surface.spec.ts (107 tests | 1 failed) 2256ms
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 324ms
+ ❯ tests/components/disclosure-found.test.ts (15 tests | 1 failed) 1779ms
+     × a ConfiguratorLayer is `inert` while closed, and findable only where it is asked 68ms
+(node:76987) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77051) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:77301) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/collapsible.contract.test.ts (10 tests | 1 failed) 58ms
+     × arms on a change, holds the content until its row has closed, then lets it go 6ms
+ ❯ tests/styles/dissolve.test.ts (21 tests | 2 failed) 75ms
+     × neutralises the reveal's closed-state statics, which is what keeps the effect alive 3ms
+     × owns the root's OWN reduced-motion exit — the material release and the fade survive 4ms
+(node:78872) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/design/drive-tokens.test.ts (4 tests | 1 failed) 22ms
+     × names only tokens that exist in src/ — a doc-only token is an inert contract 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+AssertionError: expected 284 to be 285 // Object.is equality
+
+- Expected
++ Received
+
+- 285
++ 284
+
+ ❯ tests/public-surface.spec.ts:982:32
+    980|         expect(roster.status).toBe("PRESENT");
+    981|         expect(roster.datum).toBeGreaterThan(200);
+    982|         expect(roster.emitted).toBe(roster.datum);
+       |                                ^
+    983|     }, 30_000);
+    984| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/design/drive-tokens.test.ts > tunable-anim.md Kind-5 drive table > names only tokens that exist in src/ — a doc-only token is an inert contract
+AssertionError: Kind-5 rows naming a token with no registration, declaration or read in src/: expected [ 'reveal blur → --glass-reveal-blur' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "reveal blur → --glass-reveal-blur",
++ ]
+
+ ❯ tests/design/drive-tokens.test.ts:89:11
+     87|             ghosts.map((g) => `${g.drive} → ${g.token}`),
+     88|             "Kind-5 rows naming a token with no registration, declarat…
+     89|         ).toEqual([]);
+       |           ^
+     90|     });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 583973 B: expected 583973 to be less than or equal to 577536
+ ❯ tests/gates/boot-graph.test.ts:744:44
+    742|
+    743|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    744|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    745|     });
+    746| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/components/collapsible.contract.test.ts > Collapsible — the height engine > arms on a change, holds the content until its row has closed, then lets it go
+AssertionError: expected null to be '' // Object.is equality
+
+- Expected:
+""
+
++ Received:
+null
+
+ ❯ tests/components/collapsible.contract.test.ts:193:50
+    191|         await new Promise((ok) => setTimeout(ok));
+    192|         expect(content().hasAttribute("data-armed")).toBe(false);
+    193|         expect(content().getAttribute("hidden")).toBe("");
+       |                                                  ^
+    194|         expect(content().textContent).toBe("");
+    195|         wrapper.unmount();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/components/dark-mode-toggle.contract.test.ts > DarkModeToggle > runs a wrapper's own pointer, key and blur handlers beside the press
+AssertionError: expected undefined to be '' // Object.is equality
+
+- Expected:
+""
+
++ Received:
+undefined
+
+ ❯ tests/components/dark-mode-toggle.contract.test.ts:71:49
+     69|         await button.trigger("pointerdown", { button: 0, pointerType: …
+     70|         // The press still answers.
+     71|         expect(button.attributes("data-press")).toBe("");
+       |                                                 ^
+     72|         await button.trigger("pointerup");
+     73|         await button.trigger("pointercancel");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/components/disclosure-found.test.ts > closed content can be found > a ConfiguratorLayer is `inert` while closed, and findable only where it is asked
+AssertionError: expected [ '', undefined, undefined ] to deeply equal [ '', 'true', undefined ]
+
+- Expected
++ Received
+
+  [
+    "",
+-   "true",
++   undefined,
+    undefined,
+  ]
+
+ ❯ tests/components/disclosure-found.test.ts:188:109
+    186|         await frames();
+    187|         const body = () => wrapper.get("[role=region]");
+    188|         expect([body().attributes("inert"), body().attributes("aria-hi…
+       |                                                                                                             ^
+    189|         wrapper.unmount();
+    190|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > neutralises the reveal's closed-state statics, which is what keeps the effect alive
+Error: No `filter` on `.glass-vaporize[data-state="closed"],
+    .glass-vaporize[data-state="closed"][data-side="top"],
+    .glass-vaporize[data-state="closed"][data-side="bottom"],
+    .glass-vaporize[data-state="closed"][data-side="left"],
+    .glass-vaporize[data-state="closed"][data-side="right"]`
+ ❯ declOf tests/styles/dissolve.test.ts:113:31
+    111|         value = decl.value.replace(/\s+/g, " ").trim();
+    112|     });
+    113|     if (value === null) throw new Error(`No \`${prop}\` on \`${rule.se…
+       |                               ^
+    114|     return value;
+    115| };
+ ❯ tests/styles/dissolve.test.ts:380:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+AssertionError: expected '| AUTH-3 | `glass/dissolve.css:266-27…' to contain '480b6485'
+
+Expected: "480b6485"
+Received: "| AUTH-3 | `glass/dissolve.css:266-277` | `.glass-vaporize[data-state="closed"]` + its `> *` | `animation-name` (the panel and its blur / the reduced ink) + `animation-duration: min(var(--vap-clock), var(--duration-fast))` | `dc62723a…` |"
+
+ ❯ tests/styles/dissolve.test.ts:479:21
+    477|             DISSOLVE_CSS.search(/^[^\S\n]*@media \(prefers-reduced-mot…
+    478|         );
+    479|         expect(row).toContain(
+       |                     ^
+    480|             createHash("sha256").update(carveText).digest("hex").slice…
+    481|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  7 failed | 410 passed (417)
+      Tests  8 failed | 3815 passed | 3 expected fail | 1 skipped (3827)
+   Start at  13:00:59
+   Duration  145.33s (transform 5.90s, setup 14.45s, import 51.69s, tests 108.72s, environment 63.72s)
+

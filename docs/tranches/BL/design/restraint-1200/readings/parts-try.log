@@ -1,0 +1,24 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /Users/mkbabb/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/ld/20j4p2791k5_90_0ccgx2txm0000gr/T/playwright_chromiumdev_profile-WQgmPX --remote-debugging-pipe --no-startup-window
+<launched> pid=95766
+[pid=95766][err] [1229/130838.686540:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x10400564200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=95766][err] [1229/130838.688796:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x10400564200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=95766][err] [1229/130838.798917:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x10400572000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=95766][err] [1229/130838.799531:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x10400572000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=95766][err] [1229/130855.003394:INFO:CONSOLE:0] "No available adapters.", source: http://127.0.0.1:57123/substrates/blob (0)
+[pid=95766][err] [1229/130902.192660:INFO:CONSOLE:0] "No available adapters.", source: http://127.0.0.1:57123/substrates/fourier-field (0)
+[pid=95766] <gracefully close start>
+[pid=95766] <forcefully close>
+[pid=95766] <kill>
+[pid=95766] <will force kill>
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/witness/parts.mjs:49:17 {
+  log: []
+}
+
+Node.js v26.0.0

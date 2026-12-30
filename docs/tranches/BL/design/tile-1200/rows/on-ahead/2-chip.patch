@@ -1,0 +1,186 @@
+diff --git a/demo/stories/forms/chip.vue b/demo/stories/forms/chip.vue
+index 7ce2470fae886ab45e2832a00a6a85164d8c9817..4c1cb1dd61e11b9aca152e7c753bcde4ef270d9a 100644
+--- a/demo/stories/forms/chip.vue
++++ b/demo/stories/forms/chip.vue
+@@ -70,9 +70,9 @@ const snippet = `<Chip v-model="fourier" selectable tone="var(--viz-fourier)">
+                     </span>
+                 </StoryVariantRow>
+                 <StoryVariantRow label="Shapes">
+-                    <Chip shape="cell">
+-                        <Circle class="size-5" aria-hidden="true" />
+-                        <span>Cell</span>
++                    <Chip>
++                        <Circle class="size-4" aria-hidden="true" />
++                        <span>Rounded</span>
+                     </Chip>
+                     <Chip shape="icon" role="img" aria-label="Icon">
+                         <Sparkles class="size-4" aria-hidden="true" />
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 088198fee8d22564f7844bcc9d3b0bac90d7816b..c06eca00f769dc2764383b73aca7c232a956f908 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -23,10 +23,12 @@ defineOptions({ name: "Chip", inheritAttrs: false });
+  * `:default-value` never seeded. Giving `defaultValue` the same treatment is a
+  * REGRESSION, not a symmetry: with both undefined, `Toggle` resolves no pressed state
+  * at all and Vue omits the attribute, stripping `aria-pressed` from a plain
+- * `<Chip selectable>`. One key, measured. */
+-const props: Readonly<ChipProps> = withDefaults(defineProps<ChipProps>(), {
+-    modelValue: undefined,
+-});
++ * `<Chip selectable>`. One key, measured.
++ *
++ * The default is written in the destructure because `withDefaults` over this union loses its
++ * types: the component's props were then `Record<string, any>`, and no page's Chip was
++ * checked. */
++const { modelValue = undefined, ...props } = defineProps<ChipProps>();
+ 
+ const emit = defineEmits<{
+     "update:modelValue": [value: boolean];
+@@ -88,7 +90,7 @@ const mergedStyle = computed<StyleValue>(() => [
+  * no button: the root carries the state its toggle holds, for the paint. */
+ const pressed = ref(props.defaultValue ?? false);
+ const on = computed(() =>
+-    props.modelValue === undefined ? pressed.value : props.modelValue === true,
++    modelValue === undefined ? pressed.value : modelValue === true,
+ );
+ function select(value: boolean): void {
+     pressed.value = value;
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 83d1b97d53fe5f81f5db5b1d4b93b8157f3253d6..012b1124c5bf60ccf66b94df15c36bb3c142984d 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -24,11 +24,10 @@ independent from geometry:
+   event. Take the item out of the list then. A Chip still in the list a quarter of a
+   second later comes back. Key the list by its items: under an index key Vue gives the
+   leaving Chip to the next item, which then stands unseen until it comes back.
+-- `shape: rounded | cell | icon` — geometry only. It never changes role, focus,
++- `shape: rounded | icon` — geometry only. It never changes role, focus,
+   state, or events. `rounded`, the default, takes the control corner
+   (`--radius-control`); `icon` is a square box sized to its glyph, on the control corner,
+-  and widens for its remove button where it has one;
+-  `cell` is a column chip on the card corner (`--radius-card`). For round ends, set
++  and widens for its remove button where it has one. For round ends, set
+   `--radius-control: var(--radius-stadium)` on the Chip or on the row that holds it.
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
+@@ -37,4 +36,6 @@ independent from geometry:
+ 
+ An unplated glyph is ordinary DOM. Interactive icon-only chips need an accessible
+ name on their actual button. Use ToggleGroup or SegmentedTabs when the owner requires
+-exclusive selection or roving focus rather than coordinating independent chips by hand.
++exclusive selection or roving focus rather than coordinating independent chips by hand. An
++option of more than one row, such as a picture over a name, is a ToggleGroup's tile
++(`shape="cell"` on the group), whether one is chosen or several.
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 5d9cec57b02f5ef44940e33135411e30b2b1e6c6..48d76a8ff18f996b83090b2a3553a2d06decd07c 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -12,11 +12,10 @@ const SIZE = {
+     md: "gap-1.5 px-3.5 py-1.5 text-small",
+     lg: "gap-2 px-5 py-2 text-[length:var(--type-body)]/(--type-leading-body) font-sans font-normal",
+ } as const;
+-/* A cell and an icon Chip take their box and type from here, never SIZE's: joined, SIZE's
++/* An icon Chip takes its box and type from ICON_SIZE, never SIZE's: joined, SIZE's
+  * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. */
+ const SHAPE = {
+     rounded: "",
+-    cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro font-sans",
+     icon: "glass-chip--icon not-data-removable:aspect-square not-data-removable:p-0 data-removable:px-1.5",
+ } as const;
+ /* An icon Chip's box is square, and widens for a remove button. */
+@@ -41,7 +40,7 @@ export function chipVariants(options: ChipVariants = {}): string {
+     return joinClassValues(
+         BASE,
+         options.interactive && INTERACTIVE,
+-        shape === "icon" ? ICON_SIZE[size] : shape !== "cell" && SIZE[size],
++        shape === "icon" ? ICON_SIZE[size] : SIZE[size],
+         SHAPE[shape],
+         options.class,
+         options.className,
+diff --git a/src/components/chip/glass-chip.css b/src/components/chip/glass-chip.css
+index 6bccbe02b4fb1c72b54e11b674bf60408deaf0de..e5196d9c12636135a7478e471d4875ac06033b5d 100644
+--- a/src/components/chip/glass-chip.css
++++ b/src/components/chip/glass-chip.css
+@@ -159,12 +159,7 @@
+     }
+ 
+     /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
+-       `cell` reads the card corner; `icon` is a square box on the control corner. */
+-    .glass-chip--cell,
+-    .glass-chip--cell.glass-capsule {
+-        border-radius: var(--radius-card);
+-    }
+-
++       `icon` is a square box on it. */
+     .glass-chip--icon,
+     .glass-chip--icon.glass-capsule {
+         border-radius: var(--radius-control);
+@@ -282,17 +277,6 @@
+             background: transparent;
+         }
+ 
+-        /* A cell Chip is a column, so its remove button stands under the label. */
+-        .glass-chip--cell[data-removable]::before {
+-            content: none;
+-        }
+-
+-        .glass-chip--cell > .glass-chip__remove {
+-            position: relative;
+-            inset: auto;
+-            translate: none;
+-        }
+-
+         .glass-chip__remove > span {
+             display: inline-grid;
+             inline-size: 1.25rem;
+diff --git a/tests/components/card/card-removed.fixture.vue b/tests/components/card/card-removed.fixture.vue
+new file mode 100644
+index 0000000000000000000000000000000000000000..981fe5e7300b5c26559d6a4685e120a2ce53c4ca
+--- /dev/null
++++ b/tests/components/card/card-removed.fixture.vue
+@@ -0,0 +1,26 @@
++<script setup lang="ts">
++// Type-only; vitest never mounts it, `npm run typecheck` checks it through
++// tsconfig.test.json. A template under `strictTemplates` refuses a prop a component
++// doesn't have, so a page that still writes the removed `selected` or `shape="cell"`
++// fails its own check here. The first Card is what a site writes in its place.
++import { ref } from "vue";
++
++import { Card } from "@glass/components/card";
++import { Chip } from "@glass/components/chip";
++import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
++
++const plan = ref("team");
++</script>
++
++<!-- @strictTemplates true -->
++
++<template>
++    <ToggleGroup :model-value="plan" type="single" shape="cell">
++        <ToggleGroupItem value="team">Team</ToggleGroupItem>
++    </ToggleGroup>
++    <Card size="sm" />
++    <!-- @vue-expect-error a Card has no selected state -->
++    <Card :selected="plan === 'team'" />
++    <!-- @vue-expect-error a tile is a ToggleGroup's, not a Chip's -->
++    <Chip shape="cell" />
++</template>
+diff --git a/tests/components/chip.public-contracts.test-d.ts b/tests/components/chip.public-contracts.test-d.ts
+index a5bda260d439498eda81910c23242c888cd33a42..3652376b102a15fb3a0b657f7154bd6151af6d02 100644
+--- a/tests/components/chip.public-contracts.test-d.ts
++++ b/tests/components/chip.public-contracts.test-d.ts
+@@ -33,6 +33,8 @@ const selectableActionChip = { action: true, selectable: true } satisfies ChipPr
+ const removableActionChip = { action: true, removable: true, removeLabel: "x" } satisfies ChipProps;
+ // @ts-expect-error the pill shape is gone
+ const pillChip = { shape: "pill" } satisfies ChipProps;
++// @ts-expect-error a tile is a ToggleGroup's
++const cellChip = { shape: "cell" } satisfies ChipProps;
+ // @ts-expect-error selection chips do not expose the remove-action contract
+ const removableSelectionChip = { selectable: true, removeLabel: "Remove filter" } satisfies ChipProps;
+ 
+@@ -50,4 +52,5 @@ export type ChipContractFixtures = [
+     typeof selectableActionChip,
+     typeof removableActionChip,
+     typeof pillChip,
++    typeof cellChip,
+ ];

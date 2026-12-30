@@ -1,0 +1,129 @@
+diff --git a/demo/shell/BottomDock.vue b/demo/shell/BottomDock.vue
+index 42e456a..9ce36cd 100644
+--- a/demo/shell/BottomDock.vue
++++ b/demo/shell/BottomDock.vue
+@@ -103,7 +103,7 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
+                             </Tooltip>
+                         </TooltipProvider>
+                         <SheetContent
+-                            side="left"
++                            side="start"
+                             class="demo-bottom-dock__sheet w-fit max-w-[18rem]"
+                         >
+                             <DialogHeader class="sr-only">
+diff --git a/demo/shell/configurator/PresetEditor.vue b/demo/shell/configurator/PresetEditor.vue
+index 908da4c..4d86571 100644
+--- a/demo/shell/configurator/PresetEditor.vue
++++ b/demo/shell/configurator/PresetEditor.vue
+@@ -146,7 +146,7 @@ function effectiveFont(slot: keyof FontSlots): string {
+          `glass-ui-demo:toggle-configurator` window event — both still functional)
+          + the dock gear, so there is no in-component DialogTrigger. -->
+     <Dialog v-model:open="open">
+-        <SheetContent side="right" class="glass-resting w-full sm:max-w-md p-0">
++        <SheetContent side="end" class="glass-resting w-full sm:max-w-md p-0">
+             <div class="flex h-full flex-col">
+                 <DialogHeader
+                     class="px-(--configurator-pad-inline) pt-6 pb-4 border-b"
+diff --git a/demo/stories/containers/sheet.stage.vue b/demo/stories/containers/sheet.stage.vue
+index a8f762f..bc2c569 100644
+--- a/demo/stories/containers/sheet.stage.vue
++++ b/demo/stories/containers/sheet.stage.vue
+@@ -1,6 +1,6 @@
+ <script setup lang="ts">
+ // Sheet's stage: one trigger, one sheet, from the chosen edge; with detents on, it
+-// rests at a rung and the grip throws it between them. The page opens it on arrival,
++// rests at a rung, and a finger or the grip takes it between them. The page opens it on arrival,
+ // and a new edge or detent setting opens it again, so each option shows; a card mounts
+ // it closed.
+ import { ref, watch } from "vue";
+@@ -18,11 +18,11 @@ import { Button } from "@glass/components/button";
+ import { Input } from "@glass/components/input";
+ import { Label } from "@glass/components/label";
+ 
+-type Side = "top" | "right" | "bottom" | "left";
++type Side = "top" | "end" | "bottom" | "start";
+ 
+ const props = withDefaults(
+     defineProps<{ side?: Side; detented?: boolean; openOnLoad?: boolean }>(),
+-    { side: "right", detented: false, openOnLoad: false },
++    { side: "end", detented: false, openOnLoad: false },
+ );
+ 
+ const RUNGS = [0.4, 0.7, 1];
+diff --git a/demo/stories/containers/sheet.vue b/demo/stories/containers/sheet.vue
+index 73b3b75..df693d3 100644
+--- a/demo/stories/containers/sheet.vue
++++ b/demo/stories/containers/sheet.vue
+@@ -7,16 +7,16 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
+ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import SheetStage from "./sheet.stage.vue";
+ 
+-type Side = "top" | "right" | "bottom" | "left";
++type Side = "top" | "end" | "bottom" | "start";
+ 
+-const side = ref<Side>("right");
++const side = ref<Side>("end");
+ const detents = ref<"off" | "on">("off");
+ 
+ const SIDES: { value: Side; label: string }[] = [
+     { value: "top", label: "Top" },
+-    { value: "right", label: "Right" },
++    { value: "end", label: "End" },
+     { value: "bottom", label: "Bottom" },
+-    { value: "left", label: "Left" },
++    { value: "start", label: "Start" },
+ ];
+ const DETENTS: { value: "off" | "on"; label: string }[] = [
+     { value: "off", label: "Off" },
+diff --git a/tests-visual/b7-shape/harness.ts b/tests-visual/b7-shape/harness.ts
+index baefa5d..5fc3519 100644
+--- a/tests-visual/b7-shape/harness.ts
++++ b/tests-visual/b7-shape/harness.ts
+@@ -170,7 +170,7 @@ const scenes: Record<string, () => Promise<Component>> = {
+                 h("div", { style: "height:4000px;padding:32px" }, [
+                     h("p", "Long page"),
+                     h(Dialog, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
+-                        h(SheetContent, { side: "right", "data-witness": "sheet" }, () => [
++                        h(SheetContent, { side: "end", "data-witness": "sheet" }, () => [
+                             h(DialogTitle, () => "Filters"),
+                             h(DialogDescription, () => "Narrow the map."),
+                         ]),
+diff --git a/tests-visual/release-10-1-1/harness.ts b/tests-visual/release-10-1-1/harness.ts
+index 5b5643a..661f231 100644
+--- a/tests-visual/release-10-1-1/harness.ts
++++ b/tests-visual/release-10-1-1/harness.ts
+@@ -62,7 +62,7 @@ const scenes: Record<string, Component> = {
+         h("div", { style: "min-height:3000px" }, [
+             h("p", "page"),
+             h(Dialog, { open: true }, () =>
+-                h(SheetContent, { side: "right", "data-witness": "sheet" }, () => [
++                h(SheetContent, { side: "end", "data-witness": "sheet" }, () => [
+                     h(DialogTitle, () => "Sheet"),
+                     h(DialogDescription, () => "The witness sheet."),
+                 ]),
+diff --git a/tests/components/_shared/shadow-root.fixture.ts b/tests/components/_shared/shadow-root.fixture.ts
+index 2513c0f..bd23580 100644
+--- a/tests/components/_shared/shadow-root.fixture.ts
++++ b/tests/components/_shared/shadow-root.fixture.ts
+@@ -77,7 +77,7 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
+                     : h(
+                           SheetContent,
+                           name === "sheet"
+-                              ? { side: "right" }
++                              ? { side: "end" }
+                               : { side: "bottom", detents: [0.4, 0.9], detent: 0.4 },
+                           () => [h(DialogTitle, () => "People"), button("inside", "Inside")],
+                       );
+diff --git a/tests/components/presentations/presentations.fixture.ts b/tests/components/presentations/presentations.fixture.ts
+index e88096b..f82ac1b 100644
+--- a/tests/components/presentations/presentations.fixture.ts
++++ b/tests/components/presentations/presentations.fixture.ts
+@@ -200,7 +200,7 @@ function part(kind: Kind) {
+             return () =>
+                 h(Dialog, null, () => [
+                     h(DialogTrigger, { asChild: true }, () => trigger("Sheet")),
+-                    h(SheetContent, { side: "right", "data-testid": "surface" }, () => [
++                    h(SheetContent, { side: "end", "data-testid": "surface" }, () => [
+                         h(DialogTitle, null, () => "A sheet"),
+                         h("p", null, "Its body."),
+                     ]),

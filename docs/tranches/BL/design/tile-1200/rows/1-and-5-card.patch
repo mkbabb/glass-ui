@@ -1,0 +1,502 @@
+diff --git a/demo/stories/display/card.stage.vue b/demo/stories/display/card.stage.vue
+index d476193c6a3bcaf7d725eb0c14da66dc513c9f26..8ec714a46aafe5875656746770f44f28f51d2e42 100644
+--- a/demo/stories/display/card.stage.vue
++++ b/demo/stories/display/card.stage.vue
+@@ -1,6 +1,5 @@
+ <script setup lang="ts">
+-// Card's stage: one card, an option the reader can press. Density cross-fades the
+-// card; selection rides the card's own tween.
++// Card's stage: one card. Density cross-fades it.
+ import {
+     Card,
+     CardContent,
+@@ -12,21 +11,12 @@ import {
+ import StageSwap from "../../chassis/variants/StageSwap.vue";
+ 
+ withDefaults(defineProps<{ size?: CardSize }>(), { size: "md" });
+-
+-const selected = defineModel<boolean>("selected", { default: false });
+ </script>
+ 
+ <template>
+-    <div class="card-stage" role="listbox" aria-label="Reports">
++    <div class="card-stage">
+         <StageSwap :swap-key="size" class="card-stage-swap">
+-            <Card
+-                :size="size"
+-                :selected="selected"
+-                class="card-stage-card"
+-                @click="selected = !selected"
+-                @keydown.enter.prevent="selected = !selected"
+-                @keydown.space.prevent="selected = !selected"
+-            >
++            <Card :size="size" class="card-stage-card">
+                 <CardHeader>
+                     <CardTitle as="h2">Weekly report</CardTitle>
+                     <CardDescription>Seven days of activity across the team.</CardDescription>
+diff --git a/demo/stories/display/card.vue b/demo/stories/display/card.vue
+index 696e7342bfb09161a85ddbefe7afce7db66a76b1..a7c4cc00e8ba6a766cb1f10e7c6ec6d4dd963ba1 100644
+--- a/demo/stories/display/card.vue
++++ b/demo/stories/display/card.vue
+@@ -9,7 +9,6 @@ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import CardStage from "./card.stage.vue";
+ 
+ const size = ref<CardSize>("md");
+-const selected = ref<"no" | "yes">("no");
+ 
+ const snippet = `<script setup lang="ts">
+ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card";
+@@ -29,11 +28,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card"
+     <StoryPage>
+         <template #stage>
+             <StoryStage size="tall">
+-                <CardStage
+-                    :size="size"
+-                    :selected="selected === 'yes'"
+-                    @update:selected="(v: boolean) => (selected = v ? 'yes' : 'no')"
+-                />
++                <CardStage :size="size" />
+             </StoryStage>
+         </template>
+ 
+@@ -47,14 +42,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card"
+                         { value: 'sm', label: 'Compact' },
+                     ]"
+                 />
+-                <StoryVariantRow
+-                    v-model="selected"
+-                    label="Selected"
+-                    :options="[
+-                        { value: 'no', label: 'No' },
+-                        { value: 'yes', label: 'Yes' },
+-                    ]"
+-                />
+             </StoryVariants>
+         </template>
+ 
+diff --git a/src/components/card/Card.vue b/src/components/card/Card.vue
+index 4440d1b017bb6f752b8ebaf25de45d5e69cf92fa..e3ad65d0287b15f5a3c6796a38a45b25f76cc5d4 100644
+--- a/src/components/card/Card.vue
++++ b/src/components/card/Card.vue
+@@ -1,5 +1,4 @@
+ <script setup lang="ts">
+-import { computed } from "vue";
+ import { cn } from "../_shared/class-names";
+ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
+ 
+@@ -11,7 +10,9 @@ export type CardPad = "card" | "room";
+ 
+ /**
+  * A semantic content group. Material concerns are forwarded to Surface; the card
+- * owns proportion, anatomy, and — when `selected` is present — engagement.
++ * owns proportion and anatomy. It is never an option: a set where one is chosen is a
++ * ToggleGroup of tiles, and a list of its own writes each card's `role`, `tabindex` and
++ * `aria-selected`, which land as written.
+  *
+  * `material` is SEVERED (DAG, via `_shared/surface`): the card is the elevated
+  * role by construction, which is Surface's own default, so the axis added a knob
+@@ -27,16 +28,14 @@ export type CardPad = "card" | "room";
+  * either arms it on the element.
+  * `cartoon` / `grid` / `metal` / `variant` / `dataHue` /
+  * `dataHueStrength` are struck: three of them wrote a class a consumer can write
+- * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue`+`selected` were one
+- * state wearing three props. A per-instance rim hue is `--glass-accent`, written
++ * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue` were one state wearing
++ * two. A per-instance rim hue is `--glass-accent`, written
+  * by the consumer on the element.
+  */
+ export interface CardProps extends SurfaceProps {
+     size?: CardSize;
+     /** The opt-in elevation. Card owns this axis; Surface no longer has one. */
+     shadow?: boolean;
+-    /** Presence makes the card an option: role, tabindex, aria-selected, states. */
+-    selected?: boolean;
+     /**
+      * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
+      * room's padding, 20 px (12 px on a narrow screen), as a Dialog and a Sheet have. Default
+@@ -49,21 +48,11 @@ export interface CardProps extends SurfaceProps {
+ const props = withDefaults(defineProps<CardProps>(), {
+     size: "md",
+     shadow: true,
+-    /* Declared so Vue's BOOLEAN CASTING does not fire. An absent `Boolean` prop
+-       resolves to `false`, not `undefined` — which would make every card in the
+-       library an option with a tab stop. A declared `undefined` default wins over
+-       the cast, and absence stays absence. */
+-    selected: undefined,
+ });
+-
+-/* PRESENCE, not truth, is the signal: `selected` unset leaves a card inert prose;
+-   `selected="false"` is an unselected OPTION, which owes a role and a tab stop. */
+-const selectable = computed(() => props.selected !== undefined);
+ </script>
+ 
+ <template>
+     <Surface
+-        :data-engagement="selectable ? 'chosen' : undefined"
+         v-bind="$attrs"
+         data-slot="card"
+         :tier="tier"
+@@ -74,10 +63,6 @@ const selectable = computed(() => props.selected !== undefined);
+         :data-shadow="shadow || undefined"
+         :data-size="size"
+         :data-pad="pad === 'room' ? 'room' : undefined"
+-        :data-selected="selected ? 'true' : undefined"
+-        :role="selectable ? 'option' : undefined"
+-        :tabindex="selectable ? 0 : undefined"
+-        :aria-selected="selectable ? (selected ? 'true' : 'false') : undefined"
+         :class="cn('card', props.class)"
+     >
+         <slot />
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index bdc6086148c9f37dd994c14d6e72f151bb47eb17..18088707b9b4d6eb68baa256c7611f0de3fbade3 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -23,6 +23,18 @@ at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not cli
+ `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
+ about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
+ 
++## A Card is not an option
++
++A Card has no selected state and no press of its own. Where a reader chooses one of a set,
++use a ToggleGroup of tiles (`<ToggleGroup type="single" shape="cell">`), which brings the
++roles, the arrow keys and the selected edge.
++
++Where the Cards sit in a list you drive yourself, such as search results under a field that
++keeps the focus, write the `role`, `tabindex` and `aria-selected` on each Card. They land as
++you write them, and glass adds none. In a list whose field keeps the focus
++(`aria-activedescendant`) the options take no `tabindex`; in one whose arrow keys move the
++focus, one option has `tabindex="0"` and the rest `-1`.
++
+ ## The corner it publishes
+ 
+ Every Card publishes its corner as `--radius-ctx` and its padding as `--radius-inset`, so
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index b9dc874c3e41105619dea2203cb573c881caf379..835d35da19faf6d2d350037dfbb1d696b7aa8d65 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -1,18 +1,4 @@
+-/* Card owns structure, proportion and — on the selectable arm — its own
+-   engagement register. Surface owns every plate material. */
+-
+-/* The selectable card's state FILL, registered so it interpolates. A bare custom
+-   property in a gradient jumps between endpoints; registered, the fill glides on
+-   the light channel's own envelope. `inherits: false` — a card never pushes its
+-   state onto a nested card. (The `@property --fade-start` in utilities/base.css
+-   is the precedent: a component's typed property rides its own recipe file.)
+-   The VALUES are the register's — `--fill-hover` / `--fill-selected`
+-   (tokens/color-radius.css §1.3); nothing is minted here. */
+-@property --card-fill {
+-    syntax: "<color>";
+-    inherits: false;
+-    initial-value: transparent;
+-}
++/* Card owns structure and proportion. Surface owns every plate material. */
+ 
+ @layer components.glass {
+     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
+@@ -97,9 +83,7 @@
+ 
+     .card.card {
+         /* The lift and the edge are the two channels that move; both are light,
+-           neither is spatial, so both ride the light clock. `.card[role="option"]`
+-           restates the whole coherent list rather than patching a duration —
+-           a shorthand is a shorthand. */
++           neither is spatial, so both ride the light clock. */
+         transition:
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -113,111 +97,6 @@
+         box-shadow: var(--card-cast);
+     }
+ 
+-    /* ── ENGAGEMENT — the register the card advertised and never wore.
+-       `.glass-card` (glass/surfaces.css) owns a focus/hover composition under a
+-       comment asserting that `<Card>` "owns its own hover composition"; `<Card>`
+-       has never emitted that class, and the module carries zero hover and zero
+-       focus rules. The engagement half of `.glass-card` re-homes HERE, keyed on
+-       the card itself (C-4: the class splits by halves and dies; the material
+-       half folds onto `.glass-resting`). No `:where(.glass-card, .card)` widening.
+-
+-       The arm is the SELECTABLE card only. An inert content group is not a
+-       control and gets no pointer answer — which is what "the plate stays
+-       static; the control owns activation" meant all along.
+-
+-       THE FILL CARRIES THE STATE, the accent rim is a locator (atlas's own
+-       contract comment: "the ring, not the slab"). The fill rides a gradient
+-       rather than `background-color` because the plate's colour IS the
+-       `background` the veil recipe writes — a state that clobbers it would erase
+-       the material to paint 5% of ink. */
+-    .card[role="option"] {
+-        cursor: pointer;
+-        scale: 1;
+-        background-image: linear-gradient(var(--card-fill), var(--card-fill));
+-        transition:
+-            --card-fill var(--engage-control-engage-release) var(--ease-standard),
+-            box-shadow var(--engage-control-engage-release) var(--ease-standard),
+-            border-color var(--engage-control-engage-release) var(--ease-standard),
+-            background-color var(--duration-fast) var(--ease-standard),
+-            backdrop-filter var(--duration-fast) var(--ease-standard),
+-            outline-color var(--duration-instant) var(--ease-standard),
+-            /* the SPATIAL leg rides the press spring, never the light clock */
+-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+-    }
+-
+-    /* The ring is an `outline`: a `box-shadow` ring loses to
+-       `button/styles.css`'s (0,4,0) rule on any card that contains a button, and
+-       a ring that the thing it rings can delete is not a ring. The glow leg is
+-       legal here because this rule owns the COMPLETE resting list (C-7) — it
+-       appends to `--card-cast` instead of replacing it. */
+-    .card[role="option"] {
+-        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+-        outline-offset: 2px;
+-    }
+-    .card[role="option"]:focus-visible {
+-        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+-        outline-offset: 2px;
+-    }
+-
+-    .card.glass-resting[role="option"][data-shadow]:focus-visible {
+-        box-shadow: var(--card-cast), 0 0 8px oklch(from var(--foreground) l c h / 0.15);
+-    }
+-
+-    /* Persistent state. `--fill-selected` (0.12) is a rung hover cannot mint. */
+-    .card[role="option"][data-selected="true"] {
+-        --card-fill: oklch(from var(--foreground) l c h / var(--fill-selected));
+-    }
+-
+-    /* HOVER IS BRACKETED. On a coarse pointer `:hover` latches on tap and stays
+-       latched, painting a card as permanently pointed-at. */
+-    @media (hover: hover) {
+-        /* The ATTACK channel. `transition` is a shorthand, so the whole coherent
+-           list is restated rather than duration-patched — a bare
+-           `transition-duration` here would drag the SPATIAL press leg onto the
+-           light clock, and the two channels are not interchangeable. */
+-        .card[role="option"]:hover {
+-            --card-fill: oklch(from var(--foreground) l c h / var(--fill-hover));
+-            transition:
+-                --card-fill var(--engage-control-engage-attack) var(--ease-standard),
+-                box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+-                border-color var(--engage-control-engage-attack) var(--ease-standard),
+-                background-color var(--duration-fast) var(--ease-standard),
+-                backdrop-filter var(--duration-fast) var(--ease-standard),
+-                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+-        }
+-
+-        /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
+-           0.17), not a third rung and not a minted token. */
+-        .card[role="option"][data-selected="true"]:hover {
+-            --card-fill: oklch(
+-                from var(--foreground) l c h / calc(var(--fill-hover) + var(--fill-selected))
+-            );
+-        }
+-    }
+-
+-    /* Press is the SHIPPED vocabulary — `--scale-press-sm` (0.97) on the spatial
+-       spring leg, the same rung the button and slider recipes consume. No
+-       literal, no composable, no per-atom press token. */
+-    .card[role="option"]:active {
+-        scale: var(--scale-press-sm);
+-    }
+-
+-    /* Under reduced motion a press keeps the card's size, where the scale would land at
+-       once, and shows as a fill step: the card takes one hover rung past its hovered
+-       fill, selected or not. */
+-    @media (prefers-reduced-motion: reduce) {
+-        .card[role="option"]:active {
+-            scale: 1;
+-            --card-fill: oklch(from var(--foreground) l c h / calc(var(--fill-hover) * 2));
+-        }
+-
+-        .card[role="option"][data-selected="true"]:active {
+-            --card-fill: oklch(
+-                from var(--foreground) l c h / calc(var(--fill-hover) * 2 + var(--fill-selected))
+-            );
+-        }
+-    }
+-
+     /* ── ANATOMY ─────────────────────────────────────────────────────────────── */
+     .card-header {
+         display: grid;
+@@ -264,11 +143,4 @@
+         gap: var(--card-gap);
+         padding: var(--card-group-gap) var(--card-pad) var(--card-pad);
+     }
+-
+-    /* Forced colours: the ring in the system's ink. */
+-    @media (forced-colors: active) {
+-        .card[role="option"]:focus-visible {
+-            outline-color: Highlight;
+-        }
+-    }
+ }
+diff --git a/src/styles/paper.css b/src/styles/paper.css
+index 16be3b2ba8cf6760b934454df0a7e02f36d84f27..355ce6b61ae93629626c533cd1e588dbe93a43de 100644
+--- a/src/styles/paper.css
++++ b/src/styles/paper.css
+@@ -192,17 +192,7 @@
+    IN THE LAYER, where it has always lived (`card/styles.css`'s own
+    `@layer components` before the move). A decoration class does NOT escalate out
+    of the cascade to win a fight: unlayered would put this above every component
+-   register in the library, and the one register it actually collides with is
+-   `<Card>`'s state fill — `.card[role="option"]` (0,2,0) writes the same
+-   `background-image` slot to carry hover/selected. In-layer that collision
+-   resolves by ordinary specificity (the state fill wins on a card that is BOTH
+-   ruled and selectable); unlayered it would resolve by escalation, and the state
+-   — the functional half — would be the one silently erased. No site combines
+-   them today; the seam is latent and routed (#62, beside the `cartoon-surface`
+-   re-home — the plate has exactly one `background-image` slot and both `::before`
+-   and `::after` are already spoken for by glass/material.css and
+-   glass/grain-overlay.css, so a decoration/state slot contract is that owner's
+-   call, not a card-local `:not()`).
++   register in the library that writes the same `background-image` slot.
+    ═══════════════════════════════════════════════════════════════════════ */
+ @layer components.glass {
+     .paper-grid {
+diff --git a/tests-visual/release-11-1-1-reduce.spec.ts b/tests-visual/release-11-1-1-reduce.spec.ts
+index a3d951e72a79f9cdd30ff52bc4e44b74d00170ce..c3ac61a91ac659142a5935f84aa83c76e7fdecf7 100644
+--- a/tests-visual/release-11-1-1-reduce.spec.ts
++++ b/tests-visual/release-11-1-1-reduce.spec.ts
+@@ -19,7 +19,7 @@
+ //   mark     a navigation run's selected plate moves to a new seat by a cross-fade:
+ //            no painted plate travels, and the new seat's plate fades in
+ //   press    a pressed control shows its press by colour, not by size: a Button, a dock's
+-//            icon seat, a dock's tab seat, a pressable Card, a SortableList handle, a menu
++//            icon seat, a dock's tab seat, a SortableList handle, a menu
+ //            row and the plate of a Dialog's close button, each held pressed by a finger at
+ //            the phone form (Chromium, through CDP) and by the mouse at the desktop form,
+ //            keep scale 1 and their width on every frame of the hold, and the held
+@@ -451,7 +451,6 @@ test("press · a pressed control shows its press by colour, not by size, under r
+         Button: '[data-testid="r-button"]',
+         "icon seat": '[data-testid="r-press-icon"]',
+         "tab seat": '[data-testid="r-press-tab"]',
+-        "pressable Card": '[data-testid="r-card"]',
+         "SortableList handle": '[data-testid="r-handle"]',
+     };
+     for (const [name, sel] of Object.entries(controls)) reads[name] = await holdPress(page, sel, cdp);
+diff --git a/tests-visual/release-11-1-1/reduce-harness.ts b/tests-visual/release-11-1-1/reduce-harness.ts
+index 69e74830cf4935b1ed61c2c6636d14dc855db4e7..687e8c08b893934c489b239ad99114c8387c087b 100644
+--- a/tests-visual/release-11-1-1/reduce-harness.ts
++++ b/tests-visual/release-11-1-1/reduce-harness.ts
+@@ -2,7 +2,7 @@
+ // fade (an unlayered rule in the page, `transition: opacity 144ms`), a collapsible dock
+ // that a press on its summary unfolds and Escape folds, and a navigation run of four
+ // seats whose `aria-current` moves on a press, a Slider, and a Button, a dock of an icon
+-// seat and a tab seat, a pressable Card, a SortableList's handle and a Dialog's close
++// seat and a tab seat, a SortableList's handle and a Dialog's close
+ // button to hold a press on, all on the same quiet ground. Imports are relative to
+ // `src/`, so the file mounts unchanged on an older tree.
+ import "../../demo/demo.css";
+@@ -10,7 +10,6 @@ import { createApp, h, ref } from "vue";
+ import { DialogTrigger } from "reka-ui";
+ 
+ import Button from "../../src/components/button/Button.vue";
+-import Card from "../../src/components/card/Card.vue";
+ import Dialog from "../../src/components/dialog/Dialog.vue";
+ import DialogContent from "../../src/components/dialog/DialogContent.vue";
+ import DialogTitle from "../../src/components/dialog/DialogTitle.vue";
+@@ -81,7 +80,6 @@ createApp({
+                 ),
+             ]),
+             h("div", { style: "display:flex;align-items:center;gap:24px" }, [
+-                h(Card, { selected: false, "data-testid": "r-card", style: "padding:16px 20px" }, () => "Pick"),
+                 h(
+                     SortableList as never,
+                     { items: rows, getId: (r: string) => r, style: "width:160px;padding:0;margin:0" },
+diff --git a/tests/components/card/Card.test.ts b/tests/components/card/Card.test.ts
+index b1c42aa46c7934a13186303dec7079b5742f35b3..bb8eb9953547dd07e04905a0c4ba1aaaea90b92f 100644
+--- a/tests/components/card/Card.test.ts
++++ b/tests/components/card/Card.test.ts
+@@ -1,3 +1,4 @@
++import { readFileSync } from "node:fs";
+ import { mount } from "@vue/test-utils";
+ import { nextTick } from "vue";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+@@ -72,21 +73,23 @@ describe("Card", () => {
+         expect(wrapper.classes()).not.toContain("glass-press");
+     });
+ 
+-    it("is an OPTION exactly when `selected` is present — presence, not truth", () => {
+-        const unselected = mount(Card, { props: { selected: false } });
+-        expect(unselected.attributes("role")).toBe("option");
+-        expect(unselected.attributes("tabindex")).toBe("0");
+-        expect(unselected.attributes("aria-selected")).toBe("false");
+-        expect(unselected.attributes("data-selected")).toBeUndefined();
+-
+-        const selected = mount(Card, { props: { selected: true } });
+-        expect(selected.attributes("role")).toBe("option");
+-        expect(selected.attributes("aria-selected")).toBe("true");
+-        expect(selected.attributes("data-selected")).toBe("true");
+-
+-        const inert = mount(Card);
+-        expect(inert.attributes("role")).toBeUndefined();
+-        expect(inert.attributes("aria-selected")).toBeUndefined();
++    it("is never an option: a list's own role, tabindex and state land as written", () => {
++        const attrs = { role: "option", tabindex: "-1", "aria-selected": "true", "data-state": "on" };
++        const option = mount(Card, { attrs });
++        expect(option.attributes()).toMatchObject(attrs);
++
++        const button = mount(Card, { attrs: { role: "button", tabindex: "0" } });
++        expect(button.attributes()).toMatchObject({ role: "button", tabindex: "0" });
++
++        // `selected` is no prop, so it lands as any stray attribute does and does nothing.
++        expect(Object.keys(Card.props ?? {})).not.toContain("selected");
++        for (const selected of [true, false]) {
++            const stray = mount(Card, { attrs: { selected } });
++            for (const name of ["role", "tabindex", "aria-selected", "data-selected", "data-engagement"])
++                expect(stray.attributes(name), name).toBeUndefined();
++        }
++        const sheet = readFileSync("src/components/card/styles.css", "utf8");
++        expect(sheet).not.toMatch(/role=|data-selected|--card-fill/);
+     });
+ });
+ 
+diff --git a/tests/components/primitive-display.public-contracts.test-d.ts b/tests/components/primitive-display.public-contracts.test-d.ts
+index 716b3f15e5ec87add48c8cc11782572c79e6e96a..015ae3f0338b8721e22498633abb82f996672f11 100644
+--- a/tests/components/primitive-display.public-contracts.test-d.ts
++++ b/tests/components/primitive-display.public-contracts.test-d.ts
+@@ -41,13 +41,14 @@ type CardContract = [
+     // [2026-08-09 · BK #66 CLOSE · RT-40-D] ~~`material` / `variant`~~ — both GONE. DAG-RULINGS §4.3 deleted
+     // `material` as a re-minted `tier` (it breached the axes.ts membership fence)
+     // and the variant axis went with it. Card inherits `tier`/`surface`/`deep`
+-    // from `SurfaceProps` and owns `size`/`shadow`/`selected`. Asserted whole:
++    // from `SurfaceProps` and owns `size`/`shadow`. Asserted whole:
+     // what it HAS and what it must never re-mint.
+     Assert<Has<"tier", CardProps>>,
+     Assert<Has<"surface", CardProps>>,
+     Assert<Has<"size", CardProps>>,
+     Assert<Has<"shadow", CardProps>>,
+-    Assert<Has<"selected", CardProps>>,
++    // `selected` left in 12.0.0: a Card is never an option.
++    Assert<Lacks<"selected", CardProps>>,
+     Assert<Lacks<"material", CardProps>>,
+     Assert<Lacks<"variant", CardProps>>,
+ ];
+diff --git a/tests/composables/motion/engage-marks.test.ts b/tests/composables/motion/engage-marks.test.ts
+index e737df1706b6ee0453ae768e15e9beb52ba526b4..3cf2cceafbfef8343ebf08f970819ca91a608977 100644
+--- a/tests/composables/motion/engage-marks.test.ts
++++ b/tests/composables/motion/engage-marks.test.ts
+@@ -132,9 +132,9 @@ describe("the press mark on glass's own parts", () => {
+         expect(seen()).toEqual([button]);
+     });
+ 
+-    it("a press on a field in a selectable Card marks nothing, and its text the Card", () => {
++    it("a press on a field in a Card that is pressed marks nothing, and its text the Card", () => {
+         const wrapper = show(Card, {
+-            props: { selected: false },
++            attrs: { "data-engagement": "chosen" },
+             slots: { default: () => [h("p", "Words"), h(Input, { "aria-label": "Name" })] },
+         });
+         point("pointerdown", wrapper.find("input").element);
+diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
+index 991beedffc6bbe72911ba2e2a02c533b3a58b6b6..9488de2cef97f642ede0f56d88156cf325ba454e 100644
+--- a/tests/styles/engage-ladder.test.ts
++++ b/tests/styles/engage-ladder.test.ts
+@@ -157,7 +157,7 @@ describe("every component declares what it is to a hand", () => {
+ 
+     it("every directory stamps its class on what it renders, and a static one stamps nothing", () => {
+         // The dock stamps with its own redesign. A static directory can hold a part of another
+-        // class (a selectable Card, a timeline's marks), never the word itself.
++        // class (a tile, a timeline's marks), never the word itself.
+         const text = (name: string) => readDirText(join(COMPONENTS, name)).join("\n");
+         const bare = Object.entries(ENGAGE_MEMBERS)
+             .filter(([name, cls]) => name !== "dock" && cls !== "static")

@@ -1,0 +1,104 @@
+FAIL rest · opens at its rung in one emission or none · fine 1440 light {"r":{"t":540,"b":900,"l":0,"r":1440,"dim":0.456,"op":1,"d":0.4},"log":[],"rung":[],"foot":879,"page":"hidden"}
+FAIL rest · a detent set by the page is reached and said once · fine 1440 light {"r":{"t":135,"b":900,"l":0,"r":1440,"dim":0.654,"op":1,"d":0.85},"log":[{"v":0.85,"at":1287,"top":null,"finger":false}],"st":{"all":405,"big":0.126,"moved":14}}
+PASS focus · Tab stays in the sheet and Escape closes it · fine 1440 light 
+FAIL grip · drawn by pointer, and its keys move the sheet · fine 1440 light {"seen":0.53,"r":{"t":135,"b":900,"l":0,"r":1440,"dim":0.654,"op":1,"d":0.85},"log":[0.85]}
+FAIL rest · opens at its rung in one emission or none · fine 1440 dark {"r":{"t":540,"b":900,"l":0,"r":1440,"dim":0.456,"op":1,"d":0.4},"log":[],"rung":[],"foot":879,"page":"hidden"}
+FAIL rest · a detent set by the page is reached and said once · fine 1440 dark {"r":{"t":135,"b":900,"l":0,"r":1440,"dim":0.654,"op":1,"d":0.85},"log":[{"v":0.85,"at":1245,"top":null,"finger":false}],"st":{"all":405,"big":0.127,"moved":14}}
+PASS focus · Tab stays in the sheet and Escape closes it · fine 1440 dark 
+FAIL grip · drawn by pointer, and its keys move the sheet · fine 1440 dark {"seen":0.53,"r":{"t":135,"b":900,"l":0,"r":1440,"dim":0.654,"op":1,"d":0.85},"log":[0.85]}
+FAIL rest · opens at its rung in one emission or none · touch 390 light {"r":{"t":506.40625,"b":844,"l":0,"r":390,"dim":0.456,"op":1,"d":0.4},"log":[],"rung":[],"foot":823,"page":"hidden"}
+FAIL rest · a detent set by the page is reached and said once · touch 390 light {"r":{"t":126.609375,"b":844,"l":0,"r":390,"dim":0.654,"op":1,"d":0.85},"log":[{"v":0.85,"at":1263,"top":null,"finger":false}],"st":{"all":379.8,"big":0.081,"moved":28}}
+PASS focus · Tab stays in the sheet and Escape closes it · touch 390 light 
+PASS grip · drawn by pointer, and its keys move the sheet · touch 390 light 
+FAIL rest · opens at its rung in one emission or none · touch 390 dark {"r":{"t":506.40625,"b":844,"l":0,"r":390,"dim":0.456,"op":1,"d":0.4},"log":[],"rung":[],"foot":823,"page":"hidden"}
+FAIL rest · a detent set by the page is reached and said once · touch 390 dark {"r":{"t":126.609375,"b":844,"l":0,"r":390,"dim":0.654,"op":1,"d":0.85},"log":[{"v":0.85,"at":1257,"top":null,"finger":false}],"st":{"all":379.8,"big":0.093,"moved":30}}
+PASS focus · Tab stays in the sheet and Escape closes it · touch 390 dark 
+PASS grip · drawn by pointer, and its keys move the sheet · touch 390 dark 
+FAIL rest · a finger held past the middle says nothing until it lifts {"mid":0,"log":[],"r":{"t":506.40625,"b":844,"l":0,"r":390,"dim":0.456,"op":1,"d":0.4}}
+PASS throw · a still finger's old speed is spent: it lands on the nearest rung 
+PASS page · a press beside a live sheet is the page's 
+PASS live · a swipe up on the list moves the page 0 px, and says a rung once a rest 
+PASS live · a swipe down on the list moves the page 0 px, and says a rung once a rest 
+PASS live · a swipe down on the head moves the page 0 px, and says a rung once a rest 
+FAIL live · a swipe on the page above a sheet at half scrolls the page {"y":0}
+FAIL size · one control on a phone stands at its own height under 0.9 {"r":{"gap":29,"t":84.40625,"b":844,"l":0,"r":390,"dim":0.676,"op":1,"d":0.9}}
+PASS size · with no detents and no scroll it stops at the screen and scrolls inside 
+FAIL size · a body that grows takes the sheet up in a glide {"st":{"all":0,"big":null,"moved":0},"sd":{"all":0,"big":null,"moved":0},"gap":0,"up":{"t":84.40625,"b":844,"l":0,"r":390,"dim":0.676,"op":1,"d":0.9}}
+FAIL ladder · 844x390: rungs stand 44 px apart and the lowest shows the head {"f":{"max":1,"min":0.12,"head":448.93438720703125,"t":343.20001220703125,"b":547.6687622070312,"l":0,"r":844,"dim":0.3328,"op":1,"d":0.12},"u":{"t":249.60000610351562,"b":454.0687561035156,"l":0,"r":844,"dim":0.4384,"op":1,"d":0.36}}
+FAIL grip · a tap goes one rung up, and from the top to the lowest {"out":[0.4,0.4,0.4]}
+FAIL no detents · a downward drag of 270 px closes it {"r0":359.46875,"mid":359.46875,"end":359.46875}
+FAIL no detents · a downward drag of 90 px springs back {"r0":359.46875,"mid":359.46875,"end":359.46875}
+FAIL no detents · a mouse draws no grip and a wheel closes nothing {"error":"Error: page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'."}
+PASS refused · a drag shut the page declines springs back to the rung it left 
+FAIL lift · a site lifts the sheet off its edge and sets it down, both in a glide · half {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL lift · a site lifts the sheet off its edge and sets it down, both in a glide · full {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL lift · a site lifts the sheet off its edge and sets it down, both in a glide · no detents {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL wheel · over a live sheet it moves the sheet and not the page {"s":{"y":0,"log":[],"t":540,"b":900,"l":0,"r":1440,"dim":null,"op":1,"d":0.4}}
+PASS wheel · live, no detents: the page stays and the sheet stays 
+PASS wheel · live, a list at its end: the page stays and the sheet stays 
+PASS wheel · live, at the top rung: the page stays and the sheet stays 
+PASS motion · bottom, detents in and out, full · 390 
+FAIL motion · bottom in and out, full · 390 {"inS":{"all":484.5,"big":0.061,"moved":40},"outS":{"all":484.53,"big":0.084,"moved":26},"last":0,"dim0":0.0000544877,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · end in and out, full · 390 {"inS":{"all":291.59,"big":0.056,"moved":38},"outS":{"all":292.5,"big":0.083,"moved":26},"last":0,"dim0":0.00310876,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · start in and out, full · 390 {"inS":{"all":292.5,"big":0.059,"moved":39},"outS":{"all":292.5,"big":0.071,"moved":25},"last":0,"dim0":0,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · top in and out, full · 390 {"inS":{"all":389.82,"big":0.062,"moved":43},"outS":{"all":390.53,"big":0.052,"moved":29},"last":0,"dim0":0.00181312,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · bottom, detents in and out, reduced · 390 {"inS":{"all":0.99,"big":0.132,"moved":14},"outS":{"all":1,"big":0.079,"moved":16},"last":2.79397e-10,"dim0":0.00231132,"dimEnd":1.27405e-10,"gap":0,"props":[]}
+FAIL motion · bottom in and out, reduced · 390 {"inS":{"all":1,"big":0.149,"moved":12},"outS":{"all":1,"big":0.093,"moved":16},"last":2.79397e-10,"dim0":2.79397e-10,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · end in and out, reduced · 390 {"inS":{"all":1,"big":0.154,"moved":11},"outS":{"all":1,"big":0.158,"moved":12},"last":2.79397e-10,"dim0":2.79397e-10,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · start in and out, reduced · 390 {"inS":{"all":0.99,"big":0.158,"moved":11},"outS":{"all":1,"big":0.142,"moved":11},"last":2.79397e-10,"dim0":0.00564024,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · top in and out, reduced · 390 {"inS":{"all":0.98,"big":0.095,"moved":16},"outS":{"all":1,"big":0.107,"moved":15},"last":2.79397e-10,"dim0":0.0186222,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+PASS motion · bottom, detents in and out, full · 1440 
+FAIL motion · bottom in and out, full · 1440 {"inS":{"all":501.39,"big":0.085,"moved":25},"outS":{"all":501.41,"big":0.086,"moved":12},"last":0,"dim0":0.0000278498,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · end in and out, full · 1440 {"inS":{"all":384,"big":0.061,"moved":33},"outS":{"all":384,"big":0.081,"moved":23},"last":0,"dim0":0,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · start in and out, full · 1440 {"inS":{"all":383.52,"big":0.061,"moved":35},"outS":{"all":384,"big":0.085,"moved":24},"last":0,"dim0":0.00125471,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · top in and out, full · 1440 {"inS":{"all":407.41,"big":0.079,"moved":27},"outS":{"all":407.41,"big":0.085,"moved":15},"last":0,"dim0":0,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · bottom, detents in and out, reduced · 1440 {"inS":{"all":1,"big":0.157,"moved":7},"outS":{"all":1,"big":0.157,"moved":7},"last":2.79397e-10,"dim0":1.27405e-10,"dimEnd":1.27405e-10,"gap":0,"props":[]}
+FAIL motion · bottom in and out, reduced · 1440 {"inS":{"all":1,"big":0.115,"moved":7},"outS":{"all":1,"big":0.157,"moved":7},"last":2.79397e-10,"dim0":2.79397e-10,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · end in and out, reduced · 1440 {"inS":{"all":0.97,"big":0.163,"moved":9},"outS":{"all":1,"big":0.158,"moved":9},"last":2.79397e-10,"dim0":0.028531,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · start in and out, reduced · 1440 {"inS":{"all":0.99,"big":0.159,"moved":8},"outS":{"all":1,"big":0.156,"moved":9},"last":2.79397e-10,"dim0":0.00736482,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+FAIL motion · top in and out, reduced · 1440 {"inS":{"all":1,"big":0.158,"moved":7},"outS":{"all":1,"big":0.152,"moved":8},"last":2.79397e-10,"dim0":2.79397e-10,"dimEnd":2.79397e-10,"gap":0,"props":[]}
+PASS side · start, right to left stands on and comes from the right 
+FAIL side · end, right to left stands on and comes from the left {"first":{"at":323.4,"rt":342.20000000298023,"dt":5.2999999999999545,"t":0,"b":1065.40625,"l":1233.109375,"r":1440,"dim":0,"op":1,"d":1},"last":{"at":1143.3,"rt":1144.3999999985099,"dt":7.7999999999999545,"t":0,"b":1065.40625,"l":1233.109375,"r":1440,"dim":1,"op":1,"d":1}}
+PASS side · start stands on and comes from the left 
+FAIL side · end stands on and comes from the right {"first":{"at":327.2,"rt":343.1000000014901,"dt":8.099999999999966,"t":0,"b":1065.40625,"l":0,"r":206.890625,"dim":0,"op":1,"d":1},"last":{"at":1137.3,"rt":1141.4000000059605,"dt":5.7000000000000455,"t":0,"b":1065.40625,"l":0,"r":206.890625,"dim":1,"op":1,"d":1}}
+FAIL side · the entry shear leans the first frame and is gone at rest {"error":"Error: page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'."}
+PASS press · a tap while it comes in lands on the row it was aimed at 
+PASS reach · the close button and the last row's text stand in view · bottom · 390 
+PASS reach · the close button and the last row's text stand in view · bottom, detents · 390 
+PASS reach · the close button and the last row's text stand in view · top · 390 
+PASS reach · the close button and the last row's text stand in view · top, detents · 390 
+PASS reach · the close button and the last row's text stand in view · start · 390 
+PASS reach · the close button and the last row's text stand in view · start, detents · 390 
+PASS reach · the close button and the last row's text stand in view · end · 390 
+PASS reach · the close button and the last row's text stand in view · end, detents · 390 
+PASS reach · the close button and the last row's text stand in view · bottom · 1440 
+PASS reach · the close button and the last row's text stand in view · bottom, detents · 1440 
+PASS reach · the close button and the last row's text stand in view · top · 1440 
+PASS reach · the close button and the last row's text stand in view · top, detents · 1440 
+PASS reach · the close button and the last row's text stand in view · start · 1440 
+PASS reach · the close button and the last row's text stand in view · start, detents · 1440 
+PASS reach · the close button and the last row's text stand in view · end · 1440 
+PASS reach · the close button and the last row's text stand in view · end, detents · 1440 
+PASS reach · no row shows behind the foot, at rest or on the way 
+PASS cured · at detent 1 it fills the screen 
+PASS cured · a swipe on the sheet of a modal sheet moves the page 0 px 
+PASS cured · a swipe on the scrim of a modal sheet moves the page 0 px 
+PASS cured · a wide row gives the body no sideways scroll, and a ring at its edge is whole 
+PASS focus · a control further down the list comes into view, and the sheet stays 
+PASS size · a phone turned on its side stands at the same rung 
+PASS site · a capped plate that scrolled itself stands at its cap and its last row can be reached 
+PASS site · a capped flex plate, with scroll stands at its cap and its last row can be reached 
+PASS site · a cap on a plate with detents stands at its cap and its last row can be reached 
+PASS site · its own list, alone in the sheet: it opens at its rung, and at the top rung the last row can be reached 
+FAIL site · its own list, alone in the sheet: a finger on the rows raises the sheet, then scrolls them {"up":{"t":422,"b":844,"l":0,"r":390,"dim":0.5,"op":1,"d":0.5},"r":{"t":422,"b":844,"l":0,"r":390,"dim":0.5,"op":1,"d":0.5},"y0":172,"y":-373}
+PASS site · a plate that scrolls itself: it opens at its rung, and at the top rung the last row can be reached 
+FAIL site · a plate that scrolls itself: a finger on the rows raises the sheet, then scrolls them {"up":{"t":422,"b":844,"l":0,"r":390,"dim":0.5,"op":1,"d":0.5},"r":{"t":422,"b":844,"l":0,"r":390,"dim":0.5,"op":1,"d":0.5},"y0":210.265625,"y":-271.734375}
+PASS list · at the top rung a list scrolls and the sheet stays 
+FAIL list · a pull down from its top takes the sheet {"r":{"t":84.40625,"b":844,"l":0,"r":390,"dim":0.676,"op":1,"d":0.9}}
+PASS drag · up from the lowest rung, 40 steps of 4 px, moves at every step · 390x844 
+PASS drag · up from the lowest rung, 40 steps of 4 px, moves at every step · 844x390 
+PASS region · a site's own contain at the top rung: contain holds a pull in the list 
+FAIL region · a site's own contain at the top rung: and does not below it {"r":{"t":422,"b":844,"l":0,"r":390,"dim":0.5,"op":1,"d":0.5}}
+FAIL throw · a flick up from the middle rung reaches the top {"r":{"t":590.8125,"b":844,"l":0,"r":390,"dim":0.412,"op":1,"d":0.3,"log":[]}}
+sheet base1 chromium: 53 of 102 pass
+exit 1

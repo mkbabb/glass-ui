@@ -1,0 +1,8 @@
+import{D as e,On as t,b as n,bt as r,k as i,mt as a,o,qt as s,v as c}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{t as l}from"./Progress-D-wVnJE_.js";import{n as u,t as d}from"./StoryCode-CA0hrzR5.js";import{t as f}from"./_plugin-vue_export-helper-BDNMzG2s.js";import{t as p}from"./StoryPage-DYqfV5OQ.js";import{n as m,t as h}from"./StoryVariantRow-D6zQuHOf.js";import{t as g}from"./progress.stage-BLv2LSMg.js";var _=`<script setup lang="ts">
+import { Progress } from "@mkbabb/glass-ui/progress";
+<\/script>
+
+<template>
+    <Progress :model-value="62" aria-label="Upload" />
+    <Progress :model-value="null" aria-label="Syncing" />
+</template>`,v=f(i({__name:`progress`,setup(i){let f=[`sm`,`md`,`lg`];return(i,v)=>(a(),c(p,null,{stage:s(()=>[e(u,{size:`fit`},{default:s(()=>[e(g)]),_:1})]),variants:s(()=>[e(m,null,{default:s(()=>[e(h,{label:`Sizes`},{default:s(()=>[(a(),n(o,null,r(f,n=>e(t(l),{key:n,class:`progress-row-bar`,"model-value":62,size:n,"aria-label":`Size ${n}`},null,8,[`size`,`aria-label`])),64))]),_:1}),e(h,{label:`Indeterminate`},{default:s(()=>[e(t(l),{class:`progress-row-bar progress-row-wide`,"model-value":null,"aria-label":`Syncing`})]),_:1}),e(h,{label:`Vertical · Liquid`},{default:s(()=>[e(t(l),{class:`progress-row-tall`,orientation:`vertical`,"model-value":62,"aria-label":`Vertical`}),e(t(l),{class:`progress-row-tall`,orientation:`vertical`,variant:`liquid`,"model-value":62,"aria-label":`Vertical liquid`}),e(t(l),{class:`progress-row-bar progress-row-wide`,variant:`liquid`,"model-value":62,"aria-label":`Liquid`})]),_:1})]),_:1})]),code:s(()=>[e(d,{code:_})]),_:1}))}}),[[`__scopeId`,`data-v-8ead6358`]]);export{v as default};

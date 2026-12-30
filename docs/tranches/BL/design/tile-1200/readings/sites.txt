@@ -1,0 +1,61 @@
+atlas | src/filter/ui/components/YearScrubber.vue:213 | <SegmentedTabs
+atlas | tests/browser/filter/ui/components/YearScrubber.browser.spec.ts:99 | const pressed = segments.filter((b) => b.getAttribute("aria-pressed") === "true");
+atlas | src/design/recipes/containers.css:127 | .glass-dock .toggle-group__item[data-state="on"] {
+atlas | src/filter/ui/SelectionSetPane.vue:207 | <ToggleGroup
+atlas | src/filter/ui/SourceDataBrowser.vue:418 | <ToggleGroup
+atlas | src/design/recipes/containers.css:21 | .glass-chip:not(.glass-chip--icon, .glass-chip--cell),
+sci-report | dashboards/speedtest/features/survey/SurveyChapter.vue:86 | <ToggleGroup
+value.js | demo/workbenches/gradient/GradientVisualizer/GradientVisualizer.vue:298 | <SegmentedTabs
+value.js | e2e/smoke/url-state.spec.ts:47 | return mainPane(page).getByRole("group", { name: "Gradient type" }).getByRole("button", { name, exact: true });
+value.js | e2e/smoke/views/gradient-redesign.spec.ts:93 | const types = main.getByRole("group", { name: "Gradient type" });
+value.js | demo/palettes/admin/panels/AdminNamesPanel.vue:28 | <SegmentedTabs
+value.js | demo/workbenches/mix/MixSourceSelector.vue:147 | <SegmentedTabs
+value.js | demo/palettes/browser/search/SearchFilterBar.vue:35 | <ToggleGroup
+value.js | demo/scenes/about/SpaceMix.vue:30 | <ToggleGroup
+keyframes.js | demo/components/EasingCatalogue/EasingCatalogue.vue:1443 | .specimen-tile[data-state="on"],
+keyframes.js | EasingCatalogue.vue:64 | <SegmentedTabs
+keyframes.js | easing-picker-hierarchy.test.ts:186 | const sine = [...picker.querySelectorAll<HTMLElement>('[aria-label="Filter curves by family"] button')].find(
+keyframes.js | demo/scenes/spring/SpringPhysicsFacet.vue:177 | <ToggleGroup
+fourier-analysis | web/src/components/gallery/GalleryView.vue:479 | <SegmentedTabs semantics="tabs"
+fourier-analysis | web/src/components/equation/EquationModeToggle.vue:59 | <SegmentedTabs
+fourier-analysis | web/e2e/equation-interaction.spec.ts:149 | const modeToggle = page.getByRole("group", { name: "Equation display mode" });
+fourier-analysis | web/src/style.css:394 | .hue-chip[data-state="on"] {
+fourier-analysis | web/e2e/f-w14u-vstage.spec.ts:482 | bg: hc(rgb(getComputedStyle(el).backgroundColor)),
+fourier-analysis | web/src/components/gallery/TierControl.vue:58 | [data-tier="featured"][data-state="on"] { color: var(--tier-featured); }
+gaggle | dashboard/src/shell/StatePlate.vue:12 | <Card tier="resting" class="plate" role="status">
+gaggle | dashboard/proto/M/App.vue:912 | <Card class="m-card m-ledger" role="table" :aria-label="day ? `The items of ${dayLong(day)}` : 'The items'">
+gaggle | dashboard/proto/R/page/Figure.vue:225 | <Card :id="id" as="figure" class="r-fig" :aria-labelledby="titleId" :data-figure="id" :data-view="view" :data-drawn="drawn" :data-
+gaggle | dashboard/src/parts/RunBand.vue:110 | <ToggleGroup
+slides | src/decks/feedback-coder/components/CodedTurnBank.vue:171 | .turnbank__item.is-on,
+slides | src/decks/parkway-lab/slides/S08Guide.vue:141 | <ToggleGroup
+the invitation | admin/App.vue:20 | { value: "replies", label: "Replies" },
+the invitation | admin/parts/DraftsCard.vue:78 | <SegmentedTabs v-if="options.length > 1" v-model="current" :options="options" aria-label="Draft" semantics="tabs" class="draft-tab
+the invitation | admin/pages/MessagesPage.vue:95 | <SegmentedTabs v-model="show" :options="SHOW" aria-label="Show" />
+the invitation | admin/pages/RepliesPage.vue:116 | <SegmentedTabs v-model="show" :options="SHOW" aria-label="Show" />
+the invitation | admin/parts/ReplyEditor.vue:76 | <SegmentedTabs v-model="form.attending" :options="ANSWERS" :aria-labelledby="labelledBy" />
+the invitation | src/parts/RsvpForm.vue:295 | .rsvp-form .toggle-group__item {
+the invitation | src/styles.css:2682 | & .toggle-group__item {
+the invitation | src/tokens.css:23 | --card-fill: color-mix(in srgb, var(--plate) 88%, var(--edge-1));
+speedtest | src/layouts/AdminDashboardLayout.vue:179 | const tabs = [
+speedtest | src/layouts/PublicDashboardLayout.vue:175 | const tabs = [
+speedtest | src/views/AdminDataView.vue:140 | const mobileTabs = [
+speedtest | src/views/ChartsView.vue:187 | const chartTabs = [
+speedtest | tests/e2e/boot.spec.ts:92 | document.querySelectorAll<HTMLElement>(".glass-dock, [role=tab]"),
+speedtest | scripts/ae-challenge-admin.mjs:148 | tabs: rect(q('[role="tablist"]')) || rect(q("nav > *")),
+speedtest | src/components/dashboard/MetricSelector.vue:2 | <SegmentedTabs v-model="value" :options="computedOptions" />
+speedtest | ResultsFilters.vue:136 | <SegmentedTabs
+speedtest | src/components/dashboard/ResultsFilters.vue:2 | <Card
+speedtest | src/components/admin/AdminDataSourceToggle.vue:97 | <ToggleGroup
+parkway | src/components/board/PlacesPane.vue:129 | <SegmentedTabs v-model="kind" :options="tabs" semantics="tabs" aria-label="Show pull-offs, towns or stops" class="places__tabs" />
+parkway | tests/e2e/v3.spec.ts:376 | await page.getByRole("tab", { name: /Stops/ }).first().click();
+parkway | src/lib/useEmbed.ts:109 | if ((e.key === "Home" || e.key === "End") && t?.closest("input, textarea, [role=tablist], [role=group]")) return;
+parkway | PlacesPane.vue:154 | <SegmentedTabs v-model="group" :options="GROUPS" semantics="toggle" aria-label="Group the list by" />
+parkway | src/components/dock/KeyDock.vue:90 | <SegmentedTabs v-model="famous" :options="FAMOUS_OPTIONS" semantics="toggle" aria-label="Famous sites on the map" class="famous-ke
+parkway | TimeStops.vue:47 | <SegmentedTabs
+parkway | src/App.vue:334 | <SegmentedTabs v-model="phoneTab" :options="PHONE_TABS" semantics="tabs" aria-label="Places, insight or journeys" />
+parkway | InsightPane.vue:175 | <SegmentedTabs v-if="tabs.length > 1" v-model="tab" :options="tabs" semantics="tabs" variant="underline" aria-label="Insight views
+parkway | src/components/dock/KeyRow.vue:28 | <ToggleGroup
+parkway | src/components/survey/SurveyDialog.vue:71 | <ToggleGroup
+Home Assistant | frontend/src/tiles/presets.ts:205 | const seat = (words: string, key: string, item: VNode): VNode =>
+Home Assistant | frontend/src/tiles/tip.ts:11 | * Not for a child that keeps its own `data-state` on its root (a toggle-group item, a menu's
+Home Assistant | tests/frontend/e2e/witness/stack.witness.ts:134 | .locator(".home-phases [data-slot=toggle-group-item]:not([data-state=on])")

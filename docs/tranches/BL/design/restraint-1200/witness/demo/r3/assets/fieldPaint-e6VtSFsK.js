@@ -1,0 +1,1 @@
+var e=`glass-field-paint`;function t(t){t.dispatchEvent(new Event(e))}export{t as n,e as t};

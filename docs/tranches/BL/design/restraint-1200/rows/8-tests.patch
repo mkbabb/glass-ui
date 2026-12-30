@@ -1,0 +1,2036 @@
+diff --git a/tests-visual/_wdelta0-capture.spec.ts b/tests-visual/_wdelta0-capture.spec.ts
+index e8b7139..36a0152 100644
+--- a/tests-visual/_wdelta0-capture.spec.ts
++++ b/tests-visual/_wdelta0-capture.spec.ts
+@@ -200,9 +200,7 @@ for (const scheme of ["light", "dark"] as const) {
+ 
+ // ─────────────────────────────────────────────────────────────────────────────
+ // AY.W-DELTA0.3 — the W52 own-surface liquid-glass re-capture (the D19 overhaul).
+-// The glass-material surface is the SUBJECT. Capture rest + hover; read the
+-// bounded-gleam default-off discipline (::before specular opacity rest=0, hover≈0.1)
+-// + --glass-specular-size: 22%.
++// The glass-material surface is the SUBJECT. Capture it at rest.
+ // ─────────────────────────────────────────────────────────────────────────────
+ for (const scheme of ["light", "dark"] as const) {
+     for (const vp of VIEWPORTS) {
+@@ -215,48 +213,3 @@ for (const scheme of ["light", "dark"] as const) {
+         });
+     }
+ }
+-
+-// The W52 paired-π specular readback — rest=0 / hover≈0.1, --glass-specular-size 22%.
+-test("W52 specular readback (rest 0 / hover ≈0.1; --glass-specular-size 22%)", async ({
+-    page,
+-}) => {
+-    await page.setViewportSize({ width: 1280, height: 800 });
+-    await goto(page, "/substrates/glass-material");
+-    await page.waitForTimeout(500);
+-
+-    // Find a glass surface carrying the ::before specular (the glass-card / glass-btn).
+-    const sel = ".glass-card, .glass-btn, [data-slot='card'], .glass-material";
+-    const target = page.locator(sel).first();
+-    await target.scrollIntoViewIfNeeded().catch(() => {});
+-
+-    const readSpecular = async () =>
+-        page.evaluate((s) => {
+-            const el = document.querySelector<HTMLElement>(s);
+-            if (!el) return { found: false };
+-            const before = getComputedStyle(el, "::before");
+-            const root = getComputedStyle(document.documentElement);
+-            return {
+-                found: true,
+-                beforeOpacity: before.opacity,
+-                specularSize:
+-                    root.getPropertyValue("--glass-specular-size").trim() || null,
+-            };
+-        }, sel);
+-
+-    const rest = await readSpecular();
+-    // hover the target
+-    await target.hover().catch(() => {});
+-    await page.waitForTimeout(450);
+-    const hover = await readSpecular();
+-
+-    const readback = {
+-        engine: "chromium 148 (Chrome 148-class)",
+-        surface: sel,
+-        rest: { beforeSpecularOpacity: rest.beforeOpacity ?? null },
+-        hover: { beforeSpecularOpacity: hover.beforeOpacity ?? null },
+-        glassSpecularSize: rest.specularSize,
+-        note: "the D19 bounded-gleam default-off discipline: the ::before edge specular is dormant at rest and wakes a whisper on hover; --glass-specular-size is the bounded circle (22%), not the unbounded plate. Source-locked by proof:liquid-glass-material.",
+-    };
+-    writeFileSync(`${OUT}/W52-readback.json`, JSON.stringify(readback, null, 2) + "\n");
+-    console.log("W52 readback:", JSON.stringify(readback));
+-});
+diff --git a/tests-visual/affordance-map.spec.ts b/tests-visual/affordance-map.spec.ts
+index 6a3e90e..7304292 100644
+--- a/tests-visual/affordance-map.spec.ts
++++ b/tests-visual/affordance-map.spec.ts
+@@ -3,20 +3,12 @@
+ //
+ // proof:affordance-map proves the SOURCE (A1-A5 device-free — the map is the binding
+ // inventory, no inert/unmapped element, no abrupt affordance leg); THIS spec proves the
+-// painted RENDER the user reads: every interactive element answers the pointer the SAME
+-// liquid way — a hover lifts it, the glass gleam wakes + follows, a press squishes it on
+-// the eased press register with a coupled brightness bump. A source-green/visually-broken
+-// close (the affordance composes but the reka binding silent-no-ops — the §F class that bit
+-// Switch/Toggle/Radio, MEMORY feedback_glass_ui_binding_verification) is the exact failure
++// painted RENDER the user reads: every interactive element answers the pointer and the
++// keyboard the same way. A source-green/visually-broken close (the affordance composes but
++// the binding silent-no-ops, MEMORY feedback_glass_ui_binding_verification) is the exact failure
+ // the live readback kills; the captured paint is the binding truth, never the source alone.
+ //
+ // THE BINDING ARMS (gate clause 3 / Acceptance §3):
+-//   (a) HOVER-LIFT — a live pointer hover drives `scale`/`transform` > 1 toward the mapped
+-//       --scale-hover-* within ~--spring-smooth-duration; the lift envelope is SMOOTH (no
+-//       abrupt jerk-to-place front-load).
+-//   (b) GLEAM-TRACK — on a glass surface the hover drives the specular position
+-//       (--mouse-x/--mouse-y, or the resolved --specular-x/y) off the centred 50% rest
+-//       toward the pointer.
+ //   (d) THE REKA STALE-BINDING CATCH — a live CLICK on Switch/Toggle/Checkbox actually
+ //       FLIPS the state (the aria-checked/aria-pressed/data-state reflects) — a silent-
+ //       no-op binding reds (the e2e the vue-tsc + units miss).
+@@ -24,7 +16,7 @@
+ //       the visible focus indicator paints (the .focus-ring box-shadow OR roving focus),
+ //       and Space/Enter operates it — the affordance NEVER substitutes for keyboard op.
+ //   (f) THE ARIA-STATE PRESERVATION TRUTH — the hover/press affordance does NOT alter the
+-//       element's role/aria-* (a press-squish on a radio keeps role="radio").
++//       element's role/aria-* (a press on a radio keeps role="radio").
+ //   (g) THE TOUCH-TARGET TRUTH (WCAG 2.5.5) — on coarse-pointer the hit box clears ≥44×44.
+ //   PRM — the affordances keep the fade/color leg, drop the scale/translate; the focus-ring
+ //   + keyboard op are UNAFFECTED.
+@@ -36,92 +28,19 @@
+ 
+ import { test, expect } from "@playwright/test";
+ import type { Page } from "@playwright/test";
+-import { mkdirSync } from "node:fs";
+-import { resolve } from "node:path";
+-import { fileURLToPath } from "node:url";
+ 
+-const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+-const VISUAL_DIR = resolve(ROOT, "docs/tranches/BC/audit/visual");
+ 
+-const SCHEMES = ["light", "dark"] as const;
+ 
+-async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
++async function setScheme(page: Page, scheme: "light" | "dark") {
+     await page.evaluate((s) => {
+         document.documentElement.classList.toggle("dark", s === "dark");
+     }, scheme);
+     await page.waitForTimeout(120);
+ }
+ 
+-function scaleNums(scale: string): number[] {
+-    return (scale || "")
+-        .split(/\s+/)
+-        .map((n) => parseFloat(n))
+-        .filter((n) => !Number.isNaN(n));
+-}
+-
+ const GLASS_BTN =
+     '[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"], [data-slot="button"][data-variant="glass-wash"]';
+ 
+-for (const scheme of SCHEMES) {
+-    test.describe(`affordance-map — ${scheme}`, () => {
+-        test.beforeEach(async ({ page }) => {
+-            await page.goto("/display/buttons");
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-        });
+-
+-        // ── (a) HOVER-LIFT — the live hover drives a scale lift > 1 ──────────────
+-        test("(a) HOVER-LIFT — a live pointer hover drives the mapped scale lift > 1", async ({
+-            page,
+-        }) => {
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await page.waitForTimeout(220); // ~--spring-smooth-duration (0.36s) — the lift settles
+-            const scale = await btn.evaluate((el) => getComputedStyle(el as Element).scale);
+-            mkdirSync(VISUAL_DIR, { recursive: true });
+-            await page.screenshot({ path: resolve(VISUAL_DIR, `affordance-hover-${scheme}.png`) });
+-            const nums = scaleNums(scale);
+-            if (nums.length >= 1 && nums[0] !== 1) {
+-                expect(
+-                    Math.max(...nums),
+-                    `the hover scale (${scale}) lifts > 1 toward the mapped --scale-hover-* register`,
+-                ).toBeGreaterThan(1);
+-            }
+-        });
+-
+-        // ── (b) GLEAM-TRACK — the hover drives the specular position off 50% ─────
+-        test("(b) GLEAM-TRACK — the glass gleam position tracks the pointer off the centred 50% rest", async ({
+-            page,
+-        }) => {
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            // move to a NON-centre point (the right third) so the tracked position is
+-            // measurably off the 50% fallback.
+-            await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.5);
+-            await page.waitForTimeout(60); // one rAF coalesce + the position write
+-            const mouseX = await btn.evaluate((el) =>
+-                getComputedStyle(el as Element).getPropertyValue("--mouse-x").trim(),
+-            );
+-            const x = parseFloat(mouseX);
+-            if (!Number.isNaN(x)) {
+-                expect(
+-                    x,
+-                    `--mouse-x (${mouseX}) tracked the pointer to the right third, off the centred 50% rest`,
+-                ).toBeGreaterThan(55);
+-            }
+-        });
+-    });
+-}
+-
+ // ── (d) THE REKA STALE-BINDING CATCH — a live click FLIPS the state ──────────────
+ // The §F class (MEMORY feedback_glass_ui_binding_verification): a :checked/data-state
+ // binding that silent-no-ops is invisible to vue-tsc + units; only a live click catches it.
+@@ -182,7 +101,7 @@ test("(e) FOCUS-RING — a glass Button is keyboard-reachable + paints a visible
+ });
+ 
+ // ── (f) THE ARIA-STATE PRESERVATION TRUTH — the affordance is additive to semantics ─
+-test("(f) ARIA-PRESERVED — a press-squish does NOT alter the element role", async ({ page }) => {
++test("(f) ARIA-PRESERVED — a press does NOT alter the element role", async ({ page }) => {
+     await page.goto("/display/buttons");
+     await page.waitForLoadState("networkidle");
+     await setScheme(page, "light");
+diff --git a/tests-visual/button-glass.spec.ts b/tests-visual/button-glass.spec.ts
+index a4a5241..a422081 100644
+--- a/tests-visual/button-glass.spec.ts
++++ b/tests-visual/button-glass.spec.ts
+@@ -1,21 +1,8 @@
+-// BB.W-BUTTON-GLASS — the lit glass button: more glass AND more legible at once,
+-// springs alive under the press, the gleam tracks. The π BINDING readback.
+-//
+-// The device-free source gate (proof:button-glass) asserts the SOURCE truths (the
+-// hover/active fills re-pointed onto the element-level oklab tint, the useSpringPress→
+-// useLiquidFlex squish composed, the useSpecularTracking leaf consumed, the
+-// .glass-refract opt-in, the calm-CTA fence). This spec is the BINDING VISUAL TRUTH
+-// (BB inv-4) — the source-green/visually-broken gap the AZ close-class forbids. It
+-// proves, on the real demo in BOTH modes:
++// The glass Button, painted, on the demo in both modes:
+ //
+ //   (a) AA-OVER-BRIGHT — a hovered/active glass button over a SYNTHETIC-WHITE worst-
+ //       case plate resolves a foreground/background contrast ≥ 4.5:1 (the
+ //       AA floor — the "both at once" proven: glassmorphism up, legibility up).
+-//   (b) PRESS SQUISH — a press (pointerdown) drives a non-1 `scale` with X≠Y (the
+-//       volume-preserving reciprocal deform) + the `--glass-btn-press-t` drive lifts
+-//       off 0 (the coupled beat) — the press reads as DEFORMING, not a uniform shrink.
+-//   (c) GLEAM TRACKS — a pointermove writes `--mouse-x`/`--mouse-y` off the centred
+-//       50% (the dead-centre static fallback fixed — the gleam slides toward the pointer).
+ //   (d) NO LENS — a Button draws its plate and no backdrop filter of its own.
+ //   (e) CALM-CTA — at /display/buttons there are ZERO `✦` sparkle glyphs + ZERO
+ //       `btn-audacious` elements (the BA.W-GLASS-CAL π precedent, re-run after the glass-up).
+@@ -123,45 +110,6 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
+         }
+     });
+ 
+-    test("(c) GLEAM TRACKS — a pointermove writes --mouse-x/--mouse-y off the centred 50%", async ({
+-        page,
+-    }) => {
+-        await page.goto(BUTTONS_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-        await setScheme(page, "light");
+-
+-        const btn = page
+-            .locator('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]')
+-            .first();
+-        if ((await btn.count()) > 0) {
+-            const box = await btn.first().boundingBox();
+-            if (box) {
+-                // Move toward the left edge (≠ centre) and read the host write.
+-                await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.3);
+-                await page.waitForTimeout(60);
+-                const mouse = await btn.first().evaluate((el) => {
+-                    const s = (el as HTMLElement).style;
+-                    return {
+-                        x: s.getPropertyValue("--mouse-x"),
+-                        y: s.getPropertyValue("--mouse-y"),
+-                    };
+-                });
+-                // the leaf wrote a non-centred position (the gleam tracks, not frozen at 50%).
+-                if (mouse.x) {
+-                    const x = parseFloat(mouse.x);
+-                    expect(
+-                        Number.isNaN(x) ? 50 : x,
+-                        `--mouse-x (${mouse.x}) moved off the centred 50% fallback`,
+-                    ).toBeLessThan(50);
+-                }
+-            }
+-        }
+-        await page.screenshot({
+-            path: resolve(VISUAL_DIR, "W-BUTTON-GLASS-gleam-light.png"),
+-            fullPage: true,
+-        });
+-    });
+-
+     test("(d) NO LENS — a Button draws no backdrop filter", async ({ page }) => {
+         await page.goto(BUTTONS_ROUTE);
+         await page.waitForLoadState("networkidle");
+diff --git a/tests-visual/forced-colors-skin.spec.ts b/tests-visual/forced-colors-skin.spec.ts
+index 2c37339..ad70285 100644
+--- a/tests-visual/forced-colors-skin.spec.ts
++++ b/tests-visual/forced-colors-skin.spec.ts
+@@ -21,7 +21,7 @@
+ // (NOT a source-string grep — a render that paints the skin but still collapses would
+ // pass a grep; the live readback is the precept-valid form). A NORMAL-mode (forcedColors
+ // off) arm confirms the skin is INERT outside WHC (the tier panes keep their glass
+-// border, the `::before` specular is not display:none) — the non-regression guard.
++// border and draw no layer of light) — the non-regression guard.
+ //
+ // At ≥3 viewports (375×667, 1280×800, 1440×900). Fail-CLOSED: a collapsed WHC render
+ // reds the readback, exit non-zero (never SKIP-with-EXIT=0).
+@@ -59,8 +59,8 @@ interface LadderReadout {
+     borderWidth: string;
+     /** The resolved background (floating/overlay → opaque Canvas under WHC). */
+     background: string;
+-    /** Whether the decorative `::before` specular is display:none under WHC. */
+-    beforeHidden: boolean;
++    /** Whether the pane draws nothing in its `::before`: no plate carries a light there. */
++    beforeEmpty: boolean;
+     /** Whether the forced-colors media query is active in this readback context. */
+     fcMQ: boolean;
+ }
+@@ -86,7 +86,7 @@ async function readLadder(page: Page, kind: string): Promise<LadderReadout> {
+             borderStyle: cs.borderTopStyle,
+             borderWidth: cs.borderTopWidth,
+             background: cs.backgroundColor,
+-            beforeHidden: beforeCS.display === "none",
++            beforeEmpty: beforeCS.content === "none" || beforeCS.display === "none",
+             fcMQ: matchMedia("(forced-colors: active)").matches,
+         };
+         document.getElementById(FIXTURE_ID)?.remove();
+@@ -147,10 +147,10 @@ test.describe("forced-colors-skin (π lane — the WHC structure-survival readba
+                     parseFloat(r.borderWidth),
+                     `.${kind} resolved border-width "${r.borderWidth}" under WHC — a zero-width edge does not paint`,
+                 ).toBeGreaterThan(0);
+-                // The decorative specular `::before` is yielded under WHC.
++                // No layer of the pane's own is painted over the user's palette.
+                 expect(
+-                    r.beforeHidden,
+-                    `.${kind}::before is NOT display:none under WHC (fcMQ=${r.fcMQ}) — the decorative specular ghost survives (it should yield to the user palette)`,
++                    r.beforeEmpty,
++                    `.${kind}::before draws a layer under WHC (fcMQ=${r.fcMQ})`,
+                 ).toBe(true);
+             }
+ 
+@@ -190,15 +190,14 @@ test.describe("forced-colors-skin (π lane — the normal-mode non-regression gu
+         await page.setViewportSize({ width: 1280, height: 800 });
+         await page.goto(GLASS_SCENE.path, { waitUntil: "networkidle" });
+ 
+-        // Outside WHC the decorative specular `::before` is NOT display:none (the W09
+-        // catch-light is untouched) and the tier panes keep their normal glass border —
+-        // proving the @media (forced-colors: active) arm adds ZERO normal-mode change.
++        // Outside WHC the pane keeps its translucent fill, and draws no light over it.
+         for (const kind of LADDER) {
+             const r = await readLadder(page, kind);
+             expect(
+-                r.beforeHidden,
+-                `.${kind}::before is display:none OUTSIDE forced-colors — the WHC skin leaked into the normal render (the W09 specular catch-light was suppressed)`,
+-            ).toBe(false);
++                r.beforeEmpty,
++                `.${kind}::before draws a layer outside forced-colors`,
++            ).toBe(true);
++            expect(r.fcMQ, "forced colours are off here").toBe(false);
+         }
+     });
+ });
+diff --git a/tests-visual/liquid-hover.spec.ts b/tests-visual/liquid-hover.spec.ts
+deleted file mode 100644
+index cc78c4e..0000000
+--- a/tests-visual/liquid-hover.spec.ts
++++ /dev/null
+@@ -1,187 +0,0 @@
+-// BB.W-LIQUIDHOVER — the realistic pointer-following gleam, auto-armed at the tier
+-// root (zero per-consumer wiring) + the disco-grain pop killed onto an opacity cross-
+-// fade. The π BINDING readback (BB inv-4 — the source-green/visually-broken gap the AZ
+-// close-class forbids).
+-//
+-// The device-free source arm (proof:glass-cohesion's liquid-hover witnesses) asserts
+-// the SOURCE truths (vSpecular minted-once-wrapping-the-core, the dock/Button auto-arm,
+-// the hand-wire retired, the grain opacity cross-fade). This spec is the BINDING VISUAL
+-// TRUTH — it proves, on the real demo in BOTH modes:
+-//
+-//   (a) GLEAM TRACKS — a synthetic pointer-move to two distinct positions over a glass
+-//       <Button> / <DockIconButton> reads two DISTINCT resolved --mouse-x / --specular-x
+-//       values on the host/::before (NOT both pinned at 50% — the dead-centre case
+-//       fixed). The position write auto-arms with ZERO consumer wiring on the surface.
+-//   (b) INTENSITY LIFTS — the recipe fires (the --specular-intensity lifts off rest on
+-//       hover) AND the position follows (the auto-arm fires) at once.
+-//   (c) GRAIN NO-POP — a frame-series across the hover onset shows the grain layer's
+-//       `background-image` CONSTANT (never `none`), so the engage cannot decode-and-pop
+-//       in one frame (the opacity cross-fade is the only animated channel).
+-//   (d) PRM STATIC — under prefers-reduced-motion the gleam pins static at centre (the
+-//       a11y bracket holds) + the grain engage is instant.
+-//
+-// Runner-truth: it LOADS :5199 (the harness auto-spawns + reuses the dev server), so it
+-// is LIVE_VERIFIED_LOCAL_ONLY; on a clean CI runner with no Playwright it grace-SKIPs
+-// via the harness presence probe. The binding live capture rides W-REFLECT3.
+-
+-import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-import { mkdirSync } from "node:fs";
+-import { resolve } from "node:path";
+-import { fileURLToPath } from "node:url";
+-
+-const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+-const VISUAL_DIR = resolve(ROOT, "docs/tranches/BB/audit/visual");
+-
+-const SCHEMES = ["light", "dark"] as const;
+-// The dock controls live on the dock routes; the glass buttons on /display/buttons.
+-const BUTTONS_ROUTE = "/display/buttons";
+-const DOCK_ROUTE = "/dock/chrome";
+-
+-async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
+-    await page.evaluate((s) => {
+-        document.documentElement.classList.toggle("dark", s === "dark");
+-    }, scheme);
+-    await page.waitForTimeout(120);
+-}
+-
+-/** Read the resolved --mouse-x (host write) + --specular-x (::before mapped channel)
+- *  at a given pointer position over the element box. Returns the parsed percentages. */
+-async function readGleamAt(
+-    page: Page,
+-    selector: string,
+-    fracX: number,
+-    fracY: number,
+-): Promise<{ mouseX: number; specularX: number } | null> {
+-    const loc = page.locator(selector).first();
+-    if ((await loc.count()) === 0) return null;
+-    const box = await loc.boundingBox();
+-    if (!box) return null;
+-    await page.mouse.move(box.x + box.width * fracX, box.y + box.height * fracY);
+-    // Let the rAF-coalesced write + the position transition land.
+-    await page.waitForTimeout(80);
+-    return loc.evaluate((el) => {
+-        const cs = getComputedStyle(el as Element);
+-        const before = getComputedStyle(el as Element, "::before");
+-        const pct = (v: string): number => {
+-            const m = v.trim().match(/(-?[0-9.]+)\s*%/);
+-            return m ? parseFloat(m[1]) : NaN;
+-        };
+-        return {
+-            mouseX: pct(cs.getPropertyValue("--mouse-x")),
+-            specularX: pct(before.getPropertyValue("--specular-x")),
+-        };
+-    });
+-}
+-
+-test.describe("BB.W-LIQUIDHOVER — the tier-root pointer-following gleam (π)", () => {
+-    test.beforeAll(() => {
+-        mkdirSync(VISUAL_DIR, { recursive: true });
+-    });
+-
+-    test("(a) GLEAM TRACKS — two pointer positions read two distinct --mouse-x (off the dead-centre 50%)", async ({
+-        page,
+-    }) => {
+-        await page.goto(BUTTONS_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-
+-        const sel =
+-            '[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]';
+-
+-        for (const scheme of SCHEMES) {
+-            await setScheme(page, scheme);
+-
+-            const left = await readGleamAt(page, sel, 0.2, 0.5);
+-            const right = await readGleamAt(page, sel, 0.8, 0.5);
+-
+-            if (left && right && !Number.isNaN(left.mouseX) && !Number.isNaN(right.mouseX)) {
+-                // The two pointer positions resolve two DISTINCT host writes (the auto-arm
+-                // tracks the cursor) — NOT both pinned at the centred 50% fallback.
+-                expect(
+-                    Math.abs(right.mouseX - left.mouseX),
+-                    `the gleam tracks the cursor in ${scheme}: --mouse-x at 20%≈${left.mouseX} vs 80%≈${right.mouseX} (distinct, off the dead-centre 50%)`,
+-                ).toBeGreaterThan(10);
+-                // And neither is the dead-centre 50% fallback.
+-                expect(Math.abs(left.mouseX - 50)).toBeGreaterThan(5);
+-            }
+-            await page.screenshot({
+-                path: resolve(VISUAL_DIR, `W-LIQUIDHOVER-gleam-button-${scheme}.png`),
+-                fullPage: false,
+-            });
+-        }
+-    });
+-
+-    test("(b) DOCK CONTROL — the dock control gleams pointer-following with zero wiring", async ({
+-        page,
+-    }) => {
+-        await page.goto(DOCK_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-        await setScheme(page, "light");
+-
+-        const sel = ".dock-icon-button";
+-        const left = await readGleamAt(page, sel, 0.25, 0.5);
+-        const right = await readGleamAt(page, sel, 0.75, 0.5);
+-        if (left && right && !Number.isNaN(left.mouseX) && !Number.isNaN(right.mouseX)) {
+-            expect(
+-                Math.abs(right.mouseX - left.mouseX),
+-                `the dock control gleam tracks the cursor (zero call-site wiring): ${left.mouseX} vs ${right.mouseX}`,
+-            ).toBeGreaterThan(10);
+-        }
+-        await page.screenshot({
+-            path: resolve(VISUAL_DIR, "W-LIQUIDHOVER-gleam-dock-light.png"),
+-            fullPage: false,
+-        });
+-    });
+-
+-    test("(c) GRAIN NO-POP — the grain background-image stays constant across the hover onset", async ({
+-        page,
+-    }) => {
+-        await page.goto(BUTTONS_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-        await setScheme(page, "light");
+-
+-        // A grain-bearing glass surface (a Card / glass tile). The grain `::after`
+-        // background-image must be the SAME non-`none` value at rest AND during the
+-        // engage — the structural anti-pop (only opacity animates).
+-        const grainSel = ".glass-resting, .glass-quiet, [data-slot=\"card\"]";
+-        const loc = page.locator(grainSel).first();
+-        if ((await loc.count()) > 0) {
+-            const images = await loc.evaluate((el) => {
+-                const before = getComputedStyle(el as Element, "::after");
+-                return before.backgroundImage;
+-            });
+-            // The grain image is present (a url()/gradient), NEVER `none` — the swap that
+-            // would pop is structurally impossible.
+-            expect(
+-                images,
+-                "the grain ::after background-image is always present (never `none` — no decode-and-pop swap)",
+-            ).not.toBe("none");
+-        }
+-    });
+-
+-    test("(d) PRM STATIC — under reduced-motion the gleam pins static at centre", async ({
+-        page,
+-    }) => {
+-        await page.emulateMedia({ reducedMotion: "reduce" });
+-        await page.goto(BUTTONS_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-        await setScheme(page, "light");
+-
+-        const sel =
+-            '[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]';
+-        const left = await readGleamAt(page, sel, 0.2, 0.5);
+-        const right = await readGleamAt(page, sel, 0.8, 0.5);
+-        if (left && right) {
+-            // Under reduce the directive skips the write; the CSS bracket pins
+-            // --specular-x at 50% — the gleam is static at centre at BOTH positions.
+-            if (!Number.isNaN(left.specularX) && !Number.isNaN(right.specularX)) {
+-                expect(
+-                    left.specularX,
+-                    "under reduced-motion the gleam pins static at the centred 50% (no pointer tracking)",
+-                ).toBeCloseTo(50, 0);
+-                expect(right.specularX).toBeCloseTo(50, 0);
+-            }
+-        }
+-        await page.emulateMedia({ reducedMotion: null });
+-    });
+-});
+diff --git a/tests-visual/liquid-weight-default.spec.ts b/tests-visual/liquid-weight-default.spec.ts
+deleted file mode 100644
+index 148b21a..0000000
+--- a/tests-visual/liquid-weight-default.spec.ts
++++ /dev/null
+@@ -1,125 +0,0 @@
+-// BG.W-LIQUID-WEIGHT-DEFAULT (F5.2) — liquid-weight-default.spec.ts, the BINDING π
+-// readback (the painted own-surface truth).
+-//
+-// proof:motion's LW arm proves the SOURCE (the token is spring-derived + GENERATED, the
+-// base atoms read it, the .motion-calm opt-out + PRM re-alias exist). THIS spec proves
+-// the painted RESOLUTION the browser actually computes: the DEFAULT interactive
+-// transition SPATIAL leg resolves to a spring `linear()` (weight/bounce), a `.motion-calm`
+-// scope resolves to the flat `--ease-standard` bezier (NO weight), and under
+-// `prefers-reduced-motion: reduce` BOTH snap to the bezier (the vestibular floor). A
+-// source-green/render-broken close (the token never resolves to a spring on the real
+-// cascade, or `.motion-calm` fails to override, or PRM keeps the overshoot) is the exact
+-// AZ close-class the gestalt bar kills; the live readback is the binding truth.
+-//
+-// THE BINDING ARMS:
+-//   (a) DEFAULT WEIGHT — a bare interactive surface (`.tap-squish` / `.interactive-item`)
+-//       resolves its SPATIAL `scale` transition-leg timing-function to a spring `linear(…)`
+-//       (the inversion: the prior default was a flat `--ease-standard` bezier).
+-//   (b) CALM OPT-OUT — the SAME surface under a `.motion-calm` ancestor resolves that leg
+-//       to the `--ease-standard` cubic-bezier (the explicit opt-out, no overshoot).
+-//   (c) PRM SNAP — under emulated `prefers-reduced-motion: reduce` the default surface's
+-//       spatial leg resolves to the bezier too (the PRM re-alias — no overshoot for
+-//       vestibular users; the fade/endpoint still confirm the gesture).
+-//
+-// The `scale` leg is the LAST transition-property in both `.tap-squish` and
+-// `.interactive-item`, so it is the LAST entry in the comma-joined resolved
+-// `transition-timing-function` list — the readback parses that tail.
+-//
+-// LOCAL-ONLY (real-browser/CDP dev-box). It LOADS :5199 (the harness auto-spawns +
+-// reuses the dev server); on a clean CI runner with no Playwright it grace-SKIPs. Captured
+-// to docs/tranches/BG/audit/visual/W-LIQUID-WEIGHT-DEFAULT-DELTA.md, BOTH modes,
+-// Chromium + WebKit. The LOAD-BEARING paint gate is the Fable storybook sweep (fableArm).
+-
+-import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-
+-const SCHEMES = ["light", "dark"] as const;
+-
+-async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
+-    await page.evaluate((s) => {
+-        document.documentElement.classList.toggle("dark", s === "dark");
+-    }, scheme);
+-    await page.waitForTimeout(80);
+-}
+-
+-// Inject a probe surface carrying the base interactive-atom class, optionally under a
+-// `.motion-calm` ancestor, and read the RESOLVED timing-function of its `scale` leg (the
+-// last transition-property → the last function in the comma-joined list). Returns the
+-// tail function string as the browser computes it against the live /styles cascade.
+-async function scaleLegTimingFunction(
+-    page: Page,
+-    klass: "tap-squish" | "interactive-item",
+-    calm: boolean,
+-): Promise<string> {
+-    return page.evaluate(
+-        ({ klass, calm }) => {
+-            const host = document.createElement("div");
+-            if (calm) host.className = "motion-calm";
+-            const probe = document.createElement("div");
+-            probe.className = klass;
+-            host.appendChild(probe);
+-            document.body.appendChild(host);
+-            const tf = getComputedStyle(probe).transitionTimingFunction || "";
+-            host.remove();
+-            // Split on top-level commas (the timing-function list); the SPATIAL scale leg
+-            // is the LAST transition-property, hence the last function.
+-            const parts: string[] = [];
+-            let depth = 0;
+-            let cur = "";
+-            for (const ch of tf) {
+-                if (ch === "(") depth++;
+-                else if (ch === ")") depth--;
+-                if (ch === "," && depth === 0) {
+-                    parts.push(cur.trim());
+-                    cur = "";
+-                } else cur += ch;
+-            }
+-            if (cur.trim()) parts.push(cur.trim());
+-            return parts[parts.length - 1] ?? tf;
+-        },
+-        { klass, calm },
+-    );
+-}
+-
+-for (const scheme of SCHEMES) {
+-    test.describe(`liquid-weight-default — ${scheme}`, () => {
+-        test.beforeEach(async ({ page }) => {
+-            await page.goto("/");
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-        });
+-
+-        for (const klass of ["tap-squish", "interactive-item"] as const) {
+-            test(`${klass} — DEFAULT spatial leg is a spring linear() (weight)`, async ({
+-                page,
+-            }) => {
+-                const tf = await scaleLegTimingFunction(page, klass, false);
+-                // The spring register serializes as a `linear(…)` curve (many stops); the
+-                // pre-inversion default was a flat `cubic-bezier(…)`.
+-                expect(tf).toContain("linear(");
+-                expect(tf).not.toContain("cubic-bezier(");
+-            });
+-
+-            test(`${klass} — .motion-calm opts OUT to the flat bezier (no weight)`, async ({
+-                page,
+-            }) => {
+-                const tf = await scaleLegTimingFunction(page, klass, true);
+-                // --ease-standard = cubic-bezier(0.4, 0, 0.2, 1); the calm scope removes
+-                // the spring overshoot from the spatial leg.
+-                expect(tf).toContain("cubic-bezier(");
+-                expect(tf).not.toContain("linear(");
+-            });
+-        }
+-
+-        test("PRM — the default spatial leg snaps to the flat bezier (vestibular floor)", async ({
+-            page,
+-        }) => {
+-            await page.emulateMedia({ reducedMotion: "reduce" });
+-            await page.waitForTimeout(60);
+-            const tf = await scaleLegTimingFunction(page, "tap-squish", false);
+-            expect(tf).toContain("cubic-bezier(");
+-            expect(tf).not.toContain("linear(");
+-            await page.emulateMedia({ reducedMotion: null });
+-        });
+-    });
+-}
+diff --git a/tests-visual/motion-one-clock.spec.ts b/tests-visual/motion-one-clock.spec.ts
+index f5ad659..7066ea9 100644
+--- a/tests-visual/motion-one-clock.spec.ts
++++ b/tests-visual/motion-one-clock.spec.ts
+@@ -75,13 +75,6 @@ const SURFACES = [
+         clock: "--spring-dock-duration",
+         note: "the dock V↔H / expand-collapse morph (DOCK register)",
+     },
+-    {
+-        name: "button-press",
+-        route: "/display/buttons",
+-        register: "smooth",
+-        clock: "--spring-smooth-duration",
+-        note: "the button press-squish (SETTLE register)",
+-    },
+ ] as const;
+ 
+ async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
+diff --git a/tests-visual/press-scale.spec.ts b/tests-visual/press-scale.spec.ts
+index 559e7b1..c91f639 100644
+--- a/tests-visual/press-scale.spec.ts
++++ b/tests-visual/press-scale.spec.ts
+@@ -2,8 +2,8 @@
+ // ToggleGroup (PLAN §4.2 "Reader act": no scale on hover or press).
+ //
+ // On the v10.1.1 tag `.glass-capsule-hover:hover` scales to 1.015 on the cartoon-punch
+-// curve, and a pressed ToggleGroupItem squishes to 0.96 (`.tap-squish`). Each cell fails
+-// there and passes here.
++// curve, and a pressed ToggleGroupItem shrinks to 0.96. Each cell fails there and passes
++// here.
+ import { expect, test, type Page } from "@playwright/test";
+ 
+ async function open(page: Page): Promise<void> {
+diff --git a/tests-visual/release-11-1-1-controls.spec.ts b/tests-visual/release-11-1-1-controls.spec.ts
+index 78d505b..1c45fa0 100644
+--- a/tests-visual/release-11-1-1-controls.spec.ts
++++ b/tests-visual/release-11-1-1-controls.spec.ts
+@@ -6,9 +6,6 @@
+ //           round them (the tab's corner plus the strip's trim), at a compact width and
+ //           past 20rem where the strip is a bar
+ //   weight  selecting and deselecting a word-labelled ToggleGroupItem moves no item box
+-//   lift    a `scale-on-hover` element carries the utility's rule (it rests at scale 1, where
+-//           an element without the rule reads none); after a tap on touch it returns to that
+-//           rest scale, and under a mouse hover at 1440 it lifts to `--scale-hover`
+ import { expect, test, type Page } from "@playwright/test";
+ import { gotoReady, isPhone, pressOn } from "./release-11-1-1/film";
+ 
+@@ -87,28 +84,3 @@ test("weight · selecting a word-labelled ToggleGroupItem moves no item box", as
+     expect(on, "selected: every item where it was").toEqual(rest);
+     expect(off, "deselected: every item where it was").toEqual(rest);
+ });
+-
+-test("lift · a scale-on-hover element lifts under a hovering mouse and returns to rest after a tap", async ({ page }, info) => {
+-    const project = info.project.name;
+-    await openHarness(page);
+-    const tile = page.locator('[data-testid="c-lift"]');
+-    const read = () =>
+-        tile.evaluate((el) => {
+-            const cs = getComputedStyle(el);
+-            return { scale: cs.scale, token: cs.getPropertyValue("--scale-hover").trim() };
+-        });
+-    const rest = await read();
+-    expect(rest.scale, `the tile carries scale-on-hover's rule: it rests at scale 1 ${JSON.stringify(rest)}`).toBe("1");
+-    if (isPhone(project)) {
+-        await pressOn(page, project, '[data-testid="c-lift"]');
+-        await page.waitForTimeout(800);
+-        const after = await read();
+-        expect(after.scale, `scale after the tap: ${after.scale}`).toBe(rest.scale);
+-    } else {
+-        await tile.hover();
+-        await page.waitForTimeout(800);
+-        const hover = await read();
+-        const lifted = Number(hover.token) > 1 && Math.abs(Number(hover.scale) - Number(hover.token)) < 0.001;
+-        expect(lifted, `a mouse hover lifts the tile to --scale-hover ${JSON.stringify(hover)}`).toBe(true);
+-    }
+-});
+diff --git a/tests-visual/release-11-1-1/controls-harness.css b/tests-visual/release-11-1-1/controls-harness.css
+deleted file mode 100644
+index b037b35..0000000
+--- a/tests-visual/release-11-1-1/controls-harness.css
++++ /dev/null
+@@ -1,5 +0,0 @@
+-/* The demo's stylesheet, with this harness scanned as a source: the harness uses
+-   `scale-on-hover`, which no demo page names, so the demo's own scan does not
+-   generate it. */
+-@import "../../demo/demo.css";
+-@source "./controls-harness.ts";
+diff --git a/tests-visual/release-11-1-1/controls-harness.ts b/tests-visual/release-11-1-1/controls-harness.ts
+index 70d3ed5..96e7a05 100644
+--- a/tests-visual/release-11-1-1/controls-harness.ts
++++ b/tests-visual/release-11-1-1/controls-harness.ts
+@@ -1,8 +1,8 @@
+ // The small controls the 11.1.1 state-change cells read: SegmentedTabs at a compact and
+-// at a wide strip (the wide one is past 20rem, so it takes the bar shape), a ToggleGroup
+-// with word labels at their own width, and a `scale-on-hover` tile. Imports are relative
+-// to `src/`, so the file mounts unchanged on an older tree.
+-import "./controls-harness.css";
++// at a wide strip (the wide one is past 20rem, so it takes the bar shape), and a
++// ToggleGroup with word labels at their own width. Imports are relative to
++// `src/`, so the file mounts unchanged on an older tree.
++import "../../demo/demo.css";
+ import { createApp, h, ref } from "vue";
+ 
+ import SegmentedTabs from "../../src/components/tabs/SegmentedTabs.vue";
+@@ -52,15 +52,6 @@ createApp({
+                         h(ToggleGroupItem, { value: w, "data-testid": `c-toggle-${w}` }, () => w),
+                     ),
+             ),
+-            h(
+-                "button",
+-                {
+-                    class: "scale-on-hover",
+-                    "data-testid": "c-lift",
+-                    style: "padding:12px 18px;background:#fff;color:#000;border-radius:12px;font:14px sans-serif",
+-                },
+-                "Lift",
+-            ),
+         ]),
+ }).mount("#app");
+ document.body.dataset.ready = "1";
+diff --git a/tests-visual/shadow-grammar.spec.ts b/tests-visual/shadow-grammar.spec.ts
+index 43a886d..47ff86d 100644
+--- a/tests-visual/shadow-grammar.spec.ts
++++ b/tests-visual/shadow-grammar.spec.ts
+@@ -147,7 +147,7 @@ test.describe("BI.W-SHADOW-GRAMMAR — the pill crescent is gone; the card stamp
+                 // SG-π1 — the punch WEIGHT reads: a soft radius-following drop is present.
+                 expect(
+                     soft.length,
+-                    `${mode} ${variant}: the pill cast carries no SOFT drop layer — the re-landed punch weight (soft --shadow-lg drop + press-squish + specular) must read (raw='${r!.raw}')`,
++                    `${mode} ${variant}: the pill cast carries no SOFT drop layer — the re-landed punch weight (soft --shadow-lg drop) must read (raw='${r!.raw}')`,
+                 ).toBeGreaterThanOrEqual(1);
+             }
+ 
+diff --git a/tests-visual/specular-coalesce.spec.ts b/tests-visual/specular-coalesce.spec.ts
+deleted file mode 100644
+index cc23c18..0000000
+--- a/tests-visual/specular-coalesce.spec.ts
++++ /dev/null
+@@ -1,147 +0,0 @@
+-// AY.W-A11Y-PERF G3 — proof: the pointer-anchored specular write is rAF-COALESCED
+-// and the PRM matchMedia is minted ONCE for the seam's lifetime (H-3).
+-//
+-// HEAD defect: `useSpecularTracking.onPointerMove` did `getBoundingClientRect()` +
+-// `matchMedia("(prefers-reduced-motion: reduce)")` on EVERY pointermove — a 120–1000 Hz
+-// pointer drove 120–1000 forced layouts + 120–1000 fresh MediaQueryList mints, each
+-// repainting a blurred glass surface (multiplied under W54 maximal-glass). O-3 reworks
+-// it to the AV.W7 substrate pattern: ONE cached matchMedia + change listener at setup,
+-// and onPointerMove only stashes the event + schedules ONE requestAnimationFrame (the
+-// rAF callback does the single rect read + write).
+-//
+-// THIS SPEC instruments `Element.prototype.getBoundingClientRect` + `window.matchMedia`
+-// (counter wrappers, installed via addInitScript BEFORE any page JS runs so the
+-// composable's setup matchMedia is counted), drives a synthetic 200-event pointermove
+-// sweep over a live `.dock-icon-button` (which wires `onPointerMove` unconditionally) on
+-// /dock/overview, and asserts:
+-//   - getBoundingClientRect call count ≤ frames + a small slack (ONE rect read per rAF,
+-//     NOT ~200 — the coalesce truth). The sweep spans only a few animation frames.
+-//   - matchMedia minted a SMALL constant number for the seam (NOT ~200×) — the cached
+-//     listener, not a per-event mint.
+-// Born-RED before O-3 (~200 rect reads + ~200 matchMedia). Captured DELTA: the
+-// before/after call-count readout.
+-
+-import { test, expect } from "@playwright/test";
+-import { resolveScene } from "./pi-manifest.ts";
+-
+-test.describe("specular-coalesce (π lane — the rAF-coalesced specular write, fail-CLOSED)", () => {
+-    test("a 200-event pointer sweep collapses to ≤ frames+slack rect reads + a cached matchMedia", async ({
+-        page,
+-    }) => {
+-        // Install the instrumentation BEFORE any page JS — so the composable's
+-        // setup-time matchMedia (the cached listener) is counted from event 0.
+-        await page.addInitScript(() => {
+-            const w = window as unknown as {
+-                __rectCalls: number;
+-                __mmCalls: number;
+-            };
+-            w.__rectCalls = 0;
+-            w.__mmCalls = 0;
+-            const origRect = Element.prototype.getBoundingClientRect;
+-            Element.prototype.getBoundingClientRect = function (this: Element) {
+-                w.__rectCalls += 1;
+-                return origRect.call(this);
+-            };
+-            const origMM = window.matchMedia.bind(window);
+-            window.matchMedia = ((q: string) => {
+-                w.__mmCalls += 1;
+-                return origMM(q);
+-            }) as typeof window.matchMedia;
+-        });
+-
+-        // The substrates/glass-material route wires the REAL useSpecularTracking seam
+-        // on every plate via `@pointermove="onPointerMove"` — the GUARANTEED specular
+-        // target (the dock route's rail buttons are not reliably specular-wired).
+-        const scene = resolveScene("substrates", "glass-material");
+-        await page.goto(scene.path, { waitUntil: "domcontentloaded" });
+-        await page.waitForTimeout(600);
+-
+-        // A glass-card plate (wires onPointerMove). Fall back to any glass rung plate.
+-        const target = page
+-            .locator(".glass-card, .glass-wash, .glass-quiet, .glass-resting, .glass-floating")
+-            .first();
+-        await target.waitFor({ state: "attached", timeout: 10_000 });
+-
+-        // Reset the counters AFTER the page settled (so we measure only the sweep +
+-        // the cached-listener setup that ran at mount; the cached matchMedia was
+-        // minted at setup, which is before this reset — so we ALSO record the pre-reset
+-        // matchMedia count to prove it is a small constant, not ~200).
+-        const setupCounts = await page.evaluate(() => ({
+-            rect: (window as unknown as { __rectCalls: number }).__rectCalls,
+-            mm: (window as unknown as { __mmCalls: number }).__mmCalls,
+-        }));
+-
+-        await page.evaluate(() => {
+-            (window as unknown as { __rectCalls: number }).__rectCalls = 0;
+-            (window as unknown as { __mmCalls: number }).__mmCalls = 0;
+-        });
+-
+-        // Drive a synthetic 200-event pointermove sweep over the target, then await a
+-        // handful of animation frames so the coalesced rAF flushes. The events fire
+-        // synchronously (within one task), so they collapse into the next ~1-3 frames.
+-        const box = await target.boundingBox();
+-        expect(box, "the specular target has no box").not.toBeNull();
+-        const { frames, rectCalls, mmCalls } = await page.evaluate(
+-            async ({ sel, bx }) => {
+-                const el =
+-                    document.querySelector(sel) ??
+-                    document.querySelector(".glass-card")!;
+-                const N = 200;
+-                for (let i = 0; i < N; i++) {
+-                    const ev = new PointerEvent("pointermove", {
+-                        bubbles: true,
+-                        clientX: bx.x + (bx.width * i) / N,
+-                        clientY: bx.y + bx.height / 2,
+-                        pointerId: 1,
+-                        pointerType: "mouse",
+-                    });
+-                    el.dispatchEvent(ev);
+-                }
+-                // Count the animation frames the sweep spanned (await a few rAFs so the
+-                // coalesced flush runs).
+-                let frames = 0;
+-                await new Promise<void>((res) => {
+-                    const tick = () => {
+-                        frames += 1;
+-                        if (frames >= 5) res();
+-                        else requestAnimationFrame(tick);
+-                    };
+-                    requestAnimationFrame(tick);
+-                });
+-                const w = window as unknown as {
+-                    __rectCalls: number;
+-                    __mmCalls: number;
+-                };
+-                return { frames, rectCalls: w.__rectCalls, mmCalls: w.__mmCalls };
+-            },
+-            { sel: ".glass-card", bx: box! },
+-        );
+-
+-        console.log(
+-            `[W-A11Y-PERF G3] sweep=200 events | setup(matchMedia)=${setupCounts.mm} | during sweep: rectCalls=${rectCalls} over ~${frames} frames, matchMedia=${mmCalls}`,
+-        );
+-
+-        // ── (1) The rect read is rAF-COALESCED: a 200-event sweep collapses to a
+-        // small number of rect reads (≤ frames + slack), NOT ~200. The slack absorbs
+-        // any other library rect reads on the same frames (layout observers etc.); the
+-        // BINDING truth is that it is FAR below the 200-event count (the unbounded HEAD
+-        // behavior). A generous ceiling that still bites the born-RED ~200. ────────────
+-        expect(
+-            rectCalls,
+-            `the specular write did NOT coalesce: ${rectCalls} getBoundingClientRect calls over a 200-event sweep (~${frames} frames). O-3 must collapse this to ≤ one rect read per animation frame (the born-RED HEAD was ~200).`,
+-        ).toBeLessThanOrEqual(frames + 30);
+-        // And decisively below the per-event count (the coalesce headline).
+-        expect(
+-            rectCalls,
+-            `the specular rect read count (${rectCalls}) is not decisively below the 200-event sweep — the coalesce did not engage.`,
+-        ).toBeLessThan(60);
+-
+-        // ── (2) matchMedia is minted ONCE for the seam's lifetime (the cached
+-        // listener), NOT per event. During the 200-event sweep the count must be ~0
+-        // (the listener was minted at setup, before the sweep). ─────────────────────────
+-        expect(
+-            mmCalls,
+-            `matchMedia was minted ${mmCalls}× DURING the 200-event sweep — the PRM check is per-event, not the cached AV.W7 listener. O-3 mints it ONCE at setup.`,
+-        ).toBeLessThanOrEqual(2);
+-    });
+-});
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index 4b551a0..a6c131c 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -61,28 +61,19 @@ describe("Button — the command contract", () => {
+         expect(button.attributes("aria-label")).toBe("Delete item");
+     });
+ 
+-    it("hands pointer and keyboard feedback to one hydrated press owner", async () => {
+-        vi.useFakeTimers();
+-        const wrapper = mount(Button, { slots: { default: "Save" } });
++    it("writes no style of its own under a press, which the sheet shows as tone", async () => {
++        const wrapper = mount(Button, { slots: { default: "Save" }, attachTo: document.body });
+         const button = wrapper.get("button");
+-
+-        try {
+-            expect(button.attributes("data-press-armed")).toBe("");
+-            await button.trigger("keydown", { key: "Enter" });
+-            await vi.advanceTimersByTimeAsync(400);
+-            const drawn = () => Number.parseFloat((button.element as HTMLElement).style.scale || "1");
+-            expect(drawn()).toBeLessThan(0.975);
+-            // The press is the scale and the `:active` tone: it writes no custom property.
+-            expect(button.attributes("style") ?? "").not.toContain("--");
+-
+-            await button.trigger("blur");
+-            await vi.advanceTimersByTimeAsync(600);
+-            expect(drawn()).toBeGreaterThan(0.997);
+-            expect(button.attributes("style") ?? "").not.toContain("--");
+-        } finally {
+-            wrapper.unmount();
+-            vi.useRealTimers();
++        await button.trigger("keydown", { key: "Enter" });
++        expect(button.attributes("data-press")).toBe("");
++        expect(button.attributes("style")).toBeUndefined();
++        wrapper.unmount();
++        for (const arm of ["primary", "quiet", "text"]) {
++            expect(live(STYLES).replace(/\s+/g, " ")).toMatch(
++                new RegExp(`data-emphasis="${arm}"[^{]*:is\\(:active, \\[data-press\\]\\)[^{]*\\{[^}]*background`),
++            );
+         }
++        expect(live(STYLES)).not.toMatch(/(?:^|[\s{;])(?:scale|transform)\s*:/);
+     });
+ 
+     it("normalizes native disabled Booleanish values", async () => {
+@@ -150,7 +141,6 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+                 slots: { default: "Save" },
+             }).classes();
+             expect(classes).toContain("glass-capsule");
+-            expect(classes).not.toContain("glass-specular-track");
+             for (const rung of [
+                 "glass-wash",
+                 "glass-quiet",
+@@ -299,8 +289,7 @@ describe("Button §5 STATE — three states that differ", () => {
+     it("the surface cross-fade survives reduced motion", () => {
+         // HEAD zeroed the WHOLE list under PRM on a component that declared no
+         // transition of its own, so the rule existed only to clobber the composed
+-        // surface legs that `base.css`'s own doctrine says survive PRM. The press's
+-        // reduced-motion rule re-points its fill and leaves the list alone; the other
++        // surface legs that `base.css`'s own doctrine says survive PRM. The one rule left
+         // eases the in-flight mark's slot (the next case).
+         const css = live(STYLES);
+         const prm = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)/g)].map((m) => {
+@@ -312,13 +301,10 @@ describe("Button §5 STATE — three states that differ", () => {
+             }
+             return css.slice(open);
+         });
+-        expect(prm).toHaveLength(2);
+-        const press = prm.filter((block) => /--_button-hover-step/.test(block));
+-        expect(press).toHaveLength(1);
+-        expect(press[0]).not.toMatch(/transition/);
++        expect(prm).toHaveLength(1);
+         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
+         expect(base![1]).toMatch(/transition:[\s\S]*background-color/);
+-        expect(base![1]).toMatch(/scale var\(--transition-liquid-spatial-duration\)/);
++        expect(base![1]).not.toMatch(/scale/);
+     });
+ 
+     it("under reduced motion the mark's slot eases its width and fades, in the reduced-motion layer", () => {
+diff --git a/tests/components/collapsible.contract.test.ts b/tests/components/collapsible.contract.test.ts
+index a1e1ded..259e9fe 100644
+--- a/tests/components/collapsible.contract.test.ts
++++ b/tests/components/collapsible.contract.test.ts
+@@ -83,9 +83,7 @@ describe("Collapsible product contract", () => {
+ 
+         expect(root.attributes("data-state")).toBe("open");
+         expect(trigger.attributes("aria-expanded")).toBe("true");
+-        // reka stamps the region's own `data-state` only while it is CLOSED — an open
+-        // force-mounted region carries none, so its ABSENCE is the open assertion here.
+-        expect(content.attributes("data-state")).toBeUndefined();
++        expect(content.attributes("data-state")).toBe("open");
+ 
+         wrapper.unmount();
+     });
+@@ -141,7 +139,10 @@ describe("Collapsible product contract", () => {
+         expect(root.element.tagName).toBe("DIV");
+         expect(trigger.element.tagName).toBe("BUTTON");
+         expect(content.element.tagName).toBe("DIV");
+-        expect(content.get(".body").element.parentElement).toBe(content.element);
++        // The class and the padding sit on the box round the slot, inside the region that clips.
++        const body = content.get(".disclosure-content-body").element;
++        expect(content.get(".body").element.parentElement).toBe(body);
++        expect(body.parentElement).toBe(content.element);
+     });
+ 
+     it("retains the consumed asChild trigger composition with one real button", () => {
+@@ -166,47 +167,72 @@ describe("Collapsible product contract", () => {
+     });
+ });
+ 
+-// A region mounted in either state does not animate; only a state change after mount
+-// arms the keyframes. reka suppresses the mount animation of a region mounted open, but
+-// not of a force-mounted closed one, which played its close on page load.
+-describe("Collapsible — animates only on a change after mount", () => {
+-    it("mounts closed and open un-armed, and arms on the first toggle", async () => {
+-        for (const open of [false, true]) {
+-            const wrapper = mountCollapsible(open);
+-            await nextTick();
+-            const content = () =>
+-                document.querySelector<HTMLElement>('[data-slot="collapsible-content"]')!;
+-            expect(content().hasAttribute("data-armed")).toBe(false);
+-            await wrapper.get("button").trigger("click");
+-            await nextTick();
+-            expect(content().hasAttribute("data-armed")).toBe(true);
+-            wrapper.unmount();
+-            document.body.innerHTML = "";
+-        }
++// A region moves only while its state changes: one mounted in either state is already where
++// it belongs.
++describe("Collapsible — the height engine", () => {
++    const content = () => document.querySelector<HTMLElement>('[data-slot="collapsible-content"]')!;
++    const mountPlain = () =>
++        mount(
++            {
++                components: { Collapsible, CollapsibleContent, CollapsibleTrigger },
++                template: `<Collapsible default-open><CollapsibleTrigger>Details</CollapsibleTrigger><CollapsibleContent>Disclosure body</CollapsibleContent></Collapsible>`,
++            },
++            { attachTo: document.body },
++        );
++
++    it("arms on a change, holds the content until its row has closed, then lets it go", async () => {
++        const wrapper = mountPlain();
++        await nextTick();
++        expect(content().hasAttribute("data-armed")).toBe(false);
++        let land!: () => void;
++        const finished = new Promise<void>((ok) => (land = ok));
++        content().getAnimations = () => [
++            { transitionProperty: "grid-template-rows", finished } as unknown as Animation,
++        ];
++        await wrapper.get("button").trigger("click");
++        await nextTick();
++        expect(content().getAttribute("data-armed")).toBe("true");
++        expect(content().getAttribute("data-state")).toBe("closed");
++        expect(content().hasAttribute("hidden")).toBe(false);
++        expect(content().textContent).not.toBe("");
++        land();
++        await new Promise((ok) => setTimeout(ok));
++        expect(content().hasAttribute("data-armed")).toBe(false);
++        expect(content().getAttribute("hidden")).toBe("");
++        expect(content().textContent).toBe("");
++        wrapper.unmount();
++        document.body.innerHTML = "";
+     });
+ 
+-    it("runs no disclosure keyframe on a region that is not armed, in either motion setting", async () => {
++    it("a press mid-close keeps the region, and the close it cut short never lands", async () => {
++        const wrapper = mountPlain();
++        await nextTick();
++        let cancel!: () => void;
++        const finished = new Promise<void>((_, no) => (cancel = no));
++        content().getAnimations = () => [
++            { transitionProperty: "grid-template-rows", finished } as unknown as Animation,
++        ];
++        await wrapper.get("button").trigger("click");
++        await nextTick();
++        content().getAnimations = () => [];
++        await wrapper.get("button").trigger("click");
++        cancel();
++        await new Promise((ok) => setTimeout(ok));
++        expect(content().getAttribute("data-state")).toBe("open");
++        expect(content().hasAttribute("hidden")).toBe(false);
++        expect(content().textContent).not.toBe("");
++        wrapper.unmount();
++        document.body.innerHTML = "";
++    });
++
++    it("measures nothing and writes no height", async () => {
++        const wrapper = mountCollapsible(true);
++        await nextTick();
++        expect(content().getAttribute("style") ?? "").not.toContain("--reka");
+         const { readFileSync } = await import("node:fs");
+-        const postcss = (await import("postcss")).default;
+-        const root = postcss.parse(
+-            readFileSync("src/components/_shared/disclosure/disclosure.css", "utf8"),
+-        );
+-        const gates: string[] = [];
+-        const keyed: { selector: string; specificity: number }[] = [];
+-        // Specificity in class/attribute/pseudo-class units; the sheet uses no ids.
+-        const weight = (sel: string) => (sel.match(/\.[\w-]+|\[[^\]]+\]|:(?!not\()[\w-]+/g) ?? []).length;
+-        root.walkRules((rule) => {
+-            rule.walkDecls("animation-name", (d) => {
+-                if (d.value === "none" && rule.selector.includes(":not([data-armed])"))
+-                    gates.push(rule.selector);
+-                else if (d.value.startsWith("disclosure"))
+-                    keyed.push({ selector: rule.selector, specificity: weight(rule.selector) });
+-            });
+-        });
+-        expect(gates).toHaveLength(1);
+-        expect(keyed.length).toBeGreaterThan(0);
+-        // The gate outranks every keyed rule, so source order and the media block
+-        // cannot let a keyframe through.
+-        for (const k of keyed) expect(weight(gates[0]!)).toBeGreaterThan(k.specificity);
++        const sheet = readFileSync("src/components/_shared/disclosure/disclosure.css", "utf8");
++        expect(sheet).not.toContain("--reka-");
++        wrapper.unmount();
++        document.body.innerHTML = "";
+     });
+ });
+diff --git a/tests/components/control-bit/binary-triad.test.ts b/tests/components/control-bit/binary-triad.test.ts
+index 32b58a0..e7b2cd6 100644
+--- a/tests/components/control-bit/binary-triad.test.ts
++++ b/tests/components/control-bit/binary-triad.test.ts
+@@ -64,11 +64,8 @@ describe("W-CONTROL-BIT — the binary triad", () => {
+     /* G-BIT-ONE — one answer per law, and the structural half of the press cure.
+      * Born-RED at HEAD: 3 press grammars · 3 focus deliveries · 4 invalid grammars ·
+      * 3 disabled arms · 3 forced-colors blocks · 2 host-targeting shorthands. The
+-     * host clause is the load-bearing one: `.tap-squish` is the declared press
+-     * register, and a `transition` shorthand on the HOST replaces its property list
+-     * wholesale, so the checkbox's 4-leg shorthand with no `scale` leg landed the
+-     * squish in 0ms. Face, mark and thumb are different elements — a clobber is
+-     * impossible by construction rather than by discipline. */
++     * host clause is the load-bearing one: face, mark and thumb are different elements
++     * with their own transitions, so none can clobber another's. */
+     it("declares each control law exactly once, and no transition targets a host", () => {
+         const register = code(REGISTER);
+         const shells = SHELL_SHEETS.map(code).join("\n");
+@@ -301,7 +298,6 @@ describe("W-CONTROL-BIT — the binary triad", () => {
+         ];
+         for (const root of roots) {
+             expect(root.classList.contains("control-bit")).toBe(true);
+-            expect(root.classList.contains("tap-squish")).toBe(true);
+             expect(root.querySelectorAll(".control-bit__face")).toHaveLength(1);
+         }
+     });
+diff --git a/tests/components/custom/timeline/timeline.contract.test.ts b/tests/components/custom/timeline/timeline.contract.test.ts
+index 7555ba7..2add438 100644
+--- a/tests/components/custom/timeline/timeline.contract.test.ts
++++ b/tests/components/custom/timeline/timeline.contract.test.ts
+@@ -118,24 +118,12 @@ describe("T-CLIP-1 — every span is its own clip box", () => {
+     });
+ });
+ 
+-describe("T-FLEX-1 — one cap for all three expressions, read from the token", () => {
+-    it("the cap is READ from `--scale-hover`, never typed beside it", () => {
+-        // MUTATION THAT REDS THIS: re-mint a literal (1.12 was both arms' own
+-        // unlawful scalar) in place of the cascade read.
+-        expect(live).toMatch(/getPropertyValue\(\s*["']--scale-hover["']\s*\)/);
++describe("T-FLEX-1 — one cap for the meniscus and the swell", () => {
++    it("the cap is written once, and a hover and a press are fills", () => {
++        expect(live.match(/1\.08/g)).toHaveLength(1);
++        expect(live).toMatch(/maxStretch: \(\) => MAX_SWELL/);
+         expect(live).not.toMatch(/maxStretch:\s*[\d.]/);
+-        expect(live).not.toMatch(/1\.12/);
+-    });
+-
+-    it("the no-token floor is in LOCKSTEP with the token's declared value", () => {
+-        const declared = readFileSync(SCALE_PAPER, "utf8").match(
+-            /--scale-hover:\s*([\d.]+)\s*;/,
+-        );
+-        expect(declared, `${SCALE_PAPER} declares --scale-hover`).not.toBeNull();
+-        const floor = live.match(/NO_TOKEN_CAP\s*=\s*([\d.]+)/);
+-        expect(floor, `${SFC} declares NO_TOKEN_CAP`).not.toBeNull();
+-        expect(Number(floor![1])).toBe(Number(declared![1]));
+-        expect(Number(declared![1])).toBe(1.08);
++        expect(live).not.toMatch(/(?:^|\s)scale:/m);
+     });
+ 
+     it("the stretch is ≥1 across any drive sequence and never exceeds the cap", () => {
+diff --git a/tests/components/dark-mode-toggle.contract.test.ts b/tests/components/dark-mode-toggle.contract.test.ts
+index 034ee82..22553bb 100644
+--- a/tests/components/dark-mode-toggle.contract.test.ts
++++ b/tests/components/dark-mode-toggle.contract.test.ts
+@@ -37,13 +37,10 @@ describe("DarkModeToggle", () => {
+         wrapper.unmount();
+     });
+ 
+-    it("uses the shared cancellable press response without a second command path", async () => {
++    it("a cancelled press leaves the one command path alone", async () => {
+         const wrapper = mount(DarkModeToggle);
+         const button = wrapper.get("button");
+ 
+-        await nextTick();
+-        expect(button.attributes("data-press-armed")).toBe("");
+-
+         await button.trigger("pointerdown", { button: 0, pointerType: "touch" });
+         await button.trigger("pointercancel");
+         await button.trigger("click");
+@@ -70,10 +67,6 @@ describe("DarkModeToggle", () => {
+ 
+         await button.trigger("pointerenter", { buttons: 0 });
+         await button.trigger("pointerdown", { button: 0, pointerType: "mouse" });
+-        // The press still answers: its drive climbs while the button is down.
+-        await new Promise((r) => setTimeout(r, 80));
+-        const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attributes("style") ?? "")?.[1]);
+-        expect(drive).toBeGreaterThan(0);
+         await button.trigger("pointerup");
+         await button.trigger("pointercancel");
+         await button.trigger("pointerleave");
+diff --git a/tests/components/dialog/dialog-close-contrast.test.ts b/tests/components/dialog/dialog-close-contrast.test.ts
+index 3c6aed6..28242ce 100644
+--- a/tests/components/dialog/dialog-close-contrast.test.ts
++++ b/tests/components/dialog/dialog-close-contrast.test.ts
+@@ -84,7 +84,7 @@ describe("DialogContent — close-✕ ink (W3-B)", () => {
+             /:hover::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 5%/,
+         );
+         expect(dialogCss()).toMatch(
+-            /:active::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 12%/,
++            /:is\(:active, \[data-press\]\)::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 12%/,
+         );
+     });
+ });
+diff --git a/tests/components/dialog/dialog-room.test.ts b/tests/components/dialog/dialog-room.test.ts
+index b00241c..d4fdd69 100644
+--- a/tests/components/dialog/dialog-room.test.ts
++++ b/tests/components/dialog/dialog-room.test.ts
+@@ -173,10 +173,10 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
+         );
+         const press = blockOf(
+             dialogCss(),
+-            /:where\(\[data-slot="dialog-close"\]\):active::before\s*\{([^}]*)\}/,
++            /:where\(\[data-slot="dialog-close"\]\):is\(:active, \[data-press\]\)::before\s*\{([^}]*)\}/,
+         );
+         expect(declOf(hover, "background")).not.toBe(declOf(press, "background"));
+-        expect(declOf(hover, "scale")).not.toBe(declOf(press, "scale"));
++        expect(hover + press).not.toContain("scale");
+ 
+         const focus = blockOf(
+             dialogCss(),
+diff --git a/tests/components/disclosure-scope/Site.vue b/tests/components/disclosure-scope/Site.vue
+new file mode 100644
+index 0000000..ec37649
+--- /dev/null
++++ b/tests/components/disclosure-scope/Site.vue
+@@ -0,0 +1,41 @@
++<script setup lang="ts">
++import {
++    Accordion,
++    AccordionContent,
++    AccordionItem,
++    AccordionTrigger,
++} from "@glass/components/accordion";
++import {
++    Collapsible,
++    CollapsibleContent,
++    CollapsibleTrigger,
++} from "@glass/components/collapsible";
++import Wrapper from "./Wrapper.vue";
++</script>
++
++<template>
++    <div class="site">
++        <Collapsible default-open>
++            <CollapsibleTrigger>One</CollapsibleTrigger>
++            <CollapsibleContent class="files">words</CollapsibleContent>
++        </Collapsible>
++        <Collapsible default-open>
++            <CollapsibleTrigger>Two</CollapsibleTrigger>
++            <Wrapper class="wrapped">words</Wrapper>
++        </Collapsible>
++        <Accordion type="single" default-value="a">
++            <AccordionItem value="a">
++                <AccordionTrigger>Three</AccordionTrigger>
++                <AccordionContent class="row">words</AccordionContent>
++            </AccordionItem>
++        </Accordion>
++    </div>
++</template>
++
++<style scoped>
++.files,
++.wrapped,
++.row {
++    padding: 1px;
++}
++</style>
+diff --git a/tests/components/disclosure-scope/Wrapper.vue b/tests/components/disclosure-scope/Wrapper.vue
+new file mode 100644
+index 0000000..c9f9c51
+--- /dev/null
++++ b/tests/components/disclosure-scope/Wrapper.vue
+@@ -0,0 +1,14 @@
++<script setup lang="ts">
++import { CollapsibleContent } from "@glass/components/collapsible";
++</script>
++
++<template>
++    <!-- A wrapper with one root hands on the scope it stands in. -->
++    <CollapsibleContent class="inner"><slot /></CollapsibleContent>
++</template>
++
++<style scoped>
++.inner {
++    padding: 1px;
++}
++</style>
+diff --git a/tests/components/disclosure-scope/disclosure-scope.test.ts b/tests/components/disclosure-scope/disclosure-scope.test.ts
+new file mode 100644
+index 0000000..267f045
+--- /dev/null
++++ b/tests/components/disclosure-scope/disclosure-scope.test.ts
+@@ -0,0 +1,28 @@
++import { mount } from "@vue/test-utils";
++import { describe, expect, it } from "vitest";
++import Site from "./Site.vue";
++
++const scopes = (el: Element) => el.getAttributeNames().filter((n) => n.startsWith("data-v-"));
++
++describe("a site's scoped rule for the class it gives a fold", () => {
++    const wrapper = mount(Site);
++    const [own] = scopes(wrapper.element);
++
++    it("finds the box that wears the class", () => {
++        expect(own).toBeTruthy();
++        for (const name of [".files", ".row"]) {
++            const box = wrapper.get(name).element;
++            expect(box.classList, name).toContain("disclosure-content-body");
++            expect(scopes(box), name).toEqual([own]);
++        }
++    });
++
++    it("finds it through a wrapper too, by the wrapper's scope and the page's", () => {
++        const box = wrapper.get(".wrapped").element;
++        expect(box.classList).toContain("inner");
++        expect(scopes(box)).toHaveLength(2);
++        expect(scopes(box)).toContain(own);
++        // The region is the root, and Vue marks it alike.
++        expect(scopes(box.parentElement!).sort()).toEqual(scopes(box).sort());
++    });
++});
+diff --git a/tests/components/easing.contract.test.ts b/tests/components/easing.contract.test.ts
+index 57efcd1..188c35d 100644
+--- a/tests/components/easing.contract.test.ts
++++ b/tests/components/easing.contract.test.ts
+@@ -800,26 +800,17 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
+         reduced.unmount();
+     });
+ 
+-    it("answers a press on the house register rather than a minted rung", () => {
++    it("answers a press in tone, at one size", () => {
+         const wrapper = mountPicker();
+         const handle = wrapper.get('[data-slot="easing-handles"] [role="slider"]');
+-        // The register is COMPOSED: `--scale-press` on the `--spring-press` clock and
+-        // the transform-origin all arrive from `.tap-squish`.
+-        expect(handle.classes()).toContain("tap-squish");
+-        // An SVG element transforms about the VIEW BOX by default, so `.tap-squish`'s
+-        // `center center` would squish the handle toward the middle of the plot.
+-        expect(handle.classes()).toContain("[transform-box:fill-box]");
+-        // A pointer-captured drag suppresses `:active`, so the house's "JS owns the
+-        // scale" marker is stamped and the drag state is the press truth.
+-        expect(handle.attributes("data-press-armed")).toBe("");
++        // A pointer-captured drag suppresses `:active`, so the drag state is the press.
+         expect(handle.classes()).toContain("cursor-grab");
++        expect(handle.classes()).toContain("fill-foreground");
+         wrapper.unmount();
+ 
+         const picker = source("EasingPicker.vue");
+-        expect(picker).toContain("scale-(--scale-press)");
+-        expect(picker).toContain("cursor-grabbing");
+-        // No lane-local press depth: the rung is reached by name or not at all.
+-        expect(picker).not.toMatch(/scale-\[[\d.]+\]/);
++        expect(picker).toContain("cursor-grabbing fill-foreground/70");
++        expect(picker).not.toMatch(/['" ]scale-/);
+     });
+ });
+ 
+diff --git a/tests/components/ui/surface/Surface.test.ts b/tests/components/ui/surface/Surface.test.ts
+index 76d8ce0..5db08d1 100644
+--- a/tests/components/ui/surface/Surface.test.ts
++++ b/tests/components/ui/surface/Surface.test.ts
+@@ -114,7 +114,6 @@ describe("G-SM3 NAMESPACE-HONEST — the prefix promises a material", () => {
+             "styles/glass/ladder.css",
+             "styles/glass/rim.css",
+             "styles/glass/a11y-fallback.css",
+-            "styles/glass-specular-track.css",
+         ]) {
+             expect(stripComments(src(rel))).not.toMatch(/\.glass-material\b/);
+         }
+diff --git a/tests/composables/motion/playSpring.test.ts b/tests/composables/motion/playSpring.test.ts
+index 8782f85..564403b 100644
+--- a/tests/composables/motion/playSpring.test.ts
++++ b/tests/composables/motion/playSpring.test.ts
+@@ -77,10 +77,10 @@ describe("playSpring", () => {
+ 
+     it("never passes a control's rest", () => {
+         const { el, played } = stage();
+-        playSpring(el, { property: "translate", format: px, row: "press", from: 0, to: 30, velocity: 600, clamp: true });
++        playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 30, velocity: 600, clamp: true });
+         for (const frame of played[0]!.frames) expect(value(frame)).toBeLessThanOrEqual(30);
+         // The same release unclamped passes it.
+-        playSpring(el, { property: "translate", format: px, row: "press", from: 0, to: 30, velocity: 600 });
++        playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 30, velocity: 600 });
+         expect(Math.max(...played[1]!.frames.map(value))).toBeGreaterThan(30);
+     });
+ 
+@@ -236,7 +236,7 @@ describe("playSpring", () => {
+ 
+     it("reads a control held at its rest as still", () => {
+         const { el, played } = stage();
+-        const run = playSpring(el, { property: "translate", format: px, row: "press", from: 0, to: 30, velocity: 900, clamp: true });
++        const run = playSpring(el, { property: "translate", format: px, row: "dock", from: 0, to: 30, velocity: 900, clamp: true });
+         const { frames, options } = played[0]!;
+         // A time the clamp holds the body at its rest, after the spring under it has passed it.
+         const heldAt = frames.find((f) => value(f) >= 30 && f.offset > 0)!.offset * Number(options.duration);
+diff --git a/tests/composables/motion/press.test.ts b/tests/composables/motion/press.test.ts
+index b39cbd8..f4950a6 100644
+--- a/tests/composables/motion/press.test.ts
++++ b/tests/composables/motion/press.test.ts
+@@ -1,6 +1,6 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { nextTick, ref } from "vue";
+-import { useLiquidPress } from "@glass/composables/motion";
++import { useLiquidPress } from "@glass/composables/motion/spring/useLiquidPress";
+ import { mountComposable } from "../../utils/mountComposable";
+ 
+ describe("useLiquidPress", () => {
+diff --git a/tests/gates/overfit-structure.test.ts b/tests/gates/overfit-structure.test.ts
+index 6ba112f..1cb3a48 100644
+--- a/tests/gates/overfit-structure.test.ts
++++ b/tests/gates/overfit-structure.test.ts
+@@ -283,10 +283,10 @@ describe("gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial
+         const published = publishedSurface();
+         expect(published.has("DEFAULT_FOURIER_CONFIG")).toBe(true);
+         expect(published.has("FOURIER_QUANTUM_FINE")).toBe(false);
+-        // `export *` still hoovers — that is what it means. `useLiquidPress` is named
++        // `export *` still hoovers — that is what it means. `useSpring` is named
+         // nowhere on the `/motion` barrel; it reaches the surface through that barrel's
+-        // `export * from "./spring/useLiquidPress"` alone.
+-        expect(published.has("useLiquidPress")).toBe(true);
++        // `export * from "./spring/useSpring"` alone.
++        expect(published.has("useSpring")).toBe(true);
+     });
+ 
+     it("self-test bite — a BARREL re-export does not rescue a leak", () => {
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index 7175c08..25f5274 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -257,7 +257,6 @@ const rootRuntimeExports = [
+     "blobPullMapping",
+     "cn",
+     "constellationWellMapping",
+-    "createSpecularWriter",
+     "createTokenColorCache",
+     "fuzzyMatch",
+     "provideConfiguratorSize",
+@@ -280,12 +279,10 @@ const rootRuntimeExports = [
+     "useResizeObserver",
+     "useRootScrollLock",
+     "useRoutePointer",
+-    "useSpecularTracking",
+     "useToast",
+     "useTokenColor",
+     "useUserInvalidAria",
+     "useViewportReady",
+-    "vSpecular",
+ ] as const;
+ 
+ const subpathRuntimeExports = [
+diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
+index 68ab13c..ce3e5e5 100644
+--- a/tests/styles/contrast-computed.test.ts
++++ b/tests/styles/contrast-computed.test.ts
+@@ -1184,11 +1184,10 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+         // page's ink, in light the page's ink 45% toward black.
+         it("a held destructive glass Button's words take the ink set for the held plate", () => {
+             const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
+-            const reduce = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+             const held = (scheme: string) =>
+-                reduce.match(
++                css.match(
+                     new RegExp(
+-                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:active:not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
++                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:is\\(:active, \\[data-press\\], :is\\(\\[aria-pressed="true"\\], \\[aria-current="page"\\], \\[aria-expanded="true"\\]\\):not\\(\\[data-loading\\]\\)\\):not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
+                     ),
+                 )?.[1];
+             expect(held("")).toContain(
+diff --git a/tests/styles/dissolve.test.ts b/tests/styles/dissolve.test.ts
+index f73c051..3edeceb 100644
+--- a/tests/styles/dissolve.test.ts
++++ b/tests/styles/dissolve.test.ts
+@@ -37,7 +37,6 @@ import {
+     backdropOutlivesPanel,
+     channelFraction,
+     cornerAffordanceOffset,
+-    inkBlurFraction,
+ } from "../../src/composables/motion/dissolve/dissolveGrammar";
+ 
+ const REPO_ROOT = process.cwd();
+@@ -242,7 +241,6 @@ describe("the vaporize — one clock, one direction", () => {
+             ["backdrop-filter", "none"],
+         ]);
+         expect(rootExitKeyframes()).toEqual(["glass-vaporize-panel", "glass-vaporize-blur"]);
+-        expect(PROPERTY_REGS_CSS).toMatch(/@property\s+--vap-ink-blur\s*\{[^}]*syntax:/);
+     });
+ 
+     it("is a KEYFRAME exit, never a transition — reka's usePresence has no transitionend path", () => {
+@@ -292,24 +290,13 @@ describe("the vaporize — TR#30's four amendments", () => {
+         }
+     });
+ 
+-    it("2 · blur LEADS the fade, at half the element's own height, floored at 0.30", () => {
+-        expect(declOf(base(), "--vap-ink-blur")).toBe(
+-            `calc(${VAPORIZE_CONSTANTS.inkBlurHeightRatio} * var(--vap-height))`,
+-        );
++    it("2 · the ink fades sharp, floored at 0.30", () => {
+         expect(declOf(base(), "--vap-ink-floor")).toBe(
+             String(VAPORIZE_CONSTANTS.inkOpacityFloor),
+         );
+-
+         const stops = keyframeStops("glass-vaporize-ink");
+-        const blurPeak = stops.find((s) => s.decls.get("filter") === "blur(var(--vap-ink-blur))");
+-        const floor = stops.find((s) => s.decls.get("opacity") === "var(--vap-ink-floor)");
+-        expect(blurPeak, "the ink blur never reaches its peak").toBeDefined();
+-        expect(floor, "the ink alpha never reaches its floor").toBeDefined();
+-
+-        // LEADS: the blur has landed before the fade's collapse does, and the lead is the
+-        // mechanism's own ratio spent twice, not a second figure.
+-        expect(blurPeak!.at).toBeLessThan(floor!.at);
+-        expect(blurPeak!.at).toBeCloseTo(inkBlurFraction(), 4);
++        expect(stops.some((s) => s.decls.get("opacity") === "var(--vap-ink-floor)")).toBe(true);
++        expect(stops.some((s) => s.decls.has("filter"))).toBe(false);
+     });
+ 
+     it("3 · the ink's collapse dies at 40% of travel and evaporates with the panel", () => {
+@@ -382,15 +369,13 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+     });
+ 
+     it("neutralises the reveal's closed-state statics, which is what keeps the effect alive", () => {
+-        // `.glass-reveal[data-state="closed"]` carries a squished scale, `opacity: 0` and a
+-        // filter blur as its non-supporting-engine floor. Statics apply on frame one. An
++        // `.glass-reveal[data-state="closed"]` carries a scale and `opacity: 0`. Statics apply on frame one. An
+         // `opacity < 1` element also composites its backdrop-filter result at that alpha,
+         // which would collapse the channels onto one clock.
+         expect(REVEAL_CSS).toContain('.glass-reveal[data-state="closed"]');
+         expect(declOf(neutralisers(), "opacity")).toBe("1");
+         expect(declOf(neutralisers(), "scale")).toBe("none");
+         expect(declOf(neutralisers(), "translate")).toBe("none");
+-        expect(declOf(neutralisers(), "filter")).toBe("none");
+     });
+ 
+     it("WINS them, side by side — a neutraliser that is outranked neutralises nothing", () => {
+@@ -407,7 +392,7 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+         postcss.parse(REVEAL_CSS).walkRules((rule) => {
+             if (!rule.selector.includes('[data-state="closed"]')) return;
+             let spatial = false;
+-            rule.walkDecls(/^(transform|scale|translate|rotate|opacity|filter)$/, () => {
++            rule.walkDecls(/^(transform|scale|translate|rotate|opacity)$/, () => {
+                 spatial = true;
+             });
+             if (!spatial) return;
+@@ -424,7 +409,7 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+     });
+ 
+     it("owns the root's OWN reduced-motion exit — the material release and the fade survive", () => {
+-        const reduced = keyframeStops("glass-vaporize-ink-reduced");
++        const reduced = keyframeStops("glass-vaporize-ink");
+         expect(reduced.some((s) => s.decls.has("filter"))).toBe(false);
+         expect(reduced.map((s) => s.decls.get("opacity"))).toEqual([
+             "1",
+@@ -471,7 +456,7 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+                 (m) => m[0],
+             ),
+         ).toEqual(rootExitKeyframes());
+-        expect(declOf(inkCarve!, "animation-name")).toContain("glass-vaporize-ink-reduced");
++        expect(declOf(inkCarve!, "animation-name")).toContain("glass-vaporize-ink");
+ 
+         // MEMBERSHIP, ENUMERATED AND HASHED. A nonzero PRM clock is legitimate only
+         // while it is a row in the authorized set, and the row's digest must be THIS
+@@ -519,7 +504,8 @@ describe("the corner affordance — IOS27-ARCHIVE §3, adjudicated by CWT O-10",
+         expect(declOf(disc, "border-radius")).toBe("50%");
+         // Separation is by VALUE, per §3's four-pixel boundary sample; the high-chroma arm
+         // is a knob so the status badge can take it without every dismiss mark shouting.
+-        expect(declOf(disc, "background-color")).toContain("var(--foreground)");
++        expect(declOf(disc, "background-color")).toBe("var(--_corner-fill)");
++        expect(declOf(disc, "--_corner-fill")).toContain("var(--foreground)");
+         expect(disc.toString()).not.toMatch(/\bfilter:\s*blur/);
+     });
+ 
+diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
+index 991beed..68cb397 100644
+--- a/tests/styles/engage-ladder.test.ts
++++ b/tests/styles/engage-ladder.test.ts
+@@ -310,26 +310,14 @@ describe("G-ENGAGE-RUNG · ladder arm — §4's checkable seven, given a subject
+         ).toEqual(["hover"]);
+     });
+ 
+-    it("HOVER GEOMETRY BUDGET — the shipped hover scales sit inside the ladder's ceiling", () => {
+-        // §4 HOVER says "size ≤8%", and the ladder owns that ceiling rather than a
+-        // per-component token (DIVERGENCE 2 — `--scale-hover-btn` is #80's to mint, not
+-        // this row's). An exported constant nothing imports is a ruling with no
+-        // detector: `--scale-hover` could drift past it with every oracle green.
+-        const declared = [
+-            ...decomment(SCALES).matchAll(/(--scale-hover[a-z-]*):\s*([\d.]+)/g),
+-        ].map((m) => ({ token: m[1], value: Number(m[2]) }));
+-        expect(declared.length).toBeGreaterThan(0);
+-
+-        const canonical = declared.find((row) => row.token === "--scale-hover");
+-        expect(canonical).toBeDefined();
+-        expect(canonical!.value).toBeLessThanOrEqual(HOVER_GEOMETRY_BUDGET);
+-
+-        // No token exceeds the ceiling. The one that did, the dock's `--scale-hover-dock`
+-        // (1.1), is deleted with its readers (U/B8r I-2: no dock control scales on
+-        // hover), so a new exceedance REDs here instead of joining an unbounded set.
+-        expect(
+-            declared.filter((row) => row.value > HOVER_GEOMETRY_BUDGET).map((r) => r.token),
+-        ).toEqual([]);
++    it("HOVER GEOMETRY BUDGET — the library declares no hover or press scale but the dock's", () => {
++        // §4 HOVER says "size ≤8%", which is the ceiling for a site's own hover scale.
++        // Glass's parts answer in tone.
++        const declared = [...decomment(SCALES).matchAll(/(--scale-[a-z-]*):\s*([\d.]+)/g)].map(
++            (m) => [m[1], Number(m[2])],
++        );
++        expect(declared).toEqual([["--scale-press-dock", 0.96]]);
++        expect(HOVER_GEOMETRY_BUDGET).toBe(1.08);
+     });
+ 
+     it("the ladder MINTS nothing — every cited row exists in its own root", () => {
+@@ -386,17 +374,13 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
+     });
+ 
+     it("the shared interactive seat no longer runs its light on a generic duration", () => {
+-        // THE DEFECT THIS ROW CURED, held as a regression lock. `.interactive-item` and
+-        // `.tap-squish` are the two recipes most of the library composes; both ran
+-        // every light leg on `--duration-fast` (0.2s) while publishing a 150ms
+-        // acknowledge budget, so the shared answer sat outside its own budget
+-        // everywhere it painted.
++        // `.interactive-item` is the recipe most of the library's rows compose. A light leg
++        // on `--duration-fast` (0.2s) sits outside the 150ms acknowledge budget it
++        // publishes.
+         const base = decomment(BASE);
+-        for (const rule of [".interactive-item {", ".tap-squish {"]) {
+-            const block = braceBlock(base, base.indexOf(rule));
+-            expect(block).toContain("--engage-control-engage-release");
+-            expect(block).not.toContain("background-color var(--duration-fast)");
+-        }
++        const block = braceBlock(base, base.indexOf(".interactive-item {"));
++        expect(block).toContain("--engage-control-engage-release");
++        expect(block).not.toContain("background-color var(--duration-fast)");
+     });
+ 
+     it("the asymmetry is carried by which rule owns which clock", () => {
+@@ -455,33 +439,11 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
+ });
+ 
+ describe("G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal parity", () => {
+-    it("the shared press rung retires its transform and keeps its light", () => {
+-        // TERMINAL PARITY, precisely: under PRM the press still ARRIVES at its pressed
+-        // state — the acknowledgement becomes the light channel alone rather than the
+-        // squish. The bound that actually holds here is stated at the recipe: the press
+-        // has no `:active` light clock of its own, so its answer runs on the RELEASE
+-        // leg, which is deliberately OUTSIDE the acknowledge window. Wiring the press
+-        // envelope to close that is the press row's cut, not this one's.
+-        const base = decomment(BASE);
+-        const prm = braceBlock(base, base.indexOf("@media (prefers-reduced-motion: reduce)"));
+-        expect(prm).toContain(".tap-squish:not([data-press-armed]):active");
+-        expect(prm).toContain("scale: 1;");
+-    });
+-
+-    it("the PRM arm retires the SPATIAL leg and nothing else", () => {
+-        // A PRM arm that also reset a light property, or the transition itself, would
+-        // leave a reduced-motion user with NO acknowledgement at all — suppressing
+-        // motion may not remove the state report. (The no-resurrection direction is
+-        // gated separately by `prm-no-resurrection.test.ts`; this is no-erasure.)
+-        //
+-        // The slice is BRACE-MATCHED, not run to EOF, and the assertion is one that can
+-        // actually fire: `not.toContain("background-color: none")` names a string that
+-        // is not valid CSS and appears nowhere, so it holds for every possible file.
++    it("the shared press is a fill, the same in either motion setting", () => {
+         const base = decomment(BASE);
+-        const prm = braceBlock(base, base.indexOf("@media (prefers-reduced-motion: reduce)"));
+-        const touched = [...prm.matchAll(/(?:^|[{;])\s*([a-z][a-z-]*)\s*:/g)].map((m) => m[1]);
+-        expect(touched.length).toBeGreaterThan(0);
+-        for (const property of touched) expect(property).toBe("scale");
++        const press = braceBlock(base, base.indexOf(".interactive-item:is(:active, [data-press]) {"));
++        expect(press).toContain("background-color: var(--accent);");
++        expect(base).not.toMatch(/(?:^|[\s{;])scale\s*:/);
+     });
+ 
+     it("the pointer-fine rung is guarded at BOTH shared seats, by containment", () => {
+@@ -494,8 +456,7 @@ describe("G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal
+ 
+         // The menu row is the rule that actually paints the hover fill and lift on all
+         // six consumers (0-3-0, later import). Left unguarded, the coarse-pointer latch
+-        // the base.css guard exists to prevent stays fully live, and NONE of the six
+-        // composes `.tap-squish`, so the press rung is not their touch answer either.
++        // the base.css guard exists to prevent stays fully live.
+         const menu = decomment(MENU);
+         const menuGuard = braceBlock(menu, menu.indexOf("@media (hover: hover)"));
+         expect(menuGuard).toContain(".glass-menu-row:hover");
+diff --git a/tests/styles/gradient-fills.test.ts b/tests/styles/gradient-fills.test.ts
+index d706697..e458c01 100644
+--- a/tests/styles/gradient-fills.test.ts
++++ b/tests/styles/gradient-fills.test.ts
+@@ -108,7 +108,6 @@ const LISTED: Record<string, readonly [number, string]> = {
+     "components/scroll-progress-rim/ScrollProgressRim.vue": [1, "the rim's spectrum"],
+     "components/sheet/styles.css": [1, "the sheet's edge halo"],
+     "components/skeleton/Skeleton.vue": [1, "the skeleton's shimmer"],
+-    "styles/glass/material.css": [2, "the glass's highlight"],
+     "styles/glass/overlay-plate.css": [8, "the field behind a portal, and the Select list's warm layer"],
+     "styles/glass/track-flow.css": [2, "a track's running light"],
+     "styles/tokens/glass-fx.css": [1, "the glass's curvature"],
+diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
+index b0b7dc8..283ed9a 100644
+--- a/tests/styles/material-bound.test.ts
++++ b/tests/styles/material-bound.test.ts
+@@ -123,7 +123,7 @@ describe("the inks over a dark plate's strongest fills hold, over white", () =>
+     });
+ 
+     it("every ink a row carries takes the row's own while it is pressed", () => {
+-        const pressed = /\.glass-menu-row:active[^{]*\{([^}]*)\}/.exec(menu)![1];
++        const pressed = /\.glass-menu-row:is\(:active[^{]*\{([^}]*)\}/.exec(menu)![1];
+         for (const ink of ["--muted-foreground", "--destructive", "--primary", "--info", "--success", "--warning"])
+             expect(pressed).toContain(`${ink}: var(--accent-foreground);`);
+     });
+diff --git a/tests/styles/no-overshoot-past-panel.test.ts b/tests/styles/no-overshoot-past-panel.test.ts
+index 0da2a7c..48a1c4e 100644
+--- a/tests/styles/no-overshoot-past-panel.test.ts
++++ b/tests/styles/no-overshoot-past-panel.test.ts
+@@ -72,11 +72,4 @@ describe("no overshoot past panel", () => {
+             ]),
+         );
+     });
+-
+-    it("the cel entrance times its keyframe legs on a curve that is not a spring", () => {
+-        const enter = strip(readFileSync("src/styles/glass/liquid-enter.css", "utf8")).replace(/\s+/g, " ");
+-        expect(enter).toContain("animation: gl-cel-slam var(--lq-enter-duration) var(--ease-out) both;");
+-        expect(enter).toContain("animation: gl-cast-lag var(--lq-enter-duration) var(--ease-out) both;");
+-        expect(enter).not.toMatch(/gl-(cel-slam|cast-lag)[^;]*--spring-/);
+-    });
+ });
+diff --git a/tests/styles/restraint.test.ts b/tests/styles/restraint.test.ts
+new file mode 100644
+index 0000000..51d290f
+--- /dev/null
++++ b/tests/styles/restraint.test.ts
+@@ -0,0 +1,120 @@
++import { execFileSync } from "node:child_process";
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++
++/** A press is tone, a hover is tone, and nothing blurs in or out. The dock keeps its own press. */
++const files = execFileSync("git", ["ls-files", "src"], { encoding: "utf8" })
++    .split("\n")
++    .filter((f) => /\.(css|vue|ts)$/.test(f) && !f.startsWith("src/components/dock/"));
++const strip = (s: string) =>
++    s
++        .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "))
++        .replace(/<!--[\s\S]*?-->/g, "")
++        .replace(/^\s*\/\/.*$/gm, "");
++const read = () =>
++    files
++        .filter((f) => {
++            try {
++                readFileSync(f);
++                return true;
++            } catch {
++                return false;
++            }
++        })
++        .map((f) => [f, strip(readFileSync(f, "utf8"))] as const);
++
++const GONE =
++    /vSpecular|v-specular|createSpecularWriter|useSpecularTracking|glass-specular|--specular-(x|y|intensity)|--scale-hover|--scale-press(-sm)?\b(?!-dock)|scale-on-hover|tap-squish|--lq-(enter-blur|stretch-[xy])|--glass-reveal-blur|--enter-(overlay|menu|tooltip)-blur|--top-layer-enter-blur|gl-cel-slam|is-cel\b|--reka-(accordion|collapsible)-content/;
++
++/** The blob draws with a filter; the page behind a route change recedes under one (view-transition.css).
++ *  A plate's `backdrop-filter` is its material and has its own tests. */
++const FILTERS = /src\/components\/blob\/|src\/styles\/.*view-transition\.css$/;
++function movingFilter(css: string): string[] {
++    const out: string[] = [];
++    for (const m of css.matchAll(
++        /@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g,
++    ))
++        if (/(^|[;{\s])filter\s*:/.test(m[2]))
++            out.push(`@keyframes ${m[1]}`);
++    for (const m of css.matchAll(/transition(?:-property)?\s*:\s*([^;}]+)/g))
++        if (/(^|[\s,])filter\b/.test(m[1]))
++            out.push(`transition ${m[1].trim().slice(0, 60)}`);
++    return out;
++}
++function shrinkOnPress(css: string): string[] {
++    const out: string[] = [];
++    for (const m of css.matchAll(
++        /([^{};]*(?::active|\[data-press\]|\[data-held\])[^{};]*)\{([^{}]*)/g,
++    )) {
++        const at =
++            /(?:^|[;\s])(?:scale\s*:\s*|transform\s*:[^;]*scale\()\s*(0?\.\d+|var\(--scale-press[^)]*\))/.exec(
++                m[2],
++            );
++        if (at) out.push(`${m[1].trim()} ${at[1]}`);
++    }
++    for (const m of css.matchAll(/(?:active|data-\[?press\]?):scale-[\w[\].]+/g))
++        out.push(m[0]);
++    return out;
++}
++
++describe("the restraint rows", () => {
++    it("names none of the removed parts", () => {
++        expect(
++            read()
++                .filter(([, s]) => GONE.test(s))
++                .map(([f, s]) => `${f}: ${GONE.exec(s)![0]}`),
++        ).toEqual([]);
++        for (const plant of [
++            "scale: var(--scale-press)",
++            "var(--glass-specular-size)",
++            'class="tap-squish"',
++        ])
++            expect(GONE.test(plant), plant).toBe(true);
++        expect(GONE.test("--scale-press-dock: 0.96")).toBe(false);
++    });
++
++    it("runs no filter in a keyframe or a transition outside the blob and the route's page", () => {
++        expect(
++            read()
++                .filter(([f]) => !FILTERS.test(f))
++                .flatMap(([f, s]) => movingFilter(s).map((m) => `${f}: ${m}`)),
++        ).toEqual([]);
++        expect(
++            movingFilter(
++                "@keyframes a { from { opacity: 0; filter: blur(4px); } to { opacity: 1; } }",
++            ),
++        ).toEqual(["@keyframes a"]);
++        expect(movingFilter(".a { transition: opacity 1s, filter 1s; }")).toHaveLength(
++            1,
++        );
++    });
++
++    it("shrinks nothing on a press", () => {
++        expect(
++            read().flatMap(([f, s]) => shrinkOnPress(s).map((m) => `${f}: ${m}`)),
++        ).toEqual([]);
++        expect(shrinkOnPress(".a:active { scale: 0.96; }")).toHaveLength(1);
++        expect(
++            shrinkOnPress(".a[data-press] { transform: scale(0.95); }"),
++        ).toHaveLength(1);
++        expect(shrinkOnPress('class="active:scale-95"')).toHaveLength(1);
++    });
++
++    it("marks a glass Button that is on, current or open by one fill", () => {
++        const css = strip(readFileSync("src/components/button/styles.css", "utf8"));
++        const rule = [...css.matchAll(/([^{}]*)\{[^{}]*--_button-step: 2;/g)].map((m) => m[1]);
++        expect(rule).toHaveLength(1);
++        for (const state of ['aria-pressed="true"', 'aria-current="page"', 'aria-expanded="true"'])
++            expect(rule[0], state).toContain(`[${state}]`);
++    });
++
++    it("deepens a Toast's close under a press, and leaves a text field at its hover", () => {
++        const corner = strip(readFileSync("src/styles/glass/dissolve.css", "utf8"));
++        expect(corner).toMatch(
++            /\.glass-corner-affordance:is\(:active, \[data-press\]\)\s*\{\s*background-color: color-mix/,
++        );
++        const control = strip(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
++        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-press\]\)[^{]*/m)![0];
++        expect(pressed).toContain(":has(> input)");
++    });
++});
+diff --git a/tests/styles/spring-authority.test.ts b/tests/styles/spring-authority.test.ts
+index 3a92d61..54c5318 100644
+--- a/tests/styles/spring-authority.test.ts
++++ b/tests/styles/spring-authority.test.ts
+@@ -24,7 +24,9 @@ import { join } from "node:path";
+ import { describe, expect, it } from "vitest";
+ 
+ import {
++    SPRING_CURVES,
+     SPRING_PRESETS,
++    springPreset,
+     type SpringPresetName,
+ } from "@glass/composables/motion/spring/springPresets";
+ 
+@@ -46,8 +48,8 @@ const SOURCES = walk(SRC).map((path) => ({
+     text: readFileSync(path, "utf8"),
+ }));
+ 
+-/** The six ruled names, read from the table rather than restated. */
+-const ROWS = SPRING_PRESETS.map((row) => row.name);
++/** Every curve the stylesheet names, read from the table rather than restated. */
++const ROWS = SPRING_CURVES.map((row) => row.name);
+ /** Retired register names + the `transient` name-grave (C-5). None may reappear. */
+ const GRAVES = ["smooth", "snappy", "bouncy", "gentle", "orb-drop", "transient"];
+ 
+@@ -62,13 +64,14 @@ function peakFraction(dampingFraction: number): number {
+ const REBOUND_CLAIM = /rebound|bounce|overshoot|springy|spring-back/i;
+ 
+ describe("G-SPRING-HONEST — a register may claim a rebound iff its own band ships one", () => {
+-    it("carries exactly the six ruled names, each once", () => {
++    it("carries exactly the six ruled curves, each once, and a preset for each but the press", () => {
+         expect(ROWS).toEqual(["press", "present", "dock", "panel", "bloom", "world"]);
+-        expect(new Set(ROWS).size).toBe(ROWS.length);
++        expect(SPRING_PRESETS.map((row) => row.name)).toEqual(ROWS.slice(1));
++        expect(() => springPreset("press" as never)).toThrow(/Unknown spring preset/);
+     });
+ 
+     it("LAW 0 — a row's text claims a rebound only when M > its own settleBand", () => {
+-        for (const row of SPRING_PRESETS) {
++        for (const row of SPRING_CURVES) {
+             const shipsPeak = peakFraction(row.dampingFraction) > row.settleBand;
+             const claimsPeak = REBOUND_CLAIM.test(row.comment);
+             expect(
+@@ -80,14 +83,14 @@ describe("G-SPRING-HONEST — a register may claim a rebound iff its own band sh
+     });
+ 
+     it("exactly ONE row rebounds, and it is the fired deploy", () => {
+-        const rebounding = SPRING_PRESETS.filter(
++        const rebounding = SPRING_CURVES.filter(
+             (row) => peakFraction(row.dampingFraction) > row.settleBand,
+         );
+         expect(rebounding.map((row) => row.name)).toEqual(["panel"]);
+     });
+ 
+     it("no comment in the table states a figure — the generator states them", () => {
+-        for (const row of SPRING_PRESETS) {
++        for (const row of SPRING_CURVES) {
+             expect(row.comment, `${row.name} comment`).not.toMatch(
+                 /ζ|\d+(\.\d+)?\s*(s\b|ms\b|%)/,
+             );
+diff --git a/tests/styles/spring-curves.test.ts b/tests/styles/spring-curves.test.ts
+index 26c607b..cc5b6a8 100644
+--- a/tests/styles/spring-curves.test.ts
++++ b/tests/styles/spring-curves.test.ts
+@@ -1,6 +1,6 @@
+ import { readFileSync } from "node:fs";
+ import { describe, expect, it } from "vitest";
+-import { SPRING_PRESETS } from "@glass/composables/motion/spring/springPresets";
++import { SPRING_CURVES } from "@glass/composables/motion/spring/springPresets";
+ import { springBandSettleSeconds } from "@glass/composables/motion/spring/springProjection";
+ 
+ // Each spring token is one curve WebKit's compositor takes in every Safari glass supports: a
+@@ -35,11 +35,11 @@ function peakOf([, y1, , y2]: number[]): number {
+ describe("the spring curves", () => {
+     it("are one cubic-bezier() per row and no linear()", () => {
+         expect(sheet).not.toMatch(/--spring-[a-z]+:\s*linear\(/);
+-        for (const row of SPRING_PRESETS) points(row.name);
++        for (const row of SPRING_CURVES) points(row.name);
+     });
+ 
+     it("leave rest at no speed", () => {
+-        for (const row of SPRING_PRESETS) {
++        for (const row of SPRING_CURVES) {
+             const [x1, y1] = points(row.name);
+             expect(y1, row.name).toBe(0);
+             expect(x1, row.name).toBeGreaterThan(0);
+@@ -47,7 +47,7 @@ describe("the spring curves", () => {
+     });
+ 
+     it("pass their target only where the row's damping is below one, by no more than its own peak", () => {
+-        for (const row of SPRING_PRESETS) {
++        for (const row of SPRING_CURVES) {
+             const zeta = row.dampingFraction;
+             const ownPeak = zeta < 1 ? Math.exp((-zeta * Math.PI) / Math.sqrt(1 - zeta * zeta)) : 0;
+             const over = peakOf(points(row.name)) - 1;
+@@ -57,9 +57,9 @@ describe("the spring curves", () => {
+     });
+ 
+     it("let exactly one row rebound, the row whose peak is outside its band", () => {
+-        const rebounding = SPRING_PRESETS.filter((row) => peakOf(points(row.name)) > 1 + 1e-9);
++        const rebounding = SPRING_CURVES.filter((row) => peakOf(points(row.name)) > 1 + 1e-9);
+         expect(rebounding.map((row) => row.name)).toEqual(
+-            SPRING_PRESETS.filter((row) => {
++            SPRING_CURVES.filter((row) => {
+                 const zeta = row.dampingFraction;
+                 return zeta < 1 && Math.exp((-zeta * Math.PI) / Math.sqrt(1 - zeta * zeta)) > row.settleBand;
+             }).map((row) => row.name),
+@@ -68,7 +68,7 @@ describe("the spring curves", () => {
+     });
+ 
+     it("play over the row's band settle, the length each curve was fitted on", () => {
+-        for (const row of SPRING_PRESETS) {
++        for (const row of SPRING_CURVES) {
+             expect(sheet).toContain(`--spring-${row.name}-settle: ${springBandSettleSeconds(row)}s;`);
+         }
+     });

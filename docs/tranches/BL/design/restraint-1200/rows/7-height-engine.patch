@@ -1,0 +1,825 @@
+diff --git a/demo/chassis/code/StoryCode.vue b/demo/chassis/code/StoryCode.vue
+index ccd94b7..9c2e1e1 100644
+--- a/demo/chassis/code/StoryCode.vue
++++ b/demo/chassis/code/StoryCode.vue
+@@ -43,7 +43,7 @@ function setOpen(next: boolean): void {
+                 <ChevronDown class="h-4 w-4" />
+             </span>
+         </CollapsibleTrigger>
+-        <CollapsibleContent :style="faceIn ? undefined : FALLBACK" @animationend.self="colour = true">
++        <CollapsibleContent :style="faceIn ? undefined : FALLBACK" @transitionend.self="colour = true">
+             <CodeBlock :code="code" :lang="lang ?? 'vue'" :colour="colour" />
+         </CollapsibleContent>
+     </Collapsible>
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index cf07621..50880cc 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -1,31 +1,5 @@
+ /* The disclosure travels by its height alone: the edge moves and the content keeps its
+-   full opacity, so nothing fades in a region the reader is about to read. The content's
+-   block padding rides the same progress from zero (the end it leaves out resolves to the
+-   element's own padding), so a padded region is 0 px tall on its first frame and on its
+-   last, never its padding. The measured size is the border box, padding included, so the
+-   padding never outgrows the height. */
+-@keyframes disclosure-open {
+-    from {
+-        block-size: 0;
+-        padding-block: 0;
+-    }
+-
+-    to {
+-        block-size: var(--disclosure-content-size);
+-    }
+-}
+-
+-@keyframes disclosure-close {
+-    from {
+-        block-size: var(--disclosure-content-size);
+-    }
+-
+-    to {
+-        block-size: 0;
+-        padding-block: 0;
+-    }
+-}
+-
++   full opacity, so nothing fades in a region the reader is about to read. */
+ @layer components.glass {
+     .disclosure {
+         inline-size: 100%;
+@@ -94,6 +68,10 @@
+         background: var(--control-surface-bg-hover);
+     }
+ 
++    .disclosure-group-trigger:is(:active, [data-press]):not(:disabled, [data-disabled]) {
++        background: color-mix(in oklab, var(--foreground) calc(var(--fill-selected) * 100%), transparent);
++    }
++
+     .disclosure-icon {
+         flex: none;
+         inline-size: 1rem;
+@@ -105,51 +83,74 @@
+         rotate: 180deg;
+     }
+ 
+-    .disclosure-content {
+-        box-sizing: border-box;
+-        overflow: hidden;
+-        color: var(--muted-foreground-strong);
+-        font-size: var(--type-small);
+-        line-height: var(--type-leading-small);
+-        animation-duration: var(--spring-present-duration);
+-        animation-timing-function: var(--spring-present);
++    /* THE ONE HEIGHT ENGINE. The region is a one-row grid that clips: the row is `1fr` open and
++       `0fr` closed, and `1fr` of a row with nothing else in it is the content's own height, so
++       nothing is measured and a region at rest follows its content. The body is laid out at
++       its final size from the first frame and only the clip's edge travels. A transition
++       starts from the value on screen, so a press mid-way turns the motion round where it
++       stands. The row's floor is 0 rather than `auto`: WebKit keeps an `auto`-floored row at
++       its old height when only the width changes.
++       The body holds the padding, the gap and whatever a site's class gives it, so all of it
++       opens and closes with the height. */
++    .disclosure-region {
++        display: grid;
++        grid-template-columns: minmax(0, 1fr);
++        grid-template-rows: minmax(0, 1fr);
+     }
+ 
+-    .disclosure-content[data-disclosure="collapsible"] {
+-        --disclosure-content-size: var(--reka-collapsible-content-height);
++    .disclosure-region[data-state="closed"] {
++        grid-template-rows: minmax(0, 0fr);
+     }
+ 
+-    /* `--collapsible-gap` is the space between the trigger and the content: the region's
+-       own top padding, so it lies inside the clipped box and opens and closes with the
+-       height (a `gap` on the root appears in one frame when the region mounts). It adds
+-       no box, so a content laid out as a grid or a flex container keeps its items as
+-       they were. `:where()` holds the rule at zero specificity, so a padding the consumer
+-       gives the content in this layer or a later one sets that space instead; unset, the
+-       gap falls back to `revert-layer`, handing the property to the layers beneath, so a
+-       padding declared in an earlier layer (`base`) stands as well. */
+-    :where(.disclosure-content[data-disclosure="collapsible"]) {
+-        padding-block-start: var(--collapsible-gap, revert-layer);
++    .disclosure-region[hidden]:not([hidden="until-found" i]) {
++        display: none;
+     }
+ 
+-    .disclosure-content[data-disclosure="accordion"] {
+-        --disclosure-content-size: var(--reka-accordion-content-height);
++    /* The region moves only while its state is changing (`region.ts` writes `data-armed`).
++       One that mounts open, or that a hidden tab shows again, is already where it
++       belongs. */
++    .disclosure-region[data-armed] {
++        transition: grid-template-rows var(--spring-present-duration) var(--spring-present);
+     }
+ 
+-    .disclosure-content[data-state="open"] {
+-        animation-name: disclosure-open;
++    /* The first frame of a region that enters the page as it opens. */
++    @starting-style {
++        .disclosure-region[data-armed][data-state="open"] {
++            grid-template-rows: minmax(0, 0fr);
++        }
+     }
+ 
+-    .disclosure-content[data-state="closed"] {
+-        animation-name: disclosure-close;
++    /* A `grid-area` in a site's class would open a second row, which never closes. */
++    .disclosure-region > * {
++        grid-area: 1 / 1 !important;
++        min-inline-size: 0;
+     }
+ 
+-    /* A region animates only on a state change after mount. One mounted closed (or
+-       open) is already where it belongs, so until the content component writes
+-       `data-armed` on its first open or close it runs no keyframe, the reduced-motion
+-       fades below included. Without the gate a force-mounted closed region played its
+-       close on mount; reka suppresses the mount animation of a region mounted open only. */
+-    .disclosure-content:not([data-armed])[data-state] {
+-        animation-name: none;
++    /* The body keeps its own height, whatever the row's, so a row of it centred or a list in
++       it never moves as the edge travels. Where a site bounds the region (a capped column),
++       `align-self: stretch; min-block-size: 0` on the body gives it the region's. */
++    .disclosure-region > .disclosure-content-body {
++        align-self: start;
++    }
++
++    /* `overflow: clip` makes no scroll container, so neither a script nor focus scrolls the
++       body inside the region. */
++    .disclosure-content {
++        overflow: clip;
++        color: var(--muted-foreground-strong);
++        font-size: var(--type-small);
++        line-height: var(--type-leading-small);
++    }
++
++    /* `--collapsible-gap` is the space between the trigger and the content: the body's own top
++       padding, so it lies inside the clip and opens and closes with the height (a `gap` on
++       the root appears in one frame when the region mounts). `:where()` holds the rule at
++       zero specificity, so a padding the consumer gives the content in this layer or a later
++       one sets that space instead; unset, the gap falls back to `revert-layer`, handing the
++       property to the layers beneath, so a padding declared in an earlier layer (`base`)
++       stands as well. */
++    :where(.disclosure-content[data-disclosure="collapsible"] > .disclosure-content-body) {
++        padding-block-start: var(--collapsible-gap, revert-layer);
+     }
+ 
+     /* CLOSED AND STILL IN THE PAGE. The region rests as `hidden="until-found"`: the
+@@ -160,7 +161,7 @@
+        a width, that of its nearest positioned ancestor or the window's, so a part inside that
+        measures itself has a line to measure; opening gives it the width of its own place.
+        Where the engine cannot find hidden content, the same rule still hides it. */
+-    .disclosure-content[hidden="until-found" i] {
++    .disclosure-region[hidden="until-found" i] {
+         position: absolute !important;
+         content-visibility: hidden !important;
+         contain-intrinsic-inline-size: 100vw;
+@@ -173,44 +174,52 @@
+ 
+     /* OPENED BY A FIND OR A FAILED CHECK (`found.ts`). The browser scrolls to the words as it
+        shows them, so the region has its full height from that frame and fades in. */
+-    .disclosure-content[data-found] {
+-        animation-name: disclosure-fade-open;
+-        animation-duration: var(--duration-control);
+-        animation-timing-function: var(--ease-standard);
++    .disclosure-region[data-found] {
++        grid-template-rows: minmax(0, 1fr);
++        transition: none;
+     }
+ 
+-    .disclosure-content-body {
+-        padding: 0 0.25rem 1rem;
++    .disclosure-region[data-found] > * {
++        animation: disclosure-found var(--duration-control) var(--ease-standard);
+     }
+-}
+ 
+-/* Under reduced motion the region does not grow or shrink: it is at its full size from
+-   the first frame of the way in and to the last frame of the way out, and fades. */
+-@keyframes disclosure-fade-open {
+-    from {
+-        opacity: 0;
++    .disclosure-content[data-disclosure="accordion"] > .disclosure-content-body {
++        padding: 0 0.25rem 1rem;
+     }
+ }
+ 
+-@keyframes disclosure-fade-close {
+-    to {
++@keyframes disclosure-found {
++    from {
+         opacity: 0;
+     }
+ }
+ 
+ @layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+-        .disclosure-content {
+-            animation-duration: 150ms !important;
+-            animation-timing-function: var(--exit-curve) !important;
++        /* The region does not grow or shrink: it is at its full height from the first frame of
++           the way in to the last of the way out, and fades. `!important`, since the shared
++           reduced-motion rule is in a later layer. */
++        .disclosure-region[data-state="closed"] {
++            opacity: 0;
++        }
++
++        .disclosure-region[data-armed]:not([data-found]) {
++            transition:
++                opacity 150ms var(--exit-curve),
++                grid-template-rows 0s linear !important;
+         }
+ 
+-        .disclosure-content[data-state="open"] {
+-            animation-name: disclosure-fade-open;
++        .disclosure-region[data-armed][data-state="closed"]:not([data-found]) {
++            transition:
++                opacity 150ms var(--exit-curve),
++                grid-template-rows 0s linear 150ms !important;
+         }
+ 
+-        .disclosure-content[data-state="closed"] {
+-            animation-name: disclosure-fade-close;
++        @starting-style {
++            .disclosure-region[data-armed][data-state="open"] {
++                opacity: 0;
++                grid-template-rows: minmax(0, 1fr);
++            }
+         }
+     }
+ 
+diff --git a/src/components/_shared/disclosure/found.ts b/src/components/_shared/disclosure/found.ts
+index fed8e86..039079b 100644
+--- a/src/components/_shared/disclosure/found.ts
++++ b/src/components/_shared/disclosure/found.ts
+@@ -37,7 +37,7 @@ function holdPlace(el: HTMLElement): void {
+     let quiet = 0;
+     const frame = () => {
+         const closing = (document.getAnimations?.() ?? []).some(
+-            (a) => (a as CSSAnimation).animationName === "disclosure-close" && a.playState === "running",
++            (a) => (a as CSSTransition).transitionProperty === "grid-template-rows" && a.playState === "running",
+         );
+         quiet = closing ? 0 : quiet + 1;
+         if (held) {
+@@ -77,7 +77,7 @@ function handFocusOver(el: HTMLElement, trigger: HTMLElement | string | null): v
+  */
+ export function useFoundRegion(region: FoundRegion): {
+     found: Readonly<Ref<boolean>>;
+-    /** Whether the region should open; reka's own regions open themselves on it. */
++    /** Whether the region should open. */
+     onBeforematch: (event: Event) => boolean;
+     onInvalid: (event: Event) => void;
+ } {
+@@ -107,8 +107,6 @@ export function useFoundRegion(region: FoundRegion): {
+     function onBeforematch(event: Event): boolean {
+         const el = event.currentTarget as HTMLElement;
+         const opens = event.target === el && !region.disabled?.();
+-        // Ahead of reka's own listener on the same element, which would toggle the region.
+-        if (!opens) event.stopImmediatePropagation();
+         if (event.target === el) {
+             // A link's target takes the focus next, and the region opens a frame later: the
+             // focus is no longer one that stepped into a closing region.
+diff --git a/src/components/_shared/disclosure/region.ts b/src/components/_shared/disclosure/region.ts
+new file mode 100644
+index 0000000..799b283
+--- /dev/null
++++ b/src/components/_shared/disclosure/region.ts
+@@ -0,0 +1,87 @@
++import { computed, nextTick, ref, watch, type ComputedRef, type Ref } from "vue";
++import { useFoundRegion } from "./found";
++
++export interface DisclosureRegionOptions {
++    open: () => boolean;
++    /** Closed content stays in the page, hidden, where the browser can find it. */
++    kept: () => boolean;
++    /** Closed content stays mounted, at no height and out of reach. */
++    forceMount: () => boolean;
++    disabled: () => boolean;
++    trigger: () => HTMLElement | string | null;
++    /** Open the region through its model, as a press on its trigger would. */
++    show: () => void;
++}
++
++export interface DisclosureRegion {
++    /** The region's element. */
++    region: Ref<HTMLElement | null>;
++    /** Whether the content is in the page. */
++    rendered: ComputedRef<boolean>;
++    /** The region's state, its hold on focus and its listeners. */
++    bind: ComputedRef<Record<string, unknown>>;
++}
++
++/** The height engine's row, and the fade that stands for it under reduced motion. */
++const LEGS = new Set(["grid-template-rows", "opacity"]);
++
++/**
++ * The one height engine: a region whose height is its grid row, `1fr` open and `0fr` closed
++ * (disclosure.css). Nothing is measured. The row resolves to the content's own height, and a
++ * transition starts from the current value, so a press mid-way turns the motion round where it
++ * stands. This holds the content in the page until the row has closed, and arms the transition
++ * only while a change of state is on its way, so a region that mounts open, or that a hidden
++ * tab shows again, stands where it belongs.
++ */
++export function useDisclosureRegion(options: DisclosureRegionOptions): DisclosureRegion {
++    const { open, kept, forceMount, disabled, trigger, show } = options;
++    const region = ref<HTMLElement | null>(null);
++    const shut = ref(!open());
++    const armed = ref(false);
++    const { found, onBeforematch, onInvalid } = useFoundRegion({
++        open,
++        kept,
++        el: () => region.value,
++        trigger,
++        disabled,
++        show,
++    });
++
++    let turn = 0;
++    watch(open, async (next) => {
++        const mine = ++turn;
++        armed.value = true;
++        if (next) shut.value = false;
++        await nextTick();
++        // The region's own travel: what it holds may never come to rest (a spinner).
++        const travel = (region.value?.getAnimations?.() ?? []).filter((animation) =>
++            LEGS.has((animation as CSSTransition).transitionProperty),
++        );
++        await Promise.allSettled(travel.map((animation) => animation.finished));
++        if (mine !== turn) return;
++        armed.value = false;
++        if (!open()) shut.value = true;
++    });
++
++    // A disabled region can't be opened by a find, nor by a form that needs a field in it, so
++    // what it holds leaves the page unless it is force-mounted.
++    const leaves = computed(() => !kept() || (!forceMount() && disabled()));
++    const held = computed(() => forceMount() && !kept());
++    const present = computed(() => held.value || !shut.value);
++
++    return {
++        region,
++        rendered: computed(() => present.value || !leaves.value),
++        bind: computed(() => ({
++            hidden: present.value ? undefined : leaves.value ? "" : "until-found",
++            inert: (held.value && !open()) || undefined,
++            "aria-hidden": (held.value && !open()) || undefined,
++            "data-state": open() ? "open" : "closed",
++            "data-disabled": disabled() ? "" : undefined,
++            "data-armed": armed.value || undefined,
++            "data-found": found.value || undefined,
++            onBeforematch: (event: Event) => void (onBeforematch(event) && show()),
++            onInvalidCapture: onInvalid,
++        })),
++    };
++}
+diff --git a/src/components/_shared/disclosure/scope.ts b/src/components/_shared/disclosure/scope.ts
+new file mode 100644
+index 0000000..d72bf56
+--- /dev/null
++++ b/src/components/_shared/disclosure/scope.ts
+@@ -0,0 +1,28 @@
++import { Comment, Fragment, getCurrentInstance, type VNode } from "vue";
++
++/** In development a comment beside a template's one root makes a fragment of the two. */
++const DEV_ROOT_FRAGMENT = 2048;
++
++function rootOf(tree: VNode): VNode {
++    if (tree.type !== Fragment || !(tree.patchFlag & DEV_ROOT_FRAGMENT)) return tree;
++    const nodes = tree.children as VNode[];
++    return nodes.find((node) => node.type !== Comment) ?? tree;
++}
++
++/**
++ * The scope attributes Vue puts on this component's root for the `<style scoped>` of the
++ * templates that use it. A part whose `class` lands on a box inside its root binds them on
++ * that box, so a site's scoped rule for the class still finds it. Call it in setup.
++ */
++export function useScopeAttrs(): Record<string, ""> {
++    const scopes: Record<string, ""> = {};
++    let instance = getCurrentInstance();
++    while (instance) {
++        const { vnode, parent }: typeof instance = instance;
++        if (vnode.scopeId) scopes[vnode.scopeId] = "";
++        // A wrapper whose one root is this part hands on the scope it stands in.
++        if (!parent || rootOf(parent.subTree) !== vnode) break;
++        instance = parent;
++    }
++    return scopes;
++}
+diff --git a/src/components/accordion/AccordionContent.vue b/src/components/accordion/AccordionContent.vue
+index c98b816..a2010ff 100644
+--- a/src/components/accordion/AccordionContent.vue
++++ b/src/components/accordion/AccordionContent.vue
+@@ -1,19 +1,18 @@
+ <script setup lang="ts">
+-import { computed, ref, toRef, useAttrs, watch, type HTMLAttributes, type Ref } from "vue";
++import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import {
+-    AccordionContent as RekaAccordionContent,
+     injectAccordionItemContext,
+     injectAccordionRootContext,
+     injectCollapsibleRootContext,
+ } from "reka-ui";
+-import { unrefElement } from "@vueuse/core";
+ import { cn } from "../_shared/class-names";
+ import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
+-import { useFoundRegion } from "../_shared/disclosure/found";
++import { useDisclosureRegion } from "../_shared/disclosure/region";
++import { useScopeAttrs } from "../_shared/disclosure/scope";
+ import { useInRowList } from "../_shared/menu/rowList";
+ 
+ export interface AccordionContentProps {
+-    /** Keep the region mounted while closed, for measurement or external animation. */
++    /** Keep the region mounted while closed: at no height, and out of reach. */
+     forceMount?: boolean;
+     class?: HTMLAttributes["class"];
+ }
+@@ -30,33 +29,18 @@ const rootContext = injectCollapsibleRootContext();
+ const accordion = injectAccordionRootContext();
+ const item = injectAccordionItemContext();
+ rootContext.contentId = ids.content;
+-// With `unmountOnHide` false a closed region rests hidden, out of the page's flow and off the
+-// accessibility tree, force-mounted or not. A disabled one can't be opened by a find, nor by
+-// a form that needs a field in it, so what it holds leaves the page unless it is force-mounted.
+-const { unmountOnHide } = rootContext;
+ const inRowList = useInRowList();
+-const kept = computed(() => !unmountOnHide.value && !inRowList);
+-rootContext.unmountOnHide = toRef(
+-    () => !kept.value || (!props.forceMount && (rootContext.disabled?.value ?? false)),
+-) as Ref<boolean>;
+-
+-// The disclosure animates only on a state change after mount (disclosure.css
+-// `[data-armed]`): a region mounted in either state is already where it belongs.
+-const armed = ref(false);
+-watch(rootContext.open, () => {
+-    armed.value = true;
+-});
+-
+-const region = ref();
+-const { found, onBeforematch, onInvalid } = useFoundRegion({
+-    kept: () => kept.value,
+-    el: () => unrefElement(region),
+-    trigger: () => ids.trigger,
++const { region, rendered, bind } = useDisclosureRegion({
+     open: () => rootContext.open.value,
++    kept: () => !rootContext.unmountOnHide.value && !inRowList,
++    forceMount: () => props.forceMount,
+     disabled: () => rootContext.disabled?.value ?? false,
++    trigger: () => ids.trigger,
+     show: () => accordion.changeModelValue(item.value.value),
+ });
+ 
++// The class goes to the box round the slot, and a scoped rule for it goes with it.
++const scope = useScopeAttrs();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => {
+     const {
+@@ -70,23 +54,19 @@ const forwardedAttrs = computed(() => {
+ </script>
+ 
+ <template>
+-    <RekaAccordionContent
+-        v-bind="forwardedAttrs"
+-        as="div"
++    <div
++        v-bind="{ ...forwardedAttrs, ...bind }"
++        :id="ids.content"
++        ref="region"
+         data-slot="accordion-content"
+         data-disclosure="accordion"
+-        ref="region"
+-        :force-mount="forceMount && !kept"
+-        :id="ids.content"
++        role="region"
+         :aria-labelledby="ids.trigger"
+-        :data-armed="armed || undefined"
+-        :data-found="found || undefined"
+-        @beforematch="onBeforematch"
+-        @invalid.capture="onInvalid"
+-        class="disclosure-content"
++        :data-orientation="accordion.orientation"
++        class="disclosure-region disclosure-content"
+     >
+-        <div :class="cn('disclosure-content-body', props.class)">
+-            <slot />
++        <div v-bind="scope" :class="cn('disclosure-content-body', props.class)">
++            <slot v-if="rendered" />
+         </div>
+-    </RekaAccordionContent>
++    </div>
+ </template>
+diff --git a/src/components/collapsible/CollapsibleContent.vue b/src/components/collapsible/CollapsibleContent.vue
+index bf5a2ab..f13e94f 100644
+--- a/src/components/collapsible/CollapsibleContent.vue
++++ b/src/components/collapsible/CollapsibleContent.vue
+@@ -1,18 +1,16 @@
+ <script setup lang="ts">
+-import { computed, ref, toRef, useAttrs, watch, type HTMLAttributes, type Ref } from "vue";
+-import {
+-    CollapsibleContent as RekaCollapsibleContent,
+-    injectCollapsibleRootContext,
+-} from "reka-ui";
+-import { unrefElement } from "@vueuse/core";
++import { computed, useAttrs, type HTMLAttributes } from "vue";
++import { injectCollapsibleRootContext } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
+-import { useFoundRegion } from "../_shared/disclosure/found";
++import { useDisclosureRegion } from "../_shared/disclosure/region";
++import { useScopeAttrs } from "../_shared/disclosure/scope";
+ import { useInRowList } from "../_shared/menu/rowList";
+ 
+ export interface CollapsibleContentProps {
+-    /** Keep the region mounted while closed, for measurement or external animation. */
++    /** Keep the region mounted while closed: at no height, and out of reach. */
+     forceMount?: boolean;
++    /** Lands on the box round the slot, inside the region that grows and shrinks. */
+     class?: HTMLAttributes["class"];
+ }
+ 
+@@ -26,33 +24,18 @@ defineSlots<{ default?: () => unknown }>();
+ const ids = useDisclosureIds();
+ const rootContext = injectCollapsibleRootContext();
+ rootContext.contentId = ids.content;
+-// With `unmountOnHide` false a closed region rests hidden, out of the page's flow and off the
+-// accessibility tree, force-mounted or not. A disabled one can't be opened by a find, nor by
+-// a form that needs a field in it, so what it holds leaves the page unless it is force-mounted.
+-const { unmountOnHide } = rootContext;
+ const inRowList = useInRowList();
+-const kept = computed(() => !unmountOnHide.value && !inRowList);
+-rootContext.unmountOnHide = toRef(
+-    () => !kept.value || (!props.forceMount && (rootContext.disabled?.value ?? false)),
+-) as Ref<boolean>;
+-
+-// The disclosure animates only on a state change after mount (disclosure.css
+-// `[data-armed]`): a region mounted in either state is already where it belongs.
+-const armed = ref(false);
+-watch(rootContext.open, () => {
+-    armed.value = true;
+-});
+-
+-const region = ref();
+-const { found, onBeforematch, onInvalid } = useFoundRegion({
+-    kept: () => kept.value,
+-    el: () => unrefElement(region),
+-    trigger: () => ids.trigger,
++const { region, rendered, bind } = useDisclosureRegion({
+     open: () => rootContext.open.value,
++    kept: () => !rootContext.unmountOnHide.value && !inRowList,
++    forceMount: () => props.forceMount,
+     disabled: () => rootContext.disabled?.value ?? false,
++    trigger: () => ids.trigger,
+     show: () => rootContext.onOpenToggle(),
+ });
+ 
++// The class goes to the box round the slot, and a scoped rule for it goes with it.
++const scope = useScopeAttrs();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => {
+     const {
+@@ -66,22 +49,18 @@ const forwardedAttrs = computed(() => {
+ </script>
+ 
+ <template>
+-    <RekaCollapsibleContent
+-        v-bind="forwardedAttrs"
+-        as="div"
++    <div
++        v-bind="{ ...forwardedAttrs, ...bind }"
++        :id="ids.content"
++        ref="region"
+         data-slot="collapsible-content"
+         data-disclosure="collapsible"
+-        ref="region"
+-        :force-mount="forceMount && !kept"
+-        :id="ids.content"
+         role="region"
+         :aria-labelledby="ids.trigger"
+-        :data-armed="armed || undefined"
+-        :data-found="found || undefined"
+-        @beforematch="onBeforematch"
+-        @invalid.capture="onInvalid"
+-        :class="cn('disclosure-content', props.class)"
++        class="disclosure-region disclosure-content"
+     >
+-        <slot />
+-    </RekaCollapsibleContent>
++        <div v-bind="scope" :class="cn('disclosure-content-body', props.class)">
++            <slot v-if="rendered" />
++        </div>
++    </div>
+ </template>
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index 50f632c..004a1fc 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -1,8 +1,8 @@
+ <script setup lang="ts">
+-import { computed, nextTick, onMounted, ref, useId, useSlots, watch, type HTMLAttributes } from "vue";
++import { computed, ref, useId, useSlots, type HTMLAttributes } from "vue";
+ import { cn } from "../_shared/class-names";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+-import { useFoundRegion } from "../_shared/disclosure/found";
++import { useDisclosureRegion } from "../_shared/disclosure/region";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+@@ -17,22 +17,8 @@ import { installPress } from "../../composables/motion/engage/engageMarks";
+  * SegmentedTabs / DockLayerGroup at the parent governs which layer is
+  * active).
+  *
+- * Recursion-free reveal
+- *
+- * The reveal is the canonical CSS-only animated-reveal pattern
+- * (`grid-template-rows: minmax(0, 0fr) ↔ minmax(0, 1fr)`, transitioned by the
+- * scoped rule below)
+- * which requires no JS watchers and produces no reactive graph. A
+- * JS-watcher collapsible (a reka-ui `<Collapsible>` + `<CollapsibleContent>`
+- * height transition) is deliberately NOT used: under Lighthouse's strict cold-
+- * load discipline (CPU throttle + network throttle + headless Chrome
+- * stable layout gating) reka-ui's `<Presence>` + `<CollapsibleContent>`
+- * height-measurement watchers — `getComputedStyle(node).animationName` +
+- * `getBoundingClientRect()` reads inside a `watch([isOpen,
+- * presentRef.value?.present])` callback — form a non-convergent loop that
+- * trips Vue's 100-iteration recursion cap on `<Configurator>`. The
+- * a11y surface (`role="button"` + `aria-expanded` + `aria-controls`) is the
+- * standard collapsible shape.
++ * The body opens and closes on the Accordion's and the Collapsible's own height engine
++ * (`_shared/disclosure/region.ts`): a grid row, with nothing measured and no scroller.
+  */
+ const props = withDefaults(
+     defineProps<{
+@@ -101,34 +87,16 @@ function onToggle(): void {
+ 
+ const stateAttr = computed(() => (open.value ? "open" : "closed"));
+ 
+-/* CLOSED, THE BODY CAN BE THE BROWSER'S TO FIND (`unmountOnHide` false). Once the row has
+-   closed the body rests as `hidden="until-found"`: no focus, no accessibility tree, and a
+-   find or a text fragment inside it opens the layer. While the row closes, where the engine
+-   cannot find hidden content, and by default, `inert` keeps the body out of reach. */
+-const kept = () => props.unmountOnHide === false;
+-const findable = ref(false);
+-const bodyRef = ref<HTMLElement | null>(null);
+-const resting = ref(!open.value);
+-watch(open, async (next) => {
+-    resting.value = false;
+-    if (next) return;
+-    await nextTick();
+-    // The row's own travel: what the body holds may never come to rest (a spinner).
+-    const running = bodyRef.value?.getAnimations?.() ?? [];
+-    await Promise.allSettled(running.map((animation) => animation.finished));
+-    if (!open.value) resting.value = true;
+-});
+-onMounted(() => (findable.value = "onbeforematch" in HTMLElement.prototype));
+-const hidden = computed(() => (kept() && findable.value && resting.value ? "until-found" : undefined));
+-
+-const show = () => void (open.value = true);
++/* The closed body stays in the page. By default it is `inert`; with `unmountOnHide` false it
++   rests as `hidden="until-found"`, where a find or a text fragment inside it opens the layer. */
+ const triggerRef = ref<HTMLElement | null>(null);
+-const { found, onBeforematch, onInvalid } = useFoundRegion({
++const { region, bind } = useDisclosureRegion({
+     open: () => !!open.value,
+-    kept,
+-    el: () => bodyRef.value,
++    kept: () => props.unmountOnHide === false,
++    forceMount: () => true,
++    disabled: () => false,
+     trigger: () => triggerRef.value,
+-    show,
++    show: () => void (open.value = true),
+ });
+ 
+ const showActions = computed(
+@@ -175,12 +143,10 @@ installPress();
+             :class="
+                 cn(
+                     'configurator-layer-trigger',
+-                    // Glass-atoms section trigger: tap-squish press-spring +
+-                    // transition-control surface cross-fade + the canonical
+-                    // focus-ring under the full four-state contract. The press
+-                    // springs on the same register every band atom uses.
++                    // The section trigger: the control family's colour cross-fade
++                    // (hover and press are fills, styles.css) and the focus ring.
+                     'group w-full py-2',
+-                    'tap-squish transition-control text-start focus-ring',
++                    'transition-control text-start focus-ring',
+                 )
+             "
+             :aria-expanded="open"
+@@ -221,45 +187,19 @@ installPress();
+             <slot name="actions" :open="open" />
+         </div>
+         </div>
+-        <!--
+-            CSS-only animated reveal: the outer grid morphs its single row
+-            from `minmax(0, 0fr)` to `minmax(0, 1fr)` (transitioned by the
+-            scoped rule at the foot of this file); the inner wrapper is
+-            `min-h-0` and clips, so the body collapses cleanly. The row's
+-            floor is 0 rather than `auto`: WebKit keeps an `auto`-floored
+-            `1fr` row at its old height when only the layer's width changes,
+-            so a layer whose column narrows while open would cut off its
+-            last rows, and a floor of 0 has the row sized again. With the
+-            wrapper at `min-h-0` the two floors size the row alike. It clips
+-            both axes: a layer that showed
+-            what does not fit would give the scroller around it a sideways
+-            range, so a row wider than the layer, or a part that moves or
+-            grows past a body with no inline padding, is cut at the layer's
+-            edge, at rest and in motion. `overflow: clip` makes no scroll
+-            container, so neither a script nor focus can scroll the body
+-            sideways inside the layer. Not being a scroll container, the
+-            wrapper would floor at its content's min-content, and the grid's
+-            `auto` column with it; `min-w-0` keeps its minimum width at 0,
+-            so the body lays out at the layer's width and a row that shrinks
+-            (a truncated label, a tab strip that pans its tabs) fits it. No
+-            Vue watchers; no DOM-measurement race. Matches the reka-ui
+-            `data-state` vocabulary so existing consumer CSS (chevron
+-            rotate, etc.) keeps working.
+-        -->
++        <!-- The body opens and closes on the one height engine (disclosure.css). The box between
++             the two fills the region and clips both axes: a layer that showed what does not fit
++             would give the scroller around it a sideways range, so a row wider than the layer
++             is cut at its edge, at rest and in motion, and the body lays out at the layer's
++             width. A site that grows the region past the body's own height makes this box a
++             column, and the body takes the room. -->
+         <div
++            v-bind="bind"
+             :id="bodyId"
++            ref="region"
+             role="region"
+             :aria-label="label"
+-            ref="bodyRef"
+-            :hidden="hidden"
+-            :aria-hidden="!open && !kept()"
+-            :inert="(!open && !hidden) || undefined"
+-            :data-state="stateAttr"
+-            class="configurator-layer-region grid"
+-            :style="{ gridTemplateRows: open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)' }"
+-            :data-found="found || undefined"
+-            @beforematch="onBeforematch($event) && show()"
+-            @invalid.capture="onInvalid"
++            class="configurator-layer-region disclosure-region"
+         >
+             <div class="min-h-0 min-w-0 overflow-clip">
+                 <!-- The inter-row divider reads the
+@@ -287,57 +227,4 @@ installPress();
+     </div>
+ </template>
+ 
+-<style scoped>
+-/*
+- * Section-reveal MOTION. The `grid-template-rows`
+- * `minmax(0, 0fr) ↔ minmax(0, 1fr)` reveal machinery is the
+- * recursion-free CSS-only pattern. Its timing is the travel register —
+- * `--spring-dock` on its OWN `--spring-dock-duration` clock (the clock fence: a
+- * disclosure is coordinated extent under pointer intent, and a spring replayed over
+- * a generic wall clock is the curve compressed). The height axis is a layout
+- * property; the row lands dead, which reads as a quick settle rather than a
+- * sluggish linear ramp. The
+- * chevron rotation is owned by the shared `transition-disclosure` register
+- * (`btn.css`); no scoped chevron transition survives here.
+- *
+- * Under reduced motion the row does not travel and the body does not cut. Opening,
+- * the row takes its new height at once and the body fades in at it; closing, the body
+- * fades where it stands and the row gives up its height when the fade has run. The
+- * fade's clock is `!important`, so no other layered rule replaces it; the row's change
+- * is a zero-length transition held by a delay.
+- */
+-@keyframes configurator-layer-found {
+-    from {
+-        opacity: 0;
+-    }
+-}
+-@layer components.glass {
+-    .configurator-layer-region {
+-        transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
+-    }
+-    /* Opened by a find or a failed check: at its full height at once, and faded in
+-       (`_shared/disclosure/found.ts`). */
+-    .configurator-layer-region[data-found] {
+-        grid-template-rows: minmax(0, 1fr) !important;
+-        transition: none;
+-    }
+-    .configurator-layer-region[data-found] > * {
+-        animation: configurator-layer-found var(--duration-control) var(--ease-standard);
+-    }
+-    @media (prefers-reduced-motion: reduce) {
+-        .configurator-layer-region {
+-            transition: grid-template-rows 0s linear;
+-        }
+-        .configurator-layer-region[data-state="closed"] {
+-            transition-delay: var(--duration-control);
+-        }
+-        .configurator-layer-region > * {
+-            transition: opacity var(--duration-control) var(--ease-standard);
+-            transition-duration: var(--duration-control) !important;
+-        }
+-        .configurator-layer-region[data-state="closed"] > * {
+-            opacity: 0;
+-        }
+-    }
+-}
+-</style>
++<style src="../_shared/disclosure/disclosure.css"></style>

@@ -1,0 +1,36 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tile-1200/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 113ms
+     × the eager graph stays under the modulepreload and byte ceilings 4ms
+(node:33740) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33775) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34229) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36036) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36359) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 68 modulepreloads + 1 entry = 69 files / 584575 B: expected 584575 to be less than or equal to 577536
+ ❯ tests/gates/boot-graph.test.ts:744:44
+    742|
+    743|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    744|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    745|     });
+    746| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 420 passed (421)
+      Tests  1 failed | 3867 passed | 3 expected fail | 1 skipped (3872)
+   Start at  17:03:22
+   Duration  170.35s (transform 6.96s, setup 16.63s, import 63.62s, tests 128.34s, environment 72.72s)
+

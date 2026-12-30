@@ -1,0 +1,17 @@
+FAIL tapset · a control in the sheet, tapped, sets detent to the top (click) {"r":{"t":506,"b":1223.390625,"l":0,"r":390,"dim":0.456209,"op":1,"d":0.4},"log":[0.4]}
+FAIL tapset · a control in the sheet, tapped, sets detent to the top (click, one tick later) {"r":{"t":506,"b":1223.390625,"l":0,"r":390,"dim":0.456209,"op":1,"d":0.4},"log":[0.4]}
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click, 400 ms later) 
+PASS tapset · the same with a mouse 
+FAIL tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · detents {"grow":{"all":18,"hi":524,"lo":506,"big":1,"moved":1},"shrink":{"all":18,"hi":524,"lo":506,"big":1,"moved":1}}
+FAIL tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · no detents {"grow":{"all":240,"hi":547,"lo":307,"big":1,"moved":1},"shrink":{"all":240,"hi":547,"lo":307,"big":1,"moved":1}}
+FAIL focusfilm · focus on a row past the edge glides {"a":{"all":0,"hi":54,"lo":54,"big":0,"moved":0},"r":{"t":54,"b":844.265625,"l":0,"r":390,"dim":0.691848,"op":1,"d":1}}
+FAIL focusfoot · a focused row is not under the foot {"bad":[{"i":3,"top":750,"bottom":797,"foot":771,"hidden":true,"d":0.4},{"i":4,"top":797,"bottom":844,"foot":771,"hidden":true,"d":0.4}],"last":{"i":7,"top":433,"bottom":480,"foot":770,"hidden":false,"d":1}}
+FAIL wheeldown · one flick up at the lowest rung: the sheet stays on the screen {"a":{"all":360,"hi":900,"lo":540,"big":0.336,"moved":37},"dim":[0,0.456],"r":{"t":540,"b":1305,"l":0,"r":1440,"dim":0.456,"op":1,"d":0.4}}
+FAIL nested · list in a wrapper: a finger on it at half raises the sheet {"r0":68,"r":{"t":68,"b":844.46875,"l":0,"r":390,"dim":0.68455,"op":1,"d":0.92},"y":528,"max":1272,"bottom":815.46875}
+FAIL nested · list in a wrapper, contain: a finger on it at half raises the sheet {"r0":68,"r":{"t":68,"b":844.46875,"l":0,"r":390,"dim":0.68455,"op":1,"d":0.92},"y":509,"max":1272,"bottom":815.46875}
+FAIL gone · the row under the finger is replaced mid-drag; the sheet still rests and says so {"r":{"t":127,"b":844.390625,"l":0,"r":390,"dim":0.653791,"op":1,"d":0.4},"log":[]}
+FAIL gone · the same, dragged shut: the sheet closes {"r":{"t":844,"b":1561.390625,"l":0,"r":390,"dim":0,"op":1,"d":0.4},"open":true}
+PASS reduced · a body that grows does not jump 
+PASS swap · detents changed while open 
+PASS reopen · closed and opened mid-exit ends at its rung 
+attack cure chromium: 5 of 16 pass

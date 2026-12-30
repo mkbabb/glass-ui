@@ -1,0 +1,2213 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d308996b107c22290c5d3360bd350ee10171671f..e7a13519be31a3cca7ae8b0f5cb4706d165688dc 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -36,7 +36,6 @@ write in its place, and there are no aliases.
+ 
+ - `cn` takes a border colour by any name (`border-border`, `border-(--edge)`), so the last one you give replaces the ones before it. It knew palette numbers only (`border-red-500`).
+ - `text-small` and `text-caption` take a weight class, and `text-micro` a `leading-*`, in whichever order the rules load.
+-- A cell Chip is one size whatever its `size`, from `chipVariants()` too. The function used to hand back both sizes' classes.
+ - `TableHead` carries `data-slot="table-head"`, and its alignment sits in the Table's stylesheet. `data-align` works as before.
+ - A ToastAction no longer answers to an ancestor with the class `destructive`. No toast has set one since tones came in.
+ 
+@@ -142,11 +141,28 @@ write in its place, and there are no aliases.
+   fades in place. A Chip your list keeps comes back.
+ - **An icon Chip with a remove button is wide enough for both**, and its glyph is the size it
+   is on any other icon Chip. It was squeezed to nothing on a touch screen, and kept its file's
+-  own size elsewhere. A cell Chip's remove button stands under its label there, where
+-  it used to lie over it.
++  own size elsewhere.
+ - **`Card`'s `corner="room"` is `pad="room"`.** It has set only the padding since 11.4.0, and
+   the look is the same.
+ 
++### Options, tiles and strips
++
++- **A strip that chooses a value is a radio group.** A `SegmentedTabs` with no panels is read
++  out as a set of radio buttons, with each option's place in the set, and all four arrow keys
++  move and choose. It was a group of pressed buttons. A strip whose options each name their
++  panel in `controls` is a tablist, as before.
++- **A chosen ToggleGroup item draws a 2px perimeter** at 3:1 or more against what it stands
++  on, in light and dark, in any tone. The fill under it is decoration, so a background of
++  your own no longer has to say which item is chosen. `--selection-tone` colours an item of
++  one line as well as a tile. Under more contrast the item keeps its size.
++- **A chosen item inside a Tooltip or Popover trigger keeps its look.** The trigger's own
++  state used to take it off.
++- **A Card is never an option.** `selected` is removed, with the role, the tab stop and the
++  fills it brought. A set where one is chosen is a ToggleGroup of tiles.
++- **A Card keeps the `role` and `tabindex` you give it.** Glass dropped both.
++- **The Chip's `shape="cell"` is removed.** A picture over a name is a tile.
++- **A Chip's props are checked in a template.** They were typed as anything.
++
+ ### Corner and Chip names that leave
+ 
+ - `--radius`, `--radius-button`, `--radius-tab`, `--radius-badge`, `--radius-dialog`,
+diff --git a/DESIGN.md b/DESIGN.md
+index 73506badebd99c934a4cd8d49ce22e5f75c44638..1b08a5dd4add7ae5208c61ab5b61b5c2edadac55 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -355,7 +355,7 @@ corner except a value named for the round shape.
+ | ------- | ------------------ | -------------- | ----- | ---------------------------------------------------------- |
+ | mark    | `--radius-mark`    | 4px            | 4 px | A badge, the keycap, the checkbox's box, the Metric's loading bar, the Slider's readout, the relay's floor |
+ | control | `--radius-control` | 6px            | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
+-| surface | `--radius-surface` | 0.625rem       | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
++| surface | `--radius-surface` | 0.625rem       | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile |
+ 
+ A site that wants 11.3's round ends back sets `--radius-control: var(--radius-stadium)` at its
+ root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
+diff --git a/MIGRATION.md b/MIGRATION.md
+index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a818598b1 100644
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -66,7 +66,7 @@ name.
+ - **A part's sheet comes whether or not your CSS names it.** A site that picked glass's
+   stylesheets one by one and left out a part it renders now gets that part's sheet from the
+   script. Look for a token of yours with the name of one the part declares on itself: the
+-  Card's `--card-fill` is one, and yours takes another name.
++  Card's `--card-pad` is one, and yours takes another name.
+ 
+ - **`@mkbabb/glass-ui/styles.css` is removed**, with the `dist/component-styles.css` file behind
+   it. Delete the import; the scripts bring what it held.
+@@ -836,9 +836,125 @@ sets those three on its root reaches every control, mark and surface.
+   .filters { --radius-control: var(--radius-stadium); }
+   ```
+ 
++- **`shape="cell"` is removed from `Chip`**, with the `glass-chip--cell` class. A picture over
++  a name, or any option of more than one row, is a tile of a ToggleGroup, whether a reader
++  chooses one or several:
++
++  ```diff
++  - <Chip v-for="s in shapes" :key="s.id" selectable shape="cell" :model-value="picked.includes(s.id)" @update:model-value="toggle(s.id)">
++  -     <Icon :name="s.icon" /> <span>{{ s.name }}</span>
++  - </Chip>
++  + <ToggleGroup v-model="picked" type="multiple" shape="cell" aria-label="Shapes">
++  +     <ToggleGroupItem v-for="s in shapes" :key="s.id" :value="s.id">
++  +         <Icon :name="s.icon" /> <span>{{ s.name }}</span>
++  +     </ToggleGroupItem>
++  + </ToggleGroup>
++  ```
++
++  A Chip nobody presses that you want as a column takes the classes itself:
++  `<Chip class="flex-col">`.
++
++- **A Chip's props are type-checked in a template.** The published type was
++  `Record<string, any>`, so vue-tsc passed `<Chip shape="pill">` and anything else. It now
++  names the shape, the size and the kinds that go together, and refuses the rest.
++
+ - **`--glass-fill-tinted` is declared on the Chip and the glass Badge alone.** It never took
+   your tint on the root. Set `--glass-fill-tint` and `--glass-fill-strength`, as before.
+ 
++### Options, tiles and strips
++
++| Removed | Write |
++|---|---|
++| `selected` on a `Card` | a `ToggleGroup` of tiles |
++| `--card-fill` | nothing; the tiles have their own fill, and the name is yours to use |
++| `shape="cell"` on a `Chip` | `shape="cell"` on a `ToggleGroup` |
++| `glass-chip--cell` | nothing |
++
++- **`selected` is removed from `Card`**, with everything it brought: `role="option"`,
++  `tabindex="0"`, `aria-selected`, `data-selected`, the pointer, the fills and the press. A
++  Card is never an option. Where a reader chooses one of a set, use a ToggleGroup of tiles,
++  which has the roles, the arrow keys and the edge:
++
++  ```diff
++  - <div role="listbox" aria-label="Plan">
++  -     <Card v-for="p in plans" :key="p.id" :selected="plan === p.id" @click="plan = p.id">
++  -         {{ p.name }}
++  -     </Card>
++  - </div>
++  + <ToggleGroup v-model="plan" type="single" shape="cell" aria-label="Plan">
++  +     <ToggleGroupItem v-for="p in plans" :key="p.id" :value="p.id">{{ p.name }}</ToggleGroupItem>
++  + </ToggleGroup>
++  ```
++
++  A `:selected` left on a Card does nothing at run time: it lands on the element as an
++  attribute. Search for it, or turn on `strictTemplates` in your `vueCompilerOptions`, where
++  vue-tsc refuses it.
++
++- **A Card keeps the `role` and `tabindex` you give it.** Both used to be dropped, or
++  replaced where `selected` was set. A Card you gave a `role` to is now announced by it, so
++  read each one: `role="button"` needs a `tabindex` and a key handler, and `role="option"`
++  needs a listbox around it.
++
++  | Before | After | |
++  |---|---|---|
++  | `<Card selected>` added `tabindex="0"` | no `tabindex` | in a list whose arrow keys move the focus, set `tabindex="0"` on one option and `-1` on the rest; under a field that keeps the focus (`aria-activedescendant`), set none |
++  | `<Card selected role="…" tabindex="…">` dropped yours | yours land | |
++  | `<Card role="button" tabindex="0">` dropped both | both land | |
++
++- **A `SegmentedTabs` with no panels is a radio group.** It was `role="group"` with
++  `aria-pressed` on each button. It is `role="radiogroup"`, with `role="radio"` and
++  `aria-checked` on each option, and all four arrow keys move and choose. The markup you
++  write is the same. `[data-active]` still marks the chosen option for your styles.
++
++  | In a stylesheet or a test | 12.0.0 |
++  |---|---|
++  | `[role="group"]` on a strip | `[role="radiogroup"]` |
++  | `[aria-pressed="true"]` on an option | `[aria-checked="true"]`, or `[data-active]` in a stylesheet |
++  | `getByRole("button", { name })` for an option | `getByRole("radio", { name })` |
++  | `toHaveAttribute("aria-pressed", "true")` | `toBeChecked()` |
++
++- **A `SegmentedTabs` is a tablist only when each option names its panel.** `semantics="tabs"`
++  and the underline look were tablists with or without panels. An option takes its panel's
++  `id` in `controls`; options that share one panel name the same `id`. A strip that has
++  panels adds them, or it becomes a radio group and `[role="tab"]` finds nothing:
++
++  ```diff
++    const pages = [
++  -     { label: "Replies", value: "replies" },
++  -     { label: "Messages", value: "messages" },
++  +     { label: "Replies", value: "replies", controls: "page" },
++  +     { label: "Messages", value: "messages", controls: "page" },
++    ];
++  ```
++
++  ```diff
++  - <main>…</main>
++  + <main><div id="page" role="tabpanel" aria-label="Page">…</div></main>
++  ```
++
++- **A chosen `ToggleGroup` item is marked by its perimeter.** It drew a 1px rim at 55% and a
++  fill. It draws a 2px perimeter of solid ink, just inside its box, at 3:1 or more against
++  what it stands on, as a tile does; the fill under it is decoration. Your own `background`
++  on `[data-state="on"]` still replaces the fill, and no longer says which item is chosen, so
++  delete one that was there only for that. Nothing in the item moves.
++
++  Colour the perimeter, the fill and the words with `--selection-tone`, on the group or on an
++  item. A `--toggle-tint` you set still colours all three.
++
++  ```diff
++  - .view-item[data-state="on"] { background: var(--accent); border-color: var(--accent); }
++  + .view-group { --selection-tone: var(--accent); }
++  ```
++
++  The perimeter is the item's `::before`. If you draw on an item's `::before`, move it to
++  `::after` or to an element. Under more contrast the item keeps its size, where its border
++  grew to 2px.
++
++- **A chosen item keeps its look inside a Tooltip or Popover trigger.** The trigger writes its
++  own `data-state` over the item's, and the look went with it. Glass now reads the item's
++  `aria-checked` or `aria-pressed`. A rule of yours on `[data-state="on"]` still misses such
++  an item: write `:is([aria-checked="true"], [aria-pressed="true"])`.
++
+ ### Overlays
+ 
+ - **A modal Dialog or Sheet is in the browser's top layer.** No `z-index` stands over it. If
+diff --git a/README.md b/README.md
+index 69d5bcfe105e3889b44b839f04042cb3dccee586..f4ae1c15e4e4266d1ad55e00a65d52a60aed4f18 100644
+--- a/README.md
++++ b/README.md
+@@ -230,9 +230,9 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
+ | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
+ 
+-**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
++**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a chosen toggle item keeps its fill and its perimeter. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+ 
+-**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
++**A toggle's own colour.** `--selection-tone` on a ToggleGroupItem, or on the group, colours the item while it is chosen: a 2px perimeter, the fill at 20%, and the words in the same hue. The perimeter carries the choice and reads 3:1 or more in any colour. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a chosen item takes the page's ink. Your own `background-color` on a chosen item replaces the fill and leaves the perimeter. `--toggle-tint` is read where no tone is set.
+ 
+ **Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host for solid cards inside one; set on the page round it, it stops at the host in some WebKit builds.
+ 
+diff --git a/demo/stories/compositions/settings.stage.vue b/demo/stories/compositions/settings.stage.vue
+index 1d81a454dd6ad8fcc29f0b1e50140d36c83e4430..1da999ecf6abddc0d8152966541d9f28e8c9d3d8 100644
+--- a/demo/stories/compositions/settings.stage.vue
++++ b/demo/stories/compositions/settings.stage.vue
+@@ -16,9 +16,9 @@ import StageSwap from "../../chassis/variants/StageSwap.vue";
+ type Tab = "account" | "display" | "alerts";
+ 
+ const TABS: SegmentedTabOption<Tab>[] = [
+-    { value: "account", label: "Account" },
+-    { value: "display", label: "Display" },
+-    { value: "alerts", label: "Alerts" },
++    { value: "account", label: "Account", controls: "settings-panel" },
++    { value: "display", label: "Display", controls: "settings-panel" },
++    { value: "alerts", label: "Alerts", controls: "settings-panel" },
+ ];
+ 
+ type Theme = "light" | "dark" | "system";
+@@ -54,7 +54,7 @@ const digest = ref(true);
+                     semantics="tabs"
+                     aria-label="Settings"
+                 />
+-                <StageSwap :swap-key="tab">
++                <StageSwap id="settings-panel" role="tabpanel" aria-label="Settings" :swap-key="tab">
+                     <div v-if="tab === 'account'" class="settings-stage-rows">
+                         <LabeledInput v-model="name" label="Name" layout="horizontal" />
+                         <LabeledInput
+diff --git a/demo/stories/compositions/settings.vue b/demo/stories/compositions/settings.vue
+index 7f71d13be78e42f326c133029764ff9284dda33e..254468c9e713f200c05fc017a002109b4de35bbe 100644
+--- a/demo/stories/compositions/settings.vue
++++ b/demo/stories/compositions/settings.vue
+@@ -4,11 +4,18 @@ import StoryStage from "../../chassis/stage/StoryStage.vue";
+ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import SettingsStage from "./settings.stage.vue";
+ 
+-const snippet = `<Card>
++const snippet = `const tabs = [
++    { value: "alerts", label: "Alerts", controls: "settings" },
++    { value: "reading", label: "Reading", controls: "settings" },
++];
++
++<Card>
+     <CardContent>
+-        <SegmentedTabs v-model="tab" :options="tabs" variant="underline" semantics="tabs" />
+-        <LabeledSwitch v-model="emailAlerts" label="Email alerts" layout="horizontal" />
+-        <LabeledSwitch v-model="digest" label="Weekly digest" layout="horizontal" />
++        <SegmentedTabs v-model="tab" :options="tabs" variant="underline" aria-label="Settings" />
++        <div id="settings" role="tabpanel" aria-label="Settings">
++            <LabeledSwitch v-model="emailAlerts" label="Email alerts" layout="horizontal" />
++            <LabeledSwitch v-model="digest" label="Weekly digest" layout="horizontal" />
++        </div>
+     </CardContent>
+ </Card>`;
+ </script>
+diff --git a/demo/stories/display/card.stage.vue b/demo/stories/display/card.stage.vue
+index d476193c6a3bcaf7d725eb0c14da66dc513c9f26..8ec714a46aafe5875656746770f44f28f51d2e42 100644
+--- a/demo/stories/display/card.stage.vue
++++ b/demo/stories/display/card.stage.vue
+@@ -1,6 +1,5 @@
+ <script setup lang="ts">
+-// Card's stage: one card, an option the reader can press. Density cross-fades the
+-// card; selection rides the card's own tween.
++// Card's stage: one card. Density cross-fades it.
+ import {
+     Card,
+     CardContent,
+@@ -12,21 +11,12 @@ import {
+ import StageSwap from "../../chassis/variants/StageSwap.vue";
+ 
+ withDefaults(defineProps<{ size?: CardSize }>(), { size: "md" });
+-
+-const selected = defineModel<boolean>("selected", { default: false });
+ </script>
+ 
+ <template>
+-    <div class="card-stage" role="listbox" aria-label="Reports">
++    <div class="card-stage">
+         <StageSwap :swap-key="size" class="card-stage-swap">
+-            <Card
+-                :size="size"
+-                :selected="selected"
+-                class="card-stage-card"
+-                @click="selected = !selected"
+-                @keydown.enter.prevent="selected = !selected"
+-                @keydown.space.prevent="selected = !selected"
+-            >
++            <Card :size="size" class="card-stage-card">
+                 <CardHeader>
+                     <CardTitle as="h2">Weekly report</CardTitle>
+                     <CardDescription>Seven days of activity across the team.</CardDescription>
+diff --git a/demo/stories/display/card.vue b/demo/stories/display/card.vue
+index 696e7342bfb09161a85ddbefe7afce7db66a76b1..a7c4cc00e8ba6a766cb1f10e7c6ec6d4dd963ba1 100644
+--- a/demo/stories/display/card.vue
++++ b/demo/stories/display/card.vue
+@@ -9,7 +9,6 @@ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import CardStage from "./card.stage.vue";
+ 
+ const size = ref<CardSize>("md");
+-const selected = ref<"no" | "yes">("no");
+ 
+ const snippet = `<script setup lang="ts">
+ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card";
+@@ -29,11 +28,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card"
+     <StoryPage>
+         <template #stage>
+             <StoryStage size="tall">
+-                <CardStage
+-                    :size="size"
+-                    :selected="selected === 'yes'"
+-                    @update:selected="(v: boolean) => (selected = v ? 'yes' : 'no')"
+-                />
++                <CardStage :size="size" />
+             </StoryStage>
+         </template>
+ 
+@@ -47,14 +42,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card"
+                         { value: 'sm', label: 'Compact' },
+                     ]"
+                 />
+-                <StoryVariantRow
+-                    v-model="selected"
+-                    label="Selected"
+-                    :options="[
+-                        { value: 'no', label: 'No' },
+-                        { value: 'yes', label: 'Yes' },
+-                    ]"
+-                />
+             </StoryVariants>
+         </template>
+ 
+diff --git a/demo/stories/forms/chip.vue b/demo/stories/forms/chip.vue
+index 7ce2470fae886ab45e2832a00a6a85164d8c9817..4c1cb1dd61e11b9aca152e7c753bcde4ef270d9a 100644
+--- a/demo/stories/forms/chip.vue
++++ b/demo/stories/forms/chip.vue
+@@ -70,9 +70,9 @@ const snippet = `<Chip v-model="fourier" selectable tone="var(--viz-fourier)">
+                     </span>
+                 </StoryVariantRow>
+                 <StoryVariantRow label="Shapes">
+-                    <Chip shape="cell">
+-                        <Circle class="size-5" aria-hidden="true" />
+-                        <span>Cell</span>
++                    <Chip>
++                        <Circle class="size-4" aria-hidden="true" />
++                        <span>Rounded</span>
+                     </Chip>
+                     <Chip shape="icon" role="img" aria-label="Icon">
+                         <Sparkles class="size-4" aria-hidden="true" />
+diff --git a/demo/stories/navigation/tabs.stage.vue b/demo/stories/navigation/tabs.stage.vue
+index 05af7bb081e3822715bf73ab79c5e010785887db..2a2275481942a24b855b5292d657f8387dadf4d8 100644
+--- a/demo/stories/navigation/tabs.stage.vue
++++ b/demo/stories/navigation/tabs.stage.vue
+@@ -25,7 +25,6 @@ const VIEWS: SegmentedTabOption[] = [
+         v-model="view"
+         :options="VIEWS"
+         :orientation="orientation"
+-        semantics="tabs"
+         aria-label="View"
+     />
+ </template>
+diff --git a/demo/stories/navigation/tabs.vue b/demo/stories/navigation/tabs.vue
+index e05db93e3e53b2269d20a41b44dace20db22f372..724c02084b387a55816c025b0447166800ebb2f7 100644
+--- a/demo/stories/navigation/tabs.vue
++++ b/demo/stories/navigation/tabs.vue
+@@ -17,10 +17,15 @@ const orientation = ref<SegmentedTabsOrientation>("horizontal");
+ 
+ const doc = ref("notes");
+ const DOCS: SegmentedTabOption[] = [
+-    { label: "Notes", value: "notes" },
+-    { label: "Specs", value: "specs" },
+-    { label: "Logs", value: "logs" },
++    { label: "Notes", value: "notes", controls: "tabs-story-doc" },
++    { label: "Specs", value: "specs", controls: "tabs-story-doc" },
++    { label: "Logs", value: "logs", controls: "tabs-story-doc" },
+ ];
++const DOC_TEXT: Record<string, string> = {
++    notes: "Three notes from this week.",
++    specs: "Two specs, one in review.",
++    logs: "The last run finished at 9:40.",
++};
+ 
+ const snippet = `<script setup lang="ts">
+ import { ref } from "vue";
+@@ -31,10 +36,20 @@ const views = [
+     { label: "Grid", value: "grid" },
+     { label: "List", value: "list" },
+ ];
++
++const doc = ref("notes");
++const docs = [
++    { label: "Notes", value: "notes", controls: "doc-panel" },
++    { label: "Specs", value: "specs", controls: "doc-panel" },
++];
+ <\/script>
+ 
+ <template>
+     <SegmentedTabs v-model="view" :options="views" aria-label="View" />
++
++    <!-- Tabs: each option names the panel it shows -->
++    <SegmentedTabs v-model="doc" :options="docs" variant="underline" aria-label="Document" />
++    <div id="doc-panel" role="tabpanel" aria-label="Document">…</div>
+ </template>`;
+ </script>
+ 
+@@ -59,12 +74,17 @@ const views = [
+                     ]"
+                 />
+                 <StoryVariantRow label="Underline">
+-                    <SegmentedTabs
+-                        v-model="doc"
+-                        :options="DOCS"
+-                        variant="underline"
+-                        aria-label="Document"
+-                    />
++                    <div class="flex flex-col gap-2">
++                        <SegmentedTabs
++                            v-model="doc"
++                            :options="DOCS"
++                            variant="underline"
++                            aria-label="Document"
++                        />
++                        <p id="tabs-story-doc" role="tabpanel" aria-label="Document" class="text-small text-muted-foreground">
++                            {{ DOC_TEXT[doc] }}
++                        </p>
++                    </div>
+                 </StoryVariantRow>
+             </StoryVariants>
+         </template>
+diff --git a/src/components/card/Card.vue b/src/components/card/Card.vue
+index b388d7992e9f07bd5fa151e480f81ce98d420fc0..ec85dbc97d38309e2c1b90c838ebd6cb47a8fb02 100644
+--- a/src/components/card/Card.vue
++++ b/src/components/card/Card.vue
+@@ -1,5 +1,4 @@
+ <script setup lang="ts">
+-import { computed } from "vue";
+ import { cn } from "../_shared/class-names";
+ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
+ 
+@@ -11,7 +10,9 @@ export type CardPad = "card" | "room";
+ 
+ /**
+  * A semantic content group. Material concerns are forwarded to Surface; the card
+- * owns proportion, anatomy, and — when `selected` is present — engagement.
++ * owns proportion and anatomy. It is never an option: a set where one is chosen is a
++ * ToggleGroup of tiles, and a list of its own writes each card's `role`, `tabindex` and
++ * `aria-selected`, which land as written.
+  *
+  * `material` is SEVERED (DAG, via `_shared/surface`): the card is the elevated
+  * role by construction, which is Surface's own default, so the axis added a knob
+@@ -22,16 +23,14 @@ export type CardPad = "card" | "room";
+  * (`styles/paper.css`), which a card that wants it takes on the element.
+  * `cartoon` / `grid` / `metal` / `variant` / `dataHue` /
+  * `dataHueStrength` are struck: three of them wrote a class a consumer can write
+- * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue`+`selected` were one
+- * state wearing three props. A per-instance rim hue is `--glass-accent`, written
++ * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue` were one state wearing
++ * two. A per-instance rim hue is `--glass-accent`, written
+  * by the consumer on the element.
+  */
+ export interface CardProps extends SurfaceProps {
+     size?: CardSize;
+     /** The opt-in elevation. Card owns this axis; Surface no longer has one. */
+     shadow?: boolean;
+-    /** Presence makes the card an option: role, tabindex, aria-selected, states. */
+-    selected?: boolean;
+     /**
+      * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
+      * room's padding, 20 px (12 px on a narrow screen), as a Dialog and a Sheet have. Default
+@@ -44,21 +43,11 @@ export interface CardProps extends SurfaceProps {
+ const props = withDefaults(defineProps<CardProps>(), {
+     size: "md",
+     shadow: true,
+-    /* Declared so Vue's BOOLEAN CASTING does not fire. An absent `Boolean` prop
+-       resolves to `false`, not `undefined` — which would make every card in the
+-       library an option with a tab stop. A declared `undefined` default wins over
+-       the cast, and absence stays absence. */
+-    selected: undefined,
+ });
+-
+-/* PRESENCE, not truth, is the signal: `selected` unset leaves a card inert prose;
+-   `selected="false"` is an unselected OPTION, which owes a role and a tab stop. */
+-const selectable = computed(() => props.selected !== undefined);
+ </script>
+ 
+ <template>
+     <Surface
+-        :data-engagement="selectable ? 'chosen' : undefined"
+         v-bind="$attrs"
+         data-slot="card"
+         :tier="tier"
+@@ -69,10 +58,6 @@ const selectable = computed(() => props.selected !== undefined);
+         :data-shadow="shadow || undefined"
+         :data-size="size"
+         :data-pad="pad === 'room' ? 'room' : undefined"
+-        :data-selected="selected ? 'true' : undefined"
+-        :role="selectable ? 'option' : undefined"
+-        :tabindex="selectable ? 0 : undefined"
+-        :aria-selected="selectable ? (selected ? 'true' : 'false') : undefined"
+         :class="cn('card', props.class)"
+     >
+         <slot />
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index bdc6086148c9f37dd994c14d6e72f151bb47eb17..18088707b9b4d6eb68baa256c7611f0de3fbade3 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -23,6 +23,18 @@ at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not cli
+ `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
+ about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
+ 
++## A Card is not an option
++
++A Card has no selected state and no press of its own. Where a reader chooses one of a set,
++use a ToggleGroup of tiles (`<ToggleGroup type="single" shape="cell">`), which brings the
++roles, the arrow keys and the selected edge.
++
++Where the Cards sit in a list you drive yourself, such as search results under a field that
++keeps the focus, write the `role`, `tabindex` and `aria-selected` on each Card. They land as
++you write them, and glass adds none. In a list whose field keeps the focus
++(`aria-activedescendant`) the options take no `tabindex`; in one whose arrow keys move the
++focus, one option has `tabindex="0"` and the rest `-1`.
++
+ ## The corner it publishes
+ 
+ Every Card publishes its corner as `--radius-ctx` and its padding as `--radius-inset`, so
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 121eaf9f8b12621afb11bfb62c6cea663d35dd4c..a2f28a14490ee2f4269e5351fd9a5283d59e8dcf 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -1,18 +1,4 @@
+-/* Card owns structure, proportion and — on the selectable arm — its own
+-   engagement register. Surface owns every plate material. */
+-
+-/* The selectable card's state FILL, registered so it interpolates. A bare custom
+-   property in a gradient jumps between endpoints; registered, the fill glides on
+-   the light channel's own envelope. `inherits: false` — a card never pushes its
+-   state onto a nested card. (The `@property --fade-start` in utilities/base.css
+-   is the precedent: a component's typed property rides its own recipe file.)
+-   The VALUES are the register's — `--fill-hover` / `--fill-selected`
+-   (tokens/color-radius.css §1.3); nothing is minted here. */
+-@property --card-fill {
+-    syntax: "<color>";
+-    inherits: false;
+-    initial-value: transparent;
+-}
++/* Card owns structure and proportion. Surface owns every plate material. */
+ 
+ @layer components.glass {
+     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
+@@ -97,9 +83,7 @@
+ 
+     .card.card {
+         /* The lift and the edge are the two channels that move; both are light,
+-           neither is spatial, so both ride the light clock. `.card[role="option"]`
+-           restates the whole coherent list rather than patching a duration —
+-           a shorthand is a shorthand. */
++           neither is spatial, so both ride the light clock. */
+         transition:
+             box-shadow var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -113,95 +97,6 @@
+         box-shadow: var(--card-cast);
+     }
+ 
+-    /* ── ENGAGEMENT — the register the card advertised and never wore.
+-       `.glass-card` (glass/surfaces.css) owns a focus/hover composition under a
+-       comment asserting that `<Card>` "owns its own hover composition"; `<Card>`
+-       has never emitted that class, and the module carries zero hover and zero
+-       focus rules. The engagement half of `.glass-card` re-homes HERE, keyed on
+-       the card itself (C-4: the class splits by halves and dies; the material
+-       half folds onto `.glass-resting`). No `:where(.glass-card, .card)` widening.
+-
+-       The arm is the SELECTABLE card only. An inert content group is not a
+-       control and gets no pointer answer — which is what "the plate stays
+-       static; the control owns activation" meant all along.
+-
+-       THE FILL CARRIES THE STATE, the accent rim is a locator (atlas's own
+-       contract comment: "the ring, not the slab"). The fill rides a gradient
+-       rather than `background-color` because the plate's colour IS the
+-       `background` the veil recipe writes — a state that clobbers it would erase
+-       the material to paint 5% of ink. */
+-    .card[role="option"] {
+-        cursor: pointer;
+-        scale: 1;
+-        background-image: linear-gradient(var(--card-fill), var(--card-fill));
+-        transition:
+-            --card-fill var(--engage-control-engage-release) var(--ease-standard),
+-            box-shadow var(--engage-control-engage-release) var(--ease-standard),
+-            border-color var(--engage-control-engage-release) var(--ease-standard),
+-            background-color var(--duration-fast) var(--ease-standard),
+-            backdrop-filter var(--duration-fast) var(--ease-standard),
+-            outline-color var(--duration-instant) var(--ease-standard);
+-    }
+-
+-    /* The ring is an `outline`: a `box-shadow` ring loses to
+-       `button/styles.css`'s (0,4,0) rule on any card that contains a button, and
+-       a ring that the thing it rings can delete is not a ring. The glow leg is
+-       legal here because this rule owns the COMPLETE resting list (C-7) — it
+-       appends to `--card-cast` instead of replacing it. */
+-    .card[role="option"] {
+-        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+-        outline-offset: 2px;
+-    }
+-    .card[role="option"]:focus-visible {
+-        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+-        outline-offset: 2px;
+-    }
+-
+-    .card.glass-resting[role="option"][data-shadow]:focus-visible {
+-        box-shadow: var(--card-cast), 0 0 8px oklch(from var(--foreground) l c h / 0.15);
+-    }
+-
+-    /* Persistent state. `--fill-selected` (0.12) is a rung hover cannot mint. */
+-    .card[role="option"][data-selected="true"] {
+-        --card-fill: oklch(from var(--foreground) l c h / var(--fill-selected));
+-    }
+-
+-    /* HOVER IS BRACKETED. On a coarse pointer `:hover` latches on tap and stays
+-       latched, painting a card as permanently pointed-at. */
+-    @media (hover: hover) {
+-        /* The ATTACK channel. `transition` is a shorthand, so the whole coherent
+-           list is restated. */
+-        .card[role="option"]:hover {
+-            --card-fill: oklch(from var(--foreground) l c h / var(--fill-hover));
+-            transition:
+-                --card-fill var(--engage-control-engage-attack) var(--ease-standard),
+-                box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+-                border-color var(--engage-control-engage-attack) var(--ease-standard),
+-                background-color var(--duration-fast) var(--ease-standard),
+-                backdrop-filter var(--duration-fast) var(--ease-standard);
+-        }
+-
+-        /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
+-           0.17), not a third rung and not a minted token. */
+-        .card[role="option"][data-selected="true"]:hover {
+-            --card-fill: oklch(
+-                from var(--foreground) l c h / calc(var(--fill-hover) + var(--fill-selected))
+-            );
+-        }
+-    }
+-
+-    /* A press is a fill step, by pointer or by key: the card takes one hover rung past its
+-       hovered fill, selected or not. */
+-    .card[role="option"]:is(:active, [data-press]) {
+-        --card-fill: oklch(from var(--foreground) l c h / calc(var(--fill-hover) * 2));
+-    }
+-
+-    .card[role="option"][data-selected="true"]:is(:active, [data-press]) {
+-        --card-fill: oklch(
+-            from var(--foreground) l c h / calc(var(--fill-hover) * 2 + var(--fill-selected))
+-        );
+-    }
+-
+     /* ── ANATOMY ─────────────────────────────────────────────────────────────── */
+     .card-header {
+         display: grid;
+@@ -248,11 +143,4 @@
+         gap: var(--card-gap);
+         padding: var(--card-group-gap) var(--card-pad) var(--card-pad);
+     }
+-
+-    /* Forced colours: the ring in the system's ink. */
+-    @media (forced-colors: active) {
+-        .card[role="option"]:focus-visible {
+-            outline-color: Highlight;
+-        }
+-    }
+ }
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 088198fee8d22564f7844bcc9d3b0bac90d7816b..c06eca00f769dc2764383b73aca7c232a956f908 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -23,10 +23,12 @@ defineOptions({ name: "Chip", inheritAttrs: false });
+  * `:default-value` never seeded. Giving `defaultValue` the same treatment is a
+  * REGRESSION, not a symmetry: with both undefined, `Toggle` resolves no pressed state
+  * at all and Vue omits the attribute, stripping `aria-pressed` from a plain
+- * `<Chip selectable>`. One key, measured. */
+-const props: Readonly<ChipProps> = withDefaults(defineProps<ChipProps>(), {
+-    modelValue: undefined,
+-});
++ * `<Chip selectable>`. One key, measured.
++ *
++ * The default is written in the destructure because `withDefaults` over this union loses its
++ * types: the component's props were then `Record<string, any>`, and no page's Chip was
++ * checked. */
++const { modelValue = undefined, ...props } = defineProps<ChipProps>();
+ 
+ const emit = defineEmits<{
+     "update:modelValue": [value: boolean];
+@@ -88,7 +90,7 @@ const mergedStyle = computed<StyleValue>(() => [
+  * no button: the root carries the state its toggle holds, for the paint. */
+ const pressed = ref(props.defaultValue ?? false);
+ const on = computed(() =>
+-    props.modelValue === undefined ? pressed.value : props.modelValue === true,
++    modelValue === undefined ? pressed.value : modelValue === true,
+ );
+ function select(value: boolean): void {
+     pressed.value = value;
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 83d1b97d53fe5f81f5db5b1d4b93b8157f3253d6..012b1124c5bf60ccf66b94df15c36bb3c142984d 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -24,11 +24,10 @@ independent from geometry:
+   event. Take the item out of the list then. A Chip still in the list a quarter of a
+   second later comes back. Key the list by its items: under an index key Vue gives the
+   leaving Chip to the next item, which then stands unseen until it comes back.
+-- `shape: rounded | cell | icon` — geometry only. It never changes role, focus,
++- `shape: rounded | icon` — geometry only. It never changes role, focus,
+   state, or events. `rounded`, the default, takes the control corner
+   (`--radius-control`); `icon` is a square box sized to its glyph, on the control corner,
+-  and widens for its remove button where it has one;
+-  `cell` is a column chip on the card corner (`--radius-card`). For round ends, set
++  and widens for its remove button where it has one. For round ends, set
+   `--radius-control: var(--radius-stadium)` on the Chip or on the row that holds it.
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
+@@ -37,4 +36,6 @@ independent from geometry:
+ 
+ An unplated glyph is ordinary DOM. Interactive icon-only chips need an accessible
+ name on their actual button. Use ToggleGroup or SegmentedTabs when the owner requires
+-exclusive selection or roving focus rather than coordinating independent chips by hand.
++exclusive selection or roving focus rather than coordinating independent chips by hand. An
++option of more than one row, such as a picture over a name, is a ToggleGroup's tile
++(`shape="cell"` on the group), whether one is chosen or several.
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 5d9cec57b02f5ef44940e33135411e30b2b1e6c6..48d76a8ff18f996b83090b2a3553a2d06decd07c 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -12,11 +12,10 @@ const SIZE = {
+     md: "gap-1.5 px-3.5 py-1.5 text-small",
+     lg: "gap-2 px-5 py-2 text-[length:var(--type-body)]/(--type-leading-body) font-sans font-normal",
+ } as const;
+-/* A cell and an icon Chip take their box and type from here, never SIZE's: joined, SIZE's
++/* An icon Chip takes its box and type from ICON_SIZE, never SIZE's: joined, SIZE's
+  * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. */
+ const SHAPE = {
+     rounded: "",
+-    cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro font-sans",
+     icon: "glass-chip--icon not-data-removable:aspect-square not-data-removable:p-0 data-removable:px-1.5",
+ } as const;
+ /* An icon Chip's box is square, and widens for a remove button. */
+@@ -41,7 +40,7 @@ export function chipVariants(options: ChipVariants = {}): string {
+     return joinClassValues(
+         BASE,
+         options.interactive && INTERACTIVE,
+-        shape === "icon" ? ICON_SIZE[size] : shape !== "cell" && SIZE[size],
++        shape === "icon" ? ICON_SIZE[size] : SIZE[size],
+         SHAPE[shape],
+         options.class,
+         options.className,
+diff --git a/src/components/chip/glass-chip.css b/src/components/chip/glass-chip.css
+index 6bccbe02b4fb1c72b54e11b674bf60408deaf0de..e5196d9c12636135a7478e471d4875ac06033b5d 100644
+--- a/src/components/chip/glass-chip.css
++++ b/src/components/chip/glass-chip.css
+@@ -159,12 +159,7 @@
+     }
+ 
+     /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
+-       `cell` reads the card corner; `icon` is a square box on the control corner. */
+-    .glass-chip--cell,
+-    .glass-chip--cell.glass-capsule {
+-        border-radius: var(--radius-card);
+-    }
+-
++       `icon` is a square box on it. */
+     .glass-chip--icon,
+     .glass-chip--icon.glass-capsule {
+         border-radius: var(--radius-control);
+@@ -282,17 +277,6 @@
+             background: transparent;
+         }
+ 
+-        /* A cell Chip is a column, so its remove button stands under the label. */
+-        .glass-chip--cell[data-removable]::before {
+-            content: none;
+-        }
+-
+-        .glass-chip--cell > .glass-chip__remove {
+-            position: relative;
+-            inset: auto;
+-            translate: none;
+-        }
+-
+         .glass-chip__remove > span {
+             display: inline-grid;
+             inline-size: 1.25rem;
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index 11883877eed2bc1d3358c3d8ca07664a564fdacd..92370e932940f8e519c116a447f7cea40ba06453 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -21,11 +21,12 @@ ONE component, two materials:
+ - **`underline`** — panel-navigation tabs with an underline indicator: the same
+   measured node, drawn as its edge instead of filled.
+ 
+-`semantics="toggle"` exposes `role="group"` + `aria-pressed` buttons;
+-`semantics="tabs"` exposes `role="tablist"` / `role="tab"` + `aria-selected`.
+-When omitted, compatibility defaults preserve the historical pairing: pill is
+-toggle semantics and underline is tab semantics. Material remains independent,
+-so `variant="pill" semantics="tabs"` is the glass-pill panel-navigation form.
++`semantics="toggle"` is a radio group: `role="radiogroup"`, and `role="radio"` with
++`aria-checked` on each option. `semantics="tabs"` is a tablist (`role="tablist"`,
++`role="tab"`, `aria-selected`, `aria-controls`) once every option names its panel in
++`controls`; a strip with no panels has no tabs, so without them it is a radio group too.
++Unset, `pill` is `toggle` and `underline` is `tabs`. The material is independent, so
++`variant="pill" semantics="tabs"` is the glass-pill panel-navigation form.
+ 
+ `activation="automatic"` (default) selects as roving focus moves.
+ `activation="manual"` moves focus independently and selects only on Enter,
+@@ -37,15 +38,23 @@ a `<Select>` below the breakpoint.
+ 
+ ### ARIA semantics (load-bearing)
+ 
+-The role is keyed to `semantics`, not the look:
++The role follows what the strip does, not its look:
+ 
+-- `tabs` is **panel navigation** — `role="tablist"` / `role="tab"` +
+-  `aria-selected`. Exactly one tab active; each reveals a distinct panel.
+-- `toggle` is the **ToggleGroup-shaped surface** — `role="group"` +
+-  `aria-pressed`. No panel swap; the toggles flip state on a shared view.
++- **It shows a panel**: `semantics="tabs"`, with the panel's `id` in each option's
++  `controls`. Options that share one panel name the same `id`. Its arrows are its axis's
++  two, with Home and End.
+ 
+-Reach for `semantics="tabs"` for mutually-exclusive PANEL navigation and
+-`semantics="toggle"` for a single-select control that mutates one surface.
++  ```vue
++  <SegmentedTabs v-model="page" :options="[
++      { label: 'Account', value: 'account', controls: 'settings' },
++      { label: 'Alerts', value: 'alerts', controls: 'settings' },
++  ]" semantics="tabs" aria-label="Settings" />
++  <div id="settings" role="tabpanel" aria-label="Settings">…</div>
++  ```
++
++- **It chooses a value**: a sort order, a unit, a filter. A radio group, announced with
++  its place in the set ("Day, radio button, 1 of 4"). Every arrow moves, as in any radio
++  group. Give it an `aria-label`.
+ 
+ ---
+ 
+@@ -76,10 +85,9 @@ The writer is `useSelectionIndicator`, the library's ONE traveling-indicator wri
+ reached through `useSelectionGroup`. It writes geometry only; nothing in the engine
+ deforms the indicator.
+ 
+-State is `[data-active]`, presence-gated, on both semantics. `[aria-pressed]` and
++State is `[data-active]`, presence-gated, in both roles. `[aria-checked]` and
+ `[aria-selected]` are two spellings of one fact, and a paint rule that picks one is
+-dead on the other. The ARIA attributes themselves are untouched: they are the
+-accessibility contract, not the paint hook.
++dead on the other.
+ 
+ ---
+ 
+@@ -238,7 +246,7 @@ one that overflows pans it.
+   per mount, with the responsive collapse carved because zero is correct there (c);
+   no anchor-positioning engine survives in the tabs sheets (d); the glide carries no
+   deform, press scale, capsule hover, label delay or wake (e). Bite: restore the
+-  `::before` underline engine, key `aria-pressed` in a sheet, or put a `scale` leg
++  `::before` underline engine, key `aria-checked` in a sheet, or put a `scale` leg
+   back on the indicator transition → RED. The motion itself is sampled per frame in
+   a browser by `tests-visual/SegmentedTabs.glide.spec.ts`.
+ - ~~`proof:tabs-unified` · `proof:no-god-module` · `proof:colocation`~~
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 9f8f1ac8534b214e2128fa940c3d88aee918284d..0e47b87bc8c89b9521cbcf10444903d8a2dfc20a 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -51,13 +51,9 @@ const buttonRefs = ref<HTMLElement[]>([]);
+ 
+ const isUnderline = computed(() => props.variant === "underline");
+ const isVertical = computed(() => props.orientation === "vertical");
+-const isTabsSemantic = computed(
+-    () => props.semantics === "tabs" || (!props.semantics && isUnderline.value),
+-);
+-
+ // ONE indicator node, both materials. It used to exist only on the pill, with the
+ // underline drawn as a `::before` pseudo position-anchored to `[aria-selected]` —
+-// two engines, and the second one had no indicator at all under `semantics="toggle"`
++// two engines, and the second one had no indicator at all on a strip that is no tablist
+ // (no `anchor-name` is minted, `anchor()` is invalid at computed-value time, and the
+ // rule collapsed to a zero-width box). Now the measured node IS the mark: the pill
+ // fills it, the underline draws its edge. Safari-identical by construction, because
+@@ -76,6 +72,16 @@ const { responsiveCfg, stripValue, stripOptions, mobileAriaLabel, showMobileSele
+         model,
+     });
+ 
++// A tab reveals a panel, so the strip is a tablist only when it asks to be one and every
++// option it renders names its panel. Any other strip chooses one of its options: a radio group.
++const role = computed<"tablist" | "radiogroup">(() =>
++    (props.semantics ?? (isUnderline.value ? "tabs" : "toggle")) === "tabs" &&
++    stripOptions.value.length > 0 &&
++    stripOptions.value.every((option) => option.controls)
++        ? "tablist"
++        : "radiogroup",
++);
++
+ // The rendered strip owns one coherent selection projection. When a responsive
+ // desktop subset excludes the mobile-selected value, its enabled fallback drives
+ // ARIA, indicator paint, and roving focus together. The projection is expressed as a
+@@ -97,7 +103,9 @@ const stripModel = computed<T | undefined>({
+ const selection = useSelectionGroup<SegmentedTabOption<T>>({
+     options: stripOptions,
+     model: stripModel,
+-    role: computed(() => (isTabsSemantic.value ? "tablist" : "group")),
++    role,
++    // Every arrow moves in a radio group; a tablist moves on its own axis.
++    arrows: computed(() => (role.value === "radiogroup" ? "grid" : "axis")),
+     vertical: isVertical,
+     activation: computed(() => props.activation),
+     containerRef,
+@@ -105,7 +113,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
+     buttonRefs,
+ });
+ 
+-const { select, rovingTabindex, singleSliderStyle } = selection;
++const { select, rovingTabindex, singleSliderStyle, itemAttrs } = selection;
+ const onStripKeydown = selection.onKeydown;
+ const isActive = (value: T) => selection.isSelected(value);
+ 
+@@ -167,15 +175,15 @@ installPress();
+         </Select>
+     </div>
+ 
+-    <!-- Material and semantics are independent: `variant` owns the look;
+-         `semantics` owns role/state, defaulting to the historical mapping. -->
++    <!-- The look and the role are independent: `variant` owns the look, and `semantics`
++         with the options' panels owns the role. -->
+     <div
+         v-else
+         ref="containerRef"
+-        :role="isTabsSemantic ? 'tablist' : 'group'"
++        :role="role"
+         :aria-label="props.ariaLabel"
+         :aria-orientation="
+-            isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
++            role === 'tablist' ? (isVertical ? 'vertical' : 'horizontal') : undefined
+         "
+         :data-overflow="strip.overflow.value"
+         :class="
+@@ -220,7 +228,7 @@ installPress();
+         >
+             <!-- THE ONE indicator node — both materials, every engine, always present.
+                  `aria-hidden` because it is pure decoration and would otherwise be a
+-                 non-`tab` element child of a `role="tablist"`. -->
++                 child that the strip's role doesn't allow. -->
+             <div
+                 ref="indicatorRef"
+                 aria-hidden="true"
+@@ -241,9 +249,9 @@ installPress();
+                  an explanatory tooltip has the wrong label), so nine duplicated
+                  attributes and a three-prop slot cannot diverge. `data-active` is
+                  PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
+-                 hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
++                 hook for both roles, because `[aria-checked]` and `[aria-selected]`
+                  are two spellings of one state and paint may not know which. The ARIA
+-                 attributes themselves are untouched. -->
++                 itself is the engine's, by role. -->
+             <template v-for="(option, idx) in stripOptions" :key="option.value">
+                 <button
+                     data-engagement="chosen"
+@@ -254,7 +262,6 @@ installPress();
+                         }
+                     "
+                     class="segmented-tab"
+-                    :role="isTabsSemantic ? 'tab' : undefined"
+                     :tabindex="rovingTabindex(idx)"
+                     v-bind="{
+                         // Presence-gated, in the house form the landed emit sites use
+@@ -262,12 +269,8 @@ installPress();
+                         // on, the key absent when off. `data-active=&quot;false&quot;` would make
+                         // `[data-active]` match every tab in the strip.
+                         ...(isActive(option.value) ? { 'data-active': '' } : {}),
+-                        ...(isTabsSemantic
+-                            ? {
+-                                  'aria-selected': isActive(option.value) ? 'true' : 'false',
+-                                  'aria-controls': option.controls || undefined,
+-                              }
+-                            : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
++                        ...itemAttrs(option.value),
++                        ...(role === 'tablist' ? { 'aria-controls': option.controls } : {}),
+                     }"
+                     :disabled="option.disabled"
+                     :class="[option.disabled && 'is-disabled']"
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 081cfb3f5a2fe5045e4b4f909ac39667165b231d..683abcb076c4bb5b55ef8633d46a275b418e396f 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -31,7 +31,7 @@
+    on hover or press. Labels change colour on `--duration-fast` with no delay.
+    Under reduced motion the indicator snaps and the colour fade stays.
+ 
+-   STATE IS `[data-active]`, PRESENCE-GATED, on both semantics. `[aria-pressed]`
++   STATE IS `[data-active]`, PRESENCE-GATED, in both roles. `[aria-checked]`
+    and `[aria-selected]` are two spellings of one state and a paint rule that picks
+    one is dead on the other.
+    ════════════════════════════════════════════════════════════════════════ */
+@@ -412,7 +412,7 @@
+         }
+     }
+ 
+-    /* ONE state seam, both semantics. `[aria-pressed]` and `[aria-selected]` are two
++    /* ONE state seam, both roles. `[aria-checked]` and `[aria-selected]` are two
+        spellings of one fact and a paint rule that picks one is dead on the other. The
+        arriving label takes full ink with no delay. */
+     .segmented-tab[data-active] {
+diff --git a/src/components/tabs/types.ts b/src/components/tabs/types.ts
+index 0019b9886670712513905755132f266382edb10a..5b41ff385c28fed5dd4166311ffbccd2643b00c9 100644
+--- a/src/components/tabs/types.ts
++++ b/src/components/tabs/types.ts
+@@ -14,10 +14,9 @@ export interface SegmentedTabOption<V extends string = string> {
+     icon?: string;
+     disabled?: boolean;
+     /**
+-     * The `id` of the tabpanel this option reveals. When set and semantics resolve to
+-     * `tabs`, it is emitted as the tab's `aria-controls`, completing the APG
+-     * tablist↔tabpanel linkage for consumers that own a panel. Ignored in `toggle`
+-     * semantics (a toggle group mutates a shared surface, not a distinct panel).
++     * The `id` of the panel this option reveals, written as the tab's `aria-controls`.
++     * A strip with `semantics="tabs"` is a tablist when every option it renders has one;
++     * otherwise it is a radio group, which reveals no panel and writes no `aria-controls`.
+      */
+     controls?: string;
+ }
+@@ -25,8 +24,8 @@ export interface SegmentedTabOption<V extends string = string> {
+ /** The two materials: `pill` is the default glass capsule; `underline` is the paper ink hairline. */
+ export type SegmentedTabsVariant = "pill" | "underline";
+ 
+-/** The interaction semantic, independent of material. `toggle` exposes a
+- *  group of pressed buttons; `tabs` exposes a tablist with selected tabs. */
++/** What the strip does, independent of material. `toggle` chooses one of its options, a
++ *  radio group; `tabs` shows one of its panels, a tablist whose options name them. */
+ export type SegmentedTabsSemantics = "toggle" | "tabs";
+ 
+ /** Whether focus movement also selects. Manual activation waits for Enter/Space. */
+@@ -66,8 +65,9 @@ export interface SegmentedTabsProps<V extends string = string> {
+      */
+     variant?: SegmentedTabsVariant;
+     /**
+-     * Interaction semantics, independent of `variant`. When omitted, preserves the
+-     * historical mapping: `pill` → `toggle`, `underline` → `tabs`.
++     * What the strip does, independent of `variant`: `toggle` is a radio group, and `tabs`
++     * a tablist once each option names its panel in `controls`. Unset, `pill` is `toggle`
++     * and `underline` is `tabs`.
+      */
+     semantics?: SegmentedTabsSemantics;
+     /** Selection follows focus by default; manual mode activates with Enter/Space. */
+diff --git a/src/components/toggle-group/README.md b/src/components/toggle-group/README.md
+index 93870615bddea8d5abd04d8456efe0fa380a53c9..419f36b9c1d0ba31de3de6463fa227e27e12abb1 100644
+--- a/src/components/toggle-group/README.md
++++ b/src/components/toggle-group/README.md
+@@ -18,6 +18,23 @@ you put there; text that a component of yours renders with no element round it i
+ A label that is cut keeps its whole text for a screen reader; give the item a Tooltip if
+ people need to read the rest.
+ 
++## The chosen item
++
++A chosen item draws a 2px perimeter just inside its own box, at 3:1 or more against what it
++stands on, and nothing in it moves. The perimeter carries the choice; the fill under it is
++decoration, so a `background` of your own on a chosen item replaces the fill and leaves the
++edge. The perimeter follows the item's corner, and it is the item's `::before`, so leave that
++pseudo-element to glass.
++
++`--selection-tone`, on the group or on an item, sets its colour. Glass darkens the tone in
++light and lightens it in dark until the edge reads at 3:1. The fill is a tint of the same
++tone, and on a one-line item the words take its hue. `--toggle-tint` still works where no
++tone is set.
++
++To style a chosen item yourself, `[aria-checked="true"]` (`type="single"`) and
++`[aria-pressed="true"]` (`type="multiple"`) hold in every case. A Tooltip or Popover trigger
++round an item writes its own `data-state` over the item's.
++
+ ## Tiles
+ 
+ ```vue
+@@ -30,10 +47,8 @@ people need to read the rest.
+ ```
+ 
+ The grid and its gap are yours. The tile brings the rest: a column of text, its padding, the
+-field corner, one height to a row, an edge at 3:1, and a 2px perimeter on the selected one
+-that moves nothing. Set `--selection-tone` on the group or an item to colour the selected
+-perimeter and its light fill; glass darkens the tone in light and lightens it in dark until
+-it reads at 3:1. A tile with no tone of its own takes a `--toggle-tint` set there. The words take the page's ink.
++field corner, one height to a row, an edge at 3:1 at rest, and a light fill on the chosen
++one. A tile's words take the page's ink, whatever its tone.
+ 
+ Every arrow key moves among tiles: Left and Right in order, Up and Down to the nearest tile
+ in the next row. Headings and wrappers between the group and its tiles are fine.
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index b497f52dc66300294353a82278abe727adbe0105..c72ff8b36715b9848644b07f2719b8856eefe95b 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -112,7 +112,6 @@
+        selected perimeter and its disabled edge are the register's
+        (glass/control-surfaces.css), and so is its light selected fill. */
+     .toggle-group .toggle-group__item[data-shape="cell"] {
+-        position: relative;
+         flex-direction: column;
+         align-items: stretch;
+         justify-content: flex-start;
+@@ -133,7 +132,8 @@
+         min-inline-size: 0;
+     }
+ 
+-    /* THE ON-STATE CARRIES ON INK AND FILL, AT THE ITEM'S ONE WEIGHT. A bolder
++    /* THE CHOSEN ITEM'S FILL AND WORDS, AT THE ITEM'S ONE WEIGHT. The perimeter carries the
++       choice (glass/control-surfaces.css); these go with it. A bolder
+        selected label widened a word-sized item and pushed its neighbours, so the
+        weight no longer changes with the state. It used to be a
+        four-carrier slab: an opaque `--accent` fill, a 28%-α `--primary` border, a
+@@ -142,11 +142,11 @@
+        showed was decided by bundle order. `box-shadow` is the ring's property here,
+        and the resting rim's; a selected state does not get to spend it.
+ 
+-       THE TINT. `--toggle-tint`, set on an item or on the group, is the colour of the
+-       on-state's three channels: the fill at 20%, the rim at 55%, and the words.
+-       The words keep the tint's hue. Their lightness is bounded, and so is their chroma,
++       THE TONE. `--selection-tone`, or else `--toggle-tint`, set on an item or on the
++       group, colours the perimeter, the fill at 20%, and the words.
++       The words keep the tone's hue. Their lightness is bounded, and so is their chroma,
+        because a saturated colour reads darker or lighter than its OKLCH lightness says
+-       and leaves sRGB near either end. Both bounds are solved over every tint on the
++       and leaves sRGB near either end. Both bounds are solved over every tone on the
+        hovered fill (tests/styles/material-bound.test.ts): 4.5:1 on the page's field fill,
+        and seated in a Popover over any ground. Unset, all three are the page's ink. It
+        paints nothing on an item that is off.
+@@ -157,10 +157,7 @@
+        register's hover wash, an image over the fill, stays clear on an item that is on.
+ 
+        0.20 and its hover step are the ONLY two fill literals in this sheet, both with a MARKED
+-       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
+-       second look in dark, so the on-state also takes the register's on rim, 55% ink
+-       (glass/control-surfaces.css): the rim the register draws, never a border of its
+-       own. One rule, both themes.
++       SEAM (as the gap above). One rule, both themes.
+ 
+        A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
+        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
+@@ -168,51 +165,40 @@
+        [data-disabled])` reads `--control-surface-bg-hover`
+        (glass/control-surfaces.css), an 8% wash of ink over the field fill, AND carries
+        the `[data-disabled]` guard the lane's old copied hover rule was missing. */
+-    .toggle-group__item[data-state="on"] {
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
+         --_on-fill: 20%;
+         --_on-step: 0%;
+-        --_on-ink: oklch(
+-            from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1
+-        );
+-        /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
+-        --_on-rim: oklch(
+-            from var(--toggle-tint, var(--foreground)) min(l, 0.27) min(c, 0.14) h / 1
+-        );
++        --_on-ink: oklch(from var(--_item-tone) min(l, 0.36) min(c, 0.14) h / 1);
+         background-color: color-mix(
+             in oklab,
+             var(--control-surface-bg, var(--glass-well)),
+-            var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step))
++            var(--_item-tone) calc(var(--_on-fill) + var(--_on-step))
+         );
+         color: var(--_on-ink);
+     }
+ 
+-    :where(.dark) .toggle-group__item[data-state="on"] {
+-        --_on-ink: oklch(
+-            from var(--toggle-tint, var(--foreground)) max(l, 0.9) min(c, 0.1) h / 1
+-        );
+-        --_on-rim: var(--_on-ink);
++    :where(.dark) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
++        --_on-ink: oklch(from var(--_item-tone) max(l, 0.9) min(c, 0.1) h / 1);
+     }
+ 
+     /* Seated in a dark plate over a bright ground the item stands on a mid tone, so the
+        fill is a quarter lighter and the words go nearer white. */
+-    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
++    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
+         --_on-fill: 15%;
+-        --_on-ink: oklch(
+-            from var(--toggle-tint, var(--foreground)) max(l, 0.94) min(c, 0.08) h / 1
+-        );
++        --_on-ink: oklch(from var(--_item-tone) max(l, 0.94) min(c, 0.08) h / 1);
+     }
+ 
+-    .toggle-group__item[data-state="on"]:hover:not(:disabled) {
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
+         --_on-step: 4%;
+         --control-surface-fill: transparent;
+     }
+ 
+     /* A press: an item that is off lays the register's deeper wash under full ink, and one
+        that is on takes its tint one step further. */
+-    .toggle-group__item[data-state="off"]:is(:active, [data-press]):not(:disabled) {
++    .toggle-group__item:is([aria-checked="false"], [aria-pressed="false"]):is(:active, [data-press]):not(:disabled) {
+         color: var(--foreground);
+     }
+-    .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+         --_on-step: 8%;
+         --control-surface-fill: transparent;
+     }
+@@ -242,7 +228,7 @@
+             box-shadow: none;
+         }
+ 
+-        .toggle-group__item[data-state="on"] {
++        .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
+             border-color: Highlight;
+             background: Highlight;
+             color: HighlightText;
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index ae25249d0d02b2dc292ff3892e09a27199b1707f..b7aec9b28de7ebf50919d01a31a879ddeb9afab2 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -5,9 +5,9 @@
+ @import "./utilities/a11y-overrides.css";
+ 
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+-   The system-color arm yields fully to the user's forced palette. A tile draws its own
+-   selected perimeter in both (glass/control-surfaces.css), and a wider border would move
+-   its words, so it is left out. A Chip that is selected and removed
++   The system-color arm yields fully to the user's forced palette. A ToggleGroup's item draws
++   its own selected perimeter (glass/control-surfaces.css), and a wider border would move its
++   words, so it is left out. A Chip that is selected and removed
+    is marked once, on its root, and its toggle inside takes no mark. */
+ @layer components.glass {
+     @media (prefers-contrast: more) {
+@@ -20,7 +20,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ):where(:not(.glass-menu-row, .toggle-group__item[data-shape="cell"], .glass-chip__toggle)) {
++        ):where(:not(.glass-menu-row, .toggle-group__item, .glass-chip__toggle)) {
+             border-color: currentColor !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341a00df83b 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -123,20 +123,10 @@
+             color var(--engage-control-engage-release) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+     }
+-    /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
+-       so the selection reads in dark as well as light. The ink is the item's own
+-       (`--_on-rim`, toggle-group/styles.css), which a site may tint. */
+-    .control-surface[data-state="on"] {
+-        --control-surface-rim: color-mix(
+-            in oklab,
+-            var(--_on-rim, var(--foreground)) 55%,
+-            transparent
+-        );
+-    }
+     /* A field that is not a text box (a Select trigger, the Command field) draws the text
+-       field's own edge, the perimeter ink (_shared/field/control.css). A toggle item is
+-       not a field, and carries its on or off state here. */
+-    .control-surface:not([data-state="on"], [data-state="off"]) {
++       field's own edge, the perimeter ink (_shared/field/control.css). A ToggleGroup's item
++       is not a field: it draws its own, below. */
++    .control-surface:not(.toggle-group__item) {
+         --control-surface-rim: color-mix(
+             in oklab,
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+@@ -159,47 +149,87 @@
+ 
+     /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
+        or backdrop of its own, and its hover still steps the fill. Its edge is the
+-       perimeter ink at the rung the seat carries, 3:1 against the plate: a Select
+-       trigger's always, a toggle item's while on (it keeps its fill, and a tinted one
+-       its tint), none while off. */
++       perimeter ink at the rung the seat carries, 3:1 against the plate. A toggle item
++       draws none until it is chosen. */
+     :is([data-seats], .glass-dock) .control-surface {
+         --control-surface-bg: transparent;
+         --glass-floor-fill: transparent;
+         --control-surface-rim: color-mix(
+             in oklab,
+-            var(--_on-rim, var(--foreground)) calc(var(--ink-perimeter) * 100%),
++            var(--foreground) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+     }
+-    :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
++    :is([data-seats], .glass-dock) .toggle-group__item.control-surface {
+         --control-surface-rim: transparent;
+     }
+ 
++    /* THE CHOSEN ITEM of a ToggleGroup draws a 2px perimeter, whatever its form: its 1px
++       edge takes the selection ink and a layer adds the other pixel inside it, so nothing
++       in the item moves. The layer lies on the item's own box with the item's own corner,
++       and its clear border stands over the edge, so the pixel follows any corner a site
++       gives the item. The perimeter carries the choice; the fill under it is a tint, which a
++       site may replace. The ink is the item's tone (`--selection-tone`, else the
++       `--toggle-tint` a toggle takes, else the foreground) made solid, its lightness held
++       away from the plate, so any hue keeps 3:1. The choice is read from the ARIA the group
++       writes, since a Tooltip or Popover trigger around an item writes its own `data-state`
++       over the item's. */
++    .toggle-group__item {
++        --_item-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
++        --_item-ink: oklch(from var(--_item-tone) min(l, 0.42) c h / 1);
++        position: relative;
++    }
++    .dark .toggle-group__item {
++        --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) c h / 1);
++    }
++    .toggle-group__item::before,
++    .toggle-group__item[data-shape="cell"]::after {
++        content: "";
++        position: absolute;
++        inset: -1px;
++        border: 1px solid transparent;
++        border-radius: inherit;
++        box-shadow:
++            inset 0 0 0 1px var(--_item-ink),
++            inset 0 0 0 2px transparent;
++        opacity: 0;
++        pointer-events: none;
++        --_transition-reduced:
++            opacity var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
++        transition:
++            opacity var(--engage-control-engage-release) var(--ease-standard),
++            border-color var(--engage-control-engage-release) var(--ease-standard),
++            box-shadow var(--engage-control-engage-release) var(--ease-standard);
++    }
++    .toggle-group__item.control-surface:is([aria-checked="true"], [aria-pressed="true"]) {
++        --control-surface-rim: var(--_item-ink);
++    }
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"])::before {
++        opacity: 1;
++    }
++    @media (forced-colors: active) {
++        .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"])::before {
++            border: 2px solid Highlight;
++        }
++    }
++
+     /* A TILE (`<ToggleGroup shape="cell">`) is an option on its host's plate. At rest it
+        draws one edge, the perimeter ink at the rung a seat carries, and no fill, floor,
+        rim light or backdrop; its hover steps the fill as every control's does. Selected,
+-       it draws a 2px perimeter in the selection ink: its 1px edge takes the ink and a
+-       layer inside it adds the other pixel, so nothing in the tile moves and a paint
+-       containment around it cuts none of it. The ink is the tile's tone (`--selection-tone`,
+-       else the `--toggle-tint` a toggle takes, else the foreground) made solid, its
+-       lightness held away from the plate, so any hue keeps 3:1. The selected fill is 8% of
+-       the tone, 11% under the pointer, light because a tile's content brings its own inks;
+-       it is the register's one fill, so the hover's wash never lies under it. Selection is
+-       read from the ARIA the group writes, since a Tooltip or Popover trigger around a tile
+-       writes its own `data-state` over the item's. An invalid group colours the edge, and
+-       the layer then draws the second pixel of ink as an inset shadow, a colour that fades
+-       in where a wider border would jump. Disabled, the edge is dashed: the solid one fades
+-       out as the dashes fade in. */
++       its fill is 8% of the tone, 11% under the pointer, light because a tile's content
++       brings its own inks; it is the register's one fill, so the hover's wash never lies
++       under it. Disabled, the edge is dashed: the solid one fades out as the dashes fade
++       in. */
+     .toggle-group__item.control-surface[data-shape="cell"] {
+         --_tile-edge: color-mix(
+             in oklab,
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
+-        --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
+-        --_tile-ink: oklch(from var(--_tile-tone) min(l, 0.42) c h / 1);
+         /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
+         --muted-foreground: var(--on-glass-muted-strong);
+         --control-surface-bg: transparent;
+@@ -213,61 +243,34 @@
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+     }
+-    .dark .toggle-group__item.control-surface[data-shape="cell"] {
+-        --_tile-ink: oklch(from var(--_tile-tone) max(l, 0.8) c h / 1);
+-    }
+-    .toggle-group__item[data-shape="cell"]::before,
+-    .toggle-group__item[data-shape="cell"]::after {
+-        content: "";
+-        position: absolute;
+-        inset: 0;
+-        border: 1px solid var(--_tile-ink);
+-        border-radius: calc(min(var(--radius-control), var(--radius-pill)) - 1px);
+-        box-shadow: inset 0 0 0 1px transparent;
+-        opacity: 0;
+-        pointer-events: none;
+-        --_transition-reduced:
+-            opacity var(--duration-control) var(--ease-standard),
+-            border-color var(--duration-control) var(--ease-standard),
+-            box-shadow var(--duration-control) var(--ease-standard);
+-        transition:
+-            opacity var(--engage-control-engage-release) var(--ease-standard),
+-            border-color var(--engage-control-engage-release) var(--ease-standard),
+-            box-shadow var(--engage-control-engage-release) var(--ease-standard);
+-    }
+     .toggle-group__item[data-shape="cell"]::after {
+         border: 1px dashed var(--_tile-edge);
++        box-shadow: none;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
+-        --control-surface-rim: var(--_tile-ink);
+-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 8%, transparent);
++        --control-surface-rim: var(--_item-ink);
++        --control-surface-fill: color-mix(in oklab, var(--_item-tone) 8%, transparent);
+         background-color: transparent;
+         color: var(--foreground);
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
+-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 11%, transparent);
++        --control-surface-fill: color-mix(in oklab, var(--_item-tone) 11%, transparent);
+         background-color: transparent;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 14%, transparent);
++        --control-surface-fill: color-mix(in oklab, var(--_item-tone) 14%, transparent);
+         background-color: transparent;
+     }
+-    .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
+-        opacity: 1;
+-    }
+     .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"]) {
+         --control-surface-rim: transparent;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="true"], [aria-pressed="true"]) {
+-        --_tile-ink: var(--_tile-edge);
++        --_item-ink: var(--_tile-edge);
+     }
+     .toggle-group__item[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"])::after {
+         opacity: 1;
+     }
+     @media (forced-colors: active) {
+-        .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
+-            border-color: Highlight;
+-        }
+         .toggle-group__item[data-shape="cell"]:disabled {
+             border-color: GrayText;
+         }
+@@ -275,15 +278,18 @@
+ 
+     /* An invalid ToggleGroup (`controlStateAttrs` stamps the group, and it reaches the
+        items by descent) colours each item's edge through the registered rim, so the edge
+-       fades to the invalid ink and back. */
++       fades to the invalid ink and back. The chosen one's layer then draws both pixels of
++       its ink inside that edge. */
+     .toggle-group[data-invalid] .toggle-group__item.control-surface {
+         --control-surface-rim: var(--destructive);
+     }
+     .toggle-group[data-invalid] .toggle-group__item[data-shape="cell"] {
+         --_tile-edge: var(--destructive);
+     }
+-    .toggle-group[data-invalid] .toggle-group__item[data-shape="cell"]::before {
+-        box-shadow: inset 0 0 0 1px var(--_tile-ink);
++    .toggle-group[data-invalid] .toggle-group__item::before {
++        box-shadow:
++            inset 0 0 0 1px var(--_item-ink),
++            inset 0 0 0 2px var(--_item-ink);
+     }
+ 
+     /* Keyboard-focus ring only. Was bare `:focus` (showed the
+diff --git a/src/styles/paper.css b/src/styles/paper.css
+index 16be3b2ba8cf6760b934454df0a7e02f36d84f27..355ce6b61ae93629626c533cd1e588dbe93a43de 100644
+--- a/src/styles/paper.css
++++ b/src/styles/paper.css
+@@ -192,17 +192,7 @@
+    IN THE LAYER, where it has always lived (`card/styles.css`'s own
+    `@layer components` before the move). A decoration class does NOT escalate out
+    of the cascade to win a fight: unlayered would put this above every component
+-   register in the library, and the one register it actually collides with is
+-   `<Card>`'s state fill — `.card[role="option"]` (0,2,0) writes the same
+-   `background-image` slot to carry hover/selected. In-layer that collision
+-   resolves by ordinary specificity (the state fill wins on a card that is BOTH
+-   ruled and selectable); unlayered it would resolve by escalation, and the state
+-   — the functional half — would be the one silently erased. No site combines
+-   them today; the seam is latent and routed (#62, beside the `cartoon-surface`
+-   re-home — the plate has exactly one `background-image` slot and both `::before`
+-   and `::after` are already spoken for by glass/material.css and
+-   glass/grain-overlay.css, so a decoration/state slot contract is that owner's
+-   call, not a card-local `:not()`).
++   register in the library that writes the same `background-image` slot.
+    ═══════════════════════════════════════════════════════════════════════ */
+ @layer components.glass {
+     .paper-grid {
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 72f2c170795ff0402215d7691256f7485ba57f4c..27155b9f1b96fe322a41317d946e3e15be3f5dfc 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -130,7 +130,7 @@
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(.glass-chip[data-selectable])::after,
+         :where(:root:not([data-glass-scheme-flip]))
+-            :where(.toggle-group__item[data-shape="cell"])::before,
++            :where(.toggle-group__item)::before,
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(.toggle-group__item[data-shape="cell"])::after {
+             transition: var(--_transition-reduced);
+diff --git a/tests-visual/_r4-shell-config-capture.spec.ts b/tests-visual/_r4-shell-config-capture.spec.ts
+index 5285b136a19f14f27c40e46705802779f43f38d7..89ce90b698b2835afa14f9476f75e7889c957f4f 100644
+--- a/tests-visual/_r4-shell-config-capture.spec.ts
++++ b/tests-visual/_r4-shell-config-capture.spec.ts
+@@ -58,9 +58,9 @@ async function readEditorContract(page: Page) {
+         // Does the dialog still contain ANY radiogroup? (R4-4 — must be zero.)
+         const radioGroups = dialog.querySelectorAll('[role="radiogroup"]').length;
+ 
+-        // The SegmentedTabs strips present (role=group with the segmented-tabs class).
++        // The SegmentedTabs strips present (a radio group with the segmented-tabs class).
+         const segmentedStrips = Array.from(
+-            dialog.querySelectorAll('.segmented-tabs[role="group"]'),
++            dialog.querySelectorAll('.segmented-tabs[role="radiogroup"]'),
+         ).map((s) =>
+             Array.from(s.querySelectorAll(".segmented-tab")).map((b) =>
+                 (b.textContent ?? "").trim(),
+@@ -101,7 +101,7 @@ async function captureMode(page: Page, mode: "light" | "dark") {
+     // The Preset + Density glassy rows, zoomed (R4-4 evidence). Scroll the Preset
+     // section into view first.
+     const presetStrip = page
+-        .locator('.segmented-tabs[role="group"]')
++        .locator('.segmented-tabs[role="radiogroup"]')
+         .first();
+     await presetStrip.scrollIntoViewIfNeeded();
+     await page.waitForTimeout(150);
+@@ -134,14 +134,14 @@ test("AZ.R4-SHELL — gear→PresetEditor, glassy rows, panel padding (shell)",
+     });
+     // The Density strip is the SECOND segmented strip in the editor; click its
+     // "Compact" segment.
+-    const densityStrip = page.locator('.segmented-tabs[role="group"]').nth(1);
++    const densityStrip = page.locator('.segmented-tabs[role="radiogroup"]').nth(1);
+     await densityStrip.scrollIntoViewIfNeeded();
+     const compactSeg = densityStrip.locator(".segmented-tab", {
+         hasText: "Compact",
+     });
+     await compactSeg.click();
+     await page.waitForTimeout(300);
+-    const compactPressed = await compactSeg.getAttribute("aria-pressed");
++    const compactPressed = await compactSeg.getAttribute("aria-checked");
+     const densityTokens = await page.evaluate(() => {
+         const r = getComputedStyle(document.documentElement);
+         return {
+diff --git a/tests-visual/aria-orientation.spec.ts b/tests-visual/aria-orientation.spec.ts
+index a1d9c8d95e97ac85c8e3230df6450647f24eda89..3f40473d0dc9790c7ae85ac75f0a0560e90667b0 100644
+--- a/tests-visual/aria-orientation.spec.ts
++++ b/tests-visual/aria-orientation.spec.ts
+@@ -6,7 +6,7 @@
+ // the feedback_glass_ui_binding_verification class).
+ //
+ // THE TWO BINDING ARMS:
+-//   (a) the defect-closing assertion — the DEFAULT `pill` strip (role="group") has
++//   (a) the defect-closing assertion — the DEFAULT `pill` strip (role="radiogroup") has
+ //       getAttribute('aria-orientation') === null (the WAI-ARIA-§6.3-prohibited attr is
+ //       GONE — the exact assertion kf's `proof:glassui-aria-ask` runs against the
+ //       published cut, the bilateral lock);
+@@ -35,14 +35,14 @@ for (const dark of [false, true]) {
+     const mode = dark ? "dark" : "light";
+ 
+     // (a) THE DEFECT-CLOSING ASSERTION — the pill default drops the prohibited attr.
+-    test(`pill (role=group) carries NO aria-orientation — ${mode}`, async ({
++    test(`pill (role=radiogroup) carries NO aria-orientation — ${mode}`, async ({
+         page,
+     }) => {
+         await setDark(page, dark);
+         const pill = page.locator(".segmented-tabs--pill").first();
+         if ((await pill.count()) === 0) test.skip();
+-        // the pill strip renders role="group" (the ToggleGroup-shaped surface).
+-        await expect(pill).toHaveAttribute("role", "group");
++        // the pill strip renders role="radiogroup" (a choice, with no panel).
++        await expect(pill).toHaveAttribute("role", "radiogroup");
+         // … and the WAI-ARIA-prohibited aria-orientation is GONE (Vue dropped the
+         // undefined-bound attr). getAttribute returns null when absent.
+         const orientation = await pill.getAttribute("aria-orientation");
+diff --git a/tests-visual/easing-primitive.spec.ts b/tests-visual/easing-primitive.spec.ts
+index 9e16643ba4a22237bc3f82830831d7010c38e7a8..a1e7594a7b69f95243f29b430012ae4372066792 100644
+--- a/tests-visual/easing-primitive.spec.ts
++++ b/tests-visual/easing-primitive.spec.ts
+@@ -102,7 +102,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
+     test("P2 — the steps stroke is constructed, not sampled", async ({ page }) => {
+         await page.setViewportSize({ width: 1280, height: 900 });
+         await page.goto(ROUTE, { waitUntil: "networkidle" });
+-        await page.getByRole("button", { name: "Steps", exact: true }).click();
++        await page.getByRole("radio", { name: "Steps", exact: true }).click();
+ 
+         const picker = page.locator(`${PICKER}[data-mode="steps"]`);
+         await expect(picker, "the editor switches to steps mode").toBeVisible();
+@@ -179,7 +179,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
+             .textContent();
+         expect(bezierLiteral?.trim()).toMatch(/^cubic-bezier\(/);
+ 
+-        await page.getByRole("button", { name: "Steps", exact: true }).click();
++        await page.getByRole("radio", { name: "Steps", exact: true }).click();
+         const stepsLiteral = await page
+             .locator(`${PICKER}[data-mode="steps"] code`)
+             .first()
+@@ -204,7 +204,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
+         expect(Math.abs(box!.width - box!.height) / box!.width, "element aspect == viewBox aspect")
+             .toBeLessThan(0.005);
+ 
+-        await page.getByRole("button", { name: "Steps", exact: true }).click();
++        await page.getByRole("radio", { name: "Steps", exact: true }).click();
+         expect(await svg.getAttribute("viewBox"), "the frame is not a function of the curve")
+             .toBe(before);
+     });
+@@ -228,7 +228,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
+             };
+             requestAnimationFrame(tick);
+         }, INK);
+-        await page.getByRole("button", { name: "Steps", exact: true }).click();
++        await page.getByRole("radio", { name: "Steps", exact: true }).click();
+         await page.waitForTimeout(700);
+         return page.evaluate(
+             () => (window as unknown as { __sweep?: number[] }).__sweep ?? [],
+diff --git a/tests-visual/motion-demo.spec.ts b/tests-visual/motion-demo.spec.ts
+index 07df589b69b92d1d9aeb53adca12410b15f39ddc..83a81a3b64ac1899d84719e11909eafbe557a1aa 100644
+--- a/tests-visual/motion-demo.spec.ts
++++ b/tests-visual/motion-demo.spec.ts
+@@ -122,9 +122,9 @@ test.describe("motion-demo (π lane — the robust /motion render, fail-CLOSED)"
+         await page.setViewportSize({ width: 1280, height: 900 });
+         await page.goto("/motion/scroll", { waitUntil: "networkidle" });
+ 
+-        await page.getByRole("button", { name: "Bar", exact: true }).click();
++        await page.getByRole("radio", { name: "Bar", exact: true }).click();
+         await expect(page.locator(".scroll-progress")).toBeAttached();
+-        await page.getByRole("button", { name: "Latch", exact: true }).click();
++        await page.getByRole("radio", { name: "Latch", exact: true }).click();
+         await expect(page.locator("[data-latch]").first()).toBeAttached();
+     });
+ 
+diff --git a/tests-visual/release-11-1-1-reduce.spec.ts b/tests-visual/release-11-1-1-reduce.spec.ts
+index a3d951e72a79f9cdd30ff52bc4e44b74d00170ce..c3ac61a91ac659142a5935f84aa83c76e7fdecf7 100644
+--- a/tests-visual/release-11-1-1-reduce.spec.ts
++++ b/tests-visual/release-11-1-1-reduce.spec.ts
+@@ -19,7 +19,7 @@
+ //   mark     a navigation run's selected plate moves to a new seat by a cross-fade:
+ //            no painted plate travels, and the new seat's plate fades in
+ //   press    a pressed control shows its press by colour, not by size: a Button, a dock's
+-//            icon seat, a dock's tab seat, a pressable Card, a SortableList handle, a menu
++//            icon seat, a dock's tab seat, a SortableList handle, a menu
+ //            row and the plate of a Dialog's close button, each held pressed by a finger at
+ //            the phone form (Chromium, through CDP) and by the mouse at the desktop form,
+ //            keep scale 1 and their width on every frame of the hold, and the held
+@@ -451,7 +451,6 @@ test("press · a pressed control shows its press by colour, not by size, under r
+         Button: '[data-testid="r-button"]',
+         "icon seat": '[data-testid="r-press-icon"]',
+         "tab seat": '[data-testid="r-press-tab"]',
+-        "pressable Card": '[data-testid="r-card"]',
+         "SortableList handle": '[data-testid="r-handle"]',
+     };
+     for (const [name, sel] of Object.entries(controls)) reads[name] = await holdPress(page, sel, cdp);
+diff --git a/tests-visual/release-11-1-1/reduce-harness.ts b/tests-visual/release-11-1-1/reduce-harness.ts
+index 69e74830cf4935b1ed61c2c6636d14dc855db4e7..687e8c08b893934c489b239ad99114c8387c087b 100644
+--- a/tests-visual/release-11-1-1/reduce-harness.ts
++++ b/tests-visual/release-11-1-1/reduce-harness.ts
+@@ -2,7 +2,7 @@
+ // fade (an unlayered rule in the page, `transition: opacity 144ms`), a collapsible dock
+ // that a press on its summary unfolds and Escape folds, and a navigation run of four
+ // seats whose `aria-current` moves on a press, a Slider, and a Button, a dock of an icon
+-// seat and a tab seat, a pressable Card, a SortableList's handle and a Dialog's close
++// seat and a tab seat, a SortableList's handle and a Dialog's close
+ // button to hold a press on, all on the same quiet ground. Imports are relative to
+ // `src/`, so the file mounts unchanged on an older tree.
+ import "../../demo/demo.css";
+@@ -10,7 +10,6 @@ import { createApp, h, ref } from "vue";
+ import { DialogTrigger } from "reka-ui";
+ 
+ import Button from "../../src/components/button/Button.vue";
+-import Card from "../../src/components/card/Card.vue";
+ import Dialog from "../../src/components/dialog/Dialog.vue";
+ import DialogContent from "../../src/components/dialog/DialogContent.vue";
+ import DialogTitle from "../../src/components/dialog/DialogTitle.vue";
+@@ -81,7 +80,6 @@ createApp({
+                 ),
+             ]),
+             h("div", { style: "display:flex;align-items:center;gap:24px" }, [
+-                h(Card, { selected: false, "data-testid": "r-card", style: "padding:16px 20px" }, () => "Pick"),
+                 h(
+                     SortableList as never,
+                     { items: rows, getId: (r: string) => r, style: "width:160px;padding:0;margin:0" },
+diff --git a/tests-visual/tabs-keys.spec.ts b/tests-visual/tabs-keys.spec.ts
+index 0d6dfb8db51601135820c92c5b201a05d840da66..442337b8afe8928acfe620fd74c6ebafb2abd01b 100644
+--- a/tests-visual/tabs-keys.spec.ts
++++ b/tests-visual/tabs-keys.spec.ts
+@@ -11,11 +11,11 @@ for (const [orientation, next] of [
+         page,
+     }) => {
+         await page.goto("/navigation/tabs", { waitUntil: "networkidle" });
+-        await page.getByRole("radio", { name: orientation, exact: true }).or(
+-            page.getByRole("button", { name: orientation, exact: true }),
+-        ).first().click();
++        await page.getByRole("radio", { name: orientation, exact: true }).click();
+         const strips = page.locator(".segmented-tabs[aria-label='View']");
+-        const strip = strips.and(page.locator(`[aria-orientation="${orientation.toLowerCase()}"]`));
++        const strip = strips.and(
++            page.locator(orientation === "Vertical" ? ".segmented-tabs--vertical" : ":not(.segmented-tabs--vertical)"),
++        );
+         // The story swaps one strip for the other; wait for the one that leaves.
+         await expect(strip).toBeVisible();
+         await expect(strips).toHaveCount(1);
+diff --git a/tests-visual/tabs-std.spec.ts b/tests-visual/tabs-std.spec.ts
+index c5eb3d6118dfbb8a3499ca6fff97c9bff2bc645d..bb18825d561c7898e4d0f69b3fb70d6fe435146a 100644
+--- a/tests-visual/tabs-std.spec.ts
++++ b/tests-visual/tabs-std.spec.ts
+@@ -202,7 +202,7 @@ for (const variant of ["pill", "underline"] as const) {
+             // Activate the second tab and settle.
+             btns[1].click();
+             await new Promise((r) => setTimeout(r, 500));
+-            const activeSel = v === "underline" ? '[aria-selected="true"]' : '[aria-pressed="true"]';
++            const activeSel = v === "underline" ? '[aria-selected="true"]' : '[aria-checked="true"]';
+             const active = strip.querySelector(activeSel) as HTMLElement | null;
+             if (!active) return { ok: false, reason: "no active tab" };
+             const labelRect = active.getBoundingClientRect();
+diff --git a/tests/components/_shared/shadow-root.fixture.ts b/tests/components/_shared/shadow-root.fixture.ts
+index 9c407db3fc27b6ec428ca1ed35a6b0a2bc3b07bf..47aecc595b0b3c9676a6be909387dc53aa003c2a 100644
+--- a/tests/components/_shared/shadow-root.fixture.ts
++++ b/tests/components/_shared/shadow-root.fixture.ts
+@@ -109,9 +109,9 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
+         case "tabs":
+             return h(SegmentedTabs, {
+                 options: [
+-                    { value: "one", label: "One" },
+-                    { value: "two", label: "Two" },
+-                    { value: "three", label: "Three" },
++                    { value: "one", label: "One", controls: "panel" },
++                    { value: "two", label: "Two", controls: "panel" },
++                    { value: "three", label: "Three", controls: "panel" },
+                 ],
+                 modelValue: value.value,
+                 "onUpdate:modelValue": (v: string) => (value.value = v),
+diff --git a/tests/components/card/Card.test.ts b/tests/components/card/Card.test.ts
+index b1c42aa46c7934a13186303dec7079b5742f35b3..bb8eb9953547dd07e04905a0c4ba1aaaea90b92f 100644
+--- a/tests/components/card/Card.test.ts
++++ b/tests/components/card/Card.test.ts
+@@ -1,3 +1,4 @@
++import { readFileSync } from "node:fs";
+ import { mount } from "@vue/test-utils";
+ import { nextTick } from "vue";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+@@ -72,21 +73,23 @@ describe("Card", () => {
+         expect(wrapper.classes()).not.toContain("glass-press");
+     });
+ 
+-    it("is an OPTION exactly when `selected` is present — presence, not truth", () => {
+-        const unselected = mount(Card, { props: { selected: false } });
+-        expect(unselected.attributes("role")).toBe("option");
+-        expect(unselected.attributes("tabindex")).toBe("0");
+-        expect(unselected.attributes("aria-selected")).toBe("false");
+-        expect(unselected.attributes("data-selected")).toBeUndefined();
+-
+-        const selected = mount(Card, { props: { selected: true } });
+-        expect(selected.attributes("role")).toBe("option");
+-        expect(selected.attributes("aria-selected")).toBe("true");
+-        expect(selected.attributes("data-selected")).toBe("true");
+-
+-        const inert = mount(Card);
+-        expect(inert.attributes("role")).toBeUndefined();
+-        expect(inert.attributes("aria-selected")).toBeUndefined();
++    it("is never an option: a list's own role, tabindex and state land as written", () => {
++        const attrs = { role: "option", tabindex: "-1", "aria-selected": "true", "data-state": "on" };
++        const option = mount(Card, { attrs });
++        expect(option.attributes()).toMatchObject(attrs);
++
++        const button = mount(Card, { attrs: { role: "button", tabindex: "0" } });
++        expect(button.attributes()).toMatchObject({ role: "button", tabindex: "0" });
++
++        // `selected` is no prop, so it lands as any stray attribute does and does nothing.
++        expect(Object.keys(Card.props ?? {})).not.toContain("selected");
++        for (const selected of [true, false]) {
++            const stray = mount(Card, { attrs: { selected } });
++            for (const name of ["role", "tabindex", "aria-selected", "data-selected", "data-engagement"])
++                expect(stray.attributes(name), name).toBeUndefined();
++        }
++        const sheet = readFileSync("src/components/card/styles.css", "utf8");
++        expect(sheet).not.toMatch(/role=|data-selected|--card-fill/);
+     });
+ });
+ 
+diff --git a/tests/components/card/card-removed.fixture.vue b/tests/components/card/card-removed.fixture.vue
+new file mode 100644
+index 0000000000000000000000000000000000000000..981fe5e7300b5c26559d6a4685e120a2ce53c4ca
+--- /dev/null
++++ b/tests/components/card/card-removed.fixture.vue
+@@ -0,0 +1,26 @@
++<script setup lang="ts">
++// Type-only; vitest never mounts it, `npm run typecheck` checks it through
++// tsconfig.test.json. A template under `strictTemplates` refuses a prop a component
++// doesn't have, so a page that still writes the removed `selected` or `shape="cell"`
++// fails its own check here. The first Card is what a site writes in its place.
++import { ref } from "vue";
++
++import { Card } from "@glass/components/card";
++import { Chip } from "@glass/components/chip";
++import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
++
++const plan = ref("team");
++</script>
++
++<!-- @strictTemplates true -->
++
++<template>
++    <ToggleGroup :model-value="plan" type="single" shape="cell">
++        <ToggleGroupItem value="team">Team</ToggleGroupItem>
++    </ToggleGroup>
++    <Card size="sm" />
++    <!-- @vue-expect-error a Card has no selected state -->
++    <Card :selected="plan === 'team'" />
++    <!-- @vue-expect-error a tile is a ToggleGroup's, not a Chip's -->
++    <Chip shape="cell" />
++</template>
+diff --git a/tests/components/chip.public-contracts.test-d.ts b/tests/components/chip.public-contracts.test-d.ts
+index a5bda260d439498eda81910c23242c888cd33a42..3652376b102a15fb3a0b657f7154bd6151af6d02 100644
+--- a/tests/components/chip.public-contracts.test-d.ts
++++ b/tests/components/chip.public-contracts.test-d.ts
+@@ -33,6 +33,8 @@ const selectableActionChip = { action: true, selectable: true } satisfies ChipPr
+ const removableActionChip = { action: true, removable: true, removeLabel: "x" } satisfies ChipProps;
+ // @ts-expect-error the pill shape is gone
+ const pillChip = { shape: "pill" } satisfies ChipProps;
++// @ts-expect-error a tile is a ToggleGroup's
++const cellChip = { shape: "cell" } satisfies ChipProps;
+ // @ts-expect-error selection chips do not expose the remove-action contract
+ const removableSelectionChip = { selectable: true, removeLabel: "Remove filter" } satisfies ChipProps;
+ 
+@@ -50,4 +52,5 @@ export type ChipContractFixtures = [
+     typeof selectableActionChip,
+     typeof removableActionChip,
+     typeof pillChip,
++    typeof cellChip,
+ ];
+diff --git a/tests/components/custom/tabs/segmented-tabs.test.ts b/tests/components/custom/tabs/segmented-tabs.test.ts
+index 604e94f50398137565b8e76589cd668d3608eea1..f89d8bdbcb163acc76ff112ee20d7ad85645fda0 100644
+--- a/tests/components/custom/tabs/segmented-tabs.test.ts
++++ b/tests/components/custom/tabs/segmented-tabs.test.ts
+@@ -4,13 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
+ import SegmentedTabs from "@glass/components/tabs/SegmentedTabs.vue";
+ 
+ // The unified SegmentedTabs replaced BouncyToggle/BouncyTabs/UnderlineTabs +
+-// ResponsiveTabs. v-model round-trip across the variant axis (segmented default = group/
+-// aria-pressed; underline = tablist/aria-selected), keyed off the Vue 3.5 defineModel.
++// ResponsiveTabs. v-model round-trip across the variant axis (pill = radiogroup/aria-checked;
++// underline with panels = tablist/aria-selected), keyed off the Vue 3.5 defineModel.
+ const OPTIONS = [
+     { label: "One", value: "one" },
+     { label: "Two", value: "two" },
+     { label: "Three", value: "three" },
+ ];
++const PANES = OPTIONS.map((option) => ({ ...option, controls: "pane" }));
+ 
+ afterEach(() => vi.restoreAllMocks());
+ 
+@@ -87,7 +88,7 @@ describe("SegmentedTabs v-model (segmented default)", () => {
+                 attrs: { dir },
+                 props: { options: OPTIONS, modelValue: "one", orientation },
+             });
+-            const group = wrapper.get<HTMLElement>('[role="group"]');
++            const group = wrapper.get<HTMLElement>('[role="radiogroup"]');
+             const buttons = wrapper.findAll<HTMLElement>(".segmented-tab");
+ 
+             vi.spyOn(group.element, "getBoundingClientRect").mockReturnValue(container);
+@@ -122,21 +123,21 @@ describe("SegmentedTabs v-model (segmented default)", () => {
+         const wrapper = mount(SegmentedTabs, {
+             props: { options: OPTIONS, modelValue: "one" },
+         });
+-        const btns = wrapper.findAll('[role="group"] button');
++        const btns = wrapper.findAll('[role="radiogroup"] button');
+         expect(btns.length).toBe(3);
+         await btns[1]!.trigger("click");
+         expect(wrapper.emitted("update:modelValue")?.at(-1)?.[0]).toBe("two");
+     });
+-    it("reflects an external modelValue write in aria-pressed", async () => {
++    it("reflects an external modelValue write in aria-checked", async () => {
+         const wrapper = mount(SegmentedTabs, {
+             props: { options: OPTIONS, modelValue: "one", ariaLabel: "Priority" },
+         });
+         await wrapper.setProps({ modelValue: "three" });
+-        const group = wrapper.get('[role="group"]');
++        const group = wrapper.get('[role="radiogroup"]');
+         expect(group.attributes("aria-label")).toBe("Priority");
+         expect(group.attributes("aria-orientation")).toBeUndefined();
+         const btns = group.findAll("button");
+-        expect(btns[2]!.attributes("aria-pressed")).toBe("true");
++        expect(btns[2]!.attributes("aria-checked")).toBe("true");
+     });
+ });
+ 
+@@ -144,7 +145,7 @@ describe("SegmentedTabs variant=underline (panel nav)", () => {
+     it("renders a tablist and round-trips aria-selected", async () => {
+         const wrapper = mount(SegmentedTabs, {
+             props: {
+-                options: OPTIONS,
++                options: PANES,
+                 modelValue: "one",
+                 variant: "underline",
+                 ariaLabel: "View",
+@@ -169,7 +170,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+         const Harness = defineComponent({
+             components: { SegmentedTabs },
+             setup() {
+-                return { options: OPTIONS, value: ref("two") };
++                return { options: PANES, value: ref("two") };
+             },
+             template: `<SegmentedTabs v-model="value" :options="options" variant="pill" semantics="tabs" />`,
+         });
+@@ -204,7 +205,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+     });
+ 
+     it("keeps focus separate from selection in manual activation", async () => {
+-        const options = [OPTIONS[0]!, { ...OPTIONS[1]!, disabled: true }, OPTIONS[2]!];
++        const options = [PANES[0]!, { ...PANES[1]!, disabled: true }, PANES[2]!];
+         const Harness = defineComponent({
+             components: { SegmentedTabs },
+             setup() {
+@@ -283,7 +284,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+         const Harness = defineComponent({
+             components: { SegmentedTabs },
+             setup() {
+-                return { options: OPTIONS, value: ref("one") };
++                return { options: PANES, value: ref("one") };
+             },
+             template: `
+                 <SegmentedTabs
+@@ -311,7 +312,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+     it("prevents native Enter/Space clicks and follows visual direction in RTL", async () => {
+         const Harness = defineComponent({
+             components: { SegmentedTabs },
+-            setup: () => ({ options: OPTIONS, value: ref("two") }),
++            setup: () => ({ options: PANES, value: ref("two") }),
+             template: `<div dir="rtl"><SegmentedTabs v-model="value" :options="options" semantics="tabs" activation="manual" /></div>`,
+         });
+         const wrapper = mount(Harness, { attachTo: document.body });
+@@ -344,7 +345,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+     it("keeps one enabled tab stop across controlled and option-list changes", async () => {
+         const wrapper = mount(SegmentedTabs, {
+             props: {
+-                options: [{ ...OPTIONS[0]!, disabled: true }, OPTIONS[1]!, OPTIONS[2]!],
++                options: [{ ...PANES[0]!, disabled: true }, PANES[1]!, PANES[2]!],
+                 modelValue: "one",
+                 semantics: "tabs",
+                 activation: "manual",
+@@ -357,7 +358,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+         await wrapper.setProps({ modelValue: "three" });
+         expect(tabIndexes()).toEqual(["-1", "-1", "0"]);
+ 
+-        await wrapper.setProps({ options: [OPTIONS[0]!, OPTIONS[1]!] });
++        await wrapper.setProps({ options: [PANES[0]!, PANES[1]!] });
+         expect(tabIndexes()).toEqual(["0", "-1"]);
+     });
+ 
+@@ -369,11 +370,11 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+         } as unknown as MediaQueryList);
+         const wrapper = mount(SegmentedTabs, {
+             props: {
+-                options: OPTIONS,
++                options: PANES,
+                 modelValue: "three",
+                 semantics: "tabs",
+                 responsive: {
+-                    desktopOptions: [{ ...OPTIONS[0]!, disabled: true }, OPTIONS[1]!],
++                    desktopOptions: [{ ...PANES[0]!, disabled: true }, PANES[1]!],
+                 },
+             },
+         });
+@@ -385,3 +386,73 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+         expect(tabs.map((tab) => tab.attributes("tabindex"))).toEqual(["-1", "0"]);
+     });
+ });
++
++describe("SegmentedTabs without panels is a radio group", () => {
++    const roles = (props: Record<string, unknown>) => {
++        const wrapper = mount(SegmentedTabs, {
++            props: { options: OPTIONS, modelValue: "two", ariaLabel: "View", ...props } as never,
++        });
++        const strip = wrapper.get(".segmented-tabs");
++        const options = wrapper.findAll(".segmented-tab");
++        const read = (name: string) => [...new Set(options.map((o) => o.attributes(name)))];
++        const out = {
++            strip: strip.attributes("role"),
++            option: read("role"),
++            chosen: options.map((o) => o.attributes("aria-checked") ?? o.attributes("aria-selected")),
++            controls: read("aria-controls"),
++            pressed: read("aria-pressed"),
++            orientation: strip.attributes("aria-orientation"),
++        };
++        wrapper.unmount();
++        return out;
++    };
++    const radios = {
++        strip: "radiogroup",
++        option: ["radio"],
++        chosen: ["false", "true", "false"],
++        controls: [undefined],
++        pressed: [undefined],
++        orientation: undefined,
++    };
++    const tabs = { ...radios, strip: "tablist", option: ["tab"], controls: ["pane"], orientation: "horizontal" };
++
++    it.each([
++        ["a pill", {}, radios],
++        ["a pill that asks for toggle", { semantics: "toggle" }, radios],
++        ["toggle, its options naming panels", { semantics: "toggle", options: PANES }, radios],
++        ["tabs with no panel", { semantics: "tabs" }, radios],
++        ["an underline with no panel", { variant: "underline" }, radios],
++        ["tabs, one option without a panel", { semantics: "tabs", options: [...PANES.slice(0, 2), OPTIONS[2]] }, radios],
++        ["tabs with panels", { semantics: "tabs", options: PANES }, tabs],
++        ["an underline with panels", { variant: "underline", options: PANES }, tabs],
++    ])("%s", (_, props, expected) => {
++        expect(roles(props)).toEqual(expected);
++    });
++
++    it("every arrow moves and chooses, on either axis", async () => {
++        for (const orientation of ["horizontal", "vertical"] as const) {
++            const wrapper = mount(
++                defineComponent({
++                    components: { SegmentedTabs },
++                    setup: () => ({ options: OPTIONS, value: ref("one"), orientation }),
++                    template: `<SegmentedTabs v-model="value" :options="options" :orientation="orientation" />`,
++                }),
++                { attachTo: document.body },
++            );
++            const chosen = () =>
++                wrapper.findAll('[role="radio"]').findIndex((o) => o.attributes("aria-checked") === "true");
++            const walk: number[] = [];
++            for (const key of ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "ArrowUp"]) {
++                const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
++                document.activeElement === document.body
++                    ? wrapper.get('[role="radio"]').element.dispatchEvent(event)
++                    : document.activeElement!.dispatchEvent(event);
++                await nextTick();
++                expect(event.defaultPrevented).toBe(true);
++                walk.push(chosen());
++            }
++            expect(walk).toEqual([1, 2, 1, 0, 2]);
++            wrapper.unmount();
++        }
++    });
++});
+diff --git a/tests/components/primitive-display.public-contracts.test-d.ts b/tests/components/primitive-display.public-contracts.test-d.ts
+index 716b3f15e5ec87add48c8cc11782572c79e6e96a..015ae3f0338b8721e22498633abb82f996672f11 100644
+--- a/tests/components/primitive-display.public-contracts.test-d.ts
++++ b/tests/components/primitive-display.public-contracts.test-d.ts
+@@ -41,13 +41,14 @@ type CardContract = [
+     // [2026-08-09 · BK #66 CLOSE · RT-40-D] ~~`material` / `variant`~~ — both GONE. DAG-RULINGS §4.3 deleted
+     // `material` as a re-minted `tier` (it breached the axes.ts membership fence)
+     // and the variant axis went with it. Card inherits `tier`/`surface`/`deep`
+-    // from `SurfaceProps` and owns `size`/`shadow`/`selected`. Asserted whole:
++    // from `SurfaceProps` and owns `size`/`shadow`. Asserted whole:
+     // what it HAS and what it must never re-mint.
+     Assert<Has<"tier", CardProps>>,
+     Assert<Has<"surface", CardProps>>,
+     Assert<Has<"size", CardProps>>,
+     Assert<Has<"shadow", CardProps>>,
+-    Assert<Has<"selected", CardProps>>,
++    // `selected` left in 12.0.0: a Card is never an option.
++    Assert<Lacks<"selected", CardProps>>,
+     Assert<Lacks<"material", CardProps>>,
+     Assert<Lacks<"variant", CardProps>>,
+ ];
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index a54015bc344cedf2b26dfa1ea48497e575f5cc5f..a29026e5b0fb84a657ce518cf6c3c5082a8522b9 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -390,26 +390,31 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+      * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
+      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
+      * `background`/`border-radius` → RED. */
+-    // The selected chip reads at a glance in both themes: a 20% ink fill (the lane's)
+-    // and a 55% ink rim (the register's on rim) at the item's one weight; the
+-    // unselected chip is untouched.
+-    it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
+-        const css = withoutForcedColors(code(LANE_SHEET));
+-        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+-        // the fill is the background colour, so a site's own replaces it; a site's
+-        // `--toggle-tint` stands in for the ink
++    // The perimeter carries the choice, on every item, in the item's tone; the fill is a tint
++    // of the same tone under it, which a site's own background may replace.
++    it("a chosen item carries its perimeter, and its fill and words go with it, in both themes", () => {
++        const flat = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
++        const chosen = ':is([aria-checked="true"], [aria-pressed="true"])';
++        const register = flat(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
++        expect(register).toContain(".toggle-group__item { --_item-tone: var(--selection-tone, var(--toggle-tint, var(--foreground))); --_item-ink: oklch(from var(--_item-tone) min(l, 0.42) c h / 1); position: relative; }");
++        expect(register).toContain(".dark .toggle-group__item { --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) c h / 1); }");
++        expect(register).toContain(`.toggle-group__item.control-surface${chosen} { --control-surface-rim: var(--_item-ink); }`);
++        expect(register).toContain(`.toggle-group__item${chosen}::before { opacity: 1; }`);
++        // nothing keys the choice on `data-state`, which a trigger round an item overwrites
++        const css = flat(withoutForcedColors(code(LANE_SHEET)));
++        expect(`${register}${css}`).not.toContain("[data-state=");
++
++        const rules = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)].map(([, sel, body]) => [sel!.trim(), body!.trim()]);
++        const on = rules.find(([sel]) => sel === `.toggle-group__item${chosen}`)?.[1] ?? "";
+         expect(on).toContain("--_on-fill: 20%;");
+-        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--glass-well)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
++        expect(on).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--glass-well)), var(--_item-tone) calc(var(--_on-fill) + var(--_on-step)) );");
+         expect(on).not.toContain("--control-surface-fill");
+         expect(on).toContain("color: var(--_on-ink);");
+-        // the rim is the register's on rim, a registered colour (control-surfaces.css)
+-        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+-        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
+         expect(on).not.toContain("font-weight");
+-        // dark lifts only the inks; the fill and the rim are the same rule in both themes
+-        // (seated in a dark plate the fill steps down, tests/styles/material-bound.test.ts)
+-        const dark = css.match(/\.dark\)[^{]*data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+-        expect(dark.trim()).toMatch(/^--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
++        // dark lifts only the words; the fill is the same rule in both themes (seated in a
++        // dark plate it steps down, tests/styles/material-bound.test.ts)
++        const dark = rules.find(([sel]) => sel === `:where(.dark) .toggle-group__item${chosen}`)?.[1] ?? "";
++        expect(dark).toMatch(/^--_on-ink:[^;]*;$/);
+     });
+ 
+     // A pick recolours fill, rim and label at once; the register the item composes
+diff --git a/tests/composables/motion/engage-marks.test.ts b/tests/composables/motion/engage-marks.test.ts
+index e737df1706b6ee0453ae768e15e9beb52ba526b4..3cf2cceafbfef8343ebf08f970819ca91a608977 100644
+--- a/tests/composables/motion/engage-marks.test.ts
++++ b/tests/composables/motion/engage-marks.test.ts
+@@ -132,9 +132,9 @@ describe("the press mark on glass's own parts", () => {
+         expect(seen()).toEqual([button]);
+     });
+ 
+-    it("a press on a field in a selectable Card marks nothing, and its text the Card", () => {
++    it("a press on a field in a Card that is pressed marks nothing, and its text the Card", () => {
+         const wrapper = show(Card, {
+-            props: { selected: false },
++            attrs: { "data-engagement": "chosen" },
+             slots: { default: () => [h("p", "Words"), h(Input, { "aria-label": "Name" })] },
+         });
+         point("pointerdown", wrapper.find("input").element);
+diff --git a/tests/gates/tabs-seam.test.ts b/tests/gates/tabs-seam.test.ts
+index b26fb1803b7796cc27d29f7e8e739695bc028ac2..8562cb70dca2f9c07af0b5b7b0a33fea2eeb042e 100644
+--- a/tests/gates/tabs-seam.test.ts
++++ b/tests/gates/tabs-seam.test.ts
+@@ -59,6 +59,8 @@ const OPTIONS = [
+     { label: "Three", value: "three" },
+ ];
+ 
++const PANES = OPTIONS.map((option) => ({ ...option, controls: "pane" }));
++
+ const COMBINATIONS = [
+     { variant: "pill", semantics: "toggle" },
+     { variant: "pill", semantics: "tabs" },
+@@ -73,7 +75,7 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
+             "variant=$variant semantics=$semantics marks exactly the selected tab, by PRESENCE",
+             ({ variant, semantics }) => {
+                 const wrapper = mount(SegmentedTabs, {
+-                    props: { options: OPTIONS, modelValue: "two", variant, semantics },
++                    props: { options: PANES, modelValue: "two", variant, semantics },
+                 });
+                 const tabs = wrapper.findAll(".segmented-tab");
+                 expect(tabs).toHaveLength(3);
+@@ -93,10 +95,10 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
+                 props: { options: OPTIONS, modelValue: "two", variant: "pill" },
+             });
+             const tabs = mount(SegmentedTabs, {
+-                props: { options: OPTIONS, modelValue: "two", variant: "underline" },
++                props: { options: PANES, modelValue: "two", variant: "underline" },
+             });
+             expect(
+-                toggle.findAll(".segmented-tab").map((t) => t.attributes("aria-pressed")),
++                toggle.findAll(".segmented-tab").map((t) => t.attributes("aria-checked")),
+             ).toEqual(["false", "true", "false"]);
+             expect(
+                 tabs.findAll(".segmented-tab").map((t) => t.attributes("aria-selected")),
+@@ -107,7 +109,7 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
+     // ── (b) ──────────────────────────────────────────────────────────────────
+     it("G-TABS-SEAM arm (b) — no styles partial keys an ARIA attribute as a state selector", () => {
+         const offenders = styleSheets().flatMap(({ name, code }) =>
+-            [...code.matchAll(/\.segmented-tab\[aria-(pressed|selected)/g)].map(
++            [...code.matchAll(/\.segmented-tab\[aria-(pressed|checked|selected)/g)].map(
+                 (m) => `${name} :: ${m[0]}`,
+             ),
+         );
+diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
+index 68cb39769807b458f9d760cf7c8cc3eeaa5c66aa..e74fcb10d1155415d2dfa05567baa7e21544932e 100644
+--- a/tests/styles/engage-ladder.test.ts
++++ b/tests/styles/engage-ladder.test.ts
+@@ -157,7 +157,7 @@ describe("every component declares what it is to a hand", () => {
+ 
+     it("every directory stamps its class on what it renders, and a static one stamps nothing", () => {
+         // The dock stamps with its own redesign. A static directory can hold a part of another
+-        // class (a selectable Card, a timeline's marks), never the word itself.
++        // class (a tile, a timeline's marks), never the word itself.
+         const text = (name: string) => readDirText(join(COMPONENTS, name)).join("\n");
+         const bare = Object.entries(ENGAGE_MEMBERS)
+             .filter(([name, cls]) => name !== "dock" && cls !== "static")
+diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
+index 283ed9adf5f294f19f12b70ed68d356b922d798a..ec88d5c5021f20ab4c1f49d8d876d593e3680907 100644
+--- a/tests/styles/material-bound.test.ts
++++ b/tests/styles/material-bound.test.ts
+@@ -137,7 +137,7 @@ describe("the inks over a dark plate's strongest fills hold, over white", () =>
+     });
+ });
+ 
+-// `--toggle-tint` takes any colour (components/toggle-group/styles.css), so its words are
++// `--selection-tone` takes any colour (components/toggle-group/styles.css), so its words are
+ // read here over a grid of every tint, on the hovered fill, on the page's field fill and
+ // seated in a plate at the bound over the worst ground.
+ type Lch = [number, number, number];
+@@ -155,7 +155,7 @@ const toLch = (c: Rgb): Lch => {
+     ];
+ };
+ const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+-const hoverStep = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
++const hoverStep = Number(/aria-pressed="true"\]\):hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
+ const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
+     const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
+     return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
+@@ -177,7 +177,7 @@ const well = (card: string, ground: Rgb): Rgb => {
+ const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
+     Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + hoverStep, ground))));
+ 
+-describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
++describe("a toned toggle's words hold 4.5:1 for every tone, hovered", () => {
+     it("declares three arms: light, dark, and seated in dark", () => {
+         expect(arms).toHaveLength(3);
+         expect(darkPage.selector).toContain(":where(.dark)");

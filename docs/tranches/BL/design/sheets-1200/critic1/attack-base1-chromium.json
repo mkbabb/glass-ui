@@ -1,0 +1,278 @@
+{
+ "eng": "chromium",
+ "version": "149.0.7827.55",
+ "build": "base1",
+ "started": "Tue Dec 29 2026 04:41:32 GMT-0500 (Eastern Standard Time)",
+ "at": "Tue Dec 29 2026 04:42:34 GMT-0500 (Eastern Standard Time)",
+ "cells": 16,
+ "fails": 7,
+ "rows": [
+  {
+   "cell": "tapset · a control in the sheet, tapped, sets detent to the top (click)",
+   "pass": true,
+   "r": {
+    "t": 126.609375,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.654,
+    "op": 1,
+    "d": 0.85
+   },
+   "log": [
+    0.85
+   ]
+  },
+  {
+   "cell": "tapset · a control in the sheet, tapped, sets detent to the top (click, one tick later)",
+   "pass": true,
+   "r": {
+    "t": 126.609375,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.654,
+    "op": 1,
+    "d": 0.85
+   },
+   "log": [
+    0.85
+   ]
+  },
+  {
+   "cell": "tapset · a control in the sheet, tapped, sets detent to the top (click, 400 ms later)",
+   "pass": true,
+   "r": {
+    "t": 126.609375,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.654,
+    "op": 1,
+    "d": 0.85
+   },
+   "log": [
+    0.85
+   ]
+  },
+  {
+   "cell": "tapset · the same with a mouse",
+   "pass": true,
+   "r": {
+    "t": 135,
+    "b": 900,
+    "l": 0,
+    "r": 1440,
+    "dim": 0.654,
+    "op": 1,
+    "d": 0.85
+   }
+  },
+  {
+   "cell": "tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · detents",
+   "pass": false,
+   "grow": {
+    "all": 0,
+    "hi": 84.40625,
+    "lo": 84.40625,
+    "big": 0,
+    "moved": 0
+   },
+   "shrink": {
+    "all": 0,
+    "hi": 84.40625,
+    "lo": 84.40625,
+    "big": 0,
+    "moved": 0
+   }
+  },
+  {
+   "cell": "tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · no detents",
+   "pass": false,
+   "grow": {
+    "all": 240,
+    "hi": 547.46875,
+    "lo": 307.46875,
+    "big": 1,
+    "moved": 1
+   },
+   "shrink": {
+    "all": 240,
+    "hi": 547.46875,
+    "lo": 307.46875,
+    "big": 1,
+    "moved": 1
+   }
+  },
+  {
+   "cell": "focusfilm · focus on a row past the edge glides",
+   "pass": false,
+   "a": {
+    "all": 0,
+    "hi": 506.40625,
+    "lo": 506.40625,
+    "big": 0,
+    "moved": 0
+   },
+   "r": {
+    "t": 506.40625,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.456,
+    "op": 1,
+    "d": 0.4
+   }
+  },
+  {
+   "cell": "focusfoot · a focused row is not under the foot",
+   "pass": true,
+   "bad": [],
+   "last": {
+    "i": 7,
+    "top": 715,
+    "bottom": 762,
+    "foot": 770,
+    "hidden": false,
+    "d": 0.4
+   }
+  },
+  {
+   "cell": "wheeldown · one flick up at the lowest rung: the sheet stays on the screen",
+   "pass": true,
+   "a": {
+    "all": 0,
+    "hi": 540,
+    "lo": 540,
+    "big": 0,
+    "moved": 0
+   },
+   "dim": [
+    0.456,
+    0.456
+   ],
+   "r": {
+    "t": 540,
+    "b": 900,
+    "l": 0,
+    "r": 1440,
+    "dim": 0.456,
+    "op": 1,
+    "d": 0.4
+   }
+  },
+  {
+   "cell": "nested · list in a wrapper: a finger on it at half raises the sheet",
+   "pass": false,
+   "r0": 422,
+   "r": {
+    "t": 67.53125,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.6848,
+    "op": 1,
+    "d": 0.92
+   },
+   "y": 315,
+   "max": 1272,
+   "bottom": 815
+  },
+  {
+   "cell": "nested · list in a wrapper, contain: a finger on it at half raises the sheet",
+   "pass": false,
+   "r0": 422,
+   "r": {
+    "t": 67.53125,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.6848,
+    "op": 1,
+    "d": 0.92
+   },
+   "y": 315,
+   "max": 1272,
+   "bottom": 815
+  },
+  {
+   "cell": "gone · the row under the finger is replaced mid-drag; the sheet still rests and says so",
+   "pass": false,
+   "r": {
+    "t": 506.40625,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.456,
+    "op": 1,
+    "d": 0.4
+   },
+   "log": []
+  },
+  {
+   "cell": "gone · the same, dragged shut: the sheet closes",
+   "pass": true,
+   "r": null,
+   "open": false
+  },
+  {
+   "cell": "reduced · a body that grows does not jump",
+   "pass": true,
+   "a": {
+    "all": 0,
+    "hi": 84.40625,
+    "lo": 84.40625,
+    "big": 0,
+    "moved": 0
+   },
+   "o": {
+    "all": 0,
+    "hi": 1,
+    "lo": 1,
+    "big": 0,
+    "moved": 0
+   }
+  },
+  {
+   "cell": "swap · detents changed while open",
+   "pass": false,
+   "a": {
+    "all": 0,
+    "hi": 506.40625,
+    "lo": 506.40625,
+    "big": 0,
+    "moved": 0
+   },
+   "r": {
+    "t": 506.40625,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.456,
+    "op": 1,
+    "d": 0.4
+   },
+   "log": []
+  },
+  {
+   "cell": "reopen · closed and opened mid-exit ends at its rung",
+   "pass": true,
+   "r": {
+    "t": 506.40625,
+    "b": 844,
+    "l": 0,
+    "r": 390,
+    "dim": 0.456,
+    "op": 1,
+    "d": 0.4
+   },
+   "s": {
+    "all": 170.6,
+    "hi": 677.0145874023438,
+    "lo": 506.40625,
+    "big": 0.053,
+    "moved": 45
+   }
+  }
+ ]
+}

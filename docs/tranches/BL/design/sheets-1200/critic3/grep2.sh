@@ -1,0 +1,3 @@
+#!/bin/bash
+s(){ echo "== $1 $2"; for f in $(git -C ~/Programming/$1 grep -l "SheetContent" $2 -- $3 | grep -v -i "test\|spec\|proto" | sed "s#^$2:##"); do git -C ~/Programming/$1 show $2:$f | grep -n -E "<SheetContent|side[=:]|max-w|max-width|max-inline|margin|mx-|inset-x|smooth|:style|class=\"[^\"]*sheet" | sed "s#^#$f:#" | cut -c1-190 | head -14; done; }
+s atlas u/o95-r13-atlas src; s sci-report u/school-grades-sci dashboards; s gaggle site-r-w6 dashboard/src; s gaggle tranche-c dashboard/src; s hassio-config master frontend/src; s parkway npig/v3 src; s speedtest glass-10.1 src; s daraksha origin/master src; s keyframes.js kf662 demo; s value.js val-431 demo; s glass-ui master demo

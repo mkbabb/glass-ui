@@ -1,0 +1,39 @@
+{
+ "eng": "chromium",
+ "version": "149.0.7827.55",
+ "build": "cure",
+ "started": "Tue Dec 29 2026 13:12:22 GMT-0500 (Eastern Standard Time)",
+ "at": "Tue Dec 29 2026 13:12:41 GMT-0500 (Eastern Standard Time)",
+ "cells": 4,
+ "fails": 3,
+ "rows": [
+  {
+   "cell": "I frame · daraksha's rules: a 300 px pull on its head closes it",
+   "pass": false,
+   "a": 135,
+   "far": 135,
+   "b": 135
+  },
+  {
+   "cell": "I frame · daraksha's rules: a 300 px pull on the frame closes it",
+   "pass": false,
+   "a": 135,
+   "far": 135,
+   "b": 135
+  },
+  {
+   "cell": "I frame · a plain sheet: a 300 px pull on its head closes it",
+   "pass": true,
+   "a": 135,
+   "far": 420,
+   "b": null
+  },
+  {
+   "cell": "I frame · a plain sheet: a 300 px pull on the frame closes it",
+   "pass": false,
+   "a": 135,
+   "far": 420,
+   "b": 135
+  }
+ ]
+}

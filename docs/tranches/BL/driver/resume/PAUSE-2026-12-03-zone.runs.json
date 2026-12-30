@@ -1002,14 +1002,14 @@
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-15.js",
   "launched": "2026-12-24 00:29",
   "runId": "wf_f8a62e20-6b7",
-  "taskId": "wwsx7e168",
+  "taskId": "wrsn0392x",
   "args": {
    "resume": {
-    "measure-15": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Nothing has moved on the branch: the harness commit is 31c7cacc3 on the source's 42c321015. Start from measure/logs/m15m/q.log and the rows it names on the wi8 worktree: keep every reading that is complete and was taken on this head, take the rest, and restart the queue from its first unread item. Give your Bash calls to the queue, not to waiting: never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run). If the Mac sleeps through a timed cell, that cell is read again and the rest go on. Never retry a guard refusal in a loop. The kernel zone is near zero again and 55 GB of disk is free."
+    "measure-15": "PICKUP (2026-12-29 20:10): an earlier attempt of this seat stopped at 19:28 today on a usage limit, partway through the measure. The Mac has not rebooted since, so its queue may still be running or waiting: look for its processes and its q.log first, keep them if they are sound, and never start a second queue beside a live one. Nothing has moved on the branch's source: the harness commit is 31c7cacc3 on the source's 42c321015. Read measure/logs/m15m/q.log and the rows it names on the wi8 worktree: keep every reading that is complete and was taken on this head, take the rest, and go on from the first unread item. The WebKit lock is shared by every session and its line is long: hold it for 40 minutes at most at a time, and read the Chromium lanes while you wait. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run). Never retry a guard refusal in a loop. About 32 GB of disk is free and browser runs stop below 30, so make no new trees or builds. When the readings that bear on the owner's question of size and on S.4 to S.9 are in, close the measure and list what is unread, rather than hold the pass open for the last cells."
    }
   },
-  "state": "live: measure-15, resumed 2026-12-28 22:53",
-  "resumed": "2026-12-28 22:53",
+  "state": "live: measure-15, resumed with a new note",
+  "resumed": "2026-12-29 20:08",
   "resumeNoteOn": "measure-15"
  },
  "bl-1200-overlay.js": {
@@ -1082,7 +1082,7 @@
     "land1150b-build-1": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its work stands on disk: release/11.5.0 is clean at 09425567c (the Button contrast cure, the load rebind, and the version with its texts, on ef67abfac), and LANDING.md, SITES.md, tools/, readings/ and the site copies in trees/site are in this folder. Read them first, keep what holds on that head, and go on from the first thing not done. The sites' refs may have moved since 24 December: read them again by commit time. 11.4.0 and 11.4.1 are still not on npm. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run), and do not use tools/awake.sh to hold a run; if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
    }
   },
-  "state": "live: round 2 build (round 1: 4 blocking)",
+  "state": "live: round 3 build (rounds 1-2: 4 and 6 blocking)",
   "resumed": "2026-12-28 22:53",
   "resumeNoteOn": "land1150b-build-1"
  },
@@ -1090,14 +1090,14 @@
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-sheets.js",
   "launched": "2026-12-24 13:35",
   "runId": "wf_d0bf1146-f3a",
-  "taskId": "wwoc9pql7",
+  "taskId": "weupav2qs",
   "args": {
    "resume": {
     "sheets1200-build-1": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its partial work is in this folder (trees/, witness/, witness-overlay/, readings/): read it first, check it against your base at 09425567c or ef67abfac (record which it was cut from), keep what holds and go on. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run); if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
    }
   },
-  "state": "live: round 3 build (rounds 1-2: 9 and 7 blocking); likely needs a scoped round 4",
-  "resumed": "2026-12-28 22:53",
+  "state": "live: round 4 build, scoped, the last (rounds 1-3: 9, 7 and 3 blocking)",
+  "resumed": "2026-12-29 20:08",
   "resumeNoteOn": "sheets1200-build-1"
  },
  "bl-1200-material.js": {
@@ -1120,7 +1120,7 @@
   "runId": "wf_47c75d85-4bc",
   "taskId": "w4iqg3d2e",
   "args": {},
-  "state": "live: round 2 build (round 1: 2 blocking)"
+  "state": "live: round 2 critic"
  },
  "bl-1200-landing-a.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-landing-a.js",
@@ -1134,16 +1134,18 @@
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-restraint.js",
   "launched": "2026-12-29 12:40",
   "runId": "wf_7342fe75-6eb",
-  "taskId": "wpf0mfjfe",
+  "taskId": "w2ktuovoh",
   "args": {},
-  "state": "live: round 2 build (round 1: 6 blocking)"
+  "state": "live: round 3 build (rounds 1-2: 6 and 5 blocking)",
+  "resumed": "2026-12-29 20:08"
  },
  "bl-1200-tile.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-tile.js",
   "launched": "2026-12-29 16:22",
   "runId": "wf_4dcf45c5-654",
-  "taskId": "wy9izv3tg",
+  "taskId": "wmx6y0bll",
   "args": {},
-  "state": "live: round 1 build"
+  "state": "live: round 2 build (round 1: 3 blocking)",
+  "resumed": "2026-12-29 20:08"
  }
 }

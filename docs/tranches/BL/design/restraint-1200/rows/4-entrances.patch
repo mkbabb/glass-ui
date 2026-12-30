@@ -1,0 +1,839 @@
+diff --git a/src/components/switch/styles.css b/src/components/switch/styles.css
+index 7e98f8a..618543a 100644
+--- a/src/components/switch/styles.css
++++ b/src/components/switch/styles.css
+@@ -42,10 +42,7 @@
+          * the control channel: sub-pixel excursion on a perceptible clock, the worst of
+          * both. Its name is deliberately not spelled here; a retired register name in
+          * `src` is a retired register name (G-SPRING-ONE-JOB), and a comment is not an
+-         * exemption. No manufactured stretch
+-         * rides with it: `--lq-stretch-x` on a 20px thumb is 1.2px, and minting a 1.25
+-         * to make it visible is a value invented against no law (R12, routed to
+-         * MOTION-CANON LAW-0c). Honest travel on a correct clock. The plate and its
++         * exemption. The plate and its
+          * lift change with the disabled state, on the face's own clock. */
+         transition:
+             translate var(--spring-dock-duration) var(--spring-dock),
+diff --git a/src/composables/motion/dissolve/dissolveGrammar.ts b/src/composables/motion/dissolve/dissolveGrammar.ts
+index aecb15e..28a16f8 100644
+--- a/src/composables/motion/dissolve/dissolveGrammar.ts
++++ b/src/composables/motion/dissolve/dissolveGrammar.ts
+@@ -14,9 +14,8 @@
+  * mechanism, and it is the ratio we keep. The stylesheet spends the dim and the blur, since
+  * glass adds no saturation of its own to release.
+  *
+- * The other three are TR#30's amendments, stated there verbatim: the ink collapses by 40%
+- * of the travel, its alpha floors at 0.30 on the way, and its blur peaks at half the
+- * element's own height. `transform-free` and `the backdrop outlives the panel by two
++ * The other two are TR#30's amendments, stated there verbatim: the ink collapses by 40%
++ * of the travel and its alpha floors at 0.30 on the way. `transform-free` and `the backdrop outlives the panel by two
+  * frames` are the amendments that are structural rather than numeric — the first is an
+  * absence the arms check, and the second is a FLOOR the ratio already clears (see
+  * `backdropOutlivesPanel`).
+@@ -28,8 +27,6 @@ export const VAPORIZE_CONSTANTS = {
+     inkCollapseFraction: 0.4,
+     /** Amendment: the ink's alpha floors at 0.30 where the collapse completes. */
+     inkOpacityFloor: 0.3,
+-    /** Amendment: the ink's blur peaks at half the element's own block size. */
+-    inkBlurHeightRatio: 0.5,
+ } as const;
+ 
+ /**
+@@ -42,15 +39,6 @@ export function channelFraction(channel: keyof typeof VAPORIZE_CONSTANTS.channel
+     return channelRatio[channel] / channelRatio.blur;
+ }
+ 
+-/**
+- * Where the ink's blur peaks, as a fraction of the travel. The blur leads the fade by the
+- * SAME ratio the saturation leads the blur — the mechanism's one ratio, spent twice,
+- * rather than a second lead figure nobody measured.
+- */
+-export function inkBlurFraction(): number {
+-    return VAPORIZE_CONSTANTS.inkCollapseFraction / VAPORIZE_CONSTANTS.channelRatio.blur;
+-}
+-
+ /**
+  * The panel — plate, rim and cast — is gone when the DIM channel lands; the backdrop's
+  * blur runs on to the end. This is "the backdrop outlives the panel by two frames" stated
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index 84d6e55..10e2457 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -142,25 +142,21 @@
+  * keeps the node mounted until the transitions have landed. The reveal runs no other
+  * exit keyframe.
+  *
+- * `glass-reveal-out` stays defined for a stylesheet that names it: scale 1 → (the
+- * register's enter scale × its squish), opacity 1 → 0 and filter blur(0) → its blur, all
+- * three across the whole clock, on the duration and curve of the rule that names it. NO
+- * `translate`, so it never clobbers a centred Dialog's translate. Compositor-only
+- * (scale, opacity and filter), so it never animates layout. The custom-property `var()`s
++ * `glass-reveal-out` stays defined for a stylesheet that names it: scale 1 → the
++ * register's enter scale and opacity 1 → 0, both across the whole clock, on the duration
++ * and curve of the rule that names it. NO `translate`, so it never clobbers a centred
++ * Dialog's translate. Compositor-only, so it never animates layout. The custom-property `var()`s
+  * resolve on the animated element. */
+ @keyframes glass-reveal-out {
+     from {
+         scale: 1 1;
+         opacity: 1;
+-        filter: blur(0);
+     }
+     /* Opacity and geometry share the exit clock: the light is on screen until the
+      * clock ends, so no frame of a short exit carries most of it. */
+     to {
+-        scale: calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-x, 1.06))
+-            calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-y, 0.945));
++        scale: var(--glass-reveal-enter-scale, 0.94);
+         opacity: 0;
+-        filter: blur(var(--glass-reveal-blur, 4px));
+     }
+ }
+ 
+@@ -289,26 +285,19 @@
+         dialog.glass-top-layer {
+             opacity: 0;
+             scale: var(--top-layer-enter-scale, 0.96);
+-            /* The surface enters sharp: `--top-layer-enter-blur` rests at 0px. */
+-            filter: blur(var(--top-layer-enter-blur, 0px));
+-            transition-property: opacity, scale, filter, display, overlay;
++            transition-property: opacity, scale, display, overlay;
+             /* The native `.glass-top-layer`
+                @starting-style enter is FOLDED onto the `enter-overlay` register bundle (the
+                SAME register the reka portaled overlays ride via `.glass-reveal` — one enter
+                grammar, no fourth recipe). It gains the register CLOCK (`--enter-overlay-clock`)
+                + spring (`--enter-overlay-spring`) — the `bloom` row, read by name;
+-               the scale/blur re-point to the register via the `--top-layer-enter-*` tokens
++               the scale re-points to the register via the `--top-layer-enter-*` tokens
+                (scroll-tokens.css). There is no independent celebration clock:
+-               the native dialog/popover enter matches the reka Dialog enter. The filter leg
+-               keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
+-               register spring (SPATIAL); being a bezier, it runs a length of its own, 0.3 s
+-               (scaled by `--motion-tempo`), so it lands before the `bloom` row's 0.37 s.
++               the native dialog/popover enter matches the reka Dialog enter.
+                Hover-triggered Popover inherits the folded recipe. */
+-            transition-duration: var(--enter-overlay-clock),
+-                var(--enter-overlay-clock), calc(var(--duration-normal) * var(--motion-tempo)),
+-                var(--enter-overlay-clock), var(--enter-overlay-clock);
++            transition-duration: var(--enter-overlay-clock);
+             transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
+-                var(--ease-out), linear, linear;
++                linear, linear;
+             transition-behavior: allow-discrete;
+         }
+ 
+@@ -316,7 +305,7 @@
+         @supports not (overlay: auto) {
+             .glass-top-layer[popover],
+             dialog.glass-top-layer {
+-                transition-property: opacity, scale, filter;
++                transition-property: opacity, scale;
+             }
+         }
+ 
+@@ -326,11 +315,9 @@
+         dialog.glass-top-layer[open] {
+             opacity: 1;
+             scale: 1;
+-            filter: blur(0);
+             @starting-style {
+                 opacity: 0;
+                 scale: var(--top-layer-enter-scale, 0.96);
+-                filter: blur(var(--top-layer-enter-blur, 0px));
+             }
+         }
+ 
+@@ -376,13 +363,12 @@
+         }
+     }
+ 
+-    /* Reduced motion — the scale and the blur hold still, so what is left is the fade, on
++    /* Reduced motion — the scale holds still, so what is left is the fade, on
+        the effect clock (150 ms under reduce). */
+     @media (prefers-reduced-motion: reduce) {
+         .glass-top-layer[popover],
+         dialog.glass-top-layer {
+             scale: none;
+-            --top-layer-enter-blur: 0px;
+             transition-duration: var(--duration-fast);
+         }
+     }
+@@ -439,53 +425,21 @@
+     }
+ }
+ 
+-/* The ink. Two of TR#30's four amendments live here.
+- *
+- * BLUR LEADS THE FADE, at half the element's own block size. The lead is not a new figure:
+- * the blur peaks at 40% / 1.72 of the travel — the ink's collapse point divided by the
+- * SAME ratio by which the saturation leads the blur. The mechanism's one ratio, spent
+- * twice, rather than a second lead nobody measured.
++/* The ink fades and stays sharp.
+  *
+  * THE COLLAPSE DIES AT 40% OF TRAVEL, WITH ITS ALPHA FLOORED AT 0.30. The floor is where
+- * the collapse ENDS, not where the ink stops: the stills that measured it were measuring
+- * an element that was then removed. Here the residue evaporates with the panel — alpha
+- * reaches 0 exactly where the dim channel lands (1.36 / 1.72 of the travel), so nothing is
+- * left standing on a transparent plate for the blur channel's remaining beat.
++ * the collapse ENDS, not where the ink stops: here the residue evaporates with the panel —
++ * alpha reaches 0 exactly where the dim channel lands (1.36 / 1.72 of the travel), so
++ * nothing is left standing on a transparent plate for the remaining beat.
+  *
+- * The stops are derived, never chosen: `dissolveGrammar.ts` holds the three constants and
++ * The stops are derived, never chosen: `dissolveGrammar.ts` holds the constants and
+  * `tests/styles/dissolve.test.ts` reds if any stop here drifts from the arithmetic.
+  *
+- * THE 100% STOP IS LOAD-BEARING, AND IT COST A LIVE FRAME TO FIND. A property that stops
+- * appearing in the keyframe list does NOT hold its last value — css-animations-1 synthesises
+- * an implicit 100% keyframe from the element's UNDERLYING value, so an `opacity` whose last
+- * stop is 79.07% interpolates back up to 1 over the remaining fifth of the travel and the
+- * dead toast comes back. Measured on the paused animation before the cure: alpha 0 at
+- * 79.1%, 0.556 at 84%, 1.000 at 100%, with the blur decaying the same way. Both channels
+- * are pinned at the end explicitly. */
++ * THE 100% STOP IS LOAD-BEARING. A property that stops appearing in the keyframe list does
++ * NOT hold its last value — css-animations-1 synthesises an implicit 100% keyframe from the
++ * element's UNDERLYING value, so an `opacity` whose last stop is 79.07% interpolates back
++ * up to 1 over the remaining fifth of the travel and the dead toast comes back. */
+ @keyframes glass-vaporize-ink {
+-    0% {
+-        opacity: 1;
+-        filter: blur(0);
+-    }
+-    23.256% {
+-        filter: blur(var(--vap-ink-blur));
+-    }
+-    40% {
+-        opacity: var(--vap-ink-floor);
+-    }
+-    79.07% {
+-        opacity: 0;
+-    }
+-    100% {
+-        opacity: 0;
+-        filter: blur(var(--vap-ink-blur));
+-    }
+-}
+-
+-/* The reduced-motion ink: the fade on the same two stops, ZERO blur frames. The vaporize
+- * is transform-free by construction, so nothing here translates or scales under any
+- * setting; what the carve removes is the blur ramp. */
+-@keyframes glass-vaporize-ink-reduced {
+     0% {
+         opacity: 1;
+     }
+diff --git a/src/styles/glass.css b/src/styles/glass.css
+index a01753a..1cf3020 100644
+--- a/src/styles/glass.css
++++ b/src/styles/glass.css
+@@ -146,9 +146,7 @@
+    `card/styles.css`.) */
+ @import "./glass/reveal.css";
+ /* The UNIVERSAL `.liquid-enter` mount recipe
+-   (the four coupled channels as @keyframes-on-mount + the `.is-cel` cel-slam + the
+-   lagging cartoon cast). @import-ed AFTER reveal.css (it extends the same
+-   `--lq-enter-*` channel substrate the `.glass-reveal` TRANSITION floor speaks). */
++   (a rise and its fade as @keyframes on mount). @import-ed AFTER reveal.css. */
+ @import "./glass/liquid-enter.css";
+ /* The data-viz entrance register (`.viz-mark`, `.viz-bar`, `.viz-ripple`). */
+ @import "./glass/viz-enter.css";
+diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
+index cd9a6d4..2923c86 100644
+--- a/src/styles/glass/dissolve.css
++++ b/src/styles/glass/dissolve.css
+@@ -44,15 +44,8 @@
+         --vap-clock: var(--exit-overlay-duration);
+         --vap-curve: var(--exit-curve);
+ 
+-        /* ── The ink (TR#30, amendments 2 and 3) ────────────────────────────────────
+-           The blur peaks at half the element's own block size and LEADS the fade; the
+-           fade's collapse dies at 40% of travel with its alpha floored at 0.30. `1lh` is
+-           the honest default for an element whose height CSS cannot ask for: it is the
+-           ink's own line box, exact for a single-line row and an understatement for a
+-           taller one — never a guessed pixel box. A host that knows its height sets
+-           `--vap-height` and the ratio follows it. */
+-        --vap-height: 1lh;
+-        --vap-ink-blur: calc(0.5 * var(--vap-height));
++        /* The ink's fade collapses by 40% of the travel, with its alpha floored at 0.30. It
++           stays sharp. */
+         --vap-ink-floor: 0.3;
+     }
+ 
+@@ -80,8 +73,7 @@
+     /* ── The neutralisers (amendment 1, and the reason a co-composed reveal cannot
+        break this recipe) ───────────────────────────────────────────────────────────────
+        `.glass-reveal[data-state="closed"]` carries STATIC end-state values — `opacity: 0`
+-       and, per side, a `translate` — and a register may still set a `scale` or a `filter`
+-       there. Statics apply on the first frame, so a surface wearing both recipes would
++       and, per side, a `translate` — and a register may still set a `scale` there. Statics apply on the first frame, so a surface wearing both recipes would
+        snap invisible before this animation drew anything. Restoring them is not
+        defensive dressing: `opacity: 1` is what lets the panel die by its own channels
+        instead of by a group alpha (an `opacity < 1` element composites its
+@@ -105,11 +97,10 @@
+         opacity: 1;
+         scale: none;
+         translate: none;
+-        filter: none;
+     }
+ 
+-    /* The ink — one animation on the full travel, blur-led, dying at 40% and evaporating
+-       with the panel. Direct children only: the ink is what the surface CONTAINS, and a
++    /* The ink — one fade on the full travel, dying at 40% and evaporating with the
++       panel. Direct children only: the ink is what the surface CONTAINS, and a
+        nested glass surface releases on its own recipe, not on its host's. */
+     .glass-vaporize[data-state="closed"] > * {
+         animation: glass-vaporize-ink var(--vap-clock) var(--vap-curve) both;
+@@ -263,9 +254,8 @@
+ }
+ 
+ /* ── REDUCED-MOTION CARVE ──────────────────────────────────────────────────────────────
+- * The vaporize is transform-free, so there is no spatial channel to snap: what this carve
+- * removes is the ink's BLUR ramp, which is a visual-motion trigger without being a
+- * vestibular one. The plate's release, the filter's and the fade SURVIVE — a dismissal that
++ * The vaporize is transform-free, so there is no spatial channel to snap. The plate's
++ * release, the filter's and the fade SURVIVE — a dismissal that
+  * simply vanished would be a worse answer for a motion-sensitive reader than one that
+  * releases calmly, and WCAG 2.3.3 asks for the motion to go, not the meaning.
+  *
+@@ -288,7 +278,7 @@
+             animation-duration: min(var(--vap-clock), var(--duration-fast)) !important;
+         }
+         .glass-vaporize[data-state="closed"] > * {
+-            animation-name: glass-vaporize-ink-reduced !important;
++            animation-name: glass-vaporize-ink !important;
+             animation-duration: min(var(--vap-clock), var(--duration-fast)) !important;
+         }
+     }
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index 5572a8f..25dd523 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -12,27 +12,17 @@
+    ONE MOTION AND ITS FADE. The surface rises `--lq-enter-rise` on the `translate:`
+    longhand, which composes with a centring transform, and fades with it on
+    `--spring-present`, which lands without passing its rest. It keeps its own size and
+-   stays sharp: `--lq-stretch-x`, `--lq-stretch-y` and `--lq-enter-blur` rest at 1, 1 and
+-   0px, for a host that drives them. Under Reduce Motion the fade is all there is.
++   stays sharp. Under Reduce Motion the fade is all there is.
+ 
+    @import-ed by glass.css in cascade order, in its own @layer components. */
+ 
+ @layer components.glass {
+-    /* The channel substrate — the public start knobs, shared with `.glass-reveal`
+-       (which keys the same `--lq-enter-*` names so the MOUNT recipe + the reka
+-       closed→open TRANSITION speak ONE grammar, no fork). */
+     .liquid-enter {
+         --lq-enter-rise: 0.5rem; /* the SPATIAL rise (the translate: longhand leg) */
+-        --lq-enter-blur: 0px; /* the start radius of the filter leg: none */
+-        --lq-enter-origin: center; /* the anchor of a host's own stretch */
+-        /* The surface enters at its own size. A host driving useLiquidFlex writes
+-           --lq-stretch-x/-y live. */
+-        --lq-stretch-x: 1;
+-        --lq-stretch-y: 1;
+         /* The register's beat: the `present` spring's seen settle, scaled by
+-           `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so do the beziers
+-           that ride it (the display arm, the CEL register), so "launch beat N+1 as beat
+-           N hits 62%" holds on each of them. The base spring reads its own clock (below):
++           `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so does the
++           bezier that rides it (the display arm), so "launch beat N+1 as beat N hits 62%"
++           holds on it too. The base spring reads its own clock (below):
+            a spring curve plays on its own clock, and a bezier on its own length. */
+         --lq-enter-duration: calc(var(--duration-fast) * var(--motion-tempo));
+     }
+@@ -53,7 +43,6 @@
+                     calc(var(--lq-enter-duration) * 0.618)
+                 ) * var(--i, 0)
+             );
+-            transform-origin: var(--lq-enter-origin);
+         }
+ 
+         /* Display type arrives with gravity and no bounce because a heading must not
+@@ -66,137 +55,31 @@
+         @keyframes gl-liquid-enter {
+             0% {
+                 opacity: 0;
+-                scale: var(--lq-stretch-x, 1) var(--lq-stretch-y, 1);
+                 /* The rise, on the translate: LONGHAND (composes with a base centering
+                    transform, never clobbers it). */
+                 translate: 0 var(--lq-enter-rise, 0.5rem);
+-                filter: blur(var(--lq-enter-blur, 0px));
+             }
+             100% {
+                 opacity: 1;
+-                scale: 1 1;
+                 translate: 0 0;
+-                filter: blur(0);
+             }
+         }
+     }
+-
+-    /* ── CEL register (`.is-cel`, the audacious cartoon-technicolor upgrade) ──
+-       The cel-slam punch cannot come from
+-       ease-overshoot across the narrow `scale: 0.94→1` span. The punch MUST live in
+-       EXPLICIT keyframe STOPS (a 3-stop arc), and `--ease-out` times each leg between
+-       them on the entrance's own short clock. A spring curve would play once per leg,
+-       far faster than its spring. Same
+-       `scale:`/`translate:` LONGHAND discipline — NO `transform:` shorthand.
+-
+-       The arc: ANTICIPATION (sink + squish DOWN) → PUNCH (lift + stretch UP) →
+-       FOLLOW-THROUGH settle. Every magnitude rides `--motion-weight` so PRM
+-       (weight 0) flattens the whole arc to the fade in ONE assignment. */
+-    @media (prefers-reduced-motion: no-preference) {
+-        .liquid-enter.is-cel {
+-            animation: gl-cel-slam var(--lq-enter-duration) var(--ease-out) both;
+-        }
+-
+-        @keyframes gl-cel-slam {
+-            0% {
+-                opacity: 0;
+-                /* ── ANTICIPATION — sink + squish DOWN (born flat, tall; vol-preserve) ── */
+-                translate: 0
+-                    calc(14px * var(--motion-weight, 0.618));
+-                scale: calc(1 - 0.12 * var(--motion-weight, 0.618))
+-                    calc(1 + 0.06 * var(--motion-weight, 0.618));
+-                filter: blur(var(--lq-enter-blur, 0px));
+-            }
+-            62% {
+-                opacity: 1;
+-                /* ── PUNCH — lift + stretch UP (sx↑, sy↓; vol-preserve) ── */
+-                translate: 0
+-                    calc(-3px * var(--motion-weight, 0.618));
+-                scale: calc(1 + 0.1 * var(--motion-weight, 0.618))
+-                    calc(1 - 0.05 * var(--motion-weight, 0.618));
+-                filter: blur(0);
+-            }
+-            100% {
+-                opacity: 1;
+-                /* ── FOLLOW-THROUGH settle ── */
+-                translate: 0 0;
+-                scale: 1 1;
+-                filter: blur(0);
+-            }
+-        }
+-    }
+-
+-    /* ── The lagging cartoon CAST (`.is-cel`, opt-in) — a CHILD layer, never
+-       ::after{box-shadow} ──
+-       A box-shadow cannot LAG a transform (both repaint on the same element in
+-       lockstep), and an animated box-shadow is a WebKit paint hole. So the cast is a
+-       child caster layer carrying the STATIC layered `--shadow-cartoon-md` (the proper
+-       1940s-technicolor punch, 3-layer ink — NOT the bare single-stamp whisper),
+-       animated on its OWN transform clock +`6ms·--motion-weight` later: the object
+-       slams in, its bold shadow catches up a beat behind (overlapping action). The
+-       cast's TRANSFORM moves (compositor); the box-shadow is static-painted, never
+-       animated. Capped to HERO/headline surfaces (perf — never a global .is-cel). */
+-    .liquid-enter.is-cel > .cartoon-cast {
+-        position: absolute;
+-        inset: 0;
+-        z-index: -1;
+-        border-radius: inherit;
+-        /* STATIC layered stamp; re-tints per mode via the --cartoon-ink-* cohort
+-           (shadow.css / dark-arm.css). NEVER animated. */
+-        box-shadow: var(--shadow-cartoon-md);
+-        pointer-events: none;
+-    }
+-    @media (prefers-reduced-motion: no-preference) {
+-        .liquid-enter.is-cel > .cartoon-cast {
+-            animation: gl-cast-lag var(--lq-enter-duration) var(--ease-out) both;
+-            /* the LATE arrival — the shadow trails the cel a beat behind */
+-            animation-delay: calc(0.006s + 0.06s * var(--motion-weight, 0.618));
+-        }
+-        @keyframes gl-cast-lag {
+-            0% {
+-                opacity: 0;
+-                translate: 0 calc(10px * var(--motion-weight, 0.618)) 0;
+-                scale: 0.92;
+-            }
+-            100% {
+-                opacity: 1;
+-                translate: 0 0 0;
+-                scale: 1;
+-            }
+-        }
+-    }
+-    /* Under prefers-contrast: more the inked edge is a LEGIBILITY asset — floor it on. */
+-    @media (prefers-contrast: more) {
+-        .liquid-enter.is-cel > .cartoon-cast {
+-            opacity: 1;
+-        }
+-    }
+ }
+ 
+ /* The `--spring-*` tokens are single cubic-beziers, which every target engine plays on
+    its compositor, so they are the sole timing source and no degrade arm is needed. */
+ 
+ /* ── Reduced-motion carve (the vestibular floor — WCAG 2.3.3) ──
+-   Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the
+-   transform + squish + bounce + blur + stagger + cast in ONE arm (opacity is not a
+-   vestibular trigger). One calm paint on 150 ms, delay → 0, `!important` so the
+-   reduced-motion fallback, a later layer, does not cut it. This mirrors the
+-   `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
+-   carve is the belt-and-suspenders floor that also drops the keyframe channels
+-   outright. */
++   Under `prefers-reduced-motion: reduce` the entrance keeps the FADE and drops the rise
++   and the stagger in ONE arm (opacity is not a vestibular trigger). One calm paint on
++   150 ms, delay → 0, `!important` so the reduced-motion fallback, a later layer, does not
++   cut it. */
+ @layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+-        .liquid-enter,
+-        .liquid-enter.is-cel {
++        .liquid-enter {
+             animation: gl-liquid-enter-reduced 150ms var(--ease-out) both !important;
+         }
+-        .liquid-enter.is-cel > .cartoon-cast {
+-            /* the cast still appears (its ink is a legibility asset) but does not fly */
+-            animation: none;
+-            opacity: 1;
+-            translate: 0;
+-            scale: 1;
+-        }
+         @keyframes gl-liquid-enter-reduced {
+             from {
+                 opacity: 0;
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index e63c378..88e8270 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -11,8 +11,8 @@
+ /* ── THE LIQUID ENTER (the iOS-27 bloom-from-anchor) ──────────────────────────
+  *
+  * The overlay register (a Popover's panel, a hover card, a Toast) moves on opacity
+- * and its side's slide alone, in and out: its scale and blur knobs are neutral. The
+- * tooltip register's are neutral too and its slide is 0 by default, so a hint comes and
++ * and its side's slide alone, in and out: its scale knob is neutral. The
++ * tooltip register's is neutral too and its slide is 0 by default, so a hint comes and
+  * goes by its fade. The recipe's channels:
+  *
+  *   (a) SCALE (the bloom — SPATIAL) rides the register's `--enter-*-spring` + its
+@@ -23,14 +23,8 @@
+  *       transform-origin`) so the surface blooms FROM its anchor, not center.
+  *   (b) OPACITY (the fade — EFFECTS) rides `--ease-out` (NO overshoot — a fade must
+  *       not bounce), coupled so scale+fade read as ONE continuous coalescing layer.
+- *   (c) BLUR-SETTLE (the iOS "light-bending modulation" decongest — EFFECTS)
+- *       `filter: blur(--glass-reveal-blur)` → `blur(0)`, on the SAME spring clock as
+- *       the scale so the surface clarifies AS it blooms. The decongest rides the
+- *       surface's OWN pixels (`filter`) NOT the backdrop (`backdrop-filter`), so it
+- *       does NOT clobber the resting `glass-floating` tier plate blur the overlay
+- *       carries at rest (a `backdrop-filter: blur(0)` open value would erase the
+- *       glass). A `filter` radius interpolation is compositor-safe and never changes
+- *       layout.
++ *
++ * One motion and its fade: a surface enters sharp, and one that scales does not slide.
+  *
+  * Uses the `scale:` / `translate:` LONGHANDS (not `transform:`), so it composes with
+  * any identity-base transform and mints no stacking context (the `.glass-top-layer`
+@@ -52,8 +46,8 @@
+         --reveal-clock: var(--enter-overlay-clock);
+         /* The fade's curve on the way in, and its clock: 0.3 s, scaled by
+            `--motion-tempo`, shorter than the overlay's `bloom` row (0.37 s), so the fade
+-           lands before the movement does. The fade and the blur are beziers, so they keep
+-           a length of their own and do not read the spring's clock. */
++           lands before the movement does. The fade is a bezier, so it keeps a length of
++           its own and does not read the spring's clock. */
+         --reveal-fade: var(--ease-out);
+         --reveal-fade-clock: calc(var(--duration-normal) * var(--motion-tempo));
+         /* The named exit register: 0.6 × the ENTRY of the same job (bounded to a
+@@ -64,42 +58,25 @@
+            its OWN row's reader below — a recede never outlasts its arrival. */
+         --reveal-exit-clock: var(--exit-overlay-duration);
+         --reveal-exit-curve: var(--exit-curve);
+-        /* The materialize channels — the register bundle's scale-from / decongest-blur /
+-           edge-slide. The overlay default moves on its slide (0.5rem) alone: its scale
+-           and blur knobs are neutral, so it does not shrink, squash or blur on the way
+-           in or out. The entrance's @starting-style reads the scale and blur knobs, and
+-           the closed state the slide (with a defensive fallback for a non-supporting
+-           engine). */
++        /* The materialize channels: the scale a surface enters from and its edge slide.
++           The overlay default moves on its slide (0.5rem) alone: its scale knob is
++           neutral. The entrance's `@starting-style` reads both. */
+         --glass-reveal-enter-scale: 1;
+-        --glass-reveal-blur: 0px;
+         --glass-reveal-slide: var(--enter-overlay-slide);
+-        /* The SQUISH channel — the same volume-preserving born-wide+flat squish the
+-           universal `.liquid-enter` mount recipe speaks (ONE grammar, no fork). The
+-           entrance rides it on the `scale:` LONGHAND (vol-preserving sx·sy ≈ 1),
+-           settling to `1 1` at open; the bloom-from-small grace is the coupled
+-           scale-down (--glass-reveal-enter-scale) × this squish, never a separate
+-           transform: shorthand (which would clobber a centering transform). Every
+-           register holds it at `1 1`. */
+-        --lq-stretch-x: 1;
+-        --lq-stretch-y: 1;
+         transform-origin: var(--reka-popper-transform-origin, center);
+         /* The coupled transition list — the SPATIAL legs (scale/translate) on the
+-           register spring's OWN settle clock, the EFFECTS legs (opacity/filter blur-
+-           settle) on the no-overshoot ease-out. ONE coherent glide. The blur rides
+-           `filter` (the surface's own pixels) NOT `backdrop-filter` (which would
+-           clobber the resting glass-floating plate blur). */
+-        transition-property: scale, translate, opacity, filter, display, overlay;
++           register spring's OWN settle clock, the fade on the no-overshoot ease-out. ONE coherent glide. */
++        transition-property: scale, translate, opacity, display, overlay;
+         transition-duration: var(--reveal-clock), var(--reveal-clock),
+-            var(--reveal-fade-clock), var(--reveal-fade-clock),
+-            var(--reveal-clock), var(--reveal-clock);
++            var(--reveal-fade-clock), var(--reveal-clock), var(--reveal-clock);
+         transition-timing-function: var(--reveal-spring), var(--reveal-spring),
+-            var(--reveal-fade), var(--ease-out), linear, linear;
++            var(--reveal-fade), linear, linear;
+         transition-behavior: allow-discrete;
+     }
+ 
+     /* ── Register-binding axis ────────────────────────────────────────────────────
+        `data-glass-reveal="overlay|menu|tooltip"` swaps ONLY the register knobs
+-       (spring/clock/scale/blur/slide/exit-clock) — the recipe BODY (@starting-style
++       (spring/clock/scale/slide/exit-clock) — the recipe BODY (@starting-style
+        from-state, data-state legs, coupled channels, PRM carve) stays ONE. `data-glass-reveal`
+        is distinct from the full/reduced/off `data-motion` axis. Default (no attr) is
+        enter-overlay; Toast rides that overlay register too (F20 parity — the same
+@@ -110,12 +87,11 @@
+         --reveal-clock: var(--enter-overlay-clock);
+         --reveal-exit-clock: var(--exit-overlay-duration);
+         --glass-reveal-enter-scale: 1;
+-        --glass-reveal-blur: 0px;
+         --glass-reveal-slide: var(--enter-overlay-slide);
+     }
+     /* enter-menu — dropdown/select/combobox/command. A menu does not bloom: it grows
+        from its trigger as geometry (the menu rules after the side variants below), so
+-       every bloom channel is neutral here — no scale, no squish, no blur, no slide —
++       every bloom channel is neutral here — no scale, no slide —
+        and the recipe's shared legs settle without moving. */
+     .glass-reveal[data-glass-reveal="menu"] {
+         --reveal-spring: var(--enter-menu-spring);
+@@ -125,9 +101,6 @@
+            the `bloom` row (the menu rules below), so it recedes on bloom's exit. */
+         --reveal-exit-clock: var(--spring-bloom-exit-duration);
+         --glass-reveal-enter-scale: 1;
+-        --lq-stretch-x: 1;
+-        --lq-stretch-y: 1;
+-        --glass-reveal-blur: 0px;
+         --glass-reveal-slide: 0px;
+     }
+     /* enter-tooltip — tooltip/hover-card, with no overshoot and the fastest arrival. */
+@@ -143,27 +116,22 @@
+            same pace. */
+         --reveal-fade: var(--exit-curve);
+         --glass-reveal-enter-scale: 1;
+-        --lq-stretch-x: 1;
+-        --lq-stretch-y: 1;
+-        --glass-reveal-blur: 0px;
+         --glass-reveal-slide: var(--enter-tooltip-slide);
+     }
+ 
+     /* OPEN — the settled, bloomed-in state, keyed on every open state reka writes
+-       (`open`, and a tooltip's `delayed-open` and `instant-open`; the spring-clocked scale/fade/blur-settle
+-       interpolates FROM the closed values). `filter: blur(0)` clarifies the surface;
+-       the resting `glass-floating` backdrop-filter is untouched. The `translate` leg
++       (`open`, and a tooltip's `delayed-open` and `instant-open`; the spring-clocked scale and fade
++       interpolate FROM the closed values). The `translate` leg
+        is set ONLY by the `data-side` variants below (a side-anchored popover slides
+        from its edge) — the BASE never writes `translate`, so a center-anchored Dialog
+        keeping its `-translate-x-1/2 -translate-y-1/2` centering is NEVER clobbered. */
+     .glass-reveal[data-state$="open"] {
+         scale: 1 1;
+         opacity: 1;
+-        filter: blur(0);
+         /* Reka mounts the
+            portaled Dialog/Sheet/Popover content already `data-state="open"` at first
+            paint, so the `[closed]→[open]` transition had NO prior computed style and
+-           the whole enter landed in ONE ~44ms frame (the opacity/blur pop). An
++           the whole enter landed in ONE ~44ms frame (the opacity pop). An
+            `@starting-style` block binds the BEFORE-FIRST-PAINT style of a newly-
+            inserted element regardless of data-state timing. Applying the native
+            top-layer grammar to the data-state recipe lets the entrance
+@@ -173,13 +141,11 @@
+            from the base `.glass-reveal` rule (the register spring on the SPATIAL legs,
+            ease-out on the EFFECTS legs); the
+            closed rule's fast un-sprung exit clock is NOT reached on enter. Under PRM
+-           the base carve drops scale/translate/filter from `transition-property`, so
++           the base carve drops scale/translate from `transition-property`, so
+            only the opacity from-state animates (fade survives, zero transform frames). */
+         @starting-style {
+-            scale: calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-x, 1.06))
+-                calc(var(--glass-reveal-enter-scale, 0.94) * var(--lq-stretch-y, 0.945));
++            scale: var(--glass-reveal-enter-scale);
+             opacity: 0;
+-            filter: blur(var(--glass-reveal-blur));
+         }
+     }
+ 
+@@ -188,12 +154,10 @@
+        past gone); NO `--spring-*` token on the exit. */
+     .glass-reveal[data-state="closed"] {
+         /* The exit is opacity alone: the surface fades where it is, keeping its place,
+-           its size and its focus as it goes. The bloom (scale, squish and blur) and the
+-           side's slide belong to the entrance alone, in the open rules' `@starting-style`.
++           its size and its focus as it goes. The bloom and the side's slide belong to the entrance alone, in the open rules' `@starting-style`.
+            A sheet leaves the way it came (the sheet form's rule below). */
+         scale: 1 1;
+         opacity: 0;
+-        filter: blur(0);
+         /* The exit is a TRANSITION on every channel, from wherever the surface stands:
+            a close during the entrance turns the entrance around, and a reopen during the
+            exit turns the exit around, each from its current value (the engine retargets
+@@ -206,7 +170,7 @@
+            `transitionend` path, so the closed state also runs `glass-reveal-hold`, a
+            keyframe that paints nothing, on the same clock: it keeps the node mounted
+            until the transitions have landed. A reopen removes it, and reka keeps the node. */
+-        transition-property: scale, translate, opacity, filter, clip-path, display, overlay;
++        transition-property: scale, translate, opacity, clip-path, display, overlay;
+         transition-duration: var(--reveal-exit-clock);
+         transition-timing-function: var(--reveal-exit-curve);
+         animation: glass-reveal-hold var(--reveal-exit-clock) linear both;
+@@ -266,7 +230,7 @@
+        The plate opens as geometry anchored on its trigger: a clip uncovers the laid-out
+        plate from the edge facing the trigger, from a strip the trigger's height to the
+        whole plate, on the `bloom` spring. The rows are at their final size from the
+-       first frame and only the plate's far edge travels. There is no blur and no fade
++       first frame and only the plate's far edge travels. There is no fade
+        in: opacity is 1 from the first frame. On close the plate fades where it is, its
+        clip held open: nothing runs back into the strip. Both legs are transitions, so a
+        menu turned back mid-way goes on from where it stands. The open clip reaches past
+@@ -302,12 +266,12 @@
+        curve (the sheet form's slide, the fade). */
+     .glass-reveal[data-glass-reveal="menu"][data-state="open"] {
+         clip-path: var(--menu-clip-open);
+-        transition-property: scale, translate, opacity, filter, clip-path, display, overlay;
++        transition-property: scale, translate, opacity, clip-path, display, overlay;
+         transition-duration: var(--reveal-exit-clock), var(--reveal-exit-clock),
+-            var(--reveal-exit-clock), var(--reveal-exit-clock), var(--spring-bloom-duration),
++            var(--reveal-exit-clock), var(--spring-bloom-duration),
+             var(--reveal-clock), var(--reveal-clock);
+         transition-timing-function: var(--reveal-exit-curve), var(--reveal-exit-curve),
+-            var(--reveal-exit-curve), var(--reveal-exit-curve), var(--spring-bloom), linear,
++            var(--reveal-exit-curve), var(--spring-bloom), linear,
+             linear;
+         @starting-style {
+             opacity: 1;
+@@ -340,20 +304,19 @@
+        has without PRM.]
+ 
+        reduced — the JS gesture physics degrade to their CSS floor: a barely-there 0.97
+-                 bloom, decongest blur OFF (a calm mild reduction; only the register
++                 bloom and no slide (a calm mild reduction; only the register
+                  knobs swap, so the coupled scale/opacity legs still glide the base
+                  recipe — the prop reduction is gentler than OS-forced PRM). */
+     .glass-reveal[data-motion="reduced"] {
+         --glass-reveal-enter-scale: 0.97;
+-        --glass-reveal-blur: 0px;
++        --glass-reveal-slide: 0px;
+     }
+     /* off — motion OFF (the functional open KEPT — meaning never off): fade ONLY, ZERO
+-       transform/blur frames (the vestibular floor the PRM carve also lands). Mirrors
++       transform frames (the vestibular floor the PRM carve also lands). Mirrors
+        the reduced-motion carve so the two full reductions read identically. */
+     .glass-reveal[data-motion="off"] {
+         scale: none;
+         translate: none;
+-        filter: blur(0);
+         transition-property: opacity, display, overlay;
+         transition-duration: var(--reveal-exit-clock);
+         transition-timing-function: var(--reveal-exit-curve);
+@@ -361,7 +324,6 @@
+     .glass-reveal[data-motion="off"][data-state="closed"] {
+         scale: none;
+         translate: none;
+-        filter: blur(0);
+         /* The exit fades ONLY: the hold keyframe keeps the node for reka while the
+            opacity transition runs. */
+         transition-property: opacity, display, overlay;
+@@ -370,8 +332,8 @@
+ 
+ /* ── REDUCED-MOTION CARVE (the vestibular floor — WCAG 2.3.3) ──────────────────
+  * Under `prefers-reduced-motion: reduce` the reveal SNAPS the spatial channels to
+- * their endpoints (scale → none, translate → none) and the blur-settle to none —
+- * ZERO transform/blur frames. The OPACITY fade SURVIVES (opacity is not a vestibular
++ * their endpoints (scale → none, translate → none) —
++ * ZERO transform frames. The OPACITY fade SURVIVES (opacity is not a vestibular
+  * trigger; the surface fades, never flies, never disappears). The fade rides
+  * `--exit-curve` over at most 150 ms both ways: an exit whose
+  * register clock is shorter keeps it. The side slide does not travel either: a closing
+@@ -385,9 +347,6 @@
+         .glass-reveal {
+             scale: none;
+             translate: none;
+-            /* The decongest snaps to clear (`filter: blur(0)`); the resting
+-               `glass-floating` backdrop-filter plate blur is UNTOUCHED. */
+-            filter: blur(0);
+             transition-property: opacity, display, overlay;
+             transition-duration: 150ms !important;
+             transition-timing-function: var(--exit-curve) !important;
+@@ -395,8 +354,7 @@
+         .glass-reveal[data-state="closed"] {
+             scale: none;
+             translate: none;
+-            filter: blur(0);
+-            /* The exit fades ONLY (no transform/blur frames — the vestibular floor): one
++            /* The exit fades ONLY (no transform frames — the vestibular floor): one
+                opacity transition from where the surface stands, the hold keyframe keeping
+                the node for reka until it lands. */
+             transition-property: opacity, display, overlay;
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index eb8be64..8d9dff4 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -69,16 +69,12 @@
+     --enter-overlay-spring: var(--spring-bloom);
+     --enter-overlay-clock: var(--spring-bloom-duration);
+     --enter-overlay-scale: 0.94;
+-    /* A surface enters sharp. */
+-    --enter-overlay-blur: 0px;
+     --enter-overlay-slide: 0.5rem;
+ 
+     /* ── enter-menu — dropdown / select / combobox / command ── */
+     --enter-menu-spring: var(--spring-present);
+     --enter-menu-clock: var(--spring-present-duration);
+     --enter-menu-scale: 0.96;
+-    --enter-menu-blur: 0px;
+-    --enter-menu-slide: 0.5rem;
+ 
+     /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ──
+        A hint arrives on the control clock, 120 ms, and leaves on the instant clock,
+@@ -87,7 +83,6 @@
+     --enter-tooltip-spring: var(--ease-out-expo);
+     --enter-tooltip-clock: var(--duration-control);
+     --enter-tooltip-scale: 0.97;
+-    --enter-tooltip-blur: 0px;
+     --enter-tooltip-slide: 0px;
+ 
+     /* ── THE ROUTE REGISTERS — one row per nav class (the table above) ──────────
+diff --git a/src/styles/tokens/property-regs.css b/src/styles/tokens/property-regs.css
+index 67cbe44..61daf3b 100644
+--- a/src/styles/tokens/property-regs.css
++++ b/src/styles/tokens/property-regs.css
+@@ -252,17 +252,6 @@
+     initial-value: 0;
+ }
+ 
+-/* The ink's blur peak — half the dismissing element's own block size. `<length>` and
+-   inheriting for one reason: it is computed ONCE, on the surface, and read by every
+-   child the ink keyframe runs on. Left unregistered it would be substituted as text and
+-   re-resolve `1lh` against each child's own line box, so a caption and a title would
+-   blur by different amounts in the same dissolve. */
+-@property --vap-ink-blur {
+-    syntax: "<length>";
+-    inherits: true;
+-    initial-value: 0px;
+-}
+-
+ /* The gap from a trigger to what opens from it (offsets.css), read as px by
+    `gapOf()` (`_shared/overlay/contract.ts`) whatever unit a site writes. */
+ @property --overlay-side-offset {
+diff --git a/src/styles/tokens/scroll-tokens.css b/src/styles/tokens/scroll-tokens.css
+index 748ed1d..f8b835d 100644
+--- a/src/styles/tokens/scroll-tokens.css
++++ b/src/styles/tokens/scroll-tokens.css
+@@ -26,12 +26,11 @@
+        The genuine channel form would require `--background` declared as a bare
+        `H S% L%` triple, which it never is — hence the alpha-derivative mix. */
+     /* The native top-layer enter is FOLDED onto the `enter-overlay`
+-       register (the FOURTH register RETIRED — one enter grammar). The scale/blur knobs
+-       SOURCE the register (so the native `.glass-top-layer` enter matches the reka Dialog
++       register (the FOURTH register RETIRED — one enter grammar). The scale knob
++       SOURCES the register (so the native `.glass-top-layer` enter matches the reka Dialog
+        enter); a consumer still retunes the top-layer enter here, but the value tracks the
+-       overlay register unless overridden, --top-layer-enter-blur (0px) included. */
++       overlay register unless overridden. */
+     --top-layer-enter-scale: var(--enter-overlay-scale);
+-    --top-layer-enter-blur: var(--enter-overlay-blur);
+     --top-layer-backdrop-blur: var(--glass-blur-quiet-radius);
+     --top-layer-backdrop-dim: 0.5;
+ 

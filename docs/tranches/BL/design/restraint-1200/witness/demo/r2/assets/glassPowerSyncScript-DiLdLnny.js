@@ -1,0 +1,1 @@
+async function e(){let e=document.documentElement;return e.getAttribute(`data-glass-power`)===`low`?await navigator.gpu?.requestAdapter().catch(()=>null)?(e.removeAttribute(`data-glass-power`),!1):!0:!1}export{e as confirmGlassPower};

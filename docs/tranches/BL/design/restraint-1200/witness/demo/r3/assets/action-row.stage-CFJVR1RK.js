@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-QTnfLwEv.js";import{D as t,E as n,On as r,_ as i,b as a,k as o,mt as s,qt as c,tr as l,v as u,vn as d}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{t as f}from"./runtime-dom.esm-bundler-C7vCU_EZ.js";import{n as p,t as m}from"./DockControl-wOi3m9tc.js";import{t as h}from"./_plugin-vue_export-helper-BDNMzG2s.js";import{t as g}from"./Card-D9advqiD.js";import{t as _}from"./CardTitle-IXgB4wEj.js";import{t as v}from"./CardContent-DuZ3GKx9.js";import{t as y}from"./DockScene-CZhqTwVl.js";var b={class:`pane-head`},x={class:`pane-dock`},S=`.card{padding:1rem;border-radius:1.5rem}
+.card:hover{translate:0 -2px}`,C=`.card {
+    padding: 1rem;
+    border-radius: 1.5rem;
+}
+
+.card:hover {
+    translate: 0 -2px;
+}`,w=o({__name:`action-row.stage`,setup(e){let o=d(!0);return(e,d)=>(s(),u(y,{place:`center`},{default:c(()=>[t(r(g),{size:`sm`,class:`pane`},{default:c(()=>[i(`div`,b,[t(r(_),{as:`h2`,class:`text-body`},{default:c(()=>[...d[1]||=[n(`card.css`,-1)]]),_:1}),i(`div`,x,[t(r(p),{collapse:!1,"fit-content":``,"aria-label":`Stylesheet actions`},{default:c(()=>[t(r(m),{shape:`tab`},{default:c(()=>[...d[2]||=[n(`Apply`,-1)]]),_:1}),t(r(m),{shape:`tab`},{default:c(()=>[...d[3]||=[n(`Copy`,-1)]]),_:1}),t(r(m),{shape:`tab`,"aria-pressed":o.value,onClick:d[0]||=e=>o.value=!o.value},{default:c(()=>[...d[4]||=[n(` Format `,-1)]]),_:1},8,[`aria-pressed`])]),_:1})])]),t(r(v),null,{default:c(()=>[t(f,{name:`fade`,mode:`out-in`},{default:c(()=>[(s(),a(`pre`,{key:String(o.value),class:`pane-code text-small`},l(o.value?C:S),1))]),_:1})]),_:1})]),_:1})]),_:1}))}}),T=e({default:()=>E}),E=h(w,[[`__scopeId`,`data-v-05109812`]]);export{T as n,E as t};

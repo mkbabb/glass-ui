@@ -1,0 +1,17 @@
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click) 
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click, one tick later) 
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click, 400 ms later) 
+PASS tapset · the same with a mouse 
+FAIL tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · detents {"grow":{"all":0,"hi":84.40625,"lo":84.40625,"big":0,"moved":0},"shrink":{"all":0,"hi":84.40625,"lo":84.40625,"big":0,"moved":0}}
+FAIL tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · no detents {"grow":{"all":240,"hi":547.46875,"lo":307.46875,"big":1,"moved":1},"shrink":{"all":240,"hi":547.46875,"lo":307.46875,"big":1,"moved":1}}
+FAIL focusfilm · focus on a row past the edge glides {"a":{"all":0,"hi":506.40625,"lo":506.40625,"big":0,"moved":0},"r":{"t":506.40625,"b":844,"l":0,"r":390,"dim":0.456,"op":1,"d":0.4}}
+PASS focusfoot · a focused row is not under the foot 
+PASS wheeldown · one flick up at the lowest rung: the sheet stays on the screen 
+FAIL nested · list in a wrapper: a finger on it at half raises the sheet {"r0":422,"r":{"t":67.53125,"b":844,"l":0,"r":390,"dim":0.6848,"op":1,"d":0.92},"y":315,"max":1272,"bottom":815}
+FAIL nested · list in a wrapper, contain: a finger on it at half raises the sheet {"r0":422,"r":{"t":67.53125,"b":844,"l":0,"r":390,"dim":0.6848,"op":1,"d":0.92},"y":315,"max":1272,"bottom":815}
+FAIL gone · the row under the finger is replaced mid-drag; the sheet still rests and says so {"r":{"t":506.40625,"b":844,"l":0,"r":390,"dim":0.456,"op":1,"d":0.4},"log":[]}
+PASS gone · the same, dragged shut: the sheet closes 
+PASS reduced · a body that grows does not jump 
+FAIL swap · detents changed while open {"a":{"all":0,"hi":506.40625,"lo":506.40625,"big":0,"moved":0},"r":{"t":506.40625,"b":844,"l":0,"r":390,"dim":0.456,"op":1,"d":0.4},"log":[]}
+PASS reopen · closed and opened mid-exit ends at its rung 
+attack base1 chromium: 9 of 16 pass

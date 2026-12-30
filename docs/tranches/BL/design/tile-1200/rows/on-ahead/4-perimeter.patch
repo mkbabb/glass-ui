@@ -1,0 +1,525 @@
+diff --git a/README.md b/README.md
+index 69d5bcfe105e3889b44b839f04042cb3dccee586..f4ae1c15e4e4266d1ad55e00a65d52a60aed4f18 100644
+--- a/README.md
++++ b/README.md
+@@ -230,9 +230,9 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
+ | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
+ 
+-**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
++**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a chosen toggle item keeps its fill and its perimeter. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+ 
+-**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
++**A toggle's own colour.** `--selection-tone` on a ToggleGroupItem, or on the group, colours the item while it is chosen: a 2px perimeter, the fill at 20%, and the words in the same hue. The perimeter carries the choice and reads 3:1 or more in any colour. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a chosen item takes the page's ink. Your own `background-color` on a chosen item replaces the fill and leaves the perimeter. `--toggle-tint` is read where no tone is set.
+ 
+ **Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host for solid cards inside one; set on the page round it, it stops at the host in some WebKit builds.
+ 
+diff --git a/src/components/toggle-group/README.md b/src/components/toggle-group/README.md
+index 93870615bddea8d5abd04d8456efe0fa380a53c9..419f36b9c1d0ba31de3de6463fa227e27e12abb1 100644
+--- a/src/components/toggle-group/README.md
++++ b/src/components/toggle-group/README.md
+@@ -18,6 +18,23 @@ you put there; text that a component of yours renders with no element round it i
+ A label that is cut keeps its whole text for a screen reader; give the item a Tooltip if
+ people need to read the rest.
+ 
++## The chosen item
++
++A chosen item draws a 2px perimeter just inside its own box, at 3:1 or more against what it
++stands on, and nothing in it moves. The perimeter carries the choice; the fill under it is
++decoration, so a `background` of your own on a chosen item replaces the fill and leaves the
++edge. The perimeter follows the item's corner, and it is the item's `::before`, so leave that
++pseudo-element to glass.
++
++`--selection-tone`, on the group or on an item, sets its colour. Glass darkens the tone in
++light and lightens it in dark until the edge reads at 3:1. The fill is a tint of the same
++tone, and on a one-line item the words take its hue. `--toggle-tint` still works where no
++tone is set.
++
++To style a chosen item yourself, `[aria-checked="true"]` (`type="single"`) and
++`[aria-pressed="true"]` (`type="multiple"`) hold in every case. A Tooltip or Popover trigger
++round an item writes its own `data-state` over the item's.
++
+ ## Tiles
+ 
+ ```vue
+@@ -30,10 +47,8 @@ people need to read the rest.
+ ```
+ 
+ The grid and its gap are yours. The tile brings the rest: a column of text, its padding, the
+-field corner, one height to a row, an edge at 3:1, and a 2px perimeter on the selected one
+-that moves nothing. Set `--selection-tone` on the group or an item to colour the selected
+-perimeter and its light fill; glass darkens the tone in light and lightens it in dark until
+-it reads at 3:1. A tile with no tone of its own takes a `--toggle-tint` set there. The words take the page's ink.
++field corner, one height to a row, an edge at 3:1 at rest, and a light fill on the chosen
++one. A tile's words take the page's ink, whatever its tone.
+ 
+ Every arrow key moves among tiles: Left and Right in order, Up and Down to the nearest tile
+ in the next row. Headings and wrappers between the group and its tiles are fine.
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index b497f52dc66300294353a82278abe727adbe0105..c72ff8b36715b9848644b07f2719b8856eefe95b 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -112,7 +112,6 @@
+        selected perimeter and its disabled edge are the register's
+        (glass/control-surfaces.css), and so is its light selected fill. */
+     .toggle-group .toggle-group__item[data-shape="cell"] {
+-        position: relative;
+         flex-direction: column;
+         align-items: stretch;
+         justify-content: flex-start;
+@@ -133,7 +132,8 @@
+         min-inline-size: 0;
+     }
+ 
+-    /* THE ON-STATE CARRIES ON INK AND FILL, AT THE ITEM'S ONE WEIGHT. A bolder
++    /* THE CHOSEN ITEM'S FILL AND WORDS, AT THE ITEM'S ONE WEIGHT. The perimeter carries the
++       choice (glass/control-surfaces.css); these go with it. A bolder
+        selected label widened a word-sized item and pushed its neighbours, so the
+        weight no longer changes with the state. It used to be a
+        four-carrier slab: an opaque `--accent` fill, a 28%-α `--primary` border, a
+@@ -142,11 +142,11 @@
+        showed was decided by bundle order. `box-shadow` is the ring's property here,
+        and the resting rim's; a selected state does not get to spend it.
+ 
+-       THE TINT. `--toggle-tint`, set on an item or on the group, is the colour of the
+-       on-state's three channels: the fill at 20%, the rim at 55%, and the words.
+-       The words keep the tint's hue. Their lightness is bounded, and so is their chroma,
++       THE TONE. `--selection-tone`, or else `--toggle-tint`, set on an item or on the
++       group, colours the perimeter, the fill at 20%, and the words.
++       The words keep the tone's hue. Their lightness is bounded, and so is their chroma,
+        because a saturated colour reads darker or lighter than its OKLCH lightness says
+-       and leaves sRGB near either end. Both bounds are solved over every tint on the
++       and leaves sRGB near either end. Both bounds are solved over every tone on the
+        hovered fill (tests/styles/material-bound.test.ts): 4.5:1 on the page's field fill,
+        and seated in a Popover over any ground. Unset, all three are the page's ink. It
+        paints nothing on an item that is off.
+@@ -157,10 +157,7 @@
+        register's hover wash, an image over the fill, stays clear on an item that is on.
+ 
+        0.20 and its hover step are the ONLY two fill literals in this sheet, both with a MARKED
+-       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
+-       second look in dark, so the on-state also takes the register's on rim, 55% ink
+-       (glass/control-surfaces.css): the rim the register draws, never a border of its
+-       own. One rule, both themes.
++       SEAM (as the gap above). One rule, both themes.
+ 
+        A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
+        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
+@@ -168,51 +165,40 @@
+        [data-disabled])` reads `--control-surface-bg-hover`
+        (glass/control-surfaces.css), an 8% wash of ink over the field fill, AND carries
+        the `[data-disabled]` guard the lane's old copied hover rule was missing. */
+-    .toggle-group__item[data-state="on"] {
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
+         --_on-fill: 20%;
+         --_on-step: 0%;
+-        --_on-ink: oklch(
+-            from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1
+-        );
+-        /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
+-        --_on-rim: oklch(
+-            from var(--toggle-tint, var(--foreground)) min(l, 0.27) min(c, 0.14) h / 1
+-        );
++        --_on-ink: oklch(from var(--_item-tone) min(l, 0.36) min(c, 0.14) h / 1);
+         background-color: color-mix(
+             in oklab,
+             var(--control-surface-bg, var(--glass-well)),
+-            var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step))
++            var(--_item-tone) calc(var(--_on-fill) + var(--_on-step))
+         );
+         color: var(--_on-ink);
+     }
+ 
+-    :where(.dark) .toggle-group__item[data-state="on"] {
+-        --_on-ink: oklch(
+-            from var(--toggle-tint, var(--foreground)) max(l, 0.9) min(c, 0.1) h / 1
+-        );
+-        --_on-rim: var(--_on-ink);
++    :where(.dark) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
++        --_on-ink: oklch(from var(--_item-tone) max(l, 0.9) min(c, 0.1) h / 1);
+     }
+ 
+     /* Seated in a dark plate over a bright ground the item stands on a mid tone, so the
+        fill is a quarter lighter and the words go nearer white. */
+-    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
++    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
+         --_on-fill: 15%;
+-        --_on-ink: oklch(
+-            from var(--toggle-tint, var(--foreground)) max(l, 0.94) min(c, 0.08) h / 1
+-        );
++        --_on-ink: oklch(from var(--_item-tone) max(l, 0.94) min(c, 0.08) h / 1);
+     }
+ 
+-    .toggle-group__item[data-state="on"]:hover:not(:disabled) {
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
+         --_on-step: 4%;
+         --control-surface-fill: transparent;
+     }
+ 
+     /* A press: an item that is off lays the register's deeper wash under full ink, and one
+        that is on takes its tint one step further. */
+-    .toggle-group__item[data-state="off"]:is(:active, [data-press]):not(:disabled) {
++    .toggle-group__item:is([aria-checked="false"], [aria-pressed="false"]):is(:active, [data-press]):not(:disabled) {
+         color: var(--foreground);
+     }
+-    .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+         --_on-step: 8%;
+         --control-surface-fill: transparent;
+     }
+@@ -242,7 +228,7 @@
+             box-shadow: none;
+         }
+ 
+-        .toggle-group__item[data-state="on"] {
++        .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
+             border-color: Highlight;
+             background: Highlight;
+             color: HighlightText;
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index ae25249d0d02b2dc292ff3892e09a27199b1707f..b7aec9b28de7ebf50919d01a31a879ddeb9afab2 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -5,9 +5,9 @@
+ @import "./utilities/a11y-overrides.css";
+ 
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+-   The system-color arm yields fully to the user's forced palette. A tile draws its own
+-   selected perimeter in both (glass/control-surfaces.css), and a wider border would move
+-   its words, so it is left out. A Chip that is selected and removed
++   The system-color arm yields fully to the user's forced palette. A ToggleGroup's item draws
++   its own selected perimeter (glass/control-surfaces.css), and a wider border would move its
++   words, so it is left out. A Chip that is selected and removed
+    is marked once, on its root, and its toggle inside takes no mark. */
+ @layer components.glass {
+     @media (prefers-contrast: more) {
+@@ -20,7 +20,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ):where(:not(.glass-menu-row, .toggle-group__item[data-shape="cell"], .glass-chip__toggle)) {
++        ):where(:not(.glass-menu-row, .toggle-group__item, .glass-chip__toggle)) {
+             border-color: currentColor !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341a00df83b 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -123,20 +123,10 @@
+             color var(--engage-control-engage-release) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+     }
+-    /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
+-       so the selection reads in dark as well as light. The ink is the item's own
+-       (`--_on-rim`, toggle-group/styles.css), which a site may tint. */
+-    .control-surface[data-state="on"] {
+-        --control-surface-rim: color-mix(
+-            in oklab,
+-            var(--_on-rim, var(--foreground)) 55%,
+-            transparent
+-        );
+-    }
+     /* A field that is not a text box (a Select trigger, the Command field) draws the text
+-       field's own edge, the perimeter ink (_shared/field/control.css). A toggle item is
+-       not a field, and carries its on or off state here. */
+-    .control-surface:not([data-state="on"], [data-state="off"]) {
++       field's own edge, the perimeter ink (_shared/field/control.css). A ToggleGroup's item
++       is not a field: it draws its own, below. */
++    .control-surface:not(.toggle-group__item) {
+         --control-surface-rim: color-mix(
+             in oklab,
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+@@ -159,47 +149,87 @@
+ 
+     /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
+        or backdrop of its own, and its hover still steps the fill. Its edge is the
+-       perimeter ink at the rung the seat carries, 3:1 against the plate: a Select
+-       trigger's always, a toggle item's while on (it keeps its fill, and a tinted one
+-       its tint), none while off. */
++       perimeter ink at the rung the seat carries, 3:1 against the plate. A toggle item
++       draws none until it is chosen. */
+     :is([data-seats], .glass-dock) .control-surface {
+         --control-surface-bg: transparent;
+         --glass-floor-fill: transparent;
+         --control-surface-rim: color-mix(
+             in oklab,
+-            var(--_on-rim, var(--foreground)) calc(var(--ink-perimeter) * 100%),
++            var(--foreground) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+     }
+-    :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
++    :is([data-seats], .glass-dock) .toggle-group__item.control-surface {
+         --control-surface-rim: transparent;
+     }
+ 
++    /* THE CHOSEN ITEM of a ToggleGroup draws a 2px perimeter, whatever its form: its 1px
++       edge takes the selection ink and a layer adds the other pixel inside it, so nothing
++       in the item moves. The layer lies on the item's own box with the item's own corner,
++       and its clear border stands over the edge, so the pixel follows any corner a site
++       gives the item. The perimeter carries the choice; the fill under it is a tint, which a
++       site may replace. The ink is the item's tone (`--selection-tone`, else the
++       `--toggle-tint` a toggle takes, else the foreground) made solid, its lightness held
++       away from the plate, so any hue keeps 3:1. The choice is read from the ARIA the group
++       writes, since a Tooltip or Popover trigger around an item writes its own `data-state`
++       over the item's. */
++    .toggle-group__item {
++        --_item-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
++        --_item-ink: oklch(from var(--_item-tone) min(l, 0.42) c h / 1);
++        position: relative;
++    }
++    .dark .toggle-group__item {
++        --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) c h / 1);
++    }
++    .toggle-group__item::before,
++    .toggle-group__item[data-shape="cell"]::after {
++        content: "";
++        position: absolute;
++        inset: -1px;
++        border: 1px solid transparent;
++        border-radius: inherit;
++        box-shadow:
++            inset 0 0 0 1px var(--_item-ink),
++            inset 0 0 0 2px transparent;
++        opacity: 0;
++        pointer-events: none;
++        --_transition-reduced:
++            opacity var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
++        transition:
++            opacity var(--engage-control-engage-release) var(--ease-standard),
++            border-color var(--engage-control-engage-release) var(--ease-standard),
++            box-shadow var(--engage-control-engage-release) var(--ease-standard);
++    }
++    .toggle-group__item.control-surface:is([aria-checked="true"], [aria-pressed="true"]) {
++        --control-surface-rim: var(--_item-ink);
++    }
++    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"])::before {
++        opacity: 1;
++    }
++    @media (forced-colors: active) {
++        .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"])::before {
++            border: 2px solid Highlight;
++        }
++    }
++
+     /* A TILE (`<ToggleGroup shape="cell">`) is an option on its host's plate. At rest it
+        draws one edge, the perimeter ink at the rung a seat carries, and no fill, floor,
+        rim light or backdrop; its hover steps the fill as every control's does. Selected,
+-       it draws a 2px perimeter in the selection ink: its 1px edge takes the ink and a
+-       layer inside it adds the other pixel, so nothing in the tile moves and a paint
+-       containment around it cuts none of it. The ink is the tile's tone (`--selection-tone`,
+-       else the `--toggle-tint` a toggle takes, else the foreground) made solid, its
+-       lightness held away from the plate, so any hue keeps 3:1. The selected fill is 8% of
+-       the tone, 11% under the pointer, light because a tile's content brings its own inks;
+-       it is the register's one fill, so the hover's wash never lies under it. Selection is
+-       read from the ARIA the group writes, since a Tooltip or Popover trigger around a tile
+-       writes its own `data-state` over the item's. An invalid group colours the edge, and
+-       the layer then draws the second pixel of ink as an inset shadow, a colour that fades
+-       in where a wider border would jump. Disabled, the edge is dashed: the solid one fades
+-       out as the dashes fade in. */
++       its fill is 8% of the tone, 11% under the pointer, light because a tile's content
++       brings its own inks; it is the register's one fill, so the hover's wash never lies
++       under it. Disabled, the edge is dashed: the solid one fades out as the dashes fade
++       in. */
+     .toggle-group__item.control-surface[data-shape="cell"] {
+         --_tile-edge: color-mix(
+             in oklab,
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
+-        --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
+-        --_tile-ink: oklch(from var(--_tile-tone) min(l, 0.42) c h / 1);
+         /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
+         --muted-foreground: var(--on-glass-muted-strong);
+         --control-surface-bg: transparent;
+@@ -213,61 +243,34 @@
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+     }
+-    .dark .toggle-group__item.control-surface[data-shape="cell"] {
+-        --_tile-ink: oklch(from var(--_tile-tone) max(l, 0.8) c h / 1);
+-    }
+-    .toggle-group__item[data-shape="cell"]::before,
+-    .toggle-group__item[data-shape="cell"]::after {
+-        content: "";
+-        position: absolute;
+-        inset: 0;
+-        border: 1px solid var(--_tile-ink);
+-        border-radius: calc(min(var(--radius-control), var(--radius-pill)) - 1px);
+-        box-shadow: inset 0 0 0 1px transparent;
+-        opacity: 0;
+-        pointer-events: none;
+-        --_transition-reduced:
+-            opacity var(--duration-control) var(--ease-standard),
+-            border-color var(--duration-control) var(--ease-standard),
+-            box-shadow var(--duration-control) var(--ease-standard);
+-        transition:
+-            opacity var(--engage-control-engage-release) var(--ease-standard),
+-            border-color var(--engage-control-engage-release) var(--ease-standard),
+-            box-shadow var(--engage-control-engage-release) var(--ease-standard);
+-    }
+     .toggle-group__item[data-shape="cell"]::after {
+         border: 1px dashed var(--_tile-edge);
++        box-shadow: none;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
+-        --control-surface-rim: var(--_tile-ink);
+-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 8%, transparent);
++        --control-surface-rim: var(--_item-ink);
++        --control-surface-fill: color-mix(in oklab, var(--_item-tone) 8%, transparent);
+         background-color: transparent;
+         color: var(--foreground);
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
+-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 11%, transparent);
++        --control-surface-fill: color-mix(in oklab, var(--_item-tone) 11%, transparent);
+         background-color: transparent;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 14%, transparent);
++        --control-surface-fill: color-mix(in oklab, var(--_item-tone) 14%, transparent);
+         background-color: transparent;
+     }
+-    .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
+-        opacity: 1;
+-    }
+     .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"]) {
+         --control-surface-rim: transparent;
+     }
+     .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="true"], [aria-pressed="true"]) {
+-        --_tile-ink: var(--_tile-edge);
++        --_item-ink: var(--_tile-edge);
+     }
+     .toggle-group__item[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"])::after {
+         opacity: 1;
+     }
+     @media (forced-colors: active) {
+-        .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
+-            border-color: Highlight;
+-        }
+         .toggle-group__item[data-shape="cell"]:disabled {
+             border-color: GrayText;
+         }
+@@ -275,15 +278,18 @@
+ 
+     /* An invalid ToggleGroup (`controlStateAttrs` stamps the group, and it reaches the
+        items by descent) colours each item's edge through the registered rim, so the edge
+-       fades to the invalid ink and back. */
++       fades to the invalid ink and back. The chosen one's layer then draws both pixels of
++       its ink inside that edge. */
+     .toggle-group[data-invalid] .toggle-group__item.control-surface {
+         --control-surface-rim: var(--destructive);
+     }
+     .toggle-group[data-invalid] .toggle-group__item[data-shape="cell"] {
+         --_tile-edge: var(--destructive);
+     }
+-    .toggle-group[data-invalid] .toggle-group__item[data-shape="cell"]::before {
+-        box-shadow: inset 0 0 0 1px var(--_tile-ink);
++    .toggle-group[data-invalid] .toggle-group__item::before {
++        box-shadow:
++            inset 0 0 0 1px var(--_item-ink),
++            inset 0 0 0 2px var(--_item-ink);
+     }
+ 
+     /* Keyboard-focus ring only. Was bare `:focus` (showed the
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 72f2c170795ff0402215d7691256f7485ba57f4c..27155b9f1b96fe322a41317d946e3e15be3f5dfc 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -130,7 +130,7 @@
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(.glass-chip[data-selectable])::after,
+         :where(:root:not([data-glass-scheme-flip]))
+-            :where(.toggle-group__item[data-shape="cell"])::before,
++            :where(.toggle-group__item)::before,
+         :where(:root:not([data-glass-scheme-flip]))
+             :where(.toggle-group__item[data-shape="cell"])::after {
+             transition: var(--_transition-reduced);
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index a54015bc344cedf2b26dfa1ea48497e575f5cc5f..a29026e5b0fb84a657ce518cf6c3c5082a8522b9 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -390,26 +390,31 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+      * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
+      * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
+      * `background`/`border-radius` → RED. */
+-    // The selected chip reads at a glance in both themes: a 20% ink fill (the lane's)
+-    // and a 55% ink rim (the register's on rim) at the item's one weight; the
+-    // unselected chip is untouched.
+-    it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
+-        const css = withoutForcedColors(code(LANE_SHEET));
+-        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+-        // the fill is the background colour, so a site's own replaces it; a site's
+-        // `--toggle-tint` stands in for the ink
++    // The perimeter carries the choice, on every item, in the item's tone; the fill is a tint
++    // of the same tone under it, which a site's own background may replace.
++    it("a chosen item carries its perimeter, and its fill and words go with it, in both themes", () => {
++        const flat = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
++        const chosen = ':is([aria-checked="true"], [aria-pressed="true"])';
++        const register = flat(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
++        expect(register).toContain(".toggle-group__item { --_item-tone: var(--selection-tone, var(--toggle-tint, var(--foreground))); --_item-ink: oklch(from var(--_item-tone) min(l, 0.42) c h / 1); position: relative; }");
++        expect(register).toContain(".dark .toggle-group__item { --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) c h / 1); }");
++        expect(register).toContain(`.toggle-group__item.control-surface${chosen} { --control-surface-rim: var(--_item-ink); }`);
++        expect(register).toContain(`.toggle-group__item${chosen}::before { opacity: 1; }`);
++        // nothing keys the choice on `data-state`, which a trigger round an item overwrites
++        const css = flat(withoutForcedColors(code(LANE_SHEET)));
++        expect(`${register}${css}`).not.toContain("[data-state=");
++
++        const rules = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)].map(([, sel, body]) => [sel!.trim(), body!.trim()]);
++        const on = rules.find(([sel]) => sel === `.toggle-group__item${chosen}`)?.[1] ?? "";
+         expect(on).toContain("--_on-fill: 20%;");
+-        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--glass-well)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
++        expect(on).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--glass-well)), var(--_item-tone) calc(var(--_on-fill) + var(--_on-step)) );");
+         expect(on).not.toContain("--control-surface-fill");
+         expect(on).toContain("color: var(--_on-ink);");
+-        // the rim is the register's on rim, a registered colour (control-surfaces.css)
+-        const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+-        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
+         expect(on).not.toContain("font-weight");
+-        // dark lifts only the inks; the fill and the rim are the same rule in both themes
+-        // (seated in a dark plate the fill steps down, tests/styles/material-bound.test.ts)
+-        const dark = css.match(/\.dark\)[^{]*data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+-        expect(dark.trim()).toMatch(/^--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
++        // dark lifts only the words; the fill is the same rule in both themes (seated in a
++        // dark plate it steps down, tests/styles/material-bound.test.ts)
++        const dark = rules.find(([sel]) => sel === `:where(.dark) .toggle-group__item${chosen}`)?.[1] ?? "";
++        expect(dark).toMatch(/^--_on-ink:[^;]*;$/);
+     });
+ 
+     // A pick recolours fill, rim and label at once; the register the item composes
+diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
+index 283ed9adf5f294f19f12b70ed68d356b922d798a..ec88d5c5021f20ab4c1f49d8d876d593e3680907 100644
+--- a/tests/styles/material-bound.test.ts
++++ b/tests/styles/material-bound.test.ts
+@@ -137,7 +137,7 @@ describe("the inks over a dark plate's strongest fills hold, over white", () =>
+     });
+ });
+ 
+-// `--toggle-tint` takes any colour (components/toggle-group/styles.css), so its words are
++// `--selection-tone` takes any colour (components/toggle-group/styles.css), so its words are
+ // read here over a grid of every tint, on the hovered fill, on the page's field fill and
+ // seated in a plate at the bound over the worst ground.
+ type Lch = [number, number, number];
+@@ -155,7 +155,7 @@ const toLch = (c: Rgb): Lch => {
+     ];
+ };
+ const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+-const hoverStep = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
++const hoverStep = Number(/aria-pressed="true"\]\):hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
+ const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
+     const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
+     return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
+@@ -177,7 +177,7 @@ const well = (card: string, ground: Rgb): Rgb => {
+ const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
+     Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + hoverStep, ground))));
+ 
+-describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
++describe("a toned toggle's words hold 4.5:1 for every tone, hovered", () => {
+     it("declares three arms: light, dark, and seated in dark", () => {
+         expect(arms).toHaveLength(3);
+         expect(darkPage.selector).toContain(":where(.dark)");

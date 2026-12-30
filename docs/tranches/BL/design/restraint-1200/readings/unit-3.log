@@ -1,0 +1,44 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 2 failed) 136ms
+     × the dist-demo it measures is NEWER than every source it is built from 37ms
+     × the eager graph stays under the modulepreload and byte ceilings 8ms
+(node:26008) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26143) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26248) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28401) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28750) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
+AssertionError: dist-demo/index.html is STALE (built 2026-12-29T18:08:23.977Z, newest source 2026-12-29T18:19:38.687Z) — run `npm run demo:dist:build`; a stale build greens a regressed graph: expected 1798567703977.3442 to be greater than 1798568378687.2632
+ ❯ tests/gates/boot-graph.test.ts:723:11
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 583973 B: expected 583973 to be less than or equal to 577536
+ ❯ tests/gates/boot-graph.test.ts:744:44
+    742|
+    743|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    744|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    745|     });
+    746| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 417 passed (418)
+      Tests  2 failed | 3824 passed | 3 expected fail | 1 skipped (3830)
+   Start at  13:20:20
+   Duration  145.31s (transform 5.38s, setup 14.38s, import 51.88s, tests 110.65s, environment 62.55s)
+

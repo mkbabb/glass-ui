@@ -1,0 +1,17 @@
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click) 
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click, one tick later) 
+PASS tapset · a control in the sheet, tapped, sets detent to the top (click, 400 ms later) 
+PASS tapset · the same with a mouse 
+PASS tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · detents 
+PASS tapgrow · a row tapped opens 240 px more, then shuts it, in a glide · no detents 
+FAIL focusfilm · focus on a row past the edge glides {"a":{"all":0,"hi":506,"lo":506,"big":0,"moved":0},"r":{"t":506,"b":1296.265625,"l":0,"r":390,"dim":0.456209,"op":1,"d":0.4}}
+PASS focusfoot · a focused row is not under the foot 
+PASS wheeldown · one flick up at the lowest rung: the sheet stays on the screen 
+PASS nested · list in a wrapper: a finger on it at half raises the sheet 
+PASS nested · list in a wrapper, contain: a finger on it at half raises the sheet 
+PASS gone · the row under the finger is replaced mid-drag; the sheet still rests and says so 
+PASS gone · the same, dragged shut: the sheet closes 
+PASS reduced · a body that grows does not jump 
+PASS swap · detents changed while open 
+PASS reopen · closed and opened mid-exit ends at its rung 
+attack cure chromium: 15 of 16 pass

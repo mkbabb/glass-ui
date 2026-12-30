@@ -1,0 +1,26 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 102ms
+     × the eager graph stays under the modulepreload and byte ceilings 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 583973 B: expected 583973 to be less than or equal to 577536
+ ❯ tests/gates/boot-graph.test.ts:744:44
+    742|
+    743|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    744|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    745|     });
+    746| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  1 failed | 134 passed | 1 expected fail (136)
+   Start at  13:25:58
+   Duration  8.98s (transform 946ms, setup 816ms, import 6.51s, tests 3.91s, environment 3.45s)
+

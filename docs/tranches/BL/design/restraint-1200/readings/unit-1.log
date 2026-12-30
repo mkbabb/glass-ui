@@ -1,0 +1,1946 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 3 failed) 95ms
+     × the built demo has a dist-demo to measure 4ms
+     × the dist-demo it measures is NEWER than every source it is built from 1ms
+     × the eager graph stays under the modulepreload and byte ceilings 0ms
+ ❯ tests/gates/dev-warnings.test.ts (2 tests | 1 failed) 35ms
+     × keeps each warning in dist, behind process.env.NODE_ENV, each read in a try 3ms
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts (4 tests | 1 failed) 10ms
+     × ships every backdrop-filter as an adjacent -webkit-/standard pair 3ms
+ ❯ tests/gates/no-orphan-lightningcss-polyfill.test.ts (1 test | 1 failed) 6ms
+     × declares every --lightningcss-light / --lightningcss-dark it references 5ms
+ ❯ tests/public-surface.spec.ts (107 tests | 8 failed) 1238ms
+     × keeps the exact root runtime surface 6ms
+     × G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster 1ms
+     × has a built dist/ to accept 0ms
+     × ships exactly the foundation's sheets, one a part and the shared utilities 0ms
+     × rejects packed CSS drift against the built artifact 0ms
+     × walks every shipped sheet from an export or a published chunk (U/B7b X3) 0ms
+     × keeps side-effect stylesheet imports out of the declarations 0ms
+     × keeps raw code-bearing sources out of the built artifact 0ms
+ ❯ tests/styles/utility-layer.test.ts (37 tests | 1 failed) 1500ms
+     × passes every string in src 9ms
+ ❯ tests/entry-surface.spec.ts (2 tests | 1 failed) 4ms
+     × matches the build 2ms
+ ❯ tests/components/easing.contract.test.ts (36 tests | 1 failed) 357ms
+     × answers a press on the house register rather than a minted rung 6ms
+(node:49569) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49629) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/styles/engage-ladder.test.ts (29 tests | 4 failed) 158ms
+     × HOVER GEOMETRY BUDGET — the shipped hover scales sit inside the ladder's ceiling 2ms
+     × the shared interactive seat no longer runs its light on a generic duration 1ms
+     × the shared press rung retires its transform and keeps its light 0ms
+     × the PRM arm retires the SPATIAL leg and nothing else 0ms
+(node:50056) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:50362) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/components/dark-mode-toggle.contract.test.ts (3 tests | 2 failed) 106ms
+     × uses the shared cancellable press response without a second command path 5ms
+     × runs a wrapper's own pointer, key and blur handlers beside the press 83ms
+ ❯ tests/components/button/Button.test.ts (28 tests | 2 failed) 109ms
+     × hands pointer and keyboard feedback to one hydrated press owner 7ms
+     × the surface cross-fade survives reduced motion 2ms
+ ❯ tests/components/custom/timeline/timeline.contract.test.ts (22 tests | 2 failed) 56ms
+     × the cap is READ from `--scale-hover`, never typed beside it 3ms
+     × the no-token floor is in LOCKSTEP with the token's declared value 1ms
+ ❯ tests/styles/gradient-fills.test.ts (3 tests | 1 failed) 91ms
+     × are the listed ones, in the listed numbers 89ms
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > owns the pointer press and release lifecycle
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > holds a press through a pointerleave that keeps the pointer on the control
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > lets a held press go on its own pointer's release, not another's
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > lets a press go when its pointer slides off the control
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > handles keyboard activation and releases on blur
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > releases a held press when disabled
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > re-seats an interrupted release without a value jump
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > reads no computed style and tracks no element while at rest
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > shrinks from the scale the element is drawn at as the press begins
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+stderr | tests/composables/motion/press.test.ts > useLiquidPress > reads the root tempo once for a scene of presses
+[Vue warn]: Unhandled error during execution of setup function 
+  at <App>
+
+ ❯ tests/composables/motion/press.test.ts (12 tests | 10 failed) 18ms
+     × owns the pointer press and release lifecycle 7ms
+     × holds a press through a pointerleave that keeps the pointer on the control 1ms
+     × lets a held press go on its own pointer's release, not another's 1ms
+     × lets a press go when its pointer slides off the control 0ms
+     × handles keyboard activation and releases on blur 0ms
+     × releases a held press when disabled 0ms
+     × re-seats an interrupted release without a value jump 0ms
+     × reads no computed style and tracks no element while at rest 1ms
+     × shrinks from the scale the element is drawn at as the press begins 1ms
+     × reads the root tempo once for a scene of presses 1ms
+ ❯ tests/components/control-bit/binary-triad.test.ts (5 tests | 1 failed) 49ms
+     × seats every member on the host with no overhanging span and no negative margin 12ms
+ ❯ tests/gates/overfit-structure.test.ts (15 tests | 1 failed) 42ms
+     × self-test bite — a named re-export publishes its listed names and nothing else 7ms
+ ❯ tests/components/dialog/dialog-close-contrast.test.ts (2 tests | 1 failed) 55ms
+     × rests on the full-strength ink that the plate actually paints 4ms
+ ❯ tests/components/ui/surface/Surface.test.ts (27 tests | 1 failed) 39ms
+     × no dead `.glass-material` selector position survives 3ms
+ ❯ tests/styles/contrast-computed.test.ts (107 tests | 1 failed) 42ms
+       × a held destructive glass Button's words take the ink set for the held plate 6ms
+(node:51944) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/styles/material-bound.test.ts (15 tests | 1 failed) 20ms
+     × every ink a row carries takes the row's own while it is pressed 2ms
+ ❯ tests/components/dialog/dialog-room.test.ts (16 tests | 1 failed) 11ms
+     × separates hover from press, and paints a real focus outline 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 45 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/entry-surface.spec.ts > the names each entry exports > matches the build
+Error: ENOENT: no such file or directory, open 'dist/glass-ui.js'
+ ❯ tests/entry-surface.spec.ts:21:16
+     19|
+     20|     it("matches the build", () => {
+     21|         expect(readFileSync("dist/glass-ui.js").length, "run `npm run …
+       |                ^
+     22|         const built = JSON.parse(
+     23|             execFileSync(process.execPath, ["scripts/surface.mjs"], { …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > public runtime surface > keeps the exact root runtime surface
+AssertionError: expected [ 'Accordion', …(142) ] to deeply equal [ 'Accordion', …(145) ]
+
+- Expected
++ Received
+
+@@ -109,11 +109,10 @@
+    "auroraCursorMapping",
+    "badgeVariants",
+    "blobPullMapping",
+    "cn",
+    "constellationWellMapping",
+-   "createSpecularWriter",
+    "createTokenColorCache",
+    "fuzzyMatch",
+    "provideConfiguratorSize",
+    "resolveCanvasColor",
+    "resolveTokenColor",
+@@ -134,15 +133,13 @@
+    "useOptionalConfiguratorSize",
+    "usePointerVelocityField",
+    "useResizeObserver",
+    "useRootScrollLock",
+    "useRoutePointer",
+-   "useSpecularTracking",
+    "useTimer",
+    "useToast",
+    "useTokenColor",
+    "useTouchGate",
+    "useUserInvalidAria",
+    "useViewportReady",
+-   "vSpecular",
+    "writeClipboard",
+  ]
+
+ ❯ tests/public-surface.spec.ts:603:43
+    601|
+    602|     it("keeps the exact root runtime surface", () => {
+    603|         expect(Object.keys(Glass).sort()).toEqual([...rootRuntimeExpor…
+       |                                           ^
+    604|     });
+    605|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 package falsifiers > G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster
+AssertionError: dist/ is absent — run `npm run build` first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:976:83
+    974|     // here), so what it measures is exactly what `npm run verify:pack…
+    975|     it("G-NO-ORPHAN-EXPORT: the committed .published-roster equals the…
+    976|         expect(existsSync("dist"), "dist/ is absent — run `npm run bui…
+       |                                                                                   ^
+    977|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    978|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > has a built dist/ to accept
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1001:34
+    999|
+    1000|     it("has a built dist/ to accept", () => {
+    1001|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1002|     });
+    1003|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > ships exactly the foundation's sheets, one a part and the shared utilities
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1013:34
+    1011|
+    1012|     it("ships exactly the foundation's sheets, one a part and the shar…
+    1013|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1014|         const styles = resolve(process.cwd(), "src/styles");
+    1015|         const expected = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > rejects packed CSS drift against the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1027:34
+    1025|
+    1026|     it("rejects packed CSS drift against the built artifact", () => {
+    1027|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1028|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1029|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > walks every shipped sheet from an export or a published chunk (U/B7b X3)
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1057:34
+    1055|
+    1056|     it("walks every shipped sheet from an export or a published chunk …
+    1057|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1058|         const verifier = pathToFileURL(resolve("scripts/verify-export-…
+    1059|         const probe = `
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps side-effect stylesheet imports out of the declarations
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1071:34
+    1069|     // rejects it (TS2882, no declarations for the side-effect import).
+    1070|     it("keeps side-effect stylesheet imports out of the declarations",…
+    1071|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1072|         const carriers = filesUnder("dist")
+    1073|             .filter((file) => /\.d\.(?:ts|mts|cts)$/.test(file))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/45]⎯
+
+ FAIL  tests/public-surface.spec.ts > Row 8 built-artifact acceptance > keeps raw code-bearing sources out of the built artifact
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/public-surface.spec.ts:1079:34
+    1077|
+    1078|     it("keeps raw code-bearing sources out of the built artifact", () …
+    1079|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    1080|         const files = filesUnder("dist");
+    1081|         expect(files.filter((file) => /\.vue$/.test(file))).toEqual([]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/45]⎯
+
+ FAIL  tests/components/dark-mode-toggle.contract.test.ts > DarkModeToggle > uses the shared cancellable press response without a second command path
+AssertionError: expected undefined to be '' // Object.is equality
+
+- Expected:
+""
+
++ Received:
+undefined
+
+ ❯ tests/components/dark-mode-toggle.contract.test.ts:45:55
+     43|
+     44|         await nextTick();
+     45|         expect(button.attributes("data-press-armed")).toBe("");
+       |                                                       ^
+     46|
+     47|         await button.trigger("pointerdown", { button: 0, pointerType: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/45]⎯
+
+ FAIL  tests/components/dark-mode-toggle.contract.test.ts > DarkModeToggle > runs a wrapper's own pointer, key and blur handlers beside the press
+AssertionError: expected NaN to be greater than 0
+ ❯ tests/components/dark-mode-toggle.contract.test.ts:76:23
+     74|         await new Promise((r) => setTimeout(r, 80));
+     75|         const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attri…
+     76|         expect(drive).toBeGreaterThan(0);
+       |                       ^
+     77|         await button.trigger("pointerup");
+     78|         await button.trigger("pointercancel");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/45]⎯
+
+ FAIL  tests/components/easing.contract.test.ts > G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focusable > answers a press on the house register rather than a minted rung
+AssertionError: expected [ 'focus-ring', …(5) ] to include 'tap-squish'
+ ❯ tests/components/easing.contract.test.ts:808:34
+    806|         // The register is COMPOSED: `--scale-press` on the `--spring-…
+    807|         // the transform-origin all arrive from `.tap-squish`.
+    808|         expect(handle.classes()).toContain("tap-squish");
+       |                                  ^
+    809|         // An SVG element transforms about the VIEW BOX by default, so…
+    810|         // `center center` would squish the handle toward the middle o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/45]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the built demo has a dist-demo to measure
+AssertionError: dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/boot-graph.test.ts:713:34
+    711|
+    712|     it("the built demo has a dist-demo to measure", () => {
+    713|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    714|     });
+    715|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/45]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
+AssertionError: dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/boot-graph.test.ts:717:34
+    715|
+    716|     it("the dist-demo it measures is NEWER than every source it is bui…
+    717|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    718|         const builtAt = statSync(indexHtml).mtimeMs;
+    719|         const newestSrc = newestSourceMtime();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/45]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/boot-graph.test.ts:727:34
+    725|
+    726|     it("the eager graph stays under the modulepreload and byte ceiling…
+    727|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    728|         const html = readFileSync(indexHtml, "utf8");
+    729|         const graph = measureEagerGraph(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/45]⎯
+
+ FAIL  tests/gates/dev-warnings.test.ts > the dev warnings reach a site's development build > keeps each warning in dist, behind process.env.NODE_ENV, each read in a try
+AssertionError: build dist first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/dev-warnings.test.ts:50:54
+     48|
+     49|     it("keeps each warning in dist, behind process.env.NODE_ENV, each …
+     50|         expect(existsSync(DIST), "build dist first").toBe(true);
+       |                                                      ^
+     51|         const files = scripts(DIST).map((f) => readFileSync(f, "utf8")…
+     52|         expect(files.length).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/45]⎯
+
+ FAIL  tests/gates/no-orphan-lightningcss-polyfill.test.ts > the shipped CSS has no orphan lightningcss polyfill variable > declares every --lightningcss-light / --lightningcss-dark it references
+AssertionError: build dist first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/no-orphan-lightningcss-polyfill.test.ts:19:54
+     17| describe("the shipped CSS has no orphan lightningcss polyfill variable…
+     18|     it("declares every --lightningcss-light / --lightningcss-dark it r…
+     19|         expect(existsSync(DIST), "build dist first").toBe(true);
+       |                                                      ^
+     20|         const sheets = css(DIST).map((f) => ({ f: f.slice(DIST.length …
+     21|         expect(sheets.length).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/45]⎯
+
+ FAIL  tests/gates/overfit-structure.test.ts > gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial) > self-test bite — a named re-export publishes its listed names and nothing else
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/overfit-structure.test.ts:289:49
+    287|         // nowhere on the `/motion` barrel; it reaches the surface thr…
+    288|         // `export * from "./spring/useLiquidPress"` alone.
+    289|         expect(published.has("useLiquidPress")).toBe(true);
+       |                                                 ^
+    290|     });
+    291|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/45]⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/45]⎯
+
+ FAIL  tests/styles/contrast-computed.test.ts > G-CONTRAST-COMPUTED — authored token pairs clear their floors, by computation > §8 the library's own text inks read on the grounds they paint over > a held destructive glass Button's words take the ink set for the held plate
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ tests/styles/contrast-computed.test.ts:1194:30
+    1192|                     ),
+    1193|                 )?.[1];
+    1194|             expect(held("")).toContain(
+       |                              ^
+    1195|                 "--_button-plate-ink: color-mix(in oklab, var(--destru…
+    1196|             );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/45]⎯
+
+ FAIL  tests/styles/engage-ladder.test.ts > G-ENGAGE-RUNG · ladder arm — §4's checkable seven, given a subject > HOVER GEOMETRY BUDGET — the shipped hover scales sit inside the ladder's ceiling
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/styles/engage-ladder.test.ts:321:33
+    319|             ...decomment(SCALES).matchAll(/(--scale-hover[a-z-]*):\s*(…
+    320|         ].map((m) => ({ token: m[1], value: Number(m[2]) }));
+    321|         expect(declared.length).toBeGreaterThan(0);
+       |                                 ^
+    322|
+    323|         const canonical = declared.find((row) => row.token === "--scal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/45]⎯
+
+ FAIL  tests/styles/engage-ladder.test.ts > G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own budget > the shared interactive seat no longer runs its light on a generic duration
+Error: braceBlock: anchor not found
+ ❯ braceBlock tests/styles/engage-ladder.test.ts:61:25
+     59|  */
+     60| function braceBlock(css: string, open: number): string {
+     61|     if (open < 0) throw new Error("braceBlock: anchor not found");
+       |                         ^
+     62|     const start = css.indexOf("{", open);
+     63|     if (start < 0) throw new Error("braceBlock: no block opens after t…
+ ❯ tests/styles/engage-ladder.test.ts:396:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/45]⎯
+
+ FAIL  tests/styles/engage-ladder.test.ts > G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal parity > the shared press rung retires its transform and keeps its light
+Error: braceBlock: anchor not found
+ ❯ braceBlock tests/styles/engage-ladder.test.ts:61:25
+     59|  */
+     60| function braceBlock(css: string, open: number): string {
+     61|     if (open < 0) throw new Error("braceBlock: anchor not found");
+       |                         ^
+     62|     const start = css.indexOf("{", open);
+     63|     if (start < 0) throw new Error("braceBlock: no block opens after t…
+ ❯ tests/styles/engage-ladder.test.ts:466:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/45]⎯
+
+ FAIL  tests/styles/engage-ladder.test.ts > G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal parity > the PRM arm retires the SPATIAL leg and nothing else
+Error: braceBlock: anchor not found
+ ❯ braceBlock tests/styles/engage-ladder.test.ts:61:25
+     59|  */
+     60| function braceBlock(css: string, open: number): string {
+     61|     if (open < 0) throw new Error("braceBlock: anchor not found");
+       |                         ^
+     62|     const start = css.indexOf("{", open);
+     63|     if (start < 0) throw new Error("braceBlock: no block opens after t…
+ ❯ tests/styles/engage-ladder.test.ts:481:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/45]⎯
+
+ FAIL  tests/styles/gradient-fills.test.ts > gradient fills > are the listed ones, in the listed numbers
+AssertionError: expected { …(19) } to deeply equal { 'styles/paper.css': 7, …(19) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,10 @@
+    "components/music-staff/styles.css": 2,
+    "components/scroll-progress-rim/ScrollProgressRim.vue": 1,
+    "components/sheet/styles.css": 1,
+    "components/skeleton/Skeleton.vue": 1,
+    "components/status-dot/StatusDot.vue": 2,
+-   "styles/glass/material.css": 2,
+    "styles/glass/overlay-plate.css": 8,
+    "styles/glass/track-flow.css": 2,
+    "styles/paper.css": 7,
+    "styles/tokens/glass-fx.css": 1,
+    "styles/tokens/scale-paper.css": 4,
+
+ ❯ tests/styles/gradient-fills.test.ts:121:26
+    119|     it("are the listed ones, in the listed numbers", () => {
+    120|         const listed = Object.fromEntries(Object.entries(LISTED).map((…
+    121|         expect(census()).toEqual(listed);
+       |                          ^
+    122|     });
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/45]⎯
+
+ FAIL  tests/styles/material-bound.test.ts > the inks over a dark plate's strongest fills hold, over white > every ink a row carries takes the row's own while it is pressed
+TypeError: Cannot read properties of null (reading '1')
+ ❯ tests/styles/material-bound.test.ts:126:77
+    124|
+    125|     it("every ink a row carries takes the row's own while it is presse…
+    126|         const pressed = /\.glass-menu-row:active[^{]*\{([^}]*)\}/.exec…
+       |                                                                             ^
+    127|         for (const ink of ["--muted-foreground", "--destructive", "--p…
+    128|             expect(pressed).toContain(`${ink}: var(--accent-foreground…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/45]⎯
+
+ FAIL  tests/styles/utility-layer.test.ts > a class string holds no two utilities a site could reorder > passes every string in src
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "\"hover:bg-secondary\" and \"active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)]\" in \"focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-control border px-3 text-small font-medium transition-colors hover:bg-secondary active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)] data-press:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)] disabled:pointer-events-none disabled:opacity-disabled\"",
++   "\"hover:bg-secondary\" and \"data-press:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)]\" in \"focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-control border px-3 text-small font-medium transition-colors hover:bg-secondary active:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)] data-press:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_12%)] disabled:pointer-events-none disabled:opacity-disabled\"",
++ ]
+
+ ❯ tests/styles/utility-layer.test.ts:72:45
+     70|     });
+     71|     it("passes every string in src", () => {
+     72|         expect(contention(utilities, worn)).toEqual([]);
+       |                                             ^
+     73|     });
+     74| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > owns the pointer press and release lifecycle
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:20:13
+     18|     it("owns the pointer press and release lifecycle", async () => {
+     19|         const mounted = mountComposable(() =>
+     20|             useLiquidPress({ response: 0.2, dampingFraction: 1, squish…
+       |             ^
+     21|         );
+     22|
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > holds a press through a pointerleave that keeps the pointer on the control
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:46:47
+     44|         document.body.append(host);
+     45|         host.getBoundingClientRect = () => ({ left: 0, top: 0, right: …
+     46|         const mounted = mountComposable(() => useLiquidPress({ respons…
+       |                                               ^
+     47|
+     48|         mounted.result.handlers.onPointerdown();
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > lets a held press go on its own pointer's release, not another's
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:67:47
+     65|         document.body.append(host);
+     66|         host.getBoundingClientRect = () => ({ left: 0, top: 0, right: …
+     67|         const mounted = mountComposable(() => useLiquidPress({ respons…
+       |                                               ^
+     68|         const pointer = (type: string, pointerId: number): PointerEven…
+     69|             const event = new MouseEvent(type, { button: 0 }) as Point…
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > lets a press go when its pointer slides off the control
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:92:47
+     90|         document.body.append(host);
+     91|         host.getBoundingClientRect = () => ({ left: 0, top: 0, right: …
+     92|         const mounted = mountComposable(() => useLiquidPress({ respons…
+       |                                               ^
+     93|
+     94|         mounted.result.handlers.onPointerdown();
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > handles keyboard activation and releases on blur
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:105:13
+    103|     it("handles keyboard activation and releases on blur", async () =>…
+    104|         const mounted = mountComposable(() =>
+    105|             useLiquidPress({ response: 0.2, dampingFraction: 1 }),
+       |             ^
+    106|         );
+    107|
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > releases a held press when disabled
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:123:13
+    121|         const disabled = ref(false);
+    122|         const mounted = mountComposable(() =>
+    123|             useLiquidPress({
+       |             ^
+    124|                 response: 0.2,
+    125|                 dampingFraction: 1,
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > re-seats an interrupted release without a value jump
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:147:13
+    145|     it("re-seats an interrupted release without a value jump", async (…
+    146|         const mounted = mountComposable(() =>
+    147|             useLiquidPress({ response: 0.3, dampingFraction: 0.7 }),
+       |             ^
+    148|         );
+    149|
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > reads no computed style and tracks no element while at rest
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:171:13
+    169|         const spy = vi.spyOn(window, "getComputedStyle");
+    170|         const mounted = mountComposable(() =>
+    171|             useLiquidPress({ el: host, response: 0.2, dampingFraction:…
+       |             ^
+    172|         );
+    173|
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > shrinks from the scale the element is drawn at as the press begins
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:208:13
+    206|         document.body.appendChild(el);
+    207|         const mounted = mountComposable(() =>
+    208|             useLiquidPress({ el: ref(el), squish: false, response: 0.2…
+       |             ^
+    209|         );
+    210|         const scaleOf = () => parseFloat(String(mounted.result.pressSt…
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/45]⎯
+
+ FAIL  tests/composables/motion/press.test.ts > useLiquidPress > reads the root tempo once for a scene of presses
+TypeError: useLiquidPress is not a function
+ ❯ tests/composables/motion/press.test.ts:228:35
+    226|             spy.mock.calls.filter(([el]) => el === document.documentEl…
+    227|         const mounted = Array.from({ length: 12 }, () =>
+    228|             mountComposable(() => useLiquidPress({ squish: false })),
+       |                                   ^
+    229|         );
+    230|         expect(rootReads()).toBeLessThanOrEqual(1);
+ ❯ setup tests/utils/mountComposable.ts:14:26
+ ❯ callWithErrorHandling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:200:19
+ ❯ setupStatefulComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8151:25
+ ❯ setupComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:8113:36
+ ❯ mountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6023:7
+ ❯ processComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5989:9
+ ❯ patch ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:5494:11
+ ❯ render ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6818:7
+ ❯ mount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4272:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/45]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button — the command contract > hands pointer and keyboard feedback to one hydrated press owner
+AssertionError: expected undefined to be '' // Object.is equality
+
+- Expected:
+""
+
++ Received:
+undefined
+
+ ❯ tests/components/button/Button.test.ts:70:59
+     68|
+     69|         try {
+     70|             expect(button.attributes("data-press-armed")).toBe("");
+       |                                                           ^
+     71|             await button.trigger("keydown", { key: "Enter" });
+     72|             await vi.advanceTimersByTimeAsync(400);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/45]⎯
+
+ FAIL  tests/components/button/Button.test.ts > Button §5 STATE — three states that differ > the surface cross-fade survives reduced motion
+AssertionError: expected [ Array(1) ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/components/button/Button.test.ts:315:21
+    313|             return css.slice(open);
+    314|         });
+    315|         expect(prm).toHaveLength(2);
+       |                     ^
+    316|         const press = prm.filter((block) => /--_button-hover-step/.tes…
+    317|         expect(press).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/45]⎯
+
+ FAIL  tests/components/control-bit/binary-triad.test.ts > W-CONTROL-BIT — the binary triad > seats every member on the host with no overhanging span and no negative margin
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/control-bit/binary-triad.test.ts:304:59
+    302|         for (const root of roots) {
+    303|             expect(root.classList.contains("control-bit")).toBe(true);
+    304|             expect(root.classList.contains("tap-squish")).toBe(true);
+       |                                                           ^
+    305|             expect(root.querySelectorAll(".control-bit__face")).toHave…
+    306|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/45]⎯
+
+ FAIL  tests/components/dialog/dialog-close-contrast.test.ts > DialogContent — close-✕ ink (W3-B) > rests on the full-strength ink that the plate actually paints
+AssertionError: expected '/* dialog/styles.css — THE ONE LANE.\…' to match /:active::before\s*\{[^}]*background:\…/
+
+- Expected:
+/:active::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 12%/
+
++ Received:
+"/* dialog/styles.css — THE ONE LANE.
+ *
+ * The centred modal's proportion, its dismissal ✕, and the rebuff. Five lanes fed the
+ * dialog before this (inline structural strings in the SFC, placement.css, a
+ * field-control override, a radius doc-row, base.css's focus-ring); the SFC ships no
+ * <style> block and this partial is the single place the plate's geometry is authored.
+ *
+ * EVERY SPACE VALUE IS A NAMED RUNG. The plate's padding is its role's, `--pad-room`, 20
+ * at every width; the gaps are the space rungs, which step down one at ≤768px
+ * (`tokens/sizing.css` §1.1): `--space-body` 12 → 8, `--space-atom` 8 → 4. No width query
+ * is authored here, and none may be.
+ */
+
+/* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
+ * glass surface's is. The inline gutter clamp is load-bearing — at 393
+ * the plate sat flush to both viewport edges (x 0, w 393), and two consumers hand-rolled
+ * their own gutter and disagreed. `--space-section` is 32 desktop / 20 mobile, so the
+ * clamp yields 512px capped at wide widths and a real 20px gutter per side at 393. */
+@layer components.glass {
+    :where([data-slot=\"dialog-content\"]) {
+        border-radius: var(--radius-surface);
+        display: grid;
+        /* One column the plate's width: an implicit `auto` column takes the widest
+           child's min-content (a long file name in a description) and runs past the
+           plate. With a `0` floor the line law breaks the word inside the plate. */
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-body);
+        inline-size: min(100% - 2 * var(--space-section), 32rem);
+        padding-inline: var(--pad-room);
+        padding-block: var(--pad-room);
+        /* It fits the screen, clear of a notch and of the home bar, and scrolls inside. */
+        max-block-size: calc(
+            100dvh - 2 *
+                max(
+                    var(--space-body),
+                    env(safe-area-inset-top, 0px),
+                    env(safe-area-inset-bottom, 0px)
+                )
+        );
+        overflow-y: auto;
+        /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
+           not move the page behind it. Under a modal dialog the root lock holds the page
+           as well; a `modal={false}` dialog can leave the page live, and then this is the
+           only hold. */
+        overscroll-behavior: contain;
+        /* The centring is a `translate` LONGHAND on its own channel, authored here rather
+           than as a utility, so it holds at `motion=\"off\"` when no spring style is written
+           at all — and so the entrance's `scale:` can never compose one matrix with it and
+           drift the plate off centre mid-bloom. The point it centres on is authored beside
+           it, not as a utility, so a plate that composes the dialog (the command palette's
+           fixed top) can seat it from this layer. Both are physical, as the translate is. */
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+    }
+    /* ONE BLUR UNDER A MODAL DIALOG. The focus veil's frost is seated on the plate's
+       resting box (DialogContent hands it over), so it is already the blur under every
+       part of the plate, and the plate samples nothing: its tint over the veil, one live
+       `backdrop-filter` per modal, not two. A plate with no veil under it (a dialog that
+       is not modal) keeps its own, and so does one grown from its opener, which crosses
+       the page outside the veil on its way in. */
+    [data-slot=\"dialog-content\"][aria-modal=\"true\"]:not([data-origin]) {
+        backdrop-filter: none;
+    }
+
+    /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
+     * (a per-viewport alignment flip is on no series). */
+    :where([data-slot=\"dialog-header\"]) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-atom);
+        text-align: start;
+    }
+
+    /* THE ✕ GUTTER. The close button is absolutely positioned at `inset-inline-end:
+     * --pad-room`, which is exactly the plate's own inline pad — so it occupies the last
+     * `--touch-target` of the CONTENT box, on top of whatever the header flows there. At the
+     * shipped 16px ✕ that was a 16px collision zone; the 44px target this wave owes A6
+     * TRIPLES it, and a long title measurably ran under the glyph. The header therefore
+     * RESERVES the target plus one atom of breathing room.
+     *
+     * The reservation is `:has()`-scoped to the plate that actually renders a ✕: `deliberate`
+     * and `locked` drop the button entirely (`dismiss` axis), and a gutter reserved against
+     * an absent button is 52px of dead inline space on two of the three rungs. The ✕ is a
+     * SIBLING of the header — both are children of the content — so the `:has()` sits on the
+     * plate, not on the header. */
+    :where([data-slot=\"dialog-content\"]:has([data-slot=\"dialog-close\"]))
+        :where([data-slot=\"dialog-header\"]) {
+        /* Touch-target-derived, series-EXEMPT (sizing.css §1.1's stated exception): the
+         * gutter must clear the 44px ✕ at every viewport, and the space series
+         * transposes below 44 at mobile — 48 here is geometry, not a rung. */
+        padding-inline-end: calc(var(--touch-target) + var(--space-atom));
+    }
+
+    /* Type. The pair is DERIVED from ONE fluid value, the house's paired-interval idiom
+     * (`typography/scale.css` --type-proportional-*): the description rides `--type-body`
+     * (rung 0 — 18.608px at 1440) and the title sits √φ above it, so the 1.272 interval
+     * holds at the clamp floor, through the fluid arm, and at the ceiling. Type takes NO
+     * part in the §1.1 mobile transposition — that block names space rungs only, and no
+     * type rung appears in it. */
+    :where([data-slot=\"dialog-title\"]) {
+        font-size: calc(var(--type-body) * 1.272);
+        line-height: var(--type-leading-body);
+        letter-spacing: var(--type-tracking-tight);
+    }
+
+    /* Description ink is `--foreground`, not `--muted-foreground`: at 18.608px the text is
+     * below the 18.66px large-text bound, so it owes the full 4.5:1. */
+    :where([data-slot=\"dialog-description\"]) {
+        font-size: var(--type-body);
+        line-height: var(--type-leading-body);
+        color: var(--foreground);
+    }
+
+    /* THE LIGHT PLATE. The scrim dims a light page to a mid brown, and the glass plate at
+     * full level painted about rgb(116 107 98) over it: the words read 3.4:1, the muted
+     * line and a Separator's word 1.3:1, and even pure black reads under 4.5:1 there. In
+     * light the plate frosts halfway toward the card, and the firm plate's seat gives it
+     * its muted ink (glass/surface-axis.css): the words read 8:1, the muted line 5.3:1.
+     * Halfway is enough for that and keeps the Dialog glass; the firm plate's 0.25 is a
+     * panel's. The dark plate reads 9:1 and up as it stands. A request for more contrast
+     * or less transparency firms the plate further, as it does every plate. */
+    :where([data-slot=\"dialog-content\"][data-surface=\"glass\"]:not(.dark *)) {
+        --glass-level: 0.5;
+    }
+    /* Under the strong scrim (80 %) the page behind is darker, and a plate frosted halfway
+     * reads darker with it: its muted line read 4.06:1. A strong scrim firms the plate as a
+     * request for more contrast does. */
+    :where([data-slot=\"dialog-content\"][data-surface=\"glass\"][data-scrim=\"strong\"]:not(.dark *)) {
+        --glass-level: 0.3;
+    }
+    @media (prefers-contrast: more) {
+        :where([data-slot=\"dialog-content\"][data-surface=\"glass\"]:not(.dark *)) {
+            --glass-level: 0.3;
+        }
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        :where([data-slot=\"dialog-content\"][data-surface=\"glass\"]:not(.dark *)) {
+            --glass-level: 0;
+        }
+    }
+    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+    :where(:root:is([data-glass=\"opaque\"], [data-glass-power=\"low\"]) [data-slot=\"dialog-content\"][data-surface=\"glass\"]:not(.dark *)) {
+        --glass-level: 0;
+    }
+
+    /* Footer: peer ↔ peer is the BODY rung, a row at EVERY viewport. The reversed column
+     * put the destructive action topmost, full-width and flush (gap 0.00); Cancel precedes
+     * Save in DOM, visual and tab order alike, and the confirm carries tone, not position. */
+    :where([data-slot=\"dialog-footer\"]) {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: var(--space-body);
+    }
+
+    /* The scrim's weight (`scrim`) changes in a fade: a host that moves it on an open modal
+     * cross-fades the fill on the normal clock. The scrim's opacity is its surface's,
+     * written per frame, and is not transitioned here. Reduce Motion keeps the fade, on
+     * the normal clock held to 150 ms (tokens/scheme-motion.css), since it moves nothing. */
+    :where([data-slot=\"modal-scrim\"]) {
+        transition: background-color var(--duration-normal) var(--ease-standard);
+    }
+
+    /* The plate moves with the weight on the scrim's clock. In light, `strong` firms a glass
+     * plate's level and seats a glass sheet's muted inks (glass/surface-axis.css), so those
+     * legs tween as the fill cross-fades: `--glass-level` and the two registered ink carriers,
+     * listed once here, with the edge and the frost, which `data-glass=\"opaque\"` moves. Where its spring drives the plate, the content writes this list inline
+     * in place of `none`, and an inline list keeps its clock under the reduced-motion layer. A
+     * plate with motion off adds it after the floating rung's own legs, and a sheet lists it
+     * with its own (sheet/styles.css). */
+    :where([data-slot=\"dialog-content\"], [data-slot=\"sheet-content\"]) {
+        --_plate-fade:
+            --glass-level var(--duration-normal) var(--ease-standard),
+            --_plate-muted var(--duration-normal) var(--ease-standard),
+            --_plate-muted-strong var(--duration-normal) var(--ease-standard),
+            border-color var(--duration-normal) var(--ease-standard),
+            backdrop-filter var(--duration-normal) var(--ease-standard);
+    }
+    /* The legs take the plate's clock on a scheme flip, as the dock's seats do
+       (dock/styles/index.css): in the frame glass marks a flip (`data-glass-scheme-flip`,
+       `useGlobalDark`) the plate's fill and its words change at once, so its level and its
+       muted inks take no time with them, inline list and reduced-motion carve included. Tweened,
+       a light glass sheet's muted line kept the dark scheme's light ink on the new light plate
+       for a third of a second. */
+    :root[data-glass-scheme-flip] :where([data-slot=\"dialog-content\"], [data-slot=\"sheet-content\"]) {
+        --_plate-fade:
+            --glass-level 0s, --_plate-muted 0s, --_plate-muted-strong 0s, border-color 0s,
+            backdrop-filter 0s;
+    }
+    [data-slot=\"dialog-content\"][data-motion=\"off\"] {
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
+            var(--_plate-fade);
+    }
+
+    /* THE ✕. 44×44 hit box via the button's own padding, glyph `--ui-glyph` (16 at a 16 px
+     * root on a fine pointer, as a Button's glyph), the control corner on an inset
+     * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
+     * every state into the same wash. */
+    :where([data-slot=\"dialog-close\"]) {
+        position: absolute;
+        inset-block-start: var(--pad-room);
+        inset-inline-end: var(--pad-room);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--touch-target);
+        block-size: var(--touch-target);
+        border-radius: var(--radius-control);
+        color: var(--foreground);
+        cursor: pointer;
+        isolation: isolate;
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    :where([data-slot=\"dialog-close\"])::before {
+        content: \"\";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: transparent;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard);
+    }
+
+    /* Hover and press are DISTINCT — they were byte-identical, and the press had no
+     * material response at all. Hover is pointer-gated so a touch tap does not latch it. */
+    @media (hover: hover) {
+        :where([data-slot=\"dialog-close\"]):hover::before {
+            background: color-mix(in oklab, var(--foreground) 5%, transparent);
+        }
+    }
+
+    :where([data-slot=\"dialog-close\"]):is(:active, [data-press])::before {
+        background: color-mix(in oklab, var(--foreground) 12%, transparent);
+    }
+
+    /* A real focus indicator. The shipped `outline: 3px none` painted nothing and left a
+     * keyboard-only shadow ring at α.30 (1.91:1) as the whole cue. */
+    :where([data-slot=\"dialog-close\"]):focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
+    }
+}
+
+/* THE REBUFF — the wave's one new affordance. A refusal the user cannot perceive is no
+ * refusal: the shipped cue was a scoped-CSS class over a PORTALED node (zero data-v-*
+ * attributes reached it), so its `animation-name` resolved to `none`, the completion
+ * event it waited on never fired, and the latch it set could never clear. This is a
+ * library primitive on the portaled element itself, re-armable BY CONSTRUCTION — the SFC
+ * drives the rung off a monotonically-increasing refusal count, so every refusal starts a
+ * fresh run and there is no handshake to miss.
+ *
+ * Lateral translate ONLY, ≤4px, underdamped to ~2 visible cycles on the PRESS row. The
+ * row's figures live in `springPresets.ts` and are restated nowhere; what matters here is
+ * that the leading channel lands inside the perceptual window, which the 0.4s bezier the
+ * demo hand-rolled misses by a wide margin.
+ *
+ * TWO NAMES, ONE MOTION, and the duplication is load-bearing: CSS restarts a running
+ * animation only when `animation-name` CHANGES, so the SFC alternates the rung by
+ * parity and consecutive refusals each get a fresh run. Collapsing these to one name
+ * re-introduces exactly the defect this affordance replaces — a cue that fires once
+ * and then silently never again.
+ *
+ * The plate's centring lives on `translate`, so the shake rides `--rebuff-x` through
+ * `translate: calc(-50% + var(--rebuff-x)) -50%` and never overwrites the centre. */
+@property --rebuff-x {
+    syntax: \"<length>\";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes glass-dialog-rebuff-a {
+    0% {
+        --rebuff-x: 0px;
+    }
+    22% {
+        --rebuff-x: -4px;
+    }
+    48% {
+        --rebuff-x: 3px;
+    }
+    72% {
+        --rebuff-x: -1.6px;
+    }
+    88% {
+        --rebuff-x: 0.6px;
+    }
+    100% {
+        --rebuff-x: 0px;
+    }
+}
+
+@keyframes glass-dialog-rebuff-b {
+    0% {
+        --rebuff-x: 0px;
+    }
+    22% {
+        --rebuff-x: -4px;
+    }
+    48% {
+        --rebuff-x: 3px;
+    }
+    72% {
+        --rebuff-x: -1.6px;
+    }
+    88% {
+        --rebuff-x: 0.6px;
+    }
+    100% {
+        --rebuff-x: 0px;
+    }
+}
+
+@layer components.glass {
+    :where([data-slot=\"dialog-content\"][data-rebuff]) {
+        translate: calc(-50% + var(--rebuff-x)) -50%;
+    }
+
+    :where([data-slot=\"dialog-content\"][data-rebuff=\"a\"]) {
+        animation: glass-dialog-rebuff-a var(--spring-press-duration) var(--spring-press);
+    }
+
+    :where([data-slot=\"dialog-content\"][data-rebuff=\"b\"]) {
+        animation: glass-dialog-rebuff-b var(--spring-press-duration) var(--spring-press);
+    }
+}
+
+/* Reduced motion keeps the REFUSAL and drops the GEOMETRY: one perimeter flash at ink
+ * α 0.48 on the same clock, no translate. Not a masking fallback — the affordance is
+ * intact and equally perceptible, only its channel changes. The outline is used rather
+ * than the plate's own `border-color` so the glass tier's edge recipe is never a
+ * moving part. */
+@keyframes glass-dialog-rebuff-flash {
+    0%,
+    100% {
+        outline-color: transparent;
+    }
+    50% {
+        outline-color: color-mix(in oklab, var(--foreground) 48%, transparent);
+    }
+}
+
+@layer components.glass {
+    @media (prefers-reduced-motion: reduce) {
+        :where([data-slot=\"dialog-content\"][data-rebuff]) {
+            outline: 2px solid transparent;
+            outline-offset: 0;
+            animation: glass-dialog-rebuff-flash calc(var(--duration-control) * var(--motion-tempo)) linear;
+        }
+
+        /* The close button's plate keeps its size, where a scale would land at once, so its
+           hover and its press show by the fill alone; a press from a hovered plate would
+           otherwise shrink it from its hover scale. */
+        :where([data-slot=\"dialog-close\"]):is(:hover, :active)::before {
+            scale: 1;
+        }
+
+        /* The plate's legs keep the scrim's clock with it, whoever writes the list; the
+           floating rung's own legs take their reduced clocks, as they would. */
+        :where([data-slot=\"dialog-content\"], [data-slot=\"sheet-content\"]) {
+            transition:
+                var(--_plate-fade), var(--_sheet-legs, opacity 0s),
+                var(--_sheet-fade-leg, opacity 0s) !important;
+        }
+    }
+
+    /* Forced colours: the ring in the system's ink. */
+    @media (forced-colors: active) {
+        [data-slot=\"dialog-close\"]:focus-visible {
+            outline-color: Highlight;
+        }
+    }
+}
+"
+
+ ❯ tests/components/dialog/dialog-close-contrast.test.ts:86:29
+     84|             /:hover::before\s*\{[^}]*background:\s*color-mix\(in oklab…
+     85|         );
+     86|         expect(dialogCss()).toMatch(
+       |                             ^
+     87|             /:active::before\s*\{[^}]*background:\s*color-mix\(in okla…
+     88|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/45]⎯
+
+ FAIL  tests/components/dialog/dialog-room.test.ts > G-DLG-ROOM · the ✕ is a real target with real states > separates hover from press, and paints a real focus outline
+AssertionError: no rule matched /:where\(\[data-slot="dialog-close"\]\):active::before\s*\{([^}]*)\}/: expected null not to be null
+ ❯ blockOf tests/components/dialog/dialog-room.test.ts:47:44
+     45| const blockOf = (css: string, re: RegExp): string => {
+     46|     const m = css.match(re);
+     47|     expect(m, `no rule matched ${re}`).not.toBeNull();
+       |                                            ^
+     48|     return m![1];
+     49| };
+ ❯ tests/components/dialog/dialog-room.test.ts:174:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/45]⎯
+
+ FAIL  tests/components/custom/timeline/timeline.contract.test.ts > T-FLEX-1 — one cap for all three expressions, read from the token > the cap is READ from `--scale-hover`, never typed beside it
+AssertionError: expected '<script setup lang="ts">\nimport { co…' to match /getPropertyValue\(\s*["']--scale-hove…/
+
+- Expected:
+/getPropertyValue\(\s*["']--scale-hover["']\s*\)/
+
++ Received:
+"<script setup lang=\"ts\">
+import { computed, ref, watch } from \"vue\";
+import { useHydrating } from \"../../composables/dom/useHydrating\";
+import { springPreset } from \"../../composables/motion/spring/springPresets\";
+import { useLiquidFlex } from \"../../composables/motion/spring/useLiquidFlex\";
+import { useSpring } from \"../../composables/motion/spring/useSpring\";
+import { isRtl } from \"../../composables/dom/useDirection\";
+import { HitArea } from \"../_shared/hit/HitArea\";
+import { accentFor, aggregate, fillFor, layout } from \"./geometry\";
+import type { TimelineProps, TimelineSegment } from \"./types\";
+import { installPress } from \"../../composables/motion/engage/engageMarks\";
+
+
+const props = defineProps<TimelineProps>();
+
+const emit = defineEmits<{
+    select: [payload: { key: string; segment: TimelineSegment }];
+    hover: [payload: { key: string; segment: TimelineSegment } | null];
+}>();
+
+const list = computed<TimelineSegment[]>(() => props.segments ?? []);
+const spans = computed(() => layout(list.value));
+
+
+const value = computed<number>(() => aggregate(list.value));
+
+// ── THE ONE SPRING ────────────────────────────────────────────────────────────
+//
+// Everything that travels rides `springPreset(\"dock\")` — read BY NAME, never as
+// a literal pair, so a canon retune moves this surface with it.
+const DOCK = springPreset(\"dock\");
+
+
+const MAX_SWELL = 1.08;
+
+const rootRef = ref<HTMLElement>();
+
+
+const flex = useLiquidFlex({
+    from: 0,
+    to: 1,
+    axis: \"width\",
+    squishLaw: \"tanh\",
+    maxStretch: () => MAX_SWELL,
+});
+
+
+const crossing = ref<number | null>(null);
+let lastFront = 0;
+
+const ownedWidth = computed<number>(() =>
+    spans.value.reduce((acc, s) => acc + s.width, 0),
+);
+
+const travel = useSpring(value, {
+    response: DOCK.response,
+    dampingFraction: DOCK.dampingFraction,
+    onValue: (v) => {
+        flex.drive(v);
+        // Absolute axis position of the fill front, so a crossing is measured in
+        // the same units the marks are placed in.
+        const front = v * ownedWidth.value;
+        for (let i = 0; i < spans.value.length; i += 1) {
+            const at = (spans.value[i] as { at: number }).at;
+            if (lastFront < at && front >= at) crossing.value = i;
+        }
+        lastFront = front;
+    },
+});
+
+
+watch(
+    [travel.value, travel.isSettled],
+    ([, settled]) => {
+        if (!settled) return;
+        // Without it the tanh channel keeps the last travel value.
+        flex.squish(0);
+        crossing.value = null;
+    },
+    { immediate: true },
+);
+
+const advancing = computed<boolean>(() => !travel.isSettled.value);
+
+
+// Each span's progress when the front last rested on the value. Until it rests again a
+// span holds the larger of that and its new progress, so a falling progress drains with
+// the front rather than clamping in one frame.
+let rested: number[] = [];
+const hydrating = useHydrating();
+const fills = computed<number[]>(() => {
+    // Under reduced motion the front starts at the value; a server drew it at 0.
+    let remaining = hydrating.value ? 0 : travel.value.value * ownedWidth.value;
+    const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
+    const resting = Math.abs(travel.value.value - value.value) < 1e-4;
+    if (resting) rested = effs;
+    return spans.value.map((span, i) => {
+        const eff = resting ? (effs[i] ?? 0) : Math.max(effs[i] ?? 0, rested[i] ?? 0);
+        const own = span.width * eff;
+        const taken = remaining <= 0 ? 0 : Math.min(remaining, own);
+        remaining -= taken;
+        return span.width > 0 ? taken / span.width : 0;
+    });
+});
+
+function stateOf(seg: TimelineSegment): \"pending\" | \"active\" | \"completed\" {
+    return seg.state ?? \"pending\";
+}
+
+
+function isIndeterminate(seg: TimelineSegment): boolean {
+    return stateOf(seg) === \"active\" && fillFor(seg) === null;
+}
+
+function accentOf(seg: TimelineSegment, i: number): string {
+    return seg.accent ?? accentFor(i);
+}
+
+const spanStyles = computed(() =>
+    spans.value.map((span, i) => {
+        const seg = list.value[i] as TimelineSegment;
+        return {
+            \"--tl-l\": String(span.left),
+            \"--tl-w\": String(span.width),
+            \"--tl-f\": String(fills.value[i] ?? 0),
+            \"--tl-accent\": accentOf(seg, i),
+        };
+    }),
+);
+
+// ── NAMES ─────────────────────────────────────────────────────────────────────
+//
+// The indeterminate state has no number, so it surfaces as prose in
+// `aria-valuetext` — the same string the `#detail` scope reads.
+const valueText = computed<string>(() => {
+    const pct = `${Math.round(value.value * 100)}%`;
+    const running = list.value.find((seg) => isIndeterminate(seg));
+    return running ? `${pct} — ${running.label} underway` : pct;
+});
+
+// ── MARKS: roving tabindex, one stop ──────────────────────────────────────────
+const roving = ref(0);
+const markRefs = ref<HTMLButtonElement[]>([]);
+
+watch(
+    () => [props.current, list.value.length] as const,
+    () => {
+        const idx = list.value.findIndex((seg) => seg.key === props.current);
+        roving.value = idx >= 0 ? idx : Math.min(roving.value, Math.max(0, list.value.length - 1));
+    },
+    { immediate: true },
+);
+
+function focusMark(i: number): void {
+    const bounded = Math.max(0, Math.min(list.value.length - 1, i));
+    roving.value = bounded;
+    markRefs.value[bounded]?.focus();
+}
+
+function onMarkKeydown(event: KeyboardEvent, i: number): void {
+    const [ahead, behind] = isRtl(rootRef.value)
+        ? [\"ArrowLeft\", \"ArrowRight\"]
+        : [\"ArrowRight\", \"ArrowLeft\"];
+    if (event.key === ahead || event.key === \"ArrowDown\") focusMark(i + 1);
+    else if (event.key === behind || event.key === \"ArrowUp\") focusMark(i - 1);
+    else if (event.key === \"Home\") focusMark(0);
+    else if (event.key === \"End\") focusMark(list.value.length - 1);
+    else return;
+    event.preventDefault();
+}
+
+function onSelect(seg: TimelineSegment): void {
+    emit(\"select\", { key: seg.key, segment: seg });
+}
+
+// ── #detail: the effective span, direction-aware ──────────────────────────────
+const hovered = ref<string | null>(null);
+
+const effective = computed<TimelineSegment | null>(() => {
+    const key = hovered.value ?? props.current ?? null;
+    if (key == null) return null;
+    return list.value.find((seg) => seg.key === key) ?? null;
+});
+
+const source = computed<\"hovered\" | \"current\" | \"idle\">(() => {
+    if (hovered.value != null) return \"hovered\";
+    if (props.current != null) return \"current\";
+    return \"idle\";
+});
+
+
+const direction = ref(1);
+let lastDetail = -1;
+
+watch(effective, (seg) => {
+    const idx = seg ? list.value.findIndex((s) => s.key === seg.key) : -1;
+    if (idx >= 0 && lastDetail >= 0) direction.value = idx >= lastDetail ? 1 : -1;
+    lastDetail = idx;
+});
+
+function onMarkEnter(seg: TimelineSegment): void {
+    hovered.value = seg.key;
+    emit(\"hover\", { key: seg.key, segment: seg });
+}
+
+function onMarkLeave(seg: TimelineSegment): void {
+    // Only the mark that OWNS the hover clears it. A leave arriving from a mark
+    // the pointer has already left — a `blur` racing the neighbour's
+    // `pointerenter` — must not null a hover that now belongs to someone else.
+    // The emit lives INSIDE the guard for the same reason the assignment does.
+    if (hovered.value !== seg.key) return;
+    hovered.value = null;
+    emit(\"hover\", null);
+}
+
+defineExpose({ value });
+
+installPress();
+</script>
+
+<template>
+    <div
+        ref=\"rootRef\"
+        class=\"tl\"
+        role=\"group\"
+        :style=\"{ '--timeline-value': String(value), '--tl-dir': String(direction) }\"
+    >
+        <div
+            class=\"tl__track track-well\"
+            role=\"progressbar\"
+            :aria-label=\"props.label\"
+            :aria-valuemin=\"0\"
+            :aria-valuemax=\"1\"
+            :aria-valuenow=\"value\"
+            :aria-valuetext=\"valueText\"
+            :data-advancing=\"advancing || undefined\"
+        >
+            <div
+                v-for=\"(seg, i) in list\"
+                :key=\"seg.key\"
+                class=\"tl__span\"
+                :class=\"{ 'track-flow': isIndeterminate(seg) }\"
+                aria-hidden=\"true\"
+                :data-state=\"stateOf(seg)\"
+                :data-indeterminate=\"isIndeterminate(seg) || undefined\"
+                :style=\"spanStyles[i]\"
+            >
+                <div
+                    v-if=\"!isIndeterminate(seg)\"
+                    class=\"tl__fill\"
+                    :class=\"{ 'track-flow': stateOf(seg) === 'active' }\"
+                >
+                    <span
+                        v-if=\"stateOf(seg) === 'active'\"
+                        class=\"tl__cap\"
+                        :style=\"flex.stretchStyle.value\"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <ul class=\"tl__marks\" role=\"list\">
+            <li
+                v-for=\"(seg, i) in list\"
+                :key=\"seg.key\"
+                class=\"tl__mark-seat\"
+                :style=\"{ '--tl-at': String(spans[i]?.at ?? 0), '--tl-accent': accentOf(seg, i) }\"
+            >
+                <button
+                    data-engagement=\"pressed\"
+                    :ref=\"(el) => { if (el) markRefs[i] = el as HTMLButtonElement; }\"
+                    type=\"button\"
+                    class=\"tl__mark\"
+                    data-control-target
+                    :data-state=\"stateOf(seg)\"
+                    :data-crossing=\"crossing === i || undefined\"
+                    :aria-label=\"`${seg.label}: ${stateOf(seg)}`\"
+                    :aria-current=\"seg.key === props.current ? 'step' : undefined\"
+                    :tabindex=\"i === roving ? 0 : -1\"
+                    @click=\"onSelect(seg)\"
+                    @keydown=\"onMarkKeydown($event, i)\"
+                    @focus=\"roving = i; onMarkEnter(seg)\"
+                    @blur=\"onMarkLeave(seg)\"
+                    @pointerenter=\"onMarkEnter(seg)\"
+                    @pointerleave=\"onMarkLeave(seg)\"
+                >
+                    <span
+                        class=\"tl__disc\"
+                        :style=\"crossing === i ? flex.stretchStyle.value : undefined\"
+                    >
+                        <svg
+                            v-if=\"stateOf(seg) === 'completed'\"
+                            class=\"tl__check\"
+                            viewBox=\"0 0 24 24\"
+                            fill=\"none\"
+                            aria-hidden=\"true\"
+                        >
+                            <path d=\"M5 13l4 4L19 7\" />
+                        </svg>
+                    </span>
+                    <HitArea />
+                </button>
+            </li>
+        </ul>
+
+        <Transition name=\"tl-detail\" type=\"transition\">
+            <div v-if=\"$slots.detail\" :key=\"effective?.key ?? 'idle'\" class=\"tl__detail\">
+                <slot
+                    name=\"detail\"
+                    :segment=\"effective\"
+                    :source=\"source\"
+                    :current=\"props.current ?? null\"
+                    :hovered=\"hovered\"
+                    :value=\"value\"
+                    :progress=\"valueText\"
+                />
+            </div>
+        </Transition>
+    </div>
+</template>
+
+<style scoped>
+
+@layer components.glass {
+    .tl {
+        display: grid;
+        grid-template-columns: 100%;
+        row-gap: var(--space-body);
+        position: relative;
+        
+        padding-inline: 0.75rem;
+        
+        --_tl-sign: 1;
+    }
+
+    .tl:dir(rtl) {
+        --_tl-sign: -1;
+    }
+
+    .tl__track,
+    .tl__marks {
+        grid-row: 1;
+        grid-column: 1;
+        align-self: center;
+    }
+
+    .tl__track {
+        block-size: var(--timeline-track-h);
+        
+        background: oklch(from var(--card) calc(l - 0.04) c h);
+        
+    }
+
+    .tl__marks {
+        position: relative;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        pointer-events: none;
+        
+        min-block-size: 1.5rem;
+    }
+
+    .tl__mark-seat {
+        position: absolute;
+        top: 50%;
+        inset-inline-start: calc(var(--tl-at) * 100%);
+        translate: calc(-50% * var(--_tl-sign)) -50%;
+        display: flex;
+        line-height: 0;
+        pointer-events: none;
+    }
+
+    .tl__mark-seat > * {
+        pointer-events: auto;
+    }
+
+    
+    .tl__span {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(var(--tl-l) * 100%);
+        width: calc(var(--tl-w) * 100%);
+        overflow: hidden;
+    }
+
+    
+    .tl__fill {
+        position: absolute;
+        inset: 0;
+        background: var(--tl-accent);
+        transform: translateX(calc((var(--tl-f) - 1) * 100% * var(--_tl-sign)));
+    }
+
+    .tl__track[data-advancing] .tl__fill {
+        will-change: transform;
+    }
+
+    
+    .tl__cap {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        inline-size: var(--timeline-track-h);
+        border-radius: var(--radius-pill);
+        background: var(--tl-accent);
+        
+        box-shadow: var(--glass-rim-top);
+        transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
+        pointer-events: none;
+    }
+
+    
+    .tl .track-flow {
+        
+        --track-flow-peak: var(--fill-selected);
+    }
+
+    
+    .tl__mark {
+        display: grid;
+        place-items: center;
+        min-inline-size: 1.5rem;
+        min-block-size: 1.5rem;
+        padding: 0;
+        border: 0;
+        
+        border-radius: var(--radius-pill);
+        background: none;
+        cursor: pointer;
+        
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    .tl__mark:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
+    }
+
+    
+    @media (forced-colors: active) {
+        .tl__mark:focus-visible {
+            outline-color: Highlight;
+        }
+    }
+
+    .tl__disc {
+        display: grid;
+        place-items: center;
+        inline-size: var(--space-family);
+        block-size: var(--space-family);
+        border-radius: 50%;
+        background: var(--card);
+        
+        border: 1px solid
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), oklch(0 0 0 / 0));
+        transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
+        
+        transition:
+            background-color var(--engage-control-engage-release) var(--ease-standard);
+    }
+
+    
+    .tl__mark[data-crossing] .tl__disc {
+        will-change: transform;
+    }
+
+    
+    .tl__mark[data-state=\"active\"] .tl__disc {
+        border-color: var(--tl-accent);
+        border-width: 2px;
+    }
+
+    
+    .tl__mark[data-state=\"completed\"] .tl__disc {
+        background: var(--tl-accent);
+        border-color: var(--tl-accent);
+    }
+
+    
+    .tl__mark[aria-current=\"step\"] .tl__disc {
+        box-shadow: 0 0 0 2px
+            color-mix(
+                in oklab,
+                var(--foreground) calc(var(--ink-perimeter) / 2 * 100%),
+                oklch(0 0 0 / 0)
+            );
+    }
+
+    .tl__check {
+        inline-size: 100%;
+        block-size: 100%;
+        overflow: visible;
+    }
+
+    .tl__check path {
+        fill: none;
+        
+        stroke: white;
+        stroke: contrast-color(var(--tl-accent));
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        
+        stroke-dasharray: 32;
+        stroke-dashoffset: 0;
+        animation: tl-check var(--spring-dock-duration) var(--spring-dock) both;
+    }
+}
+
+@keyframes tl-check {
+    from {
+        stroke-dashoffset: 32;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+
+@layer components.glass {
+    @media (hover: hover) {
+        .tl__mark:hover .tl__disc {
+            background: color-mix(
+                in oklab,
+                var(--tl-accent) calc(var(--fill-selected) * 100%),
+                var(--card)
+            );
+        }
+
+        .tl__mark[data-state=\"completed\"]:hover .tl__disc {
+            background: color-mix(in oklab, var(--tl-accent), var(--foreground) 10%);
+        }
+    }
+
+    
+    .tl__mark:is(:active, [data-press]) .tl__disc {
+        background: color-mix(
+            in oklab,
+            var(--tl-accent) calc(2 * var(--fill-selected) * 100%),
+            var(--card)
+        );
+    }
+
+    .tl__mark[data-state=\"completed\"]:is(:active, [data-press]) .tl__disc {
+        background: color-mix(in oklab, var(--tl-accent), var(--foreground) 20%);
+    }
+
+    
+    .tl__detail {
+        grid-row: 2;
+        grid-column: 1;
+        animation: tl-detail var(--spring-dock-duration) var(--spring-dock) both;
+    }
+
+    
+    .tl__detail.tl-detail-leave-active {
+        transition: filter var(--duration-fast) var(--ease-standard);
+    }
+
+    .tl__detail.tl-detail-leave-to {
+        filter: opacity(0);
+    }
+}
+
+@keyframes tl-detail {
+    from {
+        opacity: 0;
+        translate: calc(var(--tl-dir) * var(--_tl-sign) * var(--space-atom)) 0;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+@layer components.glass {
+    @media (prefers-reduced-motion: reduce) {
+        .tl__check path {
+            animation: none;
+        }
+
+        
+        .tl__detail {
+            --tl-dir: 0;
+            animation-duration: 0.15s !important;
+        }
+
+        .tl__detail.tl-detail-leave-active {
+            transition-duration: 0.15s !important;
+        }
+
+        
+        .tl__disc {
+            transition: background-color var(--duration-control) var(--ease-standard) !important;
+        }
+    }
+}
+</style>
+"
+
+ ❯ tests/components/custom/timeline/timeline.contract.test.ts:125:22
+    123|         // MUTATION THAT REDS THIS: re-mint a literal (1.12 was both a…
+    124|         // unlawful scalar) in place of the cascade read.
+    125|         expect(live).toMatch(/getPropertyValue\(\s*["']--scale-hover["…
+       |                      ^
+    126|         expect(live).not.toMatch(/maxStretch:\s*[\d.]/);
+    127|         expect(live).not.toMatch(/1\.12/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/45]⎯
+
+ FAIL  tests/components/custom/timeline/timeline.contract.test.ts > T-FLEX-1 — one cap for all three expressions, read from the token > the no-token floor is in LOCKSTEP with the token's declared value
+AssertionError: src/styles/tokens/scale-paper.css declares --scale-hover: expected null not to be null
+ ❯ tests/components/custom/timeline/timeline.contract.test.ts:134:71
+    132|             /--scale-hover:\s*([\d.]+)\s*;/,
+    133|         );
+    134|         expect(declared, `${SCALE_PAPER} declares --scale-hover`).not.…
+       |                                                                       ^
+    135|         const floor = live.match(/NO_TOKEN_CAP\s*=\s*([\d.]+)/);
+    136|         expect(floor, `${SFC} declares NO_TOKEN_CAP`).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/45]⎯
+
+ FAIL  tests/components/ui/surface/Surface.test.ts > G-SM3 NAMESPACE-HONEST — the prefix promises a material > no dead `.glass-material` selector position survives
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t/src/styles/glass-specular-track.css'
+ ❯ src tests/components/ui/surface/Surface.test.ts:12:30
+     10|
+     11| const ROOT = process.cwd();
+     12| const src = (rel: string) => readFileSync(resolve(ROOT, "src", rel), "…
+       |                              ^
+     13| const stripComments = (body: string) =>
+     14|     body.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+ ❯ tests/components/ui/surface/Surface.test.ts:119:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/45]⎯
+
+
+ Test Files  21 failed | 393 passed | 3 skipped (417)
+      Tests  45 failed | 3763 passed | 3 expected fail | 18 skipped (3829)
+   Start at  12:50:58
+   Duration  144.50s (transform 6.35s, setup 14.44s, import 53.65s, tests 107.30s, environment 62.15s)
+

@@ -1,0 +1,938 @@
+== atlas u/o95-r13-atlas b8f85a55 12-29 12:07
+src/charts/scene/ChapterStage.vue:328:                            :detent="appendixDetent"
+src/filter/ui/DataDialog.vue:20:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/filter/ui/DataDialog.vue:160:            :is="phone ? SheetContent : DialogContent"
+src/filter/ui/FilterPanel.vue:3:// `PlatformShell` mounts it, so no route mounts one. glass's non-modal `Dialog` round `SheetContent`; its head is
+src/filter/ui/FilterPanel.vue:39:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/filter/ui/FilterPanel.vue:481:        <SheetContent
+src/filter/ui/FilterPanel.vue:482:            v-model:detent="detent"
+src/filter/ui/FilterPanel.vue:484:            :detents="isSheet ? sheetDetents : undefined"
+src/filter/ui/FilterPanel.vue:501:                 this box, which is atlas's, since glass's SheetContent writes its own `inert` over a consumer's (relay). -->
+src/filter/ui/FilterPanel.vue:534:        </SheetContent>
+src/filter/ui/FilterPanel.vue:539:/* THE BOX. Glass teleports the SheetContent to <body>, so this file's scope never reaches its root: its rules
+src/filter/ui/FilterPanel.vue:541::global([data-slot="sheet-content"].cp-drawer[data-filter-drawer]:not([data-form="sheet"])) {
+src/filter/ui/FilterPanel.vue:556::global([data-slot="sheet-content"].cp-drawer[data-filter-drawer][data-form="sheet"]) {
+src/filter/ui/FilterPanel.vue:568::global([data-slot="sheet-content"].cp-drawer[data-filter-drawer] > [data-slot="dialog-close"]) {
+src/filter/ui/FilterPanel.vue:571::global([data-slot="sheet-content"].cp-drawer[data-filter-drawer] > [data-slot="sheet-content-region"]) {
+src/filter/ui/FilterPanel.vue:578::global(:root[data-glass="opaque"] [data-slot="sheet-content"].cp-drawer[data-filter-drawer]) {
+src/interaction/EntityDetail.vue:16:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/interaction/EntityDetail.vue:353:                .querySelector<HTMLElement>('[data-slot="sheet-content"][data-testid="entity-detail"]')
+src/interaction/EntityDetail.vue:502:        ? (room.visitorHost?.closest<HTMLElement>('[data-slot="sheet-content"]') ?? null)
+src/interaction/EntityDetail.vue:1263:        <SheetContent
+src/interaction/EntityDetail.vue:1265:            v-model:detent="detent"
+src/interaction/EntityDetail.vue:1267:            :detents="isBottom ? detents : undefined"
+src/interaction/EntityDetail.vue:1279:        </SheetContent>
+src/interaction/EntityDetail.vue:1299:<!-- The sheet itself is glass's teleported SheetContent: its root carries no scope id, so its own
+src/interaction/GlossaryDialog.vue:19:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/interaction/GlossaryDialog.vue:133:            :is="phone ? SheetContent : DialogContent"
+src/platform/chrome/dock/components/DockMenu.vue:20:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/platform/chrome/dock/components/DockMenu.vue:185:            :is="sheet ? SheetContent : PopoverContent"
+src/platform/provenance/DataViewerRoute.vue:20:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/platform/provenance/DataViewerRoute.vue:360:            <SheetContent
+src/platform/provenance/DataViewerRoute.vue:394:            </SheetContent>
+src/platform/provenance/DataViewerRoute.vue:573:    :global([data-slot="sheet-content"].data-viewer__dictionary) {
+src/platform/provenance/VizAppendixDock.vue:10:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/platform/provenance/VizAppendixDock.vue:39:    "update:detent": [detent: AppendixDetent];
+src/platform/provenance/VizAppendixDock.vue:64:    emit("update:detent", next);
+src/platform/provenance/VizAppendixDock.vue:88:    // `Dialog` + `SheetContent`.)
+src/platform/provenance/VizAppendixDock.vue:229:                :is="isPhone ? SheetContent : 'div'"
+src/platform/provenance/VizAppendixDock.vue:257:                    <!-- On the phone the sheet's own ✕ (glass SheetContent) is the close. -->
+src/platform/provenance/VizAppendixDock.vue:380:.appendix-dock__pane:not([data-slot="sheet-content"]) {
+src/platform/provenance/VizAppendixDock.vue:429:    :global(.appendix-dock__pane[data-slot="sheet-content"]) {
+src/platform/provenance/VizAppendixDock.vue:453:    .appendix-dock__pane:not([data-slot="sheet-content"]),
+src/platform/provenance/VizAppendixDock.vue:454:    :global(.appendix-dock__pane[data-slot="sheet-content"]) {
+tests/browser/at-rest.ts:8:// as an inline `--detent-t`, and while that scalar is below the sheet's min-block-size floor the
+tests/browser/at-rest.ts:23:    const spring = (el as HTMLElement).style?.getPropertyValue("--detent-t") ?? "";
+tests/browser/filter/FilterPanel.group.browser.spec.ts:143:        const sheet = q("[data-slot='sheet-content']");
+tests/browser/filter/FilterPanel.group.browser.spec.ts:169:    expect(await until(() => q("[data-slot='sheet-content']") !== null, 2000), `${width}: the drawer opens`).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:170:    expect(await atRest("[data-slot='sheet-content']"), `${width}: the drawer lands`).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:188:    expect(await until(() => q("[data-slot='sheet-content']") === null, 2000), `${width}: the sheet leaves`).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:207:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:210:        expect(await until(() => q("[data-slot='sheet-content']") === null, 2000)).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:216:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:225:        expect(await until(() => q("[data-slot='sheet-content']") === null, 2000)).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:228:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/DataDialog.browser.spec.ts:165:            expect(dialog()!.getAttribute("data-slot")).toBe(width < 768 ? "sheet-content" : "dialog-content");
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:234:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:306:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:326:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:341:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:406:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:437:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:480:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:514:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:546:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:547:        const sheet = q("[data-slot='sheet-content']")!;
+tests/browser/filter/ui/FilterPanel.scroll.coarse.browser.spec.ts:117:    expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.title.browser.spec.ts:1:// N-9 GLASS-3 G3-2 (O87 · atlas · N-9): the Filters drawer has one title. Glass 11.3.0 gives SheetContent and
+tests/browser/filter/ui/FilterPanel.title.browser.spec.ts:4:// two under one id"). The drawer passed `aria-label="Filters"` to its SheetContent beside its visible DialogTitle
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:230:const SHEETS = "[data-slot='sheet-content'], [data-testid='entity-detail']";
+tests/component/editorial/fold-a1.spec.ts:223:            /:global\(\[data-slot="sheet-content"\]\.cp-drawer\[data-filter-drawer\]\[data-form="sheet"\]\) \{[^}]*border-start-start-radius: var\(--radius-surface\);\s*border-start-en
+tests/component/filter/ui/dp1-filter-drawer.spec.ts:15:        const sheet = /:global\(\[data-slot="sheet-content"\]\.cp-drawer\[data-filter-drawer\]\[data-form="sheet"\]\) \{[^}]*\}/.exec(panel)![0];
+tests/component/filter/ui/r12-drawer-focus.spec.ts:310:        // On the drawer's own panel: glass 11.3.1's SheetContent spreads a consumer's attributes and then writes its
+tests/unit/filter/r12-clear-all.spec.ts:28:    return { SheetContent: defineComponent({ inheritAttrs: false, setup: (_, { slots, attrs }) => () => h("section", attrs, slots.default?.()) }) };
+tests/unit/filter/ui/o1123-13-data-view.spec.ts:86:        expect(sfc).toMatch(/:is="phone \? SheetContent : DialogContent"/);
+tests/unit/interaction/o1123-11-glossary.spec.ts:158:        expect(dialog).toMatch(/phone \? SheetContent : DialogContent/);
+tests/unit/laws/at-rest.spec.ts:16:                style: { getPropertyValue: (n: string) => (n === "--detent-t" ? detentT() : "") },
+tests/unit/laws/at-rest.spec.ts:49:        // U/DP3 integ: the 390 detail held 171 px (its min-block-size floor) while --detent-t rose
+tests/unit/laws/rc1-sheet-exit.spec.ts:4:// leaving, translated down by `--_sheet-below-floor`, and unmounts off screen. So atlas's hold and its
+tests/unit/laws/rc1-sheet-exit.spec.ts:20:        expect(css).toMatch(/--_sheet-below-floor:\s*max\(\s*0px,\s*max\(var\(--_sheet-floor\),\s*var\(--_sheet-size\)\)\s*-\s*clamp\(0,\s*var\(--detent-t\),\s*1\)\s*\*\s*100dvh\s*\)/);
+tests/unit/laws/rc1-sheet-exit.spec.ts:21:        expect(css).toMatch(/\[data-detents\]\[data-side="bottom"\]\)\{translate:\s*0 var\(--_sheet-below-floor\)/);
+tests/unit/platform/chrome/dock/r12-dock-repair.spec.ts:99:    it("draws glass's SheetContent from the foot on a phone", () => {
+== sci u/school-grades-p3 3795c0459 12-29 18:45
+dashboards/school-grades/styles/grades-controls.css:437:.grades-layer:where([data-slot="sheet-content"]) {
+dashboards/school-grades/styles/grades-controls.css:442:.grades-layer:where([data-slot="sheet-content"][data-detents]) > [data-slot="sheet-content-region"]:has(> :only-child) {
+dashboards/school-grades/styles/grades-controls.css:446:.grades-layer:where([data-slot="sheet-content"][data-detents]) > [data-slot="sheet-content-region"] > :only-child {
+dashboards/school-grades/styles/grades-controls.css:463::where(html[data-dashboard="school-grades"]) :is([data-plate="firm"], [data-slot="sheet-content"], [data-slot="dialog-content"], .glass-capsule, .glass-capsule-track, .feedba
+dashboards/school-grades/styles/grades-layer.css:4:   (`SelectContent`, `PopoverContent`, `SheetContent`, `DialogContent`). The page sheet styles a link and a focus
+dashboards/school-grades/year/place/preview/SheetHost.vue:22:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboards/school-grades/year/place/preview/SheetHost.vue:219:        <SheetContent
+dashboards/school-grades/year/place/preview/SheetHost.vue:221:            v-model:detent="detent"
+dashboards/school-grades/year/place/preview/SheetHost.vue:223:            :detents="[...SHEET_DETENTS]"
+dashboards/school-grades/year/place/preview/SheetHost.vue:239:        </SheetContent>
+dashboards/school-grades/year/place/preview/layers.ts:8:const LAYER = `${GLASS_LAYER}, [data-slot=sheet-content]`;
+dashboards/svf/tool/docks/SearchField.vue:106:        if (!(e.target instanceof Element) || !e.target.closest("[data-slot=sheet-content]")) return;
+dashboards/svf/tool/docks/layers.ts:11:const LAYER = `${GLASS_LAYER}, [data-slot=sheet-content]`;
+dashboards/svf/tool/sheet/SheetHost.vue:12:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboards/svf/tool/sheet/SheetHost.vue:124:    void nextTick(() => document.querySelector<HTMLElement>("[data-slot=sheet-content] h2")?.focus({ preventScroll: true }));
+dashboards/svf/tool/sheet/SheetHost.vue:130:    if (!active || active === document.body || active.closest("[data-slot=sheet-content]")) {
+dashboards/svf/tool/sheet/SheetHost.vue:151:        <SheetContent
+dashboards/svf/tool/sheet/SheetHost.vue:153:            v-model:detent="detent"
+dashboards/svf/tool/sheet/SheetHost.vue:155:            :detents="narrow ? [0.5, 1] : undefined"
+dashboards/svf/tool/sheet/SheetHost.vue:173:        </SheetContent>
+tests/browser/home-glance.browser.spec.ts:667:                        sheet: [...document.querySelectorAll('[data-slot="sheet-content"], [role="dialog"]')].filter((d) => d.getClientRects().length).length,
+tests/unit/school-grades/corners.spec.ts:87:        const TELEPORTED = /<(SelectContent|PopoverContent|SheetContent|DialogContent|HoverCardContent|TooltipContent|DropdownMenuContent)\b([^>]*)>/g;
+tests/unit/school-grades/tokens.spec.ts:392:        expect(body('.grades-layer:where([data-slot="sheet-content"])')).toMatch(/z-index: var\(--z-panel\)/);
+tests/unit/svf/o87-switch.spec.ts:353:                    SheetContent: { emits: ["closeAutoFocus"], methods: { shut: () => new Event("close") }, template: `<div data-testid="svf-sheet"><button @click="$emit('closeAutoFocus', shut
+tests/unit/svf/tool-sheet-seat.spec.ts:117:                    SheetContent: { props: ["side", "detent", "detents"], template: '<div data-testid="svf-sheet" :data-side="side"><slot /></div>' },
+tests/unit/svf/tool-sheet-seat.spec.ts:161:                    SheetContent: { props: ["side", "detent", "detents"], template: '<div data-testid="svf-sheet"><slot /></div>' },
+== sci u/school-grades-sci 3795c0459 12-29 18:45
+dashboards/school-grades/styles/grades-controls.css:437:.grades-layer:where([data-slot="sheet-content"]) {
+dashboards/school-grades/styles/grades-controls.css:442:.grades-layer:where([data-slot="sheet-content"][data-detents]) > [data-slot="sheet-content-region"]:has(> :only-child) {
+dashboards/school-grades/styles/grades-controls.css:446:.grades-layer:where([data-slot="sheet-content"][data-detents]) > [data-slot="sheet-content-region"] > :only-child {
+dashboards/school-grades/styles/grades-controls.css:463::where(html[data-dashboard="school-grades"]) :is([data-plate="firm"], [data-slot="sheet-content"], [data-slot="dialog-content"], .glass-capsule, .glass-capsule-track, .feedba
+dashboards/school-grades/styles/grades-layer.css:4:   (`SelectContent`, `PopoverContent`, `SheetContent`, `DialogContent`). The page sheet styles a link and a focus
+dashboards/school-grades/year/place/preview/SheetHost.vue:22:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboards/school-grades/year/place/preview/SheetHost.vue:219:        <SheetContent
+dashboards/school-grades/year/place/preview/SheetHost.vue:221:            v-model:detent="detent"
+dashboards/school-grades/year/place/preview/SheetHost.vue:223:            :detents="[...SHEET_DETENTS]"
+dashboards/school-grades/year/place/preview/SheetHost.vue:239:        </SheetContent>
+dashboards/school-grades/year/place/preview/layers.ts:8:const LAYER = `${GLASS_LAYER}, [data-slot=sheet-content]`;
+dashboards/svf/tool/docks/SearchField.vue:106:        if (!(e.target instanceof Element) || !e.target.closest("[data-slot=sheet-content]")) return;
+dashboards/svf/tool/docks/layers.ts:11:const LAYER = `${GLASS_LAYER}, [data-slot=sheet-content]`;
+dashboards/svf/tool/sheet/SheetHost.vue:12:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboards/svf/tool/sheet/SheetHost.vue:124:    void nextTick(() => document.querySelector<HTMLElement>("[data-slot=sheet-content] h2")?.focus({ preventScroll: true }));
+dashboards/svf/tool/sheet/SheetHost.vue:130:    if (!active || active === document.body || active.closest("[data-slot=sheet-content]")) {
+dashboards/svf/tool/sheet/SheetHost.vue:151:        <SheetContent
+dashboards/svf/tool/sheet/SheetHost.vue:153:            v-model:detent="detent"
+dashboards/svf/tool/sheet/SheetHost.vue:155:            :detents="narrow ? [0.5, 1] : undefined"
+dashboards/svf/tool/sheet/SheetHost.vue:173:        </SheetContent>
+tests/browser/home-glance.browser.spec.ts:667:                        sheet: [...document.querySelectorAll('[data-slot="sheet-content"], [role="dialog"]')].filter((d) => d.getClientRects().length).length,
+tests/unit/school-grades/corners.spec.ts:87:        const TELEPORTED = /<(SelectContent|PopoverContent|SheetContent|DialogContent|HoverCardContent|TooltipContent|DropdownMenuContent)\b([^>]*)>/g;
+tests/unit/school-grades/tokens.spec.ts:392:        expect(body('.grades-layer:where([data-slot="sheet-content"])')).toMatch(/z-index: var\(--z-panel\)/);
+tests/unit/svf/o87-switch.spec.ts:353:                    SheetContent: { emits: ["closeAutoFocus"], methods: { shut: () => new Event("close") }, template: `<div data-testid="svf-sheet"><button @click="$emit('closeAutoFocus', shut
+tests/unit/svf/tool-sheet-seat.spec.ts:117:                    SheetContent: { props: ["side", "detent", "detents"], template: '<div data-testid="svf-sheet" :data-side="side"><slot /></div>' },
+tests/unit/svf/tool-sheet-seat.spec.ts:161:                    SheetContent: { props: ["side", "detent", "detents"], template: '<div data-testid="svf-sheet"><slot /></div>' },
+== sci u/o95-r13-sci 13e18c671 12-29 10:50
+dashboards/school-grades/styles/grades-controls.css:437:.grades-layer:where([data-slot="sheet-content"]) {
+dashboards/school-grades/styles/grades-controls.css:442:.grades-layer:where([data-slot="sheet-content"][data-detents]) > [data-slot="sheet-content-region"]:has(> :only-child) {
+dashboards/school-grades/styles/grades-controls.css:446:.grades-layer:where([data-slot="sheet-content"][data-detents]) > [data-slot="sheet-content-region"] > :only-child {
+dashboards/school-grades/styles/grades-controls.css:463::where(html[data-dashboard="school-grades"]) :is([data-plate="firm"], [data-slot="sheet-content"], [data-slot="dialog-content"], .glass-capsule, .glass-capsule-track, .feedba
+dashboards/school-grades/styles/grades-layer.css:4:   (`SelectContent`, `PopoverContent`, `SheetContent`, `DialogContent`). The page sheet styles a link and a focus
+dashboards/school-grades/year/place/preview/SheetHost.vue:20:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboards/school-grades/year/place/preview/SheetHost.vue:208:        <SheetContent
+dashboards/school-grades/year/place/preview/SheetHost.vue:210:            v-model:detent="detent"
+dashboards/school-grades/year/place/preview/SheetHost.vue:212:            :detents="[...SHEET_DETENTS]"
+dashboards/school-grades/year/place/preview/SheetHost.vue:228:        </SheetContent>
+dashboards/school-grades/year/place/preview/layers.ts:8:const LAYER = `${GLASS_LAYER}, [data-slot=sheet-content]`;
+dashboards/svf/tool/docks/SearchField.vue:106:        if (!(e.target instanceof Element) || !e.target.closest("[data-slot=sheet-content]")) return;
+dashboards/svf/tool/docks/layers.ts:11:const LAYER = `${GLASS_LAYER}, [data-slot=sheet-content]`;
+dashboards/svf/tool/sheet/SheetHost.vue:12:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboards/svf/tool/sheet/SheetHost.vue:124:    void nextTick(() => document.querySelector<HTMLElement>("[data-slot=sheet-content] h2")?.focus({ preventScroll: true }));
+dashboards/svf/tool/sheet/SheetHost.vue:130:    if (!active || active === document.body || active.closest("[data-slot=sheet-content]")) {
+dashboards/svf/tool/sheet/SheetHost.vue:151:        <SheetContent
+dashboards/svf/tool/sheet/SheetHost.vue:153:            v-model:detent="detent"
+dashboards/svf/tool/sheet/SheetHost.vue:155:            :detents="narrow ? [0.5, 1] : undefined"
+dashboards/svf/tool/sheet/SheetHost.vue:173:        </SheetContent>
+tests/browser/home-glance.browser.spec.ts:667:                        sheet: [...document.querySelectorAll('[data-slot="sheet-content"], [role="dialog"]')].filter((d) => d.getClientRects().length).length,
+tests/unit/school-grades/corners.spec.ts:87:        const TELEPORTED = /<(SelectContent|PopoverContent|SheetContent|DialogContent|HoverCardContent|TooltipContent|DropdownMenuContent)\b([^>]*)>/g;
+tests/unit/school-grades/tokens.spec.ts:353:        expect(body('.grades-layer:where([data-slot="sheet-content"])')).toMatch(/z-index: var\(--z-panel\)/);
+tests/unit/svf/o87-switch.spec.ts:353:                    SheetContent: { emits: ["closeAutoFocus"], methods: { shut: () => new Event("close") }, template: `<div data-testid="svf-sheet"><button @click="$emit('closeAutoFocus', shut
+tests/unit/svf/tool-sheet-seat.spec.ts:117:                    SheetContent: { props: ["side", "detent", "detents"], template: '<div data-testid="svf-sheet" :data-side="side"><slot /></div>' },
+tests/unit/svf/tool-sheet-seat.spec.ts:161:                    SheetContent: { props: ["side", "detent", "detents"], template: '<div data-testid="svf-sheet"><slot /></div>' },
+== value.js val-431 8d68b2a4f 12-04 21:34
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:5:        <SheetContent
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:13:                 (SheetContent `position`) is glass's half, O-74c G-1. -->
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:19:                     `<SheetContent side>` (the Drawer/Sheet fold). -->
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:120:        </SheetContent>
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:126:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+e2e/smoke/popup-exits.spec.ts:238:    await armLeaveFilm(page, '[data-slot="sheet-content"]');
+== value.js origin/master b447e4304 11-29 19:10
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:5:        <SheetContent
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:13:                 (SheetContent `position`) is glass's half, O-74c G-1. -->
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:19:                     `<SheetContent side>` (the Drawer/Sheet fold). -->
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:120:        </SheetContent>
+demo/palettes/browser/dialog/VersionHistoryDrawer.vue:126:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+e2e/smoke/popup-exits.spec.ts:238:    await armLeaveFilm(page, '[data-slot="sheet-content"]');
+== keyframes.js kf662 d1265c38 12-04 21:23
+demo/components/instrument/pane/ControlsPaneWrapper.css:7: * The ~250L of bespoke bottom-sheet geometry (the `--sheet-detent-*` token block,
+demo/components/instrument/pane/ControlsPaneWrapper.css:29: * `<Dialog :modal="false">` + `<SheetContent side="bottom" :detents scroll>`,
+demo/components/instrument/pane/ControlsPaneWrapper.css:30: * sized by its rung (`--detent-t · 100dvh`) instead of translated, its region
+demo/components/instrument/pane/ControlsPaneWrapper.css:31: * the scroller; the menubar lift is a `bottom` style on `<SheetContent>`.
+demo/components/instrument/pane/ControlsPaneWrapper.css:53:   The Sheet (`[data-slot=sheet-content]` — sheet/styles.css) portals the shared
+demo/components/instrument/pane/ControlsPaneWrapper.css:56:   that region the scroller at every rung. glass-ui's `useSheetDetents` owns the
+demo/components/instrument/pane/ControlsPaneWrapper.vue:4:         the mobile sheet is `<Dialog :modal="false">` + `<SheetContent
+demo/components/instrument/pane/ControlsPaneWrapper.vue:8:         (`--detent-t · 100dvh`) and its region scrolls (`scroll`), so every
+demo/components/instrument/pane/ControlsPaneWrapper.vue:11:         `--drawer-inset-block-end`, read the Sheet, `--detent-t` and the
+demo/components/instrument/pane/ControlsPaneWrapper.vue:12:         `bottom` lift set on `<SheetContent>`. ──
+demo/components/instrument/pane/ControlsPaneWrapper.vue:199:         expanded). glass's `useSheetDetents` owns the detent math, the drag and
+demo/components/instrument/pane/ControlsPaneWrapper.vue:228:             `[data-slot=sheet-content]`), NEVER a scoped selector: a Teleport
+demo/components/instrument/pane/ControlsPaneWrapper.vue:252:        <SheetContent
+demo/components/instrument/pane/ControlsPaneWrapper.vue:254:            :detents="snapPoints"
+demo/components/instrument/pane/ControlsPaneWrapper.vue:255:            v-model:detent="activeSnap"
+demo/components/instrument/pane/ControlsPaneWrapper.vue:307:        </SheetContent>
+demo/components/instrument/pane/ControlsPaneWrapper.vue:349:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+demo/components/instrument/pane/ControlsPaneWrapper.vue:384:// `<SheetContent>` in the template (D-B1; glass 10's sheet pins `bottom: 0` at
+demo/components/instrument/pane/ControlsPaneWrapper.vue:955:// since 10.1.1 (G-1) `SheetContent` carries the `fixed` utility, curing the
+scripts/observe/demo/live-session-mobile.mjs:21: *        seat OPENs it (the `--detent-t` spring settle, NOT a fixed wait) → a
+scripts/observe/demo/live-session-mobile.mjs:159:            const el = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:161:                ? getComputedStyle(el).getPropertyValue("--detent-t").trim()
+scripts/observe/demo/live-session-mobile.mjs:204:/** T.H3-ADOPT — drag the glass sheet grip (`[data-slot=sheet-detent-handle]`; glass 8.0.0 folded the Drawer into the Sheet) via a real
+scripts/observe/demo/live-session-mobile.mjs:210:        const h = document.querySelector('[data-slot="sheet-detent-handle"]');
+scripts/observe/demo/live-session-mobile.mjs:225:// FULL_SNAP 1, and glass writes the live rung as `--detent-t`. Since glass 10.1.1
+scripts/observe/demo/live-session-mobile.mjs:226:// (G-1: SheetContent is position:fixed) the PEEK sheet, with its chrome floor,
+scripts/observe/demo/live-session-mobile.mjs:254:        // T.H3-ADOPT — the mobile sheet is glass-ui's <SheetContent> ([data-slot=sheet-content]; the 7.0.0 <Drawer>).
+scripts/observe/demo/live-session-mobile.mjs:255:        // "open" = the live rung (--detent-t) at OPEN or above AND a visible
+scripts/observe/demo/live-session-mobile.mjs:258:        // sheetT is --detent-t; the handle is [data-slot=sheet-detent-handle].
+scripts/observe/demo/live-session-mobile.mjs:259:        const wrapper = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:265:            ? parseFloat(getComputedStyle(wrapper).getPropertyValue("--detent-t"))
+scripts/observe/demo/live-session-mobile.mjs:273:                ? getComputedStyle(wrapper).getPropertyValue("--detent-t").trim()
+scripts/observe/demo/live-session-mobile.mjs:277:            handle: !!document.querySelector('[data-slot="sheet-detent-handle"]'),
+scripts/observe/demo/live-session-mobile.mjs:287:                const el = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:289:                return parseFloat(getComputedStyle(el).getPropertyValue("--detent-t")) >= openT - 1e-3;
+scripts/observe/demo/live-session-mobile.mjs:303:                const el = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:462:                        `M1 sheet REST: a sheet stands at rest (--detent-t=${geo.sheetT}, ` +
+scripts/observe/demo/live-session-mobile.mjs:477:                            `(--detent-t=${geo.sheetT}, spring-settled, not a fixed wait) on 390×844`,
+scripts/observe/demo/live-session-mobile.mjs:482:                            `(open=${geo.open}, --detent-t=${geo.sheetT}, visible=${geo.visFrac}); the touch open is broken`,
+scripts/observe/demo/live-session-mobile.mjs:487:                // editing room (glass's detent drag, useSheetDetents).
+scripts/observe/demo/live-session-mobile.mjs:494:                    ok(`M1 sheet FULL: a grip drag UP takes the sheet to FULL (--detent-t=${geo.sheetT})`);
+scripts/observe/demo/live-session-mobile.mjs:498:                            `(open=${geo.open}, --detent-t=${geo.sheetT}, visible=${geo.visFrac}); the touch expand gesture is broken`,
+scripts/observe/demo/live-session-mobile.mjs:563:                            `(--detent-t=${closedGeo.sheetT}, visible=${closedGeo.visFrac})`,
+scripts/observe/demo/live-session-mobile.mjs:576:                    const w = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:580:                    const t = w ? parseFloat(getComputedStyle(w).getPropertyValue("--detent-t")) : NaN;
+scripts/observe/demo/live-session-mobile.mjs:583:                        sheetT: w ? getComputedStyle(w).getPropertyValue("--detent-t").trim() : null,
+scripts/observe/demo/live-session-mobile.mjs:621:                            `(open=${reopen.open}, --detent-t=${reopen.sheetT}, overflow-y=${reopen.overflowY}) ` +
+scripts/probe/kf-sheet-glide.mjs:62:        const handle = page.locator('[data-slot="sheet-detent-handle"]').first();
+scripts/probe/kf-stage-and-orbit.mjs:129:    const sheetEl = largest('[data-slot="sheet-content"]');
+scripts/probe/kf-stage-and-orbit.mjs:226:                        const trigger = page.locator('[data-slot="sheet-content"] [data-slot="configurator-layer-trigger"]').first();
+scripts/probe/kf-stage-and-orbit.mjs:953:                const trig = page.locator('[data-slot="sheet-content"] [data-slot="configurator-layer-trigger"]').first();
+test/demo/instrument/channel-options-render-edge.test.ts:188:    SheetContent: passthrough("SheetContentStub"),
+test/demo/instrument/pane-mounts-on-intent.test.ts:28:    SheetContent: defineComponent({
+test/demo/instrument/pane-mounts-on-intent.test.ts:29:        name: "SheetContentStub",
+test/demo/instrument/pane-mounts-on-intent.test.ts:32:        emits: ["update:detent"],
+test/demo/instrument/pane-mounts-on-intent.test.ts:33:        setup: (_p, { slots }) => () => h("div", { "data-stub": "SheetContent" }, slots.default?.()),
+test/demo/instrument/pane-mounts-on-intent.test.ts:155:const inSheet = (node: Element | null) => !!node?.closest('[data-stub="SheetContent"]');
+test/demo/instrument/playback-ribbon-contract.test.ts:109:    SheetContent: passthrough("SheetContentStub"),
+test/demo/instrument/sheet-detent-ladder.test.ts:29:    SheetContent: defineComponent({
+test/demo/instrument/sheet-detent-ladder.test.ts:30:        name: "SheetContentStub",
+test/demo/instrument/sheet-detent-ladder.test.ts:33:        emits: ["update:detent"],
+test/demo/instrument/sheet-detent-ladder.test.ts:37:            return () => h("div", { "data-stub": "SheetContent" }, slots.default?.());
+test/demo/instrument/sheet-detent-ladder.test.ts:141:    if (!rec) throw new Error("no SheetContent mounted");
+test/demo/instrument/sheet-detent-ladder.test.ts:145:/** The sheet as it stands: the last SheetContent mounted, if it is still in the DOM. */
+test/demo/instrument/sheet-detent-ladder.test.ts:146:const sheetShown = () => document.querySelector('[data-stub="SheetContent"]') !== null;
+test/demo/instrument/sheet-detent-ladder.test.ts:204:        rec.emit("update:detent", d[1]);
+test/demo/instrument/sheet-detent-ladder.test.ts:211:        rec.emit("update:detent", null);
+test/demo/instrument/sheet-detent-ladder.test.ts:317:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/demo/instrument/sheet-detent-ladder.test.ts:329:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/demo/instrument/sheet-reset-row.test.ts:23:    SheetContent: defineComponent({
+test/demo/instrument/sheet-reset-row.test.ts:24:        name: "SheetContentStub",
+test/demo/instrument/sheet-reset-row.test.ts:27:        emits: ["update:detent"],
+test/demo/instrument/sheet-reset-row.test.ts:28:        setup: (_p, { slots }) => () => h("div", { "data-stub": "SheetContent" }, slots.default?.()),
+test/demo/instrument/sheet-reset-row.test.ts:136:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/demo/instrument/sheet-reset-row.test.ts:161:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/e2e/spring-hover.spec.mjs:67:    const grip = await page.locator('[data-slot="sheet-detent-handle"]').first().boundingBox();
+== keyframes.js origin/master fae4b7c4 12-04 12:34
+demo/components/instrument/pane/ControlsPaneWrapper.css:7: * The ~250L of bespoke bottom-sheet geometry (the `--sheet-detent-*` token block,
+demo/components/instrument/pane/ControlsPaneWrapper.css:29: * `<Dialog :modal="false">` + `<SheetContent side="bottom" :detents scroll>`,
+demo/components/instrument/pane/ControlsPaneWrapper.css:30: * sized by its rung (`--detent-t · 100dvh`) instead of translated, its region
+demo/components/instrument/pane/ControlsPaneWrapper.css:31: * the scroller; the menubar lift is a `bottom` style on `<SheetContent>`.
+demo/components/instrument/pane/ControlsPaneWrapper.css:53:   The Sheet (`[data-slot=sheet-content]` — sheet/styles.css) portals the shared
+demo/components/instrument/pane/ControlsPaneWrapper.css:56:   that region the scroller at every rung. glass-ui's `useSheetDetents` owns the
+demo/components/instrument/pane/ControlsPaneWrapper.vue:4:         the mobile sheet is `<Dialog :modal="false">` + `<SheetContent
+demo/components/instrument/pane/ControlsPaneWrapper.vue:8:         (`--detent-t · 100dvh`) and its region scrolls (`scroll`), so every
+demo/components/instrument/pane/ControlsPaneWrapper.vue:11:         `--drawer-inset-block-end`, read the Sheet, `--detent-t` and the
+demo/components/instrument/pane/ControlsPaneWrapper.vue:12:         `bottom` lift set on `<SheetContent>`. ──
+demo/components/instrument/pane/ControlsPaneWrapper.vue:199:         expanded). glass's `useSheetDetents` owns the detent math, the drag and
+demo/components/instrument/pane/ControlsPaneWrapper.vue:228:             `[data-slot=sheet-content]`), NEVER a scoped selector: a Teleport
+demo/components/instrument/pane/ControlsPaneWrapper.vue:252:        <SheetContent
+demo/components/instrument/pane/ControlsPaneWrapper.vue:254:            :detents="snapPoints"
+demo/components/instrument/pane/ControlsPaneWrapper.vue:255:            v-model:detent="activeSnap"
+demo/components/instrument/pane/ControlsPaneWrapper.vue:307:        </SheetContent>
+demo/components/instrument/pane/ControlsPaneWrapper.vue:349:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+demo/components/instrument/pane/ControlsPaneWrapper.vue:384:// `<SheetContent>` in the template (D-B1; glass 10's sheet pins `bottom: 0` at
+demo/components/instrument/pane/ControlsPaneWrapper.vue:955:// since 10.1.1 (G-1) `SheetContent` carries the `fixed` utility, curing the
+scripts/observe/demo/live-session-mobile.mjs:21: *        seat OPENs it (the `--detent-t` spring settle, NOT a fixed wait) → a
+scripts/observe/demo/live-session-mobile.mjs:159:            const el = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:161:                ? getComputedStyle(el).getPropertyValue("--detent-t").trim()
+scripts/observe/demo/live-session-mobile.mjs:204:/** T.H3-ADOPT — drag the glass sheet grip (`[data-slot=sheet-detent-handle]`; glass 8.0.0 folded the Drawer into the Sheet) via a real
+scripts/observe/demo/live-session-mobile.mjs:210:        const h = document.querySelector('[data-slot="sheet-detent-handle"]');
+scripts/observe/demo/live-session-mobile.mjs:225:// FULL_SNAP 1, and glass writes the live rung as `--detent-t`. Since glass 10.1.1
+scripts/observe/demo/live-session-mobile.mjs:226:// (G-1: SheetContent is position:fixed) the PEEK sheet, with its chrome floor,
+scripts/observe/demo/live-session-mobile.mjs:254:        // T.H3-ADOPT — the mobile sheet is glass-ui's <SheetContent> ([data-slot=sheet-content]; the 7.0.0 <Drawer>).
+scripts/observe/demo/live-session-mobile.mjs:255:        // "open" = the live rung (--detent-t) at OPEN or above AND a visible
+scripts/observe/demo/live-session-mobile.mjs:258:        // sheetT is --detent-t; the handle is [data-slot=sheet-detent-handle].
+scripts/observe/demo/live-session-mobile.mjs:259:        const wrapper = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:265:            ? parseFloat(getComputedStyle(wrapper).getPropertyValue("--detent-t"))
+scripts/observe/demo/live-session-mobile.mjs:273:                ? getComputedStyle(wrapper).getPropertyValue("--detent-t").trim()
+scripts/observe/demo/live-session-mobile.mjs:277:            handle: !!document.querySelector('[data-slot="sheet-detent-handle"]'),
+scripts/observe/demo/live-session-mobile.mjs:287:                const el = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:289:                return parseFloat(getComputedStyle(el).getPropertyValue("--detent-t")) >= openT - 1e-3;
+scripts/observe/demo/live-session-mobile.mjs:303:                const el = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:462:                        `M1 sheet REST: a sheet stands at rest (--detent-t=${geo.sheetT}, ` +
+scripts/observe/demo/live-session-mobile.mjs:477:                            `(--detent-t=${geo.sheetT}, spring-settled, not a fixed wait) on 390×844`,
+scripts/observe/demo/live-session-mobile.mjs:482:                            `(open=${geo.open}, --detent-t=${geo.sheetT}, visible=${geo.visFrac}); the touch open is broken`,
+scripts/observe/demo/live-session-mobile.mjs:487:                // editing room (glass's detent drag, useSheetDetents).
+scripts/observe/demo/live-session-mobile.mjs:494:                    ok(`M1 sheet FULL: a grip drag UP takes the sheet to FULL (--detent-t=${geo.sheetT})`);
+scripts/observe/demo/live-session-mobile.mjs:498:                            `(open=${geo.open}, --detent-t=${geo.sheetT}, visible=${geo.visFrac}); the touch expand gesture is broken`,
+scripts/observe/demo/live-session-mobile.mjs:563:                            `(--detent-t=${closedGeo.sheetT}, visible=${closedGeo.visFrac})`,
+scripts/observe/demo/live-session-mobile.mjs:576:                    const w = document.querySelector('[data-slot="sheet-content"]');
+scripts/observe/demo/live-session-mobile.mjs:580:                    const t = w ? parseFloat(getComputedStyle(w).getPropertyValue("--detent-t")) : NaN;
+scripts/observe/demo/live-session-mobile.mjs:583:                        sheetT: w ? getComputedStyle(w).getPropertyValue("--detent-t").trim() : null,
+scripts/observe/demo/live-session-mobile.mjs:621:                            `(open=${reopen.open}, --detent-t=${reopen.sheetT}, overflow-y=${reopen.overflowY}) ` +
+scripts/probe/kf-sheet-glide.mjs:62:        const handle = page.locator('[data-slot="sheet-detent-handle"]').first();
+scripts/probe/kf-stage-and-orbit.mjs:129:    const sheetEl = largest('[data-slot="sheet-content"]');
+scripts/probe/kf-stage-and-orbit.mjs:226:                        const trigger = page.locator('[data-slot="sheet-content"] [data-slot="configurator-layer-trigger"]').first();
+scripts/probe/kf-stage-and-orbit.mjs:953:                const trig = page.locator('[data-slot="sheet-content"] [data-slot="configurator-layer-trigger"]').first();
+test/demo/instrument/channel-options-render-edge.test.ts:188:    SheetContent: passthrough("SheetContentStub"),
+test/demo/instrument/pane-mounts-on-intent.test.ts:28:    SheetContent: defineComponent({
+test/demo/instrument/pane-mounts-on-intent.test.ts:29:        name: "SheetContentStub",
+test/demo/instrument/pane-mounts-on-intent.test.ts:32:        emits: ["update:detent"],
+test/demo/instrument/pane-mounts-on-intent.test.ts:33:        setup: (_p, { slots }) => () => h("div", { "data-stub": "SheetContent" }, slots.default?.()),
+test/demo/instrument/pane-mounts-on-intent.test.ts:155:const inSheet = (node: Element | null) => !!node?.closest('[data-stub="SheetContent"]');
+test/demo/instrument/playback-ribbon-contract.test.ts:109:    SheetContent: passthrough("SheetContentStub"),
+test/demo/instrument/sheet-detent-ladder.test.ts:29:    SheetContent: defineComponent({
+test/demo/instrument/sheet-detent-ladder.test.ts:30:        name: "SheetContentStub",
+test/demo/instrument/sheet-detent-ladder.test.ts:33:        emits: ["update:detent"],
+test/demo/instrument/sheet-detent-ladder.test.ts:37:            return () => h("div", { "data-stub": "SheetContent" }, slots.default?.());
+test/demo/instrument/sheet-detent-ladder.test.ts:141:    if (!rec) throw new Error("no SheetContent mounted");
+test/demo/instrument/sheet-detent-ladder.test.ts:145:/** The sheet as it stands: the last SheetContent mounted, if it is still in the DOM. */
+test/demo/instrument/sheet-detent-ladder.test.ts:146:const sheetShown = () => document.querySelector('[data-stub="SheetContent"]') !== null;
+test/demo/instrument/sheet-detent-ladder.test.ts:204:        rec.emit("update:detent", d[1]);
+test/demo/instrument/sheet-detent-ladder.test.ts:211:        rec.emit("update:detent", null);
+test/demo/instrument/sheet-detent-ladder.test.ts:317:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/demo/instrument/sheet-detent-ladder.test.ts:329:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/demo/instrument/sheet-reset-row.test.ts:23:    SheetContent: defineComponent({
+test/demo/instrument/sheet-reset-row.test.ts:24:        name: "SheetContentStub",
+test/demo/instrument/sheet-reset-row.test.ts:27:        emits: ["update:detent"],
+test/demo/instrument/sheet-reset-row.test.ts:28:        setup: (_p, { slots }) => () => h("div", { "data-stub": "SheetContent" }, slots.default?.()),
+test/demo/instrument/sheet-reset-row.test.ts:136:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/demo/instrument/sheet-reset-row.test.ts:161:        const sheet = document.querySelector('[data-stub="SheetContent"]')!;
+test/e2e/spring-hover.spec.mjs:67:    const grip = await page.locator('[data-slot="sheet-detent-handle"]').first().boundingBox();
+== fourier f62g fdee343 12-04 12:27
+== fourier origin/master 8fa4188 11-28 21:25
+== daraksha origin/master 33b37e7 12-14 15:04
+e2e/colour.spec.ts:53:const sheet = (page: Page) => page.locator('[data-slot="sheet-content"]');
+e2e/colour.spec.ts:72:            const el = document.querySelector<HTMLElement>('[data-slot="sheet-content"]');
+e2e/colour.spec.ts:329:    expect(await page.evaluate(() => !!document.activeElement?.closest('[data-slot="sheet-content"]'))).toBe(true);
+e2e/state.spec.ts:52:        const sheet = page.locator('[data-slot="sheet-content"]');
+e2e/state.spec.ts:134:        await expect(page.locator('[data-slot="sheet-content"]')).toBeVisible({ timeout: 15_000 });
+src/palette/PickerDrawer.vue:18:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/palette/PickerDrawer.vue:95:        <SheetContent :side="wide ? 'right' : 'bottom'" surface="opaque" scroll class="picker-drawer" :aria-describedby="undefined" @close-auto-focus="giveBack">
+src/palette/PickerDrawer.vue:107:        </SheetContent>
+src/veil/pages/Leaf.vue:19:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/veil/pages/Leaf.vue:70:        <component :is="wide ? DialogContent : SheetContent" v-bind="wide ? { scroll: true, surface: 'opaque' } : { side: 'bottom', surface: 'opaque' }" class="occ-leaf" :class="{ 'occ-leaf-bare': wide }
+== gaggle tranche-c a5a50f3f 12-29 16:53
+dashboard/src/views/gaggle/SendsDrawer.vue:11:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/src/views/gaggle/SendsDrawer.vue:108:        <SheetContent side="right" scroll class="sends-drawer">
+dashboard/src/views/gaggle/SendsDrawer.vue:121:        </SheetContent>
+== gaggle site-r-w6 718052e1 12-29 16:43
+dashboard/proto/F0/App.vue:19:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/F0/App.vue:332:            <SheetContent surface="opaque" :side="wideSheet ? 'right' : 'bottom'" :detents="wideSheet ? undefined : [0.6, 0.92]" scroll class="f0-sheet" data-film="sheet" @close-auto-focus="returnFoc
+dashboard/proto/F0/App.vue:343:            </SheetContent>
+dashboard/proto/F1/App.vue:29:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/F1/App.vue:795:            <SheetContent surface="opaque" :side="wideSheet ? 'right' : 'bottom'" :detents="wideSheet ? undefined : [0.6, 0.92]" scroll class="f1-sheet" data-film="sheet" @close-auto-focus="returnFoc
+dashboard/proto/F1/App.vue:814:            </SheetContent>
+dashboard/proto/F5/App.vue:33:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/F5/App.vue:363:    const inSheet = !!t?.closest("[data-slot=sheet-content]");
+dashboard/proto/F5/App.vue:574:        <SheetContent
+dashboard/proto/F5/App.vue:595:        </SheetContent>
+dashboard/proto/F6/RecordSheet.vue:9:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/F6/RecordSheet.vue:26:        <SheetContent surface="opaque" :side="wide ? 'right' : 'bottom'" :detents="wide ? undefined : [0.7, 0.95]" scroll class="f6-sheet" data-film="sheet" @close-auto-focus="(e: Event) => em
+dashboard/proto/F6/RecordSheet.vue:45:        </SheetContent>
+dashboard/proto/M/App.vue:33:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/M/App.vue:960:            <SheetContent surface="opaque" :side="wideSheet ? 'right' : 'bottom'" :detents="wideSheet ? undefined : [0.62, 0.92]" scroll class="m-sheet" data-film="sheet" @close-auto-focus="returnFocu
+dashboard/proto/M/App.vue:983:            </SheetContent>
+dashboard/proto/M/capture.mjs:890:            const d = document.querySelector("[data-slot=sheet-content]");
+dashboard/proto/M/capture.mjs:1661:        watch: ["[data-film=steps]", "[data-film=record-inner]", "[data-slot=sheet-content]"],
+dashboard/proto/M/capture.mjs:1669:        cropTo: "[data-slot=sheet-content]",
+dashboard/proto/R/kit/Lamp.vue:14:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/R/kit/Lamp.vue:58:                <SheetContent surface="opaque" side="bottom" :detents="[0.5]" scroll>
+dashboard/proto/R/kit/Lamp.vue:63:                </SheetContent>
+dashboard/proto/R/kit/capture.mjs:928:    const c = await page.$("[data-slot=sheet-content] [data-slot=dialog-close]");
+dashboard/proto/R/kit/film/film.mjs:1216: *      frame it reads the sheet ([data-slot=sheet-content]), the scrim (a fixed node over the whole
+dashboard/proto/R/kit/film/film.mjs:1228:const SHEET_SELS = ["[data-slot=sheet-content]", "[data-film-scrim]", "[data-slot=glass-graded-halo]"];
+dashboard/proto/R/kit/film/film.mjs:1230:    const d = document.querySelector("[data-slot=sheet-content]");
+dashboard/proto/R/page/Page.vue:10:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/R/page/Page.vue:1132:            <SheetContent surface="opaque" :side="narrow ? 'bottom' : 'right'" :detents="narrow ? [0.5, 0.92] : undefined" scroll class="r-sheet" data-film="sheet" @close-auto-focus="backToRow"
+dashboard/proto/R/page/Page.vue:1144:            </SheetContent>
+dashboard/proto/kit/Lamp.vue:15:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/kit/Lamp.vue:69:                <SheetContent surface="opaque" side="bottom" :detents="[0.5]" scroll>
+dashboard/proto/kit/Lamp.vue:74:                </SheetContent>
+dashboard/proto/kit/Specimen.vue:12:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/proto/kit/Specimen.vue:619:            <SheetContent surface="opaque" :side="wideSheet ? 'right' : 'bottom'" :detents="wideSheet ? undefined : [0.62, 0.92]" scroll data-film="sheet">
+dashboard/proto/kit/Specimen.vue:622:            </SheetContent>
+dashboard/proto/kit/capture.mjs:928:    const c = await page.$("[data-slot=sheet-content] [data-slot=dialog-close]");
+dashboard/proto/kit/film/film.mjs:1216: *      frame it reads the sheet ([data-slot=sheet-content]), the scrim (a fixed node over the whole
+dashboard/proto/kit/film/film.mjs:1228:const SHEET_SELS = ["[data-slot=sheet-content]", "[data-film-scrim]", "[data-slot=glass-graded-halo]"];
+dashboard/proto/kit/film/film.mjs:1230:    const d = document.querySelector("[data-slot=sheet-content]");
+dashboard/scripts/capture/rw10-after.mjs:180:            const region = sheet?.querySelector('[data-slot="sheet-content-region"]');
+dashboard/scripts/capture/rw11-after.mjs:179:            const region = sheet?.querySelector('[data-slot="sheet-content-region"]');
+dashboard/scripts/capture/rw11-afterset.mjs:267:            const region = sheet?.querySelector('[data-slot="sheet-content-region"]');
+dashboard/scripts/capture/rw12-fit.mjs:235:            const region = sheet?.querySelector('[data-slot="sheet-content-region"]');
+dashboard/scripts/capture/rw13-popup.mjs:430:                    const g = document.querySelector('.r-pop--sheet [data-slot="sheet-detent-grip"], .r-pop--sheet [data-slot="sheet-detent-handle"]');
+dashboard/scripts/capture/rw6-before.mjs:182:            const region = sheet?.querySelector('[data-slot="sheet-content-region"]');
+dashboard/scripts/test/report/rw10dock.test.ts:94:        expect(d).not.toMatch(/Ellipsis|data-seat="more"|r-more|moreWords|SheetContent/);
+dashboard/scripts/test/report/rw12fix.test.ts:17:        expect(css).toMatch(/\.r-pop--sheet \[data-slot="sheet-content-region"\] \{\s*grid-template-rows: minmax\(0, 1fr\);\s*grid-auto-rows: auto;\s*align-content: stretch;\s*\}/);
+dashboard/scripts/test/report/rw13popup.test.ts:56:        expect(host).toMatch(/<SheetContent\s+v-if="narrow"\s+surface="opaque"/);
+dashboard/scripts/test/report/rw5content.test.ts:99:        expect(p).toMatch(/<SheetContent\s+v-if="narrow"[\s\S]{0,200}:detents="sheetDetents"/);
+dashboard/scripts/test/report/rw5gaggle.test.ts:322:        expect(page).toMatch(/<Dialog :open="popOpen"[\s\S]{0,120}?closePop\(\)">\s*<SheetContent\s+v-if="narrow"/);
+dashboard/scripts/test/report/rw5gaggle.test.ts:324:        expect(dock).not.toMatch(/<SheetContent|class="r-more"/);
+dashboard/scripts/test/report/rw5reboot.test.ts:211:        expect(d).not.toMatch(/<SheetContent|class="r-more"|\.r-more \{/);
+dashboard/src/App.vue:14:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/src/App.vue:108:            <SheetContent surface="opaque" :side="phone ? 'bottom' : 'right'" :detents="phone ? [0.5, 0.92] : undefined" scroll class="item-sheet">
+dashboard/src/App.vue:114:            </SheetContent>
+dashboard/src/parts/ItemSheet.vue:2:// The item sheet (DESIGN.md section 9): glass-ui SheetContent in a Dialog root, titled by
+dashboard/src/parts/ItemSheet.vue:7://   found that a non-modal SheetContent on 11.0.1 still loops Tab inside the sheet, so the named
+dashboard/src/parts/ItemSheet.vue:17:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/src/parts/ItemSheet.vue:85:        <SheetContent
+dashboard/src/parts/ItemSheet.vue:88:            :detents="phone ? [0.5, 0.92] : undefined"
+dashboard/src/parts/ItemSheet.vue:89:            :detent="phone ? detent : null"
+dashboard/src/parts/ItemSheet.vue:90:            @update:detent="(v: number | null) => (detent = v)"
+dashboard/src/parts/ItemSheet.vue:157:        </SheetContent>
+dashboard/src/report/page/PopupHost.vue:22:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/src/report/page/PopupHost.vue:64:    const region = sheet?.querySelector<HTMLElement>('[data-slot="sheet-content-region"]');
+dashboard/src/report/page/PopupHost.vue:93:            const region = document.querySelector<HTMLElement>('.r-pop--sheet [data-slot="sheet-content-region"]');
+dashboard/src/report/page/PopupHost.vue:125:    <SheetContent
+dashboard/src/report/page/PopupHost.vue:129:        :detents="sheetDetents"
+dashboard/src/report/page/PopupHost.vue:130:        :detent="detent"
+dashboard/src/report/page/PopupHost.vue:135:        @update:detent="(v: number | null) => (detent = v)"
+dashboard/src/report/page/PopupHost.vue:150:    </SheetContent>
+dashboard/src/report/styles/popup.css:120:.r-pop--sheet [data-slot="sheet-content-region"] {
+dashboard/src/shell/FeedSheet.vue:8:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/src/shell/FeedSheet.vue:26:        <SheetContent surface="opaque" :side="phone ? 'bottom' : 'right'" :detents="phone ? [0.5, 0.92] : undefined" scroll class="item-sheet">
+dashboard/src/shell/FeedSheet.vue:40:        </SheetContent>
+dashboard/src/views/gaggle/SendsDrawer.vue:11:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+dashboard/src/views/gaggle/SendsDrawer.vue:108:        <SheetContent side="right" scroll class="sends-drawer">
+dashboard/src/views/gaggle/SendsDrawer.vue:121:        </SheetContent>
+== home-assistant master a5e39f9bc 12-29 18:55
+frontend/scripts/gates/bundle_chunks.ts:32: * Dialog and SheetContent, reka's focus scope and dialog root, aria-hidden, the keyboard's inset)
+frontend/scripts/gates/bundle_chunks.ts:44: * chunk (its Dialog and SheetContent, the menu's parts) from 73.7 to 81.9 kB gz alone, 81.5 after
+frontend/scripts/gates/library_reach_rows.ts:49:        selector: '[data-slot="sheet-detent-handle"]::after',
+frontend/scripts/gates/library_reach_rows.ts:55:        selector: '[data-slot="sheet-content"].sheet[data-wide]',
+frontend/scripts/gates/library_reach_rows.ts:191:        selector: '[data-slot="glass-graded-halo"]',
+frontend/scripts/gates/library_reach_rows.ts:197:        selector: '[data-slot="sheet-content"].sheet',
+frontend/src/tiles/css/sheet.css:6:   width, padding and corner), or on a phone its `SheetContent` on the bottom edge with its detents
+frontend/src/tiles/css/sheet.css:18:[data-slot="sheet-content"].sheet {
+frontend/src/tiles/css/sheet.css:28:[data-slot="glass-graded-halo"] {
+frontend/src/tiles/css/sheet.css:74:[data-slot="sheet-detent-handle"]::after {
+frontend/src/tiles/css/sheet.css:83:[data-slot="sheet-content"].sheet {
+frontend/src/tiles/css/sheet.css:97:[data-slot="sheet-content"].sheet[data-wide] {
+frontend/src/tiles/sheet.ts:4: * than a phone and for every confirm sheet, or on a phone its `SheetContent` on the screen's
+frontend/src/tiles/sheet.ts:50:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+frontend/src/tiles/sheet.ts:208:            const plate = scroller?.closest<HTMLElement>("[data-slot=sheet-content]");
+frontend/src/tiles/sheet.ts:386:                    SheetContent as Component,
+tests/frontend/component/core/blur_block.component.ts:253:        expect(mounted?.root.querySelector("[data-slot=sheet-content]")).not.toBeNull();
+tests/frontend/component/core/blur_block.component.ts:262:            const sheet = mounted?.root.querySelector("[data-slot=sheet-content]");
+tests/frontend/component/core/blur_block.component.ts:274:            expect(mounted?.root.querySelector("[data-slot=sheet-content]")).toBeNull();
+tests/frontend/component/core/sheet_head.component.ts:3:// glass-ui's `SheetContent` puts its Close in a 44px row at the head's end; the house's `.sheet-head`
+tests/frontend/component/core/sheet_head.component.ts:69:    '[data-slot="sheet-content"] [data-slot="dialog-close"], [data-slot="sheet-content"] [data-slot="sheet-close"]';
+tests/frontend/component/core/sheet_row_press.component.ts:4:// a phone the sheet is its `SheetContent` with detents, which took every press that landed off a
+tests/frontend/component/core/sheet_row_press.component.ts:87:    test("at 390 (glass-ui's SheetContent): the chevron opens it", async () => {
+tests/frontend/component/core/sheet_row_press.component.ts:93:    test("at 390 (glass-ui's SheetContent): the words open it", async () => {
+tests/frontend/e2e/gates/blur_roots.spec.ts:296:                expect(await sheet.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/e2e/witness/last_ten/cells.ts:11:const PLATE = "[data-slot=dialog-content], [data-slot=sheet-content]";
+tests/frontend/e2e/witness/r12/board/lib.ts:36:export { SheetContent } from "../../../../../../frontend/node_modules/@mkbabb/glass-ui/dist/sheet.js";
+tests/frontend/e2e/witness/r12/board/parts.ts:24:    SheetContent,
+tests/frontend/e2e/witness/r12/board/parts.ts:160:            C(SheetContent),
+tests/frontend/e2e/witness/r12/sheet_read.ts:5: * - `sheetRead`: the open sheet's part (`dialog-content` or `sheet-content`), its surface, its
+tests/frontend/e2e/witness/r12/sheet_read.ts:55:                    .querySelector("[data-slot=sheet-detent-handle]")
+tests/frontend/e2e/witness/r12/touch.ts:14:const GRIP = "[role=dialog][data-state=open] [data-slot=sheet-detent-handle]";
+tests/frontend/e2e/witness/r13/regions.ts:101:        [a, b].some((one) => one.matches('[data-slot="sheet-detent-handle"]'));
+tests/frontend/e2e/witness/r13/u6_screens.ts:18:const GRIP = "[role=dialog][data-state=open] [data-slot=sheet-detent-handle]";
+tests/frontend/e2e/witness/r14/sheet_frames.ts:4: * `SheetContent` plate (its box, its computed `translate`, `transform` and `opacity`, its
+tests/frontend/e2e/witness/r14/sheet_frames.ts:5: * `--detent-t`) and of its veil, in the shadow root the sheet is drawn into. A slow phone is a
+tests/frontend/e2e/witness/r14/sheet_frames.ts:93:                    const plate = root.querySelector<HTMLElement>('[data-slot="sheet-content"]');
+tests/frontend/e2e/witness/r14/sheet_frames.ts:106:                        detent: style === null ? null : style.getPropertyValue("--detent-t"),
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:72:const PLATE = '[data-slot="sheet-content"]';
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:152:    const grip = await plate.locator('[data-slot="sheet-detent-handle"]').first().boundingBox();
+tests/frontend/e2e/witness/r15/sheet_exit.ts:41:                    el.matches("[data-slot=sheet-content],[data-slot=dialog-content]") &&
+tests/frontend/unit/tiles/sheet_phone.test.ts:2:// A sheet on a phone (R12-DESIGN 2.8; U2): glass-ui's `SheetContent` on the bottom edge with its
+tests/frontend/unit/tiles/sheet_phone.test.ts:48:    plate()?.querySelector<HTMLElement>("[data-slot=sheet-detent-handle]") ?? null;
+tests/frontend/unit/tiles/sheet_phone.test.ts:54:        expect(plate()?.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/unit/tiles/sheet_phone.test.ts:61:        const region = plate()?.querySelector(":scope > [data-slot=sheet-content-region]");
+tools/live/render/r17_cases.mjs:175:            ["gripPull", async () => (await dialog.locator("[data-slot=sheet-detent-grip], [data-slot=sheet-detent-handle]").first().boundingBox())],
+tools/live/render/r18_sheetfade.mjs:3:// (no trigger), its `DialogContent` wider than a phone and its `SheetContent` on its detents on a
+tools/live/render/r18_sheetfade.mjs:82:    const read = { reduced: c.lane.reduced === true, surface: c.lane.width < 600 ? "SheetContent" : "DialogContent", open, close };
+www/glass/chunks/sheet.70GUnGt9.js:11:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:n
+www/glass/chunks/sheet.80LB7ybI.js:11:	".sheet{color:var(--ink);background:var(--pane-glass);-webkit-backdrop-filter:var(--pane-lens);backdrop-filter:var(--pane-lens)}[data-slot=sheet-content].sheet{background:linear-gradient(tran
+www/glass/chunks/sheet.CY8jhJ4b.js:11:	".sheet{color:var(--ink);background:var(--pane-glass)}[data-slot=sheet-content].sheet{-webkit-backdrop-filter:var(--pane-lens);backdrop-filter:var(--pane-lens);background:linear-gradient(tran
+www/glass/chunks/things.BhsNSmPh.js:2684:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/things.BhsNSmPh.js:3797:var os = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", ss = "[data-slot=\"sheet-detent-handle\"]", cs = `
+www/glass/chunks/things.BhsNSmPh.js:4174:], vs = { "data-slot": "sheet-content-region" }, ys = [
+www/glass/chunks/things.BhsNSmPh.js:4178:], bs = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", xs = /* @__PURE__ */ A({
+www/glass/chunks/things.BhsNSmPh.js:4180:	__name: "SheetContent",
+www/glass/chunks/things.BhsNSmPh.js:4210:		"update:detent",
+www/glass/chunks/things.BhsNSmPh.js:4224:		let f = F(() => !c.value && d.open.value), p = S(null), m = () => p.value?.closest("[data-slot=\"sheet-content\"]") ?? null, h = fa(), g = () => p.value ?? h(), _ = Ha({
+www/glass/chunks/things.BhsNSmPh.js:4231:		}), K(y, (e) => r("update:detent", e));
+www/glass/chunks/things.BhsNSmPh.js:4243:					halo: b(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/things.BhsNSmPh.js:4249:		}), w = F(() => o.value ? c.value ? x.opacity.value : v.value && !_.isDragging.value ? 1 - _.position.value : null : null), E = (e) => `calc(var(--sheet-fade) * ${e})`, D = F(() => {
+www/glass/chunks/things.BhsNSmPh.js:4253:				"--detent-t": String(x.t.value),
+www/glass/chunks/things.BhsNSmPh.js:4254:				"--_detent-size": String(x.size.value),
+www/glass/chunks/things.BhsNSmPh.js:4275:		}), ae = F(() => c.value ? { "--detent-t": String(x.t.value) } : void 0);
+www/glass/chunks/things.BhsNSmPh.js:4384:				"data-slot": "sheet-content",
+www/glass/chunks/things.BhsNSmPh.js:4428:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/things.BhsNSmPh.js:4439:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/things.BhsNSmPh.js:4465:				"data-slot": "glass-graded-halo",
+www/glass/chunks/things.BhsNSmPh.js:5526:			let e = o.value, t = e?.closest("[data-slot=sheet-content]");
+www/glass/chunks/world.Dvjp3AhH.js:2685:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/world.Dvjp3AhH.js:3798:var ds = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", fs = "[data-slot=\"sheet-detent-handle\"]", ps = `$
+www/glass/chunks/world.Dvjp3AhH.js:4175:], Cs = { "data-slot": "sheet-content-region" }, ws = [
+www/glass/chunks/world.Dvjp3AhH.js:4179:], Ts = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", Es = /* @__PURE__ */ j({
+www/glass/chunks/world.Dvjp3AhH.js:4181:	__name: "SheetContent",
+www/glass/chunks/world.Dvjp3AhH.js:4211:		"update:detent",
+www/glass/chunks/world.Dvjp3AhH.js:4225:		let f = F(() => !c.value && d.open.value), p = S(null), m = () => p.value?.closest("[data-slot=\"sheet-content\"]") ?? null, h = _a(), g = () => p.value ?? h(), _ = qa({
+www/glass/chunks/world.Dvjp3AhH.js:4232:		}), q(y, (e) => r("update:detent", e));
+www/glass/chunks/world.Dvjp3AhH.js:4244:					halo: b(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/world.Dvjp3AhH.js:4250:		}), w = F(() => o.value ? c.value ? x.opacity.value : v.value && !_.isDragging.value ? 1 - _.position.value : null : null), E = (e) => `calc(var(--sheet-fade) * ${e})`, D = F(() => {
+www/glass/chunks/world.Dvjp3AhH.js:4254:				"--detent-t": String(x.t.value),
+www/glass/chunks/world.Dvjp3AhH.js:4255:				"--_detent-size": String(x.size.value),
+www/glass/chunks/world.Dvjp3AhH.js:4276:		}), L = F(() => c.value ? { "--detent-t": String(x.t.value) } : void 0);
+www/glass/chunks/world.Dvjp3AhH.js:4385:				"data-slot": "sheet-content",
+www/glass/chunks/world.Dvjp3AhH.js:4429:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/world.Dvjp3AhH.js:4440:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/world.Dvjp3AhH.js:4466:				"data-slot": "glass-graded-halo",
+www/glass/chunks/world.Dvjp3AhH.js:5535:			let t = o.value, n = t?.closest("[data-slot=sheet-content]");
+www/glass/glass-ha.BaiC1FhJ.js:120:var et = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.CJKpHOp1.js:121:var ct = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.HaIG-JiK.js:121:var ct = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+== home-assistant apx/regain-restore 1a0b6f11b 12-29 10:22
+frontend/scripts/gates/bundle_chunks.ts:32: * Dialog and SheetContent, reka's focus scope and dialog root, aria-hidden, the keyboard's inset)
+frontend/scripts/gates/bundle_chunks.ts:44: * chunk (its Dialog and SheetContent, the menu's parts) from 73.7 to 81.9 kB gz alone, 81.5 after
+frontend/scripts/gates/library_reach_rows.ts:49:        selector: '[data-slot="sheet-detent-handle"]::after',
+frontend/scripts/gates/library_reach_rows.ts:55:        selector: '[data-slot="sheet-content"].sheet[data-wide]',
+frontend/scripts/gates/library_reach_rows.ts:191:        selector: '[data-slot="glass-graded-halo"]',
+frontend/scripts/gates/library_reach_rows.ts:197:        selector: '[data-slot="sheet-content"].sheet',
+frontend/src/tiles/css/sheet.css:6:   width, padding and corner), or on a phone its `SheetContent` on the bottom edge with its detents
+frontend/src/tiles/css/sheet.css:16:[data-slot="sheet-content"].sheet {
+frontend/src/tiles/css/sheet.css:28:[data-slot="glass-graded-halo"] {
+frontend/src/tiles/css/sheet.css:74:[data-slot="sheet-detent-handle"]::after {
+frontend/src/tiles/css/sheet.css:83:[data-slot="sheet-content"].sheet {
+frontend/src/tiles/css/sheet.css:97:[data-slot="sheet-content"].sheet[data-wide] {
+frontend/src/tiles/sheet.ts:4: * than a phone and for every confirm sheet, or on a phone its `SheetContent` on the screen's
+frontend/src/tiles/sheet.ts:50:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+frontend/src/tiles/sheet.ts:208:            const plate = scroller?.closest<HTMLElement>("[data-slot=sheet-content]");
+frontend/src/tiles/sheet.ts:386:                    SheetContent as Component,
+tests/frontend/component/core/blur_block.component.ts:253:        expect(mounted?.root.querySelector("[data-slot=sheet-content]")).not.toBeNull();
+tests/frontend/component/core/blur_block.component.ts:262:            const sheet = mounted?.root.querySelector("[data-slot=sheet-content]");
+tests/frontend/component/core/blur_block.component.ts:274:            expect(mounted?.root.querySelector("[data-slot=sheet-content]")).toBeNull();
+tests/frontend/component/core/sheet_head.component.ts:3:// glass-ui's `SheetContent` puts its Close in a 44px row at the head's end; the house's `.sheet-head`
+tests/frontend/component/core/sheet_head.component.ts:69:    '[data-slot="sheet-content"] [data-slot="dialog-close"], [data-slot="sheet-content"] [data-slot="sheet-close"]';
+tests/frontend/component/core/sheet_row_press.component.ts:4:// a phone the sheet is its `SheetContent` with detents, which took every press that landed off a
+tests/frontend/component/core/sheet_row_press.component.ts:87:    test("at 390 (glass-ui's SheetContent): the chevron opens it", async () => {
+tests/frontend/component/core/sheet_row_press.component.ts:93:    test("at 390 (glass-ui's SheetContent): the words open it", async () => {
+tests/frontend/e2e/gates/blur_roots.spec.ts:296:                expect(await sheet.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/e2e/witness/last_ten/cells.ts:11:const PLATE = "[data-slot=dialog-content], [data-slot=sheet-content]";
+tests/frontend/e2e/witness/r12/board/lib.ts:36:export { SheetContent } from "../../../../../../frontend/node_modules/@mkbabb/glass-ui/dist/sheet.js";
+tests/frontend/e2e/witness/r12/board/parts.ts:24:    SheetContent,
+tests/frontend/e2e/witness/r12/board/parts.ts:160:            C(SheetContent),
+tests/frontend/e2e/witness/r12/sheet_read.ts:5: * - `sheetRead`: the open sheet's part (`dialog-content` or `sheet-content`), its surface, its
+tests/frontend/e2e/witness/r12/sheet_read.ts:55:                    .querySelector("[data-slot=sheet-detent-handle]")
+tests/frontend/e2e/witness/r12/touch.ts:14:const GRIP = "[role=dialog][data-state=open] [data-slot=sheet-detent-handle]";
+tests/frontend/e2e/witness/r13/regions.ts:101:        [a, b].some((one) => one.matches('[data-slot="sheet-detent-handle"]'));
+tests/frontend/e2e/witness/r13/u6_screens.ts:18:const GRIP = "[role=dialog][data-state=open] [data-slot=sheet-detent-handle]";
+tests/frontend/e2e/witness/r14/sheet_frames.ts:4: * `SheetContent` plate (its box, its computed `translate`, `transform` and `opacity`, its
+tests/frontend/e2e/witness/r14/sheet_frames.ts:5: * `--detent-t`) and of its veil, in the shadow root the sheet is drawn into. A slow phone is a
+tests/frontend/e2e/witness/r14/sheet_frames.ts:93:                    const plate = root.querySelector<HTMLElement>('[data-slot="sheet-content"]');
+tests/frontend/e2e/witness/r14/sheet_frames.ts:106:                        detent: style === null ? null : style.getPropertyValue("--detent-t"),
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:72:const PLATE = '[data-slot="sheet-content"]';
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:152:    const grip = await plate.locator('[data-slot="sheet-detent-handle"]').first().boundingBox();
+tests/frontend/e2e/witness/r15/sheet_exit.ts:41:                    el.matches("[data-slot=sheet-content],[data-slot=dialog-content]") &&
+tests/frontend/unit/tiles/sheet_phone.test.ts:2:// A sheet on a phone (R12-DESIGN 2.8; U2): glass-ui's `SheetContent` on the bottom edge with its
+tests/frontend/unit/tiles/sheet_phone.test.ts:48:    plate()?.querySelector<HTMLElement>("[data-slot=sheet-detent-handle]") ?? null;
+tests/frontend/unit/tiles/sheet_phone.test.ts:54:        expect(plate()?.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/unit/tiles/sheet_phone.test.ts:61:        const region = plate()?.querySelector(":scope > [data-slot=sheet-content-region]");
+tools/live/render/r17_cases.mjs:175:            ["gripPull", async () => (await dialog.locator("[data-slot=sheet-detent-grip], [data-slot=sheet-detent-handle]").first().boundingBox())],
+tools/live/render/r18_sheetfade.mjs:3:// (no trigger), its `DialogContent` wider than a phone and its `SheetContent` on its detents on a
+tools/live/render/r18_sheetfade.mjs:82:    const read = { reduced: c.lane.reduced === true, surface: c.lane.width < 600 ? "SheetContent" : "DialogContent", open, close };
+www/glass/chunks/sheet.70GUnGt9.js:11:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:n
+www/glass/chunks/sheet.CY8jhJ4b.js:11:	".sheet{color:var(--ink);background:var(--pane-glass)}[data-slot=sheet-content].sheet{-webkit-backdrop-filter:var(--pane-lens);backdrop-filter:var(--pane-lens);background:linear-gradient(tran
+www/glass/chunks/things.BhsNSmPh.js:2684:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/things.BhsNSmPh.js:3797:var os = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", ss = "[data-slot=\"sheet-detent-handle\"]", cs = `
+www/glass/chunks/things.BhsNSmPh.js:4174:], vs = { "data-slot": "sheet-content-region" }, ys = [
+www/glass/chunks/things.BhsNSmPh.js:4178:], bs = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", xs = /* @__PURE__ */ A({
+www/glass/chunks/things.BhsNSmPh.js:4180:	__name: "SheetContent",
+www/glass/chunks/things.BhsNSmPh.js:4210:		"update:detent",
+www/glass/chunks/things.BhsNSmPh.js:4224:		let f = F(() => !c.value && d.open.value), p = S(null), m = () => p.value?.closest("[data-slot=\"sheet-content\"]") ?? null, h = fa(), g = () => p.value ?? h(), _ = Ha({
+www/glass/chunks/things.BhsNSmPh.js:4231:		}), K(y, (e) => r("update:detent", e));
+www/glass/chunks/things.BhsNSmPh.js:4243:					halo: b(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/things.BhsNSmPh.js:4249:		}), w = F(() => o.value ? c.value ? x.opacity.value : v.value && !_.isDragging.value ? 1 - _.position.value : null : null), E = (e) => `calc(var(--sheet-fade) * ${e})`, D = F(() => {
+www/glass/chunks/things.BhsNSmPh.js:4253:				"--detent-t": String(x.t.value),
+www/glass/chunks/things.BhsNSmPh.js:4254:				"--_detent-size": String(x.size.value),
+www/glass/chunks/things.BhsNSmPh.js:4275:		}), ae = F(() => c.value ? { "--detent-t": String(x.t.value) } : void 0);
+www/glass/chunks/things.BhsNSmPh.js:4384:				"data-slot": "sheet-content",
+www/glass/chunks/things.BhsNSmPh.js:4428:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/things.BhsNSmPh.js:4439:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/things.BhsNSmPh.js:4465:				"data-slot": "glass-graded-halo",
+www/glass/chunks/things.BhsNSmPh.js:5526:			let e = o.value, t = e?.closest("[data-slot=sheet-content]");
+www/glass/chunks/world.C_ILCgxb.js:2685:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/world.C_ILCgxb.js:3798:var ds = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", fs = "[data-slot=\"sheet-detent-handle\"]", ps = `$
+www/glass/chunks/world.C_ILCgxb.js:4175:], Cs = { "data-slot": "sheet-content-region" }, ws = [
+www/glass/chunks/world.C_ILCgxb.js:4179:], Ts = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", Es = /* @__PURE__ */ j({
+www/glass/chunks/world.C_ILCgxb.js:4181:	__name: "SheetContent",
+www/glass/chunks/world.C_ILCgxb.js:4211:		"update:detent",
+www/glass/chunks/world.C_ILCgxb.js:4225:		let f = F(() => !c.value && d.open.value), p = S(null), m = () => p.value?.closest("[data-slot=\"sheet-content\"]") ?? null, h = _a(), g = () => p.value ?? h(), _ = qa({
+www/glass/chunks/world.C_ILCgxb.js:4232:		}), q(y, (e) => r("update:detent", e));
+www/glass/chunks/world.C_ILCgxb.js:4244:					halo: b(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/world.C_ILCgxb.js:4250:		}), w = F(() => o.value ? c.value ? x.opacity.value : v.value && !_.isDragging.value ? 1 - _.position.value : null : null), E = (e) => `calc(var(--sheet-fade) * ${e})`, D = F(() => {
+www/glass/chunks/world.C_ILCgxb.js:4254:				"--detent-t": String(x.t.value),
+www/glass/chunks/world.C_ILCgxb.js:4255:				"--_detent-size": String(x.size.value),
+www/glass/chunks/world.C_ILCgxb.js:4276:		}), L = F(() => c.value ? { "--detent-t": String(x.t.value) } : void 0);
+www/glass/chunks/world.C_ILCgxb.js:4385:				"data-slot": "sheet-content",
+www/glass/chunks/world.C_ILCgxb.js:4429:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/world.C_ILCgxb.js:4440:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/world.C_ILCgxb.js:4466:				"data-slot": "glass-graded-halo",
+www/glass/chunks/world.C_ILCgxb.js:5535:			let t = o.value, n = t?.closest("[data-slot=sheet-content]");
+www/glass/chunks/world.Dvjp3AhH.js:2685:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/world.Dvjp3AhH.js:3798:var ds = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", fs = "[data-slot=\"sheet-detent-handle\"]", ps = `$
+www/glass/chunks/world.Dvjp3AhH.js:4175:], Cs = { "data-slot": "sheet-content-region" }, ws = [
+www/glass/chunks/world.Dvjp3AhH.js:4179:], Ts = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", Es = /* @__PURE__ */ j({
+www/glass/chunks/world.Dvjp3AhH.js:4181:	__name: "SheetContent",
+www/glass/chunks/world.Dvjp3AhH.js:4211:		"update:detent",
+www/glass/chunks/world.Dvjp3AhH.js:4225:		let f = F(() => !c.value && d.open.value), p = S(null), m = () => p.value?.closest("[data-slot=\"sheet-content\"]") ?? null, h = _a(), g = () => p.value ?? h(), _ = qa({
+www/glass/chunks/world.Dvjp3AhH.js:4232:		}), q(y, (e) => r("update:detent", e));
+www/glass/chunks/world.Dvjp3AhH.js:4244:					halo: b(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/world.Dvjp3AhH.js:4250:		}), w = F(() => o.value ? c.value ? x.opacity.value : v.value && !_.isDragging.value ? 1 - _.position.value : null : null), E = (e) => `calc(var(--sheet-fade) * ${e})`, D = F(() => {
+www/glass/chunks/world.Dvjp3AhH.js:4254:				"--detent-t": String(x.t.value),
+www/glass/chunks/world.Dvjp3AhH.js:4255:				"--_detent-size": String(x.size.value),
+www/glass/chunks/world.Dvjp3AhH.js:4276:		}), L = F(() => c.value ? { "--detent-t": String(x.t.value) } : void 0);
+www/glass/chunks/world.Dvjp3AhH.js:4385:				"data-slot": "sheet-content",
+www/glass/chunks/world.Dvjp3AhH.js:4429:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/world.Dvjp3AhH.js:4440:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/world.Dvjp3AhH.js:4466:				"data-slot": "glass-graded-halo",
+www/glass/chunks/world.Dvjp3AhH.js:5535:			let t = o.value, n = t?.closest("[data-slot=sheet-content]");
+www/glass/glass-ha.BaiC1FhJ.js:120:var et = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.CJKpHOp1.js:121:var ct = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.DikLuToI.js:120:var et = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+== home-assistant apx/core-w1b 2de4f020e 12-22 02:12
+frontend/scripts/gates/bundle_chunks.ts:32: * Dialog and SheetContent, reka's focus scope and dialog root, aria-hidden, the keyboard's inset)
+frontend/scripts/gates/bundle_chunks.ts:44: * chunk (its Dialog and SheetContent, the menu's parts) from 73.7 to 81.9 kB gz alone, 81.5 after
+frontend/scripts/gates/library_reach_rows.ts:204:        selector: '[data-slot="sheet-content"][data-surface="opaque"].sheet',
+frontend/scripts/gates/library_reach_rows.ts:210:        selector: '[data-slot="sheet-content"].sheet',
+frontend/src/tiles/css/sheet.css:6:   width, padding and corner), or on a phone its `SheetContent` on the bottom edge with its detents
+frontend/src/tiles/css/sheet.css:25:[data-slot="sheet-content"][data-surface="opaque"].sheet {
+frontend/src/tiles/css/sheet.css:61:[data-slot="sheet-content"].sheet {
+frontend/src/tiles/people_host.ts:4: * `SheetContent` on a phone), titled "People", from every page. Its body is R13's People block,
+frontend/src/tiles/sheet.ts:4: * than a phone and for every confirm sheet, or on a phone its `SheetContent` on the screen's
+frontend/src/tiles/sheet.ts:54:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+frontend/src/tiles/sheet.ts:265:            const plate = scroller?.closest<HTMLElement>("[data-slot=sheet-content]");
+frontend/src/tiles/sheet.ts:442:                    SheetContent as Component,
+tests/frontend/component/core/blur_block.component.ts:253:        expect(mounted?.root.querySelector("[data-slot=sheet-content]")).not.toBeNull();
+tests/frontend/component/core/blur_block.component.ts:262:            const sheet = mounted?.root.querySelector("[data-slot=sheet-content]");
+tests/frontend/component/core/blur_block.component.ts:274:            expect(mounted?.root.querySelector("[data-slot=sheet-content]")).toBeNull();
+tests/frontend/component/core/sheet_head.component.ts:3:// glass-ui's `SheetContent` puts its Close in a 44px row at the head's end; the house's `.sheet-head`
+tests/frontend/component/core/sheet_head.component.ts:69:    '[data-slot="sheet-content"] [data-slot="dialog-close"], [data-slot="sheet-content"] [data-slot="sheet-close"]';
+tests/frontend/component/core/sheet_ring.component.ts:6:// real browser, the house's own sheet (glass-ui's `SheetContent` on a phone, its `DialogContent` at a
+tests/frontend/component/core/sheet_row_press.component.ts:4:// a phone the sheet is its `SheetContent` with detents, which took every press that landed off a
+tests/frontend/component/core/sheet_row_press.component.ts:87:    test("at 390 (glass-ui's SheetContent): the chevron opens it", async () => {
+tests/frontend/component/core/sheet_row_press.component.ts:93:    test("at 390 (glass-ui's SheetContent): the words open it", async () => {
+tests/frontend/e2e/gates/blur_roots.spec.ts:296:                expect(await sheet.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/e2e/witness/last_ten/cells.ts:11:const PLATE = "[data-slot=dialog-content], [data-slot=sheet-content]";
+tests/frontend/e2e/witness/r12/board/lib.ts:36:export { SheetContent } from "../../../../../../frontend/node_modules/@mkbabb/glass-ui/dist/sheet.js";
+tests/frontend/e2e/witness/r12/board/parts.ts:24:    SheetContent,
+tests/frontend/e2e/witness/r12/board/parts.ts:160:            C(SheetContent),
+tests/frontend/e2e/witness/r12/sheet_read.ts:5: * - `sheetRead`: the open sheet's part (`dialog-content` or `sheet-content`), its surface, its
+tests/frontend/e2e/witness/r12/sheet_read.ts:55:                    .querySelector("[data-slot=sheet-detent-handle]")
+tests/frontend/e2e/witness/r12/touch.ts:14:const GRIP = "[role=dialog][data-state=open] [data-slot=sheet-detent-handle]";
+tests/frontend/e2e/witness/r13/regions.ts:101:        [a, b].some((one) => one.matches('[data-slot="sheet-detent-handle"]'));
+tests/frontend/e2e/witness/r13/u6_screens.ts:18:const GRIP = "[role=dialog][data-state=open] [data-slot=sheet-detent-handle]";
+tests/frontend/e2e/witness/r14/sheet_frames.ts:4: * `SheetContent` plate (its box, its computed `translate`, `transform` and `opacity`, its
+tests/frontend/e2e/witness/r14/sheet_frames.ts:5: * `--detent-t`) and of its veil, in the shadow root the sheet is drawn into. A slow phone is a
+tests/frontend/e2e/witness/r14/sheet_frames.ts:93:                    const plate = root.querySelector<HTMLElement>('[data-slot="sheet-content"]');
+tests/frontend/e2e/witness/r14/sheet_frames.ts:106:                        detent: style === null ? null : style.getPropertyValue("--detent-t"),
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:72:const PLATE = '[data-slot="sheet-content"]';
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:152:    const grip = await plate.locator('[data-slot="sheet-detent-handle"]').first().boundingBox();
+tests/frontend/e2e/witness/r15/sheet_exit.ts:41:                    el.matches("[data-slot=sheet-content],[data-slot=dialog-content]") &&
+tests/frontend/unit/tiles/sheet_phone.test.ts:2:// A sheet on a phone (R12-DESIGN 2.8; U2): glass-ui's `SheetContent` on the bottom edge with its
+tests/frontend/unit/tiles/sheet_phone.test.ts:49:    plate()?.querySelector<HTMLElement>("[data-slot=sheet-detent-handle]") ?? null;
+tests/frontend/unit/tiles/sheet_phone.test.ts:55:        expect(plate()?.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/unit/tiles/sheet_phone.test.ts:62:        const region = plate()?.querySelector(":scope > [data-slot=sheet-content-region]");
+tools/live/render/r17_cases.mjs:175:            ["gripPull", async () => (await dialog.locator("[data-slot=sheet-detent-grip], [data-slot=sheet-detent-handle]").first().boundingBox())],
+tools/live/render/r18_sheetfade.mjs:3:// (no trigger), its `DialogContent` wider than a phone and its `SheetContent` on its detents on a
+tools/live/render/r18_sheetfade.mjs:82:    const read = { reduced: c.lane.reduced === true, surface: c.lane.width < 600 ? "SheetContent" : "DialogContent", open, close };
+www/glass/chunks/engine_status.D68qmo2D.js:3411:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/engine_status.D68qmo2D.js:4711:var qs = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", Js = "[data-slot=\"sheet-detent-handle\"]",
+www/glass/chunks/engine_status.D68qmo2D.js:5077:], ac = { "data-slot": "sheet-content-region" }, oc = [
+www/glass/chunks/engine_status.D68qmo2D.js:5081:], sc = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", cc = /* @__PURE__ */ H({
+www/glass/chunks/engine_status.D68qmo2D.js:5083:	__name: "SheetContent",
+www/glass/chunks/engine_status.D68qmo2D.js:5111:		"update:detent",
+www/glass/chunks/engine_status.D68qmo2D.js:5131:		}), G(g, (e) => r("update:detent", e));
+www/glass/chunks/engine_status.D68qmo2D.js:5143:					halo: _(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/engine_status.D68qmo2D.js:5148:		}), b = U(() => o.value ? u.value ? y.opacity.value : h.value && !m.isDragging.value ? 1 - m.position.value : null : null), x = (e) => `calc(var(--sheet-fade) * ${e})`, S = U(() =>
+www/glass/chunks/engine_status.D68qmo2D.js:5152:				"--detent-t": String(y.t.value),
+www/glass/chunks/engine_status.D68qmo2D.js:5153:				"--_detent-size": String(y.size.value),
+www/glass/chunks/engine_status.D68qmo2D.js:5174:		}), R = U(() => u.value ? { "--detent-t": String(y.t.value) } : void 0);
+www/glass/chunks/engine_status.D68qmo2D.js:5184:		let te = k(null), B = () => te.value?.closest("[data-slot=\"sheet-content\"]") ?? null, ne = $a({
+www/glass/chunks/engine_status.D68qmo2D.js:5280:				"data-slot": "sheet-content",
+www/glass/chunks/engine_status.D68qmo2D.js:5317:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/engine_status.D68qmo2D.js:5328:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/engine_status.D68qmo2D.js:5353:				"data-slot": "glass-graded-halo",
+www/glass/chunks/engine_status.D68qmo2D.js:6835:			let e = u.value, t = e?.closest("[data-slot=sheet-content]");
+www/glass/chunks/sheet.BfGUg-8w.js:16:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:n
+www/glass/chunks/sheet.C3tqJfMk.js:1093:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/sheet.C3tqJfMk.js:1950:var Lr = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", Rr = "[data-slot=\"sheet-detent-handle\"]", zr = `$
+www/glass/chunks/sheet.C3tqJfMk.js:2327:], Yr = { "data-slot": "sheet-content-region" }, Xr = [
+www/glass/chunks/sheet.C3tqJfMk.js:2331:], Zr = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", Qr = /* @__PURE__ */ N({
+www/glass/chunks/sheet.C3tqJfMk.js:2333:	__name: "SheetContent",
+www/glass/chunks/sheet.C3tqJfMk.js:2363:		"update:detent",
+www/glass/chunks/sheet.C3tqJfMk.js:2377:		let g = P(() => !u.value && m.open.value), _ = S(null), v = () => _.value?.closest("[data-slot=\"sheet-content\"]") ?? null, b = rn(), w = () => _.value ?? b(), E = Pn({
+www/glass/chunks/sheet.C3tqJfMk.js:2384:		}), B(O, (e) => r("update:detent", e));
+www/glass/chunks/sheet.C3tqJfMk.js:2396:					halo: M(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/sheet.C3tqJfMk.js:2402:		}), F = P(() => o.value ? u.value ? N.opacity.value : D.value && !E.isDragging.value ? 1 - E.position.value : null : null), I = (e) => `calc(var(--sheet-fade) * ${e})`, L = P(() => {
+www/glass/chunks/sheet.C3tqJfMk.js:2406:				"--detent-t": String(N.t.value),
+www/glass/chunks/sheet.C3tqJfMk.js:2407:				"--_detent-size": String(N.size.value),
+www/glass/chunks/sheet.C3tqJfMk.js:2428:		}), q = P(() => u.value ? { "--detent-t": String(N.t.value) } : void 0);
+www/glass/chunks/sheet.C3tqJfMk.js:2537:				"data-slot": "sheet-content",
+www/glass/chunks/sheet.C3tqJfMk.js:2581:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/sheet.C3tqJfMk.js:2592:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/sheet.C3tqJfMk.js:2618:				"data-slot": "glass-graded-halo",
+www/glass/chunks/sheet.C3tqJfMk.js:2724:			let e = u.value, t = e?.closest("[data-slot=sheet-content]");
+www/glass/chunks/sheet.COkVkgdb.js:16:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:n
+www/glass/chunks/sheet.CubASyNx.js:1093:	return `${e === "left" || e === "right" ? "skewY" : "skewX"}(calc(var(--sheet-enter-skew) * ${(e === "left" || e === "top" ? -1 : 1) * Math.max(0, t)}))`;
+www/glass/chunks/sheet.CubASyNx.js:1950:var Lr = "button, a[href], input, select, textarea, [contenteditable=true], [role=\"slider\"], [data-slot=\"slider\"], [role=\"option\"]", Rr = "[data-slot=\"sheet-detent-handle\"]", zr = `$
+www/glass/chunks/sheet.CubASyNx.js:2327:], Yr = { "data-slot": "sheet-content-region" }, Xr = [
+www/glass/chunks/sheet.CubASyNx.js:2331:], Zr = "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))", Qr = /* @__PURE__ */ N({
+www/glass/chunks/sheet.CubASyNx.js:2333:	__name: "SheetContent",
+www/glass/chunks/sheet.CubASyNx.js:2363:		"update:detent",
+www/glass/chunks/sheet.CubASyNx.js:2377:		let g = P(() => !u.value && m.open.value), _ = S(null), v = () => _.value?.closest("[data-slot=\"sheet-content\"]") ?? null, b = an(), w = () => _.value ?? b(), E = Fn({
+www/glass/chunks/sheet.CubASyNx.js:2384:		}), B(O, (e) => r("update:detent", e));
+www/glass/chunks/sheet.CubASyNx.js:2396:					halo: M(e.nextElementSibling, "glass-graded-halo"),
+www/glass/chunks/sheet.CubASyNx.js:2402:		}), F = P(() => o.value ? u.value ? N.opacity.value : D.value && !E.isDragging.value ? 1 - E.position.value : null : null), I = (e) => `calc(var(--sheet-fade) * ${e})`, L = P(() => {
+www/glass/chunks/sheet.CubASyNx.js:2406:				"--detent-t": String(N.t.value),
+www/glass/chunks/sheet.CubASyNx.js:2407:				"--_detent-size": String(N.size.value),
+www/glass/chunks/sheet.CubASyNx.js:2428:		}), q = P(() => u.value ? { "--detent-t": String(N.t.value) } : void 0);
+www/glass/chunks/sheet.CubASyNx.js:2537:				"data-slot": "sheet-content",
+www/glass/chunks/sheet.CubASyNx.js:2581:						"data-slot": "sheet-detent-handle",
+www/glass/chunks/sheet.CubASyNx.js:2592:						"data-slot": "sheet-detent-grip",
+www/glass/chunks/sheet.CubASyNx.js:2618:				"data-slot": "glass-graded-halo",
+www/glass/chunks/sheet.CubASyNx.js:2724:			let e = u.value, t = e?.closest("[data-slot=sheet-content]");
+www/glass/chunks/sheet.U50uz2OE.js:16:	".sheet{color:var(--ink)}.sheet:focus{outline:none}[data-slot=dialog-content].sheet{--radius-ctx:var(--radius-3xl)}[data-slot=sheet-content][data-surface=opaque].sheet{--glass-blur-floating:n
+www/glass/glass-ha.CwjI4vrn.js:120:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.YeYPNsO6.js:127:var st = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.rGmPEnV-.js:127:var st = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+== slides npig 3cec2cb 11-09 13:04
+== invitation refine ee04388 12-24 04:34
+== invitation notes-1223 64bd5ea 12-24 01:02
+== speedtest glass-10.1 4af04ba0 11-15 17:17
+src/components/dashboard/DashboardMapControls.vue:11:         non-modal `<Dialog :modal="false">` + `<SheetContent side="bottom"
+src/components/dashboard/DashboardMapControls.vue:12:         :detents="[0.12, 0.5, 1]">` (peek/half/full; glass-ui 8.0.0 folded
+src/components/dashboard/DashboardMapControls.vue:13:         the Drawer onto Dialog + SheetContent). Non-modal is the right register for
+src/components/dashboard/DashboardMapControls.vue:21:         SheetContent. The controls body below is the
+src/components/dashboard/DashboardMapControls.vue:39:        <SheetContent side="bottom" :detents="[0.12, 0.5, 1]" class="px-4 pb-6">
+src/components/dashboard/DashboardMapControls.vue:90:        </SheetContent>
+src/components/dashboard/DashboardMapControls.vue:174:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/components/dashboard/ResultDetailSheet.vue:4:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/components/dashboard/ResultDetailSheet.vue:27:        <SheetContent side="right" class="overflow-y-auto sm:max-w-lg">
+src/components/dashboard/ResultDetailSheet.vue:181:        </SheetContent>
+== parkway npig/v3 cc8e18a 11-06 15:35
+src/App.vue:28:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/App.vue:91:const sheetOf = (el: HTMLElement | null) => (el?.closest("[data-slot='sheet-content']") as HTMLElement | null) ?? null;
+src/App.vue:238:                    <SheetContent
+src/App.vue:262:                    </SheetContent>
+src/App.vue:265:                    <SheetContent
+src/App.vue:293:                    </SheetContent>
+src/App.vue:316:                <SheetContent
+src/App.vue:317:                    v-model:detent="drawers.detent"
+src/App.vue:319:                    :detents="detents"
+src/App.vue:346:                </SheetContent>
+src/App.vue:357:            <ParkDock :sheet-detent="drawers.detent" :passport-open="passport" @passport="onPassport" />
+src/App.vue:417:.drawer[data-slot="sheet-content"] {
+src/App.vue:425:.drawer--places[data-slot="sheet-content"] {
+src/App.vue:431:.drawer--insight[data-slot="sheet-content"] {
+src/App.vue:438:    .drawer[data-slot="sheet-content"] {
+src/App.vue:442:.drawer[data-slot="sheet-content"] [data-slot="dialog-close"],
+src/App.vue:443:.phone-sheet[data-slot="sheet-content"] [data-slot="dialog-close"] {
+src/App.vue:446:.drawer[data-slot="sheet-content"] > [data-slot="sheet-content-region"] {
+src/App.vue:542:.phone-sheet[data-slot="sheet-content"]:not(.is-full) > [data-slot="sheet-content-region"] > .phone-sheet__body {
+src/App.vue:545:.phone-sheet[data-slot="sheet-content"] {
+src/components/board/useSheetGesture.ts:23:const GLASS_GRAB = '[data-slot="sheet-detent-handle"], [data-slot="dialog-header"]';
+src/components/board/useSheetGesture.ts:71:        const handle = s?.querySelector<HTMLElement>('[data-slot="sheet-detent-handle"]');
+src/components/dock/AboutDialog.vue:10:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/components/dock/AboutDialog.vue:27:        <component :is="narrow ? SheetContent : DialogContent" v-bind="narrow ? { side: 'bottom' } : {}" class="about">
+src/components/insight/CompareDrawer.vue:11:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/components/insight/CompareDrawer.vue:69:        <SheetContent side="bottom" class="compare" aria-describedby="compare-desc">
+src/components/insight/CompareDrawer.vue:91:        </SheetContent>
+src/components/survey/SurveyDialog.vue:12:import { SheetContent } from "@mkbabb/glass-ui/sheet";
+src/components/survey/SurveyDialog.vue:65:        <component :is="narrow ? SheetContent : DialogContent" v-bind="narrow ? { side: 'bottom' } : {}" class="survey">
+== gregg (no commit)
+.shots/bundle-p31r1/assets/index-Cp12RWPv.css:1:.hero[data-v-dc60ffa0]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-dc60ffa0]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[d
+.shots/bundle-r2d/assets/index-Ct6GLU-H.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[dat
+.shots/c58dist/assets/index-DObpP4N3.css:1:.hero[data-v-a94a498c]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-a94a498c]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v
+.shots/c65/dist/assets/index-DP2mCxb6.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/c66/dist/assets/index-gVlDl5Sz.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/c67/dist/assets/index-DExrYVgA.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/cr1dist/assets/index-Czm4sS0j.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v
+.shots/dist-c45/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/dist-cr42/assets/index-CCC-xlcm.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data
+.shots/dist-dw1/assets/index-BZjoAj3P.css:1:.hero[data-v-140d8e0f]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-140d8e0f]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/dist-dw45/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data
+.shots/dw1dist/assets/index-CCC-xlcm.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v
+.shots/dw3/bundle/assets/index-DvGkKhMf.css:1:.hero[data-v-140d8e0f]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-140d8e0f]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[dat
+.shots/dw37/bundle/assets/index-CrVvi8aB.css:1:.hero[data-v-140d8e0f]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-140d8e0f]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[da
+.shots/dw3dist/assets/index-DYk3nBDC.css:1:.hero[data-v-a94a498c]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-a94a498c]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v
+.shots/fe2dist/assets/index-Czm4sS0j.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v
+.shots/k2r1/dist/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data
+.shots/p10s/dist-b/assets/index-B8elJTE0.css:1:.hero[data-v-f64376d9]{padding-top:clamp(1rem,3vh,2rem)}.hero-statement[data-v-f64376d9]{font-size:clamp(2.75rem,min(6.5vw,8.2vh),7.5rem);font-weight:800;line-height:.96;letter-spacin
+.shots/p45wk-dist/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[dat
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:648:      --detent-t: 0;
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6306:  :where([data-slot="sheet-content"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6310:  :where([data-slot="sheet-content"][data-detents]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6311:    --sheet-seam-width: 1px;
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6317:  :where([data-slot="sheet-content"][data-modal="false"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6321:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-detent-handle"], [data-slot="sheet-content"][data-detents] [data-slot="dialog-header"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6325:  :where([data-slot="sheet-content"][data-dragging]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6331:  :where([data-slot="sheet-content"] > [data-slot="sheet-content-region"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6337:  :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6343:  :where([data-slot="sheet-content"][data-side="left"]:not([data-detents]) > [data-slot="sheet-content-region"], [data-slot="sheet-content"][data-side="right"]:not([data-deten
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6350:  :where([data-slot="sheet-content"][data-side="left"] > [data-slot="sheet-content-region"] > :only-child, [data-slot="sheet-content"][data-side="right"] > [data-slot="sheet-c
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6354:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6362:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"] > :not([data-slot="dialog-header"]):not([data-slot="dialog-footer"])) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6368:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"] > [data-slot="dialog-header"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6369:    border-block-end: var(--sheet-seam-width) solid oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6374:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"] > [data-slot="dialog-footer"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6375:    border-block-start: var(--sheet-seam-width) solid oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6379:  :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"])) :where([data-slot="dialog-header"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6383:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-detent-handle"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6391:  :where([data-slot="sheet-detent-handle"] > [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6392:    inline-size: calc(var(--space-section) + var(--space-family) * clamp(0,var(--detent-t),1));
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6395:    opacity: calc(.45 + ((.85 - .45) / 2) * clamp(0,var(--detent-t),1));
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6402:    :where([data-slot="sheet-detent-handle"]:hover > [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6407:  :where([data-slot="sheet-detent-handle"]:focus-visible) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6411:  :where([data-slot="sheet-detent-handle"]:focus-visible > [data-slot="sheet-detent-grip"], [data-slot="sheet-content"][data-dragging] [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6415:  :where([data-slot="sheet-detent-handle"]:focus-visible > [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6420:    :where([data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6425:  :where([data-slot="sheet-content"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6429:  :where([data-slot="sheet-content"][data-surface="glass"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6434:  :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6447:    :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6452:  :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6460:  :where([data-slot="glass-graded-halo"][data-modal="false"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6464:  :where([data-slot="glass-graded-halo"][data-side="top"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6470:  :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6476:  :where([data-slot="glass-graded-halo"][data-side="left"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6482:  :where([data-slot="glass-graded-halo"][data-side="right"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6488:  :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6493:  :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6498:  :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6503:  :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6509:    :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6514:  :where([data-slot="sheet-content"][data-side="top"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6520:  :where([data-slot="sheet-content"][data-side="bottom"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6526:  :where([data-slot="sheet-content"][data-side="left"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6534:  :where([data-slot="sheet-content"][data-side="right"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6543:    :where([data-slot="sheet-content"][data-side="left"]), :where([data-slot="sheet-content"][data-side="right"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6548:  :where([data-slot="sheet-content"][data-detents][data-side="bottom"], [data-slot="sheet-content"][data-detents][data-side="top"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6549:    block-size: calc(clamp(0,var(--detent-t),1) * 100dvh);
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6550:    min-block-size: calc(2 * var(--space-family) + var(--sheet-seam-width) + var(--touch-target) + 2 * var(--space-body) + var(--space-body) + var(--sheet-seam-width) + 1lh + 
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6554:  :where([data-slot="sheet-content"][data-detents][data-side="left"], [data-slot="sheet-content"][data-detents][data-side="right"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6555:    width: calc(clamp(0,var(--detent-t),1) * 100dvw);
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6560:  :where([data-slot="sheet-content"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6565:  :where([data-slot="sheet-content"][data-side="top"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6570:  :where([data-slot="sheet-content"][data-side="bottom"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6575:  :where([data-slot="sheet-content"][data-side="left"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:6580:  :where([data-slot="sheet-content"][data-side="right"]) {
+.shots/p7/dist-after-nm/assets/index-Bliv25jt.css:16091:@property --detent-t {
+.shots/p7/dist-after/assets/index-BfXiHBOV.css:1:.page-dock[data-v-f4907755]{position:fixed;inset-inline:0;bottom:.75rem;z-index:40;display:flex;justify-content:center;padding-inline:.5rem;pointer-events:none}.page-dock__plate[dat
+.shots/p7/dist-base-min/assets/index-i9krx6wc.css:1:.page-dock[data-v-9fe69212]{position:fixed;inset-inline:0;bottom:.75rem;z-index:40;display:flex;justify-content:center;padding-inline:.5rem;pointer-events:none}.page-dock__plate[
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:623:      --detent-t: 0;
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6281:  :where([data-slot="sheet-content"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6285:  :where([data-slot="sheet-content"][data-detents]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6286:    --sheet-seam-width: 1px;
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6292:  :where([data-slot="sheet-content"][data-modal="false"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6296:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-detent-handle"], [data-slot="sheet-content"][data-detents] [data-slot="dialog-header"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6300:  :where([data-slot="sheet-content"][data-dragging]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6306:  :where([data-slot="sheet-content"] > [data-slot="sheet-content-region"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6312:  :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6318:  :where([data-slot="sheet-content"][data-side="left"]:not([data-detents]) > [data-slot="sheet-content-region"], [data-slot="sheet-content"][data-side="right"]:not([data-detents])
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6325:  :where([data-slot="sheet-content"][data-side="left"] > [data-slot="sheet-content-region"] > :only-child, [data-slot="sheet-content"][data-side="right"] > [data-slot="sheet-conte
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6329:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6337:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"] > :not([data-slot="dialog-header"]):not([data-slot="dialog-footer"])) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6343:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"] > [data-slot="dialog-header"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6344:    border-block-end: var(--sheet-seam-width) solid oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6349:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-content-region"] > [data-slot="dialog-footer"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6350:    border-block-start: var(--sheet-seam-width) solid oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6354:  :where([data-slot="sheet-content"]:not([data-detents]):has([data-slot="dialog-close"])) :where([data-slot="dialog-header"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6358:  :where([data-slot="sheet-content"][data-detents] > [data-slot="sheet-detent-handle"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6366:  :where([data-slot="sheet-detent-handle"] > [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6367:    inline-size: calc(var(--space-section) + var(--space-family) * clamp(0,var(--detent-t),1));
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6370:    opacity: calc(.45 + ((.85 - .45) / 2) * clamp(0,var(--detent-t),1));
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6377:    :where([data-slot="sheet-detent-handle"]:hover > [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6382:  :where([data-slot="sheet-detent-handle"]:focus-visible) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6386:  :where([data-slot="sheet-detent-handle"]:focus-visible > [data-slot="sheet-detent-grip"], [data-slot="sheet-content"][data-dragging] [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6390:  :where([data-slot="sheet-detent-handle"]:focus-visible > [data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6395:    :where([data-slot="sheet-detent-grip"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6400:  :where([data-slot="sheet-content"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6404:  :where([data-slot="sheet-content"][data-surface="glass"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6409:  :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6422:    :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6427:  :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6435:  :where([data-slot="glass-graded-halo"][data-modal="false"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6439:  :where([data-slot="glass-graded-halo"][data-side="top"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6445:  :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6451:  :where([data-slot="glass-graded-halo"][data-side="left"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6457:  :where([data-slot="glass-graded-halo"][data-side="right"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6463:  :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6468:  :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6473:  :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6478:  :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6484:    :where([data-slot="glass-graded-halo"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6489:  :where([data-slot="sheet-content"][data-side="top"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6495:  :where([data-slot="sheet-content"][data-side="bottom"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6501:  :where([data-slot="sheet-content"][data-side="left"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6509:  :where([data-slot="sheet-content"][data-side="right"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6518:    :where([data-slot="sheet-content"][data-side="left"]), :where([data-slot="sheet-content"][data-side="right"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6523:  :where([data-slot="sheet-content"][data-detents][data-side="bottom"], [data-slot="sheet-content"][data-detents][data-side="top"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6524:    block-size: calc(clamp(0,var(--detent-t),1) * 100dvh);
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6525:    min-block-size: calc(2 * var(--space-family) + var(--sheet-seam-width) + var(--touch-target) + 2 * var(--space-body) + var(--space-body) + var(--sheet-seam-width) + 1lh + var(
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6529:  :where([data-slot="sheet-content"][data-detents][data-side="left"], [data-slot="sheet-content"][data-detents][data-side="right"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6530:    width: calc(clamp(0,var(--detent-t),1) * 100dvw);
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6535:  :where([data-slot="sheet-content"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6540:  :where([data-slot="sheet-content"][data-side="top"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6545:  :where([data-slot="sheet-content"][data-side="bottom"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6550:  :where([data-slot="sheet-content"][data-side="left"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:6555:  :where([data-slot="sheet-content"][data-side="right"]) {
+.shots/p7/dist-base/assets/index-B2xD87Uz.css:16066:@property --detent-t {
+.shots/r1data/dist/assets/index-D7i9nW85.css:1:.hero[data-v-59a72450]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-59a72450]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[da
+.shots/r1dw/distb/assets/index-BIVUFpXR.css:1:.hero[data-v-90b6174f]{padding-top:clamp(1rem,3vh,2rem)}.hero-statement[data-v-90b6174f]{--hero-key: clamp(3.25rem, min(8.4vw, 10.4vh), 8.5rem);font-weight:800;letter-spacing:-.045em;w
+.shots/r2/build/assets/index-BE-LrU3E.css:1:.page-dock[data-v-e25cef2c]{position:fixed;inset-inline:0;bottom:max(.75rem,env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:center;padding-inline:.5rem;pointer-event
+.shots/r2bundle/assets/index-pwR4yfif.css:1:.hero[data-v-730d646d]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-730d646d]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/r2dw/dist-now/assets/index-WoM62Kh-.css:1:.hero[data-v-140d8e0f]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-140d8e0f]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[
+.shots/r2dw/dist/assets/index-DP2mCxb6.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data
+.shots/r2h/dist/assets/index-DP2mCxb6.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/r3dw/dist/assets/index-gVlDl5Sz.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data
+.shots/r3h/dist/assets/index-gVlDl5Sz.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/r5dist/assets/index-DObpP4N3.css:1:.hero[data-v-a94a498c]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-a94a498c]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v-
+.shots/s45/dist/assets/index-C-h62z2M.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/s46/dist/assets/index-DP2mCxb6.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/s47/dist/assets/index-BFiaCNbT.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/s48/dist/assets/index-DTw2pFl-.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/shell45/dist/assets/index-CKXNgPAL.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[d
+.shots/w66/dist/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/w67/dist/assets/index-DP2mCxb6.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/w68/dist/assets/index-gVlDl5Sz.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/wh-dist2/assets/index-DCH2XtjC.css:1:.hero[data-v-140d8e0f]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-140d8e0f]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-
+.shots/wh69/dist/assets/index-DExrYVgA.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data
+.shots/x45/dist/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-

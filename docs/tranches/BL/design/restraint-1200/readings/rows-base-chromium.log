@@ -1,0 +1,35 @@
+RED chromium no-preference light /containers/dropdown-menu menu-item  : scale 1 1 0.97; no tone
+RED chromium no-preference light /containers/dropdown-menu menu-sub-trigger  : scale 1 1 0.97; no tone
+RED chromium no-preference light /containers/dropdown-menu menu-radio-item true : scale 1 1 0.97; no tone
+RED chromium no-preference light /containers/dropdown-menu menu-radio-item false : scale 1 1 0.97; no tone
+RED chromium no-preference light /containers/dropdown-menu menu-checkbox-item true : scale 1 1 0.97; no tone
+RED chromium no-preference light /forms/select undefined false : scale 1 1 0.97; no tone
+RED chromium no-preference light /forms/select undefined true : scale 1 1 0.97; no tone
+RED chromium no-preference dark /containers/dropdown-menu menu-item  : scale 1 1 0.97; no tone
+RED chromium no-preference dark /containers/dropdown-menu menu-sub-trigger  : scale 1 1 0.97; no tone
+RED chromium no-preference dark /containers/dropdown-menu menu-radio-item true : scale 1 1 0.97; no tone
+RED chromium no-preference dark /containers/dropdown-menu menu-radio-item false : scale 1 1 0.97; no tone
+RED chromium no-preference dark /containers/dropdown-menu menu-checkbox-item true : scale 1 1 0.97; no tone
+RED chromium no-preference dark /forms/select undefined false : scale 1 1 0.97; no tone
+RED chromium no-preference dark /forms/select undefined true : scale 1 1 0.97; no tone
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /Users/mkbabb/Library/Caches/ms-playwright/chromium_headless_shell-1228/chrome-headless-shell-mac-arm64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/ld/20j4p2791k5_90_0ccgx2txm0000gr/T/playwright_chromiumdev_profile-Pegewv --remote-debugging-pipe --no-startup-window
+<launched> pid=80269
+[pid=80269][err] [1229/153806.002341:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x13c00564200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=80269][err] [1229/153806.005580:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x13c00564200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=80269][err] [1229/153806.210186:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x13c00575c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=80269][err] [1229/153806.211133:ERROR:gpu/command_buffer/service/gl_utils.cc:430] [.WebGL-0x13c00575c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=80269] <gracefully close start>
+[pid=80269][err] [1229/153844.471011:ERROR:content/browser/gpu/gpu_process_host.cc:1005] GPU process exited unexpectedly: exit_code=15
+[pid=80269][err] [1229/153844.471032:WARNING:content/browser/gpu/gpu_process_host.cc:1447] The GPU process has crashed 1 time(s)
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/witness/rows.mjs:16:15 {
+  log: []
+}
+
+Node.js v26.0.0

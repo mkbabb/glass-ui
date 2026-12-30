@@ -1,0 +1,33 @@
+--- a/docs/design/tunable-anim.md
++++ b/docs/design/tunable-anim.md
+@@ -132,15 +132,10 @@
+ 
+ | drive | token | default | range | re-tune |
+ |---|---|---|---|---|
+-| cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver — `useLiquidPress({ pressVar: "--cartoon-press-t" })` |
++| cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver |
+ | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
+ | dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |
+-| reveal blur | `--glass-reveal-blur` | per-register: overlay 6px / menu 2px / tooltip 0px / transient 8px | [0,8px] | per-instance |
+ | latch rise | `--scroll-reveal-rise` | 6px | [0,8px]; 8px is P0a's ceiling, 0 a fade alone | override; `v-latch`'s rise |
+-
+-`--glass-reveal-blur` has NO single default: `reveal.css` binds it per enter-register from
+-`--enter-{overlay,menu,tooltip,transient}-blur` (`motion-registers.css`). The literal `4px`
+-in `animations.css` is the `var()` fallback arm, not a default.
+ 
+ `--cartoon-press-t` is the one drive in this table the library reads but never writes.
+ `.cartoon-cast` (`glass/glass-atom.css`) consumes it for travel and spread; no component
+--- a/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md
++++ b/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md
+@@ -191,9 +191,9 @@
+ |----|------|-----------|-------------------|--------------|
+ | AUTH-1 | `transitions.css:120-130` | `.fade-*`/`.tab-fade-*`/`.pane-swap-*`/`.metric-swap-*` -active/-leave | opacity fade / 0.1s | `9e04f749…` |
+ | AUTH-2 | `transitions.css:132-140` | `.pane-swap-*`/`.metric-swap-*` -active | `transition-property: opacity` / 0.15s | `d3f21adf…` |
+-| AUTH-3 | `glass/dissolve.css:266-277` | `.glass-vaporize[data-state="closed"]` + its `> *` | `animation-name` (the panel and its blur / the reduced ink) + `animation-duration: min(var(--vap-clock), var(--duration-fast))` | `dc62723a…` |
++| AUTH-3 | `glass/dissolve.css:275-284` | `.glass-vaporize[data-state="closed"]` + its `> *` | `animation-name` (the panel and its blur / the ink) + `animation-duration: min(var(--vap-clock), var(--duration-fast))` | `480b6485…` |
+ | AUTH-4 | `glass/reveal.css` (the reduced-motion carve) | `.glass-reveal`, its closed state and the menu's open state | opacity on `--exit-curve`, `--duration-fast` in, at most `--duration-fast` out (with the hold keyframe) | n/a |
+-| AUTH-5 | `_shared/disclosure/disclosure.css` | `.disclosure-content` | an opacity keyframe each way over `--duration-fast` on `--exit-curve` | n/a |
++| AUTH-5 | `_shared/disclosure/disclosure.css` | `.disclosure-region[data-armed]` | an opacity transition each way over 150 ms on `--exit-curve`; the row's own change takes no time | n/a |
+ | AUTH-6 | `expandable-container/styles.css` | the expanded panel and root | opacity and background colour over 0.12s on `--exit-curve` | n/a |
+ 
+ **[AMENDED 2026-08-05 — BK #30 W-DISSOLVE cure, CURE-3.]** AUTH-3 is the vaporize dismissal's own

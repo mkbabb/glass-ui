@@ -1,0 +1,44 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/restraint-1200/trees/t
+
+stdout | .sites/letters.test.ts > before atlas motion-director
+before atlas motion-director: Error: Unknown spring preset: press
+
+stdout | .sites/letters.test.ts > before atlas variant-registers
+before atlas variant-registers: Error: Unknown spring preset: press
+
+stdout | .sites/letters.test.ts > before gregg motion
+before gregg motion: Error: Unknown spring preset: press
+
+ ✓ .sites/letters.test.ts > before atlas motion-director 300ms
+ ✓ .sites/letters.test.ts > before atlas variant-registers 8ms
+ ✓ .sites/letters.test.ts > before gregg motion 33ms
+stdout | .sites/letters.test.ts > after atlas motion-director
+after atlas motion-director: loads
+
+stdout | .sites/letters.test.ts > after atlas variant-registers
+after atlas variant-registers: loads
+
+stdout | .sites/letters.test.ts > after gregg motion
+after gregg motion: loads
+
+ ✓ .sites/letters.test.ts > after atlas motion-director 102ms
+ ✓ .sites/letters.test.ts > after atlas variant-registers 19ms
+ ✓ .sites/letters.test.ts > after gregg motion 37ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  19:23:50
+   Duration  1.09s (transform 451ms, setup 88ms, import 16ms, tests 501ms, environment 291ms)
+
+ 
+types: 8 errors in the sites' files
+.sites/after/atlas/src/charts/contract/viz-contract.ts(26,36): error TS2307: Cannot find module 'echarts' or its corresponding type declarations.
+.sites/after/atlas/src/interaction/describe-entity.ts(7,29): error TS2307: Cannot find module 'pinia' or its corresponding type declarations.
+.sites/after/atlas/src/interaction/Term.vue(40,28): error TS2307: Cannot find module 'pinia' or its corresponding type declarations.
+.sites/after/atlas/src/platform/stores/useActiveDashboard.ts(24,29): error TS2307: Cannot find module 'pinia' or its corresponding type declarations.
+.sites/after/atlas/src/platform/stores/useHoverReadout.ts(41,29): error TS2307: Cannot find module 'pinia' or its corresponding type declarations.
+.sites/after/atlas/src/platform/stores/useSelection.ts(24,29): error TS2307: Cannot find module 'pinia' or its corresponding type declarations.
+.sites/after/atlas/src/platform/stores/useSelection.ts(483,40): error TS7006: Parameter 'k' implicitly has an 'any' type.
+.sites/after/atlas/src/platform/stores/useViewParams.ts(18,29): error TS2307: Cannot find module 'pinia' or its corresponding type declarations.
+

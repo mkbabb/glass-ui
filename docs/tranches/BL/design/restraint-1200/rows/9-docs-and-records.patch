@@ -1,0 +1,594 @@
+diff --git a/.published-roster b/.published-roster
+index a3d0817..ff56fdc 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -247,7 +247,6 @@ utility paper-grain-overlay
+ utility paper-underpaint
+ utility rainbow-pastel
+ utility rainbow-vivid
+-utility scale-on-hover
+ utility shadow-cartoon
+ utility shadow-cartoon-hover
+ utility shadow-elevated
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index b0f0954..d45ceb8 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -44,8 +44,7 @@ write in its place, and there are no aliases.
+ - **A focus ring is an outline everywhere.** The library's last two shadow rings, the demo's
+   title and its skip link, now draw as every part has since the last minor: 2 px of the ring's
+   colour, 2 px clear of the edge.
+-- **A Button's press writes no custom property.** It draws the scale and the `:active` tone it
+-  drew before.
++- **A Button's press writes no custom property.** It shows in the Button's fill.
+ - **The Configurator's stage gives way to its controls.** In one column the controls keep three
+   control rows, or 40% of a short Configurator, and scroll in it. The stage takes the rest. In a
+   short Configurator the stage used to hold 288 px and push the controls out of it.
+@@ -55,6 +54,47 @@ write in its place, and there are no aliases.
+   about 0.45 s where it took 0.51, and still does not overshoot.
+ - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
+ 
++### The press, the hover and the light
++
++- **A press is tone.** A Button, a menu's row, a Checkbox, a tab, a Chip, a table's header, a
++  Timeline's mark and every other control outside the dock step their fill or their words past the
++  hover, and keep their size. A key's press shows as a finger's does, and a tap shows for at
++  least 120 ms. Under Reduce Motion the press looks the same.
++- **Parts that had no answer to a press have one now**: a Chip, a Select's scroll buttons, a
++  Toast's action and its close, a DataTable's rows and sort headers, an Accordion's header, the DarkModeToggle.
++- **Nothing scales under a pointer.** The Slider's growth in the hand, a NumberField's held value
++  and a SortableList's lifted row keep theirs, since each follows something you hold.
++- **The gleam that followed the pointer is gone**, and so is the still light on a control that is
++  on. A glass Button that is on, is the current page or holds a menu open keeps a fill in its
++  place.
++- **`useLiquidPress`, `vSpecular`, `createSpecularWriter` and `useSpecularTracking`** leave the
++  package, with `tap-squish`, `scale-on-hover`, `.glass-specular-track`, `--scale-hover`,
++  `--scale-press`, `--scale-press-sm` and every `--glass-specular-*`. `--scale-press-dock` is
++  still declared, at 0.96, for the dock's seats.
++- **A selected Chip's light dims under a pointer and goes out under a press**, and it comes in over
++  200 ms as the Chip is chosen, with no wait. It took longer, after 60 ms.
++- **`press` is no longer a spring preset.** `springPreset("press")` throws; the curve
++  `--spring-press` stays in the stylesheet.
++
++### Entrances and exits
++
++- **Nothing blurs or stretches as it comes or goes.** A surface fades and makes one movement. The
++  tokens that held the blur and the stretch at zero are gone, with `.is-cel`, `--enter-menu-slide`
++  and the blur over a dismissed Toast's words.
++- A Timeline's detail pane that is replaced part-way through its arrival fades from what it shows.
++
++### Collapsible and Accordion
++
++- **One engine opens and closes them, and a Configurator's sections with them.** A press part-way
++  turns the motion round from where it stands; it used to jump to the far end and start again.
++- **`CollapsibleContent` holds its slot in a box of its own**, as an AccordionContent does, and its
++  `class` lands there, with the scope of your `<style scoped>`. MIGRATION.md has the selectors
++  that change.
++- **A scoped rule for an AccordionContent's class applies again.** It has matched nothing since
++  10.0.0.
++- A region with `force-mount` stays closed once it has closed.
++- The `--reka-*-content-height` and `-width` variables are no longer written.
++
+ ### Names that did nothing
+ 
+ - **`HandMark`** and `./handmark`, with its pen and the `--hm-ink` and `--hm-band` tokens.
+diff --git a/DESIGN.md b/DESIGN.md
+index 8cb8f12..73506ba 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -79,7 +79,7 @@ The keyframes.js `useSpringOrchestrator` composable (§Composables) accepts both
+ 
+ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the patient-settle variant for scroll-driven choreography and ambient transitions; it is the smooth-bouncy bridge for cases where `smooth` reads as too inert. See §Easing → Spring curves for the full `linear()` interpolation values.
+ 
+-**The Cartoon punch.** The springs are the calm Liquid-Glass vocabulary, and nothing in glass overshoots past the panel spring (about 4%). The Cartoon register (§L4; §Shadows, the moving cast) has no curve of its own: its exaggeration lives in a surface's keyframe stops (the cel slam's anticipation and punch) and in `--motion-weight`, not in a curve past the spring fence. A spatial morph that should overshoot plays `--spring-panel` on `--spring-panel-duration`, and an arrival plays `--spring-present`.
++**The Cartoon punch.** The springs are the calm Liquid-Glass vocabulary, and nothing in glass overshoots past the panel spring (about 4%). The Cartoon register (§L4; §Shadows, the moving cast) has no curve of its own: its exaggeration lives in a surface's keyframe stops and in `--motion-weight`, not in a curve past the spring fence. A spatial morph that should overshoot plays `--spring-panel` on `--spring-panel-duration`, and an arrival plays `--spring-present`.
+ 
+ **Two cubic-bezier fallbacks** coexist as the substrate-cheap path for micro-interactions and the iOS-native decelerate register:
+ 
+@@ -88,25 +88,17 @@ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the pat
+ 
+ **Spring selection rule — "if the user's finger touched a pixel, use a spring."** A press-release is `snappy` (the user demanded the motion). A sheet entrance is `bouncy` (the surface arrived to greet). A pane swap is `smooth` (sustained, no overshoot). System-driven time-bound motion (progress bars, auto-advancing carousels, scripted onboarding) uses `--ease-standard`, not a spring — those are observer motions, not driver motions. When unsure, default to `snappy`: it is the iOS workhorse.
+ 
+-### §L3 — Tap Choreography
++### §L3 — The press is tone
+ 
+-Every interactive primitive squishes on press. Tap-squish is `transform: scale()`, not opacity, not bg-tint — opacity flips and bg-tints are interactive-rest indicators, not press feedback. No primitive may ship a press-feedback that is NOT squish-press. A held slider is outside this rule: it shows its press in its ink, never in its shape, so its fill's end stays at the thumb (the slider keep-dock-open contract below).
++Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and deepens the hover's wash; the control keeps its shape. Nothing outside the dock shrinks, lifts, grows or takes a moving highlight.
+ 
+-**Canonical rung — 0.96.** The single canonical press-scale is `0.96` (the iOS `.regular` control rung). Consumers reach for `--scale-press` and get the canonical squish. The substrate ships two adjacent rungs for outlier cases, but the default — and the rung every primitive should pick unless it has a documented reason — is `0.96`:
++- **It answers at once.** The mark lands on `pointerdown`, or on Enter and Space, and leaves when the pointer lifts, goes or is cancelled.
++- **It never cuts.** The tone crosses on the control's own colour clock, in under both motion preferences.
++- **A held button takes its own ink.** Where the deeper wash would cost the label its contrast, the control's token for the pressed state is the one that is set, and the label still reads at 4.5:1.
++- **On and pressed are told apart.** A control that is already on takes a deeper step again for hover and for press.
++- **A state that lasts holds the press's fill.** A glass Button does so while it is on, is the current page or holds something open.
+ 
+-- `--scale-press` (0.96) — **canonical**. The single rung consumers reach for.
+-- `--scale-press-btn` (0.97; aliased `--scale-press-sm`) — slightly softer; legacy button + slider rung kept for back-compat.
+-- `--scale-press-dock` (0.92) — deeper; dock-control rung that compensates for the smaller hit target.
+-
+-**The choreography.** A tap is a three-phase sequence, all carried by tokens:
+-
+-1. **Press (`:active`).** Surface scales to `--scale-press` (0.96) immediately. Touch-point illumination optional: a radial-gradient white at 0.15 α, ~60px radius, centered on touch — the iOS "your finger landed here" cue. Hold-without-release ≥ 1s engages shimmer (1.5s loop, 0.08 α sweep).
+-2. **Release.** Spring carries the return: `--spring-snappy` on a `scale(0.96 → 1)` keyframe. Duration ~`response: 0.35s`, `dampingFraction: 0.8`. The ~7% overshoot reads as the surface "popping" back, not just untransforming.
+-3. **Settle.** Spring damps to rest; no residual transform. Hover state (if applicable) resumes from rest, not from the press transform.
+-
+-The `useTouchGate` composable mediates the pointer / touch event distinction so the squish fires on touchstart (immediate) on touch devices and on pointerdown (with hover-aware delay) on hover devices. The `useSpringOrchestrator` composable carries the release.
+-
+-**Tap-squish is universal.** Buttons squish. Dock controls squish (deeper, per `--scale-press-dock`). Cards that opt into interactivity squish. Custom chips squish. A primitive that wants press feedback consumes the squish-press recipe; it does not invent a new press metaphor. A slider does not squish: while it is held its fill and its thumb take a wash of the page's text colour at `--fill-selected`, easing in and out on the press spring, or at once under reduced motion, and neither changes shape.
++The dock is the exception: its seats shrink to `--scale-press-dock` (0.96) on the press spring. A slider is held rather than pressed: its fill and its thumb take a wash of the page's text colour at `--fill-selected`, and the expanded track belongs to the slider's own contract below.
+ 
+ ### §L4 — Motion Tiers
+ 
+@@ -118,8 +110,8 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
+ 
+ | #   | Principle                    | iOS-27 embodiment                                                                          | Glass-ui substrate (live)                                                                                                      |
+ | --- | ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+-| 1   | **Squash & stretch**         | press → scale 0.96, bounce back; vol-preserving X·Y squish on move                         | `--scale-press` + `--spring-snappy` (§L3); `useLiquidFlex` (X·Y≈1)                                                             |
+-| 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
++| 1   | **Squash & stretch**         | a dock seat gives under the finger; a dragged drop stretches as it moves                    | `--scale-press-dock` (§L3); `useLiquidFlex` (X·Y≈1)                                                                            |
++| 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | `--motion-weight`, read by the surface's own keyframes |
+ | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
+ | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
+ | 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useElementMorph` source-rect FLIP path — a real curve, not a line |
+@@ -148,7 +140,7 @@ Each bracket disables a specific subsystem rather than degrading the entire voca
+ | User preference                | Subsystem disabled                | Glass-ui behavior                                                                                                                                                                                                                                        |
+ | ------------------------------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+ | `prefers-reduced-transparency` | Transparency / blur               | Surface α → 1.0; `backdrop-filter` → none; grain → 0; rim → solid border. Glass becomes opaque tinted surface; legibility floor guaranteed.                                                                                                              |
+-| `prefers-reduced-motion`       | Springs + morphs + ambient motion | Springs → `--ease-standard` (no overshoot); rubber-band → cross-fade; `<Aurora>` pauses via `useIntersectionPause` siblings; tilt-gyro and shimmer off; tap-squish duration → instant or replaced with subtle opacity cue.                               |
++| `prefers-reduced-motion`       | Springs + morphs + ambient motion | Springs → `--ease-standard` (no overshoot); rubber-band → cross-fade; `<Aurora>` pauses via `useIntersectionPause` siblings; tilt-gyro and shimmer off; a press is a tone in both modes.                               |
+ | `prefers-contrast: more`       | Vibrancy + thin rim               | Rim opacity → 1.0; rim width × 2; text color → max contrast (`--text-strong` floor); vibrancy / saturation boost off; contrast ratio guaranteed against the worst-case underlying content (WCAG 4.5:1 against any backdrop pixel, not just the midtone). |
+ 
+ **Worst-case contrast.** The contrast requirement on glass surfaces is NOT against the midtone backdrop — it is against the **worst-case** underlying content. A glass surface over `<Aurora>` must hold WCAG 4.5:1 against the brightest pixel Aurora can paint AND against the darkest. The §Glass Surfaces accessibility fallback rules + the §Default Color Palette text-color tokens encode this floor; primitives composing glass over kinetic backdrops must verify the floor at consumer build-time (Playwright-MCP visual contrast probe is the canonical verification path).
+@@ -468,7 +460,7 @@ Offset-0 elevation token, no directional Y bias. Use case: dock-hosted icons (ri
+ 
+ ### Cartoon shadows (offset, layered) — the Cartoon register
+ 
+-The cartoon shadow is not just an elevation token — it is the **visual half of the Cartoon register** (its motion half is the cel slam's keyframes, §L2). The 1940s-technicolor reading: a surface pops off the page in bold, layered offset planes that **punch** when it moves. The live token source (`src/styles/tokens/shadow.css`) is the `color-mix` form below — **never raw `rgba(0,0,0,…)`** (the prior doc showed stale hardcoded black). The cast rides `--shadow-color` (which resolves to `var(--foreground)`), so it re-tints by construction across light/dark — a near-black ink stamp in light, near-white in dark:
++The cartoon shadow is not just an elevation token — it is the **visual half of the Cartoon register** (its motion half is the surface's own keyframes, §L2). The 1940s-technicolor reading: a surface pops off the page in bold, layered offset planes that **punch** when it moves. The live token source (`src/styles/tokens/shadow.css`) is the `color-mix` form below — **never raw `rgba(0,0,0,…)`** (the prior doc showed stale hardcoded black). The cast rides `--shadow-color` (which resolves to `var(--foreground)`), so it re-tints by construction across light/dark — a near-black ink stamp in light, near-white in dark:
+ 
+ ```
+ --shadow-cartoon-sm: -3px 2px 1px color-mix(in srgb, var(--shadow-color) 10%, transparent),
+@@ -484,9 +476,9 @@ The cartoon shadow is not just an elevation token — it is the **visual half of
+ 
+ > A _warm-tinted_ (technicolor-color) cartoon cast — re-pointing the cartoon family off the neutral `--shadow-color`/`--foreground` toward a warm or chromatic ink — is a deliberate token decision deferred to the `cartoon-shadow` greenfield (`docs/tranches/BD/greenfield/cartoon-shadow/`), not asserted here.
+ 
+-**The cast is a MOVING cast, and the consumer drives it.** No component emits the cast child, so a surface that wants the punch authors it: `<span class="cartoon-cast" aria-hidden="true" />` inside the surface's own box, with `--cartoon-press-t` driven from `useLiquidPress({ pressVar: "--cartoon-press-t" })` on the `./motion` subpath. `.cartoon-cast` (`glass/glass-atom.css`) reads that scalar for `--cast-travel` and `--cast-spread`; it is the only press scalar the cast register knows, and nothing in the library writes it.
++**The cast is a MOVING cast, and the consumer drives it.** No component emits the cast child, so a surface that wants the punch authors it: `<span class="cartoon-cast" aria-hidden="true" />` inside the surface's own box, with `--cartoon-press-t` written from 0 to 1 by the surface's own script. `.cartoon-cast` (`glass/glass-atom.css`) reads that scalar for `--cast-travel` and `--cast-spread`; it is the only press scalar the cast register knows, and nothing in the library writes it.
+ 
+-The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon-cast` (`glass/liquid-enter.css`) carries the entry lag on the cel register's own clock, so a cast child inside a `.liquid-enter.is-cel` subtree animates on entry whether or not anything presses it. The travel stays compositor-only and PRM resolves to a static cast. `@utility cartoon-surface` is the plate's decoration — border plus cast, no interaction engine.
++The travel stays compositor-only and PRM resolves to a static cast. `@utility cartoon-surface` is the plate's decoration — border plus cast, no interaction engine.
+ 
+ ### Card flat-offset shadows
+ 
+@@ -563,14 +555,14 @@ frosted panel" should reach for `<Surface>` (or `<Card>` for structured card
+ anatomy) without a tier override. `content`, `elevated`, `functional`, and
+ `overlay` resolve to `quiet`, `resting`, `floating`, and `overlay`; an explicit
+ `tier` is the precise override. `deep` resolves truthfully to floating glass.
+-Shadow, grain, and `off | subtle | full` specular are Surface-owned facilities.
++Shadow and grain are Surface-owned facilities.
+ The class chain is
+ `Surface.vue` → `.glass-resting` → `src/styles/glass.css`; grain is an
+ independent opt-in through the `grain` prop.
+ 
+ ### Surface, Card, and command ownership
+ 
+-`Surface` owns material role, tier, depth, shadow, grain, and specular paint.
++`Surface` owns material role, tier, depth, shadow and grain.
+ `Card` is a semantic content group over Surface: it owns only `sm | md` anatomy
+ spacing, header/content/footer structure, and optional selection or static
+ decoration. Card does not infer interactivity from its rendered element. Put an
+@@ -600,8 +592,8 @@ Every interactive element implements the four-state contract plus focus and togg
+ | State                         | Behavior                           | Token                                                                                                                                           |
+ | ----------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+ | Rest                          | Default appearance                 | —                                                                                                                                               |
+-| Hover                         | Scale up, or bg tint               | `--scale-hover` (1.08) · `--scale-hover-dock` (1.1)                                                                                             |
+-| Active / pressed              | Scale down                         | `--scale-press` (0.96, the canonical iOS rung — see §L3) · `--scale-press-btn` (0.97; aliases `--scale-press-sm`) · `--scale-press-dock` (0.92) |
++| Hover                         | One step of tint                   | The part's own hover token (§L3) |
++| Active / pressed              | A deeper step of the same tint     | `data-press` on the control (§L3); `--scale-press-dock` (0.96) inside the dock |
+ | Disabled                      | Reduced opacity, no pointer events | `--opacity-disabled` (0.50)                                                                                                                     |
+ | Focus-visible                 | An outline outside the edge        | `--focus-ring-width` of `--focus-ring-color`, `--focus-ring-offset` clear of the edge                                                           |
+ | `aria-pressed` / `.is-active` | Tinted bg, full-opacity text       | Component-scoped                                                                                                                                |
+@@ -609,45 +601,12 @@ Every interactive element implements the four-state contract plus focus and togg
+ ### Composable base classes
+ 
+ - `.interactive-item`—bg-tint four-state (50% accent) + focus ring
+-- `.active-scale`—atomic `:active { transform: scale(0.97) }`
+ - `.disabled-base`—atomic `:disabled { opacity + pointer-events }`
+ - `.focus-ring`—atomic `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color) }` at `--focus-ring-offset`
+ 
+-### Press-scale tokens
+-
+-Three press amplitudes ship — one canonical and two outliers. I name
+-the canon at §L3 (the iOS `.regular` control rung); the table below
+-records the substrate values the canon resolves to.
+-
+-- **`--scale-press` (0.96)** — **canonical Liquid Glass press.** The
+-  single rung every primitive should reach for unless it has a
+-  documented reason. This is the iOS `.regular` control rung; §L3
+-  ratifies it as the universal tap-squish target and routes the
+-  `.tap-squish` utility through this token. Buttons, sliders, cards,
+-  chips, list rows — anything that wants press feedback consumes
+-  `var(--scale-press)`.
+-- **`--scale-press-sm` (0.97; aliased as `--scale-press-btn`)** —
+-  sub-canonical, slightly softer. The legacy button + slider recipes
+-  consume the `-btn` alias; this exists for surfaces where the full
+-  0.96 squish reads as too dramatic (small inline controls, dense
+-  toolbar rungs). New surfaces should NOT reach for `-sm` without
+-  cause — default to `--scale-press` per §L3.
+-- **`--scale-press-dock` (0.92)** — deeper press for the dock-control
+-  register; compensates for the smaller hit target so the squish reads
+-  at the same perceptual weight as the canonical 0.96 rung on a larger
+-  surface.
+-
+-The P.W4 4-rung `--scale-press-{xs,sm,md,lg}` ladder was retired at
+-Q.W4 Lane D: the `xs`/`md`/`lg` rungs were minted as preemptive
+-consumer-facing substrate for a words/frontend `active:scale-[X.XX]`
+-absorption that never landed — a fleet-wide grep found zero
+-`var(--scale-press-{xs,md,lg})` consumers. Substrate-without-consumer
+-is binary (N invariant 23); the unused rungs are gone.
+-
+-The AL-W10 SLIM reconciliation (audit G-W1-2 / G-W1-4 F-2) lifted
+-`--scale-press` from 0.95 → 0.96 so the token value matches the §L3
+-canonical rung; the older "generic pressed scale" framing here is
+-retired in favour of the explicit canon-vs-outlier distinction above.
++### The press scale
++
++`--scale-press-dock` (0.96) is the one press scale, and the dock's seats are its only readers (§L3).
+ 
+ ---
+ 
+@@ -946,7 +905,7 @@ The native default `type="button"` prevents accidental form submission; explicit
+ `type="submit"` retains normal form semantics.
+ 
+ Primary and secondary neutral commands compose the shared glass material,
+-specular, focus-ring, and spring-press primitives. Quiet and text emphasis remove
++and focus-ring primitives, and show a press as a deeper tint (§L3). Quiet and text emphasis remove
+ the plate while retaining the same target floor and interaction contract. Tone
+ changes intent paint; it does not mint a second variant or surface axis.
+ 
+@@ -988,8 +947,8 @@ bg-section-N/15 text-section-N border-section-N/30
+ paired with `<Badge variant="outline" size="md">`. The `outline` variant supplies the focus-ring/border substrate and yields foreground text; the section triplet then overrides fill, foreground, and border with the section-tinted hue. The recipe is intentionally **not** lifted into a `tone` axis on `badgeVariants`—the section-N family is a 13-rung tinted ladder, not a 4-state semantic tone (`success/warning/destructive/info`), and a CVA-side enumeration would be overfit to the current demo consumers (1 src consumer count). When a second consumer surfaces with semantic tone needs (success/warning/destructive/info), introduce a `tone` axis at that point.
+ 
+ - Color `var(--muted-foreground)`
+-- Hover: 85% bg lighten, 20% foreground border, 15% foreground color, `transform: scale(1.08)`
+-- Active: `transform: scale(0.95)`
++- Hover: 85% bg lighten, 20% foreground border, 15% foreground color
++- Active: a deeper step of the hover tint (§L3)
+ - Focus-visible: the `.focus-ring` outline
+ - Disabled: 50% opacity, `cursor: not-allowed`
+ - `.is-active` / `[aria-pressed="true"]`: 10% foreground bg, 25% foreground border
+@@ -1041,7 +1000,7 @@ used by ToggleGroup lives at
+ | Component             | Shape                                                                             | Hover                                     | Use                                               |
+ | --------------------- | --------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------- |
+ | `GlassDock`           | Pill container, height ≈ 55 px                                                    | —                                         | Outer dock surface                                |
+-| `DockIconButton`      | Fixed square `--size-icon-btn` (40 × 40 px); `compact` prop auto-sizes to content | Bg darken + `--scale-hover-dock` (1.1)    | Icon-only buttons inside a dock                   |
++| `DockIconButton`      | Fixed square `--size-icon-btn` (40 × 40 px); `compact` prop auto-sizes to content | Bg darken                                  | Icon-only buttons inside a dock                   |
+ | `DockSelectTrigger`   | Variable width, text + chevron                                                    | Bg darken only (no scale—anchors popover) | `<Select>` triggers inside a dock                 |
+ | `DockDropdownTrigger` | Variable width, text + icon + chevron                                             | Bg darken + scale (1.1)                   | `<DropdownMenu>` triggers inside a dock           |
+ | `DockLayer`           | Grid cell, fades in/out by slot key                                               | —                                         | Layer-active switching                            |
+@@ -1406,10 +1365,9 @@ primitive owns the resolution and the entry choreography — the detail is carri
+ 
+ ### Motion
+ 
+-Everything that travels rides `springPreset("dock")`, read by name. Three expressions share ONE
+-cap — the existing `--scale-hover` token, read from the live cascade per frame: the meniscus
+-stretch, the mark swell as the front crosses a milestone, and the mark hover scale. No motion
+-scalar is minted. The one idle loop is the specular flow, hosted on the track (a non-interactive
++Everything that travels rides `springPreset("dock")`, read by name. Two expressions share ONE
++cap, `MAX_SWELL` (1.08): the meniscus stretch and the mark's swell as the front crosses a
++milestone. A mark under the pointer takes a tint and keeps its size. The one idle loop is the specular flow, hosted on the track (a non-interactive
+ reporting substrate); the marks are interactive members and carry **zero** loops.
+ 
+ ### Tokens (`§16 TIMELINE`)
+@@ -1546,7 +1504,6 @@ Library-tier composables decompose into three rough registers. The first exposes
+ | `useStaggerReveal`                         | orchestration      | IntersectionObserver-gated entrance choreography for grids and lists.                                                                                                                                                                    |
+ | `useAnimatedNumber`                        | motion (`/motion`) | Hysteresis-smoothed live numeric tracking via keyframes.js `SmoothProgress`.                                                                                                                                                             |
+ | `useAnimatedNumberMap`                     | motion (`/motion`) | N-up `useAnimatedNumber` fan-out behind a `Record<K, ComputedRef<number \| null>>`. Replaces hand-rolled per-key smoother arrays where consumers can't run the composable inside a `v-for`.                                              |
+-| `useLiquidPress`                           | motion (`/motion`) | Complete pointer/keyboard press lifecycle with one interruptible spring drive.                                                                                                                                                           |
+ | `useElementMorph`                          | motion (`/motion`) | Shared compositor-only geometry writer over keyframes.js managed playback.                                                                                                                                                               |
+ | `useRAFLoop`                               | orchestration (`/motion-core`) | Lifecycle-safe rAF loop with start/stop/dispose + per-frame timing.                                                                                                                                                             |
+ | `useScrollProgress`                        | orchestration (`/motion-core`) | Scroll-position-driven progress ref.                                                                                                                                                                                           |
+@@ -1573,7 +1530,7 @@ heavy peers explicitly and bundlers shake them when unused:
+ | Subpath                                                        | Heavy peer             | Symbols                                                                                                                                                                                                                                                                                                                            | Closure ref                                     |
+ | -------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+ | `@mkbabb/glass-ui/forms` + `/dark` + `/keyboard` + `/carousel` | `@vueuse/core`         | `Input`, `Textarea`, `Combobox*`, `useGlobalDark`, `useKeyboardShortcuts`, `registerShortcut`, `formatCombo`, `useCarousel`, `Carousel*`                                                                                                                                                                                           | L.W1 Lane C (vueuse SCC trap closure, v1.0)     |
+-| `@mkbabb/glass-ui/motion`                                      | `@mkbabb/keyframes.js` | Glass-owned Vue motion bindings including `useSpring`, `useLiquidPress`, `useElementMorph`, `useAnimatedNumber`, and `SPRING_PRESETS`; engine classes are imported directly from keyframes.js | BI.W-P023/P027/P028 |
++| `@mkbabb/glass-ui/motion`                                      | `@mkbabb/keyframes.js` | Glass-owned Vue motion bindings including `useSpring`, `useElementMorph`, `useAnimatedNumber`, and `SPRING_PRESETS`; engine classes are imported directly from keyframes.js | BI.W-P023/P027/P028 |
+ 
+ Acceptance bar for adding a new heavy-peer subpath: (a) the peer's
+ transitive footprint is ≥ ~30 KB gz in the consumer's entry chunk, AND
+diff --git a/MIGRATION.md b/MIGRATION.md
+index 8fba4e2..4dba971 100644
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -374,15 +374,14 @@ name.
+ ### Buttons and capsules
+ 
+ - **A Button no longer writes `--glass-btn-press-t`**, and the property is no longer
+-  registered. To react to a press, read the Button's `:active` state, and list what your
+-  `:active` rule changes in that element's `transition`, so the press eases in. The property
+-  also ran while Enter was held; a browser sets `:active` for a pointer and the space bar and
+-  not for Enter, so a press by that key no longer reaches your rule:
++  registered. To react to a press, read the Button's `data-press`, which a pointer, the space
++  bar and Enter all set, and list what your rule changes in that element's `transition`, so the
++  press eases in:
+ 
+   ```css
+   @property --press { syntax: "<number>"; inherits: false; initial-value: 0; }
+   .mine > * { transition: --press var(--duration-fast) var(--ease-standard); }
+-  .mine:active > * { --press: 1; }
++  .mine[data-press] > * { --press: 1; }
+   ```
+ 
+ - **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
+@@ -428,6 +427,168 @@ name.
+   name, where it was `{ response, zeta }`. The default is `world`: still no overshoot, and a
+   warp lands in about 0.45 s where it took 0.51.
+ 
++### The press, the hover and the light
++
++- **A control answers a press in tone, at one size.** Its fill or its words step past the hover,
++  by pointer, finger or key, and nothing shrinks. While a part of glass's is pressed it carries
++  `data-press`, for at least 120 ms so a tap is seen. A rule of your own reads that, and lists
++  what it changes in its `transition` so the press eases in:
++
++  ```diff
++  - <button class="mine tap-squish">
++  + <button class="mine">
++  ```
++
++  ```css
++  .mine { transition: background-color 180ms var(--ease-standard); }
++  .mine:active { background-color: color-mix(in oklab, var(--foreground) 12%, transparent); }
++  ```
++
++- **`useLiquidPress` is removed from `@mkbabb/glass-ui/motion`**, with its types
++  `UseLiquidPressOptions` and `UseLiquidPressReturn`. Delete the call, its `handlers` and its
++  `pressStyle`, and give the element an `:active` fill as above.
++
++- **`press` is no longer a spring preset.** `springPreset("press")` throws, `SPRING_PRESETS` has
++  five rows, and `SpringPresetName` has no `"press"`. The curve `--spring-press` and its clocks
++  stay in the stylesheet, for a small part's own change. To keep a spring of your own on that
++  pair, write it out:
++
++  ```diff
++  - useSpring(target, springPreset("press"));
++  + useSpring(target, { response: 0.2, dampingFraction: 0.8 });
++  ```
++
++  `engageRung("hover")` and `engageRung("press")` now give `spring: null` and one channel,
++  `"luminance"`.
++
++- **`--scale-press-dock` is still declared**, at `0.96`, for the dock's seats. It used to follow
++  `--scale-press`; set it by its own name.
++
++- **A hover scales nothing.** A Timeline's mark, a dialog's close button and a PagerDots pip
++  answer a pointer by their fill alone.
++
++- **The light that followed the pointer is gone**, and with it the still light on a control that
++  is on or open. A glass Button with `aria-pressed="true"`, `aria-current="page"` or
++  `aria-expanded="true"` holds the press's fill in its place. A plate of your own that marked one
++  of those states by the light (a Card or a Surface, or a `.glass-floating`) needs a fill of its
++  own. Delete the directive, the calls and any rule that set one of the tokens to zero:
++
++  ```diff
++  - import { useSpecularTracking, vSpecular } from "@mkbabb/glass-ui";
++  - <div v-specular class="glass-floating glass-specular-track">
++  + <div class="glass-floating">
++  ```
++
++| Removed | Write |
++|---|---|
++| `tap-squish` | nothing; an `:active` fill where the element had no other answer |
++| `scale-on-hover` | nothing; a `:hover` fill |
++| `--scale-press` | nothing; the literal `0.96` where you mean to keep a press scale of your own |
++| `--scale-press-sm` | nothing; the literal `0.97`, as above |
++| `--scale-hover` | nothing; the literal `1.08`, as above |
++| `useLiquidPress` | an `:active` fill |
++| `springPreset("press")` | `{ response: 0.2, dampingFraction: 0.8 }`; in a stylesheet, `--spring-press` as before |
++| `vSpecular` | nothing |
++| `createSpecularWriter` | nothing |
++| `useSpecularTracking` | nothing |
++| `.glass-specular-track` | nothing |
++| `--glass-specular-size` | nothing |
++| `--glass-specular-x` | nothing |
++| `--glass-specular-y` | nothing |
++| `--glass-specular-intensity` | nothing |
++| `--specular-x` | nothing |
++| `--specular-y` | nothing |
++| `--specular-intensity` | nothing |
++
++### Entrances and exits
++
++- **A surface enters and leaves sharp, by one motion and its fade.** Nothing blurs its own
++  pixels or stretches on the way in or out. A dismissed Toast fades without the blur over its
++  words. `--enter-overlay-slide` stays: a Popover, a hover card and a Toast move by that slide
++  alone. A menu grows from its trigger and never read a slide, so `--enter-menu-slide` goes.
++
++- **`.liquid-enter` rises and fades**, and takes `--lq-enter-rise`, `--lq-enter-duration`,
++  `--lq-enter-step` and `--i` as before. For an entrance that stretches, write a keyframe of
++  your own.
++
++- **`.glass-reveal` with `data-motion="reduced"` scales from 0.97 and no longer slides as well.**
++
++- **`inkBlurFraction` leaves `@mkbabb/glass-ui/motion-core`**, and `VAPORIZE_CONSTANTS` loses
++  `inkBlurHeightRatio`. They described the Toast's blur.
++
++| Removed | Write |
++|---|---|
++| `--lq-enter-blur` | nothing |
++| `--lq-enter-origin` | nothing |
++| `--lq-stretch-x` | nothing |
++| `--lq-stretch-y` | nothing |
++| `--glass-reveal-blur` | nothing |
++| `--enter-overlay-blur` | nothing |
++| `--enter-menu-blur` | nothing |
++| `--enter-menu-slide` | nothing |
++| `--enter-tooltip-blur` | nothing |
++| `--top-layer-enter-blur` | nothing |
++| `--vap-ink-blur` | nothing |
++| `--vap-height` | nothing |
++| `.is-cel` | nothing, with a `.cartoon-cast` child it held; the element keeps `.liquid-enter` |
++| `gl-cel-slam` | a keyframe of your own |
++| `inkBlurFraction` | nothing |
++
++### Collapsible and Accordion
++
++- **One engine opens and closes the Collapsible, the Accordion and the Configurator's sections**:
++  the region is a grid whose one row goes from `0fr` to `1fr`. Nothing is measured, and a press
++  part-way turns the motion round where it stands.
++
++- **`CollapsibleContent` holds its slot in a box of its own**, `.disclosure-content-body`, as
++  `AccordionContent` has since 10.0.0, and its `class` lands on that box. A rule that reached the
++  slot's children from the region now goes through it, and a state you read on the class's
++  element is on its parent:
++
++  ```diff
++  - [data-slot="collapsible-content"] > .row { … }
++  + [data-slot="collapsible-content"] > .disclosure-content-body > .row { … }
++  - .my-content[data-state="open"] { … }
++  + [data-state="open"] > .my-content { … }
++  ```
++
++  Any other attribute, `style` and `id` among them, still lands on the region. Padding, `gap` and
++  a grid or a flex row given by `class` lay the slot's children out as they did, from a
++  `<style scoped>` too: glass puts your scope on the box that wears the class. It does the same
++  for `AccordionContent`, where a scoped rule for its class has matched nothing since 10.0.0, so
++  one you left there starts to apply. Read it once.
++
++- **A class that placed or sized the region does so no longer**, since it is one box in. Put a
++  `grid-area`, a `grid-column` or a `flex` on the region by `style`. The box keeps its content's
++  height; where you cap the region and its content scrolls, stretch the box to it:
++
++  ```diff
++  - <CollapsibleContent class="body">
++  + <CollapsibleContent class="body" style="flex: 1; min-height: 0">
++  - .body { flex: 1; min-height: 0; }
++  + .body { align-self: stretch; min-height: 0; }
++  ```
++
++- **The region runs a transition, not an animation.** Code that waited for its `animationend`
++  waits for `transitionend`, and reads `event.target === event.currentTarget`. The keyframes
++  `disclosure-open` and `disclosure-close` are gone.
++
++- **A region with `force-mount` closes.** It rests at no height and `inert`; it used to come back
++  to its full height once the close had run. Its content is laid out at full size inside, so a
++  measurement of `.disclosure-content-body` still reads it. To show it closed, hold it open and
++  draw your own state.
++
++- **A Configurator's section moves on `--spring-present`**, the clock the other two use, where it
++  read `--spring-dock`.
++
++| Removed | Write |
++|---|---|
++| `--reka-collapsible-content-height` | nothing: the row takes the content's own height; for the number, the height of `.disclosure-content-body` |
++| `--reka-collapsible-content-width` | nothing, as above |
++| `--reka-accordion-content-height` | nothing, as above |
++| `--reka-accordion-content-width` | nothing, as above |
++| `--disclosure-content-size` | nothing |
++
+ ### Fields and editors
+ 
+ - **`Slider`'s `loupe` is removed.** Delete the prop. A held slider shows its expanded view, and
+@@ -805,6 +966,7 @@ above say more.
+ | `--radius-panel` | `--radius-surface` |
+ | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
+ | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
++| `scale-on-hover` | a `:hover` fill (_The press, the hover and the light_) |
+ 
+ ## 11.5.0
+ 
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+index 521d45a..7c2d68c 100644
+--- a/scripts/data/surface.json
++++ b/scripts/data/surface.json
+@@ -112,7 +112,6 @@
+         "blobPullMapping",
+         "cn",
+         "constellationWellMapping",
+-        "createSpecularWriter",
+         "createTokenColorCache",
+         "fuzzyMatch",
+         "provideConfiguratorSize",
+@@ -137,14 +136,12 @@
+         "useResizeObserver",
+         "useRootScrollLock",
+         "useRoutePointer",
+-        "useSpecularTracking",
+         "useTimer",
+         "useToast",
+         "useTokenColor",
+         "useTouchGate",
+         "useUserInvalidAria",
+         "useViewportReady",
+-        "vSpecular",
+         "writeClipboard"
+     ],
+     "@mkbabb/glass-ui/tokens": [
+@@ -215,7 +212,6 @@
+         "useDockCtaReceive",
+         "useDragMorph",
+         "useElementMorph",
+-        "useLiquidPress",
+         "useSpring"
+     ],
+     "@mkbabb/glass-ui/motion-core": [
+@@ -249,7 +245,6 @@
+         "effectiveCap",
+         "foregroundClockToken",
+         "foregroundCurveToken",
+-        "inkBlurFraction",
+         "motionWeightOf",
+         "readReducedMotion",
+         "routeNav",
+diff --git a/src/components/easing/README.md b/src/components/easing/README.md
+index e2c1e3a..fac917c 100644
+--- a/src/components/easing/README.md
++++ b/src/components/easing/README.md
+@@ -113,16 +113,12 @@ in real user units **2851** — no reveal at all — against the wipe's **0** cl
+ **2107** half, **2998** open. A wipe is also the truer reading for a curve plot: it
+ travels along the axis the curve is a function of.
+ 
+-The handles answer a press with the house `.tap-squish` register — `--scale-press` on
+-the `--spring-press` clock, plus `grab`/`grabbing`. Two lane-local additions: SVG
+-elements transform about the view box, so the handle carries
+-`transform-box: fill-box` to squish about its own centre, and it stamps the house's
+-`data-press-armed` because a pointer-captured drag suppresses `:active` outright — the
+-drag state, not the CSS pseudo-class, is the press truth here.
+-
+-Under `prefers-reduced-motion: reduce` both collapse to **one frame**: the sweep is
+-never armed (the finished plot arrives on the frame the curve changes, with no
+-un-drawn state to see) and the press keeps its scale but drops the interpolation.
++The handles answer a press in tone: a held handle's fill steps back from the full ink, with
++`grab` and `grabbing`. A pointer-captured drag suppresses `:active`, so the drag state is the
++press here.
++
++Under `prefers-reduced-motion: reduce` the sweep is never armed: the finished plot arrives on
++the frame the curve changes, with no un-drawn state to see.
+ 
+ ## Preview authority
+ 
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index 45e7d86..1188387 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -65,6 +65,7 @@ stops; everything else changes state without moving.
+ | Track | Static. Its background never changes. |
+ | Labels | The leaving label fades to the muted ink and the arriving label to `--foreground` on `--duration-fast` with `--ease-standard` and no delay. |
+ | Hover (inactive tab) | Colour only: the label moves toward `--foreground` by `--hover-ink-mix` (45%). No scale, no lift. |
++| Press (inactive tab) | The label takes `--foreground` in full. |
+ | Press | No squish. The indicator starting to move is the acknowledgement. |
+ | Focus | The house focus ring, instant. |
+ | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
+diff --git a/src/composables/motion/README.md b/src/composables/motion/README.md
+index 9ba6c66..ba2baec 100644
+--- a/src/composables/motion/README.md
++++ b/src/composables/motion/README.md
+@@ -8,7 +8,6 @@ import {
+     SPRING_PRESETS,
+     springPreset,
+     useSpring,
+-    useLiquidPress,
+     useElementMorph,
+ } from "@mkbabb/glass-ui/motion";
+ ```

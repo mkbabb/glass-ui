@@ -1,0 +1,438 @@
+token	site	ref	sha	file	line	text
+SPRING_PRESETS	daraksha	origin/master	33b37e7	src/motion/springs.ts	2	* The site's springs (SPEC §1.5, v4): glass-ui's own SPRING_PRESETS rows,
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringHeatmap.vue	152	import { SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringHeatmap.vue	273	export const PRESET_PIPS = [...SPRING_PRESETS]
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringHeatmap.vue	306	const preset = SPRING_PRESETS.find((p) => Math.abs(p.dampingFraction - zeta) < 1e-6);
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringHeatmap.vue	531	() => SPRING_PRESETS.find((p) => Math.abs(p.dampingFraction - dampingFraction.value) < 1e-6)?.name,
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringMini.vue	32	import { SPRING_BASE, SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringMini.vue	36	const BORN = SPRING_PRESETS[0]!;
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringTarget.vue	358	import { SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/SpringTarget.vue	465	const OVERSHOOT_ALLOWANCE = Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/StartingStyleTarget.vue	228	import { SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/StartingStyleTarget.vue	246	const match = SPRING_PRESETS.find(
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/springPresets.ts	17	export const SPRING_PRESETS: readonly SpringPreset[] = [
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/useSpringDemo.ts	108	const tracks = SPRING_PRESETS.map<SpringTrack>((preset) => {
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/useSpringDemo.ts	13	import { SPRING_BASE, SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/useSpringHotPath.ts	9	import { SPRING_PRESETS, type SpringPreset } from "./springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	demo/scenes/spring/useSpringHotPath.ts	92	trackValues: SPRING_PRESETS.map(() => 0),
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/r4panes-artifact-ink.test.ts	68	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/r4panes-artifact-ink.test.ts	76	const SMOOTH = SPRING_PRESETS.find((p) => p.name === "smooth")!;
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/r4panes-entry-artifact.test.ts	66	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/r4panes-entry-artifact.test.ts	70	const SMOOTH = SPRING_PRESETS.find((p) => p.name === "smooth")!;
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-derby-truth.test.ts	198	SPRING_PRESETS.map((preset) => ({
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-derby-truth.test.ts	336	const OVERSHOOT_ALLOWANCE = Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-derby-truth.test.ts	346	"const OVERSHOOT_ALLOWANCE = Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));",
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-derby-truth.test.ts	49	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	233	[...SPRING_PRESETS].sort((a, b) => a.dampingFraction - b.dampingFraction).map((p) => p.name),
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	239	const peak = Object.fromEntries(SPRING_PRESETS.map((p) => [p.name, analytic(p.dampingFraction) * 100]));
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	573	const PRESET_PEAKS = SPRING_PRESETS.map((p) => 1 + overshoot(p.dampingFraction));
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	620	const p = SPRING_PRESETS[i]!;
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	653	expect(demo.response.value).toBe(SPRING_PRESETS[2]!.response);
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	654	expect(demo.dampingFraction.value).toBe(SPRING_PRESETS[2]!.dampingFraction);
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	660	expect(demo.dampingFraction.value).toBe(SPRING_PRESETS[2]!.dampingFraction);
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-heatmap-reversibility.test.ts	95	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-solver-truth.test.ts	21	import { SPRING_BASE, SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-solver-truth.test.ts	429	: Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));
+SPRING_PRESETS	keyframes.js	kf662	d1265c38	test/demo/scenes/spring-solver-truth.test.ts	430	for (const preset of SPRING_PRESETS) {
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringHeatmap.vue	152	import { SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringHeatmap.vue	273	export const PRESET_PIPS = [...SPRING_PRESETS]
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringHeatmap.vue	306	const preset = SPRING_PRESETS.find((p) => Math.abs(p.dampingFraction - zeta) < 1e-6);
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringHeatmap.vue	531	() => SPRING_PRESETS.find((p) => Math.abs(p.dampingFraction - dampingFraction.value) < 1e-6)?.name,
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringMini.vue	32	import { SPRING_BASE, SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringMini.vue	36	const BORN = SPRING_PRESETS[0]!;
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringTarget.vue	358	import { SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/SpringTarget.vue	465	const OVERSHOOT_ALLOWANCE = Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/StartingStyleTarget.vue	228	import { SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/StartingStyleTarget.vue	246	const match = SPRING_PRESETS.find(
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/springPresets.ts	17	export const SPRING_PRESETS: readonly SpringPreset[] = [
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/useSpringDemo.ts	108	const tracks = SPRING_PRESETS.map<SpringTrack>((preset) => {
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/useSpringDemo.ts	13	import { SPRING_BASE, SPRING_PRESETS } from "./springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/useSpringHotPath.ts	9	import { SPRING_PRESETS, type SpringPreset } from "./springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	demo/scenes/spring/useSpringHotPath.ts	92	trackValues: SPRING_PRESETS.map(() => 0),
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/r4panes-artifact-ink.test.ts	68	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/r4panes-artifact-ink.test.ts	76	const SMOOTH = SPRING_PRESETS.find((p) => p.name === "smooth")!;
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/r4panes-entry-artifact.test.ts	66	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/r4panes-entry-artifact.test.ts	70	const SMOOTH = SPRING_PRESETS.find((p) => p.name === "smooth")!;
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-derby-truth.test.ts	198	SPRING_PRESETS.map((preset) => ({
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-derby-truth.test.ts	336	const OVERSHOOT_ALLOWANCE = Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-derby-truth.test.ts	346	"const OVERSHOOT_ALLOWANCE = Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));",
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-derby-truth.test.ts	49	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	233	[...SPRING_PRESETS].sort((a, b) => a.dampingFraction - b.dampingFraction).map((p) => p.name),
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	239	const peak = Object.fromEntries(SPRING_PRESETS.map((p) => [p.name, analytic(p.dampingFraction) * 100]));
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	573	const PRESET_PEAKS = SPRING_PRESETS.map((p) => 1 + overshoot(p.dampingFraction));
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	620	const p = SPRING_PRESETS[i]!;
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	653	expect(demo.response.value).toBe(SPRING_PRESETS[2]!.response);
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	654	expect(demo.dampingFraction.value).toBe(SPRING_PRESETS[2]!.dampingFraction);
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	660	expect(demo.dampingFraction.value).toBe(SPRING_PRESETS[2]!.dampingFraction);
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-heatmap-reversibility.test.ts	95	import { SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-solver-truth.test.ts	21	import { SPRING_BASE, SPRING_PRESETS } from "../../../demo/scenes/spring/springPresets";
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-solver-truth.test.ts	429	: Math.max(...SPRING_PRESETS.map((p) => overshoot(p.dampingFraction)));
+SPRING_PRESETS	keyframes.js	origin/master	fae4b7c4	test/demo/scenes/spring-solver-truth.test.ts	430	for (const preset of SPRING_PRESETS) {
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/rule.ts	27	export const MOTION_RULE: Readonly<Record<MotionKind, SpringPresetName>> = Object.freeze({
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/rule.ts	9	import type { SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	107	export function springProgress(name: SpringPresetName): SpringProgress {
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	121	export function springSettleMs(name: SpringPresetName): number {
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	35	const frameMemo = new Map<SpringPresetName, SpringClock>();
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	39	export function springClock(name: SpringPresetName): SpringClock {
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	54	function readSpringClock(name: SpringPresetName): SpringClock {
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	8	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	95	export function springExitMs(name: SpringPresetName): number {
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/rule.ts	27	export const MOTION_RULE: Readonly<Record<MotionKind, SpringPresetName>> = Object.freeze({
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/rule.ts	9	import type { SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	110	export function springExitMs(name: SpringPresetName): number {
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	122	export function springProgress(name: SpringPresetName): SpringProgress {
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	136	export function springSettleMs(name: SpringPresetName): number {
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	37	const frameMemo = new Map<SpringPresetName, SpringClock>();
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	41	export function springClock(name: SpringPresetName): SpringClock {
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	66	function readSpringClock(name: SpringPresetName): SpringClock {
+SpringPresetName	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	8	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/rule.ts	27	export const MOTION_RULE: Readonly<Record<MotionKind, SpringPresetName>> = Object.freeze({
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/rule.ts	9	import type { SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	107	export function springProgress(name: SpringPresetName): SpringProgress {
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	121	export function springSettleMs(name: SpringPresetName): number {
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	35	const frameMemo = new Map<SpringPresetName, SpringClock>();
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	39	export function springClock(name: SpringPresetName): SpringClock {
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	54	function readSpringClock(name: SpringPresetName): SpringClock {
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	8	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	95	export function springExitMs(name: SpringPresetName): number {
+SpringPresetName	daraksha	origin/master	33b37e7	src/motion/springs.ts	10	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	daraksha	origin/master	33b37e7	src/motion/springs.ts	33	} as const satisfies Record<string, SpringPresetName>;
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/motion/curve.ts	12	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/motion/curve.ts	39	export function curveFor(row: SpringPresetName, travelPx: number, tailPx = 0.5, clock = 1): Curve {
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/motion/curve.ts	72	export function turnCurve(row: SpringPresetName, travelPx: number, clock = 1): Curve {
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/motion/curve.ts	12	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/motion/curve.ts	39	export function curveFor(row: SpringPresetName, travelPx: number, tailPx = 0.5, clock = 1): Curve {
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/motion/curve.ts	71	export function turnCurve(row: SpringPresetName, travelPx: number, clock = 1): Curve {
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/curve.ts	12	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/curve.ts	39	export function curveFor(row: SpringPresetName, travelPx: number, tailPx = 0.5, clock = 1): Curve {
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/curve.ts	72	export function turnCurve(row: SpringPresetName, travelPx: number, clock = 1): Curve {
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/forms.ts	20	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+SpringPresetName	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/forms.ts	233	export function springRun(row: SpringPresetName, frame: (p: number, ms: number) => void | boolean, done: () => void, until = 1, capMs = 2 * pageCap()): { stop(): void; p(): number } {
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	143	readonly name: SpringPresetName;
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	1495	const peaks = new Map<SpringPresetName, number>();
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	16	import { springPreset, type SpringPresetName, type SpringPresetRow } from "@mkbabb/glass-ui/motion";
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	245	const settleTokens = new Map<SpringPresetName, number | undefined>();
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	246	function settleToken(name: SpringPresetName): number | undefined {
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	264	const exitTokens = new Map<SpringPresetName, number>();
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	265	const exitMisses = new Set<SpringPresetName>();
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	267	function exitToken(name: SpringPresetName): number | undefined {
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	298	const names = (Object.keys(springs) as SpringPresetName[]).filter((n) => !exitTokens.has(n) && !exitMisses.has(n));
+SpringPresetName	gregg	tree	tree	src/lib/motion.ts	316	function spring(name: SpringPresetName): Spring {
+disclosure-content-size	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/motion/tokens.css	79	@property --disclosure-content-size {
+disclosure-content-size	home-assistant	master	52f45838c	frontend/src/styles/motion/tokens.css	79	@property --disclosure-content-size {
+glass-reveal-blur	invitation	notes-1223	64bd5ea	src/parts/tokens.css	92	@keyframes glass-reveal-out{from{scale: 1 1;opacity: 1;filter: blur(0);}to{scale: calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-x,1.06)) calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-y,0.945));opacity
+glass-reveal-blur	invitation	refine	ee04388	src/parts/tokens.css	92	@keyframes glass-reveal-out{from{scale: 1 1;opacity: 1;filter: blur(0);}to{scale: calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-x,1.06)) calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-y,0.945));opacity
+glass-specular-	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockCrest.vue	83	class="usf-dock__crest glass-specular-track"
+glass-specular-	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockCrest.vue	83	class="usf-dock__crest glass-specular-track"
+glass-specular-	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockCrest.vue	83	class="usf-dock__crest glass-specular-track"
+glass-specular-	gaggle	site-r-w6	41d4964e	dashboard/proto/R/page/style.css	431	--glass-specular-intensity-rest: 0;
+glass-specular-	gaggle	site-r-w6	41d4964e	dashboard/proto/R/page/style.css	432	--glass-specular-intensity-hover: 0;
+glass-specular-	gaggle	site-r-w6	41d4964e	dashboard/proto/R/page/style.css	433	--glass-specular-intensity-active: 0;
+glass-specular-	gaggle	site-r-w6	41d4964e	dashboard/src/report/styles/page-seats.css	13	--glass-specular-intensity-rest: 0;
+glass-specular-	gaggle	site-r-w6	41d4964e	dashboard/src/report/styles/page-seats.css	14	--glass-specular-intensity-hover: 0;
+glass-specular-	gaggle	site-r-w6	41d4964e	dashboard/src/report/styles/page-seats.css	15	--glass-specular-intensity-active: 0;
+glass-specular-	gregg	tree	tree	src/style.css	679	--glass-specular-intensity-hover: 0;
+glass-specular-	gregg	tree	tree	src/style.css	680	--glass-specular-intensity-active: 0;
+glass-specular-	home-assistant	apx/union-w12	a002175dc	frontend/scripts/gates/library_reach_rows.ts	180	why: `${HOOK}s (\`--glass-specular-intensity-hover\`, \`--glass-specular-capsule-hover\`) at 0 on the kit's box, which glass-ui sets again under \`.dark\`: no light follows the pointer`,
+glass-specular-	home-assistant	apx/union-w12	a002175dc	frontend/src/core/sheet.css	28	@import "../../node_modules/@mkbabb/glass-ui/dist/styles/glass-specular-track.css";
+glass-specular-	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/tokens.css	58	--glass-specular-intensity-rest: 0;
+glass-specular-	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/tokens.css	66	* `glass-root dark` (`core/define.ts`). `--glass-specular-intensity-active` stays: it is also the
+glass-specular-	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/tokens.css	71	--glass-specular-intensity-hover: 0;
+glass-specular-	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/tokens.css	72	--glass-specular-capsule-hover: 0;
+glass-specular-	home-assistant	apx/union-w12	a002175dc	tests/frontend/component/core/blur_block.component.ts	152	getComputedStyle(host).getPropertyValue("--glass-specular-intensity-rest").trim()
+glass-specular-	home-assistant	apx/union-w12	a002175dc	tests/frontend/e2e/witness/r14/u3_shell.ts	247	intensity: style.getPropertyValue("--glass-specular-intensity-hover").trim(),
+glass-specular-	home-assistant	apx/union-w12	a002175dc	tests/frontend/e2e/witness/r14/u3_shell.ts	248	capsule: style.getPropertyValue("--glass-specular-capsule-hover").trim()
+glass-specular-	home-assistant	apx/union-w12	a002175dc	tests/frontend/unit/r14/u3_dock.test.ts	462	/\n\.glass-root,\n\.glass-root\.dark \{\n {4}--glass-specular-intensity-hover: 0;\n {4}--glass-specular-capsule-hover: 0;\n\}/
+glass-specular-	home-assistant	apx/union-w12	a002175dc	tests/frontend/unit/r14/u3_dock.test.ts	464	expect(tokens).not.toMatch(/--glass-specular-intensity-active\s*:\s*0/);
+glass-specular-	home-assistant	master	52f45838c	frontend/scripts/gates/library_reach_rows.ts	180	why: `${HOOK}s (\`--glass-specular-intensity-hover\`, \`--glass-specular-capsule-hover\`) at 0 on the kit's box, which glass-ui sets again under \`.dark\`: no light follows the pointer`,
+glass-specular-	home-assistant	master	52f45838c	frontend/src/core/sheet.css	28	@import "../../node_modules/@mkbabb/glass-ui/dist/styles/glass-specular-track.css";
+glass-specular-	home-assistant	master	52f45838c	frontend/src/styles/tokens.css	58	--glass-specular-intensity-rest: 0;
+glass-specular-	home-assistant	master	52f45838c	frontend/src/styles/tokens.css	66	* `glass-root dark` (`core/define.ts`). `--glass-specular-intensity-active` stays: it is also the
+glass-specular-	home-assistant	master	52f45838c	frontend/src/styles/tokens.css	71	--glass-specular-intensity-hover: 0;
+glass-specular-	home-assistant	master	52f45838c	frontend/src/styles/tokens.css	72	--glass-specular-capsule-hover: 0;
+glass-specular-	home-assistant	master	52f45838c	tests/frontend/component/core/blur_block.component.ts	152	getComputedStyle(host).getPropertyValue("--glass-specular-intensity-rest").trim()
+glass-specular-	home-assistant	master	52f45838c	tests/frontend/e2e/witness/r14/u3_shell.ts	247	intensity: style.getPropertyValue("--glass-specular-intensity-hover").trim(),
+glass-specular-	home-assistant	master	52f45838c	tests/frontend/e2e/witness/r14/u3_shell.ts	248	capsule: style.getPropertyValue("--glass-specular-capsule-hover").trim()
+glass-specular-	home-assistant	master	52f45838c	tests/frontend/unit/r14/u3_dock.test.ts	462	/\n\.glass-root,\n\.glass-root\.dark \{\n {4}--glass-specular-intensity-hover: 0;\n {4}--glass-specular-capsule-hover: 0;\n\}/
+glass-specular-	home-assistant	master	52f45838c	tests/frontend/unit/r14/u3_dock.test.ts	464	expect(tokens).not.toMatch(/--glass-specular-intensity-active\s*:\s*0/);
+glass-specular-	keyframes.js	kf662	d1265c38	scripts/observe/demo/live-session.mjs	807	const sels = ["[data-surface='glass']", ".glass-specular-track", ".dock-icon-button", ".glass-card"];
+glass-specular-	keyframes.js	origin/master	fae4b7c4	scripts/observe/demo/live-session.mjs	807	const sels = ["[data-surface='glass']", ".glass-specular-track", ".dock-icon-button", ".glass-card"];
+glass-specular-	sci-report	u/o45-sci	9aa1db1a3	dashboards/school-grades/styles/grades-controls.css	409	--glass-specular-intensity-active: 0;
+glass-specular-	sci-report	u/o95-r13-latch-sci	3b1aeb7a6	dashboards/school-grades/styles/grades-controls.css	409	--glass-specular-intensity-active: 0;
+glass-specular-	sci-report	u/school-grades-p3	065f7b9b2	dashboards/school-grades/styles/grades-controls.css	409	--glass-specular-intensity-active: 0;
+glass-specular-	sci-report	u/school-grades-sci	b711d9633	dashboards/school-grades/styles/grades-controls.css	409	--glass-specular-intensity-active: 0;
+glass-specular-	sci-report	u/svf-martin-1229	9255d03fa	dashboards/school-grades/styles/grades-controls.css	409	--glass-specular-intensity-active: 0;
+glass-specular-	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/CompleteBadge.vue	14	class="complete-badge glass-specular-track"
+glass-specular-	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/CompleteBadge.vue	85	`glass-specular-track`: the medallion carries glass-ui's pointer-
+glass-specular-	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/CompleteBadge.vue	89	`.glass-specular-track` now owns. `isolation: isolate` keeps the
+glass-specular-track	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockCrest.vue	83	class="usf-dock__crest glass-specular-track"
+glass-specular-track	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockCrest.vue	83	class="usf-dock__crest glass-specular-track"
+glass-specular-track	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockCrest.vue	83	class="usf-dock__crest glass-specular-track"
+glass-specular-track	home-assistant	apx/union-w12	a002175dc	frontend/src/core/sheet.css	28	@import "../../node_modules/@mkbabb/glass-ui/dist/styles/glass-specular-track.css";
+glass-specular-track	home-assistant	master	52f45838c	frontend/src/core/sheet.css	28	@import "../../node_modules/@mkbabb/glass-ui/dist/styles/glass-specular-track.css";
+glass-specular-track	keyframes.js	kf662	d1265c38	scripts/observe/demo/live-session.mjs	807	const sels = ["[data-surface='glass']", ".glass-specular-track", ".dock-icon-button", ".glass-card"];
+glass-specular-track	keyframes.js	origin/master	fae4b7c4	scripts/observe/demo/live-session.mjs	807	const sels = ["[data-surface='glass']", ".glass-specular-track", ".dock-icon-button", ".glass-card"];
+glass-specular-track	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/CompleteBadge.vue	14	class="complete-badge glass-specular-track"
+glass-specular-track	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/CompleteBadge.vue	85	`glass-specular-track`: the medallion carries glass-ui's pointer-
+glass-specular-track	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/CompleteBadge.vue	89	`.glass-specular-track` now owns. `isolation: isolate` keeps the
+lq-stretch-x	daraksha	origin/master	33b37e7	src/shell/Gloss.vue	180	--lq-stretch-x: 1;
+lq-stretch-x	invitation	notes-1223	64bd5ea	src/parts/tokens.css	92	@keyframes glass-reveal-out{from{scale: 1 1;opacity: 1;filter: blur(0);}to{scale: calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-x,1.06)) calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-y,0.945));opacity
+lq-stretch-x	invitation	refine	ee04388	src/parts/tokens.css	92	@keyframes glass-reveal-out{from{scale: 1 1;opacity: 1;filter: blur(0);}to{scale: calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-x,1.06)) calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-y,0.945));opacity
+lq-stretch-y	daraksha	origin/master	33b37e7	src/shell/Gloss.vue	181	--lq-stretch-y: 1;
+lq-stretch-y	invitation	notes-1223	64bd5ea	src/parts/tokens.css	92	@keyframes glass-reveal-out{from{scale: 1 1;opacity: 1;filter: blur(0);}to{scale: calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-x,1.06)) calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-y,0.945));opacity
+lq-stretch-y	invitation	refine	ee04388	src/parts/tokens.css	92	@keyframes glass-reveal-out{from{scale: 1 1;opacity: 1;filter: blur(0);}to{scale: calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-x,1.06)) calc(var(--glass-reveal-enter-scale,0.94) * var(--lq-stretch-y,0.945));opacity
+reka-collapsible-content-height	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/motion/tokens.css	69	@property --reka-collapsible-content-height {
+reka-collapsible-content-height	home-assistant	master	52f45838c	frontend/src/styles/motion/tokens.css	69	@property --reka-collapsible-content-height {
+reka-collapsible-content-width	home-assistant	apx/union-w12	a002175dc	frontend/src/styles/motion/tokens.css	74	@property --reka-collapsible-content-width {
+reka-collapsible-content-width	home-assistant	master	52f45838c	frontend/src/styles/motion/tokens.css	74	@property --reka-collapsible-content-width {
+scale-hover	speedtest	glass-10.1	4af04ba0	src/design/index.css	316	scale: var(--scale-hover);
+scale-on-hover	keyframes.js	kf662	d1265c38	demo/app/dock/menu/MbabbMenu.vue	154	<!-- MM-18 — `scale-on-hover` is gone from the 28px logo: the press
+scale-on-hover	keyframes.js	kf662	d1265c38	test/demo/instrument/transport-r4.test.ts	10	*       sibling: no literal `rounded-full w-10 h-10`, no bespoke scale-on-hover.
+scale-on-hover	keyframes.js	kf662	d1265c38	test/demo/instrument/transport-r4.test.ts	147	for (const literal of ["rounded-full", "w-10", "h-10", "p-0", "scale-on-hover"]) {
+scale-on-hover	keyframes.js	origin/master	fae4b7c4	demo/app/dock/menu/MbabbMenu.vue	154	<!-- MM-18 — `scale-on-hover` is gone from the 28px logo: the press
+scale-on-hover	keyframes.js	origin/master	fae4b7c4	test/demo/instrument/transport-r4.test.ts	10	*       sibling: no literal `rounded-full w-10 h-10`, no bespoke scale-on-hover.
+scale-on-hover	keyframes.js	origin/master	fae4b7c4	test/demo/instrument/transport-r4.test.ts	147	for (const literal of ["rounded-full", "w-10", "h-10", "p-0", "scale-on-hover"]) {
+scale-on-hover	speedtest	glass-10.1	4af04ba0	src/design/index.css	303	`scale-on-hover` recipe: the `scale` longhand eased on `--spring-present`
+scale-on-hover	speedtest	glass-10.1	4af04ba0	tests/e2e/gate-walk.spec.ts	130	// hover-transform (scale-on-hover) eases the `scale` LONGHAND, which is a
+scale-press	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/press/plate.css	39	--scale-press: 1;
+scale-press	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/press/plate.css	39	--scale-press: 1;
+scale-press	gaggle	site-r-w6	41d4964e	dashboard/src/report/styles/plate.css	43	--scale-press: 1;
+scale-press	keyframes.js	kf662	d1265c38	demo/components/instrument/pane/channel-controls/EasingField.vue	123	(`--scale-press`, uniform), the same press the trigger beside it
+scale-press	keyframes.js	origin/master	fae4b7c4	demo/components/instrument/pane/channel-controls/EasingField.vue	123	(`--scale-press`, uniform), the same press the trigger beside it
+scale-press	speedtest	glass-10.1	4af04ba0	src/design/animations.css	327	transform: scale(var(--scale-press, 0.97));
+scale-press-sm	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/press/plate.css	40	--scale-press-sm: 1;
+scale-press-sm	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/press/plate.css	40	--scale-press-sm: 1;
+scale-press-sm	gaggle	site-r-w6	41d4964e	dashboard/src/report/styles/plate.css	44	--scale-press-sm: 1;
+specular-intensity	home-assistant	apx/union-w12	a002175dc	tests/frontend/e2e/witness/last_ten/cells.ts	350	c.getPropertyValue("--specular-intensity")
+specular-intensity	home-assistant	master	52f45838c	tests/frontend/e2e/witness/last_ten/cells.ts	350	c.getPropertyValue("--specular-intensity")
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/charts/marks/unit-engine.ts	18	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/charts/marks/unit-engine.ts	54	response: springPreset("panel").response,
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/charts/marks/unit-engine.ts	55	dampingFraction: springPreset("panel").dampingFraction,
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/charts/zoom/usePlateZoom.ts	155	const { response, dampingFraction } = springPreset(row);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/charts/zoom/usePlateZoom.ts	26	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/motion-director.ts	23	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/motion-director.ts	298	const row = (name: Parameters<typeof springPreset>[0]) => {
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/motion-director.ts	299	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	108	const { response, dampingFraction, settleBand } = springPreset(name);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	122	const { response, dampingFraction: zeta, settleBand } = springPreset(name);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	55	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/springClock.ts	8	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/usePhaseTween.ts	5	// `springPreset()` through springClock.ts): `bloom` when both axes keep their quantity, `world` when an
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/variant-registers.ts	15	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/variant-registers.ts	57	const row = (name: Parameters<typeof springPreset>[0]) => {
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/motion/variant-registers.ts	58	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockPlate.vue	16	// `springPreset("dock")`). Under reduced motion the row lands at once and fades over 120 ms, in and out.
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockPlate.vue	19	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockPlate.vue	38	const dock = springPreset("dock");
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/composables/useRailResize.ts	151	const { response, dampingFraction } = springPreset("dock");
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/composables/useRailResize.ts	34	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/dp1-ub9-pins.spec.ts	3	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/dp1-ub9-pins.spec.ts	39	it("builds bloom and world from glass springPreset, settling inside the row's band", () => {
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/dp1-ub9-pins.spec.ts	41	const row = springPreset(name);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/dp1-ub9-pins.spec.ts	53	expect(row.dampingFraction).toBeGreaterThanOrEqual(springPreset("panel").dampingFraction);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/motion-presets-census.spec.ts	1	// U-B9 MOTION-PRESETS: every atlas spring reads a glass spring row through springPreset(); no local
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/motion-presets-census.spec.ts	31	const panel = springPreset("panel").dampingFraction;
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/motion-presets-census.spec.ts	35	const name = new RegExp(`${trigger}: row\\("(\\w+)"\\)`).exec(director)![1] as Parameters<typeof springPreset>[0];
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/motion-presets-census.spec.ts	36	expect(springPreset(name).dampingFraction, trigger).toBeGreaterThanOrEqual(panel);
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/laws/motion-presets-census.spec.ts	6	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts	19	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-atlas	b8f85a55	tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts	35	const dock = springPreset("dock");
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/marks/unit-engine.ts	18	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/marks/unit-engine.ts	54	response: springPreset("panel").response,
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/marks/unit-engine.ts	55	dampingFraction: springPreset("panel").dampingFraction,
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/zoom/usePlateZoom.ts	155	const { response, dampingFraction } = springPreset(row);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/zoom/usePlateZoom.ts	26	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/motion-director.ts	23	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/motion-director.ts	298	const row = (name: Parameters<typeof springPreset>[0]) => {
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/motion-director.ts	299	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	123	const { response, dampingFraction, settleBand } = springPreset(name);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	137	const { response, dampingFraction: zeta, settleBand } = springPreset(name);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	67	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/springClock.ts	8	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/usePhaseTween.ts	5	// `springPreset()` through springClock.ts): `bloom` when both axes keep their quantity, `world` when an
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/variant-registers.ts	15	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/variant-registers.ts	57	const row = (name: Parameters<typeof springPreset>[0]) => {
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/motion/variant-registers.ts	58	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockPlate.vue	16	// `springPreset("dock")`). Under reduced motion the row lands at once and fades over 120 ms, in and out.
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockPlate.vue	19	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockPlate.vue	38	const dock = springPreset("dock");
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/composables/useRailResize.ts	151	const { response, dampingFraction } = springPreset("dock");
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/composables/useRailResize.ts	34	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/dp1-ub9-pins.spec.ts	3	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/dp1-ub9-pins.spec.ts	39	it("builds bloom and world from glass springPreset, settling inside the row's band", () => {
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/dp1-ub9-pins.spec.ts	41	const row = springPreset(name);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/dp1-ub9-pins.spec.ts	53	expect(row.dampingFraction).toBeGreaterThanOrEqual(springPreset("panel").dampingFraction);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/motion-presets-census.spec.ts	1	// U-B9 MOTION-PRESETS: every atlas spring reads a glass spring row through springPreset(); no local
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/motion-presets-census.spec.ts	31	const panel = springPreset("panel").dampingFraction;
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/motion-presets-census.spec.ts	35	const name = new RegExp(`${trigger}: row\\("(\\w+)"\\)`).exec(director)![1] as Parameters<typeof springPreset>[0];
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/motion-presets-census.spec.ts	36	expect(springPreset(name).dampingFraction, trigger).toBeGreaterThanOrEqual(panel);
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/laws/motion-presets-census.spec.ts	6	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts	19	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/o95-r13-latch-atlas	f9710690	tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts	35	const dock = springPreset("dock");
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/charts/marks/unit-engine.ts	18	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/charts/marks/unit-engine.ts	54	response: springPreset("panel").response,
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/charts/marks/unit-engine.ts	55	dampingFraction: springPreset("panel").dampingFraction,
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/charts/zoom/usePlateZoom.ts	155	const { response, dampingFraction } = springPreset(row);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/charts/zoom/usePlateZoom.ts	26	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/motion-director.ts	23	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/motion-director.ts	298	const row = (name: Parameters<typeof springPreset>[0]) => {
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/motion-director.ts	299	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	108	const { response, dampingFraction, settleBand } = springPreset(name);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	122	const { response, dampingFraction: zeta, settleBand } = springPreset(name);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	55	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/springClock.ts	8	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/usePhaseTween.ts	5	// `springPreset()` through springClock.ts): `bloom` when both axes keep their quantity, `world` when an
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/variant-registers.ts	15	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/variant-registers.ts	57	const row = (name: Parameters<typeof springPreset>[0]) => {
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/motion/variant-registers.ts	58	const { response, dampingFraction } = springPreset(name);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockPlate.vue	16	// `springPreset("dock")`). Under reduced motion the row lands at once and fades over 120 ms, in and out.
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockPlate.vue	19	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockPlate.vue	38	const dock = springPreset("dock");
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/composables/useRailResize.ts	151	const { response, dampingFraction } = springPreset("dock");
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/composables/useRailResize.ts	34	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/dp1-ub9-pins.spec.ts	3	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/dp1-ub9-pins.spec.ts	39	it("builds bloom and world from glass springPreset, settling inside the row's band", () => {
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/dp1-ub9-pins.spec.ts	41	const row = springPreset(name);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/dp1-ub9-pins.spec.ts	53	expect(row.dampingFraction).toBeGreaterThanOrEqual(springPreset("panel").dampingFraction);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/motion-presets-census.spec.ts	1	// U-B9 MOTION-PRESETS: every atlas spring reads a glass spring row through springPreset(); no local
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/motion-presets-census.spec.ts	31	const panel = springPreset("panel").dampingFraction;
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/motion-presets-census.spec.ts	35	const name = new RegExp(`${trigger}: row\\("(\\w+)"\\)`).exec(director)![1] as Parameters<typeof springPreset>[0];
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/motion-presets-census.spec.ts	36	expect(springPreset(name).dampingFraction, trigger).toBeGreaterThanOrEqual(panel);
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/laws/motion-presets-census.spec.ts	6	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts	19	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	atlas	u/r13-k3-atlas	274a5aa7	tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts	35	const dock = springPreset("dock");
+springPreset	daraksha	origin/master	33b37e7	src/motion/springs.ts	10	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	daraksha	origin/master	33b37e7	src/motion/springs.ts	40	const p = springPreset(row);
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/F3/App.vue	17	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/F3/App.vue	78	const world = springPreset("world");
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/motion/curve.ts	12	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/motion/curve.ts	44	const p = springPreset(row);
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/motion/curve.ts	5	// damping from springPreset()): the time that row takes to come within `tailPx` of a travel of
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/motion/curve.ts	12	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/motion/curve.ts	44	const p = springPreset(row);
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/motion/curve.ts	5	// damping from springPreset()): the time that row takes to come within `tailPx` of a travel of
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/scripts/check/motion.mjs	53	//  14. no spring number of the site's own (stiffness, damping or mass): glass's springPreset() rows are the springs;
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/scripts/test/report/rw13popup.test.ts	132	const sp = springPreset("bloom");
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/scripts/test/report/rw13popup.test.ts	9	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/curve.ts	12	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/curve.ts	44	const p = springPreset(row);
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/curve.ts	5	// damping from springPreset()): the time that row takes to come within `tailPx` of a travel of
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/forms.ts	14	// One spring per switch: glass's own row (springPreset, "dock" for a level switch, "bloom" and "present" for the popup)
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/forms.ts	20	import { springPreset, type SpringPresetName } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	site-r-w6	41d4964e	dashboard/src/report/motion/forms.ts	234	const sp = springPreset(row);
+springPreset	gaggle	tranche-c	1cabda72	dashboard/src/components/DayTrack.vue	7	// Marks enter on the `present` spring (the springPreset table's CSS tokens);
+springPreset	gaggle	tranche-c	1cabda72	dashboard/src/views/PlanView.vue	11	import { springPreset } from "@mkbabb/glass-ui/motion";
+springPreset	gaggle	tranche-c	1cabda72	dashboard/src/views/PlanView.vue	145	const dock = springPreset("dock");
+springPreset	gregg	tree	tree	src/lib/motion.ts	16	import { springPreset, type SpringPresetName, type SpringPresetRow } from "@mkbabb/glass-ui/motion";
+springPreset	gregg	tree	tree	src/lib/motion.ts	317	const row = springPreset(name);
+springPreset	gregg	tree	tree	src/lib/motion.ts	4	* glass-ui owns the spring table (springPreset: press, present, dock, panel, bloom,
+springPreset	keyframes.js	kf662	d1265c38	demo/app/dock/menu/KeyboardShortcutsModal.vue	43	publishes `springPreset`, a one-token opt-in to the JS
+springPreset	keyframes.js	origin/master	fae4b7c4	demo/app/dock/menu/KeyboardShortcutsModal.vue	43	publishes `springPreset`, a one-token opt-in to the JS
+springPreset	sci-report	u/o45-sci	9aa1db1a3	dashboards/school-grades/year/map/GradesMap.vue	101	const PANEL = springPreset("panel");
+springPreset	sci-report	u/o45-sci	9aa1db1a3	dashboards/school-grades/year/map/GradesMap.vue	34	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	sci-report	u/o95-r13-latch-sci	3b1aeb7a6	dashboards/school-grades/year/map/GradesMap.vue	100	const PANEL = springPreset("panel");
+springPreset	sci-report	u/o95-r13-latch-sci	3b1aeb7a6	dashboards/school-grades/year/map/GradesMap.vue	34	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	sci-report	u/school-grades-p3	065f7b9b2	dashboards/school-grades/year/map/GradesMap.vue	118	const PANEL = springPreset("panel");
+springPreset	sci-report	u/school-grades-p3	065f7b9b2	dashboards/school-grades/year/map/GradesMap.vue	34	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	sci-report	u/school-grades-sci	b711d9633	dashboards/school-grades/year/map/GradesMap.vue	101	const PANEL = springPreset("panel");
+springPreset	sci-report	u/school-grades-sci	b711d9633	dashboards/school-grades/year/map/GradesMap.vue	34	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+springPreset	sci-report	u/svf-martin-1229	9255d03fa	dashboards/school-grades/year/map/GradesMap.vue	101	const PANEL = springPreset("panel");
+springPreset	sci-report	u/svf-martin-1229	9255d03fa	dashboards/school-grades/year/map/GradesMap.vue	34	import { springPreset, useSpring } from "@mkbabb/glass-ui/motion";
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/charts/frame/PlateDial.vue	102	class="plate-dial tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/charts/frame/PlateDock.vue	495	<span class="plate-dock__handle tap-squish" data-plate-dock-handle :data-subject="id">
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockGlossary.vue	63	class="dock-glossary dock-glossary--row tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockRoster.vue	36	class="dock-roster__row tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockRoster.vue	57	colour only; the press is glass's tap-squish. The row's colour beats glass's seat ink (a seat link
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockSavedViews.vue	39	class: face === 'row' ? 'dock-saved dock-saved--row tap-squish' : 'dock-trigger dock-select-trigger dock-saved',
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockSavedViewsLive.vue	59	:class="face === 'row' ? 'dock-saved dock-saved--row tap-squish' : 'dock-saved'"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/chrome/dock/components/DockSearch.vue	252	class="dock-search-field tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/provenance/ProvenanceBar.vue	175	class="provenance-bar__appendix-link hit-slop tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/provenance/ProvenanceBar.vue	189	class="provenance-bar__handle hit-slop tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	src/platform/provenance/ProvenanceBar.vue	228	class="provenance-bar__appendix-link hit-slop tap-squish"
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	421	/** `pressed`: inside a seat glass squishes under the pointer's press (`.tap-squish:active`). */
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	445	pressed: !!m.closest(".tap-squish:active"),
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	470	// the press's own squish (glass's `.tap-squish:active` scale, snapping where the row's colour
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/browser/platform/chrome/dock/Dock.roster-hover.browser.spec.ts	25	expect(row.classList.contains("tap-squish"), "it presses like the rows").toBe(true);
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/component/charts/legend/dp2-case.spec.ts	216	it("the provenance handle and the roster rows ride glass's tap-squish", () => {
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/component/charts/legend/dp2-case.spec.ts	217	expect(read("src/platform/provenance/ProvenanceBar.vue")).toMatch(/provenance-bar__handle hit-slop tap-squish/);
+tap-squish	atlas	u/o95-r13-atlas	b8f85a55	tests/component/charts/legend/dp2-case.spec.ts	218	expect(read("src/platform/chrome/dock/components/DockRoster.vue")).toMatch(/class="dock-roster__row tap-squish"/);
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/frame/PlateDial.vue	102	class="plate-dial tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/charts/frame/PlateDock.vue	495	<span class="plate-dock__handle tap-squish" data-plate-dock-handle :data-subject="id">
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockGlossary.vue	63	class="dock-glossary dock-glossary--row tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockRoster.vue	36	class="dock-roster__row tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockRoster.vue	57	colour only; the press is glass's tap-squish. The row's colour beats glass's seat ink (a seat link
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockSavedViews.vue	39	class: face === 'row' ? 'dock-saved dock-saved--row tap-squish' : 'dock-trigger dock-select-trigger dock-saved',
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockSavedViewsLive.vue	59	:class="face === 'row' ? 'dock-saved dock-saved--row tap-squish' : 'dock-saved'"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/chrome/dock/components/DockSearch.vue	252	class="dock-search-field tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/provenance/ProvenanceBar.vue	175	class="provenance-bar__appendix-link hit-slop tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/provenance/ProvenanceBar.vue	189	class="provenance-bar__handle hit-slop tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	src/platform/provenance/ProvenanceBar.vue	228	class="provenance-bar__appendix-link hit-slop tap-squish"
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	421	/** `pressed`: inside a seat glass squishes under the pointer's press (`.tap-squish:active`). */
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	445	pressed: !!m.closest(".tap-squish:active"),
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	470	// the press's own squish (glass's `.tap-squish:active` scale, snapping where the row's colour
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/browser/platform/chrome/dock/Dock.roster-hover.browser.spec.ts	25	expect(row.classList.contains("tap-squish"), "it presses like the rows").toBe(true);
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/component/charts/legend/dp2-case.spec.ts	216	it("the provenance handle and the roster rows ride glass's tap-squish", () => {
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/component/charts/legend/dp2-case.spec.ts	217	expect(read("src/platform/provenance/ProvenanceBar.vue")).toMatch(/provenance-bar__handle hit-slop tap-squish/);
+tap-squish	atlas	u/o95-r13-latch-atlas	f9710690	tests/component/charts/legend/dp2-case.spec.ts	218	expect(read("src/platform/chrome/dock/components/DockRoster.vue")).toMatch(/class="dock-roster__row tap-squish"/);
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/charts/frame/PlateDial.vue	102	class="plate-dial tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/charts/frame/PlateDock.vue	495	<span class="plate-dock__handle tap-squish" data-plate-dock-handle :data-subject="id">
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockGlossary.vue	63	class="dock-glossary dock-glossary--row tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockRoster.vue	36	class="dock-roster__row tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockRoster.vue	57	colour only; the press is glass's tap-squish. The row's colour beats glass's seat ink (a seat link
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockSavedViews.vue	39	class: face === 'row' ? 'dock-saved dock-saved--row tap-squish' : 'dock-trigger dock-select-trigger dock-saved',
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockSavedViewsLive.vue	59	:class="face === 'row' ? 'dock-saved dock-saved--row tap-squish' : 'dock-saved'"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/chrome/dock/components/DockSearch.vue	252	class="dock-search-field tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/provenance/ProvenanceBar.vue	175	class="provenance-bar__appendix-link hit-slop tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/provenance/ProvenanceBar.vue	189	class="provenance-bar__handle hit-slop tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	src/platform/provenance/ProvenanceBar.vue	228	class="provenance-bar__appendix-link hit-slop tap-squish"
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	421	/** `pressed`: inside a seat glass squishes under the pointer's press (`.tap-squish:active`). */
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	445	pressed: !!m.closest(".tap-squish:active"),
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts	470	// the press's own squish (glass's `.tap-squish:active` scale, snapping where the row's colour
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/browser/platform/chrome/dock/Dock.roster-hover.browser.spec.ts	25	expect(row.classList.contains("tap-squish"), "it presses like the rows").toBe(true);
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/component/charts/legend/dp2-case.spec.ts	216	it("the provenance handle and the roster rows ride glass's tap-squish", () => {
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/component/charts/legend/dp2-case.spec.ts	217	expect(read("src/platform/provenance/ProvenanceBar.vue")).toMatch(/provenance-bar__handle hit-slop tap-squish/);
+tap-squish	atlas	u/r13-k3-atlas	274a5aa7	tests/component/charts/legend/dp2-case.spec.ts	218	expect(read("src/platform/chrome/dock/components/DockRoster.vue")).toMatch(/class="dock-roster__row tap-squish"/);
+tap-squish	home-assistant	apx/union-w12	a002175dc	frontend/src/tiles/chip.ts	34	class: `${chipVariants({ interactive: true, shape, size: "lg" })} tap-squish chip-form`,
+tap-squish	home-assistant	apx/union-w12	a002175dc	frontend/src/tiles/chip.ts	7	* sign of on, at the library's band strength. The press is the library's (`tap-squish`), the focus
+tap-squish	home-assistant	master	52f45838c	frontend/src/tiles/chip.ts	34	class: `${chipVariants({ interactive: true, shape, size: "lg" })} tap-squish chip-form`,
+tap-squish	home-assistant	master	52f45838c	frontend/src/tiles/chip.ts	7	* sign of on, at the library's band strength. The press is the library's (`tap-squish`), the focus
+tap-squish	keyframes.js	kf662	d1265c38	demo/components/instrument/pane/channel-controls/EasingField.vue	122	`data-icon-only`) and takes glass's CSS press, `.tap-squish`
+tap-squish	keyframes.js	kf662	d1265c38	demo/components/instrument/pane/channel-controls/EasingField.vue	130	class="button tap-squish focus-ring absolute inset-y-0 end-1 my-auto"
+tap-squish	keyframes.js	kf662	d1265c38	demo/components/instrument/pane/channel-controls/EasingField.vue	40	class="control-surface glass-control-edge glass-capsule-hover tap-squish focus-ring transition-control flex h-(--control-h-md) w-full min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-pill ps-3 pe-10 text-dropdow
+tap-squish	keyframes.js	origin/master	fae4b7c4	demo/components/instrument/pane/channel-controls/EasingField.vue	122	`data-icon-only`) and takes glass's CSS press, `.tap-squish`
+tap-squish	keyframes.js	origin/master	fae4b7c4	demo/components/instrument/pane/channel-controls/EasingField.vue	130	class="button tap-squish focus-ring absolute inset-y-0 end-1 my-auto"
+tap-squish	keyframes.js	origin/master	fae4b7c4	demo/components/instrument/pane/channel-controls/EasingField.vue	40	class="control-surface glass-control-edge glass-capsule-hover tap-squish focus-ring transition-control flex h-(--control-h-md) w-full min-w-0 cursor-pointer items-center justify-between gap-1.5 rounded-pill ps-3 pe-10 text-dropdow
+tap-squish	speedtest	glass-10.1	4af04ba0	src/components/admin/AdminDataSourceToggle.vue	110	class="text-small tap-squish pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+tap-squish	speedtest	glass-10.1	4af04ba0	src/components/survey/AddressAutocomplete.vue	74	class="tap-squish w-full cursor-pointer rounded-xl px-3 py-2 text-left text-prose transition-colors hover:bg-accent/10 data-[highlighted]:bg-accent/10 data-[highlighted]:text-prose"
+tap-squish	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyResultDock.vue	113	class="result-dock-pill tap-squish"
+tap-squish	speedtest	glass-10.1	4af04ba0	src/features/speedtest/ui/PhaseTimeline.vue	34	class="timeline-region tap-squish"
+tap-squish	speedtest	glass-10.1	4af04ba0	src/layouts/AdminDashboardLayout.vue	72	(0..1) drives a `scale(1 - value * 0.05)` tap-squish —
+useLiquidPress	gaggle	site-r-w6	41d4964e	dashboard/proto/R/kit/press/plate.css	48	/* The press that resized the row (pass 3 gap 11): glass's Button runs useLiquidPress, which writes an
+useLiquidPress	gaggle	site-r-w6	41d4964e	dashboard/proto/kit/press/plate.css	48	/* The press that resized the row (pass 3 gap 11): glass's Button runs useLiquidPress, which writes an
+useLiquidPress	gaggle	site-r-w6	41d4964e	dashboard/src/report/styles/plate.css	52	/* The press that resized the row (pass 3 gap 11): glass's Button runs useLiquidPress, which writes an
+useLiquidPress	keyframes.js	kf662	d1265c38	demo/components/instrument/transport/composables/usePlayActuation.ts	38	*    `useLiquidPress` releases on blur/pointerleave for the same reason.
+useLiquidPress	keyframes.js	kf662	d1265c38	demo/styles/playback-idiom.css	84	Button already presses with its own spring scale (useLiquidPress), so the
+useLiquidPress	keyframes.js	kf662	d1265c38	test/demo/instrument/channel-options-render-edge.test.ts	27	* (`useDragMorph`), and `number-field` (its stepper `Button` → `useLiquidPress`
+useLiquidPress	keyframes.js	origin/master	fae4b7c4	demo/components/instrument/transport/composables/usePlayActuation.ts	38	*    `useLiquidPress` releases on blur/pointerleave for the same reason.
+useLiquidPress	keyframes.js	origin/master	fae4b7c4	demo/styles/playback-idiom.css	84	Button already presses with its own spring scale (useLiquidPress), so the
+useLiquidPress	keyframes.js	origin/master	fae4b7c4	test/demo/instrument/channel-options-render-edge.test.ts	27	* (`useDragMorph`), and `number-field` (its stepper `Button` → `useLiquidPress`
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyReview.vue	108	import { useLiquidPress } from "@mkbabb/glass-ui/motion";
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyReview.vue	125	// R5 — NEVER call useLiquidPress inside v-for. Pre-allocate one instance
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyReview.vue	131	// `useSpringPress` into `useLiquidPress`); the pill's 5% scale is bound below.
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyReview.vue	132	const pressMap = new Map<string, ReturnType<typeof useLiquidPress>>();
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyReview.vue	135	pressMap.set(step.id, useLiquidPress({ squish: false }));
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/components/survey/SurveyReview.vue	57	bound via pre-allocated Map (R5: NEVER call useLiquidPress
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/layouts/AdminDashboardLayout.vue	163	import { useLiquidPress } from "@mkbabb/glass-ui/motion";
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/layouts/AdminDashboardLayout.vue	177	const logoutPress = useLiquidPress({ squish: false });
+useLiquidPress	speedtest	glass-10.1	4af04ba0	src/layouts/AdminDashboardLayout.vue	69	glass-ui's `useLiquidPress({ squish: false })` (the 7.0.0
+useLiquidPress	value.js	origin/master	b447e4304	demo/palettes/inspector/PaletteInspector.vue	186	import { useLiquidPress } from "@mkbabb/glass-ui/motion";
+useLiquidPress	value.js	origin/master	b447e4304	demo/palettes/inspector/PaletteInspector.vue	292	const press = useLiquidPress({
+useLiquidPress	value.js	origin/master	b447e4304	demo/test/palettes/ss8-b12-cures.test.ts	13	* `useLiquidPress`, wrapped only to observe its keyboard leg.
+useLiquidPress	value.js	origin/master	b447e4304	demo/test/palettes/ss8-b12-cures.test.ts	25	useLiquidPress: (...args: Parameters<typeof actual.useLiquidPress>) => {
+useLiquidPress	value.js	origin/master	b447e4304	demo/test/palettes/ss8-b12-cures.test.ts	26	const r = actual.useLiquidPress(...args);
+useLiquidPress	value.js	val-431	8d68b2a4f	demo/palettes/inspector/PaletteInspector.vue	186	import { useLiquidPress } from "@mkbabb/glass-ui/motion";
+useLiquidPress	value.js	val-431	8d68b2a4f	demo/palettes/inspector/PaletteInspector.vue	292	const press = useLiquidPress({
+useLiquidPress	value.js	val-431	8d68b2a4f	demo/test/palettes/ss8-b12-cures.test.ts	13	* `useLiquidPress`, wrapped only to observe its keyboard leg.
+useLiquidPress	value.js	val-431	8d68b2a4f	demo/test/palettes/ss8-b12-cures.test.ts	25	useLiquidPress: (...args: Parameters<typeof actual.useLiquidPress>) => {
+useLiquidPress	value.js	val-431	8d68b2a4f	demo/test/palettes/ss8-b12-cures.test.ts	26	const r = actual.useLiquidPress(...args);
+useSpecularTracking	speedtest	glass-10.1	4af04ba0	src/design/register.css	21	(the WC LIQUIDHOVER consumer; useSpecularTracking is

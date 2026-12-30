@@ -1,0 +1,22 @@
+FAIL A1 · a tapped control sets detent 0.85, on touch · light {"t":506,"d":0.4,"log":[0.4]}
+FAIL A1 · a tapped control sets detent 0.85, on touch · dark {"t":506,"d":0.4,"log":[0.4]}
+FAIL A1 · the same under Reduce Motion {"t":506,"d":0.4}
+PASS A1 · a tap swaps the detents and the detent, as a sheet fitted to its content does 
+FAIL A2 · 240 px more by tap, then less · no detents {"start":{"t":547,"cut":-21,"log":[]},"grow":{"all":240,"hi":547,"lo":307,"big":1,"moved":1},"up":{"t":307,"cut":-21,"log":[]},"shrink":{"all":240,"hi":547,"lo":307,"big":1,"moved":1},"end":{"t":547,"cut":-21,"log":[]}}
+PASS A2 · 240 px more by script, then less · no detents 
+FAIL A2 · 240 px more by tap, then less · detents 0.4 and 0.9 at 0.9, a short body {"start":{"t":524,"cut":-29,"d":0.9,"log":[]},"grow":{"all":18,"hi":524,"lo":506,"big":1,"moved":1},"up":{"t":506,"cut":193,"d":0.4,"log":[0.4]},"shrink":{"all":18,"hi":524,"lo":506,"big":1,"moved":1},"end":{"t":524,"cut":-29,"d":0.4,"log":[0.4]}}
+PASS A2 · 240 px more by script, then less · detents 0.4 and 0.9 at 0.9, a short body 
+FAIL A2 · 240 px more by tap, then less · detents 0.4 and 0.9 at 0.9, 7 rows {"start":{"t":383,"cut":-29,"d":0.9,"log":[]},"grow":{"all":123,"hi":506,"lo":383,"big":1,"moved":1},"up":{"t":506,"cut":334,"d":0.4,"log":[0.4]},"shrink":{"all":0,"hi":506,"lo":506,"big":0,"moved":0},"end":{"t":506,"cut":94,"d":0.4,"log":[0.4]}}
+PASS A2 · 240 px more by script, then less · detents 0.4 and 0.9 at 0.9, 7 rows 
+FAIL A3 · focus on a row past the edge glides {"a":{"all":452,"hi":506,"lo":54,"big":1,"moved":1}}
+FAIL A4 · a row focused under the foot is seen · light {"top":797.265625,"bottom":844.265625,"foot":771,"hit":false,"active":true,"clip":"inset(0px -8px 496px)"}
+FAIL A4 · a row focused under the foot is seen · dark {"top":797.265625,"bottom":844.265625,"foot":771,"hit":false,"active":true,"clip":"inset(0px -8px 496px)"}
+FAIL A5 · a wheel up on the sheet at its lowest rung leaves it on the screen · modal {"lowest":900,"offMs":92,"dim":0,"end":540}
+FAIL A5 · a wheel up on the sheet at its lowest rung leaves it on the screen · live {"lowest":900,"offMs":100,"dim":1,"end":540}
+FAIL A5 · a list wheeled to its top, then wheeled again: the sheet stays {"a":{"all":584,"hi":719,"lo":135,"big":0.206,"moved":32},"end":0.4}
+FAIL A6 · a list inside a wrapper: a finger on it at half raises the sheet {"r0":422,"one":{"y":526,"max":1272,"t":422,"d":0.5},"four":{"y":1272,"max":1272,"t":68,"d":0.92}}
+FAIL A6 · a list inside a wrapper, contain: a finger on it at half raises the sheet {"r0":422,"one":{"y":498,"max":1272,"t":422,"d":0.5},"four":{"y":1272,"max":1272,"t":422,"d":0.5}}
+FAIL A7 · rows drawn again under a moving finger; raised, it rests and says so {"t":127,"open":true,"d":0.4,"page":"hidden","pe":"none"}
+PASS A7 · rows drawn again under a moving finger; dragged shut, it closes 
+FAIL A8 · reduced motion, a body that grows {"a":{"all":240,"hi":524,"lo":284,"big":1,"moved":1},"o":{"all":0,"hi":1,"lo":1,"big":0,"moved":0}}
+attack2 cure chromium: 5 of 21 pass
