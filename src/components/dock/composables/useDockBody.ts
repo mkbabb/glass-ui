@@ -1595,7 +1595,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
      *  dock): all that is held in the page's px goes with it, so nothing is carried from the place it
      *  left. A change of the seats is seen after it has happened, and it can move the dock too. A root
      *  whose growth from its start, its middle or its end does not say where it stands is read once
-     *  more at its old size: that is where it stood. */
+     *  more at its old size and in its old posture: that is where it stood. The read ends no
+     *  transition of the root's: it writes lengths over `auto` only, and what the posture eases
+     *  turns back and forth at the value it shows. */
     function followPage(el: HTMLElement): void {
         const was = layout;
         if (!was) return;
@@ -1609,9 +1611,13 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         if (holds(b.l + layoutShed - was.l, dw) && holds(b.t - was.t, dh)) return;
         if (Math.abs(dw) > 0.5 || Math.abs(dh) > 0.5) {
             const css = el.style.cssText;
-            el.style.cssText = `${css};transition:none;box-sizing:border-box;flex:none;min-width:0;max-width:none;min-height:0;max-height:none;width:${w}px;height:${h}px`;
+            const cls = el.className;
+            el.classList.toggle("expanded", lastPosture);
+            el.classList.toggle("collapsed", !lastPosture);
+            el.style.cssText = `${css};box-sizing:border-box;width:${w}px;min-width:${w}px;height:${h}px;min-height:${h}px`;
             b = rectOf(el);
             el.style.cssText = css;
+            el.className = cls;
         }
         const x = b.l + layoutShed - was.l;
         const y = b.t - was.t;

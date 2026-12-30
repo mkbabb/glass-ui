@@ -15,6 +15,11 @@
 // length of the one that came or went, in one frame. And a seat that came after the window was
 // resized threw the dock back to where it had stood before.
 //
+// The dock tells a move of the page by a second read of its own place at its old size. A place the
+// host gives the open dock is not a move of the page: read so, it took the glass there in one frame,
+// up to 687 px. And the read ended what was easing on the dock's root, a host's fade or the glass's
+// own level, which landed in that frame.
+//
 // The folded face that an open leaves holds its place on both axes, and so does the word beside its
 // glyph: the glyph's 16 px floor went with the posture, so a 14 px glyph shrank as the dock opened
 // and the word stepped a pixel aside. And a face shorter than the row it opened to rose by half the
@@ -39,6 +44,8 @@ interface Frame {
     left: number;
     right: number;
     root: number;
+    fade: number;
+    level: number;
     ink: Record<string, Ink>;
 }
 
@@ -92,12 +99,13 @@ async function onPage(form: Form, motion: "no-preference" | "reduce", width: num
 
 /** The dock's painted frames for 700 ms, from the frame before `act` on. `push` moves the page in the
  *  same flush as the last change of the film. */
-const film = (page: Page, act: "seat" | "swap" | "open", turn = 0, push = false, scroll = 900) =>
+const film = (page: Page, act: "seat" | "swap" | "open" | "fold", turn = 0, push = false, scroll = 900) =>
     page.evaluate(
         ({ name, turn, push, scroll }) =>
             new Promise<Frame[]>((done) => {
                 const dock = document.querySelector<HTMLElement>(".glass-dock")!;
                 const plate = dock.querySelector(":scope > .dock-plate")!;
+                const css = getComputedStyle(dock);
                 const frames: Frame[] = [];
                 const read = () => {
                     const ink: Record<string, Ink> = {};
@@ -108,7 +116,12 @@ const film = (page: Page, act: "seat" | "swap" | "open", turn = 0, push = false,
                         if (box.width) ink[el.dataset.ink!] = [box.left, box.top, opacity];
                     }
                     const { top: glass, left, right } = plate.getBoundingClientRect();
-                    frames.push({ t: performance.now(), glass, left, right, root: dock.getBoundingClientRect().top, ink });
+                    frames.push({ t: performance.now(), glass, left, right, root: dock.getBoundingClientRect().top, fade: Number(css.opacity), level: Number(css.getPropertyValue("--glass-level")), ink });
+                };
+                const go = (what: typeof name) => {
+                    if (what === "open") dock.querySelector<HTMLElement>(".dock-layer--summary")!.click();
+                    else if (what === "fold") dock.querySelector(".dock-layer--full")!.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+                    else void (window as Fixed)[what]!();
                 };
                 const channel = new MessageChannel();
                 const start = performance.now();
@@ -116,10 +129,9 @@ const film = (page: Page, act: "seat" | "swap" | "open", turn = 0, push = false,
                     read();
                     if (frames.length === 1) {
                         if (push && !turn) (window as Fixed).push!();
-                        if (name === "open") dock.querySelector<HTMLElement>(".dock-layer--summary")!.click();
-                        else void (window as Fixed)[name]!();
+                        go(name);
                         // The page scrolls under the travel, and the change turns back.
-                        if (turn && name !== "open") setTimeout(() => (push ? (window as Fixed).push!() : window.scrollBy(0, scroll), void (window as Fixed)[name]!()), turn);
+                        if (turn) setTimeout(() => (push ? (window as Fixed).push!() : window.scrollBy(0, scroll), go(name === "open" ? "fold" : name)), turn);
                     }
                     if (performance.now() - start > 700) done(frames);
                     else requestAnimationFrame(() => channel.port2.postMessage(0));
@@ -147,6 +159,9 @@ function steady(frames: Frame[], motion: "no-preference" | "reduce"): void {
             if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - was[2]), name).toBeLessThanOrEqual(0.35);
         }
 }
+
+/** The largest change of `of` from one painted frame to the next. */
+const step = (frames: Frame[], of: (f: Frame) => number) => Math.max(...frames.slice(1).map((f, i) => Math.abs(of(f) - of(frames[i]!))));
 
 describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
     describe.each([1440, 390])("at %i px", (width) => {
@@ -256,6 +271,47 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
                     }
                 }
             }, dir);
+        });
+
+        it.each([
+            ["centred by a translate", ".glass-dock{position:fixed;bottom:8px;right:20px}.glass-dock.expanded{right:auto;left:50%;translate:-50% 0}"],
+            ["centred by a margin", ".glass-dock{position:fixed;bottom:8px;right:20px}.glass-dock.expanded{right:auto;left:50%;margin-left:-69px}"],
+            ["lifted", ".glass-dock{position:fixed;bottom:8px;left:20px}.glass-dock.expanded{bottom:32px}"],
+            ["aligned by its row", "#row{height:300px;align-items:end!important}#row:has(.expanded){align-items:start!important}"],
+        ])("a dock its host places elsewhere when it opens goes there and back with no jump: %s", async (_, content) => {
+            await onPage("folded", motion, width, async (page) => {
+                await page.addStyleTag({ content });
+                await page.waitForTimeout(200);
+                for (const act of ["open", "fold"] as const) {
+                    const frames = await film(page, act);
+                    const travels = ([(f) => f.left, (f) => f.glass] as Array<(f: Frame) => number>).map((of) => [Math.abs(of(frames.at(-1)!) - of(frames[0]!)), step(frames, of)] as const).filter(([travel]) => travel > 15);
+                    expect(travels.length, act).toBeGreaterThan(0);
+                    for (const [travel, most] of travels) expect(most / travel, act).toBeLessThanOrEqual(0.5);
+                }
+            });
+        });
+
+        it("what eases on the dock's root eases on through a change the page moves it in", async () => {
+            await onPage("kept", motion, width, async (page) => {
+                await page.addStyleTag({ content: ".glass-dock{transition:opacity 2s linear,--glass-level 2s linear}.glass-dock.dim{opacity:0;--glass-level-dock:0}" });
+                await page.evaluate(() => document.querySelector(".glass-dock")!.classList.add("dim"));
+                await page.waitForTimeout(100);
+                const frames = await film(page, "seat", 0, true);
+                for (const of of [(f: Frame) => f.fade, (f: Frame) => f.level]) {
+                    expect(of(frames[0]!)).toBeGreaterThan(0.6);
+                    expect(step(frames, of)).toBeLessThanOrEqual(0.2);
+                }
+            });
+        });
+
+        it("what the posture eases on the dock's root turns back from the value it shows", async () => {
+            await onPage("folded", motion, width, async (page) => {
+                await page.addStyleTag({ content: ".glass-dock{position:fixed;bottom:8px;right:20px;transition:opacity 600ms linear}.glass-dock.expanded{right:auto;left:50%;opacity:0}" });
+                const frames = await film(page, "open", 250, false, 0);
+                expect(Math.min(...frames.map((f) => f.fade))).toBeLessThan(0.8);
+                expect(frames.at(-1)!.fade).toBeGreaterThan(0.9);
+                expect(step(frames, (f) => f.fade)).toBeLessThanOrEqual(0.2);
+            });
         });
 
         it("the folded face an open leaves holds its place", async () => {
