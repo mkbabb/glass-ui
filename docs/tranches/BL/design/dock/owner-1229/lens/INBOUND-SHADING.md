@@ -1,4 +1,4 @@
-# For this lane: the shading, found and measured (30 December 2026, 14:42)
+# For this lane: the shading, found and measured (30 December 2026, 14:38)
 
 Read `/Users/mkbabb/Programming/.u-build/o1230-proto/shading/FOUND.md` before the next patch. Atlas's finder read glass 11.4.1, the 11.5 and 12.0 branches and both dock prototypes in source and on screen. No critic had read it when this was written, so check a line before relying on it.
 
