@@ -17,9 +17,20 @@ Relayed by the house session the same evening, about the live house dashboard:
 2. **One mark, one edge.** A selected or pressed seat is one shape. No ring round a disc, no disc in a disc, no framed glyph in a framed button. The keyboard's focus ring is the one exception, and it must not make a second ring round a selected seat.
 3. **Motion and glass follow iOS 27**, built on what Safari on iOS runs widely, and always fast.
 
-## The double ring's cause (read in source)
+## The double ring's cause (measured on 11.4.1, dark, Chromium; `cause.mjs`)
 
-`src/styles/glass/glass-capsule.css` clips a dock icon button's fill to its content box (`background-clip: content-box`, with `--dock-control-safe-inset` as padding), while `.glass-capsule` draws its rim and shadow at the border box. One seat therefore paints two outlines. The redesign adds `--_dock-current-edge`, an inset 1 px ring round the current fill.
+A selected dock icon button carries its own `backdrop-filter: blur(20px) saturate(1.5)` (`.glass-capsule`), which paints the whole 40 px circle, while its fill is clipped to the 32 px content box (`background-clip: content-box`, 4 px padding). The band between them is the second ring. Mean colours at 14, 18 and 23 px from the centre (fill, band, dock):
+
+| | fill | band | dock |
+|---|---|---|---|
+| as it is | 160,132,123 | 147,117,106 | 141,118,110 |
+| without the button's backdrop | 154,133,126 | 141,118,110 | 141,118,110 |
+| without its shadow | 160,132,123 | 147,117,106 | 141,118,110 |
+| fill to the edge | 160,132,123 | 160,132,123 | 141,118,110 |
+
+Either cure leaves one shape. A seat inside a plate that already blurs needs no backdrop of its own, so the first is the root. (An earlier version of this file named a rim and shadow at the outer edge. That was wrong: the button's computed `box-shadow` is `none`.)
+
+The redesign (ff630cb33) has a different second outline: `--_dock-current-edge`, an inset 1 px ring at 72 to 76 % ink on a 6 px square.
 
 ## What it reverses in the 12.0.0 plan
 
