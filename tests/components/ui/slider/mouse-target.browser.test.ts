@@ -115,4 +115,53 @@ describe("a Slider's target", () => {
                     await context.close();
                 }
             }, 60_000);
+
+    for (const scheme of ["light", "dark"] as const)
+        for (const width of [1440, 390] as const)
+            it(`drags the end it pressed where two are close, ${engineName} ${scheme} ${width}`, async () => {
+                const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } });
+                try {
+                    const page = await context.newPage();
+                    await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
+                    await page.addScriptTag({ content: built.bundle });
+                    const remount = () =>
+                        page.evaluate((dark) => {
+                            document.body.replaceChildren();
+                            const { mount, CLOSE } = (window as unknown as { fixture: { mount(d: boolean, s: unknown): void; CLOSE: object } }).fixture;
+                            mount(dark, CLOSE);
+                            return Object.keys(CLOSE);
+                        }, scheme === "dark");
+                    const ends = (name: string) =>
+                        page.locator(`[id="${name}"] [role="slider"]`).evaluateAll((all) =>
+                            all.map((end) => {
+                                const box = end.getBoundingClientRect();
+                                return { value: Number(end.getAttribute("aria-valuenow")), x: box.x + box.width / 2, y: box.y + box.height / 2, across: box.width };
+                            }),
+                        );
+                    for (const name of await remount())
+                        for (const pressed of [0, 1]) {
+                            await remount();
+                            await page.mouse.move(0, 0);
+                            await page.waitForTimeout(100);
+                            const before = await ends(name);
+                            const [own, other] = [before[pressed]!, before[1 - pressed]!];
+                            // On the pressed end's disc, on the side the other end is, then 30 px away from it.
+                            const apart = Math.hypot(other.x - own.x, other.y - own.y);
+                            const [ux, uy] = [(other.x - own.x) / apart, (other.y - own.y) / apart];
+                            const off = own.across / 2 - 1.5;
+                            const [x, y] = [own.x + ux * off, own.y + uy * off];
+                            await page.mouse.move(x, y);
+                            await page.mouse.down();
+                            await page.mouse.move(x - ux * 30, y - uy * 30, { steps: 5 });
+                            await page.mouse.up();
+                            await page.waitForTimeout(50);
+                            const after = await ends(name);
+                            const says = `${name}, the ${pressed ? "upper" : "lower"} end`;
+                            expect(after[1 - pressed]!.value, `${says}: the other stays`).toBeCloseTo(other.value, 1);
+                            expect(Math.abs(after[pressed]!.value - own.value), `${says}: it moves`).toBeGreaterThan(8);
+                        }
+                } finally {
+                    await context.close();
+                }
+            }, 60_000);
 });

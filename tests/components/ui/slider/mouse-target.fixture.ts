@@ -1,4 +1,5 @@
-// The page the mouse-target witness reads: every shape of Slider, well apart.
+// The page the mouse-target witness reads: every shape of Slider, well apart,
+// or the ranges whose ends are close.
 
 import "../../presentations/presentations.fixture.css";
 import { createApp, h, ref } from "vue";
@@ -21,7 +22,19 @@ export const SLIDERS: Record<string, Props> = {
     marked: { size: "lg", variant: "spectrum", class: "marked" },
 };
 
-export function mount(dark: boolean): void {
+/** Ranges whose ends are close, each end's reach over the other's disc: a small slider's
+ *  14 px apart, a medium's 22 px. */
+const near = (box: number, apart: number, length = 240): Props => ({ step: 0.01, modelValue: [50, 50 + (100 * apart) / (length - box)] });
+export const CLOSE: Record<string, Props> = {
+    small: { size: "sm", ...near(12, 14) },
+    "small, flat": { size: "sm", expand: false, ...near(12, 14) },
+    "medium, flat": { size: "md", expand: false, ...near(20, 22) },
+    "inverted, flat": { size: "sm", expand: false, inverted: true, ...near(12, 14) },
+    "right to left, flat": { size: "sm", expand: false, dir: "rtl", ...near(12, 14) },
+    "vertical, flat": { size: "sm", expand: false, orientation: "vertical", ...near(12, 14, 160) },
+};
+
+export function mount(dark: boolean, sliders: Record<string, Props> = SLIDERS): void {
     document.documentElement.classList.toggle("dark", dark);
     // A mark a site draws in the thumb's pseudo-element, its sheet ahead of glass's.
     const own = document.createElement("style");
@@ -33,7 +46,7 @@ export function mount(dark: boolean): void {
         h(
             "div",
             { style: "display: grid; gap: 48px; padding: 48px; justify-items: start" },
-            Object.entries(SLIDERS).map(([name, props]) => h(One, { key: name, name, options: props })),
+            Object.entries(sliders).map(([name, props]) => h(One, { key: name, name, options: props })),
         ),
     ).mount(host);
 }
