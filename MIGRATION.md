@@ -5,6 +5,15 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
+## 11.6.1
+
+A patch: nothing is removed or renamed.
+
+- **A dark dock's glass is stronger.** For 11.6.0's thinner one, set `--dock-plate-expanded-tier:
+  var(--glass-veil-dock)` and `--dock-plate-collapsed-tier: var(--glass-veil-wash)` on the dock.
+- **A row of many icon Buttons** no longer shrinks to fit: add `flex-wrap` to the row, or `shrink` to the Buttons.
+- **A Button round a part taller than itself** takes the class `py-0`, as in 11.5.0 and 11.6.0.
+
 ## 11.6.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build.
@@ -73,7 +82,9 @@ the new ink unless it sets that too.
 - **A primary Button's plate** is a honey in light, and in dark a brighter one with words in the page's colour. Your own
   `--glass-capsule-fill`, on the Button or round it, replaces it.
 - **A quiet Button's words in light** read `--muted-foreground-strong`, and so do the words of a
-  ToggleGroup item that is off, in both themes. Where you set `--muted-foreground`, set the strong one too.
+  ToggleGroup item that is off, in both themes. **Set `--muted-foreground-strong` wherever you set
+  `--muted-foreground`**, in each theme and on each surface: with the first left at glass's own, quiet
+  words and icons turn brown in light.
 - **Code that parses glass's plate.** `--glass-veil-ink` is `var(--card)` in light, and the rungs above
   and beside the base are `min(…, var(--glass-bound))`. Resolve them on an element.
 
@@ -155,7 +166,20 @@ the new ink unless it sets that too.
   fill.
 - **With a mouse a Select trigger takes no block padding from your CSS.** One whose CSS leaves its height to
   the content (`height: auto`) and pads it takes the class `h-auto`, and keeps the padding.
-- **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem.
+- **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem. It is a
+  flex row and no longer a grid, so `grid-template-columns` of your own needs `display: grid` beside it. In
+  11.5.0 and 11.6.0 a LabeledSwitch stacked too; from 11.6.1 a Switch or a Checkbox that is
+  all the field holds stays on its name's line, at the line's end under 36rem.
+- **A Button has a block padding**, 15% of its size: 6px above and below at 40px, where it had none. It
+  adds nothing to one row, and words that wrap stand clear of the edge. It is added to a line or a tile
+  of your own as well, 13px on a 44px Button: where a Button holds a part taller than itself, give the
+  Button the class `py-0`, or `padding-block: 0`. The same goes for an `as-child` Button.
+- **On touch an icon Button has no least width of 44px**, and in a full flex row 11.5.0 and 11.6.0 let it be
+  squeezed. From 11.6.1 it keeps its size there; before that, `flex: none` on it. A row of
+  many that counted on the squeeze takes `flex-wrap`, or `shrink` on the Buttons.
+- **A Sheet with `detents` draws a line under its head and over its foot**, 1px at 8% of the page's ink. In
+  light it had the veil's own colour and wasn't seen. To leave it out:
+  `[data-slot="sheet-content"] :is([data-slot="dialog-header"], [data-slot="dialog-footer"]) { border-color: transparent; }`.
 - **A Select trigger whose own CSS gives it a line over 30px grows with a long value**, as enlarged text does.
   For one line, set `-webkit-line-clamp: 1` on the trigger's `span`, or use a class: glass's larger
   type classes, `text-2xl` and up and `leading-8` and up keep the height and the one line.
@@ -178,6 +202,13 @@ the new ink unless it sets that too.
 | `--route-card-enter-scale` | 0.98 | 1 | set it |
 | `--route-page-clock`, `--route-page-exit-clock` | (new) | 370ms, 222ms | (new) |
 | `--feedback-state-strength` on a StatusDot | whole | 35% for a good, waiting or active mark | `--feedback-state-strength: 100%;` on the mark or round it |
+
+### The press mark
+
+- **Glass writes `data-press`** on any control of its own while it is pressed, and for 120 ms at least:
+  a Button, a Chip, a tab, a row. If your page has an attribute of that name, your rules for it land on
+  every held control: give yours another name. Glass leaves alone one that is on the element already.
+  12.0.0 calls it `data-glass-press`.
 
 ### Direction, forms and find
 
