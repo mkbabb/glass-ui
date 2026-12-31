@@ -239,8 +239,10 @@ describe("PROPORTION §1.1 — the library space series", () => {
                 .map(([, prelude]) => `${relative(".", file)}: @media ${prelude.trim()}`);
         });
 
-        // The caption floor's arm is type, not spacing: the one other width query here.
+        // The caption floor's arm is type, and the plate's is the width a phone's Select list
+        // has before it is measured: neither is spacing, and no other width query is here.
         expect(widthConditional).toEqual([
+            "src/styles/glass/overlay-plate.css: @media (width < 30rem)",
             "src/styles/tokens/light-dark.css: @media (width < 768px)",
             "src/styles/tokens/sizing.css: @media (max-width: 768px)",
         ]);
