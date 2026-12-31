@@ -544,6 +544,12 @@
         animation: gl-theme-out var(--_theme-turn) var(--ease-standard) both !important;
     }
 
+    /* No new picture is taken. WebKit still runs the animation a rule gives one, as the
+       Reduce Motion crossfade above does, so none is given. */
+    :root[data-glass-theme-turn="view"]::view-transition-new(root) {
+        animation: none !important;
+    }
+
     :root[data-glass-theme-turn="color"],
     :root[data-glass-theme-turn="color"] > body {
         transition-property: color, background-color !important;
