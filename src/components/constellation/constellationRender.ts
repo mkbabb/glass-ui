@@ -3,9 +3,8 @@ import type {
     ConstellationField,
     ConstellationPalette,
     ConstellationPointer,
-    ConstellationRipple,
 } from "./constellationTypes";
-import { parallaxNodePos } from "./constellationField";
+import { handLight, parallaxNodePos } from "./constellationField";
 import { DEFAULT_K_FLOOR, DEFAULT_PALETTE } from "./constants";
 
 /** Visual sizes floor independently from field geometry. */
@@ -81,6 +80,9 @@ export function drawEdges(
     ctx.globalAlpha = 1;
 }
 
+/** How much more of its ink a node shows with the hand on it. */
+const LIT = 0.3;
+
 /** Paint ambient nodes, applying only the visual parallax offset. */
 export function drawNodes(
     ctx: CanvasRenderingContext2D,
@@ -91,7 +93,6 @@ export function drawNodes(
     parallax = 0,
 ): void {
     const scale = kVisOf(field);
-    ctx.globalAlpha = opacity;
     for (const node of field.nodes) {
         const position = parallaxNodePos(
             node,
@@ -100,55 +101,11 @@ export function drawNodes(
             field.h,
             parallax,
         );
+        ctx.globalAlpha = Math.min(1, opacity * (1 + LIT * handLight(field, node.x, node.y)));
         ctx.fillStyle = node.dim ? palette.nodeDim : palette.node;
         ctx.beginPath();
         ctx.arc(position.x, position.y, node.r * scale, 0, Math.PI * 2);
         ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-}
-
-/** Paint the pointer node after its focus edges. */
-export function drawPointer(
-    ctx: CanvasRenderingContext2D,
-    field: ConstellationField,
-    pointer: ConstellationPointer | null,
-    palette: ConstellationPalette,
-    opacity = 1,
-): void {
-    if (!pointer || pointer.x < 0) return;
-    ctx.globalAlpha = 0.55 * opacity;
-    ctx.fillStyle = palette.node;
-    ctx.beginPath();
-    ctx.arc(pointer.x, pointer.y, 2.6 * kVisOf(field), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-}
-
-/** Paint and retire tap/flick ripples. */
-export function drawRipples(
-    ctx: CanvasRenderingContext2D,
-    field: ConstellationField,
-    now: number,
-    ripples: ConstellationRipple[],
-    palette: ConstellationPalette,
-    opacity = 1,
-): void {
-    const scale = kVisOf(field);
-    ctx.strokeStyle = palette.line;
-    for (let i = ripples.length - 1; i >= 0; i--) {
-        const ripple = ripples[i];
-        if (ripple.start < 0) ripple.start = now;
-        const phase = (now - ripple.start) / 900;
-        if (phase >= 1) {
-            ripples.splice(i, 1);
-            continue;
-        }
-        ctx.globalAlpha = (1 - phase) * 0.5 * opacity;
-        ctx.lineWidth = 1.4 * scale;
-        ctx.beginPath();
-        ctx.arc(ripple.x, ripple.y, (8 + phase * 130) * scale, 0, Math.PI * 2);
-        ctx.stroke();
     }
     ctx.globalAlpha = 1;
 }

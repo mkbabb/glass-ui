@@ -334,7 +334,7 @@ export interface ConstellationProps {
     opacityCeiling?: number;
     /** Seed for a reproducible field (number or hashed string); omit for `Math.random`. */
     seed?: number | string;
-    /** Decorative steer-toward-cursor + tap ripples. Default true; auto-off under reduced-motion. */
+    /** Nodes near the pointer lean a few px toward it and go home. Default true; auto-off under reduced-motion. */
     pointerReactive?: boolean;
     /**
      * Click-to-warp: a click warps the focal node to the nearest
@@ -414,13 +414,8 @@ export interface ConstellationProps {
     /**
      * The interactive-BACKGROUND feed. A full-bleed
      * `pointer-events:none` background constellation cannot listen for its own
-     * pointer, so it reads the route chassis's ONE window pointer broadcaster
-     * (`useRoutePointer`, provided by the route chassis) and feeds a SUBTLE pointer
-     * WELL — the attractor/engagement over the shared field, projected by
-     * `constellationWellMapping` and applied by the KEPT per-node well integrator
-     * (`constellationWell.ts`, byte-frozen — the pointer feeds it, it does not
-     * replace it). The background influence is subtle (~2–6%, longer half-life);
-     * the canvas STAYS `pointer-events:none` (the broadcaster is the source). Default
+     * pointer, so it reads the page's (`useRoutePointer`, one window listener a route) and
+     * leans to it as a foreground field does to its own. Default
      * OFF — a foreground demo owns its own host listeners; only a background sets this.
      */
     backgroundInteractive?: boolean;

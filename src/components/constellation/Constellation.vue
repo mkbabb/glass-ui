@@ -11,8 +11,8 @@ const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
 
 /**
  * Constellation — a slow, geometric proximity-graph lattice rendered on the
- * Canvas2D substrate. Nodes drift and bounce; near nodes link with distance-falloff
- * hairlines; the web leans toward the cursor and a flick fires a focal burst. It
+ * Canvas2D substrate. Nodes are laid evenly and turn slowly round their homes; near nodes
+ * link with distance-falloff hairlines, and lean a few px toward the pointer. It
  * composes `useCanvas2D` over the shared lifecycle leaf, inheriting offscreen and
  * tab-hidden parking plus the reduced-motion static frame without a local scheduler.
  *
@@ -63,7 +63,7 @@ const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 // Interactive-background behavior follows the FourierField
 // pattern). A full-bleed `pointer-events:none` background cannot listen for its own
 // pointer, so it reads the route chassis's ONE window broadcaster (provided by the route
-// chassis — `StoryHero`) and feeds a SUBTLE well over the shared field. The broadcaster is
+// chassis — `StoryHero`) and leans to it. The broadcaster is
 // reused when an ancestor already provided one (one listener per route). The route read is
 // built ONLY for a background (`backgroundInteractive`); a foreground demo owns its own host
 // listeners, so it stays undefined there and the field is host-driven as before.

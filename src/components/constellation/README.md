@@ -1,9 +1,9 @@
 # Constellation
 
-A slow, geometric proximity-graph lattice — a field of nodes that drift on constant velocities,
-bounce off the bounds, and join with hairline edges wherever two fall within `link` px, so the web
+A slow, geometric proximity-graph lattice — a field of nodes laid evenly, each turning slowly
+round its own home, that join with hairline edges wherever two fall within `link` px, so the web
 continually re-triangulates. It is a Canvas2D substrate primitive: the neutral lattice (edges,
-nodes, pointer-web, tap ripples) ships in the library; any focal/branded mark (a flagged "anomaly"
+nodes, the lean to a hand) ships in the library; any focal/branded mark (a flagged "anomaly"
 node, an annotation callout) is painted by the consumer through an injected `drawOverlay` pass.
 
 It is the Canvas2D sibling of the WebGL substrates ([`Aurora`](../aurora/), [`Blob`](../blob/)):
@@ -15,7 +15,7 @@ All three compose the same lifecycle/park contract — the constellation over
 > **Research-backed.** This README documents the constellation as it ships, with the proximity-graph
 > and Canvas2D-substrate techniques cited under [`## References`](#references) (the Garey–Johnson
 > proximity-graph / particle-network-motif ancestry). The neutral lattice — drifting nodes,
-> distance-falloff edges, pointer steer, ripples — ships in the library; the branded focal content
+> distance-falloff edges, the lean to a hand — ships in the library; the branded focal content
 > (an anomaly ring, an annotation callout) stays a consumer skin painted through `drawOverlay`, not a
 > library export. The focal node is a first-class engine concept: a **click-to-warp** spring
 > (`warpTo` + `warpOnClick`), an auto-**`wander`** cadence, and a pointer-held **`gravityWell`** all
@@ -31,8 +31,8 @@ import { Constellation } from "@mkbabb/glass-ui/constellation";
 
 A **proximity graph** (a geometric / unit-disk graph) animated frame by frame:
 
-- **Field** — `count` nodes seeded in the canvas, each with a constant velocity. They drift and
-  reflect off the walls. Any two nodes within `link` px are joined by a hairline edge whose opacity
+- **Field** — `count` nodes laid evenly in the canvas (a Poisson-disc fill), each with a home it
+  strays from by an eighth of a spacing at most, on turns of 20 to 32 seconds. Any two nodes within `link` px are joined by a hairline edge whose opacity
   falls off with distance (`alpha ∝ 1 − d²/link²`), so the lattice is never static — it continually
   re-triangulates as nodes pass in and out of range. This is the same "near neighbours are linked,
   far ones are not" structure as the canonical particle-network motif, but slow and geometric, not a
@@ -42,9 +42,9 @@ A **proximity graph** (a geometric / unit-disk graph) animated frame by frame:
   reproducible web — the same field every load, which a capture/snapshot mode needs. Omit it for a
   fresh `Math.random` field per mount.
 - **Passes** — the render is independent passes over the same field, sharing only the 2D context:
-  edges, ambient node dots, the pointer-web, and the tap ripples — then the consumer's `drawOverlay`
+  edges and ambient node dots — then the consumer's `drawOverlay`
   LAST. The split keeps the neutral lattice and the branded skin cleanly separated: the library
-  paints the four neutral passes; the consumer paints whatever focal content it wants on top.
+  paints the two neutral passes; the consumer paints whatever focal content it wants on top.
 - **Substrate** — it composes the shared [`useCanvas2D`](../../../composables/glass/canvas2d/)
   Canvas2D substrate, which owns the canvas lifecycle: dpr-clamped resize, the RAF loop, and the
   full pause machinery (offscreen, tab-hidden, reduced-motion). The constellation never bootstraps
@@ -142,7 +142,7 @@ function drawFocal(ctx: CanvasRenderingContext2D, field: ConstellationField, now
 | `link` | `number` | `132` | edge-join radius (px at the 1280 base width; scaled by `k`) |
 | `speed` | `number` | `0.16` | node drift speed |
 | `seed` | `number \| string` | — | omit → fresh `Math.random` field; supply → reproducible `mulberry32` field (string hashed via `hashString`) |
-| `pointerReactive` | `boolean` | `true` | nodes steer gently toward the cursor + taps drop ripples (disabled under reduced-motion) |
+| `pointerReactive` | `boolean` | `true` | nodes near the pointer lean up to 6 px toward it, and three lines join it to the nearest; both go when it stops or leaves (disabled under reduced-motion) |
 | `warpOnClick` | `boolean` | `false` | pointer activation warps the focal node to the nearest drifting node; Enter/Space targets the field center through the same warp owner. Enabling it gives the host a named button contract. Disabled under reduced-motion |
 | `wander` | `boolean \| { minIdle?, jitter? }` | `false` | auto-DRIFT: a periodic auto-pick re-points the focal node to a random node on a jittered cadence, on the SAME warp spring (no second rAF). `true` uses the 8–16s default cadence; the object tunes `minIdle`/`jitter` (ms). PRM-gated — the cadence lives inside the `!reducedMotion` step block, so under reduced-motion it never advances |
 | `gravityWell` | `boolean \| { holdMs?, gain?, reach?, ramp?, maxSpeed? }` | `false` | pointer hold/release and keyboard press/release drive the same inverse-square well target. Enabling it gives the host a named button contract. `true` uses the tokenised defaults; an object overrides them. Disabled under reduced-motion |
@@ -213,11 +213,14 @@ A flagged-node **label/callout** (a dashed tether + a monospace caption) is the 
 
 When `pointerReactive` (the default, off under reduced-motion):
 
-- **Steer** — nodes within reach of the cursor curve gently TOWARD it but keep their speed, so the
-  lattice leans in without clumping or accelerating; the slow geometric drift is preserved.
-- **Pointer-web** — the cursor itself joins the web: faint edges link it to every node within reach,
-  plus a soft cursor node.
-- **Ripple** — a tap/click drops an expanding ring that fades over ~0.9s.
+- **Lean** — nodes near the pointer are drawn toward it: 6 px at the most for a near one, 4 for a far
+  one, whole at 0.45 of the reach and nothing at the pointer itself, so none can gather on it. A
+  little more of their ink shows there. The reach is 120 px or two and a half spacings, and up to
+  420 px where nodes are few. The lean is in within a quarter of a second, does not grow with the
+  pointer's speed, and goes 0.6 s after a mouse stops, or as soon as the pointer leaves. A mouse at
+  rest is answered again once it has gone 3 px, or is pressed.
+- **Lines** — three at the most, from the pointer to the three nodes nearest it, fainter with length.
+- **Tap** — a tap leans the nodes round it the same way, held 240 ms so it is seen.
 
 Listeners attach to the host element and map viewport coordinates into canvas-local px via
 `getBoundingClientRect`, keeping the mapping correct under CSS scale or zoom. Route backgrounds

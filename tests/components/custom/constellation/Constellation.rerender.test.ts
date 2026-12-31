@@ -109,7 +109,7 @@ it("a pinned node's drift runs on through a re-render with equal objects, its an
     const control = await pinnedRun(false);
     queue = [];
     const rerendered = await pinnedRun(true);
-    expect(control.moved).toBeGreaterThan(5);
+    expect(control.moved).toBeGreaterThan(2);
     expect(rerendered.moved).toBeGreaterThan(control.moved * 0.9);
     expect(rerendered.sameDrift).toBe(true);
     expect(rerendered.sameLeg).toBe(true);

@@ -13,34 +13,23 @@ import { hashString, mulberry32 } from "../../../composables/glass/procedural/pr
 import { usePointerVelocityField } from "../../../composables/motion/pointer/usePointerVelocityField";
 import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
 import {
-    constellationWellMapping,
-    snapshotField,
-} from "../../../composables/motion/pointer/pointerFieldMappings";
-import {
-    appendPointerWeb,
     buildEdges,
     refitField,
-    seedField,
+    handLines,
+    layField,
     stepField,
     type ConstellationField,
     type ConstellationPalette,
     type ConstellationPointer,
     type ConstellationProps,
-    type ConstellationRipple,
 } from "../constellationField";
 import {
-    fireBurst,
     readInteractionConfig,
     warpSettled as fieldWarpSettled,
     warpTo as warpFieldTo,
 } from "../constellationInteraction";
-import {
-    drawEdges,
-    drawNodes,
-    drawPointer,
-    drawRipples,
-    readPalette,
-} from "../constellationRender";
+import { drawEdges, drawNodes, readPalette } from "../constellationRender";
+import { createHandWatch } from "../evenField";
 import {
     BASE_WIDTH,
     DEFAULT_PALETTE,
@@ -67,14 +56,6 @@ export interface UseConstellationOptions {
     routePointer?: () => ConstellationRoutePointerRead | null;
 }
 
-const ROUTE_WELL_OVERRIDE = {
-    gain: 5200,
-    reach: 480,
-    maxSpeed: 1.6,
-    soften: 24,
-    ramp: 4,
-} as const;
-const ROUTE_WELL_STRENGTH = 0.5;
 const FROZEN_NOW = 0;
 
 export interface ConstellationExpose {
@@ -126,8 +107,7 @@ export function useConstellation(
     const speed = 0.16;
     const parallax = DEFAULT_PARALLAX;
     const warpOnClick = (): boolean => props.warpOnClick ?? false;
-    const gravityWell = () =>
-        props.gravityWell || (routePointer ? { ...ROUTE_WELL_OVERRIDE } : false);
+    const gravityWell = () => props.gravityWell || false;
 
     // A seeded field draws from a generator made from its seed, fresh at each seeding, so a
     // field replaced by a live change of count or seed is the one a load with those props shows.
@@ -160,21 +140,14 @@ export function useConstellation(
     const { field } = state;
     let { wanderOverride, wellOverride } = state;
     const pointer: ConstellationPointer = { x: -1, y: -1 };
-    const ripples: ConstellationRipple[] = [];
+    // Whether the field leans this frame; the pointer's place is eased by `pointerField`.
+    const watchHand = createHandWatch();
+    // A press answers a pointer that has not moved, wherever on the page it lands.
+    let presses = 0;
     const toLocalRef = ref<
         ((point: { clientX: number; clientY: number }) => ConstellationPointer | null) | null
     >(null);
-    const pointerField = usePointerVelocityField(
-        routePointer
-            ? {
-                  respectReducedMotion: true,
-                  halfLifeMs: 600,
-                  mass: 1.3,
-                  damping: 0.9,
-                  attractorResponse: 0.5,
-              }
-            : { respectReducedMotion: true },
-    );
+    const pointerField = usePointerVelocityField({ respectReducedMotion: true });
     const rendererStatus = shallowRef<RendererStatus>(pendingRenderer("canvas2d"));
 
     let handle: ReturnType<typeof useCanvas2D> | null = null;
@@ -330,6 +303,9 @@ export function useConstellation(
             handle?.wake();
         };
 
+        const onPress = (): void => void presses++;
+        window.addEventListener("pointerdown", onPress, { capture: true, passive: true });
+
         const target = hostRef.value ?? canvas;
         const listeners: Array<[
             string,
@@ -346,14 +322,12 @@ export function useConstellation(
         if (!routePointer) {
             listen("pointerenter", (() => {
                 if (still()) return;
-                pointerField.onPointerEnter();
                 handle?.wake();
             }) as EventListener);
             listen("pointermove", ((event: PointerEvent) => {
                 if (reducedMotionNow() || still()) return;
-                pointerField.onPointerMove(event);
                 const local = toLocal(event);
-                if (props.pointerReactive !== false && local) {
+                if (local) {
                     pointer.x = local.x;
                     pointer.y = local.y;
                 } else {
@@ -367,7 +341,6 @@ export function useConstellation(
                 handle?.wake();
             }) as EventListener);
             listen("pointerleave", (() => {
-                pointerField.onPointerLeave();
                 pointer.x = -1;
                 pointer.y = -1;
                 releaseWell();
@@ -376,8 +349,8 @@ export function useConstellation(
                 if (reducedMotionNow() || still()) return;
                 const local = toLocal(event);
                 if (!local) return;
-                if (props.pointerReactive !== false)
-                    ripples.push({ ...local, start: -1 });
+                pointer.x = local.x;
+                pointer.y = local.y;
                 if (warpOnClick()) warpFieldTo(field, local.x, local.y);
                 if (props.gravityWell && field.well) {
                     field.well.x = local.x;
@@ -461,7 +434,7 @@ export function useConstellation(
                         if (field.nodes.length) {
                             refitField(field, previousWidth, previousHeight);
                         } else {
-                            field.nodes = seedField(rng, count(), w, h, speed);
+                            field.nodes = layField(rng, count(), w, h, speed);
                             field.warp.x = w / 2;
                             field.warp.y = h / 2;
                         }
@@ -504,7 +477,7 @@ export function useConstellation(
                     if (replaceQueued && presence <= PRESENCE_EPSILON) {
                         replaceQueued = false;
                         rng = seeded();
-                        field.nodes = seedField(rng, count(), w, h, speed);
+                        field.nodes = layField(rng, count(), w, h, speed);
                         field.focalIndex = -1;
                         field.warp.targetIdx = -1;
                         field.warp.x = w / 2;
@@ -533,54 +506,35 @@ export function useConstellation(
 
                     if (routePointer && !staticFrame) {
                         const route = routePointer();
-                        let inside = false;
-                        if (route?.active) {
-                            const rect = canvas.getBoundingClientRect();
-                            if (rect.width && rect.height) {
-                                const x =
-                                    (route.x * window.innerWidth - rect.left) /
-                                    rect.width;
-                                const y =
-                                    (route.y * window.innerHeight - rect.top) /
-                                    rect.height;
-                                inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
-                                if (inside) pointerField.setPointer(x, y);
-                            }
-                        }
-                        pointerField.setActive(inside);
+                        const rect = route?.active ? canvas.getBoundingClientRect() : null;
+                        const at = (v: number, view: number, from: number, size: number) =>
+                            size ? (v * view - from) / size : -1;
+                        const x = rect ? at(route!.x, window.innerWidth, rect.left, rect.width) : -1;
+                        const y = rect ? at(route!.y, window.innerHeight, rect.top, rect.height) : -1;
+                        const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+                        pointer.x = inside ? x * w : -1;
+                        pointer.y = inside ? y * h : -1;
                     }
 
+                    const reactive = !!routePointer || props.pointerReactive !== false;
+                    const place = reactive && !staticFrame && pointer.x >= 0 ? pointer : null;
+                    const hand = watchHand(place, now, presses);
+                    if (place) pointerField.setPointer(place.x / w, place.y / h);
+                    // A hand that arrives is met where it is, not chased from where the last one left.
+                    if (hand.arrived) pointerField.reset();
                     pointerField.tick(staticFrame ? 0 : deltaMs);
-                    if (routePointer && field.well && !staticFrame) {
-                        const mapped = constellationWellMapping(
-                            snapshotField(pointerField),
-                        );
-                        field.well.x = mapped.x * w;
-                        field.well.y = mapped.y * h;
-                        field.well.target =
-                            mapped.engagement * ROUTE_WELL_STRENGTH;
-                    }
-
-                    const pointerReactive = props.pointerReactive !== false;
-                    const livePointer = pointerReactive ? pointer : null;
-                    let velocity: ConstellationPointer | null = null;
-                    if (livePointer && !staticFrame) {
-                        const value = pointerField.velocity.value;
-                        velocity = { x: (value.x * w) / 60, y: (value.y * h) / 60 };
-                        if (pointer.x >= 0)
-                            fireBurst(field, pointer, pointerField.burst.value, ripples);
-                    }
-                    if (!staticFrame)
+                    if (!staticFrame) {
+                        const eased = pointerField.smoothedPosition.value;
                         stepField(
                             field,
                             k,
                             speed,
-                            livePointer,
+                            hand.on ? { x: eased.x * w, y: eased.y * h } : null,
                             dt,
                             fieldNow,
                             rng,
-                            velocity,
                         );
+                    }
 
                     const accentIndex = props.accentEdges
                         ? field.pinnedIndex >= 0
@@ -588,24 +542,15 @@ export function useConstellation(
                             : field.focalIndex
                         : -1;
                     const edges = buildEdges(field, linkDrawn, accentIndex, E_MAX);
-                    if (pointerReactive && !staticFrame)
-                        appendPointerWeb(edges, field, linkDrawn, pointer, E_MAX);
+                    // The pointer is joined to its three nearest nodes.
+                    const { x: ax, y: ay, to } = handLines(field);
+                    for (const { node, share } of to)
+                        edges.push({ ax, ay, bx: node.x, by: node.y, alpha: share, accent: 0, focus: 1 });
 
                     const opacity = ceilingDrawn * presence;
                     ctx.clearRect(0, 0, w, h);
                     drawEdges(ctx, field, edges, palette, opacity);
-                    drawNodes(
-                        ctx,
-                        field,
-                        palette,
-                        opacity,
-                        livePointer,
-                        staticFrame ? 0 : parallax,
-                    );
-                    if (pointerReactive && !staticFrame) {
-                        drawPointer(ctx, field, pointer, palette, opacity);
-                        drawRipples(ctx, field, now, ripples, palette, opacity);
-                    }
+                    drawNodes(ctx, field, palette, opacity, null, parallax);
 
                     if (props.drawOverlay) {
                         ctx.save();
@@ -635,6 +580,7 @@ export function useConstellation(
         cleanup = () => {
             if (holdTimer !== undefined) clearTimeout(holdTimer);
             paletteObserver?.disconnect();
+            window.removeEventListener("pointerdown", onPress, { capture: true });
             for (const [type, listener] of listeners)
                 target.removeEventListener(type, listener);
             pointerField.dispose();
