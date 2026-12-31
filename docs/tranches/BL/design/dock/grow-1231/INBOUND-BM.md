@@ -10,3 +10,7 @@ Every seat of this lane reads this before DESIGN.md, and the design says how it 
 ## A site already does it (2026-12-31 06:10)
 
 Gaggle's record popup grows from the card or row that was pressed and goes back into it. Read, change nothing, and never load its live site: `/Users/mkbabb/Programming/gaggle-site/.worktrees/misses/dashboard/src/report/motion/grow.ts` (the growth, with its ghosts), `morph.ts` beside it (a plate whose height travels on transform and opacity alone: a top cap that stands, a middle band scaled with no corners in it, a foot that rides; it replaced an animated `clip-path` for the reason above), and `../page/popup.ts`. That is one answer to "words are never stretched, and Safari's compositor carries it": the design says whether it takes it, and why. The shared piece must be able to replace both files; the critic reads that against gaggle's own calls.
+
+## The first site that will take it (2026-12-31 06:13)
+
+`~/.dev-logs/constellation-1231/sheets/school-grades.md` (local, never commit its text) lists every press on /school-grades that opens something: Find, Filters, the Menu, Notes, the pickers, About. Each opens through a small wrapper the shared piece can replace. Read the design against that list. Other sites' sheets land in the same folder.
