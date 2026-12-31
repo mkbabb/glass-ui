@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { mulberry32 } from "@glass/composables/glass/procedural/prng";
 import { handLines, layField, refitField, seedField, stepField } from "@glass/components/constellation/constellationField";
 import type { ConstellationField } from "@glass/components/constellation";
-import { createHandWatch, reachOf, spacingOf } from "@glass/components/constellation/evenField";
+import { reachOf, spacingOf } from "@glass/components/constellation/evenField";
+import { createHandWatch } from "@glass/components/grounds/hand";
 
 const lay = (seed: number, count = 64, w = 1440, h = 900): ConstellationField => ({
     nodes: layField(mulberry32(seed), count, w, h, 0.16),

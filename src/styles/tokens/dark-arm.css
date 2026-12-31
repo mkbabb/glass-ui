@@ -233,12 +233,11 @@
     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
     --shadow-modal: -4px 4px 0px 0px var(--cartoon-ink-lead);
 
-    /* §5c CONSTELLATION — dark arm. The dark-mode lift: the node
-       tones read 2.7 and 2.1 to 1, so the page's ink over a node
-       keeps 5.9 to 1, and the strongest link 1.22. PLAIN-hsl literals, NEVER light-dark()/var(). */
-    --constellation-node:      rgb(97 84 66);
-    --constellation-node-dim:  rgb(79 68 54);
-    --constellation-line:      hsl(37 38% 64%);
+    /* §5c CONSTELLATION and GridPaper — dark arm: the ink light on a dark paper. */
+    --ground-ink: oklch(0.86 0.07 76);
+    --constellation-node:      var(--ground-ink);
+    --constellation-node-dim:  var(--ground-ink);
+    --constellation-line:      var(--ground-ink);
     /* Anomaly — brightened for the deep canvas (same neutral-default register;
        the consumer still overrides to its brand). */
     --constellation-accent:    hsl(20 70% 60%);
@@ -246,10 +245,7 @@
        run a touch lower than light to keep the field recessive. */
     --constellation-edge-alpha:          0.20;
     --constellation-edge-focus-alpha:  0.32;
-    /* §7 — the ink ground needs MORE field presence than cream to read at all, so
-       the dark alpha is modestly HIGHER than the light arm — but still BELOW the
-       slides 1.0 max-legibility reference (the recessive midpoint, not 1.0). */
-    --constellation-alpha:               0.88;
+    --constellation-alpha:               1;
     /* ACCENT-edge skin — dark arm. The floor stays 0 (the dark
        ground already lifts the hairlines, so no perceptual-floor lift is needed); the
        accent-incident multiplier runs a touch louder on the deeper ground so the

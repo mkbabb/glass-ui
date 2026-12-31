@@ -2,7 +2,6 @@
 import { computed, useTemplateRef, watch } from "vue";
 import { type ConstellationProps } from "./constellationField";
 import { useConstellation } from "./composables/useConstellation";
-import { useRoutePointer } from "../../composables/motion/pointer/useRoutePointer";
 import { cn } from "../_shared/class-names";
 import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
 import { installPress } from "../../composables/motion/engage/engageMarks";
@@ -42,7 +41,8 @@ const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
  * auto-derive needs.
  */
 const props = withDefaults(defineProps<ConstellationProps>(), {
-    count: 64,
+    fit: "meet",
+    degree: 3,
     pointerReactive: true,
     warpOnClick: false,
     wander: false,
@@ -59,22 +59,6 @@ const props = withDefaults(defineProps<ConstellationProps>(), {
 const hostRef = useTemplateRef<HTMLElement>("hostRef");
 const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 
-// Interactive-background behavior follows the FourierField
-// pattern). A full-bleed `pointer-events:none` background cannot listen for its own
-// pointer, so it reads the route chassis's ONE window broadcaster (provided by the route
-// chassis — `StoryHero`) and leans to it. The broadcaster is
-// reused when an ancestor already provided one (one listener per route). A foreground field
-// is host-driven, so the read is null there; `backgroundInteractive` is live either way.
-const route = useRoutePointer();
-const routePointer = () =>
-    props.backgroundInteractive
-        ? {
-              x: route.pointer.value.x,
-              y: route.pointer.value.y,
-              active: route.active.value,
-          }
-        : null;
-
 const interactive = computed(
     () => !props.backgroundInteractive && (props.warpOnClick || !!props.gravityWell),
 );
@@ -86,7 +70,7 @@ const interactionLabel = computed(() =>
           : "Move the constellation focal point",
 );
 
-const expose = useConstellation(props, hostRef, canvasRef, { routePointer });
+const expose = useConstellation(props, hostRef, canvasRef);
 watch(expose.rendererStatus, (status) => emit("rendererStatus", status), {
     immediate: true,
     flush: "sync",
@@ -152,6 +136,13 @@ installPress();
         position: relative;
         inline-size: 100%;
         block-size: 100%;
+    }
+
+    /* Lines a reader asked for more contrast against, or whose colours the system sets. */
+    @media (forced-colors: active), (prefers-contrast: more) {
+        .constellation-canvas {
+            visibility: hidden;
+        }
     }
 
     .constellation-canvas {

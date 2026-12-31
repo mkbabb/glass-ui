@@ -5,12 +5,13 @@
 // nearer than one spacing, and a node only ever leaves its home by a bounded turn and a
 // bounded lean. Nothing adds speed to a node, so no heap can form under a held pointer.
 
-/** Nodes a Poisson-disc fill lays to one spacing squared of area. */
-const FILL = 0.62;
-/** The hand's reach at the least and at the most, CSS px, and the least in spacings. */
-export const HAND_REACH = 120;
+import { HAND_REACH } from "../grounds/hand";
+
+/** The hand's reach over a field at the most, px, and at the least in spacings. */
 const REACH_MOST = 420;
 const REACH_SPACINGS = 2.5;
+/** Nodes a Poisson-disc fill lays to one spacing squared of area. */
+const FILL = 0.62;
 /** A link's reach, in spacings. */
 export const LINK_SPACINGS = 1.5;
 
@@ -142,23 +143,6 @@ export function turnAt(h: Home, t: number): [number, number] {
     ];
 }
 
-/**
- * The share of a lean at `d` px from the hand, for a reach of `r`: none at the hand, so nothing
- * is pulled on to it, whole at 0.45 of the reach, and none, with no slope, at the reach.
- */
-export function leanAt(d: number, r = HAND_REACH): number {
-    const x = d / r;
-    return x >= 1 ? 0 : 3.494 * x * (1 - x * x) ** 2;
-}
-
-/** A hand over the field: its place, px, its strength, 0 to 1, and how far it reaches, px. */
-export interface Hand {
-    x: number;
-    y: number;
-    s: number;
-    r: number;
-}
-
 /** The homes nearest a hand that a field asks after. */
 export const NEAR = 13;
 /**
@@ -190,56 +174,4 @@ export function stepLines<N>(lines: readonly HandLine<N>[], nearest: readonly N[
     for (const node of three)
         if (next.length < LINES && !next.some((l) => l.node === node)) next.push({ node, ink: 0 });
     return next;
-}
-
-const RISE_S = 0.08;
-const FALL_S = 0.15;
-
-/** Bring the hand's strength toward its target over `dt` seconds. */
-export function easeHand(hand: Hand, on: boolean, dt: number): void {
-    hand.s += ((on ? 1 : 0) - hand.s) * (1 - Math.exp(-dt / (on ? RISE_S : FALL_S)));
-    if (!on && hand.s < 0.005) hand.s = 0;
-}
-
-/** How far a place `d` px from the hand is lit, 0 to 1. */
-export function litAt(hand: Hand, x: number, y: number): number {
-    if (hand.s === 0) return 0;
-    const q = ((x - hand.x) ** 2 + (y - hand.y) ** 2) / hand.r ** 2;
-    return q >= 1 ? 0 : hand.s * (1 - q) ** 2;
-}
-
-/** A mouse that has stopped is let go after this long, so no lean stands under what is read. */
-const IDLE_MS = 600;
-/** Once let go, a mouse has to travel this far to be answered again, px, or be pressed. */
-const TRAVEL = 3;
-/** A tap is held this long, so its answer finishes rising. */
-const TAP_MS = 240;
-
-/**
- * Whether the field should lean to the pointer this frame. `place` is the pointer in the
- * field's own px, null when it is not over the field; `presses` counts the page's presses.
- */
-export function createHandWatch(): (
-    place: { x: number; y: number } | null,
-    now: number,
-    presses?: number,
-) => { on: boolean; arrived: boolean } {
-    let last: { x: number; y: number } | null = null;
-    let movedAt = -Infinity;
-    let since = -Infinity;
-    let was = false;
-    let pressed = 0;
-    return (place, now, presses = 0) => {
-        const travel = place && last ? Math.hypot(place.x - last.x, place.y - last.y) : Infinity;
-        const moved = !!place && (presses !== pressed || (was ? travel > 0 : travel >= TRAVEL));
-        if (moved) movedAt = now;
-        pressed = presses;
-        const over = !!place && now - movedAt < IDLE_MS;
-        const arrived = over && !was && now - since >= TAP_MS;
-        if (arrived) since = now;
-        // At rest, travel is from where the pointer stopped.
-        if (moved || !place) last = place && { ...place };
-        was = over || now - since < TAP_MS;
-        return { on: was, arrived };
-    };
 }

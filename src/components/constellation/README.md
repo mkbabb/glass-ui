@@ -32,9 +32,10 @@ import { Constellation } from "@mkbabb/glass-ui/constellation";
 A **proximity graph** (a geometric / unit-disk graph) animated frame by frame:
 
 - **Field** — `count` nodes laid evenly in the canvas (a Poisson-disc fill), each with a home it
-  strays from by an eighth of a spacing at most, on turns of 20 to 32 seconds. Any two nodes within `link` px are joined by a hairline edge whose opacity
-  falls off with distance (`alpha ∝ 1 − d²/link²`), so the lattice is never static — it continually
-  re-triangulates as nodes pass in and out of range. This is the same "near neighbours are linked,
+  strays from by an eighth of a spacing at most, on turns of 20 to 32 seconds. A node has up to
+  three links, none crossing another, each within one and a half spacings or, where its neighbours
+  stand farther off, within three spacings or 160 px. The links are
+  chosen between homes, so none comes or goes as the nodes turn. This is the same "near neighbours are linked,
   far ones are not" structure as the canonical particle-network motif, but slow and geometric, not a
   dense particle storm.
 - **Determinism** — the node layout is driven by glass-ui's single-source seeded PRNG
@@ -138,11 +139,16 @@ function drawFocal(ctx: CanvasRenderingContext2D, field: ConstellationField, now
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `count` | `number` | `64` | node count |
-| `link` | `number` | — | edge-join radius (px at the 1280 base width; scaled by `k`). Omit it and a link reaches one and a half spacings at any size |
+| `count` | `number` | — | how many nodes. Omit it and the field has one each `spacing` |
+| `spacing` | `number` | `96` | the nearest two nodes stand, in px. With `count` it follows from the count and the size |
+| `nodes` | `readonly StillPoint[]` | — | your own places, each a share of a box of `aspect`. Those nearer than `spacing` to one already kept are left out, in the order given; none is moved or added |
+| `aspect` | `number` | `1` | the width over the height of the box `nodes` stand in |
+| `fit` | `"meet" \| "slice" \| "fill"` | `"meet"` | that whole box in the field, the field filled and the box cut, or the box stretched to the field's own shape |
+| `degree` | `number` | `3` | the most links a node has. Links do not cross |
+| `link` | `number` | — | edge-join radius (px at the 1280 base width; scaled by the field's width over 1280). Omit it and a link reaches one and a half spacings, and farther from a node whose neighbours stand farther off |
 | `speed` | `number` | `0.16` | node drift speed |
 | `seed` | `number \| string` | — | omit → fresh `Math.random` field; supply → reproducible `mulberry32` field (string hashed via `hashString`) |
-| `pointerReactive` | `boolean` | `true` | nodes near the pointer lean up to 6 px toward it, and three lines join it to the nearest; both go when it stops or leaves (disabled under reduced-motion) |
+| `pointerReactive` | `boolean` | `true` | nodes near the page's pointer lean up to 6 px toward it, and three lines join it to the nearest; both go when it stops or leaves. It is read from the page, so a field that is `pointer-events: none` answers too (off under reduced motion) |
 | `warpOnClick` | `boolean` | `false` | pointer activation warps the focal node to the nearest drifting node; Enter/Space targets the field center through the same warp owner. Enabling it gives the host a named button contract. Disabled under reduced-motion |
 | `wander` | `boolean \| { minIdle?, jitter? }` | `false` | auto-DRIFT: a periodic auto-pick re-points the focal node to a random node on a jittered cadence, on the SAME warp spring (no second rAF). `true` uses the 8–16s default cadence; the object tunes `minIdle`/`jitter` (ms). PRM-gated — the cadence lives inside the `!reducedMotion` step block, so under reduced-motion it never advances |
 | `gravityWell` | `boolean \| { holdMs?, gain?, reach?, ramp?, maxSpeed? }` | `false` | pointer hold/release and keyboard press/release drive the same inverse-square well target. Enabling it gives the host a named button contract. `true` uses the tokenised defaults; an object overrides them. Disabled under reduced-motion |
@@ -222,7 +228,7 @@ When `pointerReactive` (the default, off under reduced-motion):
 - **Lines** — three at the most, from the pointer to the three nodes nearest it, fainter with length.
 - **Tap** — a tap leans the nodes round it the same way, held 240 ms so it is seen.
 
-Listeners attach to the host element and map viewport coordinates into canvas-local px via
+The lean reads the page's one pointer feed. The warp and the well listen on the host element and map viewport coordinates into canvas-local px via
 `getBoundingClientRect`, keeping the mapping correct under CSS scale or zoom. Route backgrounds
 consume the shared route-pointer feed and register no per-instance host pointer listeners.
 
@@ -407,27 +413,45 @@ re-expressed as the `label` / anchor / `resolved` state closed over this fn.
 
 ---
 
-## Tokens — the `--constellation-*` legibility vocabulary
+## Tokens
 
-The library ships a `--constellation-*` light/dark token block as its **own legibility identity** (the
-hard-won dark-mode-lift / field-yields-to-type intelligence). Both arms are **plain-hsl literals**,
-NEVER `light-dark()` and NEVER a `var()` alias to a neutral-ladder token — Canvas2D silently rejects a
-`light-dark()` value into `strokeStyle`/`fillStyle` (it would paint a wrong/inverted color), so the
-`:root`/`.dark` cascade carries two literals. The token contract
-locks this (no `light-dark(` substring NOR any transitive `var()` to a `light-dark()`-bearing token).
+The field's colours are hues. How strong each is drawn comes from the page: the ground law
+([`grounds/law.ts`](../grounds/law.ts)) finds the opacity at which an ink stands a set contrast off the
+paper and `--foreground` keeps 4.5:1 over it.
 
-| Token | Role | Boundary |
+| Token | Glass's value | What it does |
 |---|---|---|
-| `--constellation-node` / `--constellation-node-dim` | the two node tones (the `.dark` arm LIFTS them off the ink ground) | **library legibility** |
-| `--constellation-line` | the hairline edge/pointer-web stroke color (plain-hsl, never `--foreground`) | **library legibility** |
-| `--constellation-edge-alpha` | the ambient hairline-edge alpha multiplier | **library legibility** |
-| `--constellation-edge-focus-alpha` | the focus/pointer-web edge multiplier (a touch stronger near the active point) | **library legibility** |
-| `--constellation-alpha` | the field-yields-to-type translucency knob (the global field dimmer) | **library legibility** |
-| `--constellation-accent` | the anomaly/focal **tint** — the library ships a NEUTRAL default | **consumer preset** (slides aliases it to `--ncsu-red`) |
+| `--ground-ink` | a warm brown in light, a warm cream in dark | the hue of the nodes and the links here, and of GridPaper's lines |
+| `--constellation-node` | `var(--ground-ink)` | the nodes' hue alone |
+| `--constellation-line` | `var(--ground-ink)` | the hue of the links and of the lines to the hand |
+| `--constellation-node-size` | `4px` | the middle node's width; a far one is 0.7 of it and a near one 1.4 |
+| `--constellation-alpha` | `1` | the field's strength, 0 to 1, as a share of what each ink stands off the paper |
+| `--constellation-accent` | a muted rust | the links of the flagged node, with `accentEdges` |
+| `--constellation-edge-accent-alpha` | `0.30`, `0.34` in dark | the opacity of those links |
 
-Everything except `--constellation-accent` is **universal legibility** (a node color that reads on a
-dark ground is universal, not deck-identity), so it evolves in the library. Only the brand accent is
-the consumer's preset — the single legitimate preset boundary.
+On glass's own page the inks come to this. The last column holds under a hand, where a node and its
+links are stronger.
+
+| | Off the page | `--foreground` over it | Under a hand |
+|---|---|---|---|
+| a near node, light | 2.9 | 5.78 | 4.83 |
+| a near node, dark | 3.2 | 4.97 | 4.60 |
+| a link, light | 1.4 | 11.98 | 8.82 |
+| a link, dark | 1.7 | 9.35 | 6.91 |
+
+`--muted-foreground` reads 3.71 over a link in light and 4.54 in dark, and 2.74 and 3.35 under a hand.
+So mark a bare quiet word with [`v-ground-clear`](../grounds/), and the links stay out of it.
+
+A colour of your own is drawn at the opacity the law gives it, not at full strength: `#cc0000` as
+`--constellation-node` is drawn at 0.25, 0.40 and 0.54 on glass's light page, far node to near. An
+alpha in the colour itself is not read.
+
+The node, line and ink tokens take any CSS colour, a `var()` and a `light-dark()` included.
+`--constellation-accent` goes to the canvas as it is written, so give it a colour in each arm and no
+`light-dark()`.
+
+`--constellation-node-dim`, `--constellation-edge-alpha`, `--constellation-edge-focus-alpha` and
+`--constellation-edge-floor` are read by `readPalette` alone; the field does not draw with them.
 
 #### The numeric interaction cohort
 
@@ -450,13 +474,6 @@ overrides a token to retune the mechanic without touching the engine.
 Note the keyframes.js convention: `--constellation-warp-response` is an ANGULAR period (the ω the
 spring runtime consumes), NOT a settle duration — a smaller value is a STIFFER spring.
 
-**Recessive-by-default calibration.** `--constellation-alpha` ships tuned to the legible-but-RECESSIVE
-midpoint, NOT maximum legibility — the lattice must RECEDE behind type while staying visible on both
-grounds. The two arms are per-mode by construction: a LOWER alpha on light (the cream ground already
-lifts the node tones, so the field can recede further) + a MODESTLY-HIGHER alpha on dark (the ink
-ground needs more presence to read). Both ship BELOW a max-legibility reference, so a drop-in consumer
-inherits a recessive field with zero tuning; a consumer that wants more presence overrides the token.
-
 ---
 
 ## Best practices
@@ -466,13 +483,9 @@ inherits a recessive field with zero tuning; a consumer that wants more presence
   split [`DeckProgress`](../deck-progress/) uses.
 - **Seed for captures.** A snapshot/print/export mode wants a reproducible web — pass a `seed` so the
   field is deterministic frame-over-frame; omit it for live variety.
-- **Tone the palette with tokens.** The neutral passes read the FULL `--constellation-*` set (node /
-  node-dim / line colors + the edge-alpha multipliers + the `--constellation-alpha` field dimmer; see
-  the Tokens section). The library ships a recessive-but-legible default for both light + dark;
-  override any rung at the consumer to retint or re-weight. The field re-samples on a dark-mode flip
-  so the lattice tracks the color mode instead of freezing at the arm it mounted under. **Never** set
-  a `--constellation-*` token to `light-dark()` or a `var(--foreground)`/`var(--neutral-*)` alias —
-  Canvas2D silently rejects it (write a plain-hsl literal per arm; the gate enforces this).
+- **Set the hue, and leave the strength.** Set `--ground-ink` for the whole ground or
+  `--constellation-node` and `--constellation-line` for this field, and `--constellation-alpha` below 1
+  to quiet it. The colours are read again when the theme changes.
 - **Keep the skin in `drawOverlay`.** Anything branded — a red anomaly, an annotation, a domain mark —
   belongs in your overlay pass, not the library. That is the seam that lets one lattice serve many
   consumers without any one consumer's identity leaking into the primitive.
@@ -597,11 +610,13 @@ and no pointer response, and it is decorative (`aria-hidden`).
   only `color` (for example the foreground at 14 %) draws its hairlines in that colour
   at the buckets' weights. The live lattice's `--constellation-edge-alpha` is not
   applied: the host's ink sets the hairlines' strength.
-- Nodes take `--constellation-node`, which the root sets to the live lattice's node tone
-  in both schemes, so they paint that tone at full strength unless the host sets the
-  token. Set both tokens to dim the whole field to texture.
-- `fit` is `meet` (the whole field in the box, default) or `slice` (the box filled,
-  centred and cropped).
+- Nodes take `--constellation-node` at full strength, as it is written. The root sets it to
+  `--ground-ink`. Set both tokens to dim the whole field to texture.
+- With a `spacing`, in px, the places are thinned to it and both inks are `--ground-ink` at the ground
+  law's opacities, as the live field draws them; `--constellation-edge` and `--constellation-node` are
+  not read.
+- `fit` is `meet` (the whole field in the box, default), `slice` (the box filled, centred and
+  cropped) or `fill` (stretched to the box's shape).
 
 It draws places and proximity only. It is not a data-graph renderer: there are no
 labels, no weights from data, no layout and no hover.

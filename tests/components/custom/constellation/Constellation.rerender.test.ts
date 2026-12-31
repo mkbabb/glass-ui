@@ -194,10 +194,13 @@ async function slowingLeg(props: Record<string, unknown> = {}) {
 it("a pinned node held by pause() stays still and resume() runs its leg on from there", async () => {
     const { w, vm, pin, steps, last, stepsFrom } = await slowingLeg();
     vm.pause();
+    for (let i = 0; i < 60; i++) frame(); // the pause eases to a stop
+    const rest = { ...pin() };
+    expect(Math.hypot(rest.x - last.x, rest.y - last.y)).toBeLessThan(5);
     for (let i = 0; i < 190; i++) frame();
-    expect(Math.hypot(pin().x - last.x, pin().y - last.y)).toBe(0);
+    expect(Math.hypot(pin().x - rest.x, pin().y - rest.y)).toBe(0);
     vm.resume();
-    const after = stepsFrom(last, 3);
+    const after = stepsFrom(rest, 12);
     expect(Math.max(...after), `before ${steps.join(", ")}; after ${after.join(", ")}`).toBeLessThanOrEqual(
         Math.max(...steps),
     );
@@ -386,11 +389,14 @@ it.each([
     if (held) avm.pause();
     if (how === "pinNode") vm.pinNode(vm.field.pinnedIndex);
     else await w.setProps({ pinned: 0 });
+    let from = last;
     if (held) {
-        for (let i = 0; i < 30; i++) frame();
+        for (let i = 0; i < 60; i++) frame();
+        const { x, y } = vm.field.nodes[vm.field.pinnedIndex]!;
+        from = { ...last, x, y };
         avm.resume();
     }
-    const after = stepsFrom(last, 12);
+    const after = stepsFrom(from, 12);
     const note = `before ${steps.join(", ")}; after ${after.join(", ")}`;
     expect(vm.field.pinnedIndex).toBe(0);
     // A resume's first frame steps nothing; every frame after it moves the pin on its leg.

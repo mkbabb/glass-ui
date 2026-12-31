@@ -22,22 +22,8 @@ import {
 // feature-dir constants home and ships from THERE (BK #19 W-SHIM-PURGE).
 import { NODE_R_MIN, NODE_R_SPREAD } from "./constants";
 import { stepWell } from "./constellationWell";
-import {
-    easeHand,
-    evenPlaces,
-    HAND_REACH,
-    leanAt,
-    litAt,
-    makeHome,
-    NEAR,
-    reachOf,
-    spacingOf,
-    stepLines,
-    turnAt,
-    type Hand,
-    type HandLine,
-    type Home,
-} from "./evenField";
+import { evenPlaces, makeHome, NEAR, reachOf, spacingOf, stepLines, turnAt, type HandLine, type Home } from "./evenField";
+import { easeHand, HAND_REACH, leanAt, litAt, type Hand } from "../grounds/hand";
 
 // The SHARED field/palette/warp/wander/well/pinned-drift/props TYPE shapes live
 // in the co-located `./constellationTypes`. The step functions below
@@ -61,7 +47,12 @@ interface Life {
     t: number;
     hand: Hand;
     lines: HandLine<ConstellationNode>[];
+    /** The field's spacing, where it was not laid by a count. */
+    spacing?: number;
+    /** Whether a node may take one of the hand's lines. */
+    joins?: (node: ConstellationNode, hand: Hand) => boolean;
 }
+const hidden = new WeakSet<ConstellationNode>();
 const lives = new WeakMap<ConstellationField, Life>();
 const lifeOf = (field: ConstellationField): Life => {
     let life = lives.get(field);
@@ -72,6 +63,51 @@ const lifeOf = (field: ConstellationField): Life => {
 /** How far a place is lit by the hand over the field, 0 to 1. */
 export function handLight(field: ConstellationField, x: number, y: number): number {
     return litAt(lifeOf(field).hand, x, y);
+}
+
+/** A node's home, or where it stands if it has none. */
+export function nodeAt(node: ConstellationNode): { x: number; y: number } {
+    return homes.get(node) ?? node;
+}
+
+/** The farthest a node's edge goes from its home, by its turn and a hand together, px. */
+export function swingOf(node: ConstellationNode): number {
+    const home = homes.get(node);
+    return node.r + (home ? home.stray + home.lean : 0);
+}
+
+/** Give a node a home, or move the one it has, and it with it. */
+export function rehome(
+    node: ConstellationNode,
+    x: number,
+    y: number,
+    make?: { rng: () => number; spacing: number },
+): void {
+    if (make) homes.set(node, makeHome(make.rng, x, y, node.z ?? 0.5, make.spacing));
+    const home = homes.get(node);
+    if (!home) return;
+    node.x += x - home.x;
+    node.y += y - home.y;
+    home.x = x;
+    home.y = y;
+}
+
+/** The field's hand, which a frame that eases its own hand sets, and the spacing it reaches by. */
+export function setHand(field: ConstellationField, { x, y, s }: Hand, spacing: number): void {
+    const life = lifeOf(field);
+    Object.assign(life.hand, { x, y, s });
+    life.spacing = spacing;
+}
+
+/** Which nodes a hand may be joined to. One it may not is passed over for the next nearest. */
+export function joinBy(field: ConstellationField, joins: Life["joins"]): void {
+    lifeOf(field).joins = joins;
+}
+
+/** Whether a node is on the ground to be seen: a hand reaches past one that is not. */
+export function show(node: ConstellationNode, shown: boolean): void {
+    if (shown) hidden.delete(node);
+    else hidden.add(node);
 }
 
 /**
@@ -259,7 +295,7 @@ export function stepField(
     field: ConstellationField,
     k: number,
     speed: number,
-    pointer: ConstellationPointer | null,
+    pointer: ConstellationPointer | null | undefined,
     dt = 0,
     now = 0,
     rng: () => number = Math.random,
@@ -278,12 +314,13 @@ export function stepField(
     const step = Math.min(dt > 0 ? dt : 1 / 60, STEP_MAX_S);
     life.t += step;
     const { hand } = life;
+    // A pointer handed in is eased here; without one the field keeps the hand `setHand` gave it.
     const on = !!pointer && pointer.x >= 0;
     if (on) {
         hand.x = pointer.x;
         hand.y = pointer.y;
     }
-    easeHand(hand, on, step);
+    if (pointer !== undefined) easeHand(hand, on, step);
     const left = Math.exp(-step / RETURN_S);
     if (hand.s > 0) {
         // The nearest homes to the hand, nearest first: how far it reaches, and its three lines.
@@ -291,7 +328,7 @@ export function stepField(
         const who: ConstellationNode[] = [];
         for (const p of nodes) {
             const home = homes.get(p);
-            if (!home || home.x < 0 || home.y < 0 || home.x > w || home.y > h) continue;
+            if (!home || hidden.has(p) || home.x < 0 || home.y < 0 || home.x > w || home.y > h) continue;
             const d = Math.hypot(home.x - hand.x, home.y - hand.y);
             if (near.length === NEAR && d >= near[NEAR - 1]!) continue;
             let at = near.length;
@@ -300,8 +337,9 @@ export function stepField(
             who.splice(at, 0, p);
             if (near.length > NEAR) near.length = who.length = NEAR;
         }
-        hand.r = reachOf(spacingOf(nodes.length, w, h), near);
-        life.lines = stepLines(life.lines, who, step);
+        hand.r = reachOf(life.spacing ?? spacingOf(nodes.length, w, h), near);
+        const { joins } = life;
+        life.lines = stepLines(life.lines, joins ? who.filter((n) => joins(n, hand)) : who, step);
     } else life.lines = [];
 
     // The pinned node is held by every step pass, so it stays at its
@@ -332,8 +370,9 @@ export function stepField(
                 x += dx * lean;
                 y += dy * lean;
             }
-            p.x = Math.max(0, Math.min(w, x));
-            p.y = Math.max(0, Math.min(h, y));
+            // A field runs on past its edge, so a node is held inside only against a well's pull.
+            p.x = pulled ? Math.max(0, Math.min(w, x)) : x;
+            p.y = pulled ? Math.max(0, Math.min(h, y)) : y;
             continue;
         }
         if (i === pinned) continue;

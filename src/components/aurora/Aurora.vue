@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, getCurrentInstance, onMounted, ref, shallowRef, watch } from "vue";
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { useHydrating } from "../../composables/dom/useHydrating";
 import { useAurora } from "./composables/useAurora";
 import {
@@ -11,6 +11,8 @@ import {
 import type { AuroraRuntimeOptions } from "./composables/runtime";
 import { DEFAULT_AURORA_CONFIG, type AuroraConfig } from "./constants/presets";
 import { resolveRenderMode, type AuroraRenderMode } from "./constants/renderMode";
+import { useRoutePointer } from "../../composables/motion/pointer/useRoutePointer";
+import { useGrounds } from "../grounds/useGrounds";
 import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
 
 const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
@@ -94,6 +96,12 @@ const props = withDefaults(
          * `[0, 1]` defensively.
          */
         opacityCeiling?: number;
+        /**
+         * The field answers the page's pointer over its box, behind content too, as
+         * `setCursor` does; `config.interactivity.swirl: false` still turns it off. Default
+         * `false`: a page that feeds `setCursor` itself changes nothing.
+         */
+        pointerReactive?: boolean;
     }>(),
     {
         opacityCeiling: 1,
@@ -224,6 +232,51 @@ const groundStyle = (ground: AuroraFallbackGround | null) => {
     return style;
 };
 
+// One switch for every ground on the page (`useGrounds`), over this one's own.
+const { paused: allPaused } = useGrounds();
+let paused = false;
+const pause = (): void => {
+    paused = true;
+    if (!allPaused.value) api.pause();
+};
+const resume = (): void => {
+    paused = false;
+    if (!allPaused.value) api.resume();
+};
+const holdAll = (): void => {
+    if (!paused) (allPaused.value ? api.pause : api.resume)();
+};
+watch(allPaused, holdAll);
+onMounted(() => {
+    if (allPaused.value) holdAll();
+});
+
+// The page's own pointer, over this field's box. The box is read when a pointer arrives and
+// after a scroll, never while it stays.
+if (props.pointerReactive) {
+    const route = useRoutePointer();
+    let box: DOMRect | undefined;
+    const moved = (): void => void (box = undefined);
+    const passive = { capture: true, passive: true };
+    onMounted(() => {
+        window.addEventListener("scroll", moved, passive);
+        window.addEventListener("resize", moved, passive);
+    });
+    onBeforeUnmount(() => {
+        window.removeEventListener("scroll", moved, { capture: true });
+        window.removeEventListener("resize", moved, { capture: true });
+    });
+    watch([route.pointer, route.active], () => {
+        if (!route.active.value) return (box = undefined), api.clearCursor();
+        box ??= canvasRef.value?.getBoundingClientRect();
+        if (!box?.width || !box.height) return;
+        const x = (route.pointer.value.x * window.innerWidth - box.left) / box.width;
+        const y = (route.pointer.value.y * window.innerHeight - box.top) / box.height;
+        if (x < 0 || y < 0 || x > 1 || y > 1) api.clearCursor();
+        else api.setCursor(x, y);
+    });
+}
+
 defineExpose({
     config: props.config,
     canvasRef,
@@ -231,8 +284,8 @@ defineExpose({
     clearCursor: api.clearCursor,
     setCursorRadius: api.setCursorRadius,
     renderAt: api.renderAt,
-    pause: api.pause,
-    resume: api.resume,
+    pause,
+    resume,
     isArmed: api.isArmed,
     isSettled: api.isSettled,
     rendererStatus: api.rendererStatus,

@@ -10,13 +10,11 @@ import {
 } from "vue";
 import { useCanvas2D } from "../../../composables/glass/canvas2d";
 import { hashString, mulberry32 } from "../../../composables/glass/procedural/prng";
-import { usePointerVelocityField } from "../../../composables/motion/pointer/usePointerVelocityField";
 import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
 import {
-    buildEdges,
     refitField,
-    handLines,
     layField,
+    setHand,
     stepField,
     type ConstellationField,
     type ConstellationPalette,
@@ -28,13 +26,17 @@ import {
     warpSettled as fieldWarpSettled,
     warpTo as warpFieldTo,
 } from "../constellationInteraction";
-import { drawEdges, drawNodes, readPalette } from "../constellationRender";
-import { createHandWatch, LINK_SPACINGS, spacingOf } from "../evenField";
+import { readPalette } from "../constellationRender";
+import { LINK_SPACINGS, spacingOf } from "../evenField";
+import { cornerFill, depthOf, DEPTH_SIZE, keptPlaces, SPACING } from "../groundField";
+import { createLaidField } from "../laidField";
+import { clearBoxes, onWords } from "../../grounds/clear";
+import { useGroundHand } from "../../grounds/hand";
+import { css, onTheme, readGround, sameGround, solveInks, type GroundColours, type GroundInks } from "../../grounds/law";
+import { useGrounds } from "../../grounds/useGrounds";
 import {
     BASE_WIDTH,
     DEFAULT_PALETTE,
-    DEFAULT_PARALLAX,
-    E_MAX,
     MAX_NODES,
 } from "../constants";
 import { createConstellationField } from "./createConstellationField";
@@ -44,17 +46,6 @@ import {
     pendingRenderer,
     type RendererStatus,
 } from "../../../composables/glass/webgpu/rendererStatus";
-
-export interface ConstellationRoutePointerRead {
-    x: number;
-    y: number;
-    active: boolean;
-}
-
-export interface UseConstellationOptions {
-    /** Optional route-owned pointer feed for a non-interactive background field. */
-    routePointer?: () => ConstellationRoutePointerRead | null;
-}
 
 const FROZEN_NOW = 0;
 
@@ -82,6 +73,8 @@ export interface ConstellationExpose {
  */
 const EASE_MS = 120;
 const EASE_REDUCED_MS = 30;
+/** How long a pause takes to ease the field to a stop, and a play to ease it back. */
+const RATE_MS = 400;
 const PRESENCE_EPSILON = 0.01;
 const LINK_EPSILON = 0.5;
 
@@ -95,20 +88,21 @@ export function useConstellation(
     props: ConstellationProps,
     hostRef: Ref<HTMLElement | null>,
     canvasRef: Ref<HTMLCanvasElement | null>,
-    options: UseConstellationOptions = {},
 ): ConstellationExpose {
-    const routePointer = options.routePointer;
     // Every prop is read where it is used, so a change reaches the running field.
     const count = (): number => Math.min(props.count ?? 64, MAX_NODES);
-    // With none given, a link reaches one and a half spacings, whatever the box, so a phone's
-    // field is joined as a wide one is. In the field's own unit, which `k` scales.
-    const link = (): number =>
-        props.link ?? (LINK_SPACINGS * spacingOf(count(), field.w, field.h)) / field.k;
+    // A count given alone sets the spacing; otherwise a spacing sets the count.
+    const counted = (): boolean =>
+        props.count !== undefined && props.spacing === undefined && !props.nodes;
+    const spacing = (): number =>
+        counted() ? spacingOf(count(), field.w, field.h) : Math.max(4, props.spacing ?? SPACING);
+    // How far a link reaches: `link`, in the field's own unit, or one and a half spacings.
+    const reach = (): number => (props.link !== undefined ? props.link * field.k : LINK_SPACINGS * spacing());
+    // With no `link`, a node whose neighbours stand farther off reaches them.
+    const open = (): boolean => props.link === undefined;
+    const degree = (): number => props.degree ?? 3;
     const ceiling = (): number => props.opacityCeiling ?? 1;
-    // `speed`/`parallax` retired as public props (zero setters) → the opinionated
-    // defaults resolve here (parallax off; the flat-lattice drift at 0.16).
     const speed = 0.16;
-    const parallax = DEFAULT_PARALLAX;
     const warpOnClick = (): boolean => props.warpOnClick ?? false;
     const gravityWell = () => props.gravityWell || false;
 
@@ -120,6 +114,10 @@ export function useConstellation(
         return mulberry32(typeof seed === "string" ? hashString(seed) : seed);
     };
     let rng = seeded();
+    const newKey = (): number => (props.seed === undefined ? Math.random() * 2 ** 32 : seeded()() * 2 ** 32) | 0;
+    let fieldKey = newKey();
+    // With no seed, a place's size and turn come from the place alone, so a load looks like the last.
+    const layKey = (): number => (props.nodes && props.seed === undefined ? 0 : fieldKey);
 
     const urlFreeze = (): boolean =>
         typeof window !== "undefined" &&
@@ -130,6 +128,8 @@ export function useConstellation(
         props.freeze === undefined ? urlFreeze() : props.freeze === true,
     );
     const paused = ref(false);
+    const { paused: allPaused } = useGrounds();
+    const held = (): boolean => paused.value || allPaused.value;
 
     const behaviour = () =>
         createConstellationField(
@@ -142,19 +142,26 @@ export function useConstellation(
     const state = behaviour();
     const { field } = state;
     let { wanderOverride, wellOverride } = state;
-    const pointer: ConstellationPointer = { x: -1, y: -1 };
-    // Whether the field leans this frame; the pointer's place is eased by `pointerField`.
-    const watchHand = createHandWatch();
-    // A press answers a pointer that has not moved, wherever on the page it lands.
-    let presses = 0;
+    const pointerReactive = (): boolean =>
+        (props.pointerReactive !== false || !!props.backgroundInteractive) &&
+        !isFrozen.value && !held();
+    // The palette is read when the theme changes and when a hand arrives.
+    let paletteDirty = true;
+    const ground = useGroundHand(
+        hostRef,
+        pointerReactive,
+        () => {
+            if (!handle?.reducedMotion) handle?.wake();
+        },
+        () => (paletteDirty = true),
+    );
     const toLocalRef = ref<
         ((point: { clientX: number; clientY: number }) => ConstellationPointer | null) | null
     >(null);
-    const pointerField = usePointerVelocityField({ respectReducedMotion: true });
     const rendererStatus = shallowRef<RendererStatus>(pendingRenderer("canvas2d"));
 
     let handle: ReturnType<typeof useCanvas2D> | null = null;
-    let cleanup = (): void => pointerField.dispose();
+    let cleanup = (): void => {};
     onUnmounted(() => cleanup());
 
     // The token read the first sized frame takes; a behaviour change re-layers it.
@@ -251,7 +258,15 @@ export function useConstellation(
         if (frozen) {
             previousNow = -1;
             handle?.wake();
-        } else if (!paused.value) handle?.resume("manual");
+        } else if (!held()) handle?.resume("manual");
+    });
+    const setHeld = (now: boolean): void => {
+        // A pause eases the field's clock to rest over held frames, and a play eases it back.
+        if (now) handle?.suspend("manual");
+        else if (!isFrozen.value) handle?.resume("manual");
+    };
+    watch(allPaused, () => {
+        if (!paused.value) setHeld(allPaused.value);
     });
 
     // A change of count or seed replaces the field, through a fade; a new link or
@@ -259,27 +274,50 @@ export function useConstellation(
     let presence = 1;
     let presenceTarget = 1;
     let replaceQueued = false;
-    let linkDrawn = props.link ?? 0;
+    let linkDrawn = 0;
     let ceilingDrawn = ceiling();
     let lastEaseMs = -1;
+    // The clock's rate, 0 to 1 over RATE_MS, and whether a node or a link is still fading.
+    let rate = 1;
+    let fading = false;
+    // A pull, a focal mark, a pin's drift and a mark a site paints keep the display's rate.
+    const busy = (): boolean =>
+        !held() &&
+        !isFrozen.value &&
+        !handle?.reducedMotion &&
+        !!(field.well?.target || field.warp.targetIdx >= 0 || field.pinnedDrift || props.drawOverlay);
     const settling = (): boolean =>
+        busy() ||
         replaceQueued ||
+        fading ||
+        layQueued ||
+        rate !== (held() ? 0 : 1) ||
         presence !== presenceTarget ||
-        linkDrawn !== link() ||
+        (linkDrawn !== reach() && field.w > 0) ||
         ceilingDrawn !== ceiling();
-    watch([count, () => props.seed], () => {
+    // A new spacing, new places or a new shape for them: what stays holds, the rest fades.
+    let layQueued = false;
+    let clearQueued = false;
+    watch([() => props.spacing, () => props.nodes, () => props.aspect, () => props.fit, degree], () => {
+        layQueued = true;
+        handle?.wake();
+    });
+    watch([() => (counted() ? count() : 0), () => props.seed], () => {
         replaceQueued = true;
         presenceTarget = 0;
         handle?.wake();
     });
-    watch([link, ceiling], () => handle?.wake());
+    watch([() => props.link, ceiling], () => handle?.wake());
 
     onMounted(() => {
         const canvas = canvasRef.value;
         if (!canvas) return;
 
+        const host = hostRef.value ?? canvas;
         let palette: ConstellationPalette = { ...DEFAULT_PALETTE };
-        let paletteDirty = true;
+        let colours: { node: ReturnType<typeof readGround>; line: GroundColours } | null = null;
+        let inks: { node: GroundInks; line: GroundInks } | null = null;
+        let dot = 4;
         let freezeParkQueued = false;
         let holdTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -306,9 +344,6 @@ export function useConstellation(
             handle?.wake();
         };
 
-        const onPress = (): void => void presses++;
-        window.addEventListener("pointerdown", onPress, { capture: true, passive: true });
-
         const target = hostRef.value ?? canvas;
         const listeners: Array<[
             string,
@@ -321,55 +356,20 @@ export function useConstellation(
 
         // Listeners attach once and read the live props, so a change of `freeze`,
         // `warpOnClick` or `gravityWell` needs no remount.
-        const still = (): boolean => isFrozen.value || paused.value;
-        // What a scroll, or a new size of the window, the field or the page's body, does to the
-        // field's box on the screen.
-        let box: DOMRect | null = null;
-        let boxAt = -Infinity;
-        let boxMoved = false;
-        let routeAt: readonly [number, number] = [-1, -1];
-        let handOn = false;
-        const moved = (): void => {
-            boxMoved = true;
-        };
-        const passive = { capture: true, passive: true };
-        window.addEventListener("scroll", moved, passive);
-        window.addEventListener("resize", moved, passive);
-        const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(moved);
-        for (const el of [canvas, document.body]) sizes?.observe(el);
-        const background = (): boolean => !!routePointer?.();
+        const still = (): boolean => isFrozen.value || held();
         {
-            listen("pointerenter", (() => {
-                if (still()) return;
-                handle?.wake();
-            }) as EventListener);
             listen("pointermove", ((event: PointerEvent) => {
-                if (background() || reducedMotionNow() || still()) return;
-                const local = toLocal(event);
-                if (local) {
-                    pointer.x = local.x;
-                    pointer.y = local.y;
-                } else {
-                    pointer.x = -1;
-                    pointer.y = -1;
-                }
-                if (field.well?.target && local) {
-                    field.well.x = local.x;
-                    field.well.y = local.y;
-                }
-                handle?.wake();
-            }) as EventListener);
-            listen("pointerleave", (() => {
-                pointer.x = -1;
-                pointer.y = -1;
-                releaseWell();
-            }) as EventListener);
-            listen("pointerdown", ((event: PointerEvent) => {
-                if (background() || reducedMotionNow() || still()) return;
+                if (!field.well?.target) return;
                 const local = toLocal(event);
                 if (!local) return;
-                pointer.x = local.x;
-                pointer.y = local.y;
+                field.well.x = local.x;
+                field.well.y = local.y;
+            }) as EventListener);
+            listen("pointerleave", releaseWell as EventListener);
+            listen("pointerdown", ((event: PointerEvent) => {
+                if (props.backgroundInteractive || reducedMotionNow() || still()) return;
+                const local = toLocal(event);
+                if (!local) return;
                 if (warpOnClick()) warpFieldTo(field, local.x, local.y);
                 if (props.gravityWell && field.well) {
                     field.well.x = local.x;
@@ -412,22 +412,44 @@ export function useConstellation(
             }
         }
 
-        const paletteObserver =
-            typeof MutationObserver === "undefined"
-                ? null
-                : new MutationObserver(() => {
-                      paletteDirty = true;
-                      if (isFrozen.value && !paused.value) handle?.resume("manual");
-                      else handle?.wake();
-                  });
-        paletteObserver?.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["class", "data-theme"],
+        const stopTheme = onTheme(() => {
+            paletteDirty = true;
+            if (isFrozen.value && !held()) handle?.resume("manual");
+            else handle?.wake();
         });
+
+        // The words the page keeps clear. A scroll moves them over a field that stays put.
+        const stopClear = onWords(() => {
+            clearQueued = true;
+            handle?.wake();
+        });
+
+        const laid = createLaidField(field, layKey, () => dot);
+        // Put the field's places on the ground. `sweep` finds them across the page.
+        const lay = (now: number, sweep: boolean, cut: boolean): void => {
+            layQueued = false;
+            linkDrawn = reach();
+            if (counted()) {
+                if (!field.nodes.length) {
+                    field.nodes = layField(rng, count(), field.w, field.h, speed);
+                    field.nodes.forEach((n) => (n.r = (dot * DEPTH_SIZE[depthOf(n.z!)]) / 2));
+                }
+                return laid.relink(linkDrawn, degree(), open(), cut);
+            }
+            laid.relink(linkDrawn, degree(), open(), cut);
+            const s = spacing();
+            const places = props.nodes
+                ? keptPlaces(props.nodes, s, field.w, field.h, props.aspect, props.fit)
+                : cornerFill(fieldKey, s, field.w, field.h);
+            const way = sweep ? (getComputedStyle(host).direction === "rtl" ? "rtl" : "ltr") : undefined;
+            laid.lay(places, s, { now, sweep: way, cut });
+        };
 
         handle = useCanvas2D({
             canvas: canvasRef,
             respectReducedMotion: true,
+            // Two seconds after the last touch of the page it draws 30 times a second.
+            idleHz: 30,
             setup: () => ({
                 settling,
                 render(ctx, now) {
@@ -437,65 +459,90 @@ export function useConstellation(
                     const k = w / BASE_WIDTH;
                     field.canvas = canvas;
                     field.dpr = dpr;
+                    if (paletteDirty) {
+                        paletteDirty = false;
+                        palette = readPalette(canvas);
+                        const next = {
+                            node: readGround(host, "--constellation-node"),
+                            line: readGround(host, "--constellation-line"),
+                        };
+                        if (!sameGround(colours?.node, next.node) || !sameGround(colours?.line, next.line)) inks = null;
+                        colours = next;
+                        const style = getComputedStyle(canvas);
+                        const read = (name: string): number =>
+                            Number.parseFloat(style.getPropertyValue(name));
+                        dot = read("--constellation-node-size") || 4;
+                        field.kFloor = Number.isFinite(read("--constellation-k-floor"))
+                            ? read("--constellation-k-floor")
+                            : undefined;
+                    }
+                    const clocked = performance.now();
+                    const cut = isFrozen.value || reducedMotionNow();
                     if (field.w !== w || field.h !== h) {
-                        const previousWidth = field.w;
-                        const previousHeight = field.h;
+                        const first = !(field.w > 0);
+                        const [previousWidth, previousHeight] = [field.w, field.h];
                         field.w = w;
                         field.h = h;
                         field.k = k;
-                        // A new box is a new spacing, and its links are drawn at once.
-                        if (props.link === undefined) linkDrawn = link();
-                        if (field.nodes.length) {
-                            refitField(field, previousWidth, previousHeight);
-                        } else {
-                            field.nodes = layField(rng, count(), w, h, speed);
+                        if (first) {
                             field.warp.x = w / 2;
                             field.warp.y = h / 2;
-                        }
+                            // Under reduced motion the field arrives as one fade.
+                            if (reducedMotionNow() && !isFrozen.value) presence = 0;
+                        } else if (counted()) refitField(field, previousWidth, previousHeight);
+                        lay(clocked, first && !cut, cut);
+                        clearQueued = true;
                         if (!interaction) {
                             interaction = readInteractionConfig(canvas);
                             layerInteraction();
                         }
-                    }
-                    field.k = k;
-                    if (paletteDirty) {
-                        palette = readPalette(canvas);
-                        const kFloor = Number.parseFloat(
-                            getComputedStyle(canvas).getPropertyValue("--constellation-k-floor"),
-                        );
-                        field.kFloor = Number.isFinite(kFloor) ? kFloor : undefined;
-                        paletteDirty = false;
+                    } else if (layQueued) lay(clocked, false, cut);
+                    if (clearQueued) {
+                        clearQueued = false;
+                        laid.clear(clearBoxes(canvas.getBoundingClientRect()), isFrozen.value);
                     }
 
-                    const staticFrame =
-                        isFrozen.value || paused.value || reducedMotionNow();
+                    const wallMs = clocked;
+                    const stepMs = lastEaseMs < 0 ? 0 : frameStep(wallMs, lastEaseMs);
+                    const rateTo = held() ? 0 : 1;
+                    if (cut) rate = rateTo;
+                    else if (rate !== rateTo)
+                        rate = Math.max(0, Math.min(1, rate + Math.sign(rateTo - rate) * (stepMs / RATE_MS)));
+                    const staticFrame = cut || rate === 0;
                     // A held field resumes from where it was: the first frame after a
                     // pause or a freeze steps nothing.
                     const deltaMs = previousNow < 0 || staticFrame ? 0 : now - previousNow;
-                    const dt = deltaMs / 1000;
+                    const pace = rate * rate * (3 - 2 * rate);
+                    const dt = (deltaMs / 1000) * pace;
                     if (!staticFrame)
                         fieldNow =
                             fieldNow < 0
                                 ? now
                                 : fieldNow +
-                                  (previousNow < 0 ? 0 : frameStep(now, previousNow));
+                                  (previousNow < 0 ? 0 : frameStep(now, previousNow) * pace);
                     previousNow = staticFrame ? -1 : now;
 
                     // The fade that carries a new count or seed in, and the ease of a
                     // new link or opacity ceiling. They run on the wall clock, so a still
                     // field finishes them over held frames.
-                    const wallMs = performance.now();
-                    const stepMs = lastEaseMs < 0 ? 0 : frameStep(wallMs, lastEaseMs);
                     const share =
                         1 -
                         Math.exp(-stepMs / (reducedMotionNow() ? EASE_REDUCED_MS : EASE_MS));
                     presence = approach(presence, presenceTarget, share, PRESENCE_EPSILON);
-                    linkDrawn = approach(linkDrawn, link(), share, LINK_EPSILON);
+                    const reachWas = linkDrawn;
+                    linkDrawn = approach(linkDrawn, reach(), share, LINK_EPSILON);
+                    if (linkDrawn !== reachWas) laid.relink(linkDrawn, degree(), open(), cut);
+                    const ceilingWas = ceilingDrawn;
                     ceilingDrawn = approach(ceilingDrawn, ceiling(), share, PRESENCE_EPSILON);
+                    if (ceilingDrawn !== ceilingWas) inks = null;
+                    const dim = (): number =>
+                        Math.max(0, Math.min(1, ceilingDrawn * Math.min(1, palette.alpha)));
                     if (replaceQueued && presence <= PRESENCE_EPSILON) {
                         replaceQueued = false;
                         rng = seeded();
-                        field.nodes = layField(rng, count(), w, h, speed);
+                        fieldKey = newKey();
+                        field.nodes = [];
+                        lay(clocked, false, true);
                         field.focalIndex = -1;
                         field.warp.targetIdx = -1;
                         field.warp.x = w / 2;
@@ -508,6 +555,7 @@ export function useConstellation(
                         presence = 0;
                         presenceTarget = 1;
                     }
+                    fading = laid.step(wallMs, stepMs);
                     lastEaseMs = settling() ? wallMs : -1;
 
                     if (wellLeaving && field.well && field.well.strength <= PRESENCE_EPSILON) {
@@ -522,61 +570,30 @@ export function useConstellation(
                         field.well.y = -1;
                     }
 
-                    const route = staticFrame ? null : (routePointer?.() ?? null);
-                    if (route) {
-                        // The box is read when a pointer arrives, never in a frame while it stays. A page
-                        // can move under a pointer with no scroll, so each arrival is a new reading.
-                        const went = route.x !== routeAt[0] || route.y !== routeAt[1];
-                        routeAt = [route.x, route.y];
-                        if (!route.active || boxMoved || (went && !handOn && now - boxAt > 250)) box = null;
-                        boxMoved = false;
-                        if (!box) boxAt = now;
-                        const rect = route.active ? (box ??= canvas.getBoundingClientRect()) : null;
-                        const at = (v: number, view: number, from: number, size: number) =>
-                            size ? (v * view - from) / size : -1;
-                        const x = rect ? at(route.x, window.innerWidth, rect.left, rect.width) : -1;
-                        const y = rect ? at(route.y, window.innerHeight, rect.top, rect.height) : -1;
-                        const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
-                        pointer.x = inside ? x * w : -1;
-                        pointer.y = inside ? y * h : -1;
-                    }
+                    setHand(field, ground.step(now, deltaMs, staticFrame), spacing());
+                    if (!staticFrame && dt > 0)
+                        stepField(field, k, speed, undefined, dt, fieldNow, rng);
 
-                    const reactive = !!route || props.pointerReactive !== false;
-                    const place = reactive && !staticFrame && pointer.x >= 0 ? pointer : null;
-                    const hand = watchHand(place, now, presses);
-                    handOn = hand.on;
-                    if (place) pointerField.setPointer(place.x / w, place.y / h);
-                    // A hand that arrives is met where it is, not chased from where the last one left.
-                    if (hand.arrived) pointerField.reset();
-                    pointerField.tick(staticFrame ? 0 : deltaMs);
-                    if (!staticFrame) {
-                        const eased = pointerField.smoothedPosition.value;
-                        stepField(
-                            field,
-                            k,
-                            speed,
-                            hand.on ? { x: eased.x * w, y: eased.y * h } : null,
-                            dt,
-                            fieldNow,
-                            rng,
-                        );
-                    }
-
-                    const accentIndex = props.accentEdges
-                        ? field.pinnedIndex >= 0
-                            ? field.pinnedIndex
-                            : field.focalIndex
-                        : -1;
-                    const edges = buildEdges(field, linkDrawn, accentIndex, E_MAX);
-                    // The pointer is joined to its three nearest nodes.
-                    const { x: ax, y: ay, to } = handLines(field);
-                    for (const { node, share } of to)
-                        edges.push({ ax, ay, bx: node.x, by: node.y, alpha: share, accent: 0, focus: 1 });
-
-                    const opacity = ceilingDrawn * presence;
+                    inks ??= {
+                        node: solveInks(colours!.node, dim()),
+                        line: solveInks(colours!.line, dim()),
+                    };
                     ctx.clearRect(0, 0, w, h);
-                    drawEdges(ctx, field, edges, palette, opacity);
-                    drawNodes(ctx, field, palette, opacity, null, parallax);
+                    laid.paint(ctx, {
+                        inks: inks.node,
+                        lineInks: inks.line,
+                        node: colours!.node,
+                        line: css(colours!.line.ink),
+                        accent: palette.accent,
+                        accentIndex: props.accentEdges
+                            ? field.pinnedIndex >= 0
+                                ? field.pinnedIndex
+                                : field.focalIndex
+                            : -1,
+                        accentAlpha: palette.edgeAccentAlpha * dim(),
+                        spacing: spacing(),
+                        presence,
+                    });
 
                     if (props.drawOverlay) {
                         ctx.save();
@@ -591,7 +608,7 @@ export function useConstellation(
                         }
                     }
 
-                    if ((isFrozen.value || paused.value) && handle && !freezeParkQueued) {
+                    if ((isFrozen.value || held()) && handle && !freezeParkQueued) {
                         freezeParkQueued = true;
                         queueMicrotask(() => {
                             freezeParkQueued = false;
@@ -605,14 +622,10 @@ export function useConstellation(
 
         cleanup = () => {
             if (holdTimer !== undefined) clearTimeout(holdTimer);
-            paletteObserver?.disconnect();
-            sizes?.disconnect();
-            window.removeEventListener("scroll", moved, { capture: true });
-            window.removeEventListener("resize", moved, { capture: true });
-            window.removeEventListener("pointerdown", onPress, { capture: true });
+            stopTheme();
+            stopClear();
             for (const [type, listener] of listeners)
                 target.removeEventListener(type, listener);
-            pointerField.dispose();
             handle?.dispose();
             handle = null;
         };
@@ -654,14 +667,12 @@ export function useConstellation(
         pause(): void {
             if (paused.value) return;
             paused.value = true;
-            // The loop can park with no held frame drawn, so the hold is marked here.
-            previousNow = -1;
-            handle?.suspend("manual");
+            if (!allPaused.value) setHeld(true);
         },
         resume(): void {
             if (!paused.value) return;
             paused.value = false;
-            if (!isFrozen.value) handle?.resume("manual");
+            if (!allPaused.value) setHeld(false);
         },
         rendererStatus: readonly(rendererStatus),
     };
