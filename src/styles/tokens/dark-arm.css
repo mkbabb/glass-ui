@@ -231,11 +231,11 @@
 
     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
-    --shadow-soft:     0 4px 12px rgba(0, 0, 0, 0.3);
-    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --shadow-modal:
-        -4px 4px 0px 0px var(--cartoon-ink-lead),
-        0 24px 64px color-mix(in srgb, var(--foreground) 18%, transparent);
+    --shadow-soft:     0 0 #0000;
+    --shadow-elevated: 0 0 #0000;
+    --shadow-modal:    -4px 4px 0px 0px var(--cartoon-ink-lead);
+    --glass-edge-floating: 16%;
+    --glass-edge-page: 14%;
 
     /* §5c CONSTELLATION — dark arm. The dark-mode lift: the node
        tones step UP off the ink ground (the light arm's mid-grey would vanish on
@@ -296,9 +296,6 @@
        toward the foreground instead of reading the deeper veil ink, which would draw the
        seat darker than the plate it sits on. Hover, press and selected climb in that
        order, as the light ladder does. */
-    --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 8%, transparent);
-    --dock-control-press-bg: color-mix(in oklab, var(--foreground) 11%, transparent);
-    --dock-control-active-bg: color-mix(in oklab, var(--foreground) 14%, transparent);
 
     /* The surface-aware FOREGROUND register, DARK arm (the N13
        whisper collapse where it bites hardest). The dark page-muted --neutral-5 (L62,
@@ -368,34 +365,6 @@
     /* No `--glass-edge-light` re-point here. The name is a pure indirection onto
        `--glass-material-rim`, whose legs are re-declared below — so the dark rim
        reaches it without a second per-mode write to keep in sync. */
-
-    /* The rim's DARK leg — plain per-mode pair, NEVER a `light-dark()` round an inset
-       (an inset fragment inside `light-dark()` computes the WHOLE box-shadow to `none`
-       and the rim silently vanishes).
-
-       0.08, BELOW the light arm's 0.10. This inverts the shipped dark-brighter
-       doctrine, and deliberately: the old 0.40 made the rim the brightest thing on a
-       near-black page, which is a bright ring, not a silhouette. A dark plate separates
-       because the page behind it is dark and the plate's own ink is deeper still — the
-       rim only has to say where the edge is. The under-shadow holds warm at 6%/4% and
-       does the grounding in both modes. The key sign tokens are inherited from :root,
-       not re-declared, so the lit edge agrees with the cartoon cast in both modes. Both
-       legs carry the `--glass-level` term for the same reason the light arm does: the
-       rim is the glass's edge, and the a11y brackets flatten the material through that
-       ONE knob rather than through a second list of tokens. */
-    --glass-rim-top: inset 0 var(--glass-key-lit-y) 0
-        hsl(0 0% 100% / calc(0.08 * var(--glass-level)));
-    --glass-rim-bottom:
-        inset 0 var(--glass-key-shade-y) 0
-            color-mix(in srgb, var(--foreground) calc(6% * var(--glass-level)), transparent),
-        inset var(--glass-key-shade-x) 0 0
-            color-mix(in srgb, var(--foreground) calc(4% * var(--glass-level)), transparent);
-
-    /* The `.glass-capsule-track` recess ink, DARK arm (the
-       PLAIN per-mode pair's dark leg; the light arm is in `tokens/glass-fx.css`).
-       NEVER a `light-dark()` fragment (the inset-shadow trap). Deeper on the dark
-       canvas (11%) so the sunken well still reads against the near-black page. */
-    --tab-track-recess-ink: color-mix(in srgb, var(--foreground) 11%, transparent);
 
     /* The capsule's warm floor, DARK peer. The light arm's `oklch(0.88 0.1 75)` is a
        near-white cream: painted on a lozenge over a near-black page it is a lamp, not a

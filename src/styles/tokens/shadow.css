@@ -12,27 +12,27 @@
        properties resolve order-independently). */
     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
-    --shadow-soft:          0 4px 12px rgba(0, 0, 0, 0.1);
-    --shadow-elevated:      0 8px 24px rgba(0, 0, 0, 0.12);
-    --shadow-modal:
-        -4px 4px 0px 0px var(--cartoon-ink-lead),
-        0 24px 64px color-mix(in srgb, var(--foreground) 12%, transparent);
+    --shadow-soft:          0 0 #0000;
+    --shadow-elevated:      0 0 #0000;
+    --shadow-modal:         -4px 4px 0px 0px var(--cartoon-ink-lead);
 
-    /* Elevation scale */
-    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
-    --shadow-md: 0 4px 16px color-mix(in srgb, var(--shadow-color) 8%, transparent);
-    --shadow-lg: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);
-    --shadow-xl: 0 8px 24px color-mix(in srgb, var(--shadow-color) 14%, transparent);
-    --shadow-2xl: 0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+    /* Nothing casts a soft shadow: a part is told from what it lies on by its fill and its one
+       edge. The names stay for a site that sets one; off is a clear layer and never `none`,
+       which would void a list it stands in. */
+    --shadow-sm: 0 0 #0000;
+    --shadow-md: 0 0 #0000;
+    --shadow-lg: 0 0 #0000;
+    --shadow-xl: 0 0 #0000;
+    --shadow-2xl: 0 0 #0000;
 
     /* Cards use the soft elevation scale; cartoon surfaces opt into the
        separate offset-stamp token. */
     --shadow-card: var(--glass-shadow-resting);
 
-    /* Dock pills use an omnidirectional glow; instances can retune it through
-       the dock's local override seam. */
-    --shadow-dock:           0 0 20px color-mix(in srgb, var(--shadow-color) 14%, transparent);
-    --shadow-dock-collapsed: 0 0 12px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+    --shadow-dock: 0 0 #0000;
+    /* The dock's one shadow colour, neutral, read by its one
+       outer shadow. */
+    --dock-shadow-color: color-mix(in srgb, var(--shadow-color) 12%, transparent);
 
     /* `--glass-material-rim` is NOT declared here. It was — as a non-inset dark 0.5px
        ring — while glass/rim.css declared the same name as the directional inset

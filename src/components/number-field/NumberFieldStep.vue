@@ -43,13 +43,10 @@ const glyph = computed(() => (props.direction === "increment" ? Plus : Minus));
         :disabled="props.disabled"
         as-child
     >
-        <!-- `secondary`, not `quiet`: a stepper that paints nothing at rest is a
-             44×44 target the eye cannot find, and the field's own well is what it
-             has to read against. The focus half of that defect is already closed
-             upstream — the shared `.focus-ring` utility moved to `outline`, so a
-             `box-shadow: none` emphasis can no longer erase an indicator. -->
+        <!-- `quiet`: the field is the one plate drawn, and the sign stands in it in the
+             page's full ink. A filled circle laid over the field broke its line. -->
         <Button
-            emphasis="secondary"
+            emphasis="quiet"
             :size="context.size.value"
             iconOnly
             :class="

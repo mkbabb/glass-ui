@@ -143,6 +143,17 @@
     --space-section: 2rem;    /* 32px */
     --space-page:    3.25rem; /* 52px */
 
+    /* THE PLATE PADS. A plate's padding belongs to its role and holds at every width; the
+       rungs above step down at 768px and carry the gaps. Each pad is set from the plate's
+       corner: the corner less the mark, so what sits against the padding rounds by the mark,
+       and never under the role's own floor, where the 20px surface corner puts it. A theme that
+       rounds its surfaces past the floor (`--radius-surface: 1.5rem`) deepens the pads
+       with them, up to a bound. Content that bleeds to a plate's edge pulls out by the
+       same name (`margin-inline: calc(-1 * var(--pad-room))`). */
+    --pad-plate-sm: 0.5rem; /* 8 — a small card, a hint */
+    --pad-plate: clamp(0.75rem, var(--radius-surface) - var(--radius-mark), 2rem); /* 12 — a card, a menu, a popover, a toast */
+    --pad-room: clamp(1.25rem, var(--radius-surface) - var(--radius-mark), 3.25rem); /* 20 — a dialog, a sheet, a room card */
+
     /* φ² and φ³ — a DERIVED pair off the series on purpose: they name the audacious
        chassis' own φ-continuation, not a rank, so they neither extend the six rungs
        nor participate in the mobile transposition below. */
@@ -170,7 +181,6 @@
        tighter multiplier than the global 1.5 (which painted an ~80px collapsed pill).
        0.78 × 1.5 ≈ 1.17 effective → a ~60px pill, the 44px floor held by the
        `max(…, --dock-control-floor)` clamp. `--dock-mobile-scale` overrides this. */
-    --dock-coarse-scale: 0.78;
     /* The glyph rides the per-DENSITY box, not a flat rem: a RATIO of
        `--dock-layer-height` (0.5 → a 2rem control gives a 1rem glyph at compact, a
        2.5rem control gives 1.25rem at comfortable). A consumer-passed explicit size
@@ -181,7 +191,7 @@
        inline FALLBACK ladder; density.css RE-RESOLVES `--dock-icon-glyph` inside each
        `[data-size]` scope so the density-painted height flows in. The 16px floor keeps
        a sub-1 density or coarse register from dropping the glyph below legibility. */
-    --dock-icon-glyph-ratio: 0.5;
+    --dock-icon-glyph-ratio: 0.9;
     --dock-icon-glyph-floor: 1rem;
     --dock-icon-glyph: max(
         calc(var(--dock-layer-height, calc(2.5rem * var(--dock-scale))) * var(--dock-icon-glyph-ratio)),
@@ -222,12 +232,6 @@
        no-op ("nothing on hover, something on click"). Hover wakes as the 65% plate;
        active is the tier above it, a glass surface the substrate shows through rather
        than a flat ink wash. A REGISTER change, not a magnitude knob. */
-    --dock-control-hover-bg: var(--glass-plate-resting);
-    --dock-control-active-bg: var(--glass-plate-floating);
-
-    /* A 40px dock tile is a fraction of a card's plate, so the global 36% specular
-       would fill it. The state light on a selected tile reads 22% instead. */
-    --dock-control-specular-size: 22%;
 
     /* The layer switcher is a HAIRLINE register, not a fused tinted gutter: the
        switcher box paints no fill, and `--dock-hairline` is the only visible switcher
@@ -239,48 +243,17 @@
        `--surface-tint-*` is the ladder dark-arm.css re-resolves warm in dark by
        derivation, where `--border` is a shadcn bridge the band walks off. */
     --dock-hairline: var(--surface-tint-15);
-    --dock-layer-switcher-hover: color-mix(in srgb, var(--accent) 30%, transparent);
-    --dock-layer-switcher-active: var(--glass-plate-floating);
     /* The switcher TAB is a compact square, distinct from the 40px dock CONTROL: at
        control size a 3-tab column stands ~140px tall, a giant pill of dead space.
        28px density-scaled keeps the switcher a compact column the indicator travels. */
     --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
 
-    /* Dock active-state ladder — token-overridable active paint for
-       `.dock-icon-button`. Defaults hold the visual contract (no transform, no border,
-       no shadow); overrides take effect per-instance via `:root` or a parent scope,
-       e.g. `.tools-layer { --dock-active-scale: 1.2; }`. The background is the
-       glass-correct translucent tint a ladder step above hover, never an opaque plate
-       stamping a solid rectangle over the dock glass. */
-    --dock-active-bg: var(--dock-control-active-bg);
-    --dock-active-color: var(--foreground);
-    --dock-active-scale: 1;
-    --dock-active-border: none;
-    --dock-active-shadow: none;
-
-    /* THE SELECTED register: a luminance lift, never a saturated brand hue. This is
-       the SINGLE retint knob for the selected affordance, defaulting to a translucent
-       foreground-over-transparent "brighter material" so it auto-FLIPS with
-       `--foreground` (dark mode resolves a light lift over the dark plate). Only the
-       vertical-dock leading-edge accent bar consumes it; the selected GLYPH stays
-       `--foreground` warm ink and never carries the accent token. */
-    --dock-selected-accent: color-mix(in oklab, var(--foreground) 14%, transparent);
-
-    /* THE ONE RING CONTRACT: every dock control's focus-visible ring, selected accent
+    /* THE ONE RING CONTRACT: every dock control's focus-visible ring
        and picker trigger collapse onto this token, so a consumer retunes every dock
        ring from a single `:root` override. A dock control hosting consumer indicator
        content in its active seat carries `data-ring-yield`, and the dock's own
        ring/accent defers so the consumer's indicator reads. */
     --dock-ring: var(--focus-ring-shadow);
-
-    /* The press DARKEN — a tier BELOW resting, read on `:active` alongside the
-       scale-press so a press lands a brief glass-darken rather than scaling alone.
-       Auto-flips with `--foreground` / `--glass-plate-resting`. */
-    --dock-control-press-bg: color-mix(
-        in oklab,
-        var(--glass-plate-resting),
-        var(--foreground) 7%
-    );
 
     /* Dock touch-target floor. The base tracks the desktop default; the
        `@media (pointer: coarse)` block in dock.css lifts it to the WCAG 2.5.5 floor. */

@@ -134,7 +134,9 @@
     }
 
     .avatar[data-shape="square"] .avatar__identity {
-        border-radius: var(--radius-media);
+        /* A quarter of its side, between the mark and the surface: the box is square, so
+           a percentage is a round corner, and no size is a circle. */
+        border-radius: clamp(var(--radius-mark), 25%, var(--radius-media));
     }
 
     .avatar__status {

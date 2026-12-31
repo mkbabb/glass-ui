@@ -136,6 +136,13 @@
     .control-surface:hover:not(:disabled, [data-disabled]) {
         --control-surface-fill: var(--control-surface-bg-hover);
     }
+    /* A ToggleGroup item steps again under a press, and its word takes the full ink, which
+       the deeper fill needs in dark. The other parts that wear this surface open something,
+       and answer a press by opening. */
+    .toggle-group__item.control-surface:active:not(:disabled, [data-disabled], [data-state="on"]) {
+        --control-surface-fill: color-mix(in oklab, var(--foreground) 16%, transparent);
+        color: var(--foreground);
+    }
 
     /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
        or backdrop of its own, and its hover still steps the fill. Its edge is the
@@ -149,8 +156,6 @@
             var(--foreground) calc(var(--ink-perimeter) * 100%),
             transparent
         );
-        --glass-rim-top: 0 0 #0000;
-        --glass-rim-bottom: 0 0 #0000;
         backdrop-filter: none;
     }
     :is([data-seats], .glass-dock) .control-surface[data-state="off"] {

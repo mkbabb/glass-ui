@@ -44,7 +44,7 @@
         backdrop-filter: var(--glass-blur-floating);
         box-shadow:
             var(--glass-material-rim),
-            0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 22%, transparent);
+            0 0 #0000;
         /* §6 EASING DOCTRINE — the surface channel cross-fades on the bezier
            `--ease-standard` (NEVER a spring; a surface prop on a spring is the
            violation). */
@@ -61,7 +61,7 @@
     .dark .glass-pager-ring {
         box-shadow:
             var(--glass-material-rim),
-            0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 30%, transparent);
+            0 0 #0000;
     }
 
 }

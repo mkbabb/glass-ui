@@ -64,9 +64,8 @@
    (`.glass-capsule`, SegmentedTabs' `variant="pill"`, the Chip's `icon` and `cell`,
    Avatar's `shape="square"`, which reads `--radius-media`).
 
-   DOCKS. A dock's corner is set by its `shape`, and each shape's rest reads its own
-   token: `pill` the stadium, bounded by `--radius-dock`; `rounded` `--radius-card`;
-   `card` `--radius-dock-card`. A pill dock's scrolled edge cuts to `--radius-card`.
+   DOCKS. A dock's end is half of one row's height (`--dock-end`, dock/styles/dock.css), in
+   every posture. No token sets it.
 
    `--radius-pill` is `1rem`. The engine clamps a radius to half the box's shorter
    side, so a box 32px tall or less renders a full stadium and a 44px box renders
@@ -132,8 +131,8 @@
     --radius-stadium: calc(infinity * 1px);
 
     /* The three roles (the canon above). A theme sets these three. */
-    --radius-mark:    var(--radius-sm);
-    --radius-surface: var(--radius);
+    --radius-mark:    0.5rem;   /*  8 */
+    --radius-surface: 1.25rem;  /* 20 */
 
     /* Semantic radius aliases — plain @theme (not inline; see header note).
        Value-identical siblings (e.g. --radius-card + --radius-dialog) would
@@ -142,38 +141,31 @@
     --radius-lg:      var(--radius);
     --radius-card:    var(--radius-surface);
     --radius-panel:   var(--radius-surface);
-    /* The bar: a Button, ToggleGroupItem or SegmentedTabs past its rung (a wrapped
-       label, a box taller than its rung, or wider than 20rem) carries
-       `data-shape="bar"` and takes this corner: the control corner, bounded at 12 px,
-       so a control that rounds its ends does not round a bar into a capsule. */
+    /* A bar of a site's own: the control corner, bounded at 12 px. No part of glass
+       reads it: a control that grows keeps the corner of its one row (the canon above). */
     --radius-bar:     min(var(--radius-control), var(--radius-xl));
-    /* The dialog's corner follows the card's. */
-    --radius-dialog:  var(--radius-card);
+    /* The room (Dialog, Sheet, a room card): its 20 px pad plus the mark, 28. */
+    --radius-dialog:  calc(var(--radius-surface) + var(--radius-mark));
     /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
     --radius-media:   var(--radius-surface);
-    --radius-button:  var(--radius-control);
+    /* A box of a site's own that reads this can grow, and nothing bounds it there as a
+       Button bounds itself, so the value is bounded here: half of a touch row, 22 px. */
+    --radius-button:  min(var(--radius-control), calc(var(--touch-target) / 2));
     /* The field corner: the control corner, bounded at the pill, as glass's own fields
        draw it at their element (_shared/field/control.css). */
     --radius-field:   min(var(--radius-control), var(--radius-pill));
-    /* The vertical SegmentedTabs strip's corner: the control corner, bounded at
-       12 px as the bar is; the concentric track calc re-resolves the track's corner
+    /* The vertical SegmentedTabs strip's corner: the control corner, bounded at the
+       pill as a field is; the concentric track calc re-resolves the track's corner
        off it. */
-    --radius-strip:   min(var(--radius-control), var(--radius-xl));
-    /* The control role: a finite corner on every control at every height, the
-       touch floor included. A badge is a count or a tag, so it reads the mark role. */
-    --radius-control: var(--radius-md);
-    --radius-badge:   var(--radius-mark);
-    /* The dock rests as a capsule: its corner is half its cross extent in every
-       posture (a stadium open, a circle collapsed square, a capsule collapsed wide), so
-       the morph between postures changes no silhouette. A host that wants the bar
-       corner sets `--radius-dock: 1rem` on itself. */
-    --radius-dock:    var(--radius-stadium);
+    --radius-strip:   min(var(--radius-control), var(--radius-pill));
+    /* The control role: round ends. A control bounds it at half of its own one-row
+       height (`--_row-end`), so it is a capsule at one row and a rounded rectangle at
+       three. A badge is one row, so it takes the capsule too, bounded at the pill. */
+    --radius-control: var(--radius-stadium);
+    --radius-badge:   min(var(--radius-control), var(--radius-pill));
     /* A SegmentedTabs tab and its indicator. A consumer retunes the tab geometry
        via `:root { --radius-tab }`. */
     --radius-tab:     var(--radius-control);
-    /* The big-dock card shell's default (comfortable-density) radius.
-       The density-scaled --dock-card-radius (dock.css) resolves through this. */
-    --radius-dock-card: var(--radius-3xl);
     /* `--radius-tooltip` IS DELETED — clean break, no alias (#89 W-OVERLAY,
        D-14). It aliased `--radius-lg` → `--radius`, the raw 0.625rem shadcn
        root, so the family carried THREE corners: menu/panel 16, plate 12, hint
@@ -195,7 +187,7 @@
        the DEFAULT (root) channel values a container overrides per-scope: the
        identity default `--radius-inset: 0px` makes an un-nested card read
        `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (the mark
-       role, 4px) is the minimum a nested corner never rounds below. */
+       role, 8px) is the minimum a nested corner never rounds below. */
     --radius-floor:   var(--radius-mark);
     --radius-ctx:     var(--radius-card);
     --radius-inset:   0px;
@@ -205,10 +197,12 @@
        region is still the `--radius-*` token. These are plain @theme (the radius
        siblings' rationale applies — each alias is its own override point, and the
        semantic shapes are value-identical keywords that must not collapse under
-       inline). Chrome 139+ only (~65% global May 2026); the un-gated `border-radius`
-       round stays the cross-engine CONTRACT and the `@supports (corner-shape:
-       superellipse(2))` gate (glass.css/dock.css) is the PE tier. NEVER make
-       corner-shape the contract — Safari/Firefox have no positive signal through 2026.
+       inline). Chrome 139 and Safari 27.3 (iOS 27.3, 14 December 2026) draw it; the
+       un-gated `border-radius` round stays the cross-engine CONTRACT and the `@supports
+       (corner-shape: superellipse(2))` gate (glass.css/dock.css) is the PE tier. NEVER
+       make corner-shape the contract: Firefox and every older Safari draw it round, and
+       at one radius a superellipse is SQUARER than a round corner, so a surface that
+       takes it needs a larger radius inside the same gate.
 
        Superellipse exponent (MDN authoritative): `superellipse(K)` paints
        |x|^(2K) + |y|^(2K) = 1, so the curve exponent n = 2K. The CSS `squircle`
@@ -238,7 +232,6 @@
        net-negative; the round policy is identical, expressed structurally not by a
        dead token). A consumer wanting a squircle card mints its own alias and adds
        the surface to squircle.css's @supports block. */
-    --corner-shape-bigdock: superellipse(var(--corner-k-squircle));
     /* `--corner-shape-dialog` RETIRED (F6 = A'): the centred dialog stays on the plain
        ROUND contract, on Chrome and Safari alike, so one modal silhouette ships to every
        engine rather than two. (The earlier "imperceptible at the 16px dialog radius"
@@ -248,7 +241,9 @@
        A consumer wanting the Chrome dialog squircle re-adds `--corner-shape-dialog`
        in its own preset and the surface to squircle.css's @supports block. */
     --corner-shape-sheet:   superellipse(var(--corner-k-squircle));
-    --corner-shape-panel:   superellipse(var(--corner-k-squircle));
+    /* The Configurator stays round: its radius is a round corner's, and a superellipse
+       at the same radius squares it. */
+    --corner-shape-panel:   round;
     /* `--corner-shape-hero` RETIRED with the `.glass-hero`
        overlay utility (0-consumer clean break). */
     /* The spectrum slider's track-height thumb reads as a SQUIRCLE

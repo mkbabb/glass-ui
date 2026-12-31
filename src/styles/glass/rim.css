@@ -43,15 +43,9 @@
        reason: a rim composed on the material group alone left every surface outside
        that group resolving whatever else happened to carry the name.
 
-       The rim is ONE static leg plus the shade. The lit catch rides the key-facing top
-       edge, the warm under-shadow grounds the opposite edges, and which edge is which
-       comes from the `--glass-key-{lit,shade}-{x,y}` sign pair — so the rim and the
-       cartoon cast agree on one light source. Plain per-mode arms via `--glass-rim-top`
-       / `--glass-rim-bottom` (glass-fx.css light, dark-arm.css dark): NEVER a
-       `light-dark()` around an inset fragment, which computes the whole box-shadow to
-       `none` and takes the rim with it. */
+       It holds nothing: a surface's edge is its border, one even line on every side. */
     :root {
-        --glass-material-rim: var(--glass-rim-top), var(--glass-rim-bottom);
+        --glass-material-rim: 0 0 #0000;
     }
     .glass-wash,
     .glass-quiet,
@@ -59,7 +53,6 @@
     .glass-floating,
     .glass-overlay,
     .glass-card,
-    .glass-specular-track,
     .dock-icon-button {
         /* The per-rung border ink, accent-composed. `--glass-border-rung` is set by each
            rung at its own declaration; the accent mixes onto it so the BORDER half of

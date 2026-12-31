@@ -15,14 +15,7 @@
        the button + slider recipes consume, and they read it by NAME. One name per
        rung: a per-component alias in front of a shared rung is a second name for one
        value, free to be re-pointed under a consumer who thinks it reads the rung.
-
-       Press canon. `--scale-press-dock` references the
-       canonical `--scale-press` (0.96) — ONE source for the
-       press scale across the system, NOT a deeper 0.92 (a second magic press
-       value with no documented rationale, pressing visibly harder than every other
-       primitive). A consumer wanting a deeper dock
-       press overrides `--scale-press-dock` on the dock instance. */
-    --scale-press-dock: var(--scale-press);
+ */
     --scale-press-sm: 0.97;
 
     /* The indicator's OWN travel clock, re-pointed off the generic
@@ -35,10 +28,10 @@
     --opacity-icon-muted: 0.8;
 
     --focus-ring-width: 2px;
+    --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset, 2px));
     /* Reads the house `--focus-ring-color` (off the shadcn
        `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
-    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
-        0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent);
 
     /* The destructive twin of --focus-ring-shadow. The
        aria-invalid ring is ONE register: every form control (Input/Textarea/

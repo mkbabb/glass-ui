@@ -288,7 +288,6 @@
            are BYTE-IDENTICAL under focus below — a focus indicator may not replace
            the resting material, which is exactly what `box-shadow` delivery did on
            all three members. */
-        box-shadow: var(--glass-rim-top), var(--glass-rim-bottom);
         /* The ring at rest (`.focus-ring`), on the face that carries it. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
@@ -340,10 +339,6 @@
     .control-bit:focus-visible .control-bit__face {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
-        box-shadow:
-            var(--glass-rim-top),
-            var(--glass-rim-bottom),
-            0 0 8px color-mix(in oklab, var(--foreground) 15%, transparent);
     }
 
     /* INVALID — ONE grammar (K26). The lane shipped FOUR, and the checkbox's was

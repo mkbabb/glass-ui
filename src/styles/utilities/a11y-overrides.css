@@ -134,16 +134,17 @@
 
 @layer components {
     /* ── No-transition class (for theme switches, etc.) ──────────────────────────
-       The theme-flip transition-suppression storm: `useGlobalDark.toggleDark()` adds
-       `.no-transition` to `<html>` for the flip's single style recalc so the page's
-       incidental transitions (colour cross-fades, glass surfaces) don't jank, then
-       rAF-removes it. The kill is BLANKET by design — every descendant snaps.
+       With `disableTransitions` set, `useGlobalDark` adds `.no-transition` to `<html>`
+       for the style change that turns the theme, so the page's own transitions (colour
+       fades, glass surfaces) sit out while the page crosses, and removes it after that
+       change is styled. It adds it too when a turn made inside the crossfade writes the
+       old theme back. The kill is BLANKET by design — every descendant snaps.
 
        — THE CARVE
        (`*:not([data-allow-motion])`): an element may declare `data-allow-motion` to
        keep its OWN authored transition through the flip — the suppression is for
        INCIDENTAL motion, never a control whose whole purpose IS an animation (the
-       DarkModeToggle's half-turn icon spring). This reuses the SAME carve attribute
+       DarkModeToggle's glyph and its colour). This reuses the SAME carve attribute
        the reduced-motion block reads, generalized into a single
        "motion-allowed-during-suppression" capability (any element may opt in; no
        toggle-special-case, no `!important` re-enable arms race). Reduced-motion still
@@ -193,10 +194,6 @@
     @media (forced-colors: active) {
         .focus-ring:focus-visible,
         .interactive-item:focus-visible,
-        .dock-icon-button:focus-visible,
-        .dock-tab-button:focus-visible,
-        .dock-select-trigger:focus-visible,
-        .dock-dropdown-trigger:focus-visible,
         /* the library-rendered menu trigger — it carries an ~~INHERENT box-shadow ring
            (glass/overlay-plate.css), not an opted-in utility, so it needs the same
            Highlight restore or it is the one focusable that vanishes under WHC~~ —
@@ -244,8 +241,7 @@
            surface — see glass.css), so it keeps its WHC edge HERE; the five-rung ladder
            + `.glass-card` get their WHC border from the co-located glass-language skin
            in glass.css (one source per surface family, no double-declaration). */
-        .hairline-accent,
-        .glass-dock {
+        .hairline-accent {
             border: 1px solid CanvasText;
         }
     }

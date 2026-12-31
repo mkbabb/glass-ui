@@ -54,16 +54,18 @@
         display: inline-flex;
         flex: none;
         min-inline-size: var(--toggle-group-item-size);
-        /* An item never outgrows the row: past it, its label wraps between words and
-           the item is a bar. */
+        /* An item never outgrows the row: past it, its label wraps between words. */
         max-inline-size: 100%;
         min-block-size: var(--toggle-group-item-size);
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
+        /* One row's height is `min-block-size`; the block pad shows once the words wrap. */
+        padding-block: calc(var(--toggle-group-item-size) * 0.15);
         padding-inline: 0.75rem;
-        /* The control role at every size; past the rung the item is a bar (below). */
-        border-radius: var(--radius-control);
+        /* The law of one row (theme/radius.css), as the Button's. */
+        --_row-end: calc(var(--toggle-group-item-size) / 2);
+        border-radius: min(var(--radius-control), var(--_row-end));
         color: var(--muted-foreground);
         font: inherit;
         font-size: var(--control-text);
@@ -73,11 +75,6 @@
         appearance: none;
         touch-action: manipulation;
         user-select: none;
-    }
-
-    /* Past its rung the item is a bar (U/B7 G1-7, `useBarShape`). */
-    .toggle-group__item[data-shape="bar"] {
-        border-radius: var(--radius-bar);
     }
 
     .toggle-group[data-size="sm"] .toggle-group__item {

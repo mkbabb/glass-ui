@@ -78,23 +78,5 @@
         position: relative;
         overflow: hidden;
         border-radius: var(--radius-pill);
-        /* THE RECESS EDGE — top-only, composed off the ONE ink register at its
-           EDGE rung (`--ink-edge` 0.16) rather than re-typed as a literal. A
-           groove is lit from above, so its near lip catches the ink and its far
-           lip catches nothing; a full-perimeter inset would read as a border,
-           which is the opposite of recessed.
-
-           `--cartoon-ink` is the warm near-black in BOTH modes (its `l` is
-           clamped), so this reads shadowed at the top without a per-mode fork
-           and without any `light-dark()` near an inset fragment. The 0-alpha arm
-           is `oklch(0 0 0 / 0)`, never bare `transparent` — the WebKit
-           black-premultiply hole. (This spelling is the Timeline's, promoted
-           here whole; its local third copy of the same law strikes with it.) */
-        box-shadow: inset 0 1px 0
-            color-mix(
-                in oklab,
-                var(--cartoon-ink) calc(var(--ink-edge) * 100%),
-                oklch(0 0 0 / 0)
-            );
     }
 }

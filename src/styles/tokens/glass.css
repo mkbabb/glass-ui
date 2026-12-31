@@ -132,7 +132,13 @@
                       pairs at floating's 20px
          sheet    +2  content-bearing over a busy grid; radius pairs at overlay's 22px */
     --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
-    --glass-veil-dock:    calc(var(--glass-veil-base) - 1 * var(--glass-veil-step));
+    /* The dock's glass level: 1 in light, 0.7 under `.dark` (below), so the dark dock
+       hides about as much of a busy page as the light one. `.glass-dock` and a plate that matches
+       the dock read it, and the a11y brackets set it (glass/a11y-fallback.css). */
+    --glass-level-dock: 1;
+    /* The dock's hover step, % of its ink: the weaker of 5 and 6.5 % whose hover
+       reads 1.1 against the dock, per scheme (question 18's default). */
+    --dock-hover-step: 6.5%;
     --glass-veil-crown:   calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-sheet:   calc(var(--glass-veil-base) + 2 * var(--glass-veil-step));
@@ -146,7 +152,6 @@
        — a style query cannot self-match, so a `@container style(--glass-backdrop: …)`
        bucket for it could only ever re-assert the unconditional value. An
        `@supports (color: contrast-color(…))` block refines it natively where supported. */
-    --dock-fg-on-aurora: var(--foreground);
 
     /* THE PLATE — one flat mix per rung, zero nested color-mix. The plate is the INK at
        the rung's alpha, lerped against the solid `--card` escape on the ONE
@@ -167,9 +172,6 @@
     --glass-plate-resting:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-resting))  calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-floating: color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-floating)) calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-overlay:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-overlay))  calc(var(--glass-level) * 100%), var(--card));
-    /* NO `--glass-plate-dock`, deliberately: the dock plate composes its colour AT THE
-       ELEMENT off a LERPED ink (dock/styles/dock.css), which is the only path a measured
-       luminance can reach. The ink rung `--glass-veil-dock` above is the live one. */
     --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
 
@@ -194,27 +196,23 @@
     /* Composed borders. The perimeter hairline is NOT the silhouette device: a
        full-perimeter warm-ink hairline at 11-22% α over a near-white cream plate reads
        as a black bar — worst on the TOP edge, where the bright catch-light ring sits
-       just inside a dark border and the two are at war on the same edge. The silhouette
-       is carved by the directional rim (`--glass-rim-top` catch-light +
-       `--glass-rim-bottom` under-shadow, glass-fx.css). So each rung drops to ≤5% α: the
-       hue stays `--foreground` (warm, not tinted), only the PRESENCE falls below the
-       read-threshold. The +1% on floating/overlay holds a faint tier ordering without
-       crossing it. */
-    --glass-border-wash:     color-mix(in srgb, var(--foreground) 4%, transparent);
-    --glass-border-quiet:    color-mix(in srgb, var(--foreground) 4%, transparent);
-    --glass-border-resting:  color-mix(in srgb, var(--foreground) 4%, transparent);
+       just inside a dark border.
+       With no shadow under it the edge is what parts a plate from its ground, so it is one
+       even line all round: ink 12% (dark 14) for what lies in the page, 14 (16) for what floats. */
+    --glass-border-wash:     rgb(from var(--foreground) r g b / var(--glass-edge-page));
+    --glass-border-quiet:    rgb(from var(--foreground) r g b / var(--glass-edge-page));
+    --glass-border-resting:  rgb(from var(--foreground) r g b / var(--glass-edge-page));
     /* The floating and dock hairlines' ink strengths. Both hairlines are relative
        colours of the ink at that strength, not mixes with `transparent`: the dock
        plate's edge mixes one into the other (dock.css), and a `color-mix()` whose two
        arms are both translucent mixes kills the page in Playwright WebKit. */
-    --glass-edge-floating:   5%;
-    --glass-edge-dock:       8%;
+    --glass-edge-floating:   14%;
+    --glass-edge-page:       12%;
     --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
-    --glass-border-overlay:  color-mix(in srgb, var(--foreground) 5%, transparent);
+    --glass-border-overlay:  var(--glass-border-floating);
     /* The dock is FLOATING chrome over an UNKNOWN backdrop, unlike a content card on
        the page, so it earns a readable warm-INK hairline. 8% warm ink is still a
        whisper (`--foreground` H≈56° → a WARM rim, never a gray line). */
-    --glass-border-dock:     rgb(from var(--foreground) r g b / var(--glass-edge-dock));
     --glass-border:          var(--glass-border-quiet);
 
     /* The DEFINED control tier. Glass is the maximal default, but its blur is
@@ -248,6 +246,10 @@
     --control-surface-border:    var(--glass-border-floating);
     --control-surface-blur:      var(--glass-blur-quiet);
     --control-surface-bg-hover:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / calc(0.65 * var(--glass-veil-quiet) + 0.35 * var(--glass-veil-resting))) calc(var(--glass-level) * 100%), var(--card));
+}
+
+.dark {
+    --dock-hover-step: 5%;
 }
 
 /* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint

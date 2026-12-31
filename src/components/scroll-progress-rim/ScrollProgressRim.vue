@@ -1,15 +1,15 @@
 <script lang="ts">
-/* Read by every rim on the page: when the reader last moved the page with a wheel or a
-   touch (one pair of passive listeners for the page's life), and a count of frames, kept
-   for a few frames after each change, so a change can be told to come the frame after
-   another. */
-let readerAt = Number.NEGATIVE_INFINITY;
+/* Read by every rim on the page: a count of frames, kept for a few frames after each
+   change and each move of the reader's wheel or touch (one pair of passive listeners for
+   the page's life), and the frame the reader last moved in. Frames and not milliseconds:
+   a page whose frames are long is still the reader's to scroll. */
+let readerFrame = Number.NEGATIVE_INFINITY;
 let listening = false;
 function listenForTheReader(): void {
     if (listening) return;
     listening = true;
     const mark = () => {
-        readerAt = performance.now();
+        readerFrame = frameNow();
     };
     for (const type of ["wheel", "touchmove"]) {
         addEventListener(type, mark, { capture: true, passive: true });
@@ -22,8 +22,8 @@ function countFrame(): void {
     frame++;
     if (--counting > 0) requestAnimationFrame(countFrame);
 }
-/** The frame a change comes in. */
-function frameOfChange(): number {
+/** The frame this comes in; the count then runs for three more. */
+function frameNow(): number {
     if (counting <= 0 && typeof requestAnimationFrame === "function") {
         requestAnimationFrame(countFrame);
     }
@@ -34,7 +34,6 @@ function frameOfChange(): number {
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
-import { ownAnimation } from "../../composables/motion/core/ownAnimation";
 import type { ScrollProgressRimProps } from "./types";
 
 defineOptions({ name: "ScrollProgressRim" });
@@ -109,7 +108,7 @@ const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
 /* The ring draws its value in the frame it arrives: the clip has no transition, so a value
    the scroll drives never trails the page and stops when the page stops. A change is a
    scroll, drawn in its frame, when the reader's wheel or touch moved within the last
-   100 ms, when it is at most 2 % of the sweep, or when it comes the frame after another
+   two frames, when it is at most 2 % of the sweep, or when it comes the frame after another
    change, the same way: a stream, whatever the size of its steps. Any other change is a
    jump (a route, a re-measure, a jump the page makes at once) and glides: a Web Animation
    adds to the ring a lag (`--_scroll-progress-rim-lag`, in % of the sweep) that runs from
@@ -120,7 +119,7 @@ const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
    step, at least a quarter of the first, the first step's glide is dropped and the stream
    is drawn from there. */
 const STEP = 0.02;
-const READER_MS = 100;
+const READER_FRAMES = 2;
 const rim = ref<HTMLElement | null>(null);
 let last: { frame: number; step: number; glide: Animation | null } = {
     frame: Number.NEGATIVE_INFINITY,
@@ -133,8 +132,7 @@ onMounted(listenForTheReader);
  *  engine that cannot read the stylesheet's curve glides on `ease-out`; one that refuses
  *  the glide draws the change in its frame. The glide
  *  fills backwards: an engine can draw the change's first frame at a time before the
- *  glide's start (WebKit does), and that frame then draws where the ring stood. The glide
- *  is marked as glass's own, so a dock's reduced-motion fade may take it up. */
+ *  glide's start (WebKit does), and that frame then draws where the ring stood. */
 function glide(by: number): Animation | null {
     const el = rim.value;
     if (!el || typeof el.animate !== "function") return null;
@@ -145,11 +143,9 @@ function glide(by: number): Animation | null {
     const curve = style.getPropertyValue("--_scroll-progress-rim-ease").trim();
     for (const easing of [curve || "ease-out", "ease-out"]) {
         try {
-            return ownAnimation(
-                el.animate(
-                    { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
-                    { duration, easing, composite: "add", fill: "backwards" },
-                ),
+            return el.animate(
+                { "--_scroll-progress-rim-lag": [`${by * 100}`, "0"] },
+                { duration, easing, composite: "add", fill: "backwards" },
             );
         } catch {
             // The next curve, else none.
@@ -162,13 +158,13 @@ watch(
     fraction,
     (next, prev) => {
         const step = next - prev;
-        const at = frameOfChange();
+        const at = frameNow();
         const stream = at - last.frame === 1 && step * last.step > 0;
         if (stream && last.glide && 4 * Math.abs(step) >= Math.abs(last.step)) {
             last.glide.cancel();
         }
         const drawn =
-            stream || performance.now() - readerAt < READER_MS || Math.abs(step) <= STEP;
+            stream || at - readerFrame <= READER_FRAMES || Math.abs(step) <= STEP;
         last = { frame: at, step, glide: drawn ? null : glide(prev - next) };
     },
     { flush: "sync" },

@@ -20,19 +20,8 @@
                      0 }` dormancy.
      • hover  0.10 — a whisper edge gleam, not a bloom.
      • active 0.16 — the press whisper. */
-:root {
-    --glass-specular-intensity-rest: 0;
-    --glass-specular-intensity-hover: 0.1;
-    --glass-specular-intensity-active: 0.16;
-}
-
 /* Over the deep canvas `plus-lighter` still lifts, so the dark arm runs a touch
    softer on the interaction rungs (rest already 0). */
-.dark {
-    --glass-specular-intensity-hover: 0.08;
-    --glass-specular-intensity-active: 0.12;
-}
-
 /* The press DRIVE scalar. ONE typed 0..1 custom
    property Button.vue writes off the `useLiquidPress` spring (0 released → 1
    pressed, with the ~5% overshoot the spring carries). It is the SINGLE drive the

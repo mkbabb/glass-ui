@@ -133,7 +133,7 @@
        clamped too. Capping without the scroller would clip the tail silently, which is
        the masking fallback house law bars. */
     .glass-overlay-plate[data-reveal="tooltip"] {
-        --radius-ctx: var(--radius-panel);
+        --radius-ctx: min(var(--radius-panel), var(--radius-pill)); /* 16: its pad, 8, and the mark */
         --radius-inset: var(--overlay-pad-hint);
         padding: var(--overlay-pad-hint);
         font-size: var(--tooltip-text);
@@ -267,7 +267,8 @@
            border box without restating its shape. */
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: var(--focus-ring-width);
-        border-radius: var(--radius-control);
+        /* A Button that opens a menu keeps its one-row corner under the ring. */
+        border-radius: min(var(--radius-control), var(--_row-end, var(--touch-target, 2.75rem) / 2));
     }
 
     .menu__item,
@@ -394,44 +395,27 @@
 
         /* An option is a list row, so it takes the row's rule (utilities/base.css): the
            control corner, never rounder than the list's corner less the inset the
-           viewport pads by (4), and never under the floor. The list publishes both to the
-           relay, so the option reads them as a menu's or a Command's row does: 6 px by
-           default, and a theme that rounds its controls cannot round an option past
+           viewport pads by, and never under the floor. The inset is the plate's own pad,
+           12, as a menu's and a Command's is, so the highlighted row is the same tile, 8,
+           in all three, and a theme that rounds its controls cannot round an option past
            its list. */
-        --overlay-viewport-inset: 4px;
+        --overlay-viewport-inset: var(--overlay-pad);
         --radius-ctx: var(--radius-card);
         --radius-inset: var(--overlay-viewport-inset);
         --overlay-option-radius: min(
             var(--radius-control),
             max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
         );
-        background-image: linear-gradient(
-            color-mix(
-                in oklab,
-                oklch(0.9 0.05 75 / 0),
-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
-            ),
-            color-mix(
-                in oklab,
-                oklch(0.9 0.05 75 / 0),
-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
-            )
-        );
 
         /* THE BOUNDARY IS ONE INK, and it is the library's own figure for the edge
-           of a floating plate: `--ink-edge` (0.16, color-radius.css §ink — the
-           rung where a drop shadow sits outside the boundary). The rung's generic
+           of a floating plate: `--glass-edge-floating` (tokens/glass.css). The rung's generic
            accent border is overridden here rather than composed beside, so exactly
            one declaration decides what this edge looks like. */
         border: 1px solid
-            color-mix(
-                in oklab,
-                var(--foreground) calc(var(--ink-edge) * 100%),
-                transparent
-            );
+            var(--glass-border-floating);
 
         /* The rim and the floating tier's one outer layer, as every anchored plate. */
-        box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
+        box-shadow: var(--glass-shadow-floating);
 
         /* THE COLLISION BOUND is the sizing law above (U/B7 D-3): the room reka
            measured below or above the trigger, less the 16px collision padding it
@@ -490,85 +474,14 @@
         border-radius: var(--overlay-option-radius);
     }
 
-    /* ── .glass-field-portal — the portal-local warm field (route identity) ──
-       The menu portals to `<body>`, OUTSIDE the route's field, so its
-       `backdrop-filter` has nothing warm to transmit. A clipped menu-local layer
-       BEHIND the plate (z -1, and carrying NO `backdrop-filter` of its own — glass
-       cannot sample glass, avoided by construction) paints a 3-stop warm spine
-       keyed to `--field-h`. `inset: 0` clips it INSIDE, so the blur bends it
-       THROUGH the plate as real L-variance rather than leaking a halo around the
-       box. `--field-h` is a documented custom property: set it on any ancestor to
-       re-key the spine; unset it falls to 48, the forms terracotta, so a bare
-       Select still reads warm. */
+    /* The listbox holds its own positioned parts. Nothing is painted behind the plate: its
+       fill is one flat colour (owner, 2026-12-30). */
     .glass-field-portal {
         position: relative;
     }
-    .glass-field-portal::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        border-radius: inherit;
-        background:
-            radial-gradient(
-                70% 60% at 24% 22%,
-                oklch(0.92 0.08 var(--field-h, 48) / 0.55),
-                transparent 72%
-            ),
-            radial-gradient(
-                64% 58% at 82% 80%,
-                oklch(0.88 0.07 calc(var(--field-h, 48) + 18) / 0.5),
-                transparent 70%
-            ),
-            radial-gradient(
-                60% 62% at 60% 40%,
-                oklch(0.9 0.06 calc(var(--field-h, 48) - 14) / 0.48),
-                transparent 74%
-            );
-    }
-    /* DARK arm (PLAIN per-mode ancestor, never `:global()` or `light-dark()`) — the
-       dark field stops lift to a real glow band (L ~0.22–0.30, higher chroma) so
-       the field reads in dark instead of washing out into near-black. */
-    .dark .glass-field-portal::before {
-        background:
-            radial-gradient(
-                70% 60% at 24% 22%,
-                oklch(0.3 0.1 var(--field-h, 48) / 0.55),
-                transparent 72%
-            ),
-            radial-gradient(
-                64% 58% at 82% 80%,
-                oklch(0.26 0.09 calc(var(--field-h, 48) + 18) / 0.5),
-                transparent 70%
-            ),
-            radial-gradient(
-                60% 62% at 60% 40%,
-                oklch(0.28 0.08 calc(var(--field-h, 48) - 14) / 0.48),
-                transparent 74%
-            );
-    }
-    /* Honest-degraded arm — an engine without `oklch()` gets an hsl warm spine,
-       never a gray one. */
-    @supports not (color: oklch(0.9 0.08 48)) {
-        .glass-field-portal::before {
-            background: radial-gradient(
-                70% 60% at 24% 22%,
-                hsl(var(--field-h, 48) 60% 88% / 0.5),
-                transparent 72%
-            );
-        }
-        .dark .glass-field-portal::before {
-            background: radial-gradient(
-                70% 60% at 24% 22%,
-                hsl(var(--field-h, 48) 45% 26% / 0.55),
-                transparent 72%
-            );
-        }
-    }
 }
 
-/* PRM is colour-static here — the field, the floor and the cartoon stamp are
+/* PRM is colour-static here — the floor and the cartoon stamp are
    PAINT, not motion, so they REMAIN under `prefers-reduced-motion: reduce`
    (un-graying and selection legibility need no motion). The reveal and chevron
    motion legs live in their own recipes (glass/reveal.css, menu.css); this file
