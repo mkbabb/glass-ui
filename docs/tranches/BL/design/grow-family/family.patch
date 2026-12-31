@@ -1,0 +1,3370 @@
+diff --git a/src/components/_shared/overlay/grow-away.ts b/src/components/_shared/overlay/grow-away.ts
+new file mode 100644
+index 000000000..a0500fe57
+--- /dev/null
++++ b/src/components/_shared/overlay/grow-away.ts
+@@ -0,0 +1,649 @@
++/**
++ * GROWTH, for a plate that rests away from what was pressed: a Dialog, a Sheet, an enlarged
++ * card (`grow.ts` is the law, and its curves, its cut and its player are used here).
++ *
++ * What was pressed is the site's own (a row, a card, a mark), so nothing of it is copied: it
++ * fades out where it stands as the plate comes up over it, is kept away while the plate is
++ * out, and comes back the same way. The plate is laid out once, at rest; one cut travels over
++ * it, and where it rests clear of the first box the whole plate is carried there by `translate`.
++ *
++ * The two never stand apart: the plate's glass is whole before its cut has opened, and it is
++ * carried off only once what was pressed is out of sight (`HOLD`). The way back is the same in
++ * reverse: over what was pressed first, then into it.
++ */
++import { nextTick, onScopeDispose, shallowRef, type ShallowRef } from "vue";
++import { playSpring, type SpringPlayback } from "../../../composables/motion/spring/playSpring";
++import { alphaOf, FADE, holds, lendGlass, smooth, type Point } from "./grow";
++import { readOrigin, resolveOrigin, type OriginBox, type OriginSource } from "./origin";
++
++/** How far each side of a box stands inside another, px: top, right, bottom, left. */
++type Sides = readonly [number, number, number, number];
++type Styled = HTMLElement | SVGElement;
++interface Edges {
++    readonly l: number;
++    readonly t: number;
++    readonly r: number;
++    readonly b: number;
++}
++
++const edgesOf = (o: OriginBox): Edges => ({ l: o.x, t: o.y, r: o.x + o.width, b: o.y + o.height });
++const inside = (box: Edges, of: Edges): Sides => [box.t - of.t, of.r - box.r, of.b - box.b, box.l - of.l];
++const moved = (e: Edges, [x, y]: Point): Edges => ({ l: e.l + x, t: e.t + y, r: e.r + x, b: e.b + y });
++const lerp = (a: number, b: number, u: number) => b + (a - b) * u;
++
++/** Of the way gone when what was pressed is out of sight: the plate leaves it from here. */
++const HOLD = 0.3;
++export const leaves = (q: number) => 1 - smooth(q / HOLD);
++export const arrives = (q: number) => smooth(q / 0.14);
++/** The dim behind a plate waits as the carry does. */
++const dims = (q: number) => Math.min(1, Math.max(0, (q - HOLD) / (1 - HOLD)));
++/** From rest at `from`, to the number's own speed at the end. */
++const starts = (q: number, from: number) => {
++    const x = Math.min(1, Math.max(0, (q - from) / (1 - from)));
++    return x * x * (2 - x);
++};
++/** How far a trip out of what was pressed is, `q` of the way gone: its block edges, its inline
++ *  edges, which run ahead, and its carry. */
++export const legs = (q: number) => {
++    const k = starts(q, 0.04);
++    return { block: k, inline: 1 - (1 - k) ** 3, carry: starts(q, HOLD) };
++};
++/** A box's outline, with a corner of its own at each end: top left, then clockwise. */
++function outline({ l, t, r, b }: Edges, [tl, tr, br, bl]: Sides): string {
++    const k = 0.4477;
++    const n = (...x: number[]) => x.map((v) => v.toFixed(2)).join(" ");
++    return `M${n(l + tl, t)}L${n(r - tr, t)}C${n(r - tr * k, t, r, t + tr * k, r, t + tr)}L${n(r, b - br)}C${n(r, b - br * k, r - br * k, b, r - br, b)}L${n(l + bl, b)}C${n(l + bl * k, b, l, b - bl * k, l, b - bl)}L${n(l, t + tl)}C${n(l, t + tl * k, l + tl * k, t, l + tl, t)}Z`;
++}
++/** Glass of strength `ap` over a thing with a ground of its own, `ao`: the two, stacked, stand
++ *  on one line from `ao` to `ap`, so the ground never thins and never doubles. */
++export const matched = (q: number, ao: number, ap: number): number => {
++    const want = ao + (ap - ao) * arrives(q);
++    const under = 1 - ao * leaves(q);
++    return under <= 1e-6 || ap <= 0 ? arrives(q) : Math.min(1, Math.max(0, (1 - (1 - want) / under) / ap));
++};
++
++/** What is seen of an element: cut by its scrollers and by the window. */
++function shown(el: Element | null, box: OriginBox): Edges | null {
++    let { l, t, r, b } = edgesOf(box);
++    const cut = (e: Edges) => ((l = Math.max(l, e.l)), (t = Math.max(t, e.t)), (r = Math.min(r, e.r)), (b = Math.min(b, e.b)));
++    const still = (node: Element | null | undefined) => !node || getComputedStyle(node).position === "fixed";
++    for (let up = still(el) ? null : el!.parentElement; up && up !== document.body && up !== document.documentElement; up = still(up) ? null : up.parentElement)
++        if (/auto|scroll|hidden|clip/.test(getComputedStyle(up).overflow)) cut(edgesOf(up.getBoundingClientRect()));
++    cut({ l: 0, t: 0, r: document.documentElement.clientWidth, b: window.innerHeight });
++    return r - l >= 1 && b - t >= 1 ? { l, t, r, b } : null;
++}
++
++/** The first box: as much of the origin as the plate can cover, the part nearest to where the
++ *  plate rests, where the origin is the longer of the two; and never under twice the plate's corner, so it is round from the start. */
++export function firstBox(from: Edges, rest: Edges, corner: number): Edges {
++    const part = (o0: number, o1: number, p0: number, p1: number): Point => {
++        const most = p1 - p0;
++        if (o1 - o0 > most) {
++            o0 = Math.max(o0, Math.min(p0, o1 - most));
++            o1 = o0 + most;
++        }
++        const mid = (o0 + o1) / 2;
++        return o1 - o0 >= 2 * corner ? [o0, o1] : [mid - corner, mid + corner];
++    };
++    const [l, r] = part(from.l, from.r, rest.l, rest.r);
++    const [t, b] = part(from.t, from.b, rest.t, rest.b);
++    return { l, t, r, b };
++}
++
++/** One travel of the cut, from `a` (the number at `long`) to `b` (at 0). Out of a pressed
++ *  thing it goes by `legs`. */
++interface Trip {
++    readonly laid: Edges;
++    readonly a: Sides;
++    readonly b: Sides;
++    readonly shiftA: Point;
++    readonly shiftB: Point;
++    readonly long: number;
++    /** Whether `a` is what was pressed (or the edge), and whether `b` is the plate at rest. */
++    readonly home: boolean;
++    readonly rests: boolean;
++}
++
++export interface AwayOptions {
++    /** The plate, laid out where it rests. */
++    readonly plate: () => HTMLElement | null;
++    readonly origin: () => OriginSource | undefined;
++    /** What the plate holds, which waits for its glass. */
++    readonly words: () => Iterable<Element>;
++    /** What dims behind it. */
++    readonly behind?: () => Iterable<Element | null>;
++    /** Boxes that are not in the plate and are cut as it is. */
++    readonly mates?: () => Iterable<HTMLElement>;
++    /** What is not in the plate and is carried with it. */
++    readonly riders?: () => Iterable<HTMLElement>;
++    /** How far the plate is carried to meet what was pressed, where the caller knows. */
++    readonly gap?: () => Point | null;
++    /** The plate is taller than what was pressed by far, with its words at its head: it is
++     *  carried by its head, so they are seen from the start and the plate opens under them. */
++    readonly heads?: () => boolean;
++    /** Where the cut comes to rest, when that is not the plate's own box. */
++    readonly target?: () => OriginBox | null;
++    /** The corner the plate wears, when it is not its own. */
++    readonly corner?: () => number | undefined;
++    /** With no origin the plate travels this far, to its edge, and does not fade. */
++    readonly edge?: (plate: HTMLElement) => Point;
++    /** What was pressed is covered by the plate's glass (true), or about to be seen (false). */
++    readonly covers?: (covered: boolean) => void;
++    readonly landed?: () => void;
++}
++
++export interface Away {
++    /** True from the open until the plate is back in what was pressed. */
++    readonly present: Readonly<ShallowRef<boolean>>;
++    /** The open, in the flush it happens in; the plate need not be there yet. */
++    begin(): void;
++    /** The plate is laid out: set out, or take its new size if it is out. */
++    laid(): void;
++    close(): void;
++    end(): void;
++}
++
++const none: Point = [0, 0];
++
++export function useAway(o: AwayOptions): Away {
++    const present = shallowRef(false);
++    let origin: Element | null = null;
++    let ownOpacity = 1;
++    let trip: Trip | null = null;
++    let cuts: SpringPlayback[] = [];
++    let fades: SpringPlayback[] = [];
++    let plain: Animation[] = [];
++    let edge: HTMLElement | null = null;
++    /** The plate's box where it last rested, the length the fades' number started at. */
++    let rest: Edges | null = null;
++    let full = 1;
++    /** Where what was pressed stood when it was last read. */
++    let stood: Edges | null = null;
++    let state: "waits" | "opens" | "rests" | "closes" = "waits";
++    let slides = false;
++    let run = 0;
++    let watching = 0;
++    /** What each faded element's own style said, and how strong each word is when whole. */
++    const own = new Map<Element, string>();
++    const wholes = new Map<Element, number>();
++    let view = "";
++    /** The dim came in ahead of a plate whose body was late. */
++    let early = false;
++
++    const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
++    const at = (t: Trip, n: number) => {
++        const u = Math.min(1, Math.max(0, n / t.long));
++        const gone = t.home ? legs(1 - u) : { block: 1 - u, inline: 1 - u, carry: 1 - u };
++        const [y, x, by] = [1 - gone.block, 1 - gone.inline, 1 - gone.carry];
++        return {
++            sides: [lerp(t.a[0], t.b[0], y), lerp(t.a[1], t.b[1], x), lerp(t.a[2], t.b[2], y), lerp(t.a[3], t.b[3], x)] as Sides,
++            shift: [lerp(t.shiftA[0], t.shiftB[0], by), lerp(t.shiftA[1], t.shiftB[1], by)] as Point,
++        };
++    };
++    const cornersOf = (plate: HTMLElement): Sides => {
++        const [given, style] = [o.corner?.(), getComputedStyle(plate)];
++        return ["top-left", "top-right", "bottom-right", "bottom-left"].map((c) => given ?? (Number.parseFloat(style.getPropertyValue(`border-${c}-radius`)) || 0)) as unknown as Sides;
++    };
++    const cornerOf = (plate: HTMLElement): number => Math.max(...cornersOf(plate));
++
++    /** The plate's box as it is laid: what a trip carries it by is taken off again. */
++    function lay(plate: HTMLElement): Edges {
++        const box = edgesOf(plate.getBoundingClientRect());
++        if (!trip || !cuts[0]) return box;
++        const [x, y] = at(trip, cuts[0].state().value).shift;
++        return moved(box, [-x, -y]);
++    }
++    /** Where the cut rests: the plate's box, or the `target` in it. */
++    function home(box: Edges): Sides {
++        const to = o.target?.();
++        return to ? inside(edgesOf(to), box) : [0, 0, 0, 0];
++    }
++    const longest = (a: Sides, b: Sides, x: Point, y: Point) =>
++        Math.max(1, ...a.map((n, i) => Math.abs(n - b[i]!)), ...x.map((n, i) => Math.abs(n - y[i]!)));
++
++    /** The trip between what was pressed and `b`, or null when it is not to be seen. */
++    function fromOrigin(box: Edges, corner: number, b: Sides, shiftB: Point, rests: boolean): Trip | null {
++        const source = resolveOrigin(o.origin());
++        const el = source instanceof Element ? source : null;
++        const read = readOrigin(source);
++        const from = read && shown(el, read);
++        if (!from) return null;
++        stood = edgesOf(read);
++        // An element drawn anew is the one kept away from now on.
++        if (el !== origin) {
++            const out = origin?.hasAttribute("data-lent");
++            lendGlass(origin, false);
++            origin = el;
++            if (out) lendGlass(origin, true);
++        }
++        const first = firstBox(from, box, corner);
++        const s = inside(first, box);
++        const slide = (x: number, y: number) => (x < 0 ? x : y < 0 ? -y : 0);
++        const shiftA: Point = o.gap?.() ?? [slide(s[3], s[1]), o.heads?.() ? s[0] : slide(s[0], s[2])];
++        const a = inside(first, moved(box, shiftA)).map((n) => (n < 0.5 ? 0 : n)) as unknown as Sides;
++        return { laid: box, a, b, shiftA, shiftB, long: longest(a, b, shiftA, shiftB), home: true, rests };
++    }
++
++    /** The line the cut draws round the plate; at rest it is the plate's own border. */
++    function dress(plate: HTMLElement): void {
++        if (edge?.isConnected) return;
++        // A plate that clips would cut the line on its own edge: there its border stays.
++        const style = getComputedStyle(plate);
++        const side = ["top", "right", "bottom", "left"].find((s) => Number.parseFloat(style.getPropertyValue(`border-${s}-width`)) > 0);
++        const line = side && style.getPropertyValue(`border-${side}-color`);
++        plate.setAttribute("data-growing", side && style.overflow === "visible" ? "" : "clips");
++        if (!side || !line) return;
++        edge = document.createElement("span");
++        edge.className = "grow-line";
++        edge.setAttribute("aria-hidden", "true");
++        // Laid over the border box, wherever the plate is scrolled to.
++        Object.assign(edge.style, {
++            left: `${plate.scrollLeft - plate.clientLeft}px`,
++            top: `${plate.scrollTop - plate.clientTop}px`,
++            width: `${plate.offsetWidth}px`,
++            height: `${plate.offsetHeight}px`,
++            background: line,
++        });
++        plate.append(edge);
++    }
++
++    /** Play the cut of `t` from the number `from` to `to`. */
++    function carry(t: Trip, from: number, to: number, velocity: number, done: () => void): void {
++        const plate = o.plate()!;
++        const mine = ++run;
++        const was = cuts;
++        cuts = [];
++        trip = t;
++        dress(plate);
++        const corner = cornerOf(plate);
++        for (const c of was) c.animation.cancel();
++        plate.style.removeProperty("translate");
++        const [bx = "0px", by = "0px"] = getComputedStyle(plate).getPropertyValue("translate").replace("none", "").split(" ").filter(Boolean);
++        const [w, h] = [t.laid.r - t.laid.l, t.laid.b - t.laid.t];
++        const play = (el: HTMLElement, property: "translate" | "clip-path", format: (n: number) => string) =>
++            cuts.push(playSpring(el, { property, format, row: "dock", from, to, velocity, clamp: true, tolerance: 0.05 }));
++        const [own, style] = [cornersOf(plate), getComputedStyle(plate)];
++        const lines = ["top", "right", "bottom", "left"].map((s) => Number.parseFloat(style.getPropertyValue(`border-${s}-width`)) || 0);
++        // A plate on the window's edge has square corners and no line there at rest. In flight it
++        // is round and lined all round; each side takes its own in its last few pixels.
++        const seat = home(rest!);
++        const last = { l: rest!.l + seat[3], t: rest!.t + seat[0], r: rest!.r - seat[1], b: rest!.b - seat[2] };
++        // A plate dressed as a card fills the window: it is square and unlined where it meets it.
++        const meets = [last.t < 1.5, document.documentElement.clientWidth - last.r < 1.5, window.innerHeight - last.b < 1.5, last.l < 1.5];
++        const near: readonly Point[] = [[0, 3], [0, 1], [2, 1], [2, 3]];
++        const ends = own.map((r, i) => (o.corner && near[i]!.some((s) => meets[s]) ? 0 : r));
++        const lined = lines.map((x, i) => (o.corner && meets[i] ? 0 : Math.min(1, x)));
++        const shape = (n: number) => {
++            const { sides, shift } = at(t, n);
++            const e = moved(t.laid, shift);
++            const off = [e.t + sides[0] - last.t, e.r - sides[1] - last.r, e.b - sides[2] - last.b, e.l + sides[3] - last.l].map((x) => Math.min(1, Math.abs(x) / Math.max(1, corner)));
++            const most = Math.max(0, Math.min((w - sides[1] - sides[3]) / 2, (h - sides[0] - sides[2]) / 2));
++            const round = near.map(([y, x], i) => Math.min(most, lerp(corner, ends[i]!, Math.max(off[y]!, off[x]!)))) as unknown as Sides;
++            return { sides, shift, round, line: off.map((x, i) => lerp(1, lined[i]!, x)) };
++        };
++        const px = (s: Sides) => s.map((x) => `${x.toFixed(2)}px`).join(" ");
++        const inset = (s: Sides, r: Sides) => `inset(${px(s)} round ${px(r)})`;
++        play(plate, "clip-path", (n) => {
++            const { sides, round } = shape(n);
++            return inset(sides, round);
++        });
++        if ([...t.shiftA, ...t.shiftB].some((x) => Math.abs(x) > 0.01))
++            play(plate, "translate", (n) => {
++                const [x, y] = at(t, n).shift;
++                return `calc(${bx} + ${x.toFixed(3)}px) calc(${by} + ${y.toFixed(3)}px)`;
++            });
++        if (edge) {
++            Object.assign(edge.style, { width: `${plate.offsetWidth}px`, height: `${plate.offsetHeight}px` });
++            play(edge, "clip-path", (n) => {
++                const { sides, round, line } = shape(n);
++                const box = { l: sides[3], t: sides[0], r: w - sides[1], b: h - sides[2] };
++                const within = { l: box.l + line[3]!, t: box.t + line[0]!, r: box.r - line[1]!, b: box.b - line[2]! };
++                return `path(evenodd, "${outline(box, round)}${outline(within, round.map((r) => Math.max(0, r - 1)) as unknown as Sides)}")`;
++            });
++        }
++        if ([...t.shiftA, ...t.shiftB].some((x) => Math.abs(x) > 0.01))
++            for (const el of o.riders?.() ?? [])
++                play(el, "translate", (n) => at(t, n).shift.map((x) => `${x.toFixed(3)}px`).join(" "));
++        for (const mate of o.mates?.() ?? []) {
++            const off = inside(edgesOf(mate.getBoundingClientRect()), t.laid);
++            play(mate, "clip-path", (n) => {
++                const { sides, shift, round } = shape(n);
++                return inset([sides[0] + shift[1] - off[0], sides[1] - shift[0] - off[1], sides[2] - shift[1] - off[2], sides[3] + shift[0] - off[3]], round);
++            });
++        }
++        void Promise.all(cuts.map((c) => c.animation.finished)).then(
++            () => mine === run && done(),
++            () => {},
++        );
++    }
++
++    /** Play every fade from the same number. `q` is how much of the way is gone. */
++    function fade(from: number, to: number, velocity: number): void {
++        const plate = o.plate()!;
++        const was = fades;
++        fades = [];
++        const q = (n: number) => 1 - n / full;
++        const play = (el: Element, format: (q: number) => number) => {
++            if (!own.has(el)) own.set(el, (el as Styled).style.getPropertyValue("opacity"));
++            fades.push(playSpring(el as HTMLElement, { property: "opacity", format: (n) => format(q(n)).toFixed(4), row: "dock", from, to, velocity, clamp: true }));
++        };
++        const now = q(from);
++        const back = to > from;
++        const said = slides ? [] : [...o.words()].filter((el) => el !== edge);
++        for (const el of [...wholes.keys()]) if (!said.includes(el)) wholes.delete(el);
++        for (const el of said) {
++            const seen = Number(getComputedStyle(el).opacity);
++            if (!wholes.has(el)) wholes.set(el, back ? seen / Math.max(holds(now), 1e-3) : seen);
++        }
++        if (origin) {
++            const style = getComputedStyle(origin);
++            const [ao, ap] = [alphaOf(style.backgroundColor), alphaOf(getComputedStyle(plate).backgroundColor)];
++            const el = origin;
++            lendGlass(el, false);
++            play(el, (x) => ownOpacity * leaves(x));
++            play(plate, (x) => matched(x, ao, ap));
++        } else if (!slides) play(plate, arrives);
++        for (const el of said) play(el, (x) => Math.min(1, wholes.get(el)! * holds(x)));
++        for (const el of early && !back ? [] : (o.behind?.() ?? [])) if (el) play(el, slides ? (x) => Math.min(1, Math.max(0, x)) : dims);
++        for (const f of was) f.animation.cancel();
++        if (o.covers) watchCover();
++    }
++
++    let covered = false;
++    function watchCover(): void {
++        cancelAnimationFrame(watching);
++        const look = () => {
++            const way = fades[0] ? 1 - fades[0].state().value / full : state === "rests" ? 1 : 0;
++            const is = way >= HOLD;
++            if (is !== covered) {
++                o.covers!((covered = is));
++                // What was cut with the plate has gone home: the trip goes on without it.
++                if (!is && state === "closes" && trip && cuts[0] && fades[0]) {
++                    const [cut, seen] = [cuts[0].state(), fades[0].state()];
++                    fade(seen.value, full, seen.velocity);
++                    carry(trip, cut.value, trip.long, cut.velocity, gone);
++                    return;
++                }
++            }
++            if (state === "opens" || state === "closes") watching = requestAnimationFrame(look);
++        };
++        watching = requestAnimationFrame(look);
++    }
++
++    /** Take every style of a trip off: the plate as it is laid. */
++    function strip(): void {
++        const plate = o.plate();
++        for (const p of [...cuts, ...fades]) p.animation.cancel();
++        for (const a of plain) a.cancel();
++        cuts = [];
++        fades = [];
++        plain = [];
++        trip = null;
++        for (const [el, was] of own) {
++            const { style } = el as Styled;
++            if (was) style.setProperty("opacity", was);
++            else style.removeProperty("opacity");
++        }
++        own.clear();
++        wholes.clear();
++        for (const el of [plate, ...(o.mates?.() ?? [])]) for (const name of ["translate", "clip-path"]) el?.style.removeProperty(name);
++        plate?.style.removeProperty("min-block-size");
++        if (plate?.hasAttribute("data-growing")) {
++            // Its border takes over from the line in one frame, on none of its own clocks.
++            const { transition } = plate.style;
++            plate.style.transition = "none";
++            plate.removeAttribute("data-growing");
++            void getComputedStyle(plate).borderTopColor;
++            plate.style.transition = transition;
++        }
++        edge?.remove();
++        edge = null;
++    }
++
++    /** In place, 150 ms, for Reduce Motion and for an origin that is gone or was never there. */
++    function still(on: boolean, done: () => void): void {
++        const plate = o.plate()!;
++        const mine = ++run;
++        const time = { duration: FADE, easing: "ease-in-out", fill: "forwards" } as const;
++        const to = (el: Element, value: number, from = getComputedStyle(el).opacity) =>
++            el.animate([{ opacity: from }, { opacity: value }], time);
++        const start = on && plain.length === 0 && fades.length === 0 ? "0" : undefined;
++        const next = [to(plate, on ? 1 : 0, start)];
++        for (const el of [...(o.mates?.() ?? []), ...(o.behind?.() ?? [])]) if (el) next.push(to(el, on ? 1 : 0, start));
++        if (!on && origin?.isConnected) {
++            const from = origin.hasAttribute("data-lent") ? "0" : getComputedStyle(origin).opacity;
++            lendGlass(origin, false);
++            next.push(to(origin, ownOpacity, from));
++        }
++        for (const a of plain) a.cancel();
++        plain = next;
++        void Promise.all(next.map((a) => a.finished)).then(
++            () => mine === run && done(),
++            () => {},
++        );
++    }
++
++    function land(): void {
++        state = "rests";
++        early = false;
++        lendGlass(slides ? null : origin, true);
++        if (o.covers && !covered) o.covers((covered = true));
++        strip();
++        o.landed?.();
++    }
++    function gone(): void {
++        const plate = o.plate();
++        if (plate) plate.style.visibility = "hidden";
++        if (o.covers && covered) o.covers((covered = false));
++        lendGlass(origin, false);
++        strip();
++        origin = null;
++        rest = stood = null;
++        state = "waits";
++        early = false;
++        present.value = false;
++    }
++
++    function begin(): void {
++        const again = present.value && state === "closes";
++        present.value = true;
++        if (!again) return;
++        // Turned round on its way back, once this flush has said what was pressed this time.
++        state = "opens";
++        run++;
++        void nextTick(() => {
++            if (!present.value || state !== "opens" || !o.plate()) return;
++            const source = resolveOrigin(o.origin());
++            const next = source instanceof Element ? source : null;
++            const read = readOrigin(source);
++            const box = read && edgesOf(read);
++            // Another thing: not the one it was going back into, and not that one drawn anew.
++            const other = !!box && !!stood && (!next || next !== origin) && inside(box, stood).some((n) => Math.abs(n) > 1);
++            if (other && !o.target && !reduced()) return anew();
++            if (next && next !== origin) {
++                lendGlass(origin, false);
++                origin = next;
++                ownOpacity = Number(getComputedStyle(next).opacity) || 1;
++            }
++            // From what is drawn, at its speed.
++            if (trip && cuts[0] && fades[0]) {
++                const [cut, seen] = [cuts[0].state(), fades[0].state()];
++                if (trip.rests) carry(trip, cut.value, 0, cut.velocity, land);
++                else reseat(cut.velocity);
++                fade(seen.value, 0, seen.velocity);
++            } else still(true, land);
++        });
++    }
++
++    /** Something else was pressed while the plate was going back: the first has its own again, and
++     *  the plate sets out from the second. The glass it had by the first fades there. */
++    function anew(): void {
++        const plate = o.plate()!;
++        const e = drawn(plate);
++        const style = getComputedStyle(plate);
++        const left = document.createElement("div");
++        left.setAttribute("aria-hidden", "true");
++        Object.assign(left.style, { position: "fixed", left: `${e.l}px`, top: `${e.t}px`, width: `${e.r - e.l}px`, height: `${e.b - e.t}px`, borderRadius: `${cornerOf(plate)}px`, backgroundColor: style.backgroundColor, zIndex: style.zIndex, pointerEvents: "none", opacity: "0" });
++        plate.after(left);
++        void left.animate([{ opacity: style.opacity }, { opacity: 0 }], FADE).finished.finally(() => left.remove());
++        const dimmed = [...(o.behind?.() ?? [])].map((el) => [el, el && getComputedStyle(el).opacity] as const);
++        const [was, faded] = [origin, origin && getComputedStyle(origin).opacity];
++        run++;
++        cancelAnimationFrame(watching);
++        strip();
++        lendGlass(was, false);
++        if (was?.isConnected) was.animate([{ opacity: faded! }, { opacity: ownOpacity }], FADE);
++        for (const [el, from] of dimmed) el?.animate([{ opacity: from! }, { opacity: 1 }], FADE);
++        early = true;
++        origin = null;
++        slides = false;
++        state = "waits";
++        laid();
++    }
++
++    /** The box that is seen now. */
++    function drawn(plate: HTMLElement): Edges {
++        const now = trip && cuts[0] ? at(trip, cuts[0].state().value) : { sides: home(rest!), shift: none };
++        const e = moved(trip?.laid ?? rest!, now.shift);
++        return { l: e.l + now.sides[3], t: e.t + now.sides[0], r: e.r - now.sides[1], b: e.b - now.sides[2] };
++    }
++
++    /** One more trip, from the box that is drawn to the plate's rest. */
++    function reseat(velocity: number): void {
++        const plate = o.plate()!;
++        const now = trip && cuts[0] ? at(trip, cuts[0].state().value) : null;
++        const old = trip?.laid ?? rest!;
++        const seen = drawn(plate);
++        const stands = now ? moved(old, now.shift) : old;
++        plate.style.removeProperty("min-block-size");
++        let box = lay(plate);
++        const corner = cornerOf(plate);
++        let shiftB = none;
++        let b = home(box);
++        rest = box;
++        const short = stands.b - stands.t - (box.b - box.t);
++        if (short > 0.5 && !o.target) {
++            // Shorter: the glass keeps its old size until the cut has closed on the new one.
++            const next = box;
++            plate.style.minBlockSize = `${old.b - old.t}px`;
++            box = lay(plate);
++            shiftB = [next.l - box.l, next.t - box.t];
++            b = [b[0], b[1], b[2] + (box.b - box.t) - (next.b - next.t), b[3]];
++        }
++        // The head rides, so no word steps as the plate takes its new size.
++        const shiftA: Point = o.target ? none : [stands.l - box.l, stands.t - box.t];
++        const a = inside(seen, moved(box, shiftA));
++        const t: Trip = { laid: box, a, b, shiftA, shiftB, long: longest(a, b, shiftA, shiftB), home: false, rests: true };
++        carry(t, t.long, 0, Math.min(0, velocity), land);
++    }
++
++    function laid(): void {
++        const plate = o.plate();
++        if (!plate || !present.value || state === "closes") return;
++        const was = view;
++        view = `${window.innerWidth} ${window.innerHeight}`;
++        if (state !== "waits") {
++            if (plain.length || !document.timeline || !rest) return;
++            const v = cuts[0]?.state();
++            if (o.target) {
++                // What is cut with the plate is laid: it joins the trip, or gives it a new end.
++                const b = home(rest);
++                if (trip && v && b.every((n, i) => Math.abs(n - trip!.b[i]!) < 1.5)) carry(trip, v.value, 0, v.velocity, land);
++                else if (trip) reseat(v?.velocity ?? 0);
++                return;
++            }
++            // A window that changes its size is no trip.
++            if (state === "rests" && was !== view) return void (rest = lay(plate));
++            // A plate held at its old size is asked for its own.
++            const held = plate.style.minBlockSize;
++            plate.style.minBlockSize = "";
++            const box = lay(plate);
++            plate.style.minBlockSize = held;
++            if (Math.abs(box.b - box.t - rest.b + rest.t) < 0.5 && Math.abs(box.r - box.l - rest.r + rest.l) < 0.5) return;
++            if (state === "rests") state = "opens";
++            reseat(v?.velocity ?? 0);
++            return;
++        }
++        if (plate.offsetWidth < 1 || plate.offsetHeight < 1) {
++            // Its body is not there yet: the dim comes in, so the page shows that the press took.
++            if (!early && document.timeline) {
++                early = true;
++                for (const el of o.behind?.() ?? []) el?.animate([{ opacity: 0 }, { opacity: 1 }], FADE);
++            }
++            return;
++        }
++        state = "opens";
++        plate.style.removeProperty("visibility");
++        if (!document.timeline) return land();
++        if (reduced()) return still(true, land);
++        rest = lay(plate);
++        const corner = cornerOf(plate);
++        const source = resolveOrigin(o.origin());
++        origin = source instanceof Element ? source : null;
++        if (origin) ownOpacity = Number(getComputedStyle(origin).opacity) || 1;
++        const t = fromOrigin(rest, corner, home(rest), none, true) ?? edgeTrip(plate, rest);
++        slides = !!t && !t.home;
++        if (!t) {
++            origin = null;
++            return still(true, land);
++        }
++        full = t.long;
++        dress(plate);
++        fade(full, 0, 0);
++        carry(t, t.long, 0, 0, land);
++    }
++    function edgeTrip(plate: HTMLElement, box: Edges): Trip | null {
++        if (!o.edge) return null;
++        const shiftA = o.edge(plate);
++        const z: Sides = [0, 0, 0, 0];
++        return { laid: box, a: z, b: z, shiftA, shiftB: none, long: longest(z, z, shiftA, none), home: false, rests: true };
++    }
++
++    function close(): void {
++        const plate = o.plate();
++        if (!present.value || state === "closes") return;
++        if (!plate || state === "waits" || !document.timeline) return gone();
++        const flying = trip && cuts[0] ? { trip, ...cuts[0].state() } : null;
++        const seen = fades[0]?.state();
++        state = "closes";
++        if (reduced() || plain.length) return still(false, gone);
++        // On its way out of what was pressed, it goes back by the same way.
++        if (flying && seen && (flying.trip.home || slides) && flying.trip.rests) {
++            fade(seen.value, full, seen.velocity);
++            carry(flying.trip, flying.value, flying.trip.long, flying.velocity, gone);
++            return;
++        }
++        const box = flying ? flying.trip.laid : (rest = lay(plate));
++        const corner = cornerOf(plate);
++        const now = flying ? at(flying.trip, flying.value) : { sides: home(box), shift: none };
++        const back = slides ? null : fromOrigin(box, corner, now.sides, now.shift, !flying);
++        const t = back ?? edgeTrip(plate, box);
++        if (!t) return still(false, gone);
++        const was = full;
++        full = t.long;
++        if (!back) {
++            // Its origin is gone: it leaves by its edge, and what was pressed comes back.
++            slides = true;
++            if (origin?.isConnected && origin.hasAttribute("data-lent")) {
++                lendGlass(origin, false);
++                origin.animate([{ opacity: 0 }, { opacity: ownOpacity }], FADE);
++            }
++            origin = null;
++        }
++        fade(seen ? (seen.value / was) * full : 0, full, 0);
++        carry(t, 0, t.long, 0, gone);
++    }
++    function end(): void {
++        run++;
++        cancelAnimationFrame(watching);
++        for (const p of [...cuts, ...fades]) p.animation.cancel();
++        for (const a of plain) a.cancel();
++        lendGlass(origin, false);
++        strip();
++        origin = null;
++        state = "waits";
++        present.value = false;
++    }
++    onScopeDispose(end);
++    return { present, begin, laid, close, end };
++}
+diff --git a/src/components/_shared/overlay/grow.ts b/src/components/_shared/overlay/grow.ts
+index ab584f9e5..964bc85dc 100644
+--- a/src/components/_shared/overlay/grow.ts
++++ b/src/components/_shared/overlay/grow.ts
+@@ -11,6 +11,9 @@
+  * The box keeps the shape of what was pressed: a round seat stays round while it is small,
+  * and its corner comes down to the plate's own as the plate opens.
+  *
++ * This is a plate laid over its trigger. One that rests elsewhere (a Dialog, a Sheet, an
++ * enlarged card) is `grow-away.ts`, on the same curves and the same cut.
++ *
+  * One number drives it all: the px left of the longest leg, on the `dock` spring. Each part
+  * writes its cut or its `opacity` from it (`playSpring`), so no script runs in a frame
+  * and a turn in flight goes on from what is drawn, at its speed. The inline edges run ahead,
+@@ -87,18 +90,18 @@ export interface GrowParts {
+     readonly edge: HTMLElement;
+ }
+ 
+-type Point = readonly [number, number];
+-const smooth = (x: number): number => {
++export type Point = readonly [number, number];
++export const smooth = (x: number): number => {
+     const c = Math.min(1, Math.max(0, x));
+     return c * c * (3 - 2 * c);
+ };
+ /** Of the way gone: what the plate holds, the pressed thing's picture, glass that is not lent. */
+-const holds = (q: number) => smooth((q - 0.12) / 0.58);
++export const holds = (q: number) => smooth((q - 0.12) / 0.58);
+ const leaves = (q: number) => 1 - smooth(q / 0.56);
+ const arrives = (q: number) => smooth(q / 0.3);
+ /** The lender's strength to the plate's own: before the words, which are read on it. */
+ const firms = (q: number) => smooth(q / 0.4);
+-const FADE = 150;
++export const FADE = 150;
+ 
+ /** A box's outline, one fixed run of commands, so one can become another. */
+ function outline(l: number, t: number, r: number, b: number, q: number): string {
+@@ -107,12 +110,12 @@ function outline(l: number, t: number, r: number, b: number, q: number): string
+     return `M${n(l + q, t)}L${n(r - q, t)}C${n(r - k, t, r, t + k, r, t + q)}L${n(r, b - q)}C${n(r, b - k, r - k, b, r - q, b)}L${n(l + q, b)}C${n(l + k, b, l, b - k, l, b - q)}L${n(l, t + q)}C${n(l, t + k, l + k, t, l + q, t)}Z`;
+ }
+ 
+-const alphaOf = (color: string): number => {
++export const alphaOf = (color: string): number => {
+     if (color === "transparent") return 0;
+     const m = /\/\s*([\d.e-]+)(%?)\s*\)$/.exec(color) ?? /^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.e-]+)()\)$/.exec(color);
+     return m ? Number(m[1]) / (m[2] ? 100 : 1) : 1;
+ };
+-const solid = (color: string): string =>
++export const solid = (color: string): string =>
+     color.replace(/\s*\/\s*[\d.e-]+%?\s*\)$/, ")").replace(/^rgba\(([^,]+,[^,]+,[^,]+),[^)]+\)$/, "rgb($1)");
+ 
+ /** The pressed thing's picture, laid where it stands: its words and its glyph, and the
+@@ -150,6 +153,18 @@ function picture(trigger: HTMLElement, rest: OriginBox, ground: boolean): HTMLEl
+     return layer;
+ }
+ 
++/** Take what was pressed away while its plate is out, and put it back. */
++export function lendGlass(el: Element | null | undefined, on: boolean): void {
++    if (!(el instanceof HTMLElement || el instanceof SVGElement) || el.hasAttribute("data-lent") === on) return;
++    el.toggleAttribute("data-lent", on);
++    if (on) return;
++    // It is there again in one frame: its own fade on `opacity` would leave the page with no glass.
++    const own = el.style.transition;
++    el.style.transition = "none";
++    void getComputedStyle(el).opacity;
++    el.style.transition = own;
++}
++
+ export interface Growth {
+     /** Grow, or go on growing from where a close was turned round. */
+     open(): void;
+@@ -170,17 +185,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
+     let run = 0;
+ 
+     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+-    function lend(on: boolean): void {
+-        const el = lender?.el;
+-        if (!el || el.hasAttribute("data-lent") === on) return;
+-        el.toggleAttribute("data-lent", on);
+-        if (on) return;
+-        // It is there again in one frame: its own fade on `opacity` would leave the page with no glass.
+-        const own = el.style.transition;
+-        el.style.transition = "none";
+-        void getComputedStyle(el).opacity;
+-        el.style.transition = own;
+-    }
++    const lend = (on: boolean): void => lendGlass(lender?.el, on);
+ 
+     /** Dress the plate as the lender's glass, with a wash that takes it to the plate's own strength. */
+     function dress(): void {
+diff --git a/src/components/_shared/overlay/origin.ts b/src/components/_shared/overlay/origin.ts
+index e122b99a9..da4a7c5f8 100644
+--- a/src/components/_shared/overlay/origin.ts
++++ b/src/components/_shared/overlay/origin.ts
+@@ -1,47 +1,27 @@
+ /**
+- * THE ORIGIN: where a surface grows from, by one rule and one frame, so every surface
+- * given an origin opens from its opener the same way. A surface that travels by it fades
+- * in as `1 − p` on the same `p` as its frame. A Dialog leaves by its fade where it stands;
+- * an ExpandableContainer, whose content goes back to its place in the page, returns to its
+- * origin by the same frame.
+- *
+- * An element is read at each edge the surface uses, so the surface meets its opener where
+- * it is at that moment; a rect is used as given. Either under a pixel is no origin, so a
+- * caller keeps the rect it read at the open when its opener has left the page. The frame
+- * lays the surface's resting box over the origin's rect: its centre moves by the gap
+- * between the two centres and its size scales about that centre, both linear in `p`, so a
+- * step in `p` moves every edge by a fixed share of its travel.
++ * THE ORIGIN: the box a surface grows from and goes back into, for every surface given one
++ * (`grow-away.ts`). An element is read at the open and again at the close, where it is at that
++ * moment; a function is called at each, so a row drawn anew is found again; a rect is used as
++ * given. Anything under a pixel is no origin.
+  */
+ 
+-/** Where a surface grows from: the control that opened it, or a rect in viewport
+- *  coordinates. `null` when nothing on the page opened it. */
+-export type OriginSource = Element | DOMRectReadOnly | null;
++import { restingAnchor } from "./anchor";
++
++/** Where a surface grows from: the row, the card or the control that opened it, a rect, or a
++ *  function that finds either. `null` when nothing on the page opened it: a fade in place. */
++export type OriginSource = Element | DOMRectReadOnly | null | (() => Element | DOMRectReadOnly | null | undefined);
+ 
+ /** A rect in viewport coordinates. */
+ export type OriginBox = Pick<DOMRectReadOnly, "x" | "y" | "width" | "height">;
+ 
++/** The origin's element or rect now. */
++export function resolveOrigin(source: OriginSource | undefined): Element | DOMRectReadOnly | null {
++    return (typeof source === "function" ? source() : source) ?? null;
++}
++
+ /** The origin's rect now, or `null` when there is none of at least a pixel each way. */
+ export function readOrigin(source: OriginSource | undefined): OriginBox | null {
+-    if (!source) return null;
+-    const rect =
+-        source instanceof Element
+-            ? source.isConnected
+-                ? source.getBoundingClientRect()
+-                : null
+-            : source;
++    const at = resolveOrigin(source);
++    const rect = at instanceof Element ? (at.isConnected ? restingAnchor(at)!.getBoundingClientRect() : null) : at;
+     return rect && rect.width >= 1 && rect.height >= 1 ? rect : null;
+ }
+-
+-/** The transform that lays a surface resting at `rest` over `from`, `position` of the way (0 at
+- *  rest, 1 on the origin), about the surface's centre (`transform-origin: 50% 50%`). */
+-export function originFrame(from: OriginBox, rest: OriginBox, position: number): string {
+-    // The frame lerps between the two boxes and never past either: a spring that peaks
+-    // beyond its rest (bloom's 0.15 %) would draw the surface larger than its own box. Held
+-    // at the box, it meets it at the speed the spring crosses its rest at.
+-    const p = Math.min(1, Math.max(0, position));
+-    const x = (from.x + from.width / 2 - (rest.x + rest.width / 2)) * p;
+-    const y = (from.y + from.height / 2 - (rest.y + rest.height / 2)) * p;
+-    const sx = 1 - p + (from.width / rest.width) * p;
+-    const sy = 1 - p + (from.height / rest.height) * p;
+-    return `translate(${x}px, ${y}px) scale(${sx}, ${sy})`;
+-}
+diff --git a/src/components/command/CommandDialog.vue b/src/components/command/CommandDialog.vue
+index 77a10d3b6..aed47d02a 100644
+--- a/src/components/command/CommandDialog.vue
++++ b/src/components/command/CommandDialog.vue
+@@ -32,6 +32,7 @@ const props = withDefaults(defineProps<CommandDialogProps>(), {
+     defaultOpen: undefined,
+     modal: undefined,
+     unmountOnHide: undefined,
++    grow: undefined,
+ });
+ const emit = defineEmits<CommandDialogEmits>();
+ /* The attributes a host sets on the dialog are the palette's: `ignore-filter`,
+diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
+index 6e8886c4e..fea280054 100644
+--- a/src/components/dialog/Dialog.vue
++++ b/src/components/dialog/Dialog.vue
+@@ -10,26 +10,29 @@ export interface DialogProps {
+     modal?: boolean;
+     unmountOnHide?: boolean;
+     /**
+-     * Where the content grows from: the control that opened it (the button the reader
+-     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
+-     * no control opened it (a link loaded with the dialog open, a history step), and the
+-     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
+-     * its fade where it stands, as every floating surface does.
++     * What the content grows from and goes back into: the row, the card or the control that
++     * was pressed, a rect in viewport coordinates, or a function that finds either. It is read
++     * at the open and again at the close, so a function finds a row the page has drawn anew.
++     * It is kept away while the plate is out. One that is gone or out of view at the close
++     * leaves the plate to fade where it stands. `null` says nothing on the page opened it: a
++     * fade in place.
+      */
+     origin?: DialogOrigin;
++    /** Grow from the dialog's own trigger, and go back into it. `origin` wins over it. */
++    grow?: boolean;
+ }
+ 
+ const props = defineProps<DialogProps>();
+ const emits = defineEmits<{ "update:open": [value: boolean] }>();
+ 
+-// `origin` is withheld from the forward set. reka's root does not know the prop, so
+-// forwarding it would drop it into `$attrs` on a component that renders no element of
+-// its own. The content reads it through the injection instead.
++// `origin` and `grow` are withheld from the forward set. reka's root does not know them, so
++// forwarding them would drop them into `$attrs` on a component that renders no element of
++// its own. The content reads them through the injection instead.
+ const rootProps = computed(() => {
+-    const { origin: _origin, ...forwardable } = props;
++    const { origin: _origin, grow: _grow, ...forwardable } = props;
+     return forwardable;
+ });
+-provide(DIALOG_ORIGIN, () => props.origin);
++provide(DIALOG_ORIGIN, { origin: () => props.origin, grow: () => props.grow });
+ 
+ const forwarded = useForwardPropsEmits(rootProps, emits);
+ 
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 2dcc7384d..62c50cd01 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -3,7 +3,6 @@ import {
+     type HTMLAttributes,
+     computed,
+     type CSSProperties,
+-    inject,
+     ref,
+     shallowRef,
+     watch,
+@@ -19,8 +18,9 @@ import { cn } from "../_shared/class-names";
+ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "./ModalOverlay.vue";
+-import { DIALOG_ORIGIN } from "./origin";
+-import { originFrame, readOrigin as readOriginBox, type OriginBox } from "../_shared/overlay/origin";
++import { useDialogOrigin } from "./origin";
++import { useAway } from "../_shared/overlay/grow-away";
++import type { OriginBox } from "../_shared/overlay/origin";
+ import { useResizeObserver } from "../../composables/dom";
+ import type { Motion, Surface } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+@@ -84,7 +84,13 @@ const props = withDefaults(defineProps<DialogContentProps>(), {
+     dismiss: "free",
+     scrim: "default",
+ });
+-const emits = defineEmits<DismissableContentEmits & { leaveFinished: [] }>();
++const emits = defineEmits<
++    DismissableContentEmits & {
++        leaveFinished: [];
++        /** A plate that grows (`origin`, `grow`) has come to rest, or is back. */
++        settle: [state: "open" | "closed"];
++    }
++>();
+ 
+ const delegatedProps = computed(() => {
+     const {
+@@ -122,23 +128,18 @@ useOverlayOutside(
+     () => dialogRoot.modal.value,
+ );
+ 
+-// THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
+-// plate's centre and size between that rect and its own resting box on the mount position.
+-// The opener's rect is read at the open, the plate's own once it is laid out. Without one,
+-// the plate blooms in place. The rule and the frame are the ones every surface with an
+-// origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
+-// fades where it stands (`frameAt` below).
++// THE ORIGIN. With one, or under `grow` with a trigger, the plate grows out of what was
++// pressed and goes back into it (`_shared/overlay/grow-away.ts`); without, it presents in
++// place on the mount spring below.
+ //
+-// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
+-// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
+-// it is seated (the command palette hangs from a fixed top).
++// THE RESTING BOX is read for a plate in place: the focus veil under a modal plate centres
++// and sizes its frost on it, so the one blur covers the whole plate wherever it is seated
++// (the command palette hangs from a fixed top).
+ type Box = OriginBox;
+-const origin = inject(DIALOG_ORIGIN, () => null);
+-const from = shallowRef<Box | null>(null);
++const origin = useDialogOrigin(() => dialogRoot.triggerElement.value);
++const grown = shallowRef(false);
+ const rest = shallowRef<Box | null>(null);
+ 
+-const readOrigin = (): Box | null => readOriginBox(origin());
+-
+ /** The plate's own box, without the frame and the squish this component writes. */
+ function restRect(el: HTMLElement): Box | null {
+     const { transform, scale } = el.style;
+@@ -166,47 +167,60 @@ const resolveContentEl = (): HTMLElement | null =>
+         '[data-slot="dialog-content"]',
+     ) as HTMLElement | null) ?? null;
+ 
+-// The open is read in the flush it changes in, before anything renders and before the
+-// mount spring sees it: the opener while the page under the plate is as it was, and on a
+-// reopen the plate's resting box (it is still laid out). A close reads nothing: the plate
+-// leaves where it is.
++// Whether this open grows is read in the flush it happens in, ahead of the mount spring, which
++// carries a plate in place alone.
++const away = useAway({
++    plate: resolveContentEl,
++    origin,
++    words: () => [...(resolveContentEl()?.children ?? [])].filter((el) => !(el as HTMLElement).hidden),
++    behind: () => [scrimEl()],
++    landed: () => emits("settle", "open"),
++});
++/** The dim right before the plate in its portal. */
++const scrimEl = () => {
++    const el = resolveContentEl()?.previousElementSibling;
++    return el?.getAttribute("data-slot") === "modal-scrim" ? el : null;
++};
++watch(
++    () => dialogRoot.open.value,
++    (open) => {
++        if (open) {
++            if (!away.present.value) grown.value = live.value && origin() !== undefined;
++            if (grown.value) away.begin();
++        } else if (grown.value) away.close();
++    },
++    { flush: "sync", immediate: true },
++);
++watch(away.present, (present) => present || emits("settle", "closed"), { flush: "sync" });
++// In place, the plate's box is read in the flush of the open, before anything renders: on a
++// reopen it is still laid out.
+ watch(
+     () => dialogRoot.open.value,
+     (open) => {
+         if (!open) return;
+         const el = resolveContentEl();
+-        from.value = readOrigin();
+         rest.value = el ? restRect(el) : null;
+     },
+     { flush: "pre", immediate: true },
+ );
+ 
+-// ONE mount spring per entrance. MOTION-CANON gives the MODAL a single row: the plate
+-// presents in place. Grown from an origin it rides `bloom`, at every size: an entrance
+-// lands at its rest and never passes it, so the plate never grows past its own box. The
+-// row is read at each open, from the rect the frame grows the plate from (an opener that
+-// had left the page by the open gives none; one that leaves later keeps the open's rect),
+-// never chosen by a consumer.
+-// Grown from an origin, the entrance waits at the opener until the plate has a box to grow
+-// into, so a plate whose body lays out late still grows from its opener; the scrim comes in
+-// meanwhile (the mount's lead), so the page shows that the press took.
++// ONE mount spring per entrance in place. MOTION-CANON gives the MODAL a single row: the
++// plate presents in place.
+ const teleportTarget = useTeleportTarget();
+ const springMount = useSpringMount({
+-    open: dialogRoot.open,
+-    preset: () => (from.value ? "bloom" : "present"),
+-    hold: () => from.value !== null && rest.value === null,
++    open: computed(() => dialogRoot.open.value && !grown.value),
++    preset: "present",
+     // The plate, or before it renders the layer it is drawn in: a Dialog opened by its `open`
+     // with no trigger reads the clock there from its first open.
+     within: () => resolveContentEl() ?? teleportTarget(),
+ });
+ const reducedMotion = useReducedMotion();
+ 
+-// THE WAY OUT FADES WHERE IT STANDS. The frame (the plate's place and size) follows the
+-// spring's position on a fresh entrance. A close holds it where it stands, and only the
+-// opacity follows the exit, so the plate neither shrinks nor returns to its opener. A
+-// reopen during the exit turns from that held frame and brings it home as the spring brings
+-// the position home, in step and without the rebound, so a plate that never left its rest
+-// does not pulse. A fresh open (the plate gone) grows from the opener again.
++// THE WAY OUT FADES WHERE IT STANDS. The frame (the plate's size) follows the spring's
++// position on a fresh entrance. A close holds it where it stands, and only the opacity
++// follows the exit, so the plate does not shrink. A reopen during the exit turns from that
++// held frame and brings it home as the spring brings the position home, in step and without
++// the rebound, so a plate that never left its rest does not pulse.
+ const frameMode = shallowRef<"grow" | "held" | "turn">("grow");
+ const heldFrame = shallowRef(0);
+ const turnFrom = shallowRef(1);
+@@ -236,9 +250,8 @@ watch(
+ // In place, the plate squishes into its size on `scale:`. The centring rides `translate:`
+ // (authored in styles.css so it survives motion="off"), each on its OWN longhand: a
+ // `transform: translate() scale()` holding the centring would re-derive the −50% offset
+-// off the scaled box and drift the plate off centre mid-bloom. From an origin, the frame
+-// is a `transform` laid over that centring, centre-origin like every FLIP the library
+-// writes: its translate moves the plate's centre and its scale sizes the box about it.
++// off the scaled box and drift the plate off centre mid-bloom. A plate that grows takes none
++// of these: its trip is played by the browser (`away`).
+ //
+ // The transition lists only the plate's legs of a scrim weight's change (`PLATE_FADE`), so
+ // the spring's values are the sole source of the motion and a weight changed while open
+@@ -248,25 +261,12 @@ watch(
+ // and no `.glass-reveal`, so there is no keyframe to defeat — and writing one here
+ // would silence the rebuff, which needs this element's animation channel.
+ const springStyle = computed<CSSProperties | undefined>(() => {
+-    if (!live.value) return undefined;
++    if (!live.value || grown.value) return undefined;
+     const p = springMount.position.value; // 0 = mounted, 1 = dismissed
+     const frame = frameAt(p);
+-    // Under reduced motion the position is a fade's clock: the plate keeps its size and
+-    // its place, origin or not.
++    // Under reduced motion the position is a fade's clock: the plate keeps its size.
+     if (reducedMotion.value)
+         return { transform: "none", scale: "1", opacity: String(1 - p), transition: PLATE_FADE };
+-    if (from.value) {
+-        // Until the plate is laid out its resting box is unknown, and it paints nothing.
+-        if (!rest.value)
+-            return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
+-        return {
+-            transform: originFrame(from.value, rest.value, frame),
+-            transformOrigin: "50% 50%",
+-            scale: "1",
+-            opacity: String(1 - p),
+-            transition: PLATE_FADE,
+-        };
+-    }
+     return {
+         transform: "none",
+         scale: String(1 - 0.05 * frame),
+@@ -275,31 +275,31 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+     };
+ });
+ 
++const present = computed(() => (grown.value ? away.present.value : springMount.present.value));
+ // Mount-hold — the spring, not a keyframe, owns unmount timing.
+ const contentForceMount = computed(() =>
+-    live.value ? springMount.present.value || dialogRoot.open.value : props.forceMount,
++    live.value ? present.value || dialogRoot.open.value : props.forceMount,
+ );
+ // A closing plate is inert (non-interactive, untabbable, out of the a11y tree) while it
+ // animates out, so the mounted-but-closing window is never tabbable.
+ const closingInert = computed(() =>
+     live.value && !dialogRoot.open.value ? "" : undefined,
+ );
+-// CO-TERMINATION, not a re-timed exit. The scrim reads the mount's lead, which is the
+-// plate's own position except while a plate with no box yet waits at its opener: then the
+-// scrim comes in by itself, and the plate takes it back once it has grown past it. A close
++// CO-TERMINATION, not a re-timed exit. The scrim reads the
++// plate's own position (a plate that grows plays its dim beside it). A close
+ // carries both on one exit clock, so they land together, and the plate mints no literal.
+ const scrimAlpha = computed(() =>
+-    live.value ? scrimOpacity(springMount.lead.value) : null,
++    live.value && !grown.value ? scrimOpacity(springMount.position.value) : null,
+ );
+ const scrimForceMount = computed(() =>
+-    live.value ? springMount.present.value || dialogRoot.open.value : undefined,
++    live.value ? present.value || dialogRoot.open.value : undefined,
+ );
+ // A modal plate takes its place in the modal order for as long as its scrim is present,
+ // so a dialog opened from another one stands above it wherever either was declared.
+ const layer = useModalLayer(
+     () =>
+         dialogRoot.modal.value &&
+-        (dialogRoot.open.value || (live.value && springMount.present.value)),
++        (dialogRoot.open.value || (live.value && present.value)),
+ );
+ 
+ // Focus handoff — the closing plate keeps a mounted-but-inert Presence beyond reka's
+@@ -325,7 +325,9 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
+ watch(
+     [() => dialogRoot.open.value, contentAnchorEl],
+     ([open]) => {
+-        if (!open || rest.value) return;
++        if (!open) return;
++        if (grown.value) return away.laid();
++        if (rest.value) return;
+         const el = resolveContentEl();
+         if (el) rest.value = restRect(el);
+     },
+@@ -334,13 +336,13 @@ watch(
+ // The resting box follows the plate's size, read again where the plate is seated: content
+ // that arrives after the open (an async body) grows the plate, and the palette's list
+ // shrinks under the reader's typing below its fixed top. A plate first laid out at under a
+-// pixel (a host's body not yet rendered) is measured here once it has a size, which lets
+-// its held entrance go. A box under a pixel is no box: a plate whose body goes (a loading
+-// state swapped in) holds again at its opener.
++// pixel (a host's body not yet rendered) is measured here once it has a size, and a plate
++// that grows sets out then; one that is out takes its new size in one more trip.
+ const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
+ useResizeObserver(
+     contentEl,
+     (_rect, entry) => {
++        if (grown.value) return away.laid();
+         const size = entry.borderBoxSize?.[0];
+         if (!size) return;
+         if (size.inlineSize < 1 || size.blockSize < 1) {
+@@ -418,7 +420,7 @@ const leave = useHeldLeaveFinished({
+ // The forwarded emits carry the leave emit as a listener; on reka's content it would
+ // land on the element and answer the DOM event of the same name a second time.
+ const forwardedToContent = computed(() => {
+-    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<
++    const { onLeaveFinished: _leave, onSettle: _settle, ...rest } = forwarded.value as Record<
+         string,
+         unknown
+     >;
+@@ -457,7 +459,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+ 
+ // What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
+ const motionCount = computed(() =>
+-    live.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
++    live.value && !grown.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
+ );
+ 
+ // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
+@@ -481,7 +483,7 @@ installPress();
+              veil's frost is centred and sized on the plate, wherever it is seated.
+              `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+         <ModalOverlay
+-            veil
++            :veil="!grown"
+             :veil-box="rest"
+             :weight="props.scrim"
+             :opacity="scrimAlpha"
+@@ -504,7 +506,7 @@ installPress();
+             :data-surface="props.surface"
+             :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
+             data-slot="dialog-content"
+-            :data-origin="from ? '' : undefined"
++            :data-origin="grown ? '' : undefined"
+             :data-motion-count="motionCount"
+             @close-auto-focus="onCloseAutoFocus"
+             @keydown="loopTab"
+diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
+index e7fa79ac2..ac6c409a8 100644
+--- a/src/components/dialog/README.md
++++ b/src/components/dialog/README.md
+@@ -30,6 +30,37 @@ A weight changed while the modal is open cross-fades to the new dim, and a plate
+ fades to its new level and ink on the same clock, under Reduce Motion too, since the fade
+ moves nothing.
+ 
++## Growing from what was pressed
++
++A Dialog or a Sheet can open as the thing that was pressed and go back into it. Give the root what
++was pressed, or `grow` to use its own `DialogTrigger`:
++
++```vue
++<tr @click="(row = $event.currentTarget, open = true)">…</tr>
++<Dialog v-model:open="open" :origin="row">
++    <DialogContent>…the row's record…</DialogContent>
++</Dialog>
++
++<Dialog grow>
++    <DialogTrigger>Filters</DialogTrigger>
++    <SheetContent side="right">…</SheetContent>
++</Dialog>
++```
++
++`origin` is an element (a row, a card, a mark on a map), a rect in viewport coordinates, or a
++function that returns either. It is read at the open and again at the close, so pass a function
++when the page may draw its rows again meanwhile. The plate is laid out once, at its own size, and
++no word is scaled; a row wider than its record gives it as much as the record can cover, the part
++nearest to it. The plate leaves what was pressed only once that is out of sight. What was pressed is kept out of sight while the plate is out, its place is kept, and nothing of it is
++copied. A record whose text arrives late, or that changes its size while it is open, travels to
++the new size.
++
++At the close, an origin that is gone or out of view leaves a Dialog to fade where it stands and a
++Sheet to slide to its edge. `:origin="null"` says nothing on the page opened it: a Dialog fades in
++place, a Sheet comes from its edge. Under Reduce Motion both fade in place. A Sheet with `detents`
++keeps its own opening. `DialogContent` and `SheetContent` emit `settle`, with `"open"` or
++`"closed"`, when the travel ends.
++
+ ## When the exit has finished
+ 
+ Each surface emits `leave-finished` once its exit has painted its last frame, once per
+diff --git a/src/components/dialog/origin.ts b/src/components/dialog/origin.ts
+index 74df311fd..5196bd29e 100644
+--- a/src/components/dialog/origin.ts
++++ b/src/components/dialog/origin.ts
+@@ -1,10 +1,24 @@
+-import type { InjectionKey } from "vue";
++import { inject, type InjectionKey } from "vue";
+ import type { OriginSource } from "../_shared/overlay/origin";
+ 
+-/** Where a dialog grows from: the control that opened it, or a rect in viewport
+- *  coordinates. `null` when nothing on the page opened it. The rule is the one
+- *  every surface with an origin reads (`_shared/overlay/origin.ts`). */
++/** Where a dialog grows from: the row, the card or the control that opened it, a rect in
++ *  viewport coordinates, or a function that finds either. `null` when nothing on the page
++ *  opened it. The rule is the one every surface with an origin reads
++ *  (`_shared/overlay/origin.ts`). */
+ export type DialogOrigin = OriginSource;
+ 
+-/** The root hands its `origin` to the content, which runs the motion. */
+-export const DIALOG_ORIGIN: InjectionKey<() => DialogOrigin | undefined> = Symbol("dialog-origin");
++/** The root hands both to the content, which runs the motion. */
++export const DIALOG_ORIGIN: InjectionKey<{
++    origin: () => DialogOrigin | undefined;
++    grow: () => boolean | undefined;
++}> = Symbol("dialog-origin");
++
++/** What a Dialog's content or a Sheet's grows from, read as it opens: its root's `origin`, or
++ *  under `grow` its trigger. `undefined` when it does not grow. */
++export function useDialogOrigin(trigger: () => HTMLElement | null | undefined): () => DialogOrigin | undefined {
++    const root = inject(DIALOG_ORIGIN, null);
++    return () => {
++        const origin = root?.origin();
++        return origin === undefined && root?.grow() ? (trigger() ?? null) : origin;
++    };
++}
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index c3574949b..721588cbd 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -1,4 +1,16 @@
+ <template>
++    <Teleport v-if="grown" to="body">
++        <div ref="scrimEl" class="expandable-container__scrim" aria-hidden="true" :style="under" />
++        <div ref="plateEl" class="expandable-container__plate" aria-hidden="true" :style="under" />
++    </Teleport>
++    <div
++        v-if="grown && placed"
++        ref="placeEl"
++        class="expandable-container__place"
++        aria-hidden="true"
++        :class="$attrs.class"
++        :style="[$attrs.style as StyleValue, place]"
++    />
+     <Teleport to="body" :disabled="!placed">
+         <FocusScope
+             ref="scope"
+@@ -19,7 +31,7 @@
+                 :role="open ? 'dialog' : undefined"
+                 :aria-label="open ? expandLabel : undefined"
+                 :aria-modal="open || undefined"
+-                :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
++                :style="stacked"
+                 v-bind="$attrs"
+                 @keydown="open && loopTab($event)"
+             >
+@@ -76,7 +88,7 @@
+ </template>
+ 
+ <script setup lang="ts">
+-import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
++import { computed, nextTick, onUnmounted, ref, watch, type StyleValue } from "vue";
+ import { HitArea } from "../_shared/hit/HitArea";
+ import { Maximize2, Minimize2 } from "@lucide/vue";
+ import { FocusScope } from "reka-ui";
+@@ -84,9 +96,11 @@ import { registerShortcut } from "../../composables/keyboard";
+ import type { Surface } from "../_shared/axes";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+ import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_shared/overlay";
+-import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
++import { readOrigin, resolveOrigin, type OriginSource } from "../_shared/overlay/origin";
++import { alphaOf, FADE, solid } from "../_shared/overlay/grow";
++import { useAway } from "../_shared/overlay/grow-away";
+ import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
+-import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
++import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -116,16 +130,16 @@ const props = withDefaults(
+         expandLabel?: string;
+         collapseLabel?: string;
+         surface?: Surface;
+-        /** Where the panel grows from and returns to: an element (read at the open and
+-         *  again at the close) or a rect in viewport coordinates, by the rule and frame a
+-         *  Dialog's origin uses, its opacity `1 − p` on the frame's `p`. Default `null`: the
+-         *  panel grows in place. */
++        /** What the panel grows from and goes back into: the card or the figure that was
++         *  pressed, a rect in viewport coordinates, or a function that finds either, read at
++         *  the open and again at the close. A plate on the card's own ground grows to the
++         *  layer; the content moves into it once the card is covered, and comes up there.
++         *  The place it left is kept. Default `null`: the panel grows in place. */
+         origin?: OriginSource;
+-        /** Called once the content has moved into the layer, before the panel comes in.
+-         *  When it returns a promise, the panel holds unseen where it starts (on its origin,
+-         *  when it has one) until that settles and one frame has been shown, so content that
+-         *  redraws at its new size (a canvas, a map) enters drawn. The scrim comes in
+-         *  meanwhile. */
++        /** Called once the content has moved into the layer, before it comes in. When it
++         *  returns a promise, the content holds unseen until that settles and one frame has
++         *  been shown, so content that redraws at its new size (a canvas, a map) enters
++         *  drawn. The scrim, and from an origin the plate, come in meanwhile. */
+         moved?: () => unknown;
+     }>(),
+     {
+@@ -229,35 +243,121 @@ let leave = 0;
+ /* `data-phase`: where the transition stands, `collapsed`, `opening`, `open` or `closing`. */
+ const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "open" : "collapsed");
+ 
+-/* THE ORIGIN (`_shared/overlay/origin.ts`, the Dialog's rule and frame). With one, the
+-   panel grows out of its origin's rect and returns to it, and its opacity is `1 − p` on
+-   the same `p` as its frame, as the Dialog's plate's is: the panel is laid out at the
+-   layer's size, so on the origin it is that layout scaled down, not the content as it sat
+-   there, and it is seen only as it nears its own size. The opening reads the origin before
+-   the content moves, and the panel's resting box once it is laid out in the layer; the
+-   close reads the origin again and keeps the opening's rect if the origin has gone. Under
+-   reduced motion, read at each edge, the origin is set aside and the panel fades in place.
+-   Without an origin the panel comes in place as before. */
++/* THE ORIGIN (`_shared/overlay/grow-away.ts`, the Dialog's law). With one that is in view, a
++   plate comes up over the card on the card's own ground and corner and grows to the layer.
++   The content is one subtree and cannot stand in two places: it moves into the layer once the
++   plate has covered the card, is laid out there once, is cut with the plate, and comes up
++   from the frame it is first drawn. The way back is the same in reverse. Under reduced motion,
++   read at the open, the origin is set aside and the panel fades in place. */
+ const grown = ref(false);
+ const holding = ref(false);
+ /* Back home under reduced motion, where it would appear whole, it fades in (`styles.css`). */
+ const returned = ref(false);
+-const from = shallowRef<OriginBox | null>(null);
++const plateEl = ref<HTMLElement | null>(null);
++const scrimEl = ref<HTMLElement | null>(null);
++const placeEl = ref<HTMLElement | null>(null);
++const place = ref<StyleValue>();
++let corner = 16;
++let shown = false;
++let landed = false;
+ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+ 
+-/** The panel's resting box in the layer, its own transform set aside: the layer is fixed
+- *  and untransformed, and offsets ignore the panel's transform. */
+-function restBox(panel: HTMLElement): OriginBox | null {
+-    const layer = getContainer();
+-    if (!layer) return null;
+-    const box = layer.getBoundingClientRect();
+-    const rect = {
+-        x: box.x + layer.clientLeft + panel.offsetLeft,
+-        y: box.y + layer.clientTop + panel.offsetTop,
+-        width: panel.offsetWidth,
+-        height: panel.offsetHeight,
++/** What was pressed. One that holds the container, or stands elsewhere, is itself; one that
++ *  moves with the content is read by its box, and by the place it left while it is away. */
++function pressed() {
++    const at = resolveOrigin(props.origin);
++    if (!(at instanceof Element) || !getContainer()?.contains(at)) return at;
++    return placed.value ? (placeEl.value?.getBoundingClientRect() ?? null) : at.getBoundingClientRect();
++}
++const away = useAway({
++    plate: () => plateEl.value,
++    origin: () => pressed,
++    // The content comes up on its own clock, and goes out on the plate's.
++    words: () => (placed.value && !open.value && panelEl.value ? [panelEl.value] : []),
++    behind: () => [scrimEl.value],
++    mates: () => (placed.value && panelEl.value ? [panelEl.value] : []),
++    target: () => (placed.value ? (panelEl.value?.getBoundingClientRect() ?? null) : null),
++    corner: () => corner,
++    covers: (covered) => void (covered ? comeIn() : goHome()),
++    landed: () => {
++        landed = true;
++        settleOpen();
++    },
++});
++
++/** The plate wears the card's ground, its line and its corner. */
++function dressPlate(): void {
++    const plate = plateEl.value;
++    const at = resolveOrigin(props.origin);
++    const card = at instanceof Element ? at : getContainer();
++    if (!plate || !card) return;
++    const own = getComputedStyle(card);
++    corner = Math.min(28, Math.max(16, Number.parseFloat(own.borderTopLeftRadius) || 0));
++    let ground: Element | null = card;
++    while (ground && alphaOf(getComputedStyle(ground).backgroundColor) === 0) ground = ground.parentElement;
++    if (ground) plate.style.backgroundColor = solid(getComputedStyle(ground).backgroundColor);
++    if (Number.parseFloat(own.borderTopWidth) > 0) plate.style.borderColor = own.borderTopColor;
++}
++
++let ground: Animation | null = null;
++function settleOpen(): void {
++    if (!shown || !landed || !open.value) return;
++    const [panel, plate] = [panelEl.value, plateEl.value];
++    if (panel && plate) {
++        // A panel with a plate of its own, or one set in from the layer, stands on the scrim.
++        const style = getComputedStyle(panel);
++        const box = panel.getBoundingClientRect();
++        const fills = box.width >= document.documentElement.clientWidth - 1 && box.height >= window.innerHeight - 1;
++        if (!fills || alphaOf(style.backgroundColor) > 0 || !["none", "", undefined].includes(style.backdropFilter))
++            ground = plate.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, fill: "forwards" }) ?? null;
++    }
++    phase.value = "open";
++    emit("settle", "open");
++}
++
++/** The card is covered: the content moves into the layer, and is cut with the plate. */
++async function comeIn(): Promise<void> {
++    const run = leave;
++    const box = getContainer()?.getBoundingClientRect();
++    if (box) place.value = { inlineSize: `${box.width}px`, blockSize: `${box.height}px`, visibility: "hidden" };
++    if (panelEl.value) panelEl.value.style.opacity = "0";
++    placed.value = true;
++    await nextTick();
++    if (run !== leave || !open.value) return;
++    away.laid();
++    focusFullscreen();
++    if (props.moved) {
++        // A hook that throws or rejects still lets the content in; its error stays its own.
++        await Promise.allSettled([Promise.resolve().then(props.moved)]);
++        await nextFrame();
++        if (run !== leave || !open.value) return;
++    }
++    show(run);
++}
++const LATE = 90;
++function show(run: number): void {
++    const panel = panelEl.value;
++    const done = () => {
++        if (run !== leave || !open.value) return;
++        shown = true;
++        settleOpen();
+     };
+-    return rect.width >= 1 && rect.height >= 1 ? rect : null;
++    if (!panel) return;
++    const from = getComputedStyle(panel).opacity;
++    panel.style.removeProperty("opacity");
++    const rise = panel.animate?.([{ opacity: from }, { opacity: 1 }], LATE);
++    if (rise) void rise.finished.then(done, () => {});
++    else done();
++}
++
++/** About to be seen again: the content goes home, once, under the plate. */
++function goHome(): void {
++    placed.value = false;
++    for (const key of ["opacity", "clip-path"]) panelEl.value?.style.removeProperty(key);
++    void nextTick(() => {
++        for (const key of ["opacity", "clip-path"]) panelEl.value?.style.removeProperty(key);
++        if (!open.value) restoreFocus();
++    });
+ }
+ /* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
+    opened from inside it stands above it, and its Escape yields to any surface above it:
+@@ -265,7 +365,11 @@ function restBox(panel: HTMLElement): OriginBox | null {
+    a list opened from it, which takes the key even while focus stays on its trigger in
+    the figure), or a surface the key was pressed in that it does not contain. The figure
+    is placed at the end of `body`, so a layer that follows it there opened after it. */
+-const layer = useModalLayer(() => placed.value);
++const layer = useModalLayer(() => placed.value || grown.value);
++const stacked = computed(() => (layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined));
++/* The scrim and the plate over it stand on this layer's scrim rung: over every layer before it,
++   and under the content, wherever each one is in `body`. */
++const under = computed(() => ({ zIndex: scrimZ(layer.index.value) }));
+ 
+ function onEscape(event: KeyboardEvent) {
+     const container = getContainer();
+@@ -306,44 +410,20 @@ function whenSettled(done: () => void): void {
+     void Promise.allSettled(running.map((a) => a.finished)).then(done);
+ }
+ 
+-/** Lays the panel over its origin, `p` = 1: the frame and the opacity `1 − p`. */
+-function layOver(panel: HTMLElement, to: OriginBox, rest: OriginBox): void {
+-    panel.style.transform = originFrame(to, rest, 1);
+-    panel.style.opacity = "0";
+-}
+-
+-function clearFrame(panel: HTMLElement | null): void {
+-    for (const key of ["transition", "transform", "opacity"]) panel?.style.removeProperty(key);
+-}
+-
+ function settle(run: number) {
+     if (run !== leave || open.value) return;
+     placed.value = false;
+     phase.value = "collapsed";
+     returned.value = readReducedMotion();
+-    grown.value = false;
+-    from.value = null;
+-    clearFrame(panelEl.value);
+     syncRootOverflowLock(false);
+     nextTick(restoreFocus);
+     emit("settle", "closed");
+ }
+ 
+-/* THE WAY IN, after the render that places the content in the layer. From an origin the
+-   panel is laid over it, unseen, with no transition, the frame is resolved, and the
+-   transitions the stylesheet names carry its frame and its opacity home on one clock; a
+-   `moved` hook holds it there first. A reopen during the way out turns the running
+-   transitions round from where they stand. */
++/* THE WAY IN PLACE, after the render that places the content in the layer: the transitions
++   the stylesheet names carry it, and a `moved` hook holds it first. A reopen during the way
++   out turns the running transitions round from where they stand. */
+ async function enter(run: number, reopen: boolean) {
+-    const panel = panelEl.value;
+-    if (grown.value && panel && !reopen) {
+-        const rest = restBox(panel);
+-        if (rest && from.value) {
+-            panel.style.transition = "none";
+-            layOver(panel, from.value, rest);
+-            void getComputedStyle(panel).transform;
+-        }
+-    }
+     if (props.moved && !reopen) {
+         // A hook that throws or rejects still lets the panel in; its error stays its own.
+         await Promise.allSettled([Promise.resolve().then(props.moved)]);
+@@ -351,7 +431,6 @@ async function enter(run: number, reopen: boolean) {
+         if (run !== leave || !open.value) return;
+     }
+     holding.value = false;
+-    clearFrame(panel);
+     await nextTick();
+     whenSettled(() => {
+         if (run !== leave || !open.value) return;
+@@ -365,14 +444,13 @@ watch(
+     (isOpen, wasOpen) => {
+         if (isOpen && wasOpen === false && !placed.value) {
+             // Read before the render that moves the content, where the reader saw it.
+-            from.value = readReducedMotion() ? null : readOrigin(props.origin);
+-            grown.value = from.value !== null;
+-            holding.value = !!props.moved;
++            if (!grown.value) grown.value = !readReducedMotion() && readOrigin(props.origin) !== null;
++            holding.value = !!props.moved && !grown.value;
+         }
+         if (isOpen) {
+             leave++;
+             returned.value = false;
+-            placed.value = true;
++            if (!grown.value) placed.value = true;
+             syncRootOverflowLock(true);
+         }
+ 
+@@ -386,12 +464,10 @@ watch(
+                 group: "UI",
+                 allowInInput: true,
+             });
+-            void enterFullscreenFocus();
++            if (!grown.value) void enterFullscreenFocus();
+         } else if (!isOpen && wasOpen) {
+             unregEsc?.();
+             unregEsc = null;
+-            // Reduce Motion turned on while the panel was open: it fades where it is.
+-            if (grown.value && readReducedMotion()) grown.value = false;
+         }
+     },
+     { immediate: true },
+@@ -406,6 +482,15 @@ watch(
+         if (isOpen && !wasOpen) {
+             const reopen = phase.value === "closing";
+             phase.value = "opening";
++            if (grown.value) {
++                shown = landed = false;
++                away.begin();
++                if (!reopen) {
++                    dressPlate();
++                    away.laid();
++                } else if (placed.value) show(leave);
++                return;
++            }
+             void enter(leave, reopen);
+             return;
+         }
+@@ -413,19 +498,30 @@ watch(
+         const run = ++leave;
+         phase.value = "closing";
+         holding.value = false;
+-        const panel = panelEl.value;
+-        if (grown.value && panel) {
+-            // Back to the origin where it stands now, or to the rect read at the open.
+-            const to = readOrigin(props.origin) ?? from.value;
+-            const rest = restBox(panel);
+-            panel.style.removeProperty("transition");
+-            if (to && rest) layOver(panel, to, rest);
+-        } else clearFrame(panel);
++        if (grown.value) {
++            ground?.cancel();
++            ground = null;
++            away.close();
++            return;
++        }
+         whenSettled(() => settle(run));
+     },
+     { flush: "post" },
+ );
+ 
++/* The plate is back in the card. */
++watch(
++    away.present,
++    (present) => {
++        if (present || open.value) return;
++        phase.value = "collapsed";
++        grown.value = false;
++        syncRootOverflowLock(false);
++        emit("settle", "closed");
++    },
++    { flush: "sync" },
++);
++
+ onUnmounted(() => {
+     leave++;
+     unregEsc?.();
+diff --git a/src/components/expandable-container/README.md b/src/components/expandable-container/README.md
+index f9a5fe1f4..4dd6fd844 100644
+--- a/src/components/expandable-container/README.md
++++ b/src/components/expandable-container/README.md
+@@ -44,20 +44,20 @@ collapse button is positioned over the panel's corner and stays above the conten
+ </ExpandableContainer>
+ ```
+ 
+-- **`origin`** is where the panel grows from and returns to: an element, read at the open
+-  and again at the close, or a rect in viewport coordinates. The rule and the frame are
+-  the ones a Dialog's `origin` uses (`_shared/overlay/origin.ts`): the panel's resting box
+-  is laid over the origin's rect and carried home, its centre and size each moving by a
+-  fixed share of their travel, and its opacity is `1 − p` on the same `p`. The panel is
+-  laid out at the layer's size, so on its origin it is that layout scaled down; it is
+-  seen only as it nears its own size, and on the way back it is gone by the time it
+-  reaches the origin. The close goes back to the element where it is then, or to the rect
+-  read at the open if the element has left the page. Reduce Motion is read at the open and
+-  again at the close: when it is on, the origin is set aside and the panel fades in place.
+-  Without an origin the panel grows in place as before.
+-- **`moved`** is called once the content is in the layer, before the panel comes in. When
+-  it returns a promise, the panel holds unseen where its entrance starts (on its origin,
+-  when it has one) until the promise settles and one frame has been shown, so a canvas or
++- **`origin`** is what the panel grows from and goes back into: the card or the figure that
++  was pressed, a rect in viewport coordinates, or a function that returns either, read at the
++  open and again at the close. A plate on the card's own ground, with its corner, comes up
++  over the card and grows to the layer. Once it has covered the card (50 ms) the content
++  moves into the layer, is laid out there once, and comes up in 90 ms; on the way back it
++  goes home once, under the plate. Nothing is scaled. The place the content left is kept at
++  its size, so the page behind does not move. The plate's ground stays behind the content; a
++  panel with a ground of its own, or one set in from the window, stands on the scrim instead.
++  With the origin gone or out of view at the close, the panel fades where it is. Under Reduce
++  Motion, read at the open, the origin is set aside and the panel fades in place. Without an
++  origin the panel grows in place as before.
++- **`moved`** is called once the content is in the layer, before it comes in. When
++  it returns a promise, the content holds unseen (from an origin, inside the plate, which
++  travels meanwhile) until the promise settles and one frame has been shown, so a canvas or
+   a map that redraws at its new size enters drawn. The scrim comes in meanwhile. A hook
+   that throws or rejects still lets the panel in.
+ - **`@settle`** fires once per transition, when its motion has finished, with `"open"` or
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 44e960439..a788f93b1 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -62,26 +62,42 @@
+         }
+     }
+ 
+-    /* FROM AN ORIGIN the panel travels on the frame the component writes from the
+-       origin's rect (`_shared/overlay/origin.ts`), and its opacity rides the same curve on
+-       the same clock, so it is `1 − p` on every frame, the Dialog's rule: laid out at the
+-       layer's size, the panel on its origin is that layout scaled down, and it is seen
+-       only as it nears its own size. It comes home on the panel's clock above and returns
+-       on the exit clock below. */
+-    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"] {
+-        transform-origin: 50% 50%;
+-        transition:
+-            transform var(--spring-dock-duration) var(--spring-dock),
+-            opacity var(--spring-dock-duration) var(--spring-dock);
++    /* FROM AN ORIGIN a plate on the card's ground grows to the layer (`grow-away.ts`), and the
++       content comes up in it: the layer dims by a scrim of its own, under the plate, and the
++       panel takes no travel here. */
++    .expandable-container__scrim,
++    .expandable-container__plate {
++        position: fixed;
++        z-index: var(--z-overlay);
++        pointer-events: none;
++    }
++    .expandable-container__scrim {
++        inset: 0;
++        background-color: var(--overlay-scrim);
++    }
++    .expandable-container__plate {
++        /* Its line lands past the window. */
++        inset: -1px;
++        border: 1px solid transparent;
++        background-color: var(--card);
++    }
++    .expandable-container[data-state="expanded"][data-origin] {
++        background-color: transparent;
++        transition: none;
++    }
++    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"],
++    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
++        opacity: 1;
++        scale: 1;
++        transition: none;
+         @starting-style {
+-            opacity: 0;
++            opacity: 1;
+             scale: 1;
+         }
+     }
+ 
+     /* A panel held for its `moved` hook waits unseen where its entrance starts, so it comes
+-       in drawn; from an origin it waits laid over the origin, unseen (the component's
+-       frame). The scrim comes in meanwhile. */
++       in drawn. The scrim comes in meanwhile. */
+     .expandable-container[data-state="expanded"][data-hold]:not([data-origin]) > [data-part="panel"] {
+         opacity: 0;
+         scale: 0.78;
+@@ -103,14 +119,6 @@
+             opacity var(--spring-dock-exit-duration) var(--exit-curve);
+     }
+ 
+-    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
+-        opacity: 0;
+-        scale: 1;
+-        transition:
+-            transform var(--spring-dock-exit-duration) var(--exit-curve),
+-            opacity var(--spring-dock-exit-duration) var(--exit-curve);
+-    }
+-
+     .expandable-container__chrome {
+         display: contents;
+     }
+diff --git a/src/components/select/Select.vue b/src/components/select/Select.vue
+index 3b9b77f09..1e9690e3f 100644
+--- a/src/components/select/Select.vue
++++ b/src/components/select/Select.vue
+@@ -11,6 +11,11 @@ export interface SelectProps extends FormFieldProps {
+     dir?: Direction;
+     autocomplete?: string;
+     disabled?: boolean;
++    /**
++     * Grow from the field: the list lies over it with the chosen option where the value stood,
++     * and goes back into it. A phone's sheet does not grow.
++     */
++    grow?: boolean;
+ }
+ 
+ export interface SelectEmits {
+@@ -25,6 +30,7 @@ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
+ import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+ import { useDirection } from "../../composables/dom/useDirection";
+ import { isSelectionValue } from "../_shared/selection";
++import { provideGrow } from "../_shared/overlay/grow";
+ import { provideSelectOpenInput } from "./openInput";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+@@ -37,12 +43,14 @@ const delegatedProps = computed(() => {
+         modelValue: _modelValue,
+         defaultValue: _defaultValue,
+         disabled: _disabled,
++        grow: _grow,
+         ...delegated
+     } = props;
+     return delegated;
+ });
+ const forwarded = useForwardProps(delegatedProps);
+ const field = provideSelectOpenInput();
++provideGrow(() => props.grow ?? false);
+ 
+ const host = () => field.trigger.value;
+ const { value: chosen, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 8ace6b396..b97b684cb 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -35,7 +35,9 @@ import {
+     useLeaveFinished,
+     useOverlayOutside,
+ } from "../_shared/overlay";
++import { useGrows } from "../_shared/overlay/grow";
+ import { useFramedRoom } from "./framedRoom";
++import { useSelectGrow } from "./grow";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+ defineOptions({
+@@ -138,6 +140,11 @@ watch(
+     { flush: "post" },
+ );
+ const sheet = computed(() => form.value === "sheet");
++const grows = useGrows();
++const grow = useSelectGrow({
++    grows: () => grows() && form.value === undefined && !room.framed.value && !attrs.reference,
++    list,
++});
+ /* A phone's list in a frame has the reader's room and no more, three rows of it at the foot
+  * of the screen, so it opens without the scroll buttons, as the sheet does. */
+ const scrollButtons = computed(() => !sheet.value && !(narrow.value && room.framed.value));
+@@ -223,7 +230,16 @@ const rootAttrs = computed(() => ({
+               avoidCollisions: false,
+               collisionPadding: { top: seat.value?.padTop ?? EDGE, right: 0, bottom: 0, left: 0 },
+           }
+-        : {
++        : grow.on.value
++          ? {
++                side: "bottom" as const,
++                sideOffset: 0,
++                align: "start" as const,
++                alignOffset: 0,
++                avoidCollisions: false,
++                collisionPadding: EDGE,
++            }
++          : {
+               side: props.side,
+               sideOffset: props.sideOffset,
+               align: props.align,
+@@ -276,7 +292,9 @@ const leaving = useLeavingPopper({
+     anchor: () =>
+         sheet.value
+             ? viewportFoot
+-            : ((attrs.reference as Element | undefined) ??
++            : grow.on.value
++              ? grow.reference.value
++              : ((attrs.reference as Element | undefined) ??
+               // Against the trigger at rest, so a press does not move the list.
+               restingAnchor(selectRoot?.triggerElement.value)),
+     trigger: () => selectRoot?.triggerElement.value,
+@@ -325,13 +343,15 @@ const onEscapeKeyDown = useLayerEscape({
+             data-slot="select-content"
+             :data-form="form"
+             :data-seating="room.waiting.value ? '' : undefined"
++            :data-waits="grow.on.value && grow.waits.value ? '' : undefined"
+             :data-seated="sheet && seat?.seated ? '' : undefined"
+             :data-plate="narrow ? 'firm' : undefined"
+             :data-open-input="openInput?.input.value"
+             :aria-labelledby="sheetName ? nameId : undefined"
+             :class="
+                 cn(
+-                    'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
++                    'relative z-popover overflow-hidden text-popover-foreground',
++                    grow.on.value ? 'grow-surface' : 'glass-reveal',
+                     sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
+                     'glass-floating glass-field-portal',
+                     props.class,
+diff --git a/src/components/select/grow.ts b/src/components/select/grow.ts
+new file mode 100644
+index 000000000..9325b59fa
+--- /dev/null
++++ b/src/components/select/grow.ts
+@@ -0,0 +1,207 @@
++import { computed, nextTick, onBeforeUnmount, shallowRef, watch } from "vue";
++import { injectSelectRootContext } from "reka-ui";
++import { restingAnchor } from "../_shared/overlay/anchor";
++import { useAway } from "../_shared/overlay/grow-away";
++import { FADE, type Point } from "../_shared/overlay/grow";
++import type { AnchorBox } from "../_shared/overlay/leaving-popper";
++
++const EDGE = 16;
++
++/** The box of an element's words, which its padding is no part of. */
++function wordsOf(el: Element): DOMRect {
++    const range = document.createRange();
++    range.selectNodeContents(el);
++    const box = range.getBoundingClientRect();
++    return box.width > 0 ? box : el.getBoundingClientRect();
++}
++
++/**
++ * A LIST THAT GROWS FROM ITS FIELD (`grow` on the Select; `_shared/overlay/grow-away.ts`). The
++ * list lies over the field, the chosen option where the value stood, and goes back into the
++ * field with the option pressed coming home. Those words stand whole all the way: a copy of
++ * the value holds their place, over the plate, while the option's own wait under it. Where
++ * the window has no room for that the list keeps 16 px from its edge and scrolls to them.
++ */
++export function useSelectGrow(o: {
++    /** Whether this open grows: asked once, as it opens. */
++    grows: () => boolean;
++    list: () => HTMLElement | null;
++}) {
++    const root = injectSelectRootContext(null);
++    const open = () => root?.open.value ?? false;
++    const field = () => root?.triggerElement.value ?? null;
++    const on = shallowRef(false);
++    const waits = shallowRef(true);
++    /** How far the list stands from its field, and how wide it is at least. */
++    const seat = shallowRef<{ x: number; y: number; width: number } | null>(null);
++    let gap: Point | null = null;
++    let copy: HTMLElement | null = null;
++    let held: HTMLElement[] = [];
++
++    const port = () => o.list()?.querySelector<HTMLElement>('[data-slot="select-viewport"]') ?? null;
++    const chosen = () => {
++        const option = o.list()?.querySelector('[role="option"][data-state="checked"]');
++        const id = option?.getAttribute("aria-labelledby");
++        return (id && option?.querySelector<HTMLElement>(`#${CSS.escape(id)}`)) || null;
++    };
++    const first = () => {
++        const option = o.list()?.querySelector('[role="option"]');
++        const id = option?.getAttribute("aria-labelledby");
++        return (id && option?.querySelector<HTMLElement>(`#${CSS.escape(id)}`)) || null;
++    };
++    const value = () => (root?.valueElement?.value as HTMLElement | undefined) ?? null;
++    /** Where the value stands once the field is let go: a press has the field a little smaller. */
++    const atRest = (el: Element) => {
++        const [words, trigger] = [wordsOf(el), field()!];
++        const [drawn, box] = [trigger.getBoundingClientRect(), restingAnchor(trigger)!.getBoundingClientRect()];
++        const k = drawn.width > 0 ? box.width / drawn.width : 1;
++        return new DOMRect(box.left + (words.left - drawn.left) * k, box.top + (words.top - drawn.top) * k, words.width * k, words.height * k);
++    };
++    const seen = (el: Element) => {
++        const [a, b] = [el.getBoundingClientRect(), port()?.getBoundingClientRect()];
++        return !b || (a.top >= b.top - 1 && a.bottom <= b.bottom + 1);
++    };
++
++    function drop(): void {
++        copy?.remove();
++        copy = null;
++        for (const el of held) el.removeAttribute("data-held");
++        held = [];
++    }
++    /** Lay a copy of the value over the option that says the same. */
++    function hold(option: HTMLElement): void {
++        const [words, plate] = [value(), o.list()];
++        const wrapper = plate?.parentElement;
++        if (!words || !wrapper) return;
++        const was = copy;
++        copy = document.createElement("span");
++        copy.className = "grow-held";
++        copy.setAttribute("aria-hidden", "true");
++        const style = getComputedStyle(words);
++        for (const name of ["font", "letter-spacing", "line-height", "color", "text-transform"]) copy.style.setProperty(name, style.getPropertyValue(name));
++        copy.append(...[...words.childNodes].map((node) => node.cloneNode(true)));
++        const [at, box, own] = [wordsOf(option), wrapper.getBoundingClientRect(), atRest(words)];
++        Object.assign(copy.style, { left: `${at.left - box.left}px`, top: `${at.top + at.height / 2 - own.height / 2 - box.top}px`, width: `${Math.max(own.width, words.offsetWidth)}px`, height: `${own.height}px`, lineHeight: `${own.height}px` });
++        if (was) was.replaceWith(copy);
++        else wrapper.append(copy);
++        // Let go with the field it was pressed in.
++        const raw = wordsOf(words);
++        if (!was && Math.abs(raw.width - own.width) > 0.1)
++            copy.animate?.([{ transform: `translate(${raw.left - own.left}px, ${raw.top - own.top}px) scale(${raw.width / own.width})` }, { transform: "none" }], { duration: FADE, easing: "ease-out" });
++        for (const el of held) el.removeAttribute("data-held");
++        // The copy is the one that is drawn, so the words are never there twice.
++        held = [option, words];
++        for (const el of held) el.setAttribute("data-held", "");
++    }
++
++    const away = useAway({
++        plate: o.list,
++        origin: field,
++        words: () => o.list()?.children ?? [],
++        riders: () => (copy ? [copy] : []),
++        gap: () => gap,
++        landed: drop,
++    });
++
++    async function set(): Promise<void> {
++        await nextTick();
++        const [plate, trigger] = [o.list(), field()];
++        if (!plate || !trigger || !open()) return;
++        const box = restingAnchor(trigger)!.getBoundingClientRect();
++        const option = chosen() ?? first();
++        const words = value();
++        const own = plate.getBoundingClientRect();
++        const at = option ? wordsOf(option) : own;
++        const to = words ? atRest(words) : box;
++        const height = Math.min(plate.offsetHeight, window.innerHeight - 2 * EDGE);
++        const keep = (n: number, most: number) => Math.max(EDGE, Math.min(n, most));
++        const rtl = getComputedStyle(trigger).direction === "rtl";
++        const inset = rtl ? own.right - at.right : at.left - own.left;
++        const lead = rtl ? box.right - to.right : to.left - box.left;
++        const out = Math.max(0, inset - lead);
++        const width = Math.max(plate.offsetWidth, box.width + out);
++        const x = keep(rtl ? box.right + out - width : box.left - out, document.documentElement.clientWidth - EDGE - width);
++        const y = keep(to.top + to.height / 2 - (at.top + at.height / 2 - own.top), window.innerHeight - EDGE - height);
++        seat.value = { x: x - box.left, y: y - box.top, width };
++        await nextTick();
++        await new Promise((r) => requestAnimationFrame(r));
++        if (!open() || !o.list()) return;
++        const view = port();
++        const mark = chosen();
++        if (view && option) {
++            const off = wordsOf(option);
++            view.scrollTop += off.top + off.height / 2 - (to.top + to.height / 2);
++        }
++        if (mark && seen(mark)) {
++            // The list rests on a whole pixel, or off the field where the window has no room: it
++            // sets out from where the value stands all the same.
++            const at = wordsOf(mark);
++            gap = [to.left - at.left, to.top + to.height / 2 - at.top - at.height / 2];
++            hold(mark);
++        }
++        waits.value = false;
++        await nextTick();
++        away.laid();
++    }
++
++    watch(
++        open,
++        (is) => {
++            if (!is) return;
++            if (!away.present.value) {
++                on.value = !!field() && o.grows();
++                waits.value = true;
++                seat.value = null;
++                gap = null;
++                if (!on.value) return;
++                away.begin();
++                void set();
++            } else if (on.value) away.begin();
++        },
++        { flush: "sync", immediate: true },
++    );
++    // After the render that writes the value chosen into the field.
++    watch(
++        open,
++        (is) => {
++            if (is || !on.value) return;
++            const [option, words] = [chosen(), value()];
++            if (option && words && seen(option) && !waits.value) {
++                const [a, b] = [copy ? copy.getBoundingClientRect() : wordsOf(option), atRest(words)];
++                gap = copy ? null : [b.left - a.left, b.top + b.height / 2 - a.top - a.height / 2];
++                hold(option);
++            } else drop();
++            away.close();
++        },
++        { flush: "post" },
++    );
++    watch(
++        away.present,
++        (present) => {
++            if (present) return;
++            drop();
++            // reka keeps a closing list while its hold runs (`grow.css`); the trip's end is the hold's.
++            for (const a of o.list()?.getAnimations?.() ?? [])
++                if ((a as CSSAnimation).animationName === "glass-reveal-hold") a.finish();
++        },
++        { flush: "sync" },
++    );
++    onBeforeUnmount(drop);
++
++    const reference: AnchorBox = {
++        get contextElement() {
++            return field() ?? undefined;
++        },
++        getBoundingClientRect: () => {
++            const box = restingAnchor(field())?.getBoundingClientRect() ?? new DOMRect();
++            const at = seat.value;
++            return at ? new DOMRect(box.left + at.x, box.top + at.y, at.width, 0) : box;
++        },
++    };
++    return {
++        on,
++        waits,
++        /** One object for each seat, so the popper places the list again. */
++        reference: computed(() => (seat.value ? { ...reference, contextElement: field() ?? undefined } : reference)),
++    };
++}
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index cade76b50..57dc61941 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "vue";
++import { type HTMLAttributes, computed, type CSSProperties, ref, shallowRef, watch } from "vue";
+ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+@@ -7,6 +7,7 @@ import {
+     DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
++import { useResizeObserver } from "../../composables/dom";
+ import { isRtl } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+@@ -14,6 +15,8 @@ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "../dialog/ModalOverlay.vue";
+ import type { DialogScrim } from "../dialog/DialogContent.vue";
++import { useDialogOrigin } from "../dialog/origin";
++import { useAway } from "../_shared/overlay/grow-away";
+ import type { Motion, Surface } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+@@ -84,7 +87,12 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
+     scrim: "default",
+ });
+ const emits = defineEmits<
+-    DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
++    DismissableContentEmits & {
++        "update:detent": [value: number | null];
++        leaveFinished: [];
++        /** A sheet that grows (its Dialog's `origin` or `grow`) has come to rest, or is back. */
++        settle: [state: "open" | "closed"];
++    }
+ >();
+ 
+ const delegatedProps = computed(() => {
+@@ -156,13 +164,19 @@ useOverlayOutside(
+     () => dialogRoot.modal.value,
+ );
+ 
++// THE THIRD ARRIVAL. A sheet with no ladder whose Dialog has an `origin`, or `grow` and a
++// trigger, grows out of what was pressed and goes back into it (`_shared/overlay/grow-away.ts`);
++// with that gone or out of view, it slides to its edge. A ladder keeps its own engine.
++const grown = shallowRef(false);
++const origin = useDialogOrigin(() => dialogRoot.triggerElement.value);
++
+ // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
+ // spring is seated only on the SLIDING arm: a detented sheet is driven end to end
+ // by its own engine (`detents/use.ts`) — `springStyle`, `held` and `scrimAlpha` all read
+ // the rung scalar there and nothing on that path reads `springMount` at all — so its
+ // open edge is gated off `detented` and the kernel never seats a second clock on the one
+ // surface whose gesture gate arms G-SPRING-HONEST.
+-const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
++const slideOpen = computed(() => !detented.value && !grown.value && dialogRoot.open.value);
+ // The slide is a full travel to an edge, so it rides the travel register the detented
+ // sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
+ // by design, and on a surface docked to an edge the rebound carried the sheet past its
+@@ -179,6 +193,34 @@ const resolveContentEl = (): HTMLElement | null =>
+ // it there from its first open.
+ const teleportTarget = useTeleportTarget();
+ const drawnIn = (): Node | null => contentAnchorEl.value ?? teleportTarget();
++const away = useAway({
++    plate: resolveContentEl,
++    origin,
++    words: () => [...(resolveContentEl()?.children ?? [])].filter((el) => !(el as HTMLElement).hidden),
++    behind: () => {
++        const el = resolveContentEl()?.parentElement?.previousElementSibling;
++        return [el?.getAttribute("data-slot") === "modal-scrim" ? el : null];
++    },
++    heads: () => props.side === "left" || props.side === "right",
++    edge: (el) => {
++        const gap = sheetEdgeGap(el, props.side);
++        const across = (props.side === "left" ? -1 : 1) * (el.offsetWidth + gap);
++        const down = (props.side === "top" ? -1 : 1) * (el.offsetHeight + gap);
++        return props.side === "left" || props.side === "right" ? [across, 0] : [0, down];
++    },
++    landed: () => emits("settle", "open"),
++});
++watch(
++    () => dialogRoot.open.value,
++    (open) => {
++        if (open) {
++            if (!away.present.value) grown.value = live.value && !detented.value && origin() !== undefined;
++            if (grown.value) away.begin();
++        } else if (grown.value) away.close();
++    },
++    { flush: "sync", immediate: true },
++);
++watch(away.present, (present) => present || emits("settle", "closed"), { flush: "sync" });
+ const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
+ const reducedMotion = useReducedMotion();
+ 
+@@ -235,7 +277,7 @@ const sheetDetents = useSheetSlide(
+ // drag still moves it. Null when nothing fades.
+ // Each paints it times the site's own fade of the sheet, `--sheet-fade` (`styles.css`).
+ const fade = computed<number | null>(() => {
+-    if (!live.value) return null;
++    if (!live.value || grown.value) return null;
+     if (detented.value) return sheetDetents.opacity.value;
+     return reducedMotion.value && !springMount.isDragging.value
+         ? 1 - springMount.position.value
+@@ -244,7 +286,7 @@ const fade = computed<number | null>(() => {
+ const fadeOf = (value: number) => `calc(var(--sheet-fade) * ${value})`;
+ 
+ const springStyle = computed<CSSProperties | undefined>(() => {
+-    if (!live.value) return undefined;
++    if (!live.value || grown.value) return undefined;
+     const opacity = fade.value === null ? undefined : fadeOf(fade.value);
+     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
+     // box takes: the stylesheet translates only the part of the box below the floor of its
+@@ -288,7 +330,11 @@ const haloStyle = computed<CSSProperties | undefined>(() =>
+ 
+ // Mount-hold — the spring, not a keyframe, owns unmount timing.
+ const held = computed(() =>
+-    detented.value ? sheetDetents.present.value : springMount.present.value,
++    detented.value
++        ? sheetDetents.present.value
++        : grown.value
++          ? away.present.value
++          : springMount.present.value,
+ );
+ const contentForceMount = computed(() =>
+     live.value ? held.value || dialogRoot.open.value : props.forceMount,
+@@ -300,7 +346,8 @@ const contentForceMount = computed(() =>
+ // spelled once — `forceMount` while the spring holds the exit, `open` otherwise.
+ // The sheet's root lives by it too, so a site's fade there ends with the sheet.
+ const present = computed(() => contentForceMount.value || dialogRoot.open.value);
+-const haloPresent = computed(() => props.surface === "glass" && present.value);
++// A sheet that grows is one plate with its own blur, cut as one box, and has no sampler.
++const haloPresent = computed(() => props.surface === "glass" && present.value && !grown.value);
+ // A closing sheet is inert (non-interactive, untabbable, out of the a11y tree) while it
+ // animates out, so the mounted-but-closing window is never tabbable.
+ const closingInert = computed(() =>
+@@ -310,7 +357,7 @@ const closingInert = computed(() =>
+ // through an interrupt — the rung scalar when there is a ladder, the slide otherwise. A
+ // detented sheet's is the slide's own while one runs, and takes the floor from it after.
+ const scrimAlpha = computed(() => {
+-    if (!live.value) return null;
++    if (!live.value || grown.value) return null;
+     return detented.value
+         ? scrimDetentRamp(sheetDetents.t.value, sheetDetents.floor.value) *
+               (sheetDetents.opacity.value ?? 1)
+@@ -416,7 +463,7 @@ const leave = useHeldLeaveFinished({
+ // The forwarded emits carry the leave emit as a listener; on reka's content it would
+ // land on the element and answer the DOM event of the same name a second time.
+ const forwardedToContent = computed(() => {
+-    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<string, unknown>;
++    const { onLeaveFinished: _leave, onSettle: _settle, ...rest } = forwarded.value as Record<string, unknown>;
+     return rest;
+ });
+ 
+@@ -475,10 +522,20 @@ function readEdgeGap() {
+     const el = resolveContentEl();
+     if (el) edgeGap.value = sheetEdgeGap(el, props.side);
+ }
+-watch([() => dialogRoot.open.value, contentAnchorEl], readEdgeGap, {
+-    flush: "post",
+-    immediate: true,
+-});
++watch(
++    [() => dialogRoot.open.value, contentAnchorEl],
++    ([open]) => {
++        readEdgeGap();
++        // Laid out, and not yet painted.
++        if (open && grown.value) away.laid();
++    },
++    { flush: "post", immediate: true },
++);
++useResizeObserver(
++    computed(() => (contentAnchorEl.value && grown.value ? resolveContentEl() : null)),
++    () => away.laid(),
++    { box: "border-box", rafBatch: false },
++);
+ // An open plate can move, and the corners and the home-bar pad follow it; a closing plate
+ // keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
+ // a resize or a pan of the visual viewport, and a window can be resized or turned: each of
+@@ -614,6 +671,7 @@ installPress();
+                 :data-side="props.side"
+                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                 :data-detents="detented ? '' : undefined"
++                :data-origin="grown ? '' : undefined"
+                 :data-flush="edgeGap < 0.5 ? '' : undefined"
+                 :data-dragging="sheetDetents.dragging.value ? '' : undefined"
+                 :data-scroll="props.scroll ? '' : undefined"
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 802361695..5e8227b02 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -530,6 +530,10 @@
+     :where([data-slot="sheet-content"][data-surface="glass"]) {
+         backdrop-filter: none;
+     }
++    /* A sheet that grows out of what was pressed is cut as one box, so its glass is its own. */
++    [data-slot="sheet-content"][data-surface="glass"][data-origin] {
++        backdrop-filter: var(--glass-blur-floating);
++    }
+ 
+     /* A light glass sheet shows the scrim through it, so under the strong scrim (80 %) its
+      * words read 1.7:1 over a blank page. A strong scrim firms its plate as a request for
+diff --git a/src/styles/glass/grow.css b/src/styles/glass/grow.css
+index 68e71a138..d55dffc7d 100644
+--- a/src/styles/glass/grow.css
++++ b/src/styles/glass/grow.css
+@@ -67,6 +67,41 @@
+         border-color: transparent;
+         box-shadow: none;
+     }
++    /* A plate that rests away from what was pressed (`grow-away.ts`) is one box of its own:
++       in flight the cut draws its line, and at rest its border does. */
++    [data-growing] {
++        transition: none !important;
++        &:not([data-growing="clips"]) {
++            border-color: transparent !important;
++        }
++    }
++    /* A list over its field (`select/grow.ts`): the value's copy stands for the chosen option. */
++    .grow-surface[data-slot="select-content"] {
++        max-block-size: calc(100dvh - 2rem);
++        &[data-waits] {
++            opacity: 0;
++        }
++    }
++    /* It stands where the value did, so it does not lift under the hand as the others do. */
++    .grow-surface[data-slot="select-content"] [role="option"][data-state="checked"] {
++        translate: none !important;
++    }
++    [data-held] {
++        visibility: hidden;
++    }
++    .grow-held {
++        position: absolute;
++        z-index: calc(var(--z-popover) + 1);
++        transform-origin: 0 0;
++        overflow: hidden;
++        white-space: nowrap;
++        pointer-events: none;
++    }
++    .grow-line {
++        position: absolute;
++        z-index: 3;
++        pointer-events: none;
++    }
+     .grow-ghost {
+         position: absolute;
+         inset: 0;
+diff --git a/tests/components/dialog/dialog-spring.test.ts b/tests/components/dialog/dialog-spring.test.ts
+index f94d770a6..2c4ae3402 100644
+--- a/tests/components/dialog/dialog-spring.test.ts
++++ b/tests/components/dialog/dialog-spring.test.ts
+@@ -11,9 +11,9 @@
+ // centring rides `translate:` — authored in `dialog/styles.css` so it holds at
+ // `motion="off"`, where no spring style is written at all.
+ 
+-import { mount, type VueWrapper } from "@vue/test-utils";
+-import { defineComponent, h, nextTick, ref, toValue, type Ref } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { mount } from "@vue/test-utils";
++import { defineComponent, h, nextTick } from "vue";
++import { describe, expect, it } from "vitest";
+ 
+ import {
+     Dialog,
+@@ -22,8 +22,6 @@ import {
+     DialogTitle,
+     DialogTrigger,
+ } from "@glass/components/dialog";
+-import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
+-import * as exitClockModule from "@glass/composables/motion/spring/exitClock";
+ 
+ function mountDialog(props: Record<string, unknown> = {}, root: Record<string, unknown> = {}) {
+     const Host = defineComponent({
+@@ -55,55 +53,6 @@ const findDialog = (): HTMLElement | null =>
+     document.querySelector(".test-dialog") as HTMLElement | null;
+ 
+ describe("DialogContent — spring entrance", () => {
+-    it("presents in place and deploys from an origin, with no consumer choice", async () => {
+-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+-        const mounted: VueWrapper[] = [];
+-        try {
+-            mounted.push(mountDialog());
+-            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("present");
+-            mounted.push(mountDialog({}, { origin: new DOMRect(10, 10, 40, 40) }));
+-            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom");
+-            // An opener that has left the page gives no rect, so the plate presents in place.
+-            mounted.push(mountDialog({}, { origin: document.createElement("button") }));
+-            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("present");
+-        } finally {
+-            for (const wrapper of mounted) wrapper.unmount();
+-            spy.mockRestore();
+-        }
+-    });
+-
+-    it("grows a plate from its origin on bloom at every size, so it never passes its box", async () => {
+-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+-        // jsdom's viewport is 1024 × 768: a small plate, one that fills the room, and a wide
+-        // short one.
+-        let box = { x: 312, y: 234, width: 400, height: 300 };
+-        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+-            this: HTMLElement,
+-        ) {
+-            const r = this.matches('[data-slot="dialog-content"]')
+-                ? box
+-                : { x: 0, y: 0, width: 0, height: 0 };
+-            return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
+-        });
+-        const rowOnce = async () => {
+-            const wrapper = mountDialog({}, { origin: new DOMRect(10, 10, 40, 40) });
+-            await nextTick();
+-            await nextTick();
+-            const row = toValue(spy.mock.calls.at(-1)![0].preset);
+-            wrapper.unmount();
+-            return row;
+-        };
+-        try {
+-            expect(await rowOnce()).toBe("bloom");
+-            box = { x: 62, y: 34, width: 900, height: 700 };
+-            expect(await rowOnce()).toBe("bloom");
+-            box = { x: 12, y: 234, width: 1000, height: 300 };
+-            expect(await rowOnce()).toBe("bloom");
+-        } finally {
+-            vi.restoreAllMocks();
+-        }
+-    });
+-
+     it("writes the squish and the fade on their own longhand channels", async () => {
+         const wrapper = mountDialog();
+         await nextTick();
+@@ -133,178 +82,6 @@ describe("DialogContent — spring entrance", () => {
+         wrapper.unmount();
+     });
+ 
+-    it("starts the plate on its origin's rect, centre and size, invisible", async () => {
+-        // No frame runs, so the position stays at the dismissed end the mount seats.
+-        vi.stubGlobal("requestAnimationFrame", () => 0);
+-        const rest = { x: 464, y: 250, width: 512, height: 400 };
+-        const spy = vi
+-            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+-            .mockImplementation(function (this: HTMLElement) {
+-                const r = this.matches('[data-slot="dialog-content"]') ? rest : { x: 0, y: 0, width: 0, height: 0 };
+-                return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
+-            });
+-        let wrapper: VueWrapper | undefined;
+-        try {
+-            wrapper = mountDialog({}, { origin: new DOMRect(40, 60, 128, 40) });
+-            await nextTick();
+-            await nextTick();
+-            const plate = findDialog()!;
+-            // Centres: origin (104, 80), plate (720, 450). Sizes: 128/512, 40/400.
+-            expect(plate.style.transform).toBe("translate(-616px, -370px) scale(0.25, 0.1)");
+-            expect(plate.style.scale).toBe("1");
+-            expect(plate.style.opacity).toBe("0");
+-        } finally {
+-            wrapper?.unmount();
+-            spy.mockRestore();
+-            vi.unstubAllGlobals();
+-        }
+-    });
+-
+-    it("measures a plate first laid out at under a pixel once it has a size", async () => {
+-        vi.stubGlobal("requestAnimationFrame", () => 0);
+-        const observers: ResizeObserverCallback[] = [];
+-        vi.stubGlobal(
+-            "ResizeObserver",
+-            class {
+-                constructor(callback: ResizeObserverCallback) {
+-                    observers.push(callback);
+-                }
+-                observe() {}
+-                unobserve() {}
+-                disconnect() {}
+-            },
+-        );
+-        let rest = { x: 720, y: 450, width: 0, height: 0 };
+-        const spy = vi
+-            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+-            .mockImplementation(function (this: HTMLElement) {
+-                const r = this.matches('[data-slot="dialog-content"]') ? rest : { x: 0, y: 0, width: 0, height: 0 };
+-                return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
+-            });
+-        let wrapper: VueWrapper | undefined;
+-        try {
+-            wrapper = mountDialog({}, { origin: new DOMRect(40, 60, 128, 40) });
+-            await nextTick();
+-            await nextTick();
+-            const plate = findDialog()!;
+-            expect(plate.style.opacity).toBe("0");
+-            expect(plate.style.transform).toBe("none");
+-            // The body renders: the plate takes its size, and its observer reports it.
+-            rest = { x: 464, y: 250, width: 512, height: 400 };
+-            const entry = {
+-                target: plate,
+-                contentRect: new DOMRect(464, 250, 512, 400),
+-                borderBoxSize: [{ inlineSize: 512, blockSize: 400 }],
+-            } as unknown as ResizeObserverEntry;
+-            for (const callback of observers) callback([entry], {} as ResizeObserver);
+-            await nextTick();
+-            expect(plate.style.transform).toBe("translate(-616px, -370px) scale(0.25, 0.1)");
+-        } finally {
+-            wrapper?.unmount();
+-            spy.mockRestore();
+-            vi.unstubAllGlobals();
+-        }
+-    });
+-
+-    it("holds a plate laid out late at its opener, and grows it from there once it has a box", async () => {
+-        // Frames run by hand at 30 Hz: the plate has no box for `late` ms, then its body lays
+-        // out. Until then nothing moves, so the first frame with a box is the opener's, at
+-        // opacity 0, and the next is one 30 Hz frame of the spring from there.
+-        let now = 1000;
+-        let queue: FrameRequestCallback[] = [];
+-        const request = (cb: FrameRequestCallback): number => queue.push(cb);
+-        const frame = () => {
+-            now += 1000 / 30;
+-            const run = queue;
+-            queue = [];
+-            for (const cb of run) cb(now);
+-        };
+-        const observers: ResizeObserverCallback[] = [];
+-        let rest = { x: 720, y: 450, width: 0, height: 0 };
+-        let wrapper: VueWrapper | undefined;
+-        const spy = vi
+-            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+-            .mockImplementation(function (this: HTMLElement) {
+-                const r = this.matches('[data-slot="dialog-content"]') ? rest : { x: 0, y: 0, width: 0, height: 0 };
+-                return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
+-            });
+-        vi.spyOn(performance, "now").mockImplementation(() => now);
+-        vi.stubGlobal("requestAnimationFrame", request);
+-        vi.stubGlobal(
+-            "ResizeObserver",
+-            class {
+-                constructor(callback: ResizeObserverCallback) {
+-                    observers.push(callback);
+-                }
+-                observe() {}
+-                unobserve() {}
+-                disconnect() {}
+-            },
+-        );
+-        try {
+-            for (const late of [300, 1200]) {
+-                for (const openedLater of [false, true]) {
+-                    rest = { x: 720, y: 450, width: 0, height: 0 };
+-                    observers.length = 0;
+-                    queue = [];
+-                    const open = ref(!openedLater);
+-                    wrapper = mount(
+-                        defineComponent({
+-                            setup: () => () =>
+-                                h(Dialog, { open: open.value, origin: new DOMRect(40, 60, 128, 40) }, () => [
+-                                    h(DialogContent, { class: "test-dialog" }, () => [
+-                                        h(DialogTitle, { class: "sr-only" }, () => "Test dialog"),
+-                                        h(DialogDescription, { class: "sr-only" }, () => "Late body."),
+-                                    ]),
+-                                ]),
+-                        }),
+-                        { attachTo: document.body, global: { stubs: { teleport: false } } },
+-                    );
+-                    await nextTick();
+-                    if (openedLater) {
+-                        open.value = true;
+-                        await nextTick();
+-                    }
+-                    await nextTick();
+-                    const plate = findDialog()!;
+-                    for (let t = 0; t < late; t += 1000 / 30) {
+-                        frame();
+-                        await nextTick();
+-                        expect(plate.style.opacity).toBe("0");
+-                    }
+-                    rest = { x: 464, y: 250, width: 512, height: 400 };
+-                    const entry = {
+-                        target: plate,
+-                        contentRect: new DOMRect(464, 250, 512, 400),
+-                        borderBoxSize: [{ inlineSize: 512, blockSize: 400 }],
+-                    } as unknown as ResizeObserverEntry;
+-                    for (const callback of observers) callback([entry], {} as ResizeObserver);
+-                    await nextTick();
+-                    await nextTick();
+-                    expect(plate.style.transform).toBe("translate(-616px, -370px) scale(0.25, 0.1)");
+-                    expect(plate.style.opacity).toBe("0");
+-                    frame();
+-                    await nextTick();
+-                    const first = Number(plate.style.opacity);
+-                    expect(first).toBeGreaterThan(0);
+-                    expect(first).toBeLessThan(0.25);
+-                    for (let i = 0; i < 60; i++) {
+-                        frame();
+-                        await nextTick();
+-                    }
+-                    expect(Number(plate.style.opacity)).toBeCloseTo(1, 2);
+-                    wrapper.unmount();
+-                    wrapper = undefined;
+-                }
+-            }
+-        } finally {
+-            wrapper?.unmount();
+-            spy.mockRestore();
+-            vi.restoreAllMocks();
+-            vi.unstubAllGlobals();
+-        }
+-    });
+-
+     it("writes no spring style at all when motion is off", async () => {
+         const wrapper = mountDialog({ motion: "off" });
+         await nextTick();
+@@ -316,259 +93,3 @@ describe("DialogContent — spring entrance", () => {
+         wrapper.unmount();
+     });
+ });
+-
+-describe("DialogContent — while a plate waits for its body", () => {
+-    // Frames run by hand at 30 Hz, and the row's exit clock is 250 ms on a linear curve. The
+-    // plate has no box until the test gives it one through its ResizeObserver.
+-    const NONE = { x: 720, y: 450, width: 0, height: 0 };
+-    const BOX = { x: 464, y: 250, width: 512, height: 400 };
+-    const OPENER = "translate(-616px, -370px) scale(0.25, 0.1)";
+-    let now = 1000;
+-    let queue = new Map<number, FrameRequestCallback>();
+-    let id = 0;
+-    let rest = NONE;
+-    // An element opener, read at OPENER_BOX while it is on the page.
+-    const OPENER_BOX = { x: 40, y: 60, width: 128, height: 40 };
+-    let opener: Element | null = null;
+-    const observers: ResizeObserverCallback[] = [];
+-    let wrapper: VueWrapper | undefined;
+-    const frame = async () => {
+-        now += 1000 / 30;
+-        const run = [...queue.values()];
+-        queue = new Map();
+-        for (const cb of run) cb(now);
+-        await nextTick();
+-    };
+-    const plate = () => findDialog();
+-    const scrim = () => document.querySelector(".bg-overlay-scrim") as HTMLElement | null;
+-    const scrimAt = () => Number(scrim()?.style.opacity ?? NaN);
+-    async function lay(box: typeof BOX) {
+-        rest = box;
+-        const entry = {
+-            target: plate(),
+-            contentRect: new DOMRect(box.x, box.y, box.width, box.height),
+-            borderBoxSize: [{ inlineSize: box.width, blockSize: box.height }],
+-        } as unknown as ResizeObserverEntry;
+-        for (const callback of observers) callback([entry], {} as ResizeObserver);
+-        await nextTick();
+-        await nextTick();
+-    }
+-    async function openLate(origin: Element | DOMRect = new DOMRect(40, 60, 128, 40)): Promise<Ref<boolean>> {
+-        const open = ref(false);
+-        wrapper = mount(
+-            defineComponent({
+-                setup: () => () =>
+-                    h(Dialog, { open: open.value, origin }, () => [
+-                        h(DialogContent, { class: "test-dialog" }, () => [
+-                            h(DialogTitle, { class: "sr-only" }, () => "Test dialog"),
+-                            h(DialogDescription, { class: "sr-only" }, () => "Late body."),
+-                        ]),
+-                    ]),
+-            }),
+-            { attachTo: document.body, global: { stubs: { teleport: false } } },
+-        );
+-        await nextTick();
+-        open.value = true;
+-        await nextTick();
+-        await nextTick();
+-        return open;
+-    }
+-
+-    beforeEach(() => {
+-        now = 1000;
+-        queue = new Map();
+-        rest = NONE;
+-        opener = null;
+-        observers.length = 0;
+-        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+-            const r = this.matches('[data-slot="dialog-content"]')
+-                ? rest
+-                : this === opener
+-                  ? OPENER_BOX
+-                  : { x: 0, y: 0, width: 0, height: 0 };
+-            return { ...r, top: r.y, left: r.x, right: r.x + r.width, bottom: r.y + r.height, toJSON: () => r } as DOMRect;
+-        });
+-        vi.spyOn(performance, "now").mockImplementation(() => now);
+-        vi.spyOn(exitClockModule, "readExitClock").mockReturnValue({ ms: 250, ease: (k) => k });
+-        vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+-            queue.set(++id, cb);
+-            return id;
+-        });
+-        vi.stubGlobal("cancelAnimationFrame", (n: number) => queue.delete(n));
+-        vi.stubGlobal(
+-            "ResizeObserver",
+-            class {
+-                constructor(callback: ResizeObserverCallback) {
+-                    observers.push(callback);
+-                }
+-                observe() {}
+-                unobserve() {}
+-                disconnect() {}
+-            },
+-        );
+-    });
+-    afterEach(() => {
+-        wrapper?.unmount();
+-        wrapper = undefined;
+-        opener?.remove();
+-        vi.restoreAllMocks();
+-        vi.unstubAllGlobals();
+-    });
+-
+-    it("brings the scrim in from the open while the plate waits, and keeps it as the plate grows", async () => {
+-        await openLate();
+-        const seen: number[] = [];
+-        for (let i = 0; i < 9; i++) {
+-            await frame();
+-            expect(plate()!.style.opacity).toBe("0");
+-            seen.push(scrimAt());
+-        }
+-        expect(seen[0]).toBeGreaterThan(0);
+-        expect(seen[0]).toBeLessThan(0.2);
+-        for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeGreaterThan(seen[i - 1] - 1e-9);
+-        expect(seen.at(-1)).toBe(1);
+-
+-        await lay(BOX);
+-        expect(plate()!.style.transform).toBe(OPENER);
+-        expect(plate()!.style.opacity).toBe("0");
+-        // The scrim stays in. Once the plate has grown past it, it reads the plate's position,
+-        // whose second ring goes about 0.2 % of the way back out, as on any grown plate.
+-        for (let i = 0; i < 60; i++) {
+-            await frame();
+-            expect(scrimAt()).toBeGreaterThan(0.995);
+-        }
+-        expect(Number(plate()!.style.opacity)).toBeCloseTo(1, 2);
+-    });
+-
+-    it("keeps the scrim coming in on its own clock when the body lands in mid-fade", async () => {
+-        await openLate();
+-        const seen: number[] = [];
+-        for (let i = 0; i < 3; i++) {
+-            await frame();
+-            seen.push(scrimAt());
+-        }
+-        expect(seen.at(-1)).toBeGreaterThan(0.3);
+-        expect(seen.at(-1)).toBeLessThan(0.7);
+-
+-        await lay(BOX);
+-        expect(plate()!.style.transform).toBe(OPENER);
+-        // The plate grows beneath the scrim while the scrim runs on: it rises on every frame
+-        // until it is in, eight frames (250 ms) after the open as if the body had never been
+-        // late, and it never stops or falls.
+-        for (let i = 3; i < 12; i++) {
+-            await frame();
+-            const at = scrimAt();
+-            if (seen.at(-1)! < 1) expect(at).toBeGreaterThan(seen.at(-1)!);
+-            else expect(at).toBeGreaterThan(0.995);
+-            seen.push(at);
+-        }
+-        expect(seen[7]).toBe(1);
+-        expect(Number(plate()!.style.opacity)).toBeGreaterThan(0);
+-    });
+-
+-    /** Opens the dialog again in mid-close: the scrim rises on every frame until it is in. */
+-    async function reopenRises(open: Ref<boolean>): Promise<void> {
+-        const before = scrimAt();
+-        expect(before).toBeGreaterThan(0.2);
+-        expect(before).toBeLessThan(0.8);
+-        open.value = true;
+-        await nextTick();
+-        await nextTick();
+-        let last = scrimAt();
+-        for (let i = 0; i < 12; i++) {
+-            await frame();
+-            const at = scrimAt();
+-            if (last < 0.99) expect(at).toBeGreaterThan(last);
+-            else expect(at).toBeGreaterThan(0.99);
+-            last = at;
+-        }
+-        expect(last).toBeGreaterThan(0.995);
+-    }
+-
+-    it("keeps the scrim coming in on its own clock when the dialog opens again while it closes a plate that grew under it", async () => {
+-        // The body lands in mid-fade; the dialog closes a frame later, the scrim still ahead
+-        // of the plate, and opens again two frames into the close.
+-        const open = await openLate();
+-        for (let i = 0; i < 3; i++) await frame();
+-        await lay(BOX);
+-        await frame();
+-        open.value = false;
+-        await nextTick();
+-        for (let i = 0; i < 2; i++) await frame();
+-        await reopenRises(open);
+-    });
+-
+-    it("keeps the scrim coming in on its own clock when the dialog opens again after a close while it waited", async () => {
+-        // The dialog closes while its plate waits, its body lands during the close, and it
+-        // opens again before the close ends.
+-        const open = await openLate();
+-        for (let i = 0; i < 4; i++) await frame();
+-        open.value = false;
+-        await nextTick();
+-        for (let i = 0; i < 2; i++) await frame();
+-        await lay(BOX);
+-        await frame();
+-        await reopenRises(open);
+-    });
+-
+-    it("fades the scrim out on the exit clock when the dialog closes before its body, and never shows the plate", async () => {
+-        const open = await openLate();
+-        for (let i = 0; i < 4; i++) await frame();
+-        const before = scrimAt();
+-        expect(before).toBeGreaterThan(0.4);
+-        expect(before).toBeLessThan(0.6);
+-
+-        open.value = false;
+-        await nextTick();
+-        const seen = [before];
+-        for (let i = 0; i < 12 && scrim(); i++) {
+-            await frame();
+-            if (plate()) expect(plate()!.style.opacity).toBe("0");
+-            if (scrim()) seen.push(scrimAt());
+-        }
+-        for (let i = 1; i < seen.length; i++) expect(seen[i]).toBeLessThanOrEqual(seen[i - 1]);
+-        expect(seen.at(-1)).toBeLessThan(0.15);
+-        expect(scrim()).toBeNull();
+-        expect(plate()).toBeNull();
+-    });
+-
+-    it("holds again at its opener when its body goes, and grows from there when it comes back", async () => {
+-        await openLate();
+-        await lay(BOX);
+-        for (let i = 0; i < 60; i++) await frame();
+-        expect(Number(plate()!.style.opacity)).toBeCloseTo(1, 2);
+-
+-        await lay(NONE);
+-        for (let i = 0; i < 5; i++) {
+-            await frame();
+-            expect(plate()!.style.opacity).toBe("0");
+-            expect(plate()!.style.transform).toBe("none");
+-            expect(scrimAt()).toBe(1);
+-        }
+-
+-        await lay(BOX);
+-        expect(plate()!.style.transform).toBe(OPENER);
+-        expect(plate()!.style.opacity).toBe("0");
+-        await frame();
+-        expect(Number(plate()!.style.opacity)).toBeGreaterThan(0);
+-        expect(Number(plate()!.style.opacity)).toBeLessThan(0.25);
+-        expect(scrimAt()).toBe(1);
+-    });
+-
+-    it("grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits", async () => {
+-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+-        const button = document.createElement("button");
+-        document.body.appendChild(button);
+-        opener = button;
+-        await openLate(button);
+-        await frame();
+-        // A menu item whose menu closes: the opener leaves before the body lands.
+-        button.remove();
+-        await lay(BOX);
+-        // The frame grows the plate from the rect read at the open, and the entrance rides the
+-        // row that rect and the box give (the box fills jsdom's 1,024 × 768 room), not the
+-        // in-place row an opener with no rect gives.
+-        expect(plate()!.style.transform).toBe(OPENER);
+-        expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom");
+-    });
+-});
+diff --git a/tests/components/expandable-container/origin.test.ts b/tests/components/expandable-container/origin.test.ts
+index 4e05854cb..a27156c7d 100644
+--- a/tests/components/expandable-container/origin.test.ts
++++ b/tests/components/expandable-container/origin.test.ts
+@@ -5,7 +5,7 @@ import { mount } from "@vue/test-utils";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { h, nextTick } from "vue";
+ import ExpandableContainer from "@glass/components/expandable-container/ExpandableContainer.vue";
+-import { originFrame, readOrigin } from "@glass/components/_shared/overlay/origin";
++import { readOrigin } from "@glass/components/_shared/overlay/origin";
+ 
+ afterEach(() => {
+     document.body.innerHTML = "";
+@@ -51,15 +51,12 @@ describe("the shared origin rule", () => {
+         expect(readOrigin(undefined)).toBeNull();
+     });
+ 
+-    it("lays the resting box over the origin at 1 and leaves it at 0", () => {
+-        const from = { x: 40, y: 300, width: 320, height: 180 };
+-        const rest = { x: 0, y: 0, width: 1280, height: 720 };
+-        expect(originFrame(from, rest, 0)).toBe("translate(0px, 0px) scale(1, 1)");
+-        // Centres (200, 390) and (640, 360); sizes a quarter each way.
+-        expect(originFrame(from, rest, 1)).toBe("translate(-440px, 30px) scale(0.25, 0.25)");
+-        expect(originFrame(from, rest, 0.5)).toBe("translate(-220px, 15px) scale(0.625, 0.625)");
+-        // A spring that peaks past its rest draws the surface at its own box, never larger.
+-        expect(originFrame(from, rest, -0.0015)).toBe(originFrame(from, rest, 0));
++    it("asks a function at each read", () => {
++        const el = opener();
++        let row: Element | null = null;
++        expect(readOrigin(() => row)).toBeNull();
++        row = el;
++        expect(readOrigin(() => row)).toMatchObject({ width: 320 });
+     });
+ });
+ 
+@@ -116,58 +113,6 @@ describe("ExpandableContainer's origin", () => {
+         w.unmount();
+     });
+ 
+-    it("sets the origin aside at the close when Reduce Motion came on while open", async () => {
+-        // The close is held open on one running transition, so the closing render is read.
+-        let release!: () => void;
+-        const finished = new Promise<void>((r) => (release = r));
+-        const g = globalThis as { CSSTransition?: unknown };
+-        const hadTransition = "CSSTransition" in g;
+-        class Running {
+-            finished = finished;
+-            effect = { target: root() };
+-        }
+-        if (!hadTransition) g.CSSTransition = Running;
+-        const Kind = g.CSSTransition as new () => object;
+-        const proto = HTMLElement.prototype;
+-        const own = Object.getOwnPropertyDescriptor(proto, "getAnimations");
+-        const real = window.matchMedia;
+-        let reduced = false;
+-        window.matchMedia = ((q: string) => ({
+-            ...real.call(window, q),
+-            matches: reduced && q.includes("prefers-reduced-motion: reduce"),
+-        })) as typeof window.matchMedia;
+-        try {
+-            const w = mountEC({ origin: opener() });
+-            await w.setProps({ open: true });
+-            await flush();
+-            expect(root().hasAttribute("data-origin")).toBe(true);
+-            Object.defineProperty(proto, "getAnimations", {
+-                configurable: true,
+-                value() {
+-                    const a = Object.create(Kind.prototype) as Running;
+-                    Object.assign(a, new Running());
+-                    return this === root() ? [a] : [];
+-                },
+-            });
+-            reduced = true;
+-            await w.setProps({ open: false });
+-            expect(root().getAttribute("data-phase")).toBe("closing");
+-            expect(root().hasAttribute("data-leaving")).toBe(true);
+-            expect(root().hasAttribute("data-origin")).toBe(false);
+-            const panel = root().querySelector<HTMLElement>('[data-part="panel"]')!;
+-            expect(panel.style.transform).toBe("");
+-            release();
+-            await flush();
+-            expect(w.emitted("settle")).toEqual([["open"], ["closed"]]);
+-            w.unmount();
+-        } finally {
+-            window.matchMedia = real;
+-            if (own) Object.defineProperty(proto, "getAnimations", own);
+-            else delete (proto as { getAnimations?: unknown }).getAnimations;
+-            if (!hadTransition) delete g.CSSTransition;
+-        }
+-    });
+-
+     it("sets the origin aside under reduced motion", async () => {
+         const real = window.matchMedia;
+         window.matchMedia = ((q: string) => ({
+diff --git a/tests/components/grow-away.contract.test.ts b/tests/components/grow-away.contract.test.ts
+new file mode 100644
+index 000000000..92fee213a
+--- /dev/null
++++ b/tests/components/grow-away.contract.test.ts
+@@ -0,0 +1,89 @@
++// A plate that rests away from what was pressed: the first box, the strength of its glass over a
++// card, and what a Dialog, a Sheet and a Select keep of their markup. The travel is read in a browser.
++import { flushPromises, mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it } from "vitest";
++import { defineComponent, h, ref, type Component, type Ref } from "vue";
++import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++import { arrives, firstBox, leaves, legs, matched } from "@glass/components/_shared/overlay/grow-away";
++
++const rect = (l: number, t: number, w: number, h: number) => ({ l, t, r: l + w, b: t + h });
++
++describe("the first box", () => {
++    it("is the part of a long row its record stands over, grown to twice the corner", () => {
++        expect(firstBox(rect(170, 414, 1100, 44), rect(400, 170, 640, 560), 28)).toEqual(rect(400, 408, 640, 56));
++    });
++    it("is as much of a long row as its plate can cover, where the plate rests to one side", () => {
++        expect(firstBox(rect(125, 408, 578, 56), rect(464, 305, 512, 289), 28)).toEqual(rect(191, 408, 512, 56));
++    });
++    it("is all of a card smaller than its plate", () => {
++        expect(firstBox(rect(944, 150, 400, 280), rect(0, 0, 1440, 900), 16)).toEqual(rect(944, 150, 400, 280));
++    });
++    it("is round about the middle of a small mark", () => {
++        expect(firstBox(rect(700, 420, 12, 12), rect(400, 170, 640, 560), 28)).toEqual(rect(678, 398, 56, 56));
++    });
++});
++
++describe("the plate's glass over a card", () => {
++    it.each([[0.8, 0.85], [0.6, 0.9], [1, 0.85]])("stands between the two strengths, %s and %s", (ao, ap) => {
++        for (let q = 0; q <= 1.0001; q += 0.02) {
++            const both = 1 - (1 - ao * leaves(q)) * (1 - ap * matched(q, ao, ap));
++            expect(both).toBeCloseTo(ao + (ap - ao) * arrives(q), 1);
++        }
++    });
++});
++
++describe("a plate and what was pressed", () => {
++    it("are not seen apart: whole over it before the cut opens, and carried once it is gone", () => {
++        for (let q = 0; q <= 1.0001; q += 0.01) {
++            if (arrives(q) < 0.95) expect(legs(q).inline).toBeLessThan(0.05);
++            if (leaves(q) > 0.01) expect(legs(q).carry).toBe(0);
++        }
++        expect(legs(1)).toEqual({ block: 1, inline: 1, carry: 1 });
++    });
++});
++
++let open: Ref<boolean>;
++let settled: string[];
++const page = (props: object, Content: Component) => {
++    settled = [];
++    return mount(
++        defineComponent({
++            setup() {
++                open = ref(false);
++                return () =>
++                    h(Dialog, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v), ...props }, () => [
++                        h(DialogTrigger, { class: "opener" }, () => "Open"),
++                        h(Content, { class: "site", onSettle: (x: string) => settled.push(x) }, () => h(DialogTitle, () => "Durham")),
++                    ]);
++            },
++        }),
++        { attachTo: document.body, global: { stubs: { teleport: false } } },
++    );
++};
++const content = () => document.querySelector<HTMLElement>(".site");
++afterEach(() => document.body.replaceChildren());
++
++describe.each([["Dialog", DialogContent], ["Sheet", SheetContent]] as const)("a %s that grows", (_name, Content) => {
++    it("keeps its role, writes no attribute of the prop, settles and leaves", async () => {
++        const w = page({ grow: true }, Content);
++        open.value = true;
++        await flushPromises();
++        expect(content()!.getAttribute("role")).toBe("dialog");
++        expect(content()!.hasAttribute("data-origin")).toBe(true);
++        expect(document.querySelector("[grow]")).toBeNull();
++        open.value = false;
++        await flushPromises();
++        expect(content()).toBeNull();
++        expect(document.querySelector("[data-lent]")).toBeNull();
++        expect(settled.at(-1)).toBe("closed");
++        w.unmount();
++    });
++    it("does not grow without `grow` or an `origin`", async () => {
++        const w = page({}, Content);
++        open.value = true;
++        await flushPromises();
++        expect(content()!.hasAttribute("data-origin")).toBe(false);
++        w.unmount();
++    });
++});
+diff --git a/tests/components/grow-away.trips.test.ts b/tests/components/grow-away.trips.test.ts
+new file mode 100644
+index 000000000..099910379
+--- /dev/null
++++ b/tests/components/grow-away.trips.test.ts
+@@ -0,0 +1,312 @@
++// The trips of a plate that rests away from what was pressed, on a clock the test turns: out, back,
++// turned round, a late size and an origin that is gone. What is drawn is read in a browser; here,
++// that each trip ends once and leaves nothing behind.
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref, shallowRef, type Component, type Ref } from "vue";
++import { Dialog, DialogContent, DialogTitle } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++import { ExpandableContainer } from "@glass/components/expandable-container";
++
++let now = 0;
++let live: Played[] = [];
++let frames = new Map<number, FrameRequestCallback>();
++let id = 0;
++class Played {
++    startTime: number | null = null;
++    at = now;
++    playState = "running";
++    settle!: () => void;
++    drop!: (e: unknown) => void;
++    finished = new Promise<void>((yes, no) => ((this.settle = yes), (this.drop = no)));
++    effect: unknown;
++    constructor(
++        readonly el: Element,
++        readonly keys: Keyframe[],
++        readonly time: number,
++    ) {
++        this.effect = { getComputedTiming: () => ({ endTime: time, progress: 1 }) };
++        this.finished.catch(() => {});
++        live.push(this);
++    }
++    get currentTime() {
++        return Math.min(this.time, now - this.at);
++    }
++    cancel() {
++        if (this.playState === "running") this.drop(new Error("cancelled"));
++        this.playState = "idle";
++    }
++}
++const run = async (ms: number) => {
++    for (const end = now + ms; now < end; ) {
++        now += 1000 / 60;
++        for (const a of live)
++            if (a.playState === "running" && now - a.at >= a.time) {
++                a.playState = "finished";
++                a.settle();
++            }
++        const due = [...frames.values()];
++        frames = new Map();
++        for (const f of due) f(now);
++        for (let i = 0; i < 6; i++) await nextTick();
++        await new Promise((r) => setTimeout(r, 0));
++    }
++};
++const boxes = new Map<string, DOMRect>();
++beforeEach(() => {
++    now = 0;
++    live = [];
++    frames = new Map();
++    boxes.clear();
++    boxes.set(".row", new DOMRect(100, 300, 800, 44));
++    boxes.set(".card", new DOMRect(100, 100, 300, 200));
++    boxes.set('[data-slot="dialog-content"]', new DOMRect(256, 134, 512, 500));
++    boxes.set('[data-slot="sheet-content"]', new DOMRect(640, 0, 384, 768));
++    boxes.set(".expandable-container__plate", new DOMRect(-1, -1, 1026, 770));
++    boxes.set('.expandable-container[data-state="expanded"] > [data-part="panel"]', new DOMRect(0, 0, 1024, 768));
++    const of = (el: Element) => [...boxes].find(([q]) => el.matches(q))?.[1] ?? new DOMRect(100, 100, 300, 200);
++    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
++        return of(this);
++    });
++    for (const [name, key] of [["offsetWidth", "width"], ["offsetHeight", "height"]] as const)
++        vi.spyOn(HTMLElement.prototype, name, "get").mockImplementation(function (this: HTMLElement) {
++            return of(this)[key];
++        });
++    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1024);
++    Object.defineProperty(document, "timeline", { configurable: true, value: { get currentTime() { return now; } } });
++    vi.spyOn(HTMLElement.prototype, "animate").mockImplementation(function (this: HTMLElement, keys, o) {
++        return new Played(this, keys as Keyframe[], typeof o === "number" ? o : (o!.duration as number)) as unknown as Animation;
++    });
++    vi.stubGlobal("requestAnimationFrame", (f: FrameRequestCallback) => (frames.set(++id, f), id));
++    vi.stubGlobal("cancelAnimationFrame", (n: number) => frames.delete(n));
++    vi.stubGlobal("innerHeight", 768);
++});
++afterEach(() => {
++    delete (document as { timeline?: unknown }).timeline;
++    vi.restoreAllMocks();
++    vi.unstubAllGlobals();
++});
++
++let open: Ref<boolean>;
++let row: Ref<HTMLElement | null>;
++let settled: string[];
++const page = (part: "Dialog" | "Sheet" | "card") => {
++    settled = [];
++    const onSettle = (x: string) => settled.push(x);
++    return mount(
++        defineComponent({
++            setup() {
++                open = ref(false);
++                row = shallowRef(null);
++                const find = () => row.value;
++                return () => h("main", [
++                    h("div", { class: "row", ref: (el) => void (part !== "card" && (row.value = el as HTMLElement)) }),
++                    part === "card"
++                        ? h("div", { class: "card", ref: (el) => void (row.value = el as HTMLElement) }, [
++                              h(ExpandableContainer, { open: open.value, origin: find, onSettle }, () => h("p", { class: "content" }, "Chart")),
++                          ])
++                        : h(Dialog, { open: open.value, origin: find }, () => [
++                              h((part === "Sheet" ? SheetContent : DialogContent) as Component, { onSettle }, () => h(DialogTitle, () => "Durham")),
++                          ]),
++                ]);
++            },
++        }),
++        { attachTo: document.body, global: { stubs: { teleport: false } } },
++    );
++};
++const left = () => document.querySelectorAll('[data-lent], [data-growing], .grow-line, [data-slot="dialog-content"], [data-slot="sheet-content"], .expandable-container__plate').length;
++const lent = () => row.value!.hasAttribute("data-lent");
++const set = async (on: boolean) => {
++    open.value = on;
++    for (let i = 0; i < 6; i++) await nextTick();
++};
++
++describe.each(["Dialog", "Sheet", "card"] as const)("a %s and what was pressed", (part) => {
++    it("goes out, keeps it away, and goes back into it", async () => {
++        const w = page(part);
++        await nextTick();
++        await set(true);
++        expect(lent()).toBe(false);
++        await run(600);
++        expect(lent()).toBe(true);
++        expect(settled).toEqual(["open"]);
++        expect(document.querySelectorAll("[data-growing], .grow-line")).toHaveLength(0);
++        await set(false);
++        await run(600);
++        expect(settled).toEqual(["open", "closed"]);
++        expect(left()).toBe(0);
++        expect(lent()).toBe(false);
++        expect(row.value!.style.opacity).toBe("");
++        w.unmount();
++    });
++    it.each([30, 100, 180])("turned round %s ms out, and round again, ends where it was sent", async (ms) => {
++        const w = page(part);
++        await nextTick();
++        await set(true);
++        await run(ms);
++        await set(false);
++        await run(40);
++        await set(true);
++        await run(700);
++        expect(settled.at(-1)).toBe("open");
++        expect(lent()).toBe(true);
++        await set(false);
++        await run(ms);
++        await set(true);
++        await run(20);
++        await set(false);
++        await run(700);
++        expect(settled.at(-1)).toBe("closed");
++        expect(left()).toBe(0);
++        expect(lent()).toBe(false);
++        w.unmount();
++    });
++    it("leaves all the same when what was pressed is gone", async () => {
++        const w = page(part);
++        await nextTick();
++        await set(true);
++        await run(600);
++        row.value = null;
++        await set(false);
++        await run(700);
++        expect(settled).toEqual(["open", "closed"]);
++        expect(left()).toBe(0);
++        w.unmount();
++    });
++    it("puts back what was pressed when it is unmounted open", async () => {
++        const w = page(part);
++        await nextTick();
++        const el = row.value!;
++        await set(true);
++        await run(600);
++        w.unmount();
++        expect(el.hasAttribute("data-lent")).toBe(false);
++    });
++});
++
++it("moves a card's content once it is covered, and home before it is seen again", async () => {
++    const w = page("card");
++    await nextTick();
++    const inCard = () => !!document.querySelector(".card .content");
++    await set(true);
++    expect(inCard()).toBe(true);
++    await run(34);
++    expect(inCard()).toBe(true);
++    await run(60);
++    expect(inCard()).toBe(false);
++    expect(document.querySelector(".card .expandable-container__place")).not.toBeNull();
++    await run(600);
++    await set(false);
++    await run(60);
++    expect(inCard()).toBe(false);
++    await run(600);
++    expect(inCard()).toBe(true);
++    w.unmount();
++});
++
++it("travels to a late size and back to a shorter one, and holds nothing after", async () => {
++    const plate = '[data-slot="dialog-content"]';
++    const grown: Element[] = [];
++    const w = page("Dialog");
++    await nextTick();
++    await set(true);
++    await run(600);
++    const tell = () => {
++        const el = document.querySelector(plate)!;
++        for (const o of (ResizeObserver as unknown as { instances: Set<{ callback: ResizeObserverCallback; targets: Set<Element> }> }).instances)
++            if (o.targets.has(el)) o.callback([{ target: el, contentRect: el.getBoundingClientRect(), borderBoxSize: [{ inlineSize: 512, blockSize: el.getBoundingClientRect().height }] } as unknown as ResizeObserverEntry], o as unknown as ResizeObserver);
++        grown.push(el);
++    };
++    tell();
++    boxes.set(plate, new DOMRect(256, 34, 512, 700));
++    tell();
++    expect(document.querySelectorAll("[data-growing]")).toHaveLength(1);
++    // The head stands where it stood: the plate is carried by what it moved up.
++    const carried = live.filter((a) => a.playState === "running").flatMap((a) => (a.keys[0] as { translate?: string }).translate ?? []);
++    expect(carried).toEqual([expect.stringContaining("100.000px")]);
++    await run(600);
++    expect(document.querySelectorAll("[data-growing]")).toHaveLength(0);
++    boxes.set(plate, new DOMRect(256, 134, 512, 500));
++    tell();
++    expect(document.querySelector<HTMLElement>(plate)!.style.minBlockSize).toBe("700px");
++    await run(600);
++    expect(document.querySelector<HTMLElement>(plate)!.style.minBlockSize).toBe("");
++    await set(false);
++    await run(600);
++    expect(left()).toBe(0);
++    w.unmount();
++});
++
++it("stands a card's scrim and plate under its content", async () => {
++    const w = page("card");
++    await nextTick();
++    await set(true);
++    await run(600);
++    const z = (q: string) => document.querySelector<HTMLElement>(q)!.style.zIndex;
++    expect([z(".expandable-container__scrim"), z(".expandable-container__plate")]).toEqual(["calc(var(--z-overlay) + 0)", "calc(var(--z-overlay) + 0)"]);
++    expect(z(".expandable-container")).toBe("");
++    w.unmount();
++});
++
++it("cuts a Sheet inside its own box, round at every corner until it meets the window's edge", async () => {
++    boxes.set(".row", new DOMRect(600, 700, 80, 40));
++    // What `border-radius` says of a sheet on the right: round on its inner side alone.
++    const real = window.getComputedStyle.bind(window);
++    vi.spyOn(window, "getComputedStyle").mockImplementation((el, x) => {
++        const style = real(el, x);
++        if (!el.matches('[data-slot="sheet-content"]')) return style;
++        return new Proxy(style, { get: (t, k) => (k === "getPropertyValue" ? (n: string) => (/^border-.*-radius$/.test(n) ? (n.includes("left") ? "28px" : "0px") : t.getPropertyValue(n)) : Reflect.get(t, k, t)) });
++    });
++    const w = page("Sheet");
++    await nextTick();
++    await set(true);
++    const cuts = live.find((a) => a.el.matches('[data-slot="sheet-content"]') && "clipPath" in a.keys[0]!)!.keys;
++    const moves = live.find((a) => a.el.matches('[data-slot="sheet-content"]') && "translate" in a.keys[0]!)!.keys;
++    for (const [i, key] of cuts.entries()) {
++        const [sides, round] = /inset\((.*) round (.*)\)/.exec(String(key.clipPath))!.slice(1).map((x) => x.split(" ").map(Number.parseFloat));
++        expect(Math.min(...sides!)).toBeGreaterThanOrEqual(0);
++        const left = -Number(/([-\d.]+)px\)/.exec(String(moves[i]!.translate))![1]);
++        // As far from the window's edge as its corner is round, and round again before that.
++        expect(round![1]! + 0.1).toBeGreaterThanOrEqual(Math.min(28, left));
++    }
++    expect(String(cuts.at(-1)!.clipPath)).toContain("round 28.00px 0.00px 0.00px 28.00px");
++    w.unmount();
++});
++
++it.each([["Dialog", DialogContent], ["Sheet", SheetContent]] as const)("opens a %s from a second row pressed while the first goes back", async (_name, Content) => {
++    boxes.delete(".row");
++    boxes.set(".r0", new DOMRect(100, 300, 800, 44));
++    boxes.set(".r1", new DOMRect(100, 600, 800, 44));
++    const [on, at, rows] = [ref(false), shallowRef<HTMLElement | null>(null), [] as HTMLElement[]];
++    const w = mount(
++        defineComponent({
++            setup: () => () =>
++                h("main", [
++                    ...[0, 1].map((i) => h("div", { class: `r${i}`, ref: (el) => void (rows[i] = el as HTMLElement) })),
++                    h(Dialog, { open: on.value, origin: at.value }, () => [h(Content as Component, () => h(DialogTitle, () => "Durham"))]),
++                ]),
++        }),
++        { attachTo: document.body, global: { stubs: { teleport: false } } },
++    );
++    const press = async (i: number | null) => {
++        if (i !== null) at.value = rows[i]!;
++        on.value = i !== null;
++        for (let k = 0; k < 6; k++) await nextTick();
++    };
++    const away = () => rows.map((r) => r.hasAttribute("data-lent"));
++    await nextTick();
++    await press(0);
++    await run(600);
++    expect(away()).toEqual([true, false]);
++    await press(null);
++    await run(80);
++    await press(1);
++    await run(600);
++    expect(away()).toEqual([false, true]);
++    await press(null);
++    await run(600);
++    expect(away()).toEqual([false, false]);
++    expect(rows.map((r) => r.style.opacity)).toEqual(["", ""]);
++    expect(left()).toBe(0);
++    w.unmount();
++});
+diff --git a/README.md b/README.md
+index 6b0c92774..0da2dedda 100644
+--- a/README.md
++++ b/README.md
+@@ -310,6 +310,24 @@ so it keeps the attribute's floor. `.control-bit` is the binary-control register
+ paint sits on the smaller `.control-bit__face` child — so the rect the pointer
+ hits is the rect `getBoundingClientRect` reads, and the paint stays small.
+ 
++## Growing from what was pressed
++
++What a press opens can start as the box that was pressed and go back into it. Nothing is scaled, a
++press in flight turns it round from where it is, and Reduce Motion fades it in place. It's off
++until you ask:
++
++| Part | Write | It grows from |
++|---|---|---|
++| `Popover`, `DropdownMenu`, `Select` | `grow` | its trigger; a Select lays the chosen option where the value stood |
++| `Dialog`, and a `SheetContent` in it | `grow` | its `DialogTrigger` |
++| | `:origin="row"` | a row, a card or a mark of yours; a rect; or a function that returns either |
++| `ExpandableContainer` | `:origin="card"` | the card, whose content moves into the enlarged plate |
++
++An `origin` is read at the open and again at the close. One that is gone or out of view leaves a
++Dialog to fade where it stands and a Sheet to slide to its edge. A Select's phone sheet and a Sheet
++with `detents` keep their own opening. See the [Dialog](./src/components/dialog/README.md) and
++[ExpandableContainer](./src/components/expandable-container/README.md) pages.
++
+ ## Closing a surface
+ 
+ Close a dialog, sheet, popover, menu, select, tooltip or toast through its `open`
