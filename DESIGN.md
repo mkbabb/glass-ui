@@ -548,7 +548,7 @@ Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dar
 
 `@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), clamps it upward by the measured backdrop luminance into `--glass-veil-rest` → `--glass-veil-rung`, mixes that into `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
 
-It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. The surface places it, because only the surface knows which box it is lining.
+It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. A surface that composes `glass-plate` places it, because only the surface knows which box it is lining.
 
 That omission is the stacking contract. A plate sharing a box with an `absolute inset-0` decorative layer — a canvas, an aurora, an atmosphere — takes its own positioning **plus** a `--z-content` rung, or the positioned sibling paints over it: a positioned `z-auto` element paints at CSS 2.1 Appendix E step 8, static in-flow content at step 7. The rungs are `--z-behind` / `--z-background` / `--z-content` in `tokens/scheme-motion.css`; see [Z-Index Stack](#z-index-stack).
 
