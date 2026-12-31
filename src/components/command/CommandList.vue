@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useAttrs } from "vue";
+import { computed, inject, onMounted, ref, useAttrs } from "vue";
 import { unrefElement } from "@vueuse/core";
 import {
     ComboboxContent as RekaComboboxContent,
@@ -9,7 +9,9 @@ import {
 import { cn } from "../_shared/class-names";
 import { provideRowList } from "../_shared/menu/rowList";
 import { useDockParticipation, useOverlayLayer } from "../_shared/overlay";
+import type { FocusOutsideEvent, PointerDownOutsideEvent } from "../_shared/interaction";
 import type { ComboboxListEmits } from "../_shared/selection";
+import { COMMAND_STANDS } from "./register";
 import type { CommandListProps } from "./types";
 
 /* ESCAPE IS THE LAYER'S. This component used to hold a provide/inject channel back to
@@ -69,6 +71,14 @@ const listName = computed(() => {
     const input = comboboxRoot?.inputElement.value;
     return input?.getAttribute("aria-label") || input?.labels?.[0]?.textContent?.trim() || input?.placeholder || undefined;
 });
+/* A PALETTE THAT STANDS IN THE PAGE KEEPS ITS LIST. reka takes a press beside the list, and
+ * the focus a Sheet moves as it opens, for a dismissal; the list then left the page and only
+ * typing brought it back. The site's listeners hear both first. */
+const stands = inject(COMMAND_STANDS, () => false);
+function onInteractOutside(event: PointerDownOutsideEvent | FocusOutsideEvent): void {
+    emit("interactOutside", event);
+    if (stands()) event.preventDefault();
+}
 const layer = useOverlayLayer({
     role: "menu",
     raised: () => false,
@@ -77,7 +87,7 @@ const layer = useOverlayLayer({
     emit: (event) => emit("escapeKeyDown", event),
     outside: (event) => {
         emit("pointerDownOutside", event);
-        emit("interactOutside", event);
+        onInteractOutside(event);
     },
     close: () => comboboxRoot?.onOpenChange(false),
 });
@@ -120,7 +130,7 @@ function revealChecked(list: HTMLElement): void {
         @escape-key-down="layer.onEscapeKeyDown"
         @pointer-down-outside="emit('pointerDownOutside', $event)"
         @focus-outside="emit('focusOutside', $event)"
-        @interact-outside="emit('interactOutside', $event)"
+        @interact-outside="onInteractOutside"
     >
         <slot />
     </RekaComboboxContent>

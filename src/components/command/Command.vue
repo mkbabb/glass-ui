@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, provide, useAttrs } from "vue";
 import { ComboboxRoot as RekaComboboxRoot } from "reka-ui";
 import { useDirection } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
@@ -7,6 +7,7 @@ import type { ComboboxValue } from "../_shared/selection";
 import { isSelectionValue } from "../_shared/selection";
 import type { CommandEmits, CommandProps } from "./types";
 import { CommandRankScope } from "./rank";
+import { COMMAND_STANDS } from "./register";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /* TWO REPAIRS, ONE SHAPE.
@@ -41,6 +42,7 @@ const props = withDefaults(defineProps<CommandProps>(), {
     surface: "glass",
 });
 const emit = defineEmits<CommandEmits>();
+provide(COMMAND_STANDS, () => props.open === undefined && props.defaultOpen);
 const direction = useDirection();
 const attrs = useAttrs();
 

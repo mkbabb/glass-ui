@@ -10,3 +10,8 @@ export type CommandInputRegister = "field" | "palette";
 export const COMMAND_INPUT_REGISTER: InjectionKey<CommandInputRegister> = Symbol(
     "glass-ui.command-input-register",
 );
+
+/** Whether the Command is a palette that stands in the page: it starts open and no site
+ *  holds its `open`. Its list is no layer over the page, so a press or a focus beside it has
+ *  nothing to close. */
+export const COMMAND_STANDS: InjectionKey<() => boolean> = Symbol("glass-ui.command-stands");
