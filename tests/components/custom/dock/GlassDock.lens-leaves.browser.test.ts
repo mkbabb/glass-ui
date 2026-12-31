@@ -75,8 +75,8 @@ async function held(page: Page, leaving: Leaving): Promise<void> {
 
 describe("the lens lands on a place that stays", () => {
     // The seat's mark came back by the seat's own transition: gone in one frame, then a fade in.
-    it("and that seat has its whole mark in the first frame after", async () => {
-        const context = await browser.newContext({ viewport: { width: 900, height: 400 } });
+    it.each(["no-preference", "reduce"] as const)("and that seat has its whole mark in the first frame after, motion %s", async (reducedMotion) => {
+        const context = await browser.newContext({ reducedMotion, viewport: { width: 900, height: 400 } });
         try {
             const page = await context.newPage();
             await held(page, "none");

@@ -610,12 +610,13 @@
             transition: none;
         }
     }
-    /* Where it goes, the current seat has its mark in that same frame. */
+    /* Where it goes, the current seat has its mark in that same frame, over the short fades the
+       reduced-motion layer gives a seat too. */
     .glass-dock .dock-run[data-lensed="goes"] [aria-current]:not([aria-current="false"]) {
         &,
         &::before,
         svg {
-            transition: none;
+            transition: none !important;
         }
     }
     /* Nor is the icon of the place it left filled or heavier, while it is in the hand. */
