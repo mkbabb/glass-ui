@@ -90,7 +90,7 @@ SeatHost.inheritAttrs = false;
    there. The close runs after reka's own pointerup, which asks to open. The select arm's
    chevron reads the same root for the list's state. */
 const select = props.for === "select" ? injectSelectRootContext(null) : null;
-/* A dropdown seat in a run draws its chevron in its end padding (triggers.css). */
+/* A dropdown seat in a run draws its chevron after its word, as a select's does (seat.css). */
 const menu = props.for === "dropdown" ? injectDropdownMenuRootContext(null) : null;
 let closeOnUp = false;
 function onSelectPointerdown(event: PointerEvent): void {
