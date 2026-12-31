@@ -59,7 +59,7 @@
            components — so this declaration is a fallback, not a ceiling. */
         font-size: var(--type-small);
         line-height: 1;
-        color: var(--muted-foreground);
+        color: color-mix(in srgb, var(--muted-foreground) var(--_dock-word-rest, 100%), transparent);
         text-decoration: none;
         cursor: pointer;
         white-space: nowrap;
@@ -86,7 +86,7 @@
         @media (hover: hover) {
             &:hover:not(:disabled):not([aria-disabled="true"]) {
                 background: var(--dock-control-hover-bg);
-                color: var(--foreground);
+                color: var(--dock-fg-on-aurora, var(--foreground));
             }
         }
 
@@ -122,7 +122,7 @@
 
         &:is(.is-active, .active, [aria-current="page"], [aria-pressed="true"]) {
             background: var(--dock-control-active-bg);
-            color: var(--foreground);
+            color: var(--dock-fg-on-aurora, var(--foreground));
         }
     }
 

@@ -90,7 +90,7 @@
 
     .glass-dock.vertical
         .dock-icon-button:is(.is-active, [aria-current="page"], [aria-pressed="true"]) {
-        --dock-active-color: var(--foreground);
-        color: var(--foreground);
+        --dock-active-color: var(--dock-fg-on-aurora, var(--foreground));
+        color: var(--dock-fg-on-aurora, var(--foreground));
     }
 }
