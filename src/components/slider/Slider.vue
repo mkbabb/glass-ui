@@ -1548,8 +1548,8 @@ function takeOffset(target: Element, event: PointerEvent, arrived = false): void
     );
     for (const { a } of travels) {
         // Short of the end, so the travel is not finished by the read.
-        const end = a.effect?.getComputedTiming().endTime;
-        if (typeof end === "number") a.currentTime = end - 0.01;
+        const end = Number(a.effect?.getComputedTiming().endTime);
+        if (Number.isFinite(end)) a.currentTime = end - 0.01;
     }
     readingOffset = true;
     target.dispatchEvent(
