@@ -10,7 +10,7 @@ import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
 const svg = (side: number) => h("svg", { class: "size-own", style: `inline-size: ${side}px; block-size: ${side}px`, viewBox: "0 0 24 24" });
 const HELD: Record<string, { class?: string; style?: string; holds: () => VNodeChild }> = {
     word: { holds: () => "Raleigh" },
-    avatar: { holds: () => [h(Avatar, { alt: "Wake County" }), "Raleigh"] },
+    avatar: { holds: () => [h(Avatar, { decorative: true }), "Raleigh"] },
     picture: { holds: () => [h("img", { alt: "", style: "inline-size: 32px; block-size: 32px; max-inline-size: none" }), "Raleigh"] },
     icon: { holds: () => [svg(28), "Raleigh"] },
     wrapped: { style: "inline-size: 120px", holds: () => [svg(16), "Every county in the state"] },
