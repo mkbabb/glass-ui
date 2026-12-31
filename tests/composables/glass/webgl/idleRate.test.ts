@@ -125,6 +125,14 @@ it("draws at 60 a second where the field asks for it, and at every refresh where
     full.life.dispose();
 });
 
+it("rests once the display is fast again, where the frames before the rest were slow", () => {
+    const f = field(60);
+    run(REST, 50);
+    run(0.1);
+    expect(Math.abs(f.draws(4) - 240)).toBeLessThanOrEqual(2);
+    f.life.dispose();
+});
+
 it("draws at every refresh of a 60 Hz display where it rests at 60, however late the timers", () => {
     vi.stubGlobal("setTimeout", (run: () => void, ms = 0) => (timers.set(++id, { at: clock + ms + 8, run }), id));
     const f = field(60);

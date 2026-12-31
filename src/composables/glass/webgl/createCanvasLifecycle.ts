@@ -327,7 +327,10 @@ export function createCanvasLifecycle(
         const idleMs = 1000 / (typeof idleHz === "function" ? idleHz() : idleHz);
         // A display no faster than the resting rate has no refresh to skip, and a late timer
         // would cost it one. The tenth allows for the jitter in the pace.
+        // The pace is read again here, so a field that went to rest over slow frames finds the
+        // display's own once they pass, and rests then.
         if (idleMs <= refreshMs * 1.1) {
+            refreshMs = loopFrameMs();
             raf = requestAnimationFrame(tick);
             return;
         }
