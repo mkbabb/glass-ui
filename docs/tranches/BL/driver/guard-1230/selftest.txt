@@ -1,0 +1,44 @@
+ok     0.3s  records: the marker has every key, and the start time is the one ps prints  [Wed Dec 30 21:16:20 2026]
+ok     0.8s  limits: over the memory cap, killed with 137 and the largest process named  [rc 137, 0.8 s]
+ok     2.4s  staged: a stranger that got the pid of one of the run's processes is left alone
+ok     2.5s  leftovers: a child in its own session is stopped
+ok     2.8s  leftovers: one that left before the first look is stopped, by its tag
+ok     3.1s  leftovers: one with no tag and no parent is stopped, by its group
+ok     4.3s  limits: past the timeout, 124  [rc 124, 3.4 s]
+ok     4.3s  records: the zone row has its ten fields
+ok     4.8s  limits: 200 min and 64 GB are clamped to 90 and 24
+ok     4.9s  limits: GUARD_ALLOW_LONG=1 still lifts both
+ok     5.3s  limits: at 20M in the kernel zone heavy, light and browser runs are refused (75); below it they run  [[75, 75, 75, 0]]
+ok     5.7s  limits: disk low refuses heavy and browser runs, not light  [[75, 75, 0]]
+ok     5.7s  limits: every number and variable is in both files
+ok     5.7s  limits: the same flags
+ok     6.6s  order: first come first served; a killed waiter (b), a stopped one (d) and four stale tickets do not hold the line  [busy a c e f d]
+ok     6.9s  holder: webkit's holder arrived last and took the first free slot; an invented lock name kept its place  [busy1 busy2 HOLDER w1 w2 w3 invented]
+ok     6.9s  callers: runs asking for 1, 0 or 50 slots neither hold the line nor get more than five  [r0 r1 r2 r3 r4 r5 r6, at most 5]
+ok     6.9s  callers: a run is told that its slot count is not used
+ok     6.9s  order: every ticket is gone but the running guard's  [['0000000000003.000000-76375']]
+ok     6.9s  order: a run that waited says how long and for what
+ok     8.3s  leftovers: one that ignores the first signal gets the second, 3 s later  [5.2 s]
+ok     8.4s  holder: never more than 2 in 2 browser slots  [2]
+ok     8.7s  staged: with the clock set back an hour, processor and memory are still read  [0 reason=- leftovers_killed=0 peakGB=0.31 peakCPU=4% cpu60=0% footGB=0.30]
+ok    10.1s  records: the end line has its old fields; 500 MB and one busy core read as such  [0 reason=- leftovers_killed=0 peakGB=0.50 peakCPU=96% cpu60=0% footGB=0.49; the command's own count: 3.8 s in 5.8 s]
+ok    10.7s  leftovers: when the caller dies the run ends
+ok    11.5s  leftovers: SIGTERM to the guard stops the run, exit 143  [143]
+ok    12.3s  leftovers: SIGINT to the guard stops the run, exit 130  [130]
+ok    13.1s  records: a light run that grows a browser is still written down
+ok    13.2s  leftovers: SIGHUP to the guard stops the run, exit 129  [129]
+ok    13.8s  leftovers: the command's own exit code comes back  [[0, 1, 7]]
+ok    13.8s  leftovers: no run marker is left
+ok    15.1s  holder: perf's holder arrived last and took the first free slot; an invented lock name kept its place  [busy1 busy2 HOLDER w1 w2 w3 invented]
+ok    15.2s  records: a guard killed outright: the reaper lists its run  [2026-12-30 21:16:35 DRY kill 77617 (run 72f3b6643a: guarded dead, age 00:02) /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Pytho]
+ok    15.2s  records: the reaper takes a waiting guard for a guard, and a browser for a browser
+ok    15.4s  headroom: at load 100 both wait; at 40 light goes; heavy goes only at 36 or less with 20% of memory free
+ok    15.4s  headroom: the wait and its reason are in the log
+ok    16.6s  holder: never more than 2 in 2 heavy slots  [2]
+ok    33.3s  mixed: 5 old and 5 new guards, and 2 old and 1 new holder of the webkit lock, all ran  [new0 old0 oldwk old1 newwk oldwk2 new1 new2 old2 old3 new3 new4 old4]
+ok    33.3s  mixed: never more than 2 in 2 slots, never two under the webkit lock  [(2, 1)]
+ok    33.3s  mixed: no ticket is left
+ok    46.3s  cost: `true`: processes started beside the command 8 -> 0, a second 0.99 -> 0.00; processor 1.18 -> 0.17 s; wall 8.1 -> 0.4 s
+ok    46.3s  cost: `sleep 15`: processes started beside the command 36 -> 0, a second 1.59 -> 0.00; processor 4.20 -> 0.54 s; wall 22.6 -> 15.1 s
+ok    60.6s  renice: over --cpu-cores for 60 s, the tree goes to nice 10 once and is not killed  [nice 10]
+43 of 43 passed in 61 s, 30 December 21:17:21

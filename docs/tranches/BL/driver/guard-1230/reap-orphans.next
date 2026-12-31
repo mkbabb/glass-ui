@@ -1,0 +1,968 @@
+#!/usr/bin/env python3
+"""reap-orphans — kill test/automation processes whose owner is gone.
+
+Run by launchd every 5 minutes (~/Library/LaunchAgents/dev.babb.reap-orphans.plist);
+safe to run by hand: `reap-orphans --dry-run` lists what it would kill.
+
+An orphan is a process re-parented to launchd (ppid 1) that is one of:
+  * an automation browser: Chrome/Chromium launched with Playwright's flag set
+    (--disable-field-trial-config / --remote-debugging-pipe), chrome-headless-shell,
+    Playwright's Firefox/WebKit builds (anything under ms-playwright) -- older than 15 min;
+  * a Python multiprocessing worker (spawn_main / resource_tracker) whose server
+    died -- older than 15 min (fourier's ProcessPoolExecutor workers hold GBs of
+    ONNX models);
+  * a node probe script (`node path/x.mjs`, not vite) older than 3 h that listens
+    on no keep-port (a probe whose session died mid-run);
+  * a vite / vite-preview / serve-built node server older than 6 h listening on a
+    port NOT in ~/.claude/guard/keep-ports (the standing dev services).
+The owner's own Chrome, editors, and the keep-port services are never touched.
+
+2026-10-16 (machine-guard cure MG-2/MG-3):
+  * run markers: guarded writes ~/.claude/guard/runs/<id>.json; when its
+    guarded_pid is dead (or the run is > 5 min past its deadline) every process
+    tagged GUARDED_RUN=<id> in its environment is killed and the marker removed;
+  * an automation browser (identified by ITS OWN command line: ms-playwright/,
+    playwright_chromiumdev_profile, --remote-debugging-pipe, chrome-devtools-mcp,
+    a user-data-dir under ~/.cache/chrome-devtools-mcp or ms-playwright-mcp --
+    never by the /Applications/Google Chrome.app path) older than 15 min is an
+    orphan when it has NO LIVE OWNER: its ancestor chain holds no guarded, claude
+    or login shell, or it carries a GUARDED_RUN tag of a run that is not live.
+    Its subtree and its nearest node/sh launcher are reaped (when that launcher
+    is still alive, only past 90 min; before that it is logged as 'suspect');
+  * ms-playwright chrome_crashpad_handler with no living Chrome-for-Testing
+    browser, and Playwright WebKit *.Development XPC services at ppid 1 older
+    than 10 min with no Playwright.app alive, are reaped.
+
+2026-11-01 (data.kalloc.1024 leak, ZONE-LEAK-2026-11-01.md):
+  * `reap-orphans --zone-only` is the central zone sampler, run every 60 s by
+    ~/Library/LaunchAgents/dev.babb.zone-sample.plist. One zprint (~5 s wall) per
+    minute for the whole machine; guarded reads the cache and never runs zprint.
+    The full reap (every 5 min) no longer samples, unless the cache is > 150 s old
+    (the sampler agent is not loaded), and then it runs the same tick.
+  * Each tick: writes zone-kalloc1024 (value + epoch) and a zone.log line; completes
+    guarded's attribution rows (log/zone-runs.pending -> log/zone-runs.tsv) with the
+    first sample after each run's exit; reaps whole-volume walkers; and on a burst
+    (> 150,000 over the previous sample) logs every guarded run and claude-descended
+    walker live across the interval, notifies, and, only at >= 13M, stops every
+    non-light guarded run (SIGTERM to its guarded, which cleans up its tree).
+  * Walk reaper: a bfs/find/fd/du/gfind descended from a claude process whose root
+    argument (parsed argv, so `bfs -S dfs -regextype findutils-default /` matches)
+    is /, /System/Volumes/Data, /Users, $HOME or ~ is killed, logged and notified.
+
+2026-11-01b (remedy seat, ZONE-LEAK-ROOT-2026-11-01.md):
+  * Onset detector: the tick keeps a ring of samples. When the slope over the last
+    >= 10 min exceeds 20 elements/s, the leak is ARMED: ZONE-ARMED is written (mounts,
+    filesystem kexts, top CPU, every process started in the 25 min before onset,
+    claude processes) and copied to log/zone-armed-<stamp>.txt, and the owner is
+    notified (again hourly, with the projected time to 13M). Below 5/s over >= 10 min,
+    or at a reboot, it clears. Calibrated on zone.log 10-15..11-01: it flags all five
+    armed regimes 5-10 min after onset and never fired on the flat post-reboot series.
+  * Every zone.log line ends with ` | slope=.. net=.. kext=..` (the 10-min slope,
+    network mounts, loaded network-filesystem kexts) so an onset is attributable.
+  * A burst now stops heavy and browser guarded runs from 8M (was 13M).
+  * Walk reaper: also rg, tree, ls -R; also /Volumes and every network mount point;
+    a walker with no root argument walks its cwd (resolved via lsof).
+"""
+import os, re, subprocess, sys, time, signal, json, glob, fcntl
+
+# GUARD_HOME points the guard at a scratch directory (self-tests only).
+HOME = os.environ.get("GUARD_HOME") or os.path.expanduser("~/.claude/guard")
+LOG = os.path.join(HOME, "log", "reaper.log")
+DRY = "--dry-run" in sys.argv
+ZONE_ONLY = "--zone-only" in sys.argv
+
+
+def etime_s(s):
+    d = 0
+    if "-" in s:
+        dd, s = s.split("-", 1)
+        d = int(dd)
+    parts = [int(x) for x in s.split(":")]
+    while len(parts) < 3:
+        parts.insert(0, 0)
+    h, m, sec = parts
+    return d * 86400 + h * 3600 + m * 60 + sec
+
+
+def keep_ports():
+    try:
+        return {int(x) for x in open(os.path.join(HOME, "keep-ports")).read().split() if x.isdigit()}
+    except FileNotFoundError:
+        return {9000, 3000, 5173, 3100, 8000, 27017, 27018, 5174, 4319}
+
+
+def listening_ports(pid):
+    out = subprocess.run(["lsof", "-nP", "-a", "-p", str(pid), "-iTCP", "-sTCP:LISTEN", "-Fn"],
+                         capture_output=True, text=True).stdout
+    return {int(m) for m in re.findall(r":(\d+)$", out, re.M)}
+
+
+def has_guard_env(pid):
+    out = subprocess.run(["ps", "eww", "-o", "command=", "-p", str(pid)], capture_output=True, text=True).stdout
+    return "GUARDED_RUN=" in out
+
+
+BROWSER = re.compile(r"(--disable-field-trial-config|--remote-debugging-pipe|chrome-headless-shell|ms-playwright/|Nightly\.app/Contents/MacOS/firefox|-juggler)")
+# Automation browser, by its own command line (never by app path alone).
+AUTO = re.compile(r"(ms-playwright/|playwright_chromiumdev_profile|--remote-debugging-pipe|chrome-devtools-mcp"
+                  r"|chrome-headless-shell|-juggler|user-data-dir=\S*(\.cache/chrome-devtools-mcp|ms-playwright-mcp))")
+OWNER_CHROME = "/Applications/Google Chrome.app/"
+CRASHPAD = re.compile(r"ms-playwright/.*(chrome_crashpad_handler|--type=crashpad-handler)")
+CFT_BROWSER = re.compile(r"ms-playwright/\S*/Google Chrome for Testing\.app/Contents/MacOS/Google Chrome for Testing(\s|$)")
+WK_XPC = re.compile(r"ms-playwright/webkit-\d+/.*\.Development(\s|$)")
+PW_APP = re.compile(r"ms-playwright/webkit-\d+/Playwright\.app/")
+RUNS_DIR = os.path.join(HOME, "runs")
+PYWORKER = re.compile(r"(multiprocessing\.spawn|spawn_main|multiprocessing\.resource_tracker)")
+PROBE = re.compile(r"^(\S*/)?node (?!.*\bvite\b)(\S+/)?[\w.-]+\.m?js\b")
+SERVER = re.compile(r"node .*(vite(\.js)?( preview)?\b|serve-built|http-server|serve )")
+
+
+ZONE_STATE = os.path.join(HOME, "zone-kalloc1024")   # read by guarded's admission gate
+ZONE_LOG = os.path.join(HOME, "log", "zone.log")
+ZONE_WARN = 8_000_000     # elements; the kernel panicked at ~20.8M (2026-10-10, 2026-10-15)
+ZONE_STOP = 20_000_000     # the guard's own line. 20M since 2026-12-17 by the owner ("The refusal line is 20M, mark."); 18M from 2026-12-16 by the owner ("We have a limit at 18M, not 13"); 13M before
+ZONE_BRAKE = ZONE_STOP    # a burst stops heavy/browser guarded runs from here. 13M since 2026-11-17 11:30 (owner: "You can push through before the reboot"); was ZONE_WARN (8M) from 2026-11-01b
+ZONE_ARMED = os.path.join(HOME, "ZONE-ARMED")   # present while the leak is armed; read by guarded
+ARM_RATE = 20.0           # elements/s over >= ARM_WIN: armed (flat baseline 0.15/s; slow regimes 4-10/s)
+CLEAR_RATE = 5.0
+ARM_WIN = 600             # seconds
+RING_SPAN = 2400          # seconds of samples kept in the tick state
+RING_GAP = 400            # seconds; a longer gap (sleep, sampler off) restarts the ring
+NETFS = {"smbfs", "nfs", "afpfs", "webdav", "ftp", "cifs"}
+ZONE_BURST = 150_000      # elements over one sample: the 10-30/10-31 bursts were +3.1M and +7.9M
+ZONE_SELF = 150           # seconds; the full reap samples itself only when the cache is older
+ZONE_GAP = 300            # seconds; a delta over a longer interval is never treated as a burst
+ZONE_TICK_STATE = os.path.join(HOME, "zone-tick.json")   # previous tick's runs/walkers, last warning
+ZONE_LOCK = os.path.join(HOME, "zone-tick.lock")
+ZONE_RUNS = os.path.join(HOME, "log", "zone-runs.tsv")
+ZONE_PENDING = os.path.join(HOME, "log", "zone-runs.pending")   # guarded appends one line per exit
+ZONE_RUNS_HEAD = ("run_id\tmode\tstart\tend\tzone_start\tzone_start_at\tzone_end\tzone_end_at"
+                  "\tzone_next\tzone_next_at\td_run\td_post\tcwd\tcmd\n")
+
+# Whole-volume walkers. The 10-30 and 10-31 bursts each fell in a 5-min interval
+# holding a whole-root bfs walk; `pkill -f "find / ..."` never matched bfs's argv.
+WALKERS = {"bfs", "find", "gfind", "fd", "du", "rg", "tree", "ls"}
+WALK_ROOTS = {"/", "/System/Volumes/Data", "/Users", "/System/Volumes/Data/Users", "/Volumes",
+              os.path.expanduser("~"), "/System/Volumes/Data" + os.path.expanduser("~"), "~", "$HOME"}
+# Flags whose next argument is a pattern, a file or a value, not a root; and the
+# flags after which the rest of argv is a command to run (per tool).
+WALK_ARG_PRED = {"-name", "-iname", "-path", "-ipath", "-wholename", "-iwholename", "-regex", "-iregex",
+                 "-lname", "-ilname", "-newer", "-anewer", "-cnewer", "-samefile", "-fprint", "-fprint0",
+                 "-fprintf", "-fls", "-regextype", "-S", "-D", "-j", "-type", "-user", "-group", "-perm",
+                 "-maxdepth", "-mindepth", "-mtime", "-atime", "-ctime", "-mmin", "-amin", "-cmin",
+                 "-size", "-links", "-inum", "-uid", "-gid", "-fstype", "-printf", "-f"}
+RG_ARG_PRED = {"-e", "--regexp", "-f", "--file", "-g", "--glob", "--iglob", "-t", "--type", "-T",
+               "--type-not", "--type-add", "--type-clear", "-m", "--max-count", "-A", "--after-context",
+               "-B", "--before-context", "-C", "--context", "-j", "--threads", "-M", "--max-columns",
+               "-d", "--max-depth", "--maxdepth", "-r", "--replace", "--pre", "--pre-glob", "-E",
+               "--encoding", "--sort", "--sortr", "--color", "--colors", "--context-separator",
+               "--field-match-separator", "--field-context-separator", "--path-separator",
+               "--max-filesize", "--engine", "--ignore-file", "--dfa-size-limit", "--regex-size-limit",
+               "--hostname-bin", "--hyperlink-format", "--generate"}
+RG_PATTERN_GIVEN = {"-e", "--regexp", "-f", "--file", "--files", "--type-list"}
+RG_DEPTH = {"-d", "--max-depth", "--maxdepth"}
+TREE_ARG_PRED = {"-L", "-P", "-I", "-o", "-H", "-T", "--charset", "--filelimit", "--sort", "--timefmt"}
+TREE_DEPTH = {"-L"}
+FD_ARG_PRED = {"-E", "--exclude", "-e", "--extension", "-t", "--type", "-d", "--max-depth",
+               "--min-depth", "--exact-depth", "-j", "--threads", "-S", "--size", "-c", "--color"}
+FD_ROOT_FLAGS = {"--search-path", "--base-directory"}   # their value is a root
+# Depth bounds that limit the traversal itself. BSD find's and bfs's `-depth N` is
+# a test, not a bound: both still walk the whole tree (checked on a tiny tree).
+WALK_DEPTH = {"-maxdepth"}
+FD_DEPTH = {"-d", "--max-depth", "--exact-depth"}
+WALK_STOP = {"-exec", "-execdir", "-ok", "-okdir"}
+FD_STOP = {"-x", "--exec", "-X", "--exec-batch"}
+
+
+def notify(msg):
+    if os.environ.get("GUARD_HOME"):
+        print(f"[notify] {msg}")  # self-test: say it, do not post it
+    elif not DRY:
+        subprocess.run(["osascript", "-e", f'display notification "{msg}" with title "Machine guard"'],
+                       capture_output=True)
+
+
+def zone_read_cache():
+    """(value, epoch) of the last sample, or (None, None)."""
+    try:
+        n, ts = open(ZONE_STATE).read().split()
+        return int(n), int(ts)
+    except Exception:
+        return None, None
+
+
+def zone_sample():
+    """data.kalloc.1024 elements in use. GUARD_ZONE_FAKE stands in for zprint in a
+    GUARD_HOME self-test only."""
+    if os.environ.get("GUARD_HOME") and os.environ.get("GUARD_ZONE_FAKE"):
+        return int(os.environ["GUARD_ZONE_FAKE"])
+    try:
+        out = subprocess.run(["zprint", "data.kalloc.1024"], capture_output=True, text=True, timeout=60).stdout
+        return next(int(l.split()[6]) for l in out.splitlines() if l.startswith("data.kalloc.1024"))
+    except Exception:
+        return None
+
+
+def proc_table():
+    """pid -> (ppid, etime_s, etime, command, lstart)."""
+    out = subprocess.run(["ps", "-Awwo", "pid=,ppid=,etime=,lstart=,command="],
+                         capture_output=True, text=True).stdout
+    t = {}
+    for line in out.splitlines():
+        p = line.split(None, 8)
+        if len(p) < 9:
+            continue
+        try:
+            t[int(p[0])] = (int(p[1]), etime_s(p[2]), p[2], p[8], " ".join(p[3:8]))
+        except ValueError:
+            continue
+    return t
+
+
+def is_claude(cmd):
+    first = cmd.split(None, 1)[0] if cmd else ""
+    return os.path.basename(first) == "claude" or "claude-code/cli" in cmd or "/claude-code/bin/" in cmd
+
+
+def claude_descended(pid, table):
+    p = table.get(pid, (1,))[0]
+    for _ in range(64):
+        if p <= 1 or p not in table:
+            return False
+        if is_claude(table[p][3]):
+            return True
+        p = table[p][0]
+    return False
+
+
+_NET_MEMO = []
+
+
+def net_mounts():
+    """[(mount point, fstype)] of network filesystems (mount(8), ~6 ms). Memoised for
+    this process: one reap or tick is one snapshot."""
+    if _NET_MEMO:
+        return _NET_MEMO[0]
+    res = []
+    if os.environ.get("GUARD_HOME") and os.environ.get("GUARD_NET_FAKE") is not None:
+        fake = os.environ["GUARD_NET_FAKE"]
+        res = [tuple(x.split(":", 1)) for x in fake.split(",") if ":" in x]
+    else:
+        try:
+            out = subprocess.run(["mount"], capture_output=True, text=True, timeout=10).stdout
+        except Exception:
+            out = ""
+        for line in out.splitlines():
+            m = re.search(r" on (.+) \((\w+)[,)]", line)
+            if m and m.group(2) in NETFS:
+                res.append((m.group(1), m.group(2)))
+    _NET_MEMO.append(res)
+    return res
+
+
+def fs_kexts():
+    """Short names of loaded network-filesystem kexts (kmutil, ~0.25 s), or '?'."""
+    try:
+        out = subprocess.run(["kmutil", "showloaded", "--list-only"], capture_output=True,
+                             text=True, timeout=20).stdout
+    except Exception:
+        return "?"
+    names = sorted(set(re.findall(r"com\.apple\.filesystems\.(smbfs|afpfs|webdav|nfs|ftp)\b", out)))
+    return ",".join(names) or "-"
+
+
+def is_whole_root(path):
+    """path (absolute, normalised) is a whole-volume root or a network mount point."""
+    return path in WALK_ROOTS or any(path == mp for mp, _t in net_mounts())
+
+
+def walk_root(cmd, cwd=None):
+    """The whole-volume root a bfs/find/fd/du command line walks, or None. Matches on
+    the parsed argv: every argument that is not a flag's value, before -exec. fd's
+    first positional is its pattern, not a path. A relative argument is resolved
+    against cwd: a callable, asked only when such an argument exists."""
+    args = cmd.split()
+    if not args or os.path.basename(args[0]) not in WALKERS:
+        return None
+    tool = os.path.basename(args[0])
+    fd = tool == "fd"
+    if tool == "ls":
+        # ls walks only with -R / --recursive.
+        if not any(a == "--recursive" or (a.startswith("-") and not a.startswith("--") and "R" in a[1:])
+                   for a in args[1:]):
+            return None
+    stop, pred = (FD_STOP, FD_ARG_PRED) if fd else (WALK_STOP, WALK_ARG_PRED)
+    if tool == "rg":
+        stop, pred = set(), RG_ARG_PRED
+    elif tool == "tree":
+        stop, pred = set(), TREE_ARG_PRED
+    elif tool == "ls":
+        stop, pred = set(), set()
+    # Split joined forms: --max-depth=1, --exact-depth=1, -d1, --search-path=/, -L1.
+    norm = [args[0]]
+    for a in args[1:]:
+        if (fd or tool == "rg") and a.startswith("--") and "=" in a:
+            norm += a.split("=", 1)
+        elif (fd or tool == "rg") and re.fullmatch(r"-d\d+", a):
+            norm += ["-d", a[2:]]
+        elif tool == "tree" and re.fullmatch(r"-L\d+", a):
+            norm += ["-L", a[2:]]
+        else:
+            norm.append(a)
+    args = norm
+    # A find/bfs/fd/rg/tree bounded to depth <= 2 lists, it does not walk (du still walks).
+    if tool not in ("du", "ls"):
+        bounds = {"rg": RG_DEPTH, "tree": TREE_DEPTH}.get(tool, FD_DEPTH if fd else WALK_DEPTH)
+        for i, a in enumerate(args[:-1]):
+            if a in stop:
+                break
+            if a in bounds and args[i + 1].isdigit() and int(args[i + 1]) <= 2:
+                return None
+    # find/bfs: `ROOTS -prune` (the first expression token, no -o) reads no directory.
+    if tool in ("find", "gfind", "bfs") and not ({"-o", "-or"} & set(args)):
+        seen_path, skip = False, False
+        for a in args[1:]:
+            if skip:
+                skip = False
+            elif a.startswith("-") and a != "-" and seen_path:
+                if a == "-prune":
+                    return None
+                break
+            elif a in pred:
+                skip = True
+            elif not a.startswith("-"):
+                seen_path = True
+    if callable(cwd):
+        memo, ask = [], cwd
+        cwd = lambda: memo[0] if memo else (memo.append(ask()) or memo[0])
+    skip = False
+    # fd and rg: the first positional is the pattern (rg: unless -e/-f/--files gives it).
+    pattern = fd or (tool == "rg" and not (RG_PATTERN_GIVEN & set(args)))
+    saw_root = False
+    positional_only = False
+    for i, a in enumerate(args[1:], 1):
+        if skip:
+            skip = False
+            continue
+        if a == "--" and tool in ("rg", "fd", "ls", "tree", "du") and not positional_only:
+            positional_only = True
+            continue
+        if positional_only:
+            if pattern:
+                pattern = False
+                continue
+            saw_root = True
+            r = _root_of(a, cwd)
+            if r:
+                return r
+            continue
+        if fd and a in FD_ROOT_FLAGS:
+            if i + 1 < len(args):
+                r = _root_of(args[i + 1], cwd)
+                if r:
+                    return r
+            skip = True
+            continue
+        if a in stop:
+            break
+        if a in pred:
+            skip = True
+            continue
+        if a.startswith("-") and a != "-":
+            continue
+        if pattern:
+            pattern = False
+            continue
+        if a in ("(", ")", "!", ";", "+", "{}", "\\;"):
+            continue
+        saw_root = True
+        r = _root_of(a, cwd)
+        if r:
+            return r
+    # No root argument: the walk starts at the working directory (rg excepted: with
+    # no path and a pipe on stdin it filters stdin, it does not walk).
+    if not saw_root and cwd is not None and tool != "rg":
+        r = _root_of(".", cwd)
+        if r:
+            return r
+    return None
+
+
+def _root_of(a, cwd):
+    """a itself when it names a whole-volume root (relative a resolved via cwd)."""
+    if a in ("~", "$HOME"):
+        return a
+    if a.startswith("~/") or a.startswith("$HOME/"):
+        return a if os.path.normpath(os.path.expanduser(a.replace("$HOME", "~", 1))) in WALK_ROOTS else None
+    if a.startswith("/") and is_whole_root(os.path.normpath(a)):
+        return a
+    if not a.startswith("/") and cwd is not None and a not in ("(", ")", "!", ";", "+", "{}"):
+        base = cwd() if callable(cwd) else cwd
+        if base and is_whole_root(os.path.normpath(os.path.join(base, a))):
+            return f"{a} (cwd {base})"
+    return None
+
+
+def proc_cwd(pid):
+    """A process's working directory (lsof), or None."""
+    try:
+        out = subprocess.run(["lsof", "-a", "-d", "cwd", "-p", str(pid), "-Fn"],
+                             capture_output=True, text=True, timeout=10).stdout
+    except Exception:
+        return None
+    return next((l[1:] for l in out.splitlines() if l.startswith("n")), None)
+
+
+def walkers(table):
+    """[(pid, root, cmd, lstart)] for claude-descended whole-volume walkers."""
+    res = []
+    # Self-test only: restrict to the test's own pids.
+    only = os.environ.get("GUARD_TEST_PIDS") if os.environ.get("GUARD_HOME") else None
+    only = {int(x) for x in only.split(",")} if only else None
+    for pid, (ppid, _a, _e, cmd, ls) in table.items():
+        if pid == os.getpid() or (only is not None and pid not in only):
+            continue
+        args = cmd.split()
+        if not args or os.path.basename(args[0]) not in WALKERS:
+            continue
+        if not claude_descended(pid, table):
+            continue
+        root = walk_root(cmd, cwd=lambda pid=pid: proc_cwd(pid))  # lsof only for a relative candidate
+        if root:
+            res.append((pid, root, cmd[:200], ls))
+    return res
+
+
+def lstart_of(pid):
+    out = subprocess.run(["ps", "-o", "lstart=", "-p", str(pid)], capture_output=True, text=True).stdout
+    return " ".join(out.split()) or None
+
+
+def kill_pids(targets):
+    """targets: [(pid, lstart)]. TERM, 2 s, then KILL only a pid still holding the
+    same lstart (never a reused pid). Returns (killed, survived) with survived as
+    [(pid, why)]."""
+    if DRY or not targets:
+        return [p for p, _l in targets], []
+    errs = {}
+    for pid, _l in targets:
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        except PermissionError as e:
+            errs[pid] = e.strerror or "EPERM"
+    time.sleep(2)
+    for pid, ls in targets:
+        if lstart_of(pid) == ls:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except PermissionError as e:
+                errs[pid] = e.strerror or "EPERM"
+    time.sleep(0.5)
+    killed, survived = [], []
+    for pid, ls in targets:
+        if lstart_of(pid) == ls:
+            survived.append((pid, errs.get(pid, "still alive after SIGKILL")))
+        else:
+            killed.append(pid)
+    return killed, survived
+
+
+def run_markers():
+    """[marker dict] for every guarded run with a marker (all modes, light included)."""
+    res = []
+    for f in glob.glob(os.path.join(HOME, "runs", "*.json")):
+        try:
+            res.append(json.load(open(f)))
+        except (OSError, ValueError):
+            continue
+    return res
+
+
+def flush_attribution(inuse, ts):
+    """Complete every pending attribution row whose run ended before this sample
+    with this sample as zone at +1, and move it to zone-runs.tsv. Returns the rows
+    completed (the runs that ended within the interval)."""
+    done = []
+    try:
+        fd = os.open(ZONE_PENDING, os.O_RDWR)
+    except FileNotFoundError:
+        return done
+    with os.fdopen(fd, "r+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        keep = []
+        for line in f.read().splitlines():
+            c = line.split("\t")
+            if len(c) != 10:
+                continue
+            try:
+                end, zend = float(c[3]), int(c[6]) if c[6] != "-" else None
+            except ValueError:
+                continue
+            if end > ts:
+                keep.append(line)
+                continue
+            # pending: run_id mode start end zone_start zone_start_at zone_end zone_end_at cwd cmd
+            zstart = int(c[4]) if c[4] != "-" else None
+            d_run = str(zend - zstart) if zend is not None and zstart is not None else "-"
+            d_post = str(inuse - zend) if zend is not None else "-"
+            done.append(c[:8] + [str(inuse), str(ts), d_run, d_post] + c[8:])
+        if done and not DRY:
+            new = not os.path.exists(ZONE_RUNS)
+            with open(ZONE_RUNS, "a") as out:
+                if new:
+                    out.write(ZONE_RUNS_HEAD)
+                for c in done:
+                    out.write("\t".join(c) + "\n")
+            f.seek(0)
+            f.truncate()
+            f.write("".join(l + "\n" for l in keep))
+    return done
+
+
+def zone_tick(table=None):
+    """One central sample of the kernel zone that has panicked this Mac twice (zone
+    map exhausted, data.kalloc.1024 at ~20.8M elements). Run every 60 s by the
+    dev.babb.zone-sample agent; guarded reads the cache it writes."""
+    os.makedirs(os.path.join(HOME, "log"), exist_ok=True)
+    lock = open(ZONE_LOCK, "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return  # another tick (sampler or full reap) is mid-sample
+    prev, prev_ts = zone_read_cache()
+    inuse = zone_sample()
+    if inuse is None:
+        return
+    ts = int(time.time())
+    stamp = time.strftime('%Y-%m-%d %H:%M:%S')
+    table = table or proc_table()
+    try:
+        st = json.load(open(ZONE_TICK_STATE))
+    except (OSError, ValueError):
+        st = {}
+    if not isinstance(st, dict):
+        st = {}
+
+    top = subprocess.run(["ps", "-Ao", "%cpu=,comm=", "-r"], capture_output=True, text=True).stdout.splitlines()[:6]
+    top = "; ".join(f"{l.split(None, 1)[0]}% {os.path.basename(l.split(None, 1)[1])}" for l in top if len(l.split(None, 1)) == 2)
+    if not DRY:
+        with open(ZONE_STATE + ".tmp", "w") as f:
+            f.write(f"{inuse} {ts}\n")
+        os.replace(ZONE_STATE + ".tmp", ZONE_STATE)
+    zlog = []
+    # Ring of samples for the onset slope; a gap (sleep, sampler off) or a drop
+    # (reboot) restarts it.
+    ring = [x for x in st.get("ring", []) if isinstance(x, list) and len(x) == 2]
+    rebooted = prev is not None and inuse < prev - 100_000
+    if ring and (ts - ring[-1][0] > RING_GAP or rebooted):
+        ring = []
+    ring.append([ts, inuse])
+    ring = [x for x in ring if ts - x[0] <= RING_SPAN]
+    back = [x for x in ring if ts - x[0] >= ARM_WIN]
+    slope = (inuse - back[-1][1]) / (ts - back[-1][0]) if back else None
+    net = net_mounts()
+    kext = fs_kexts()
+    net_s = ",".join(f"{mp}({t})" for mp, t in net) or "-"
+    slope_s = "-" if slope is None else f"{slope:.1f}/s"
+    zlog.append(f"{stamp} {'DRY ' if DRY else ''}inuse={inuse} load={os.getloadavg()[0]:.0f} top: {top}"
+                f" | slope={slope_s} net={net_s} kext={kext}")
+    zlog += zone_armed_step(st, ts, stamp, inuse, slope, rebooted, net_s, kext, table)
+    st["ring"] = ring
+
+    ended = flush_attribution(inuse, ts)
+    runs = run_markers()
+    walk = walkers(table)
+
+    # Walk reaper: every tick, burst or not. Each walker is logged and notified once
+    # (pid + lstart); a kill that did not take is logged as failed, not as a kill.
+    if walk:
+        killed, survived = kill_pids([(p, ls) for p, _r, _c, ls in walk])
+        why = dict(survived)
+        seen = set(st.get("walk_seen", []))
+        lines, fresh = [], []
+        for p, r, c, ls in walk:
+            key = f"{p}@{ls}"
+            if p in killed:
+                lines.append(f"{stamp} {'DRY ' if DRY else ''}walk-kill {p} (claude-descended walk of {r}) {c}")
+                fresh.append((p, r, c))
+            elif key not in seen:
+                lines.append(f"{stamp} walk-kill-failed {p} ({why.get(p)}) (claude-descended walk of {r}) {c}")
+            seen.add(key)
+        if lines and not DRY:
+            with open(LOG, "a") as f:
+                f.write("".join(l + "\n" for l in lines))
+        zlog += lines
+        if fresh:
+            notify(f"Killed {len(fresh)} whole-volume walk(s) from a Claude session: "
+                   + ", ".join(f"{os.path.basename(c.split()[0])} {r}" for _p, r, c in fresh)[:160])
+        if not DRY:
+            st["walk_seen"] = sorted(seen)[-200:]
+
+    # Burst brake. A delta over a long gap (sampler unloaded, zprint failing, sleep)
+    # is the background slope piling up, not a burst: logged, nothing stopped.
+    delta = inuse - prev if prev is not None else 0
+    gap = ts - prev_ts if prev_ts is not None else 0
+    if prev is not None and delta > ZONE_BURST and gap > ZONE_GAP:
+        zlog.append(f"{stamp} {'DRY ' if DRY else ''}GAP +{delta} in {gap}s "
+                    f"(prev {prev} at {time.strftime('%H:%M:%S', time.localtime(prev_ts))}); not a burst")
+    elif prev is not None and delta > ZONE_BURST:
+        cur_runs = [f"{d.get('run_id')}:{d.get('mode')}:{d.get('cwd', '?')}:{str(d.get('cmd', ''))[:80]}" for d in runs]
+        gone = [f"{c[0]}:{c[1]}:{c[12]}:{c[13][:80]}(ended)" for c in ended]
+        across = sorted(set(cur_runs) | set(st.get("runs", [])) | set(gone))
+        wk = sorted({f"{p}:{c[:100]}" for p, _r, c, _l in walk} | set(st.get("walkers", [])))
+        zlog.append(f"{stamp} {'DRY ' if DRY else ''}BURST +{delta} in {ts - prev_ts}s "
+                    f"(prev {prev} at {time.strftime('%H:%M:%S', time.localtime(prev_ts))}) "
+                    f"runs=[{' | '.join(across) or '-'}] walkers=[{' | '.join(wk) or '-'}]")
+        stopped = []
+        if inuse >= ZONE_BRAKE:
+            # From 8M a burst stops every non-light guarded run;
+            # its guarded cleans up the whole tree on SIGTERM.
+            for d in runs:
+                gp = int(d.get("guarded_pid", 0) or 0)
+                if d.get("mode") == "light" or gp not in table:
+                    continue
+                if "guard/guarded" not in table[gp][3] or table[gp][4] != d.get("guarded_lstart"):
+                    continue
+                stopped.append(gp)
+                zlog.append(f"{stamp} {'DRY ' if DRY else ''}burst-stop run {d.get('run_id')} guarded {gp} "
+                            f"({d.get('mode')}) {str(d.get('cmd', ''))[:120]}")
+            if stopped and not DRY:
+                for gp in stopped:
+                    try:
+                        os.kill(gp, signal.SIGTERM)
+                    except (ProcessLookupError, PermissionError):
+                        pass
+        notify(f"Kernel zone burst: +{delta/1000:.0f}k in {ts - prev_ts}s, now {inuse/1e6:.2f}M. "
+               + (f"Stopped {len(stopped)} heavy run(s). " if stopped else "")
+               + "See ~/.claude/guard/log/zone.log")
+
+    if DRY:
+        for l in zlog:
+            print(l)
+    else:
+        with open(ZONE_LOG, "a") as f:
+            f.write("".join(l + "\n" for l in zlog))
+
+    # The standing reboot warning, at most every 5 min (it was once per reap).
+    if inuse >= ZONE_WARN and ts - st.get("warned", 0) >= 300:
+        notify(f"Kernel zone data.kalloc.1024 at {inuse/1e6:.1f}M of ~20.8M (panic point). "
+               + ("Heavy runs are now refused. " if inuse >= ZONE_STOP else "")
+               + "Reboot soon to avoid a kernel panic.")
+        if not DRY:
+            st["warned"] = ts
+    if not DRY:
+        st["runs"] = [f"{d.get('run_id')}:{d.get('mode')}:{d.get('cwd', '?')}:{str(d.get('cmd', ''))[:80]}" for d in runs]
+        st["walkers"] = [f"{p}:{c[:100]}" for p, _r, c, _l in walk]
+        with open(ZONE_TICK_STATE + ".tmp", "w") as f:
+            json.dump(st, f)
+        os.replace(ZONE_TICK_STATE + ".tmp", ZONE_TICK_STATE)
+
+
+def arm_snapshot(ts, inuse, slope, net_s, kext, table):
+    """The text of ZONE-ARMED: what was live when the leak armed."""
+    onset = ts - ARM_WIN
+    out = [f"armed {ts} slope={slope:.1f}/s inuse={inuse} net={net_s} kext={kext}",
+           f"# Written by reap-orphans at {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(ts))}. "
+           "Present while data.kalloc.1024 grows > 20/s; removed below 5/s or at reboot.",
+           "# Leaked elements are released only by a reboot. Growth stopped in the past when the",
+           "# activity of the arming regime ended (10-17) or at sleep (10-31). See",
+           "# ~/.claude/guard/ZONE-LEAK-ROOT-2026-11-01.md.", ""]
+    out.append("## mount")
+    try:
+        out += subprocess.run(["mount"], capture_output=True, text=True, timeout=10).stdout.splitlines()
+    except Exception:
+        out.append("?")
+    out += ["", "## top 25 by CPU (pid ppid %cpu rss etime user command)"]
+    try:
+        ps = subprocess.run(["ps", "-Awwo", "pid=,ppid=,%cpu=,rss=,etime=,user=,command=", "-r"],
+                            capture_output=True, text=True, timeout=20).stdout.splitlines()
+        out += [l[:300] for l in ps[:25]]
+    except Exception:
+        out.append("?")
+    out += ["", f"## started in the 25 min before onset ({time.strftime('%H:%M:%S', time.localtime(onset))}) and still alive"]
+    young = sorted(((ts - e, p, c) for p, (_pp, e, _et, c, _ls) in table.items()
+                    if onset - 900 <= ts - e <= ts), reverse=False)
+    out += [f"{time.strftime('%H:%M:%S', time.localtime(t0))} {p} {c[:240]}" for t0, p, c in young[:80]]
+    out += ["", "## claude processes"]
+    out += [f"{p} ppid={pp} etime={et} {c[:200]}" for p, (pp, _e, et, c, _ls) in table.items() if is_claude(c)][:40]
+    return "\n".join(out) + "\n"
+
+
+def zone_armed_step(st, ts, stamp, inuse, slope, rebooted, net_s, kext, table):
+    """Arm, re-notify or clear the onset state. Returns zone.log lines."""
+    lines = []
+    armed = st.get("armed")
+    if armed and (rebooted or (slope is not None and slope < CLEAR_RATE)):
+        why = "reboot" if rebooted else f"slope {slope:.1f}/s < {CLEAR_RATE:g}/s"
+        lines.append(f"{stamp} {'DRY ' if DRY else ''}ZONE-CLEARED ({why}) armed since "
+                     f"{time.strftime('%m-%d %H:%M:%S', time.localtime(armed.get('ts', ts)))} "
+                     f"at {armed.get('inuse')}, now {inuse} (+{inuse - int(armed.get('inuse', inuse))})")
+        if not DRY:
+            try:
+                with open(armed.get("record", os.devnull), "a") as f:
+                    f.write(f"\ncleared {ts} {why} inuse={inuse}\n")
+            except OSError:
+                pass
+            try:
+                os.unlink(ZONE_ARMED)
+            except OSError:
+                pass
+            st.pop("armed", None)
+        notify(f"Kernel zone leak cleared ({why}); data.kalloc.1024 at {inuse/1e6:.2f}M.")
+        return lines
+    if not armed and slope is not None and slope > ARM_RATE:
+        record = os.path.join(HOME, "log", time.strftime("zone-armed-%Y%m%d-%H%M%S.txt", time.localtime(ts)))
+        text = arm_snapshot(ts, inuse, slope, net_s, kext, table)
+        lines.append(f"{stamp} {'DRY ' if DRY else ''}ZONE-ARMED slope={slope:.1f}/s inuse={inuse} "
+                     f"net={net_s} kext={kext} record={record}")
+        if not DRY:
+            with open(record, "w") as f:
+                f.write(text)
+            with open(ZONE_ARMED + ".tmp", "w") as f:
+                f.write(text)
+            os.replace(ZONE_ARMED + ".tmp", ZONE_ARMED)
+            st["armed"] = {"ts": ts, "inuse": inuse, "slope": round(slope, 1), "record": record, "notified": ts}
+        else:
+            print(text)
+        eta = (ZONE_STOP - inuse) / slope / 3600 if inuse < ZONE_STOP else 0
+        notify(f"Kernel zone leak ARMED: data.kalloc.1024 +{slope:.0f}/s, now {inuse/1e6:.2f}M; "
+               f"13M in ~{eta:.0f} h. See ~/.claude/guard/ZONE-ARMED.")
+        return lines
+    if armed and slope is not None and ts - armed.get("notified", 0) >= 3600:
+        eta = (ZONE_STOP - inuse) / slope / 3600 if inuse < ZONE_STOP and slope > 0 else 0
+        notify(f"Kernel zone leak still armed: +{slope:.0f}/s, {inuse/1e6:.2f}M; 13M in ~{eta:.0f} h. "
+               "Reboot before 13M.")
+        if not DRY:
+            armed["notified"] = ts
+    return lines
+
+
+def tag_map():
+    """pid -> GUARDED_RUN id (environment, read via ps -E, this user only)."""
+    out = subprocess.run(["ps", "-Eww", "-U", str(os.getuid()), "-o", "pid=,command="],
+                         capture_output=True, text=True).stdout
+    m = {}
+    for line in out.splitlines():
+        if "GUARDED_RUN=" not in line:
+            continue
+        g = re.findall(r"(?:^|\s)GUARDED_RUN=([0-9a-f]+)(?=\s|$)", line)
+        if g:
+            try:
+                m[int(line.split(None, 1)[0])] = g[-1]
+            except ValueError:
+                pass
+    return m
+
+
+def is_owner(cmd):
+    """A live owning session: guarded, a claude CLI, or an interactive login shell."""
+    first = cmd.split(None, 1)[0] if cmd else ""
+    return ("/.claude/guard/guarded" in cmd or os.path.basename(first) == "claude"
+            or first.startswith("-"))
+
+
+# The guard itself. Its command line carries the text of the command it was given, so a
+# guard waiting in line can match every pattern below. (2026-12-30: at 10:16:56 a guard and
+# the script that had started it were killed as an "automation browser".) A guard that dies
+# leaves its run to rule 1.
+GUARD = re.compile(r"\S*python\S*\s+(-\S+\s+)*\S*/guard/guarded(\s|$)", re.I)
+
+
+def main():
+    if ZONE_ONLY:
+        zone_tick()
+        return
+    _n, zts = zone_read_cache()
+    if zts is None or time.time() - zts > ZONE_SELF:
+        try:
+            zone_tick()  # the sampler agent is not keeping the cache fresh
+        except Exception as e:
+            # A failed tick must not cost this pass its orphan reap.
+            os.makedirs(os.path.dirname(LOG), exist_ok=True)
+            with open(LOG, "a") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} zone-tick failed: {e!r}\n")
+    out =subprocess.run(["ps", "-Ao", "pid=,ppid=,etime=,command="], capture_output=True, text=True).stdout
+    table = {}
+    for line in out.splitlines():
+        parts = line.split(None, 3)
+        if len(parts) < 4:
+            continue
+        try:
+            table[int(parts[0])] = (int(parts[1]), etime_s(parts[2]), parts[2], parts[3])
+        except ValueError:
+            continue
+    me = os.getpid()
+    kids = {}
+    for pid, (ppid, *_r) in table.items():
+        kids.setdefault(ppid, []).append(pid)
+
+    def subtree(root):
+        out, stack = [], [root]
+        while stack:
+            p = stack.pop()
+            for c in kids.get(p, []):
+                out.append(c)
+                stack.append(c)
+        return out
+
+    def ancestors(pid):
+        res, p = [], table.get(pid, (1,))[0]
+        while p > 1 and p in table and len(res) < 64:
+            res.append(p)
+            p = table[p][0]
+        return res
+
+    # The owner's Chrome tree is untouchable, whatever else matches.
+    protected = set()
+    for pid, (ppid, _a, _e, cmd) in table.items():
+        if cmd.startswith(OWNER_CHROME) and not AUTO.search(cmd) and not (
+                ppid in table and table[ppid][3].startswith(OWNER_CHROME)):
+            protected.add(pid)
+            protected.update(subtree(pid))
+
+    keep = keep_ports()
+    tags = tag_map()
+    now = time.time()
+    kills = {}  # pid -> (why, et, cmd)
+    notes = []
+
+    def add(pid, why):
+        if pid in table and pid != me and pid not in protected and pid not in kills:
+            kills[pid] = (why, table[pid][2], table[pid][3][:160])
+
+    # 1. Run markers: a run whose guarded died or overran loses every tagged process.
+    live_runs, dead_runs = set(), {}
+    for f in glob.glob(os.path.join(RUNS_DIR, "*.json")):
+        try:
+            d = json.load(open(f))
+            rid, gp = d["run_id"], int(d["guarded_pid"])
+        except FileNotFoundError:
+            continue  # the run ended and removed its marker after the glob
+        except (OSError, ValueError, KeyError):
+            if now - os.path.getmtime(f) > 86400:
+                dead_runs[os.path.basename(f)[:-5]] = (f, "unreadable marker")
+            continue
+        alive = gp in table and "guard/guarded" in table[gp][3]
+        if alive and now <= float(d.get("deadline", now)) + 300:
+            live_runs.add(rid)
+        else:
+            dead_runs[rid] = (f, "guarded dead" if not alive else "past deadline +5 min")
+    for pid, rid in tags.items():
+        if rid in dead_runs:
+            add(pid, f"run {rid}: {dead_runs[rid][1]}")
+
+    owner_cache = {}
+
+    def live_owner(pid):
+        if pid not in owner_cache:
+            owner_cache[pid] = any(is_owner(table[a][3]) for a in ancestors(pid))
+        return owner_cache[pid]
+
+    def run_live(rid):
+        if rid in live_runs:
+            return True
+        if rid in dead_runs:
+            return False
+        # No marker (a run from before markers existed): live while any of its
+        # tagged processes still has a live owner above it.
+        return any(live_owner(p) for p, r in tags.items() if r == rid and p in table)
+
+    cft_alive = any(CFT_BROWSER.search(c) for (_p, _a, _e, c) in table.values())
+    pwapp_alive = any(PW_APP.search(c) for (_p, _a, _e, c) in table.values())
+
+    # 2. Automation browsers with no live owner.
+    for pid, (ppid, age, et, cmd) in table.items():
+        if pid in protected or not AUTO.search(cmd) or GUARD.match(cmd):
+            continue
+        if CRASHPAD.search(cmd):
+            if age > 300 and not cft_alive and ppid == 1:
+                add(pid, "ms-playwright crashpad handler, no Chrome for Testing alive")
+            continue
+        if WK_XPC.search(cmd):
+            if ppid == 1 and age > 600 and not pwapp_alive:
+                add(pid, "Playwright WebKit XPC service, no Playwright.app alive")
+            continue
+        if ppid in table and AUTO.search(table[ppid][3]):
+            continue  # a helper; its root decides
+        if age <= 900:
+            continue
+        rid = tags.get(pid)
+        if rid:
+            if run_live(rid):
+                continue
+            why = f"automation browser of run {rid} (not live)"
+        else:
+            if live_owner(pid):
+                continue
+            why = "automation browser with no live owner"
+        launcher = next((a for a in ancestors(pid)
+                         if os.path.basename(table[a][3].split(None, 1)[0]) in ("node", "sh", "bash", "zsh")), None)
+        # A browser whose launcher is still alive may be an in-flight unguarded
+        # test: only past the longest guarded run (90 min) is it reaped.
+        if launcher and age <= 90 * 60:
+            notes.append(f"suspect {pid} ({why}, launcher {launcher} alive, age {et}) {cmd[:120]}")
+            continue
+        add(pid, why)
+        for c in subtree(pid):
+            add(c, f"{why} [subtree of {pid}]")
+        if launcher:
+            add(launcher, f"launcher of {pid} ({why})")
+
+    # 3. The pre-existing ppid-1 rules.
+    for pid, (ppid, age, et, cmd) in table.items():
+        if ppid != 1 or pid == me or pid in kills or pid in protected or GUARD.match(cmd):
+            continue
+        why = None
+        if BROWSER.search(cmd) and age > 900:
+            rid = tags.get(pid)
+            if not (rid and run_live(rid)):
+                why = "orphan automation browser"
+        elif PYWORKER.search(cmd) and age > 900:
+            why = "orphan python pool worker"
+        elif PROBE.search(cmd) and age > 3 * 3600:
+            ports = listening_ports(pid)
+            if not (ports & keep):
+                why = "orphan node probe script"
+        elif SERVER.search(cmd) and age > 6 * 3600:
+            ports = listening_ports(pid)
+            if ports and not (ports & keep):
+                why = f"stale dev server on {sorted(ports)}"
+        if why:
+            add(pid, why)
+
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    stamp = time.strftime('%Y-%m-%d %H:%M:%S')
+    with open(LOG, "a") as f:
+        for pid, (why, et, cmd) in kills.items():
+            line = f"{stamp} {'DRY ' if DRY else ''}kill {pid} ({why}, age {et}) {cmd}"
+            f.write(line + "\n")
+            print(line)
+        for n in notes:
+            f.write(f"{stamp} {'DRY ' if DRY else ''}{n}\n")
+            print(n)
+        for rid, (path, why) in dead_runs.items():
+            f.write(f"{stamp} {'DRY ' if DRY else ''}run {rid} marker removed ({why})\n")
+            print(f"run {rid} marker removed ({why})")
+    if DRY:
+        return
+    for s in (signal.SIGTERM, signal.SIGKILL):
+        for pid in kills:
+            try:
+                os.kill(pid, s)
+            except (ProcessLookupError, PermissionError):
+                pass
+        if s == signal.SIGTERM and kills:
+            time.sleep(3)
+    for rid, (path, _why) in dead_runs.items():
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+
+
+if __name__ == "__main__":
+    main()

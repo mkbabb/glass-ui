@@ -1,0 +1,798 @@
+#!/usr/bin/env python3
+"""guarded — run one heavy command (a test suite, a probe, a bench, a preview
+server) so that it can neither exhaust the machine nor outlive its caller.
+
+    guarded [--rss-gb N] [--timeout MIN] [--heavy|--light] [--] cmd args...
+
+* Admission: a machine-wide semaphore (5 heavy runs across every session; GUARD_SLOTS
+  changes it in a scratch GUARD_HOME only, since 2026-12-30) plus a headroom wait, polled every 5 s for up to 30 min, then
+  it proceeds and says so. Heavy runs wait for memory-free >= 20 %, a 1-min load
+  <= 2 x cores (36 on this Mac), and fewer than 2,200 processes (swap is
+  logged, not gated: macOS keeps swap allocated after pressure passes). --light runs wait only for load <= 4 x cores and fewer than 2,600
+  processes. (2026-10-15: WindowServer died at 13:24 on 10-14 after hours at load
+  50-136 on 18 cores, with 1,200+ processes and swap near full; the old load gate
+  of 150 never bit.)
+* Containment: a watchdog samples the RSS of the command's whole descendant tree
+  every 2 s; over the cap (default 16 GB) it kills the tree and exits 137 with a
+  message naming the largest processes.
+* Timeout: the wall clock (default 45 min) kills the tree, exit 124.
+* Cleanup: every descendant ever seen is remembered (Playwright launches browsers
+  detached, in their own process group, so a group kill alone misses them); on
+  any exit -- success, failure, signal, the caller dying -- each one still alive
+  (same pid AND same start time) is terminated, then killed.
+* The command runs in its own session/process group; cleanup also kills every
+  process still in that group (a child detached before the first sample).
+  Children carry GUARDED_RUN=<id> in their environment for diagnostics.
+
+* Browser pool (2026-10-16): a command that launches a browser (playwright /
+  chromium / webkit / ms-playwright, a probe/capture/battery/run.mjs script, or
+  --exclusive webkit) takes a slot from a separate pool (6; GUARD_BROWSER_SLOTS as
+  above; ~/.claude/guard/slots/browser-N) -- even with --light, logged
+  'light->browser' -- so browser probes neither escape slot accounting nor queue
+  behind pytest. A light run that still grows a browser is logged 'browser-in-light'.
+* Run marker (2026-10-16): ~/.claude/guard/runs/<run_id>.json (guarded_pid,
+  child_pgid, lstart, deadline) exists for the life of the run; reap-orphans
+  kills every GUARDED_RUN=<id>-tagged process of a run whose guarded died or
+  overran. Cleanup and RSS accounting include every tagged process (detached,
+  re-sessioned and double-forked helpers such as crashpad handlers).
+* Limits (2026-10-16): --timeout is clamped to 90 min and --rss-gb to 24 unless
+  GUARD_ALLOW_LONG=1. CPU of the tree is sampled; peakCPU and the 60-s sustained
+  CPU go in the end line; over --cpu-cores N (default 8, 0 = off) for 60 s the
+  tree is reniced to +10 once. Never killed for CPU.
+
+* Kernel zone (2026-11-01, ZONE-LEAK-2026-11-01.md): admission reads the cache
+  that the central sampler (`reap-orphans --zone-only`, every 60 s) writes; guarded
+  never runs zprint (~5 s each). A heavy or browser run is refused (exit 75) at
+  data.kalloc.1024 >= 8M (13M until 2026-11-01b), and when the cache is over 3 min old after a 5-min wait
+  (GUARD_ZONE_STALE_OK=1 admits on a stale cache; nothing overrides the line). --light
+  runs are refused only from 16M (below). Every run, light included, appends run_id, mode, start,
+  end, the cached zone at admission and at exit, cwd and command to
+  log/zone-runs.pending; the sampler completes the row with its next sample and
+  moves it to log/zone-runs.tsv.
+* Zone tiers (2026-11-01b, ZONE-LEAK-ROOT-2026-11-01.md): heavy and browser runs are
+  refused from 8M (was 13M); every run, --light included, is refused from 16M on a
+  fresh sample (a stale cache never blocks a light run). While ~/.claude/guard/ZONE-ARMED
+  exists (the sampler saw > 20 elements/s for >= 10 min) every run prints a warning
+  and its start line says armed=1; nothing is refused for the armed state alone
+  (browser presence did not change the armed rate: 239 vs 213/s on 10-16, 377 vs 376/s
+  on 10-27).
+
+* The guard's own cost (2026-12-30, glass-ui docs/tranches/BL/driver/guard-1230): the
+  process table, run tags and memory figures come from the kernel through libproc and
+  sysctl, in this process. Before, every look started ps and kill: 21 running guards used
+  1.7 cores and started 22 processes a second. Nothing but the command is started now.
+  CPU is what the tree used since the last look, where ps gave a decaying average, so
+  peakCPU and cpu60 read higher than before that date for a short burst.
+* The line (2026-12-30): only the oldest live waiter may take a freed slot. Before, the
+  oldest six (or five) raced for it, and a lock holder at the front waited 22 min while
+  seven others went. The holder of the webkit or perf lock files at the front; any other
+  lock name keeps its place by arrival. A waiter that is dead, stopped, or already running
+  does not hold up the line.
+* A run that ends is noticed at once, and its cleanup ends as soon as nothing is left to
+  stop (still up to 3 s between the two signals). Before, both waits were fixed.
+
+Log: ~/.claude/guard/log/guarded.log (one line per run: start, end, peak RSS; a run that
+waited also has a `line` record: seconds waited for its lock, its slot and headroom, and why).
+"""
+import os, re, sys, time, signal, subprocess, argparse, json, fcntl, uuid, collections, select, struct
+import ctypes as C
+
+# GUARD_HOME points the guard at a scratch directory (self-tests only).
+HOME = os.environ.get("GUARD_HOME") or os.path.expanduser("~/.claude/guard")
+SLOTS_DIR = os.path.join(HOME, "slots")
+LOG = os.path.join(HOME, "log", "guarded.log")
+RUNS_DIR = os.path.join(HOME, "runs")
+PW_CACHE = os.path.expanduser("~/Library/Caches/ms-playwright/")
+# The named locks whose holder goes to the front of the line for a slot.
+FRONT = {"webkit", "perf"}
+
+# A command that launches a browser (classified at admission).
+BROWSER_CMD = re.compile(r"playwright|chromium|webkit|chrome-headless-shell|ms-playwright", re.I)
+BROWSER_SCRIPT = re.compile(r"(?:^|[\s/])(?:[\w.-]*(?:probe|capture|battery)[\w.-]*\.m?js|run\.mjs)\b", re.I)
+# A descendant that is a Playwright browser (watchdog, by executable path).
+BROWSER_EXE = re.compile(r"ms-playwright/|Chrome for Testing|chrome-headless-shell|Playwright\.app")
+
+
+def log(msg):
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a") as f:
+        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+
+
+def say(msg):
+    print(f"[guarded] {msg}", file=sys.stderr, flush=True)
+
+
+# ---- What the kernel says, read in this process (libproc.h, sys/proc_info.h, sys/sysctl.h).
+_LP = C.CDLL("/usr/lib/libproc.dylib", use_errno=True)
+_LC = C.CDLL(None, use_errno=True)
+_pids = (C.c_int * 16384)()
+_info = C.create_string_buffer(256)
+_args = C.create_string_buffer(1 << 20)
+_path = C.create_string_buffer(4096)
+_tb = (C.c_uint32 * 2)()
+_LC.mach_timebase_info(_tb)
+TICK = _tb[0] / _tb[1] / 1e9   # seconds in one tick of a process's CPU counters
+SSTOP, SZOMB = 4, 5
+
+# start is (seconds, microseconds), or None for another user's process, whose memory and
+# CPU this user cannot read either. (pid, start) names one process for good.
+Proc = collections.namedtuple("Proc", "ppid pgid stat start rss_kb cpu_s comm")
+
+
+def pids():
+    n = _LP.proc_listpids(1, 0, _pids, C.sizeof(_pids)) // 4
+    return [p for p in _pids[:n] if p]
+
+
+def read_proc(pid):
+    """One live process, or None. A zombie counts as gone."""
+    if _LP.proc_pidinfo(pid, 2, C.c_uint64(0), _info, 232) == 232:   # PROC_PIDTASKALLINFO
+        r = _info.raw
+        stat, = struct.unpack_from("I", r, 4)
+        if stat == SZOMB:
+            return None
+        ppid, = struct.unpack_from("I", r, 16)
+        pgid, = struct.unpack_from("I", r, 100)
+        rss, user, system = struct.unpack_from("3Q", r, 144)
+        return Proc(ppid, pgid, stat, struct.unpack_from("2Q", r, 120), rss // 1024,
+                    (user + system) * TICK, r[48:64].split(b"\0")[0].decode("utf8", "replace"))
+    if _LP.proc_pidinfo(pid, 13, C.c_uint64(0), _info, 64) == 64:    # PROC_PIDT_SHORTBSDINFO
+        r = _info.raw
+        _p, ppid, pgid, stat = struct.unpack_from("4I", r, 0)
+        if stat != SZOMB:
+            return Proc(ppid, pgid, stat, None, 0, 0.0, r[16:32].split(b"\0")[0].decode("utf8", "replace"))
+    return None
+
+
+def proc_table():
+    """pid -> Proc, every live process."""
+    t = {}
+    for p in pids():
+        q = read_proc(p)
+        if q:
+            t[p] = q
+    return t
+
+
+def exe(pid, comm=""):
+    """The path of the program a process runs."""
+    n = _LP.proc_pidpath(pid, _path, 4096)
+    return _path.raw[:n].decode("utf8", "replace") if n > 0 else comm
+
+
+def footprint_kb(pid):
+    """Memory as macOS charges it: compressed pages count, shared pages count once."""
+    b = C.create_string_buffer(96)                                   # RUSAGE_INFO_V0
+    return struct.unpack_from("Q", b.raw, 72)[0] // 1024 if _LP.proc_pid_rusage(pid, 0, b) == 0 else 0
+
+
+def lstart(start):
+    """A start time as `ps -o lstart=` prints it (reap-orphans compares the two)."""
+    return " ".join(time.strftime("%a %b %e %H:%M:%S %Y", time.localtime(start[0])).split())
+
+
+_tags = {}
+
+
+def tag_map(table):
+    """pid -> GUARDED_RUN id, for this user's processes (environment, KERN_PROCARGS2).
+    Inherited by every helper a run spawns, however it detaches. An environment is read
+    once, and again on each scan until the process is 5 s old (a fork may not have run
+    its own program yet)."""
+    m, now, live = {}, time.time(), set()
+    for p, q in table.items():
+        if q.start is None:
+            continue
+        k = (p, q.start)
+        live.add(k)
+        if k in _tags:
+            tag = _tags[k]
+        else:
+            n = C.c_size_t(len(_args))
+            if _LC.sysctl((C.c_int * 3)(1, 49, p), 3, _args, C.byref(n), None, C.c_size_t(0)) != 0:
+                continue
+            g = re.findall(rb"(?:^|\0)GUARDED_RUN=([0-9a-f]+)(?=\0|$)", C.string_at(_args, n.value))
+            tag = g[-1].decode() if g else None
+            if now - q.start[0] > 5:
+                _tags[k] = tag
+        if tag:
+            m[p] = tag
+    for k in [k for k in _tags if k not in live]:
+        del _tags[k]
+    return m
+
+
+def check_readers():
+    """A guard that cannot see its processes contains nothing, so it does not start."""
+    q = read_proc(os.getpid())
+    ok = (q and q.ppid == os.getppid() and q.pgid == os.getpgrp() and q.rss_kb > 1024
+          and q.start and 1.7e9 < q.start[0] <= time.time() and len(pids()) > 20
+          and "python" in exe(os.getpid()).lower())
+    if not ok:
+        say(f"REFUSED: the process table read through libproc is wrong ({q}); "
+            f"put back the last ~/.claude/guard/guarded.bak-* and tell the owner")
+        log(f"refuse - - libproc reading is wrong {q}")
+        sys.exit(75)
+
+
+def descendants(root, table):
+    kids = {}
+    for pid, q in table.items():
+        kids.setdefault(q.ppid, []).append(pid)
+    out, stack = [], [root]
+    while stack:
+        p = stack.pop()
+        for c in kids.get(p, []):
+            out.append(c)
+            stack.append(c)
+    return out
+
+
+def sysctl(name, size):
+    """The raw bytes of a kernel value, or None."""
+    b, n = C.create_string_buffer(size), C.c_size_t(size)
+    return b.raw if _LC.sysctlbyname(name, b, C.byref(n), None, C.c_size_t(0)) == 0 else None
+
+
+def mem_free_pct():
+    """The figure `memory_pressure` prints as the free percentage."""
+    b = sysctl(b"kern.memorystatus_level", 4)
+    return struct.unpack("i", b)[0] if b else 100
+
+
+def load1():
+    return os.getloadavg()[0]
+
+
+def swap_used_pct():
+    b = sysctl(b"vm.swapusage", 32)
+    total, _avail, used = struct.unpack_from("3Q", b) if b else (0, 0, 0)
+    return 100.0 * used / total if total else 0.0
+
+
+def nprocs():
+    return len(pids())
+
+
+ZONE_STOP = 20_000_000        # heavy and browser runs (panic near 20.8M). Raised from 18M on 2026-12-17 by the owner ("The refusal line is 20M, mark."); raised from 16M on 2026-12-16 by the owner ("No restarts for now, keep going ... We have a limit at 18M, not 13"); raised from 13M on 2026-11-24 by the owner's order "Up the guard to not be 13 M but 16M"; 13M since 2026-11-17 11:30 ("You can push through before the reboot"); 8M since 2026-11-01b
+ZONE_STOP_LIGHT = 20_000_000  # every run, --light included (20M since 2026-12-17, owner)
+ZONE_STALE = 180   # seconds; the sampler writes every 60 s
+ZONE_ARMED = os.path.join(HOME, "ZONE-ARMED")
+DISK_LOW = os.path.join(HOME, "DISK-LOW")
+ZONE_PENDING = os.path.join(HOME, "log", "zone-runs.pending")
+
+
+def zone_cache():
+    """(data.kalloc.1024 elements in use, sample epoch) from the central sampler's
+    cache, or (None, None). This zone exhausted the kernel zone map at ~20.8M and
+    panicked the Mac twice."""
+    try:
+        n, ts = open(os.path.join(HOME, "zone-kalloc1024")).read().split()
+        return int(n), int(ts)
+    except Exception:
+        return None, None
+
+
+def zone_armed():
+    """The first line of ZONE-ARMED while the leak is armed, else None."""
+    try:
+        with open(ZONE_ARMED) as f:
+            return f.readline().strip() or "armed"
+    except OSError:
+        return None
+
+
+def zone_blocked_light():
+    """A refusal reason for a --light run: only a fresh sample at >= 20M."""
+    n, ts = zone_cache()
+    if n is not None and ts is not None and time.time() - ts <= ZONE_STALE and n >= ZONE_STOP_LIGHT:
+        return f"kernel zone data.kalloc.1024 at {n/1e6:.2f}M (panics near 20.8M; every run stops at 20M): reboot the Mac"
+    return None
+
+
+def zone_blocked():
+    """(reason, final) for a heavy or browser run, or (None, False). final: no wait helps."""
+    n, ts = zone_cache()
+    age = None if ts is None else time.time() - ts
+    fresh = age is not None and age <= ZONE_STALE
+    # Only a fresh sample can be a final refusal: after a reboot the cache still
+    # holds the old count until the sampler's first tick.
+    if fresh and n is not None and n >= ZONE_STOP:
+        return f"kernel zone data.kalloc.1024 at {n/1e6:.2f}M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac", True
+    if not fresh and os.environ.get("GUARD_ZONE_STALE_OK") != "1":
+        return (f"zone cache {'missing' if age is None else f'{age:.0f}s old'} (> {ZONE_STALE}s): "
+                "is the dev.babb.zone-sample agent loaded?"), False
+    if n is not None and n >= ZONE_STOP:
+        return f"kernel zone data.kalloc.1024 at {n/1e6:.2f}M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac", True
+    return None, False
+
+
+def zone_record(run_id, mode, started, ended, z0, cwd, cmd):
+    """Append this run's attribution line; the sampler adds the next sample."""
+    z1 = zone_cache()
+    clean = lambda x: re.sub(r"[\t\n\r]", " ", x)
+    row = [run_id, mode, f"{started:.0f}", f"{ended:.0f}",
+           str(z0[0]) if z0[0] is not None else "-", str(z0[1]) if z0[1] is not None else "-",
+           str(z1[0]) if z1[0] is not None else "-", str(z1[1]) if z1[1] is not None else "-",
+           clean(cwd), clean(cmd[:300])]
+    try:
+        os.makedirs(os.path.dirname(ZONE_PENDING), exist_ok=True)
+        with open(ZONE_PENDING, "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.write("\t".join(row) + "\n")
+    except OSError:
+        pass
+
+
+def blocked(light):
+    """The admission reason, or None when the machine has headroom."""
+    cores = os.cpu_count() or 8
+    if light:
+        if load1() > 4 * cores: return f"load {load1():.0f} > {4 * cores}"
+        if nprocs() >= 2600: return f"{nprocs()} processes"
+        return None
+    if mem_free_pct() < 20: return f"mem free {mem_free_pct()}%"
+    if load1() > 2 * cores: return f"load {load1():.0f} > {2 * cores}"
+    # The kernel-zone gate above measures the real risk directly (§0fi); the process
+    # count is only a coarse thrash proxy, so it sits above the ~1,600 idle baseline.
+    if nprocs() >= 2200: return f"{nprocs()} processes"
+    return None
+
+
+def _alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+
+
+def waiting(pid, ticket, running):
+    """Whether the process that filed this ticket is still standing in line. None: it is
+    gone and the ticket can be dropped. False: it is stopped, or it has started its run and
+    left its ticket behind, and the line passes it by."""
+    q = read_proc(pid)
+    if q is None or q.start is None:
+        return None   # gone, or the pid is another user's now: every guard is this user's
+    try:
+        born = os.stat(ticket).st_birthtime
+    except FileNotFoundError:
+        return False
+    if q.start[0] > born + 2:
+        return None   # the pid now belongs to a later process
+    return q.stat != SSTOP and pid not in running
+
+
+def running_guards():
+    r = set()
+    for name in os.listdir(RUNS_DIR) if os.path.isdir(RUNS_DIR) else ():
+        try:
+            with open(os.path.join(RUNS_DIR, name)) as f:
+                r.add(json.load(f)["guarded_pid"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return r
+
+
+def acquire_slot(n, pool="slot", first=False):
+    """FIFO: each waiter files a ticket (arrival time + pid) and only the oldest live one
+    may take a slot (2026-12-30; the oldest n raced before that). `first` files ahead of
+    every arrival time: a run that already holds the webkit or perf lock (2026-12-30,
+    owner: "Make it"; the webkit lock had stood idle 23-51 min while its holder queued
+    behind ordinary browser runs). The front looks every 0.25 s, so guards from before
+    this rule, which look every 2 s, seldom get in ahead of it."""
+    qdir = os.path.join(SLOTS_DIR, "queue" if pool == "slot" else f"queue-{pool}")
+    os.makedirs(qdir, exist_ok=True)
+    me = os.getpid()
+    arrived = time.time()
+    ticket = f"{arrived / 1e6 if first else arrived:020.6f}-{me}"
+    looks, passed = 0, {}   # a ticket that is not waiting -> when that was read
+
+    def line():
+        """[(pid, ticket name)] in order."""
+        res = []
+        for name in sorted(os.listdir(qdir)):
+            try:
+                res.append((int(name.rsplit("-", 1)[1]), name))
+            except (IndexError, ValueError):
+                continue
+        return res
+
+    try:
+        while True:
+            tickets = line()
+            at = next((i for i, (p, _t) in enumerate(tickets) if p == me), None)
+            if at is None:   # not filed yet, or removed by someone
+                open(os.path.join(qdir, ticket), "w").close()
+                continue
+            clear = at == 0
+            if at and (at < 8 or looks % 15 == 0):
+                now, running, clear = time.time(), None, True
+                for p, name in tickets[:at]:
+                    if now - passed.get(name, 0) < 10:
+                        continue
+                    if running is None:
+                        running = running_guards() if looks % 20 == 0 or name in passed else ()
+                    w = waiting(p, os.path.join(qdir, name), running)
+                    if w:
+                        clear = False
+                        break
+                    if w is None:
+                        try: os.unlink(os.path.join(qdir, name))
+                        except FileNotFoundError: pass
+                    else:
+                        passed[name] = now
+            if clear:
+                got = _try_slots(n, pool)
+                if got:
+                    return got
+            looks += 1
+            time.sleep(0.25 if clear else 0.5 if at < 8 else 2)
+    finally:
+        for p, name in line():   # by pid: another helper may have renamed it
+            if p == me:
+                try: os.unlink(os.path.join(qdir, name))
+                except FileNotFoundError: pass
+
+
+def slots_of(name, n):
+    """The size of a pool. Only a scratch home may change it: one waiter that asks for fewer
+    slots would hold the whole line, and one that asks for more would pass the limit."""
+    asked = os.environ.get(name)
+    if asked is None or os.environ.get("GUARD_HOME"):
+        return int(asked or n)
+    if asked != str(n):
+        say(f"{name}={asked} is not used: the pool has {n} slots for every run")
+    return n
+
+
+def _try_slots(n, pool="slot"):
+        for i in range(n):
+            name = f"slot{i}" if pool == "slot" else f"{pool}-{i}"
+            fd = os.open(os.path.join(SLOTS_DIR, name), os.O_CREAT | os.O_RDWR)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return fd, i
+            except BlockingIOError:
+                os.close(fd)
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser(add_help=True)
+    ap.add_argument("--rss-gb", type=float, default=float(os.environ.get("GUARD_RSS_GB", 16)))
+    ap.add_argument("--timeout", type=float, default=float(os.environ.get("GUARD_TIMEOUT_MIN", 45)))
+    ap.add_argument("--light", action="store_true", help="skip the heavy slot semaphore (still contained; "
+                    "a browser-launching command is upgraded to the browser pool regardless)")
+    ap.add_argument("--exclusive", metavar="NAME", help="also hold a machine-wide named lock for the whole run "
+                    "(e.g. --exclusive webkit: one WebKit run at a time across every repo and session)")
+    ap.add_argument("--cpu-cores", type=float, default=float(os.environ.get("GUARD_CPU_CORES", 8)),
+                    help="renice the tree to +10 once after 60 s above N cores (0 disables; never kills)")
+    ap.add_argument("cmd", nargs=argparse.REMAINDER)
+    a = ap.parse_args()
+    cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
+    if not cmd:
+        ap.error("no command")
+
+    check_readers()
+    run_id = uuid.uuid4().hex[:10]
+    joined = " ".join(cmd)
+
+    # Limits: clamp unless explicitly allowed.
+    clamps = []
+    if os.environ.get("GUARD_ALLOW_LONG") != "1":
+        if a.timeout > 90:
+            clamps.append(f"timeout clamped {a.timeout:g}->90")
+            a.timeout = 90.0
+        if a.rss_gb > 24:
+            clamps.append(f"rss-gb clamped {a.rss_gb:g}->24")
+            a.rss_gb = 24.0
+    for c in clamps:
+        say(c + " (set GUARD_ALLOW_LONG=1 to override)")
+        log(f"clamp {run_id} {c} cmd={joined[:200]}")
+
+    # Classification: browser runs take the browser pool, even with --light.
+    is_browser = bool(BROWSER_CMD.search(joined) or BROWSER_SCRIPT.search(joined)
+                      or (a.exclusive or "").lower() == "webkit")
+    if is_browser:
+        mode = "light->browser" if a.light else "browser"
+    else:
+        mode = "light" if a.light else "heavy"
+
+    def gates():
+        # Kernel-zone gate, before any slot is taken: a hard refusal, never "proceeding".
+        if is_browser or not a.light:
+            why, final = zone_blocked()
+            zwaited = 0
+            while why and not final and zwaited < 300:
+                if zwaited == 0:
+                    say(f"waiting for the zone sampler ({why})")
+                time.sleep(30)
+                zwaited += 30
+                why, final = zone_blocked()
+            if why:
+                say(f"REFUSED: {why}")
+                log(f"refuse {run_id} {mode} {why} cmd={joined[:200]}")
+                sys.exit(75)
+        else:
+            why = zone_blocked_light()
+            if why:
+                say(f"REFUSED: {why}")
+                log(f"refuse {run_id} {mode} {why} cmd={joined[:200]}")
+                sys.exit(75)
+        # Disk gate (owner 2026-11-10: "refuse when the low-disk"): while the disk watch
+        # (dev.babb.disk-watch, < 40 GiB free; cleared above 60 GiB) holds DISK-LOW, heavy
+        # and browser runs are refused so a runaway cannot fill the volume (11-06: 218 MB
+        # free, every session died on ENOSPC). --light runs still pass.
+        if (is_browser or not a.light) and os.path.exists(DISK_LOW):
+            try:
+                flag = open(DISK_LOW).readline().strip()
+            except OSError:
+                flag = ""
+            why = (f"disk low ({flag or 'DISK-LOW set'}): free your own worktrees, target/, "
+                   f"node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry")
+            say(f"REFUSED: {why}")
+            log(f"refuse {run_id} {mode} {why} cmd={joined[:200]}")
+            sys.exit(75)
+
+    gates()
+    armed = zone_armed()
+    if armed:
+        say("WARNING: the kernel zone leak is ARMED (" + armed[:120] + "); see ~/.claude/guard/ZONE-ARMED. "
+            "A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.")
+
+    # The named exclusive lock is taken BEFORE a pool slot (2026-11-12: four
+    # `--exclusive webkit` waiters each held a browser slot while blocked on the
+    # webkit lock behind one long WebKit run, leaving one browser slot machine-wide
+    # and 20 runs queued for 40+ min). A run waiting for the lock now holds no slot.
+    ex_fd = None
+    t0 = time.time()
+    if a.exclusive:
+        os.makedirs(SLOTS_DIR, exist_ok=True)
+        ex_fd = os.open(os.path.join(SLOTS_DIR, f"ex-{a.exclusive}"), os.O_CREAT | os.O_RDWR)
+        try:
+            fcntl.flock(ex_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            say(f"waiting for the '{a.exclusive}' lock")
+            fcntl.flock(ex_fd, fcntl.LOCK_EX)
+    t1 = time.time()
+    slot_fd = None
+    first = (a.exclusive or "").lower() in FRONT
+    if is_browser:
+        slot_fd, slot = acquire_slot(slots_of("GUARD_BROWSER_SLOTS", 6), "browser", first)
+    elif not a.light:
+        slot_fd, slot = acquire_slot(slots_of("GUARD_SLOTS", 5), first=first)
+    t2 = time.time()
+    # Headroom gate follows --light (a browser run is bounded by its pool, not
+    # by the heavy process-count gate, which would stall probes at ~1,400 procs).
+    gate_light = a.light
+    waited = 0
+    why = first_why = blocked(gate_light)
+    while why and waited < 1800:
+        if waited == 0:
+            say(f"waiting for headroom ({why})")
+        time.sleep(5)
+        waited += 5
+        why = blocked(gate_light)
+    if why:
+        say(f"headroom wait expired after 30 min ({why}); proceeding (recorded)")
+
+    if t2 - t0 >= 1 or waited:
+        gates()   # hours can pass in line: the zone and the disk are read again
+        log(f"line {run_id} lock={t1 - t0:.0f}s slot={t2 - t1:.0f}s headroom={waited}s why={first_why or '-'}")
+
+    z0 = zone_cache()
+    try:
+        cwd = os.getcwd()
+    except OSError:
+        cwd = os.environ.get("PWD", "?")  # the caller's directory was removed; the child still runs
+    env = dict(os.environ, GUARDED_RUN=run_id)
+    caller = os.getppid()
+    last_cpu = time.time(), time.monotonic()
+    known = {p: q.start for p, q in proc_table().items()}   # every process at the last look
+    proc = subprocess.Popen(cmd, env=env, start_new_session=True)
+    started, born = time.time(), time.monotonic()
+    deadline = started + a.timeout * 60
+
+    # Run marker: the reaper's source of truth for a run whose guarded dies.
+    os.makedirs(RUNS_DIR, exist_ok=True)
+    marker = os.path.join(RUNS_DIR, f"{run_id}.json")
+    try:
+        my_ls = lstart(read_proc(os.getpid()).start)
+        with open(marker + ".tmp", "w") as f:
+            json.dump({"run_id": run_id, "guarded_pid": os.getpid(), "guarded_lstart": my_ls,
+                       "child_pgid": proc.pid, "lstart": started, "deadline": deadline,
+                       "mode": mode, "cwd": cwd, "zone_start": z0[0], "cmd": joined[:300]}, f)
+        os.replace(marker + ".tmp", marker)
+    except OSError:
+        pass
+
+    log(f"start {run_id} pid={proc.pid} {mode}{'+'+a.exclusive if a.exclusive else ''}{' armed=1' if armed else ''} waited={waited}s load={load1():.0f} memfree={mem_free_pct()}% swap={swap_used_pct():.0f}% procs={nprocs()} cmd={joined[:300]}")
+
+    seen = {}  # pid -> start
+    tagged = {}  # pid -> start
+    peak = 0
+    peak_fp = 0
+    peak_cpu = 0.0
+    cpu_prev = {}  # pid -> (start, CPU seconds)
+    sustained = 0.0
+    cpu_hist = collections.deque()  # (t, seconds covered, cpu%)
+    reniced = False
+    cft = False
+    warned_light = False
+    last_tag_scan = None
+    cap_kb = a.rss_gb * 1024 * 1024
+    reason = None
+
+    ended = select.kqueue()
+    try:
+        ended.control([select.kevent(proc.pid, select.KQ_FILTER_PROC, select.KQ_EV_ADD | select.KQ_EV_ONESHOT,
+                                     select.KQ_NOTE_EXIT)], 0)
+    except OSError:
+        pass   # it has already ended; poll() says so
+
+    def rest(seconds):
+        """Sleep, or wake when the command ends."""
+        if ended.control(None, 1, seconds):
+            try:
+                proc.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                pass
+
+    def stray_crashpad(table, tags):
+        """Untagged ms-playwright crashpad handlers at ppid 1 that started inside
+        this run's window (only after a full Chrome-for-Testing run)."""
+        if not cft:
+            return []
+        res = []
+        for p, q in table.items():
+            if q.ppid != 1 or p in tags or not q.start or not started - 5 <= q.start[0] <= time.time():
+                continue
+            path = exe(p)
+            if path.startswith(PW_CACHE) and "crashpad" in path:
+                res.append(p)
+        return res
+
+    def cleanup(sig_reason=None):
+        """Everything ever seen of this run that still lives (same pid, same start), plus
+        the command's process group (a child that left its parent before the first look),
+        plus every process with this run's tag."""
+        me = os.getpid()
+        asked, forced = {}, set()      # (pid, start) -> when it was asked to stop; those killed
+        begun = time.monotonic()
+        while True:
+            proc.poll()
+            table = proc_table()
+            tags = tag_map(table)
+            found = {p for p, start in seen.items() if p in table and table[p].start == start}
+            found |= {p for p, q in table.items() if q.pgid == proc.pid}
+            found |= {p for p, rid in tags.items() if rid == run_id}
+            found |= set(stray_crashpad(table, tags))
+            if proc.returncode is None:
+                found.add(proc.pid)
+            targets = {(p, table[p].start) for p in found if p in table and p != me}
+            now = time.monotonic()
+            for k in targets:
+                if k not in asked:
+                    asked[k], sig = now, signal.SIGTERM
+                elif now - asked[k] >= 3 and k not in forced:
+                    forced.add(k)
+                    sig = signal.SIGKILL
+                else:
+                    continue
+                try:
+                    os.kill(k[0], sig)
+                except (ProcessLookupError, PermissionError):
+                    pass
+            # A program just started by a parent that has since ended may show no tag yet: macOS
+            # hides the environment of its own programs (/bin/bash, which starts Playwright's
+            # WebKit) and of any program still loading. Give what it starts time to show one.
+            young = any(q.ppid == 1 and q.start and p not in tags and known.get(p) != q.start
+                        for p, q in table.items())
+            if not targets - forced and not (young and now - begun < 1.5):
+                break
+            if now - begun > 10:
+                break
+            time.sleep(0.05)
+        return len(forced)
+
+    def drop_marker():
+        try:
+            os.unlink(marker)
+        except OSError:
+            pass
+
+    def cpu_note():
+        return f"peakCPU={peak_cpu:.0f}% cpu60={sustained:.0f}%{' reniced' if reniced else ''} footGB={peak_fp/1048576:.2f}"
+
+    def on_signal(signum, _frame):
+        n = cleanup()
+        drop_marker()
+        zone_record(run_id, mode, started, time.time(), z0, cwd, joined)
+        log(f"end {run_id} signal={signum} killed={n} peakGB={peak/1048576:.2f} {cpu_note()}")
+        sys.exit(128 + signum)
+
+    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(s, on_signal)
+
+    while proc.poll() is None:
+        table = proc_table()
+        now, tick = time.time(), time.monotonic()   # intervals by tick: a clock set back stops no reading
+        if last_tag_scan is None or tick - last_tag_scan >= 10:
+            last_tag_scan = tick
+            tagged = {p: table[p].start for p, rid in tag_map(table).items() if rid == run_id}
+        members = {p for p in [proc.pid] + descendants(proc.pid, table) if p in table}
+        members |= {p for p, start in tagged.items() if p in table and table[p].start == start}
+        for p in members:
+            if table[p].start or p not in seen:
+                seen[p] = table[p].start
+        known = {p: q.start for p, q in table.items()}
+        rss = sum(table[p].rss_kb for p in members)
+        peak = max(peak, rss)
+        if tick - last_cpu[1] >= 1:
+            span, used = tick - last_cpu[1], 0.0
+            for p in members:
+                q = table[p]
+                old = cpu_prev.get(p)
+                if old and old[0] == q.start:
+                    used += q.cpu_s - old[1]
+                elif q.start and q.start[0] >= int(last_cpu[0]):   # born since the last look
+                    used += q.cpu_s
+                cpu_prev[p] = (q.start, q.cpu_s)
+            last_cpu = now, tick
+            cpu = 100 * used / span
+            peak_cpu = max(peak_cpu, cpu)
+            peak_fp = max(peak_fp, sum(footprint_kb(p) for p in members))
+            cpu_hist.append((tick, span, cpu))
+        while cpu_hist and tick - cpu_hist[0][0] > 60:
+            cpu_hist.popleft()
+        if tick - born >= 60 and cpu_hist and tick - cpu_hist[0][0] >= 55:
+            avg = sum(d * c for _t, d, c in cpu_hist) / sum(d for _t, d, _c in cpu_hist)
+            sustained = max(sustained, avg)
+            if a.cpu_cores > 0 and not reniced and avg > a.cpu_cores * 100:
+                reniced = True
+                for p in members:
+                    try:
+                        if os.getpriority(os.PRIO_PROCESS, p) < 10:
+                            os.setpriority(os.PRIO_PROCESS, p, 10)
+                    except OSError:
+                        pass
+                log(f"renice {run_id} +10 cpu60={avg:.0f}% > {a.cpu_cores:g} cores procs={len(members)}")
+        if not cft or (mode == "light" and not warned_light):
+            hits = [c for c in (exe(p, table[p].comm) for p in members) if BROWSER_EXE.search(c)]
+            if any("Chrome for Testing" in c for c in hits):
+                cft = True
+            if hits and mode == "light" and not warned_light:
+                warned_light = True
+                log(f"browser-in-light run={run_id} exe={os.path.basename(hits[0])[:60]} cmd={joined[:200]}")
+        if rss > cap_kb:
+            top = sorted(((table[p].rss_kb, exe(p, table[p].comm)) for p in members), reverse=True)[:5]
+            reason = f"RSS {rss/1048576:.1f} GB over the {a.rss_gb} GB cap; largest: " + \
+                     ", ".join(f"{os.path.basename(c)} {r/1048576:.1f}GB" for r, c in top)
+            break
+        if now > deadline:
+            reason = f"timeout after {a.timeout:g} min"
+            break
+        if caller != 1 and not _alive(caller):
+            reason = "caller died"
+            break
+        rest(0.25 if tick - born < 10 else 2)
+
+    rc = proc.poll()
+    n = cleanup()
+    drop_marker()
+    zone_record(run_id, mode, started, time.time(), z0, cwd, joined)
+    if reason:
+        say(f"KILLED: {reason}")
+        rc = 124 if reason.startswith("timeout") else 137
+    log(f"end {run_id} rc={rc} reason={reason or '-'} leftovers_killed={n} peakGB={peak/1048576:.2f} {cpu_note()}")
+    if slot_fd is not None:
+        os.close(slot_fd)
+    sys.exit(rc if rc is not None else 1)
+
+
+if __name__ == "__main__":
+    main()
