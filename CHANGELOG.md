@@ -405,7 +405,7 @@ Changed:
   longer pass where they land, however hard the throw. At 40 times its travel a second a body
   used to go 20 % past. One let go on its rest, or past it and still going, moves no further
   out: a Sheet at its top stop stays there, and a tabs plate turns back from the hand.
-- **A Dialog, a Sheet and a popover leave without a long frame in Safari.** Each close read one duration
+- **A Dialog and a Sheet leave without a long frame in Safari.** Each close read one duration
   from the stylesheet with an empty element put beside the surface, and Safari restyled everything there.
   On a page of about 3,000 elements in a shadow root the longest frame of a close was 184 to 195 ms, and
   is 41 to 53 ms with the element inside the surface. An observer of a surface's own children sees that
