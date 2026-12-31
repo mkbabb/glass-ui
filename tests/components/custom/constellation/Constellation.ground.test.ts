@@ -157,3 +157,19 @@ it("a hand that comes back is met where the page now stands, though nothing scro
     expect(from(450)).toBe(false);
     vi.unstubAllGlobals();
 });
+
+it("a node shows at its ceiling alone", () => {
+    field({ opacityCeiling: 0.5 });
+    expect(Math.max(...fills)).toBeCloseTo(0.5, 5);
+});
+
+it.each([["light", [251, 250, 248], 2, 1.59], ["dark", [11, 10, 9], 2.69, 2.08]] as const)("glass's node colours stand off its %s page as the law has them", (theme, page, near, far) => {
+    const sheet = readFileSync(`src/styles/tokens/${theme === "light" ? "color-radius" : "dark-arm"}.css`, "utf8");
+    const lin = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    const lum = (c: readonly number[]) => 0.2126 * lin(c[0]!) + 0.7152 * lin(c[1]!) + 0.0722 * lin(c[2]!) + 0.05;
+    for (const [name, want] of [["node", near], ["node-dim", far]] as const) {
+        const c = sheet.match(new RegExp(`--constellation-${name}:\\s+rgb\\((\\d+) (\\d+) (\\d+)\\)`))!.slice(1).map(Number);
+        const [a, b] = [lum(c), lum(page)];
+        expect(Math.abs(Math.max(a, b) / Math.min(a, b) - want)).toBeLessThan(0.03);
+    }
+});

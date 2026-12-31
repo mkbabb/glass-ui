@@ -234,12 +234,11 @@
     --shadow-modal: -4px 4px 0px 0px var(--cartoon-ink-lead);
 
     /* §5c CONSTELLATION — dark arm. The dark-mode lift: the node
-       tones step UP off the ink ground (the light arm's mid-grey would vanish on
-       L6 black), the hairline goes warm off-white, the field carries a touch more
-       presence to read at all. PLAIN-hsl literals, NEVER light-dark()/var(). */
-    --constellation-node:      hsl(42 9% 72%);
-    --constellation-node-dim:  hsl(42 8% 56%);
-    --constellation-line:      hsl(45 12% 86%);
+       tones read 2.7 and 2.1 to 1, so the page's ink over a node
+       keeps 5.9 to 1, and the strongest link 1.22. PLAIN-hsl literals, NEVER light-dark()/var(). */
+    --constellation-node:      rgb(97 84 66);
+    --constellation-node-dim:  rgb(79 68 54);
+    --constellation-line:      hsl(37 38% 64%);
     /* Anomaly — brightened for the deep canvas (same neutral-default register;
        the consumer still overrides to its brand). */
     --constellation-accent:    hsl(20 70% 60%);

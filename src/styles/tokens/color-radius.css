@@ -268,12 +268,13 @@
        (the no-`light-dark(`-substring NOR transitive-`var()` static assertion).
        ═══════════════════════════════════════════════ */
     /* Node tones — readable on the warm-cream ground. The two-tone split (the
-       `dim` half rides `-node-dim`). Warm-grey ink, NOT a neutral-ladder alias. */
-    --constellation-node:      hsl(36 8% 46%);
-    --constellation-node-dim:  hsl(36 8% 60%);
-    /* Edge hairline stroke — warm near-black on cream (the plain-hsl complement
-       the slides deck reads to fix the `--foreground` light-dark() leak). */
-    --constellation-line:      hsl(24 14% 14%);
+       `dim` half rides `-node-dim`). They read 2.0 and 1.6 to 1 on the page, so the
+       page's ink over a node keeps 8 to 1. */
+    --constellation-node:      rgb(197 176 155);
+    --constellation-node-dim:  rgb(214 198 184);
+    /* Edge hairline stroke. The strongest link reads 1.13 to 1, so the page's quiet ink
+       keeps 4.5 to 1 where a link runs under it. */
+    --constellation-line:      hsl(27 25% 66%);
     /* Anomaly tint — NEUTRAL library default (a desaturated warm accent). The
        consumer overrides this (slides → `--ncsu-red`); the library does NOT
        bake a brand hue. This is the single consumer-preset boundary. */
