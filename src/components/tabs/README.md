@@ -183,7 +183,8 @@ src/components/tabs/
 │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
 │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
 │   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
-│   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
+│   ├── useTabLens.ts          # the lens a hand lifts: `lens`, on by default
+│   └── useTabDragMorph.ts     # the indicator's own drag, where `lens` is false (useDragMorph)
 ├── styles/
 │   ├── segmented.css          # the material grammar, the glide and the rest paint
 │   └── drag.css               # the liquid-tab drag affordance + travel occlusion
@@ -220,6 +221,9 @@ edit. A consumer row that wants the same colour-only hover writes
   colocation map.]
 - `useTabResponsive` — the below-breakpoint collapse to a `<Select>` (the
   `:responsive` axis). Do not re-fork the breakpoint/collapse logic in the SFC.
+- `useTabLens`: a press on the selected tab, or a slide of 6 px from any tab, lifts the pill's mark:
+  it stands 6 px past the strip, shows its words 1.15 times larger, follows the hand and lands on the
+  nearest tab. In a strip that pans, the selected tab alone gives it. `:lens="false"` turns it off.
 - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
   not hand-roll a second keyboard handler.

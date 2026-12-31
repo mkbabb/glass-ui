@@ -114,6 +114,31 @@
         display: none;
     }
 
+    /* WHILE ITS LENS IS UP a strip that pans lends its scroll to the port (stripStage.ts), so the
+       lens can stand out of the bar: the port takes the strip's padding box, cuts the tabs where
+       the strip cut them, and carries its feather as a mask that stands still. */
+    .segmented-tabs[data-lent] {
+        overflow: visible;
+    }
+    .segmented-tabs[data-lent] > .segmented-tabs__port {
+        min-inline-size: 0;
+        margin: calc(-1 * var(--_strip-pad));
+        padding: var(--_strip-pad);
+        border-radius: inherit;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-padding-inline: var(--bouncy-track-trim);
+        scrollbar-width: none;
+    }
+    .segmented-tabs__port::-webkit-scrollbar {
+        display: none;
+    }
+    .segmented-tabs[data-lent][data-overflow]:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
+        animation: none;
+        mask-size: 100% 100%;
+        mask-position: 0 0;
+    }
+
     /* THE PORT. The indicator and the tabs sit in one inner box, laid out as the strip
        laid them before it: a row of equal columns, a column on the vertical axis, a
        spaced row for the underline. The strip keeps its own box and paint, sizes to the
@@ -341,7 +366,8 @@
         /* A strip that brings a tab into view glides to it: a scroll that names no
            behaviour of its own (`useStripOverflow`'s, a press's `scrollIntoView`) takes
            the strip's. */
-        .segmented-tabs {
+        .segmented-tabs,
+        .segmented-tabs__port {
             scroll-behavior: smooth;
         }
 
@@ -353,6 +379,50 @@
                 opacity var(--duration-fast) ease,
                 background-color var(--duration-control) var(--ease-standard);
         }
+    }
+
+    /* THE LENS (useTabLens, styles/glass/lens.css) stands in for the indicator while a hand has
+       it: the same fill and edge, the row once more in the full ink, and beneath it the row with
+       no tab chosen. */
+    .segmented-lens.segmented-lens {
+        --_mark-word: var(--foreground);
+        -webkit-text-stroke: 0;
+        &[data-edged] {
+            --_lens-edge: var(--_segmented-edge, var(--ink-perimeter));
+        }
+        &[data-edged] .glass-lens__edge {
+            opacity: var(--_lens-edge);
+        }
+        & .glass-lens__row > * {
+            position: absolute;
+            box-sizing: border-box;
+            margin: 0;
+            transition: none;
+        }
+    }
+    .segmented-tabs:not(.dark *) .segmented-lens {
+        --_segmented-edge: 0.72;
+    }
+    .segmented-tabs[data-lensed] {
+        cursor: grabbing;
+        & .segmented-indicator {
+            visibility: hidden;
+            transition: none;
+        }
+        & > .segmented-tabs__port > .segmented-tab[data-active] {
+            color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
+        }
+    }
+    /* A slide along a strip that shows every tab is the lens's, from any of them, and across it
+       the page's. In a strip that pans, the lens is taken by the selected tab alone. */
+    .segmented-tabs[data-draggable]:not([data-overflow]),
+    .segmented-tabs[data-draggable] .segmented-tab[data-active] {
+        touch-action: pan-y pinch-zoom;
+        -webkit-touch-callout: none;
+    }
+    .segmented-tabs--vertical[data-draggable],
+    .segmented-tabs--vertical[data-draggable] .segmented-tab[data-active] {
+        touch-action: pan-x pinch-zoom;
     }
 
     /* ── The tab buttons ── */
@@ -455,8 +525,10 @@
 
     /* Hover on an inactive pill tab is colour only: the label goes to the full ink. No scale,
        no lift, no light. */
-    .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
-        color: var(--foreground);
+    @media (hover: hover) {
+        .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
+            color: var(--foreground);
+        }
     }
 
     .segmented-tab.is-disabled {
@@ -577,7 +649,9 @@
         color: var(--muted-foreground);
     }
 
-    .segmented-tabs--underline .segmented-tab:hover {
-        color: color-mix(in oklab, var(--foreground) 70%, transparent);
+    @media (hover: hover) {
+        .segmented-tabs--underline .segmented-tab:hover {
+            color: color-mix(in oklab, var(--foreground) 70%, transparent);
+        }
     }
 }

@@ -33,7 +33,11 @@ entry below:
   colour in dark;
 - in a right-to-left page glass's parts read right to left;
 - no part paints a sheen, a lit edge or a glow, and nothing casts a soft shadow;
-- under forced colours a selected part keeps its size.
+- under forced colours a selected part keeps its size;
+- on a SegmentedTabs strip a press on the selected tab, or a slide along the row, lifts its pill as a
+  lens that magnifies the words under it and follows; `:lens="false"` keeps 11.4's drag;
+- a dock whose places stand in a `display: contents` group reads all of them, so one too long for
+  its room no longer marks itself as fitting (`data-run-fits`).
 
 ### Glass and colour
 

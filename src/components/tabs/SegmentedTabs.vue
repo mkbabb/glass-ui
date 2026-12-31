@@ -28,6 +28,7 @@ import {
 // construction.
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
 import { useTabDragMorph } from "./composables/useTabDragMorph";
+import { useTabLens } from "./composables/useTabLens";
 import { useTabResponsive } from "./composables/useTabResponsive";
 import { useStripReading } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
@@ -40,6 +41,7 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
     orientation: "horizontal",
     activation: "automatic",
     responsive: false,
+    lens: true,
 });
 
 // Resolved `full` motion arms drag enrichment; the other modes keep selection intact.
@@ -111,6 +113,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
     vertical: isVertical,
     activation: computed(() => props.activation),
     containerRef,
+    scroller: () => scroller(),
     indicatorRef,
     buttonRefs,
 });
@@ -149,10 +152,24 @@ const { dragEnabled, drag } = useTabDragMorph({
     isVertical,
     isUnderline,
     // Drag arms only for resolved `full` motion.
-    draggable: () => motionAxis.armed.value,
+    draggable: () => motionAxis.armed.value && !props.lens,
     stripOptions,
     buttonRefs,
     model,
+});
+
+// THE LENS. A hand on the strip lifts the pill's mark, which magnifies what it covers and follows;
+// `:lens="false"` keeps the indicator's own drag (above).
+const lensOn = computed(() => props.lens && !isUnderline.value && (props.motion ?? "full") === "full");
+const { scroller } = useTabLens({
+    strip: containerRef,
+    port: portRef,
+    indicator: indicatorRef,
+    tabs: buttonRefs,
+    selected: () => stripOptions.value.findIndex((option) => option.value === stripModel.value),
+    vertical: () => isVertical.value,
+    on: () => lensOn.value,
+    select: (idx) => select(stripOptions.value[idx]!.value, idx),
 });
 
 // The mobile Select emits an untyped value; it resolves through the options, so
@@ -210,6 +227,7 @@ installPress();
         :data-motion="motionAxis.dataMotion.value"
         :data-shape="barShape"
         :data-overflow="strip.overflow.value"
+        :data-draggable="lensOn || undefined"
         :style="motionAxis.hostStyle.value"
         :class="
             cn(
