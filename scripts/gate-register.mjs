@@ -143,8 +143,13 @@ export const ROSTER_MD_PATH =
 // two rows held (the settle each token plays over, and how far a curve passes its target)
 // is read off the shipped sheet by `tests/styles/spring-curves.test.ts`. The ids are kept,
 // so both semantic-class digests stand.
+//
+// [2026-12-31 · 12.0.0-dock.1, the room's corner] Moved `d7321c82…` → `5855101c…` by one row,
+// `radius.dialog.card-bind`: a dialog's corner is the surface's and the mark, 28 px, and no
+// longer the card's. The row names the test that holds it. Its id is kept, so both
+// semantic-class digests stand.
 export const PINNED_ROSTER_SHA256 =
-    "d7321c8200ffdb2366d0faffb8201dce899dcd1cd44e5f0961da08872368bd7f";
+    "5855101c3bd9481c12b29c9d9b6957a2bb12293d4ca1b5bb6ac7805c7505047a";
 
 // The declared budget, now itself CHECKED against §B.5's heading, family table and sum
 // line rather than standing as the only independent record of the ceiling.

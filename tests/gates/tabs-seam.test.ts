@@ -219,13 +219,13 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
             );
         });
 
-        it("the indicator transition is translate/width/height on the dock spring, plus opacity", () => {
+        it("the indicator transition is translate/width/height on the dock spring, plus its fill and opacity", () => {
             const block = css.match(/\.segmented-indicator--js\s*\{[^}]*transition:([^;]*);/);
             expect(block).not.toBeNull();
             const legs = block![1]!
                 .split(/,(?![^(]*\))/)
                 .map((leg) => leg.trim().split(/\s+/)[0]);
-            expect(legs).toEqual(["translate", "width", "height", "opacity"]);
+            expect(legs).toEqual(["translate", "width", "height", "background-color", "opacity"]);
             expect(block![1]).not.toMatch(/cartoon-punch/);
             for (const leg of ["translate", "width", "height"]) {
                 expect(block![1]).toMatch(
