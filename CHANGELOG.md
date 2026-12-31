@@ -449,6 +449,8 @@ Changed:
   room no longer marks itself as fitting (`data-run-fits`).
 - In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
   could stand a pixel or two off.
+- A side dock is as wide folded as it is open. It narrowed by 6px as it folded, and every icon stepped
+  3px aside.
 - **A long Select in an embedded figure opens at its button.** Below 30rem a Select of more than seven
   options is a sheet at the foot of the window. In an iframe as tall as its figure that foot can be a
   screen below the reader, who saw none of the list. In a frame, of this site or another, the list now
