@@ -91,6 +91,13 @@
         -webkit-text-stroke: 0.35px transparent;
     }
 
+    /* An Avatar, an icon or a picture stands in the block pad, so it grows no item of one row.
+       A column, a tile and a pad of the site's own are left as they are. */
+    .toggle-group__item:not([class*="flex-col"], [class*=" p-"], [class*=" py-"], [class*=" pt-"], [class*=" pb-"], [data-shape="cell"])
+        > :is(.avatar, svg, img) {
+        margin-block: calc(var(--toggle-group-item-size) * -0.15);
+    }
+
     /* An icon gains the same weight by its own line: its stroke goes to `--glyph-stroke-on`
        and comes back on the fill's clock. An icon that is a filled shape has no line to
        thicken, so it gains one in its own ink. */
