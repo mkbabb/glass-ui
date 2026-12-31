@@ -292,10 +292,12 @@ function onPress(event: PointerEvent): void {
     leftToPage = false;
     const finger = event.pointerType === "touch" || event.pointerType === "pen";
     if (replaying || !finger || props.disabled || !event.isTrusted) {
-        // A press that reached the root under a floating thumb is that thumb's, so the
-        // thumb is grabbed where it is.
-        const thumb = replaying || props.disabled ? null : nearestThumb(event);
-        if (thumb && !(event.target as Element).closest(".slider-thumb")) {
+        // A press that reached the root under a floating thumb is that thumb's, and one on a
+        // thumb's reach, where it lies over the other end of a close range, is the nearer
+        // end's. Either is handed to its thumb, which is grabbed where it is.
+        const pressed = (event.target as Element).closest(".slider-thumb");
+        const thumb = replaying || props.disabled ? null : nearestThumb(event, pressed);
+        if (thumb && thumb !== pressed) {
             event.stopImmediatePropagation();
             event.preventDefault();
             replayPress(thumb, event, event);
@@ -335,13 +337,14 @@ function popoverOpen(el: Element | null): boolean {
     return !!el && "showPopover" in el && el.matches(":popover-open");
 }
 
-/** On a thumb's target, the thumb nearest the press along the track. Under a coarse
- *  pointer each thumb's target is the touch floor wide (styles.css), so two ends of a
- *  range set close share some of it, and the later end's target lies over the earlier
- *  end. The finger takes the end it is nearer. Anywhere else, nothing: the track's
- *  press stays the track's. A floating body takes no pointer, so a press under one of
- *  its thumbs reaches the root, and the thumb is found under the press point. */
-function nearestThumb(event: PointerEvent): Element | null {
+/** On a thumb's target, the thumb nearest the press along the track. Each thumb's target
+ *  runs past its disc, to 24 px under a mouse and to the touch floor under a finger
+ *  (styles.css), so two ends of a range set close share some of it, and the later end's
+ *  target lies over the earlier end. The press takes the end it is nearer, and between two
+ *  as near, `pressed`. Anywhere else, nothing: the track's press stays the track's. A
+ *  floating body takes no pointer, so a press under one of its thumbs reaches the root, and
+ *  the thumb is found under the press point. */
+function nearestThumb(event: PointerEvent, pressed: Element | null = null): Element | null {
     const target = event.target;
     if (!(target instanceof Element)) return null;
     const body = bodyRef.value;
@@ -359,7 +362,7 @@ function nearestThumb(event: PointerEvent): Element | null {
         const box = thumb.getBoundingClientRect();
         const centre = vertical ? box.top + box.height / 2 : box.left + box.width / 2;
         const off = Math.abs(at - centre);
-        if (off < least) {
+        if (off < least || (off === least && thumb === pressed)) {
             least = off;
             nearest = thumb;
         }

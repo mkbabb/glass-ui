@@ -279,8 +279,21 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 552 KiB = 565,248 B, 542 B over the graph; the
 //    count is unchanged.
+//
+// ── [2026-12-30 · 11.4.2, the mark on a sheet's hidden header] 552 -> 553 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds of 11.4.1, of 11.4.2 before its last rows, and of
+//    11.4.2 joined: 564,706 B, 564,982 B and 565,658 B, 58 + 1 files each, 410 B past 552 KiB.
+//    All 952 B are in the entry chunk: 276 for the dock that announces a press once, and 676
+//    for the mark a bottom sheet keeps on its leading header, and a server writes, in place of
+//    four rules that tested the `style` attribute. The shell's navigation sheet mounts at
+//    boot, so its code can't leave. The resting rate of the Aurora and the Blob, and the
+//    Select's rows, add none: the shell loads neither at boot.
+//
+//    SO: the byte ceiling is rebound to 553 KiB = 566,272 B, 614 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 552 * 1024;
+const MAX_EAGER_JS_BYTES = 553 * 1024;
 
 export interface BootGraphViolation {
     file: string;

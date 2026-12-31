@@ -136,15 +136,61 @@
    and, at either end of the travel, ends at the box's own end: a slider adds no width to
    its page. The ends of a range reach toward each other the same way, so two ends set
    close share some of their targets; there the press is the nearer end's (Slider.vue,
-   `nearestThumb`). */
+   `nearestThumb`).
+   UNDER A MOUSE THE FLOOR IS 24PX (WCAG 2.5.8) and only the targets take it: the box keeps
+   the band's height, so nothing beside the slider moves, and the band's own reach (the
+   root's `::before`) and each thumb's run past it, unseen. A thumb's reach is placed by its
+   insets here, not by `translate`, and under `:where()`, so a site that draws in this
+   pseudo, or sets its own reach there, wins with any rule of its own, in either order. */
+.glass-slider {
+    --slider-target-floor: max(var(--slider-track-height, 0.375rem), 24px);
+    --slider-end-slop: calc(
+        var(--slider-target-floor) - var(--slider-track-height, 0.375rem)
+    );
+}
+
+@media not (pointer: coarse) {
+    :where(.glass-slider)::before {
+        content: "";
+        position: absolute;
+        inset-block: calc(-0.5 * var(--slider-end-slop));
+        inset-inline: 0;
+    }
+
+    :where(.glass-slider[data-orientation="vertical"])::before {
+        inset-block: 0;
+        inset-inline: calc(-0.5 * var(--slider-end-slop));
+    }
+
+    :where(.glass-slider) .slider-thumb::after {
+        --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        content: "";
+        position: absolute;
+        inset-block: var(--slider-reach-across);
+        inset-inline: var(--slider-reach-back) var(--slider-reach-on);
+    }
+
+    :where(.glass-slider[data-inverted]) .slider-thumb::after {
+        inset-inline: var(--slider-reach-on) var(--slider-reach-back);
+    }
+
+    :where(.glass-slider[data-orientation="vertical"]) .slider-thumb::after {
+        inset-block: var(--slider-reach-on) var(--slider-reach-back);
+        inset-inline: var(--slider-reach-across);
+    }
+
+    :where(.glass-slider[data-orientation="vertical"][data-inverted]) .slider-thumb::after {
+        inset-block: var(--slider-reach-back) var(--slider-reach-on);
+    }
+}
+
 @media (pointer: coarse) {
     .glass-slider {
         --slider-target-floor: max(
             var(--slider-track-height, 0.375rem),
             var(--slider-touch-target, 2.75rem)
-        );
-        --slider-end-slop: calc(
-            var(--slider-target-floor) - var(--slider-track-height, 0.375rem)
         );
     }
 
@@ -548,7 +594,8 @@
        so the ramp shows through. */
     opacity: 1;
     background: transparent;
-    border: 2px solid var(--background);
+    --slider-thumb-edge: 2px;
+    border: var(--slider-thumb-edge) solid var(--background);
     box-shadow: var(--shadow-sm);
 }
 

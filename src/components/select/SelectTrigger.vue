@@ -8,7 +8,8 @@ export interface SelectTriggerProps {
 </script>
 
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { useEventListener } from "@vueuse/core";
+import { computed, onActivated, onMounted, ref, useAttrs, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
@@ -31,6 +32,50 @@ const props = defineProps<SelectTriggerProps>();
 const attrs = useAttrs();
 const openInput = injectSelectOpenInput();
 const selectRoot = injectSelectRootContext(null);
+/* What the site's class says of the height. The trigger's least height is its value's, so it
+ * grows with its text (control-surfaces.css), except where that would move it at rest:
+ * - a height that comes from the content, or is a share of the parent's, keeps the padding
+ *   that makes it, and a content height grows of itself;
+ * - a layout in which the value isn't one line centred in the height keeps its padding too,
+ *   since there the padding places the value;
+ * - type whose line is past the sheet's `--_select-line` at the usual size keeps one line in
+ *   the height it had, since the sheet can't tell it from smaller type a reader has enlarged.
+ *   `enlarged-text` in the tests holds this list against every type class glass publishes.
+ * `data-grows` marks the rest, and says whether the class pads the trigger too. */
+const OWN_HEIGHT = /(?:^|[\s:!])(?:min-)?h-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
+const OWN_LAYOUT = /(?:^|[\s:!])(?:(?:(?:inline-)?(?:block|grid)|flow-root|box-content)(?![\w-])|flex-(?:col|wrap)|items-(?!center)|p[tb]-)/;
+const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:(?:sub)?heading|title|display|hero|prose|math-body|mono-prose|proportional|[2-9]xl)|leading-(?:relaxed|loose|prose|[89]|\d\d))(?!\w)/;
+const PADDED = /(?:^|[\s:!])py?-/;
+const siteClass = computed(() => cn(props.class));
+const large = computed(() => LARGE_TYPE.test(siteClass.value));
+const grows = computed(() =>
+    large.value || OWN_HEIGHT.test(siteClass.value) || OWN_LAYOUT.test(siteClass.value)
+        ? undefined
+        : PADDED.test(siteClass.value)
+          ? "padded"
+          : "",
+);
+/* A value takes a second line only in a trigger that can hold it: one whose least height
+ * follows its content, or whose height does with no `max-height`. A class or a rule of the
+ * site's own can change either, and so can a media query in one, so the browser is asked again
+ * when the window's size changes. An engine that can't say keeps the one line. A trigger off
+ * the page (`<KeepAlive>`) has no styles to read: it keeps its last answer, and asks when it
+ * comes back. */
+const trigger = ref<{ $el: HTMLElement } | null>(null);
+const canGrow = ref(true);
+function readGrowth(): void {
+    const style = trigger.value?.$el.computedStyleMap?.();
+    const says = (name: string) => String(style?.get(name));
+    canGrow.value =
+        /content$/.test(says("min-height")) || (/^auto$|content$/.test(says("height")) && says("max-height") === "none");
+}
+function readAgain(): void {
+    if (trigger.value?.$el.isConnected) readGrowth();
+}
+onMounted(readGrowth);
+onActivated(readAgain);
+useEventListener("resize", readAgain, { passive: true });
+watch(siteClass, readAgain, { flush: "post" });
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
     return forwarded;
@@ -53,8 +98,10 @@ const forwardedAttrs = computed(() => {
        without it a trigger a host sets lower (a compact `h-8`) painted under the touch
        target on a phone. -->
     <RekaSelectTrigger
+        ref="trigger"
         data-slot="select-trigger"
         data-control-target
+        :data-grows="grows"
         v-bind="forwardedAttrs"
         :disabled="props.disabled"
         @pointerdown="openInput?.mark('pointer')"
@@ -68,7 +115,9 @@ const forwardedAttrs = computed(() => {
                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
-                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between px-3 py-2 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-1 transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                large || !canGrow ? '[&>span]:line-clamp-1' : '[&>span]:line-clamp-(--_select-lines)',
+                grows === undefined && 'py-2',
                 props.class,
             )
         "

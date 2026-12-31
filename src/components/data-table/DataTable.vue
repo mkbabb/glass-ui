@@ -32,6 +32,7 @@ import {
 } from "./composables/useDataTableRowIdentity";
 import { useDataTableResponsive } from "./composables/useDataTableResponsive";
 import { useDataTableFit } from "./composables/useDataTableFit";
+import { revealRow } from "./composables/revealRow";
 import { cn } from "../_shared/class-names";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
 
@@ -306,7 +307,14 @@ function onRowKeydown(event: KeyboardEvent, entry: RowEntry<T>): void {
     if (!next) return;
     event.preventDefault();
     emit("update:tabbableRowId", next.key);
-    void nextTick(() => rowEls.get(next.key)?.focus({ preventScroll: true }));
+    void nextTick(() => {
+        const row = rowEls.get(next.key);
+        if (!row) return;
+        // The focus scrolls nothing itself: the browser's own reveal puts a row under the
+        // sticky header and moves the table sideways.
+        row.focus({ preventScroll: true });
+        revealRow(row);
+    });
 }
 
 const tabbableKey = computed<PropertyKey | null>(() => {

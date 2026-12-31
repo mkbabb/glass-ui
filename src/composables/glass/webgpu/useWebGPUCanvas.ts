@@ -298,6 +298,7 @@ export function createWebGPUCanvas(
         composeIntersectionPark: options.composeIntersectionPark,
         intersectionRootMargin: options.intersectionRootMargin,
         revealBloom: options.revealBloom,
+        idleHz: options.idleHz,
         onContextStateChange: (state) => {
             if (state === "lost") {
                 options.onContextStateChange?.(state);

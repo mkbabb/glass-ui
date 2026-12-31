@@ -174,6 +174,15 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
     });
 
+    it("under a mouse the floor is 24 px, taken by the targets and never by the box", () => {
+        const mouse = live.slice(0, live.indexOf("@media (pointer: coarse)"));
+        expect(mouse).toMatch(/--slider-target-floor:\s*max\(var\(--slider-track-height, 0\.375rem\), 24px\)/);
+        expect(mouse).toMatch(/:where\(\.glass-slider\)::before\s*\{[^}]*inset-block:\s*calc\(-0\.5 \* var\(--slider-end-slop\)\)/);
+        expect(mouse).not.toMatch(/min-(?:block|inline)-size:\s*var\(--slider-target-floor\)/);
+        // Insets alone, so a site that sets its place on this pseudo has all of it.
+        expect(mouse).not.toMatch(/\.slider-thumb::after\s*\{[^}]*translate:/);
+    });
+
     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
         // The premise the whole exoneration rests on. The scrubber's thumb paints so its
         // value end shows at min and max: a disc of `--slider-track-height` on both axes,
