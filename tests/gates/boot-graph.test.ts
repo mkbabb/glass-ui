@@ -305,7 +305,11 @@ const MAX_MODULEPRELOADS = 68;
 //    after it are the rest of the release together, not split by part; one of them is the
 //    theme's crossfade, whose source (`useGlobalDark.ts`) goes from 13.9 to 30.4 KB.
 //    SO: the byte ceiling is rebound to 570 KiB = 583,680 B, 308 B over the graph.
-const MAX_EAGER_JS_BYTES = 570 * 1024;
+// ── [2026-12-31 · 11.6.0] 570 -> 572 KiB.
+//    584,299 B in the same 66 files, on a fresh demo build of 95b645d84. Two files grew: the
+//    index by 736 B, which holds the sheet and its copied corners, and the Dialog's by 127.
+//    SO: the byte ceiling is rebound to 572 KiB = 585,728 B, 1,429 B over the graph.
+const MAX_EAGER_JS_BYTES = 572 * 1024;
 
 export interface BootGraphViolation {
     file: string;
