@@ -1,7 +1,8 @@
 # glass.babb.dev: the demo (dist-demo/) on the Cloudflare Pages project `glass`.
 # The site tracks the published package, so it deploys only after the `release`
 # workflow has published a plain vX.Y.Z tag that npm now serves as `latest`. A
-# prerelease tag or a `--tag v10` maintenance publish skips, loud and green.
+# prerelease tag or a `--tag v10` maintenance publish skips, loud and green. Any other release
+# tag that ends with nothing deployed fails the run.
 # Manual dispatch names a tag; `rollback` redeploys an older tag (it skips the
 # `latest` check). Only a tag that carries this workflow, demo/_headers,
 # scripts/check-served.mjs and the assets/404.html plugin can deploy: an older tag
@@ -48,7 +49,7 @@ jobs:
         name: build + ship → Cloudflare Pages (glass)
         if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
         runs-on: ubuntu-24.04
-        timeout-minutes: 30
+        timeout-minutes: 45
         env:
             # A tag-push run's head_branch is the tag name.
             TAG: ${{ github.event.workflow_run.head_branch || inputs.tag }}
@@ -67,19 +68,21 @@ jobs:
             # The release line: a plain vX.Y.Z whose package.json version npm serves as
             # `latest`. npm can lag the publish, so poll until the version is visible
             # under some dist-tag; under any tag but `latest` it is a maintenance or
-            # prerelease publish and the deploy skips.
+            # prerelease publish and the deploy skips. Fifteen minutes, since npm has taken more
+            # than five to show a version.
             - name: Release line (plain vX.Y.Z, npm `latest`)
               id: line
               run: |
                   set -uo pipefail
                   skip() { echo "::warning title=deploy SKIPPED::$1"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; }
+                  fail() { echo "::error title=nothing DEPLOYED::$1"; exit 1; }
                   [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || skip "tag '${TAG}' is not a plain vX.Y.Z: nothing was deployed."
                   PKG="$(node -p "require('./package.json').version")"
-                  [ "v${PKG}" = "$TAG" ] || skip "tag ${TAG} != package.json ${PKG}: nothing was deployed."
+                  [ "v${PKG}" = "$TAG" ] || fail "tag ${TAG} != package.json ${PKG}: nothing was deployed."
                   if [ "$ROLLBACK" = "true" ]; then
                     echo "rollback: deploying ${TAG} without the npm latest check"; echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
                   fi
-                  for i in $(seq 1 20); do
+                  for i in $(seq 1 60); do
                     TAGS="$(npm view @mkbabb/glass-ui dist-tags --json 2>/dev/null || echo '{}')"
                     LATEST="$(printf '%s' "$TAGS" | jq -r '.latest // empty')"
                     if [ "$LATEST" = "$PKG" ]; then
@@ -87,10 +90,10 @@ jobs:
                     fi
                     OTHER="$(printf '%s' "$TAGS" | jq -r --arg v "$PKG" 'to_entries[] | select(.value == $v and .key != "latest") | .key' | head -1)"
                     [ -n "$OTHER" ] && skip "${PKG} is published under the dist-tag '${OTHER}', not latest (${LATEST}): nothing was deployed."
-                    echo "try ${i}/20: npm latest is ${LATEST:-unknown}, ${PKG} not visible yet; waiting"
+                    echo "try ${i}/60: npm latest is ${LATEST:-unknown}, ${PKG} not visible yet; waiting"
                     sleep 15
                   done
-                  skip "npm never showed ${PKG} as latest (latest: ${LATEST:-unknown}): nothing was deployed. Re-run, or dispatch with this tag once the registry catches up."
+                  fail "npm never showed ${PKG} as latest (latest: ${LATEST:-unknown}): nothing was deployed. Re-run, or dispatch with this tag once the registry catches up."
             - uses: actions/setup-node@v5
               if: steps.line.outputs.go == 'true'
               with:
@@ -117,8 +120,8 @@ jobs:
                   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
               run: |
                   if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-                    echo "::warning title=deploy SKIPPED::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set on this repo: the demo built, nothing was deployed, and the asserts did not run. Set both secrets to arm the deploy."
-                    echo "present=false" >> "$GITHUB_OUTPUT"
+                    echo "::error title=nothing DEPLOYED::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not set on this repo: the demo built, nothing was deployed, and the asserts did not run. Set both secrets to arm the deploy."
+                    exit 1
                   else
                     echo "present=true" >> "$GITHUB_OUTPUT"
                   fi

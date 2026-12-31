@@ -173,7 +173,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
          * not a disc) rode bundler ordering rather than the cascade. The register's own
          * fallback idiom removes the tie: the ROLE declares or it does not, and the
          * face's `var()` fallback is the disc every non-declaring member wears. */
-        expect(checkbox).toContain("--control-bit-radius: var(--radius-mark)"); // 4, the mark role
+        expect(checkbox).toContain("--control-bit-radius: min(var(--radius-mark), 4px)");
         expect(register).toContain(
             "border-radius: var(--control-bit-radius, var(--radius-pill))",
         );
@@ -215,9 +215,10 @@ describe("W-CONTROL-BIT — the binary triad", () => {
             /^\s*--control-ring:/m,
         );
 
-        // the two rim legs are byte-identical at rest and under focus
+        // the rim is listed once, at rest; focus leaves the shadow alone and adds no glow
         const rims = [...register.matchAll(/var\(--glass-rim-top\),\s*\n?\s*var\(--glass-rim-bottom\)/g)];
-        expect(rims.length).toBe(2);
+        expect(rims.length).toBe(1);
+        expect(register).not.toMatch(/0 0 8px/);
 
         // the ring lives on `outline`; no lane sheet delivers focus on box-shadow
         expect(register).not.toContain("--focus-ring-shadow");

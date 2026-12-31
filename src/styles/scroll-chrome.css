@@ -3,27 +3,32 @@
  *
  *   .scroll-chrome                    the bar, expanded; at rest it paints nothing here
  *   .scroll-chrome[data-collapsed]    the bar collapsed: smaller, toward the edge it hangs
- *                                     from, and lifted off the page by a shadow
+ *                                     from, and parted from the page by one line
  *
  * The collapse is a state. `useScrollChrome` sets `data-collapsed` once per change of
- * scroll direction and this sheet plays the change on the bar's scale and the shadow's
+ * scroll direction and this sheet plays the change on the bar's scale and the line's
  * opacity, both on the dock row's curve and clock, so a turn part way through goes back
  * from where the bar is. Its box never changes, its own glass keeps its blur, and its words
  * keep their full ink.
  *
- * The shadow is `::after`'s, faded in by its opacity. It follows the bar's own corner, and
+ * The line is `::after`'s, faded in by its opacity. It follows the bar's own corner, and
  * `::after` stands in the bar, so the bar is positioned (sticky, fixed, or the relative
  * this sheet gives one that is not) and draws no `::after` of its own.
  *
- * Under reduced motion the bar keeps its size, and the shadow alone fades.
+ * Under reduced motion the bar keeps its size, and the line alone fades.
  */
 
 /* The depths, for a site to set per bar. */
 :root {
     /* The collapsed bar's size is `1 - this`. */
     --chrome-shrink-depth: 0.12;
-    /* The shadow's ink, over a floor of 6%. */
-    --chrome-shadow-lift: 18%;
+    /* The strength of the one line that parts the bar from what has scrolled under it: the
+       plate's edge. */
+    --chrome-shadow-lift: 12%;
+}
+
+.dark {
+    --chrome-shadow-lift: 14%;
 }
 
 @layer components.glass {
@@ -37,18 +42,16 @@
         transition: scale var(--spring-dock-duration) var(--spring-dock);
     }
 
-    .scroll-chrome::after {
+    /* A bar on a glass tier draws its own border and takes no second line. */
+    .scroll-chrome:where(
+            :not(.glass-wash, .glass-quiet, .glass-resting, .glass-floating, .glass-overlay)
+        )::after {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
         pointer-events: none;
-        box-shadow: 0 8px 20px
-            color-mix(
-                in srgb,
-                var(--shadow-color) calc(6% + var(--chrome-shadow-lift)),
-                transparent
-            );
+        box-shadow: inset 0 0 0 1px rgb(from var(--foreground) r g b / var(--chrome-shadow-lift));
         opacity: 0;
         transition: opacity var(--spring-dock-duration) var(--spring-dock);
     }

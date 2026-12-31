@@ -127,6 +127,8 @@ export interface WebGLCanvasOptions {
     intersectionRootMargin?: string;
     /** Fire the one-shot cold-first-visible entrance bloom via `data-substrate-reveal`. Default `false`. */
     revealBloom?: boolean;
+    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
+    idleHz?: number | (() => number);
     /**
      * Build the program + geometry on a fresh context. Called on `arm()` AND on
      * every `webglcontextrestored`. Returns the per-frame hooks.
@@ -216,6 +218,7 @@ export function createWebGLCanvas(
         composeIntersectionPark: options.composeIntersectionPark,
         intersectionRootMargin: options.intersectionRootMargin,
         revealBloom: options.revealBloom,
+        idleHz: options.idleHz,
         onContextStateChange: options.onContextStateChange,
         onContextError: options.onContextError,
         buildContext,

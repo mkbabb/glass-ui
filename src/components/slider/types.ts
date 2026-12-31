@@ -26,6 +26,15 @@ export interface SliderProps extends FormFieldProps {
     size?: SliderSize;
     /** Decorative checkpoints in the numeric domain; they never snap the value. */
     marks?: readonly number[];
+    /**
+     * Draw each value the Slider can rest on as a dot, on a thicker band whose length its
+     * stops set. `"auto"` does so where `step` cuts the range into 16 stops or fewer, `true`
+     * whatever the count, and `"fill"` spreads the stops over the row. A spectrum draws none,
+     * and `marks` draws nothing beside them. The `stop` slot puts a mark in a dot's seat,
+     * and `word` a word under it (a horizontal Slider's). Off by default; `"auto"` is
+     * 12.0.0's default.
+     */
+    stops?: boolean | "auto" | "fill";
     invalid?: boolean;
     motion?: Motion;
     /**

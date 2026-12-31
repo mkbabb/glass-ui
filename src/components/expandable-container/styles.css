@@ -62,26 +62,44 @@
         }
     }
 
-    /* FROM AN ORIGIN the panel travels on the frame the component writes from the
-       origin's rect (`_shared/overlay/origin.ts`), and its opacity rides the same curve on
-       the same clock, so it is `1 − p` on every frame, the Dialog's rule: laid out at the
-       layer's size, the panel on its origin is that layout scaled down, and it is seen
-       only as it nears its own size. It comes home on the panel's clock above and returns
-       on the exit clock below. */
-    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"] {
-        transform-origin: 50% 50%;
-        transition:
-            transform var(--spring-dock-duration) var(--spring-dock),
-            opacity var(--spring-dock-duration) var(--spring-dock);
+    /* FROM AN ORIGIN a plate on the card's ground grows to the layer (`grow-away.ts`), and the
+       content comes up in it: the layer dims by a scrim of its own, under the plate, and the
+       panel takes no travel here. */
+    .expandable-container__under {
+        display: contents;
+    }
+    .expandable-container__scrim,
+    .expandable-container__plate {
+        position: fixed;
+        pointer-events: none;
+    }
+    .expandable-container__scrim {
+        inset: 0;
+        background-color: var(--overlay-scrim);
+    }
+    .expandable-container__plate {
+        /* Its line lands past the window. */
+        inset: -1px;
+        border: 1px solid transparent;
+        background-color: var(--card);
+    }
+    .expandable-container[data-state="expanded"][data-origin] {
+        background-color: transparent;
+        transition: none;
+    }
+    .expandable-container[data-state="expanded"][data-origin] > [data-part="panel"],
+    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
+        opacity: 1;
+        scale: 1;
+        transition: none;
         @starting-style {
-            opacity: 0;
+            opacity: 1;
             scale: 1;
         }
     }
 
     /* A panel held for its `moved` hook waits unseen where its entrance starts, so it comes
-       in drawn; from an origin it waits laid over the origin, unseen (the component's
-       frame). The scrim comes in meanwhile. */
+       in drawn. The scrim comes in meanwhile. */
     .expandable-container[data-state="expanded"][data-hold]:not([data-origin]) > [data-part="panel"] {
         opacity: 0;
         scale: 0.78;
@@ -100,14 +118,6 @@
         scale: 0.78;
         transition:
             scale var(--spring-dock-exit-duration) var(--exit-curve),
-            opacity var(--spring-dock-exit-duration) var(--exit-curve);
-    }
-
-    .expandable-container[data-state="expanded"][data-origin][data-leaving] > [data-part="panel"] {
-        opacity: 0;
-        scale: 1;
-        transition:
-            transform var(--spring-dock-exit-duration) var(--exit-curve),
             opacity var(--spring-dock-exit-duration) var(--exit-curve);
     }
 

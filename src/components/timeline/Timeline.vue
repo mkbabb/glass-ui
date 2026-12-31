@@ -520,8 +520,6 @@ installPress();
         inline-size: var(--timeline-track-h);
         border-radius: var(--radius-pill);
         background: var(--tl-accent);
-        /* The library's ONE lit leg, not a second white minted beside it. */
-        box-shadow: var(--glass-rim-top);
         transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
         pointer-events: none;
     }

@@ -406,8 +406,11 @@
      * region; either way the rows would pass under the ✕, so that sheet keeps the grip's
      * row, as a sheet with no header does. A selector cannot see whether a box renders, so
      * "shows" is read from the markup: not the class `sr-only` or `hidden` (Tailwind's), not
-     * the `hidden` attribute, and not an inline `display: none` (`v-show`). A header a site
-     * hides with a class of its own still takes the row.
+     * the `hidden` attribute, and not `data-unshown`, the mark on a header that an inline
+     * `display: none` (`v-show`) hides (`SheetContent.vue`). No rule may test the `style`
+     * attribute itself: in a `:has()` it makes every inline style write on the page look back
+     * over its ancestors, sheet or no sheet. A header a site hides with a class of its own
+     * still takes the row.
      *
      * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
      * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
@@ -419,7 +422,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
     ) {
@@ -433,7 +436,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
             > [data-slot="sheet-detent-handle"]
@@ -453,7 +456,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
             > [data-slot="sheet-content-region"]
@@ -470,7 +473,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
             > [data-slot="sheet-content-region"]
@@ -521,6 +524,10 @@
     :where([data-slot="sheet-content"][data-surface="glass"]) {
         backdrop-filter: none;
     }
+    /* A sheet that grows out of what was pressed is cut as one box, so its glass is its own. */
+    [data-slot="sheet-content"][data-surface="glass"][data-origin] {
+        backdrop-filter: var(--glass-blur-floating);
+    }
 
     /* A light glass sheet shows the scrim through it, so under the strong scrim (80 %) its
      * words read 1.7:1 over a blank page. A strong scrim firms its plate as a request for
@@ -541,7 +548,7 @@
     }
 
     :where([data-slot="glass-graded-halo"]) {
-        /* The shade the band grades: the scrim's ink at the overlay plate's weight in
+        /* The shade under the plate: the scrim's ink at the overlay plate's weight in
            light, whose plate is the card and would draw a glow, and that plate in dark. */
         --_halo-ink: color-mix(in oklab, var(--overlay-scrim-ink) 22%, transparent);
         position: fixed;
@@ -553,22 +560,11 @@
         /* one rung under the surface it grades, so the plate is never sampled through it */
         z-index: calc(var(--z-modal) - 1);
         pointer-events: none;
-        background: linear-gradient(
-            var(--sheet-edge-direction),
-            color-mix(in oklab, var(--_halo-ink) 10%, transparent) 0,
-            color-mix(in oklab, var(--_halo-ink) 16%, transparent) 40px,
-            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 120px,
-            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 100%
-        );
+        /* One frost and one shade over the whole plate. It ramped in over 120 px from the
+           sheet's edge, which drew a band of light there. */
+        background: color-mix(in oklab, var(--_halo-ink) 34%, transparent);
         backdrop-filter: blur(calc(34px * var(--glass-level)))
             saturate(var(--glass-saturate));
-        mask-image: linear-gradient(
-            var(--sheet-edge-direction),
-            rgb(0 0 0 / 0.325) 0,
-            rgb(0 0 0 / 0.45) 40px,
-            black 120px,
-            black 100%
-        );
     }
 
     /* The live-behind band, one rung under the surface — which is itself one under the dock. */
@@ -579,31 +575,44 @@
         z-index: calc(var(--z-dock) - 2);
     }
 
-    /* The ramp's axis and the plate's own two inner corners, per edge. The radii are the
-     * SURFACE's — the sampler is its shape, so it takes the same logical longhands rather than
-     * a second set that could diverge from it under `direction: rtl`. */
-    :where([data-slot="glass-graded-halo"][data-side="top"]) {
-        --sheet-edge-direction: to top;
-        border-end-start-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
-    }
-    :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
-        --sheet-edge-direction: to bottom;
-        border-start-start-radius: var(--radius-surface);
-        border-start-end-radius: var(--radius-surface);
-    }
-    :where([data-slot="glass-graded-halo"][data-side="left"]) {
-        --sheet-edge-direction: to left;
-        border-start-end-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
-    }
-    :where([data-slot="glass-graded-halo"][data-side="right"]) {
-        --sheet-edge-direction: to right;
-        border-start-start-radius: var(--radius-surface);
-        border-end-start-radius: var(--radius-surface);
+    /* The room's corner, its pad and the mark: 28. The plate and its frost read the one sum. */
+    :where([data-slot="sheet-content"], [data-slot="glass-graded-halo"]) {
+        --_room-corner: calc(var(--radius-surface) + var(--radius-mark));
     }
 
-    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
+    /* The plate's corners: the two inner ones per edge, and all four
+     * where the plate stands clear of its edge (no `data-flush`, the plate's own mark), so no
+     * square corner of blur shows past a round one. A plate a site gives corners of its own is
+     * copied (`--_plate-corners`, SheetContent.vue). */
+    :where([data-slot="glass-graded-halo"]:not([data-flush])) {
+        border-radius: var(--_room-corner);
+    }
+    :where([data-slot="glass-graded-halo"][data-side="top"]) {
+        border-end-start-radius: var(--_room-corner);
+        border-end-end-radius: var(--_room-corner);
+    }
+    :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
+        border-start-start-radius: var(--_room-corner);
+        border-start-end-radius: var(--_room-corner);
+    }
+    :where([data-slot="glass-graded-halo"][data-side="left"]) {
+        border-start-end-radius: var(--_room-corner);
+        border-end-end-radius: var(--_room-corner);
+    }
+    :where([data-slot="glass-graded-halo"][data-side="right"]) {
+        border-start-start-radius: var(--_room-corner);
+        border-end-start-radius: var(--_room-corner);
+    }
+
+    :where([data-slot="glass-graded-halo"][data-corners]) {
+        border-radius: var(--_plate-corners);
+    }
+
+    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE — while the
+     * plate is flush with its edge. A plate that stands clear of its edge has page beyond
+     * it, where the surplus would show as a second, square blur, so there the sampler takes
+     * the plate's own box at every rung; and so it does under corners a site gives the plate,
+     * two of which would else lie at the surplus's far end, past the window.
      *
      * A backdrop sample is re-derived whenever the box it is taken over changes, and on this
      * arm that box IS the rung, so a drag re-filters a region of a new size on every frame of
@@ -626,19 +635,19 @@
      * PHYSICAL, per this file's lines 24-26: the side names, the ramp directions and the
      * placements are all physical, and releasing a LOGICAL inset among them anchored the ramp
      * ±865px off its own edge under `direction: rtl`. */
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="bottom"]) {
         height: 100dvh;
         bottom: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="top"]) {
         height: 100dvh;
         top: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="left"]) {
         width: 100dvw;
         left: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="right"]) {
         width: 100dvw;
         right: auto;
     }
@@ -835,20 +844,20 @@
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-end-start-radius: var(--_room-corner);
+        border-end-end-radius: var(--_room-corner);
     }
     :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--radius-surface);
-        border-start-end-radius: var(--radius-surface);
+        border-start-start-radius: var(--_room-corner);
+        border-start-end-radius: var(--_room-corner);
     }
     :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-start-end-radius: var(--_room-corner);
+        border-end-end-radius: var(--_room-corner);
     }
     :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--radius-surface);
-        border-end-start-radius: var(--radius-surface);
+        border-start-start-radius: var(--_room-corner);
+        border-end-start-radius: var(--_room-corner);
     }
 
     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens

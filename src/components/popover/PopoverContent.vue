@@ -27,6 +27,8 @@ import {
     useRootScrollLock,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
+import GrowPlate from "../_shared/overlay/GrowPlate.vue";
+import { useGrowHost } from "../_shared/overlay/grow-host";
 import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import { usePopoverUnion } from "./popoverContext";
 
@@ -253,6 +255,12 @@ function holdPage(plate: Element): () => void {
         document.removeEventListener("focusin", back, true);
     };
 }
+/* A plate that grows lies over the glass that holds its trigger, and is that glass. */
+const grow = useGrowHost({
+    open: () => popoverRoot?.open.value ?? false,
+    trigger: () => (props.reference ? undefined : popoverRoot?.triggerElement.value),
+    side: () => props.side,
+});
 const contentRef = ref();
 let releasePage: (() => void) | undefined;
 const release = () => {
@@ -278,7 +286,7 @@ const leaving = useLeavingPopper({
     open: () =>
         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
         false,
-    anchor: () => props.reference ?? restingAnchor(ownTrigger.value),
+    anchor: () => props.reference ?? grow.anchor.value ?? restingAnchor(ownTrigger.value),
     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
     content: () => unrefElement(contentRef),
 });
@@ -321,7 +329,8 @@ const layer = useOverlayLayer({
                 reference: leaving.reference.value,
                 ...attrs,
                 ...a11yAttrs,
-                ...contentAttrs,
+                ...(grow.on.value ? grow.host(contentAttrs) : contentAttrs),
+                ...grow.placement.value,
                 ...leave.attrs,
                 inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
@@ -338,7 +347,17 @@ const layer = useOverlayLayer({
             @open-auto-focus="emit('openAutoFocus', $event)"
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >
-            <slot />
+            <GrowPlate
+                v-if="grow.on.value"
+                :open="popoverRoot?.open.value ?? false"
+                :trigger="popoverRoot?.triggerElement.value"
+                :lender="grow.lender.value"
+                :body="grow.body(contentAttrs, attrs.style)"
+                @shut="popoverRoot?.onOpenChange(false)"
+            >
+                <slot />
+            </GrowPlate>
+            <slot v-else />
         </component>
     </component>
 </template>

@@ -20,7 +20,7 @@ const props = defineProps<ToastActionProps>();
                 // The 32px toast-action height rides the ONE `--ui-scale`
                 // comfort axis inline (a single-consumer rung, scaled without minting a
                 // dedicated token per the no-overfit discipline).
-                'focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-control border px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled',
+                'focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-[min(var(--radius-control),calc(var(--touch-target)/2))] border px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled',
                 props.class,
             )
         "

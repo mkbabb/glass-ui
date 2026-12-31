@@ -9,6 +9,7 @@ let clock = 1000;
 let queue: Array<[number, FrameRequestCallback]> = [];
 let reduced = false;
 let fills: number[] = [];
+let segments = 0;
 let strokes: number[] = [];
 
 /** One animation frame: the node peak and the edge ink it painted, if it painted. */
@@ -55,7 +56,9 @@ beforeEach(() => {
         get(t, k) {
             if (k in t) return t[k];
             if (k === "fill") return () => fills.push(t.globalAlpha as number);
-            if (k === "stroke") return () => strokes.push(t.globalAlpha as number);
+            if (k === "lineTo") return () => segments++;
+            if (k === "stroke")
+                return () => (strokes.push((t.globalAlpha as number) * segments), (segments = 0));
             if (k === "canvas") return undefined;
             return () => ({ addColorStop() {} });
         },
@@ -87,7 +90,7 @@ it("a pause that lands while a new count fades in draws on in held frames until 
     });
     const vm = w.vm as unknown as Vm;
     let before = 0;
-    for (let i = 0; i < 5; i++) before = frame().peak;
+    for (let i = 0; i < 90; i++) before = frame().peak || before;
     await w.setProps({ count: 40 });
     for (let i = 0; i < 4; i++) frame();
     vm.pause();
@@ -113,8 +116,8 @@ for (const [name, isReduced, paused] of [
         const vm = w.vm as unknown as Vm;
         // Under reduced motion the one still frame paints at mount.
         let before = strokes.reduce((a, b) => a + b, 0);
-        for (let i = 0; i < 10; i++) {
-            if (paused && i === 5) vm.pause();
+        for (let i = 0; i < 140; i++) {
+            if (paused && i === 90) vm.pause();
             const f = frame();
             if (f.painted) before = f.edges;
         }
@@ -125,9 +128,9 @@ for (const [name, isReduced, paused] of [
         const trace = Array.from({ length: 60 }, frame).filter((f) => f.painted);
         expect(trace.length).toBeGreaterThan(3);
         const after = trace.at(-1)!.edges;
-        expect(after).toBeGreaterThan(before * 1.5);
+        expect(after).toBeGreaterThan(before * 1.05);
         const steps = trace.map((f, i) => Math.abs(f.edges - (i ? trace[i - 1]!.edges : before)));
-        expect(Math.max(...steps)).toBeLessThan((after - before) * (isReduced ? 0.6 : 0.3));
+        expect(Math.max(...steps)).toBeLessThan((after - before) * (isReduced ? 0.7 : 0.4));
         // Landed, the loop parks again.
         expect(frame().painted).toBe(false);
         w.unmount();

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { Circle, Sparkles } from "@lucide/vue";
 import { Chip } from "@glass/components/chip";
 import StoryPage from "../../chassis/page/StoryPage.vue";
@@ -18,6 +18,17 @@ function remove(which: "draft" | "year"): void {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => (removed.value = null), 1600);
 }
+
+const schools = ref({ Elementary: true, Middle: true, High: false });
+const allSchools = computed<boolean | "indeterminate">({
+    get: () => {
+        const on = Object.values(schools.value);
+        return on.every(Boolean) ? true : on.some(Boolean) ? "indeterminate" : false;
+    },
+    set: (on) => {
+        schools.value = { Elementary: on === true, Middle: on === true, High: on === true };
+    },
+});
 
 const snippet = `<Chip v-model="fourier" selectable tone="var(--viz-fourier)">
     Fourier
@@ -68,6 +79,12 @@ const snippet = `<Chip v-model="fourier" selectable tone="var(--viz-fourier)">
                             2024
                         </Chip>
                     </span>
+                </StoryVariantRow>
+                <StoryVariantRow label="A group">
+                    <Chip v-model="allSchools" selectable sign>Schools</Chip>
+                    <Chip v-for="(_, name) in schools" :key="name" v-model="schools[name]" selectable>
+                        {{ name }}
+                    </Chip>
                 </StoryVariantRow>
                 <StoryVariantRow label="Shapes">
                     <Chip shape="cell">

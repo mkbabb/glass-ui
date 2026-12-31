@@ -1168,12 +1168,12 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         };
 
         // A destructive glass Button's words sit on the tone's own plate, read by pixels:
-        // in light the page's ink, in dark the quiet arm's engaged ink, 30% toward it.
+        // in light the page's ink, in dark the red half of the way to it.
         it("a destructive glass Button's words take the ink set for its plate", () => {
             const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
             expect(css).toContain("--button-ink: var(--_button-plate-ink, var(--button-tone));");
             const tone = css.match(/\.button\[data-tone="destructive"\] \{([^}]*)\}/)![1];
-            expect(tone).toContain("--_button-plate-ink: var(--_button-tone-ink);");
+            expect(tone).toContain("--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);");
             expect(tone).toContain("--_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);");
             const light = css.match(/\.button\[data-tone="destructive"\]:not\(\.dark \*\) \{([^}]*)\}/)![1];
             expect(light).toContain("--_button-plate-ink: var(--foreground);");
@@ -1218,7 +1218,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
                 block(
                     `${dark}:is( [data-emphasis="primary"], [data-emphasis="secondary"] ):where(.dark *):hover:not(:disabled, [aria-disabled="true"], [data-loading])`,
                 ),
-            ).toContain(`--_button-plate-ink: ${toward(60)}`);
+            ).toContain(`--_button-plate-ink: ${toward(80)}`);
         });
 
         // A-1 · the inactive PILL label over its own quiet track, on --card.
@@ -1277,18 +1277,13 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         // since the plates under them sample a backdrop this arithmetic cannot see. These
         // rows hold each form, and the one figure the token table moves.
 
-        // The selected pill's 1 px rim is an edge of `--foreground`, one mix deep, at the
-        // perimeter rung in dark and at its own share in light.
-        it("the selected pill's rim is an edge of --foreground, with a light share of its own", () => {
+        // The chosen tab is a flat mark with a heavier word; its 1 px edge is for more contrast.
+        it("the selected pill draws its edge under more contrast alone, and its word a stroke heavier", () => {
             const css = stripComments(read(SEGMENTED)).replace(/\s+/g, " ");
             expect(css).toContain(
-                ".segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator { box-shadow: inset 0 0 0 1px color-mix( in oklab, var(--foreground) calc(var(--_segmented-edge, var(--ink-perimeter)) * 100%), transparent ), inset 0 1px 2px var(--tab-track-recess-ink); }",
+                "@media (prefers-contrast: more) { .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 72%, transparent); } }",
             );
-            const light = css.match(
-                /\.segmented-tabs:not\(\.segmented-tabs--underline\):not\(\.dark \*\) \.segmented-indicator \{ --_segmented-edge: ([\d.]+); \}/,
-            );
-            expect(light, "light declares the edge's share").not.toBeNull();
-            expect(Number(light![1])).toBeGreaterThan(Number(lightScope["--ink-perimeter"]));
+            expect(css).toContain(".segmented-tabs:not(.segmented-tabs--underline) .segmented-tab[data-active] { -webkit-text-stroke-color: currentColor; }");
         });
 
         // A DataTable's header cells and its cards' field labels draw the strong muted rung.

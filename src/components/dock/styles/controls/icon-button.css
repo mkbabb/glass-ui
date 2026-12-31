@@ -196,6 +196,11 @@
             box-shadow: var(--dock-active-shadow);
         }
 
+        /* The current page's icon takes the full ink too: its fill is the run's mark. */
+        &[aria-current]:not([aria-current="false"]) {
+            color: var(--dock-fg-on-aurora, var(--foreground));
+        }
+
         /* Shared fold — the `<DockIconButton
            :active>` selectable register. The `data-active` hook the component stamps
            reads the vertical dock's "selected reads as glass" tier (`--dock-control-active-bg`,

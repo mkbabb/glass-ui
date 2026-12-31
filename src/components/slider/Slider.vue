@@ -53,6 +53,7 @@ import { resolveValueMarks } from "../_shared/field/valueDomain";
 import { deepActive } from "../_shared/focus";
 import { useHoldToken } from "../_shared/overlay";
 import { useMotionAxis } from "../_shared/useMotionAxis";
+import { fitWords, resolveStops, wordPitch, type SliderStop } from "./stops";
 import type { SliderProps, SliderSize, SliderVariant } from "./types";
 
 defineOptions({ inheritAttrs: false });
@@ -63,6 +64,7 @@ const props = withDefaults(defineProps<SliderProps>(), {
     invalid: false,
     knob: undefined,
     expand: true,
+    stops: false,
 });
 const emits = defineEmits<{
     "update:modelValue": [value: number[] | undefined];
@@ -71,6 +73,13 @@ const emits = defineEmits<{
     grab: [];
     /** The pointer let go; carries the value the hand left, already emitted. */
     release: [value: number[]];
+}>();
+
+const slots = defineSlots<{
+    /** A mark in a stop's seat, in place of its dot. Drawn in `currentColor`, it turns as a dot does. */
+    stop?(props: { value: number; index: number; passed: boolean; current: boolean }): unknown;
+    /** The word under a stop. */
+    word?(props: { value: number; index: number; current: boolean }): unknown;
 }>();
 
 const attrs = useAttrs();
@@ -94,6 +103,7 @@ const delegatedProps = computed(() => {
         defaultValue: _________,
         knob: __________,
         expand: ___________,
+        stops: ____________,
         ...delegated
     } = props;
     // The containment law: reka's `contain` alignment clamps the thumb's value-follow
@@ -166,6 +176,8 @@ function followModel(): void {
 
 function onRekaUpdate(next: number[] | undefined): void {
     if (!next) return;
+    // A dragged value lands on its frame; between two stops that frame is a whole stop.
+    if (grabbed.value && stopList.value.length) markTravel();
     own.value = next;
     if (grabbed.value) {
         stream.push(next);
@@ -261,7 +273,9 @@ function getRootEl(): HTMLElement | null {
    - 10 px across it first is the page's: the browser's pan cancels the pointer, and the
      slider takes nothing;
    - a release before either is a tap: reka is handed the press at the release point,
-     which sets the value once, and the release then ends the slide and commits it.
+     which sets the value once, and the release then ends the slide and commits it. With
+     stops a tap is always the track's, since a thumb's 44px target lies over the dots
+     beside it and a thumb takes no value from a tap.
    A second finger makes the touch the page's (a pinch, a two-finger scroll), not a
    choice of value. It is left to the page, and so is a press still held when it lands,
    so neither finger sets a value. A slide already under way keeps its own finger.
@@ -334,13 +348,16 @@ function onPress(event: PointerEvent): void {
     leftToPage = false;
     const finger = event.pointerType === "touch" || event.pointerType === "pen";
     if (replaying || !finger || isDisabled.value || !event.isTrusted) {
-        // A press that reached the root under a floating thumb is that thumb's, so the
-        // thumb is grabbed where it is.
-        const thumb = replaying || isDisabled.value ? null : nearestThumb(event);
-        if (thumb && !(event.target as Element).closest(".slider-thumb")) {
+        // A press that reached the root under a floating thumb is that thumb's, and one on a
+        // thumb's reach, where it lies over the other end of a close range, is the nearer
+        // end's. Either is handed to its thumb, which is grabbed where it is.
+        const pressed = (event.target as Element).closest(".slider-thumb");
+        const thumb = replaying || isDisabled.value ? null : nearestThumb(event, pressed);
+        const taker = (thumb && stopTrack(event, thumb)) ?? thumb;
+        if (taker && taker !== pressed) {
             event.stopImmediatePropagation();
             event.preventDefault();
-            replayPress(thumb, event, event);
+            replayPress(taker, event, event);
             return;
         }
         onGrab(event);
@@ -377,13 +394,14 @@ function popoverOpen(el: Element | null): boolean {
     return !!el && "showPopover" in el && el.matches(":popover-open");
 }
 
-/** On a thumb's target, the thumb nearest the press along the track. Under a coarse
- *  pointer each thumb's target is the touch floor wide (styles.css), so two ends of a
- *  range set close share some of it, and the later end's target lies over the earlier
- *  end. The finger takes the end it is nearer. Anywhere else, nothing: the track's
- *  press stays the track's. A floating body takes no pointer, so a press under one of
- *  its thumbs reaches the root, and the thumb is found under the press point. */
-function nearestThumb(event: PointerEvent): Element | null {
+/** On a thumb's target, the thumb nearest the press along the track. Each thumb's target
+ *  runs past its disc, to 24 px under a mouse and to the touch floor under a finger
+ *  (styles.css), so two ends of a range set close share some of it, and the later end's
+ *  target lies over the earlier end. The press takes the end it is nearer, and between two
+ *  as near, `pressed`. Anywhere else, nothing: the track's press stays the track's. A
+ *  floating body takes no pointer, so a press under one of its thumbs reaches the root, and
+ *  the thumb is found under the press point. */
+function nearestThumb(event: PointerEvent, pressed: Element | null = null): Element | null {
     const target = event.target;
     if (!(target instanceof Element)) return null;
     const body = bodyRef.value;
@@ -401,12 +419,27 @@ function nearestThumb(event: PointerEvent): Element | null {
         const box = thumb.getBoundingClientRect();
         const centre = vertical ? box.top + box.height / 2 : box.left + box.width / 2;
         const off = Math.abs(at - centre);
-        if (off < least) {
+        if (off < least || (off === least && thumb === pressed)) {
             least = off;
             nearest = thumb;
         }
     }
     return nearest;
+}
+
+/** With stops, the track: a press past the cap's own edge is on another stop's side, though
+ *  the thumb's target reaches it. A tap, which gives no `thumb`, is the track's anywhere. */
+function stopTrack(event: PointerEvent, thumb?: Element): Element | null {
+    if (!stopList.value.length) return null;
+    if (thumb) {
+        const box = thumb.getBoundingClientRect();
+        const on =
+            props.orientation === "vertical"
+                ? event.clientY >= box.top && event.clientY <= box.bottom
+                : event.clientX >= box.left && event.clientX <= box.right;
+        if (on) return null;
+    }
+    return getRootEl()?.querySelector(".slider-track") ?? null;
 }
 
 /** A second finger: it goes to the page, with the press it found still held. The two
@@ -421,9 +454,21 @@ function leaveToPage(pointerId: number): void {
     intent = null;
 }
 
+function heldByThumb(id: number): boolean {
+    const thumbs = getRootEl()?.querySelectorAll(".slider-thumb") ?? [];
+    return [...thumbs].some((thumb) => thumb.hasPointerCapture(id));
+}
+
 function onHeldPointer(event: PointerEvent): void {
     if (replaying) return;
     const id = event.pointerId;
+    // A thumb that takes a finger from the element it landed on (the root, where the body
+    // floats, or the other end of a range) costs that element the capture. The slider
+    // still holds the finger, so this is no release.
+    if (event.type === "lostpointercapture" && heldByThumb(id)) {
+        event.stopImmediatePropagation();
+        return;
+    }
     const g = glide;
     if (g && id === g.pointerId) {
         if (event.type !== "pointermove") {
@@ -558,16 +603,18 @@ function listenForIntent(on: boolean): void {
     window.addEventListener("pointercancel", onIntentEnd, true);
 }
 
-/** Hands reka, the hold and the grab the held press, at `at`'s point. */
-function takeHeldPress(at: PointerEvent): Element | null {
+/** Hands reka, the hold and the grab the held press, at `at`'s point; `to` takes it in
+ *  place of the element it landed on. */
+function takeHeldPress(at: PointerEvent, to?: Element | null): Element | null {
     const held = intent;
     intent = null;
     listenForIntent(false);
     if (!held) return null;
-    replayPress(held.target, held.press, at);
+    const target = to ?? held.target;
+    replayPress(target, held.press, at);
     // After the hand's hold has taken the dock, so the dock is never left unheld.
     pressHold.release();
-    return held.target;
+    return target;
 }
 
 /** Hands `press` on to `target` at `at`'s point. */
@@ -632,14 +679,20 @@ function onIntentEnd(event: PointerEvent): void {
     if (event.type !== "pointerup" || held.moved) fingerDown.value = false;
     if (event.type === "pointerup" && !held.moved) {
         const before = own.value.join();
-        const target = takeHeldPress(event);
+        const track = stopTrack(event);
+        const target = takeHeldPress(event, track);
         // reka ends a slide only on a release whose own target holds the pointer. Where it
         // does not, the release may never pass the root (an element above the slider that
         // took the pointer at the press is its target), or it is the root's (WebKit sends a
         // finger's release to what lies under it, and the floating body takes no pointer).
         // So the tap commits and lets go here.
         const ends = event.target instanceof Element && event.target.hasPointerCapture(event.pointerId);
-        if (target && (!target.hasPointerCapture(event.pointerId) || !ends)) {
+        // The stops' track is handed the press at the release, too late to hold the pointer: the
+        // thumb the finger landed on holds it still, and its release ends the slide for both.
+        const heard = track
+            ? !!pressHost?.contains(event.target as Node | null)
+            : target?.hasPointerCapture(event.pointerId);
+        if (target && (!heard || !ends)) {
             if (own.value.join() !== before) onRekaCommit([...own.value]);
             onLetGo(event);
         }
@@ -756,7 +809,7 @@ const pressMotions = computed(
         (expandOn.value ? 1 : 0) +
         1 +
         (expandOn.value && knobbed.value ? 1 : 0) +
-        (expandOn.value && props.valueText ? 1 : 0),
+        (readoutOn.value ? 1 : 0),
 );
 
 /** A rounded box's outline as path commands, its corner `r` (at most half its short side). */
@@ -945,11 +998,11 @@ function anchorReadsTransforms(): boolean {
     anchored layer where such an animation started until it ends, so the body is placed by
     script while one runs. */
 function moving(): boolean {
-    const els = new Set(lineage.map(([el]) => el));
+    // Each element is asked for its own: a page-wide list sorts every animation on the page.
     // A page with no Web Animations (a site's unit test) runs nothing to wait on.
-    for (const animation of document.getAnimations?.() ?? []) {
+    for (const animation of lineage.flatMap(([el]) => el.getAnimations?.() ?? [])) {
         const effect = animation.effect as KeyframeEffect | null;
-        if (animation.playState !== "running" || !effect?.target || !els.has(effect.target)) continue;
+        if (animation.playState !== "running" || !effect) continue;
         let moves = movesBox.get(animation);
         if (moves === undefined) {
             const props =
@@ -1350,6 +1403,10 @@ const readoutText = computed(() => {
     const value = values[index];
     return value === undefined ? "" : (props.valueText?.(value, index) ?? "");
 });
+/** The value is said over the slider while it is held, but not where every word is drawn. */
+const readoutOn = computed(
+    () => expandOn.value && !!props.valueText && (!worded.value || unfit.value.size > 0),
+);
 const readoutCh = ref(0);
 watch(
     [readoutText, () => props.min, () => props.max, () => props.valueText],
@@ -1465,12 +1522,35 @@ function onKeyDownCapture(event: KeyboardEvent): void {
    measured). This handler runs after reka's own `pointerdown` (the merged `onX` chain
    lands last, above), once the thumb holds the pointer capture, and hands reka one
    `pointermove` at the press point: the offset is then the true grab, the value does
-   not move, and every later move tracks the pointer 1:1 on the same frame. */
+   not move, and every later move tracks the pointer 1:1 on the same frame. A press on the
+   track is read once the value it set has rendered. */
 function onPointerDown(event: PointerEvent): void {
     quietPressFocus(deepActive());
-    const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
-    if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
-    thumb.dispatchEvent(
+    const target = event.target as Element | null;
+    const thumb = target?.closest?.(".slider-thumb");
+    if (thumb) takeOffset(thumb, event);
+    else if (target) void nextTick(() => takeOffset(target, event, true));
+}
+
+let readingOffset = false;
+/** Hands reka a move at the press point, which it reads the grab's offset from. After a
+ *  press on the track the thumb is still travelling there, so its travel is read at its end
+ *  and put back: an offset read on the way sends a quick drag back toward the old value. */
+function takeOffset(target: Element, event: PointerEvent, arrived = false): void {
+    if (!target.hasPointerCapture(event.pointerId)) return;
+    const thumbs = arrived ? [...(getRootEl()?.querySelectorAll(".slider-thumb") ?? [])] : [];
+    // A slider gone since the press, or one with no layout (a site's unit test), has no thumb to read.
+    if (arrived && !thumbs[0]?.getBoundingClientRect().width) return;
+    const travels = thumbs.flatMap((thumb) =>
+        (thumb.getAnimations?.() ?? []).map((a) => ({ a, at: a.currentTime })),
+    );
+    for (const { a } of travels) {
+        // Short of the end, so the travel is not finished by the read.
+        const end = Number(a.effect?.getComputedTiming().endTime);
+        if (Number.isFinite(end)) a.currentTime = end - 0.01;
+    }
+    readingOffset = true;
+    target.dispatchEvent(
         new PointerEvent("pointermove", {
             bubbles: true,
             clientX: event.clientX,
@@ -1480,6 +1560,8 @@ function onPointerDown(event: PointerEvent): void {
             isPrimary: event.isPrimary,
         }),
     );
+    readingOffset = false;
+    for (const { a, at } of travels) if (at !== null) a.currentTime = at;
 }
 
 const motionAxis = useMotionAxis(() => props.motion);
@@ -1498,11 +1580,125 @@ const hostStyle = computed<Record<string, string>>(() => {
         ...(motionAxis.hostStyle.value ?? {}),
         "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
         "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
+        ...(stopList.value.length ? { "--slider-cuts": String(stopList.value.length - 1) } : {}),
+        ...(wordRoom.value ? { "--slider-word-pitch": `${wordRoom.value}px` } : {}),
+        ...(recut.value === null ? {} : { "--slider-recut-from": `${recut.value}px` }),
         ...(pace.value
             ? { "--slider-step-duration": `${pace.value.ms}ms`, "--slider-step-curve": pace.value.curve }
             : {}),
     };
 });
+
+/* THE STOPS (styles.css). A dot, or the site's mark, at each value the Slider can rest on,
+   over the fill. A stop is passed where the fill lies under it, its cap's own included. */
+const stopList = computed<SliderStop[]>(() =>
+    v.value === "spectrum"
+        ? []
+        : resolveStops(props.stops, props.min ?? 0, props.max ?? 100, props.step ?? 1),
+);
+const worded = computed(
+    () => stopList.value.length > 0 && !!slots.word && props.orientation !== "vertical",
+);
+/** The end of the band a word stands flush with: the first and the last word's. */
+function edgeOf(stop: SliderStop): "start" | "end" | undefined {
+    if (stop.position > 0 && stop.position < 1) return undefined;
+    return stop.position === 0 === !props.inverted ? "start" : "end";
+}
+const NEAR = 1e-6;
+const isCurrent = (stop: SliderStop): boolean =>
+    own.value.some((value) => Math.abs(fractionOf(value) - stop.position) < NEAR);
+function isPassed(stop: SliderStop): boolean {
+    const ends = own.value.map(fractionOf);
+    const from = isRange.value ? Math.min(...ends) : 0;
+    return stop.position > from - NEAR && stop.position < Math.max(...ends) + NEAR;
+}
+
+/* NO TWO WORDS MEET. The stops stand as far apart as the words need (`wordPitch`), and
+   where the row is too narrow for that the words that would meet are left out
+   (`fitWords`), evenly, the two ends' kept. Both are read from the words' own boxes: once
+   as the Slider mounts, before anything is drawn, and again whenever the row or a word
+   changes size, before that frame is drawn. */
+/** What the stops are spaced for, wide enough that two words do not read as one phrase, and
+ *  the least a narrower row may close it to before a word is left out. */
+const WORD_GAP = 12;
+const LEAST_GAP = 8;
+const wordsRef = useTemplateRef<HTMLElement>("wordsRef");
+const wordRoom = ref(0);
+const unfit = ref<ReadonlySet<number>>(new Set());
+const fitted = ref(false);
+let wordSizes: ResizeObserver | null = null;
+let roomFrame = 0;
+
+function layWords(): void {
+    const root = getRootEl();
+    const track = root?.querySelector<HTMLElement>(".slider-track");
+    const row = wordsRef.value;
+    // Hidden, it has no boxes to read, and is read when it shows.
+    if (!root || !track || !row?.offsetWidth) return;
+    const words = [...row.children].flatMap((word, index) => {
+        const box = word.firstElementChild!.getBoundingClientRect();
+        const stop = stopList.value[index];
+        return stop && box.width > 0 ? [{ index, at: stop.position, start: box.left, end: box.right }] : [];
+    });
+    const scale = row.getBoundingClientRect().width / row.offsetWidth || 1;
+    const out = fitWords(words, LEAST_GAP * scale);
+    if ([...out].join() !== [...unfit.value].join()) unfit.value = out;
+    const room = wordPitch(
+        words.map(({ at, start, end }) => ({ at, width: (end - start) / scale })),
+        stopList.value.length - 1,
+        track.offsetHeight,
+        WORD_GAP,
+    );
+    if (room !== wordRoom.value) {
+        // Not in the observer's own frame, whose loop a changed root would run again.
+        if (fitted.value) {
+            cancelAnimationFrame(roomFrame);
+            roomFrame = requestAnimationFrame(() => (wordRoom.value = room));
+        } else wordRoom.value = room;
+    }
+    fitted.value = true;
+}
+
+function watchWords(): void {
+    wordSizes?.disconnect();
+    const root = getRootEl();
+    const row = wordsRef.value;
+    if (!root || !row) return;
+    layWords();
+    if (typeof ResizeObserver === "undefined") return;
+    wordSizes = new ResizeObserver(layWords);
+    wordSizes.observe(root);
+    for (const word of row.children) wordSizes.observe(word.firstElementChild!);
+}
+onMounted(watchWords);
+watch([stopList, worded], watchWords, { flush: "post" });
+onBeforeUnmount(() => {
+    wordSizes?.disconnect();
+    cancelAnimationFrame(roomFrame);
+});
+
+/* When the site changes the count the box takes its new length at once, and the painted
+   band rides from the length it had. The stops that go fade meanwhile. */
+const recut = ref<number | null>(null);
+const leaving = ref<SliderStop[]>([]);
+let recutTimer: ReturnType<typeof setTimeout> | undefined;
+watch(stopList, (next, last) => {
+    const root = getRootEl();
+    const track = root?.querySelector<HTMLElement>(".slider-track");
+    if (!root || !track?.offsetWidth || !next.length || !last.length || next.length === last.length) return;
+    if (props.stops === "fill" || props.orientation === "vertical") return;
+    recut.value = track.offsetWidth;
+    // Past the new end by the same pitch, so each fades where it stood.
+    leaving.value = last
+        .slice(next.length)
+        .map((stop) => ({ ...stop, position: stop.index / (next.length - 1) }));
+    clearTimeout(recutTimer);
+    recutTimer = setTimeout(() => {
+        recut.value = null;
+        leaving.value = [];
+    }, msOf(getComputedStyle(root).getPropertyValue("--duration-fast")) || 0);
+});
+onBeforeUnmount(() => clearTimeout(recutTimer));
 
 /* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
    mark the root before the value they make reaches the DOM; the mark belongs to that one
@@ -1568,6 +1764,9 @@ function onTravelPress(event: PointerEvent): void {
 }
 
 function onTravelMove(): void {
+    // Each stop a drag crosses is a travel of its own, which ends itself, and the move that
+    // reads a press's offset is no drag.
+    if (stopList.value.length || readingOffset) return;
     if (travelPressed && travelOwed === 0) dropTravel();
 }
 
@@ -1759,8 +1958,21 @@ const warnNameless = () => {
         );
     }
 };
+/** Words are the eye's alone: the thumb says `valueText`, or else the number. */
+const warnWords = () => {
+    if (!worded.value) return;
+    if (!props.valueText) {
+        console.warn(
+            "[Slider] `#word` without `valueText`: a screen reader hears the number, not the " +
+                "word under the stop. Pass the same words to `valueText`.",
+        );
+    }
+};
 try {
-    if (process.env.NODE_ENV !== "production") onMounted(warnNameless);
+    if (process.env.NODE_ENV !== "production") {
+        onMounted(warnNameless);
+        onMounted(warnWords);
+    }
 } catch {
     // No replacement: no warning.
 }
@@ -1783,6 +1995,10 @@ try {
         :data-pressed="(expandOn && fingerDown) || undefined"
         :data-motion-count="pressMotions > 2 ? pressMotions : undefined"
         :data-size="s"
+        :data-stops="stopList.length ? (props.stops === 'fill' ? 'fill' : '') : undefined"
+        :data-marked="(stopList.length && $slots.stop) ? '' : undefined"
+        :data-worded="worded ? '' : undefined"
+        :data-recut="recut !== null ? '' : undefined"
         :data-invalid="props.invalid || undefined"
         :data-held="heldMark(isHeld)"
         :data-inverted="props.inverted || undefined"
@@ -1830,7 +2046,7 @@ try {
         />
         <SliderTrack class="slider-track track-well">
             <span
-                v-if="marks.length"
+                v-if="marks.length && !stopList.length"
                 class="glass-value-marks"
                 aria-hidden="true"
                 :data-orientation="props.orientation === 'vertical' ? 'vertical' : undefined"
@@ -1851,6 +2067,32 @@ try {
             -->
             <span class="slider-lane">
                 <span class="slider-range" />
+            </span>
+            <span
+                v-if="stopList.length"
+                class="glass-value-marks slider-stops"
+                aria-hidden="true"
+                :data-orientation="props.orientation === 'vertical' ? 'vertical' : undefined"
+                :data-inverted="props.inverted || undefined"
+            >
+                <span
+                    v-for="stop in [...stopList, ...leaving]"
+                    :key="stop.index"
+                    class="glass-value-mark slider-stop"
+                    :data-passed="isPassed(stop) || undefined"
+                    :data-gone="stop.index >= stopList.length || undefined"
+                    :style="{ '--value-mark-position': `${stop.position * 100}%` }"
+                >
+                    <span v-if="$slots.stop" class="slider-seat">
+                        <slot
+                            name="stop"
+                            :value="stop.value"
+                            :index="stop.index"
+                            :passed="isPassed(stop)"
+                            :current="isCurrent(stop)"
+                        />
+                    </span>
+                </span>
             </span>
         </SliderTrack>
         <!--
@@ -1874,12 +2116,31 @@ try {
             <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
         </SliderThumb>
         <span
-            v-if="expandOn && props.valueText"
+            v-if="readoutOn"
             class="slider-readout"
             aria-hidden="true"
             :style="readoutStyle"
             >{{ readoutText }}</span
         >
+        </span>
+        <!-- The words keep the page's place: the root holds their row under the band. -->
+        <span
+            v-if="worded"
+            ref="wordsRef"
+            class="slider-words"
+            aria-hidden="true"
+            :data-fitted="fitted || undefined"
+        >
+            <span
+                v-for="stop in stopList"
+                :key="stop.index"
+                class="slider-word"
+                :data-current="isCurrent(stop) || undefined"
+                :data-edge="edgeOf(stop)"
+                :data-unfit="unfit.has(stop.index) || undefined"
+                :style="{ '--slider-at': props.inverted ? 1 - stop.position : stop.position }"
+                ><span><slot name="word" :value="stop.value" :index="stop.index" :current="isCurrent(stop)" /></span
+            ></span>
         </span>
     </SliderRoot>
 </template>

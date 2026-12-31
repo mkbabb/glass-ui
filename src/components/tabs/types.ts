@@ -83,5 +83,12 @@ export interface SegmentedTabsProps<V extends string = string> {
      * accessible name.
      */
     responsive?: boolean | SegmentedTabsResponsive<V>;
+    /**
+     * The pill's mark is a lens a hand can lift: pressed or slid along the strip it stands out,
+     * magnifies what it covers and follows; let go, it lands on the nearest tab. It adds to the
+     * press and the keys and replaces neither. On unless `false`, which leaves a strip that is
+     * pressed and takes no drag.
+     */
+    lens?: boolean;
     class?: HTMLAttributes["class"];
 }

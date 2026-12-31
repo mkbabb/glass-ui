@@ -145,12 +145,12 @@ name.
   matches the text allows for the compiled form: an attribute's value has no quotes
   (`[data-side=bottom]`), and spaces may differ.
 
-  | 11.5 path under `dist/` | 12.0.0 |
+  | 11.6 path under `dist/` | 12.0.0 |
   | --- | --- |
   | `components/<part>/styles.css` | `styles/<part>.css` |
   | `components/card/scroll.css` | in `styles/card.css` |
   | `components/dock/styles/index.css`, `components/dock/styles/controls.css`, and each file under them | `styles/dock.css` |
-  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css` | `styles/tabs.css`; the two `glass-drag-*` classes are in the foundation, `styles/utilities.css` |
+  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css`, `styles/glass/lens.css` | `styles/tabs.css`; the two `glass-drag-*` classes are in the foundation, `styles/utilities.css` |
   | `components/deck/styles/index.css`, and each file under it | `styles/deck.css` |
   | `components/chip/accent-tone.css`, `styles/glass/glass-chip.css` | `styles/chip.css` |
   | `styles/glass/liquid-fill.css` | `styles/progress.css` |
@@ -529,11 +529,11 @@ name.
   | `.scroll-chrome--native` | `useScrollChrome` with `collapseOnScroll: true` |
   | `--chrome-rise-px`, `--chrome-fade-depth` | delete them. For a bar that also dims, write `.scroll-chrome[data-collapsed] { opacity: … }` and check its text's contrast |
 
-  The bar's shadow is drawn on its `::after`; a bar with an `::after` of its own moves it to
+  The bar's line is drawn on its `::after`; a bar with an `::after` of its own moves it to
   another element. `styles/scroll-chrome.css` keeps its path.
 
-- **`SegmentedTabs` no longer follows a drag**; a press or the arrow keys choose. Delete its
-  `motion` prop.
+- **`SegmentedTabs`' `motion` prop is removed**, with the drag it switched. Delete it. The lens is
+  as it was, and `:lens="false"` now leaves a strip that is pressed and takes no drag.
 
 - **`useSelectionIndicator` is removed from `@mkbabb/glass-ui/motion-core`**, with
   `UseSelectionIndicatorParams` and `UseSelectionIndicatorReturn`. Use `useSelectionGroup`,
@@ -560,64 +560,65 @@ name.
 
 ### Corners
 
-Three tokens set every corner: `--radius-mark` (4 px, a small mark), `--radius-control`
-(6 px, a thing you press or type in) and `--radius-surface` (10 px, a plate). A theme that
-sets those three on its root reaches every control, mark and surface.
+The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` and
+`--radius-surface` on its root reaches every control, mark and surface.
 
-- **The names for one part's corner are removed.** Each held the value of a role, so read
-  the role. A line that only set one of them can go, since setting the role does the same.
+- **The names for one part's corner are removed.** Each was a role, bounded or added to, and the
+  part now says so itself. Read what stands here, in a rule or in a class
+  (`rounded-[min(var(--radius-control),var(--radius-pill))]`).
 
-  | Removed | Read or set |
+  | Removed | Read |
   |---|---|
-  | `--radius-button`, `rounded-button` | `--radius-control`, `rounded-control` |
-  | `--radius-tab`, `rounded-tab` | `--radius-control`, `rounded-control` |
-  | `--radius-strip`, `rounded-strip` | `--radius-control`, `rounded-control` |
-  | `--radius-bar`, `rounded-bar` | `--radius-control`, `rounded-control` |
-  | `--radius-badge`, `rounded-badge` | `--radius-mark`, `rounded-mark` |
-  | `--radius-panel`, `rounded-panel` | `--radius-surface`, `rounded-surface` |
-  | `--radius-dialog`, `rounded-dialog` | `--radius-surface`, `rounded-surface` |
+  | `--radius-button`, `rounded-button` | `min(var(--radius-control), calc(var(--touch-target) / 2))` |
+  | `--radius-tab`, `rounded-tab` | `var(--radius-control)`, `rounded-control`, on a box of one row |
+  | `--radius-strip`, `rounded-strip` | `min(var(--radius-control), var(--radius-pill))` |
+  | `--radius-bar`, `rounded-bar` | `min(var(--radius-control), 12px)` |
+  | `--radius-badge`, `rounded-badge` | `min(var(--radius-control), var(--radius-pill))` |
+  | `--radius-panel`, `rounded-panel` | `var(--radius-surface)`, `rounded-surface` |
+  | `--radius-dialog`, `rounded-dialog` | `calc(var(--radius-surface) + var(--radius-mark))` |
+
+  **A line that set one of them does nothing now.** Where the role you set gives the same number,
+  delete it. To give one part a corner of its own, put the class on the part
+  (`<DialogContent class="rounded-surface">`). The five lines that kept 11.4's corners are three:
+  `--radius-control: 6px; --radius-surface: 10px; --radius-mark: 4px`. A Dialog, a Sheet and a room
+  card are then 14 px, and a Badge 6.
 
   A name with a fallback fails quietly: `var(--radius-panel, 0.75rem)` now paints 12 px.
   `--radius-card`, `--radius-media` and `--radius-field` stay.
 
-- **`data-shape="bar"` is gone from `Button`, `ToggleGroupItem` and `SegmentedTabs`.** A
-  control whose label wraps draws the control's corner, like any other. If you set
-  `--radius-bar` to keep a wrapped button round, set the control's corner on it:
+- **`data-shape="bar"` is gone from `Button`, `ToggleGroupItem` and `SegmentedTabs`.** Glass has
+  drawn nothing by it since 11.5.0. A rule of yours that starts from it asks for the size itself,
+  with a container query.
 
-  ```diff
-  - .button { --radius-bar: calc(var(--button-size) / 2); }
-  + .button { --radius-control: var(--radius-stadium); }
-  ```
-
-  A vertical strip under that line is bounded at 16 px, as a field is.
-
-- **`--radius` is removed.** It fed the surface corner, so a theme that set it sets
-  `--radius-surface`. A rule that read it reads `var(--radius-surface)`.
+- **`--radius` is removed.** No part has read it since 11.5.0. A rule of yours that read it writes
+  `10px`, or reads a role.
 
 - **Tailwind's radius and shadow sizes are Tailwind's again.** Glass had its own values
   under these names, and a site that loads glass's styles now gets Tailwind's:
 
-  | Name | 11.x | 12.0.0 | To keep 11.x |
+  | Name | 11.6 | 12.0.0 | To keep 11.6 |
   |---|---|---|---|
-  | `rounded` | 10 px | 4 px | `rounded-surface` |
-  | `rounded-xs`, `--radius-xs` | 4 px | 2 px | `rounded-mark`, `--radius-mark` |
-  | `rounded-lg`, `--radius-lg` | 10 px | 8 px | `rounded-surface`, `--radius-surface` |
+  | `rounded` | 10 px | 4 px | `rounded-[10px]` |
+  | `rounded-xs`, `--radius-xs` | 4 px | 2 px | `rounded-sm`, `4px` |
+  | `rounded-lg`, `--radius-lg` | 10 px | 8 px | `rounded-[10px]`, `10px` |
   | `rounded-sm`, `-md`, `-xl`, `-2xl`, `-3xl` | 4, 6, 12, 16 and 24 px | the same | |
-  | `--shadow-sm` | glass's | Tailwind's | `--glass-shadow-wash` |
-  | `--shadow-md` | glass's | Tailwind's | `--glass-shadow-quiet` |
-  | `--shadow-lg` | glass's | Tailwind's | `--glass-shadow-resting` |
-  | `--shadow-xl` | glass's | Tailwind's | `--glass-shadow-floating` |
-  | `--shadow-2xl` | glass's | Tailwind's | `--glass-shadow-overlay` |
+  | `--shadow-sm` | clear | Tailwind's | `--glass-shadow-wash` |
+  | `--shadow-md` | clear | Tailwind's | `--glass-shadow-quiet` |
+  | `--shadow-lg` | clear | Tailwind's | `--glass-shadow-resting` |
+  | `--shadow-xl` | clear | Tailwind's | `--glass-shadow-floating` |
+  | `--shadow-2xl` | clear | Tailwind's | `--glass-shadow-overlay` |
 
-  The classes `shadow-sm` to `shadow-2xl` paint what they painted. Glass's own shadows
-  follow `--shadow-color`; Tailwind's do not. Tailwind writes a size's variable only where
+  The classes `shadow-sm` to `shadow-2xl` paint what they painted. A rule of yours that reads
+  one of these variables now draws a soft shadow where it drew none; glass's own five are clear
+  until you set them. Tailwind writes a size's variable only where
   its build sees the size used, so a stylesheet outside that build that reads
   `--radius-md`, `-xl` or `-2xl` or a `--shadow-*` size finds nothing: read a role there.
 
   Setting one of these sizes no longer moves a glass part. `--shadow-md` on a `.switch` set
-  its thumb's shadow; that line is `--glass-shadow-quiet` now.
+  its thumb's shadow; that line is `--glass-shadow-quiet` now. A `--shadow-lg`, `-xl` or `-2xl` that you
+  set to give a Card, a menu or a Dialog its shadow back takes its name from the table.
 
-- **`Card` takes `pad` in place of `corner`.** It set the padding only. The attribute is
+- **`Card` takes `pad` in place of `corner`.** The corner follows from it. The attribute is
   `data-pad="room"`, and the type `CardCorner` is `CardPad`.
 
   ```diff
@@ -638,6 +639,8 @@ sets those three on its root reaches every control, mark and surface.
   + <Chip removable remove-label="Remove 2024" @remove="drop">2024</Chip>
   - <Chip mode="action" @click="more">3 more</Chip>
   + <Chip action @click="more">3 more</Chip>
+  - <Chip v-model="all" mode="selectable" sign>Schools</Chip>
+  + <Chip v-model="all" selectable sign>Schools</Chip>
   ```
 
   | In a stylesheet or a test | 12.0.0 |
@@ -668,8 +671,9 @@ sets those three on its root reaches every control, mark and surface.
 
   A Chip still in its list a quarter of a second later comes back.
 
-- **`shape="pill"` is removed from `Chip`.** Delete it for the control's corner. To keep
-  round ends, set them on the Chip or on the row that holds it:
+- **`shape="pill"` is removed from `Chip`.** Delete it: `rounded`, the default, has had round ends
+  since 11.5.0. Under a theme that squares its controls, set them on the Chip or on the row that
+  holds it:
 
   ```css
   .filters { --radius-control: var(--radius-stadium); }
@@ -792,19 +796,53 @@ above say more.
 
 | Removed | Write |
 |---|---|
-| `--radius` | `--radius-surface` |
-| `--radius-md` | `--radius-control`; your Tailwind has its own, 6 px |
-| `--radius-xl` | `--radius-surface`; your Tailwind has its own, 12 px |
+| `--radius` | `10px`, or a role |
+| `--radius-md` | your Tailwind's own, 6 px |
+| `--radius-xl` | your Tailwind's own, 12 px |
 | `--radius-2xl` | your Tailwind's own, 16 px |
-| `--radius-badge` | `--radius-mark` |
-| `--radius-bar` | `--radius-control` |
-| `--radius-button` | `--radius-control` |
-| `--radius-strip` | `--radius-control` |
+| `--radius-badge` | `min(var(--radius-control), var(--radius-pill))` |
+| `--radius-bar` | `min(var(--radius-control), 12px)` |
+| `--radius-button` | `min(var(--radius-control), calc(var(--touch-target) / 2))` |
+| `--radius-strip` | `min(var(--radius-control), var(--radius-pill))` |
 | `--radius-tab` | `--radius-control` |
-| `--radius-dialog` | `--radius-surface` |
+| `--radius-dialog` | `calc(var(--radius-surface) + var(--radius-mark))` |
 | `--radius-panel` | `--radius-surface` |
 | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
 | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
+
+## 11.6.0
+
+A minor: nothing is removed or renamed, and no step below is needed to build.
+
+- **Words in a dock.** A tab that isn't chosen is drawn at `--opacity-icon-muted` (80%) of the dock's
+  `--muted-foreground`, and the chosen one in `--dock-fg-on-aurora`, where it was in `--foreground`. A
+  dock that set `--foreground` to colour its chosen word sets `--dock-fg-on-aurora` on the dock now.
+  To keep the other words as they were, give them a colour of their own by a class.
+- **Stops on a Slider** (`stops`, off by default). A Slider with stops sets its own length and never
+  outgrows its row, over a `width` or `max-width` class on it: put a narrower cap on the element round
+  it. 12.0.0 makes `"auto"` the default, and `:stops="false"` will keep a Slider as it is.
+- **The frost behind a Sheet** copies the corners you give the sheet. If you drew over it, or set its
+  corners by its slot (`glass-graded-halo`), yours still win.
+
+- **A `Dialog`, the Sheet in one, or an `ExpandableContainer` with an `origin`** opens as the thing that was pressed and goes back
+  into it, with nothing to write. What was pressed is out of sight meanwhile and its place is kept, so take
+  out code of your own that hid it or held its place. An `ExpandableContainer`'s scrim is an element of its own
+  (`.expandable-container__scrim`): move a `background-color` you set on the container there. Its `data-state` turns to
+  `expanded` about 50ms after `open` does. `:origin="null"` on a Dialog fades it in place. A Sheet that should go on sliding
+  from its edge sits in a Dialog with no `origin`.
+- **A live Constellation is another picture.** With no `count` it draws a node each 96px where it drew 64
+  in any size, and with no `link` its links follow that spacing: `:count="64"` and `:link="132"` set the old
+  numbers. A `seed` lays a different field and there is no setting for the old one, so take any picture of it
+  again.
+- **A Constellation in your own colours** is drawn paler, at the strength the page's words allow. Set
+  `--constellation-node` and `--constellation-line` for the hue and `--constellation-alpha`, 0 to 1, to
+  quiet it. The alphas glass had for its links, `--constellation-edge-alpha`, `-edge-focus-alpha` and
+  `-edge-floor`, and `--constellation-node-dim` no longer change what is drawn. `readPalette` still reads them.
+- **A `StillConstellation`** that sets no `--constellation-node` turns from grey to a warm brown, or cream in dark.
+  Set the token to keep your colour.
+- **Quiet words on a ground**, with no plate behind them, take `v-ground-clear` from
+  `@mkbabb/glass-ui/grounds`. A link is stronger than it was, and `--muted-foreground` over one can read under
+  4.5:1.
 
 ## 11.5.0
 
@@ -831,16 +869,66 @@ the new ink unless it sets that too.
 - **In dark, menus, popovers, hints and a Select's list** stand at `.77`, where they stood at `.22` and
   `.26`. For 11.4's, set `--glass-veil-tier: var(--glass-veil-floating)` on the surface and check its
   words over your grounds.
-- **A field's fill.** A Select trigger and a ToggleGroup item read
+- **A field's fill** is 8% of `--control-tint` on `--card`, 7% in dark. For the old colour set
+  `--input-on-glass`: `hsl(36 40% 92%)`, and `hsl(26 12% 22%)` in dark. A Select trigger reads
   `var(--control-surface-bg, var(--input-on-glass))` at the control. Glass gives `--control-surface-bg`
   no value at the root now, so a rule of yours that reads it needs that fallback. A page that coloured
-  its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead.
-- **A primary Button's plate** is a honey in light and takes more of the warm in dark. Your own
+  its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead. A ToggleGroup item that is off has no fill: set the same name
+  on the item for one.
+- **A primary Button's plate** is a honey in light, and in dark a brighter one with words in the page's colour. Your own
   `--glass-capsule-fill`, on the Button or round it, replaces it.
 - **A quiet Button's words in light** read `--muted-foreground-strong`, and so do the words of a
   ToggleGroup item that is off, in both themes. Where you set `--muted-foreground`, set the strong one too.
 - **Code that parses glass's plate.** `--glass-veil-ink` is `var(--card)` in light, and the rungs above
   and beside the base are `min(…, var(--glass-bound))`. Resolve them on an element.
+
+### Corners
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--radius-control` | `var(--radius-md)`, 6px | `var(--radius-stadium)`, half of one row | `--radius-control: 6px;` |
+| `--radius-surface` | `var(--radius)`, 10px | `1.25rem`, 20px | `--radius-surface: 10px;` |
+| `--radius-mark` | `var(--radius-sm)`, 4px | `0.5rem`, 8px | `--radius-mark: 4px;` |
+| `--radius-dialog` | `var(--radius-card)`, 10px | `calc(var(--radius-surface) + var(--radius-mark))`, 28px | `--radius-dialog: 10px;` |
+| `--radius-badge` | `var(--radius-mark)`, 4px | `min(var(--radius-control), var(--radius-pill))` | `--radius-badge: 4px;` |
+| `--corner-shape-panel` | `superellipse(2)` | `round` | set it |
+| `--radius-button` | `var(--radius-control)` | the same, 22px at most | `--radius-button: 6px;` |
+| a Select's list, `--overlay-viewport-inset` | 4px | the plate's pad, 12px | set it to `4px` on the list |
+| a Card in dark | the veil, the page's own colour | `var(--card)` at 97% | `.dark .card { --glass-veil: var(--glass-plate-resting) }` |
+
+- **A `--radius-surface`, `--radius-control` or `--radius-stadium` of your own still wins.** One that you
+  wrote to match 11.4's 6 and 10px squares your controls and cards: delete it.
+- **Set the roles at your root.** A Dialog and a Sheet read `--radius-dialog`, which is worked out there, so
+  a `--radius-surface` set on a section no longer reaches a Dialog inside it. Set `--radius-dialog` too.
+- **To make one row taller, set the row and not the height:** `--button-size` on a Button,
+  `--toggle-group-item-size` on an item, `--chip-size` on a Chip. The corner is half of that. A Button of
+  size `md` set 56px tall by `height` draws 20px, and not a capsule.
+- **`--radius-control` and `--radius-tab` are for a box of one row.** They have no bound, so a box of your
+  own that can grow draws an ellipse with them. It reads `--radius-button` for something pressed,
+  `--radius-field` for something typed in and `--radius-card` for something that holds.
+- **A Card inside a Card, a menu, a Dialog or a Sheet is 16px.** One that lies against the padding on every
+  side takes the strict corner, 8, with `--radius-ctx: var(--radius-floor)`.
+
+### Shading
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--glass-rim-top` | a white line, 10% in light and 8% in dark | clear | `--glass-rim-top: inset 0 1px 0 rgb(255 255 255 / 0.1);` |
+| `--glass-rim-bottom` | a dark line on the foot and the left | clear | `--glass-rim-bottom: inset 0 -1px 0 rgb(0 0 0 / 0.06);` |
+| `--shadow-lg`, a Card | `0 4px 20px`, 12% | `0 0 #0000` | `--shadow-card: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);` |
+| `--shadow-xl`, a menu and a Popover | `0 8px 24px`, 14% | `0 0 #0000` | set `--glass-shadow-floating` |
+| `--shadow-2xl`, a Dialog | `0 25px 50px -12px`, 25% | `0 0 #0000` | set `--glass-shadow-overlay` |
+| `--shadow-dock`, `--shadow-dock-collapsed` | a glow of 20px and 12px | `0 0 #0000` | set them |
+| `--glass-shadow-capsule`, a Button and a Chip | `var(--glass-shadow-floating)` | `0 0 #0000` | set it |
+| `--glass-specular-intensity-hover`, `-active` | 0.1, 0.16 | 0 | set them |
+| `--glyph-stroke-on`, the line of a chosen icon | not declared | 2.75, whatever the icon's line at rest | the icon's own line, `--glyph-stroke-on: 1.75;` for one drawn at 1.25, say |
+| `--metal-glow-opacity-default` | 0.35 | 0 | set it |
+| `--field-ring-offset` | not declared; a field's ring stood 2px outside it | minus the ring's width | `--field-ring-offset: 2px;` |
+| `--control-tint` | not declared | a deep warm tone, a warm ivory in dark | `--control-tint: var(--foreground);` draws these shares in the ink |
+| `--dock-selected-accent` | the ink of a faint bar beside a vertical dock's chosen icon | read by nothing: the icon's fill is the mark | `--dock-control-active-bg` sets that fill |
+| `--glass-edge-floating`, `--glass-border-overlay` | 5% | 20%, 16% in dark | `--glass-edge-floating: 5%;` |
+| `--glass-border-wash`, `-quiet`, `-resting` | 4% | 12%, 14% in dark, by the new `--glass-edge-plate` | `--glass-edge-plate: 4%;` |
+| `--glass-focus-veil-bloom` | the width of a fade round a Dialog's frost | read by nothing: the frost is cut to the plate | no way back; mask a veil of your own |
 
 ### Type
 
@@ -870,7 +958,17 @@ the new ink unless it sets that too.
   `--pad-room` or `--pad-plate`.
 - **A Select trigger is as wide as its value** outside a LabeledField: add `class="w-full"` where it should
   fill.
+- **With a mouse a Select trigger takes no block padding from your CSS.** One whose CSS leaves its height to
+  the content (`height: auto`) and pads it takes the class `h-auto`, and keeps the padding.
 - **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem.
+- **A Select trigger whose own CSS gives it a line over 30px grows with a long value**, as enlarged text does.
+  For one line, set `-webkit-line-clamp: 1` on the trigger's `span`, or use a class: glass's larger
+  type classes, `text-2xl` and up and `leading-8` and up keep the height and the one line.
+- **A Select trigger with a `min-height` of your own keeps one line** and cuts a long value when the text is
+  enlarged. Add `h-auto`, or `height: auto` in the same rule, and it grows. Under a finger
+  `h-auto min-h-[44px]` is 44px and not 50; `pointer-coarse:min-h-[50px]` keeps the 50.
+- **A box that scrolls counts a Slider's 24px target.** With a mouse, one that ends at a small slider's own edge
+  can scroll 6px, and at a medium one's 2px. 6px of padding round the slider stops it.
 - **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
   target as an area around them. A `glass-hit` element after a Button's content carries it, so a rule on
   a Button's `:last-child` or `space-x-*` finds one more child.
@@ -898,6 +996,29 @@ the new ink unless it sets that too.
   AccordionItem or a ConfiguratorLayer. Without it a closed part leaves the page, as in 11.4.
 - **A class that sets a whole family** (`p-4`, `border`, `flex-1`) replaces the part's own classes for its
   sides, and an important class gives way only to a later important one.
+
+### The lens and a framed Select
+
+- **A SegmentedTabs' mark lifts as a lens** under a press on the selected tab or a slide along the row. For
+  11.4's drag, `:lens="false"`.
+- **A Select's list in an iframe** carries `data-form="framed"` where it carried `data-form="sheet"`, so a rule
+  of yours for the sheet doesn't reach it there. A list of seven options or fewer that fits on neither side of
+  its trigger below 30rem carries `data-form="sheet"`, where it carried none.
+
+### The dark toggle and the theme's crossfade
+
+| What moved | To keep 11.4's, or what to do |
+| --- | --- |
+| `DarkModeToggle` draws a gold star and a gold crescent in place of a black sun | For your text colour, set `--toggle-tone: var(--foreground)` at the root or on an ancestor. For the old drawing, use a button of your own that calls `toggleDark()` |
+| Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | In a dark dock it is paler, `oklch(0.93 0.082 88)`. `--toggle-tone` takes one ink for both, in a dock too. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
+| Its rest opacity goes from `0.8` to `1` | `.dark-mode-toggle-button { opacity: 0.8 }` |
+| Its hover fill goes from `--surface-tint-10` to `--dock-control-hover-bg`, on `::before` | Set `--dock-control-hover-bg` on the button |
+| `::before` on the button is that fill, clear and at four fifths of its size until a pointer, a press or the keyboard brings it up | A glyph of your own drawn there takes `position: static; z-index: auto; opacity: 1; scale: 1`, or moves to a child |
+| The classes `.toggle-sun` and `.toggle-circle` inside its `svg` are gone | A rule of yours on them does nothing now. Delete it |
+| The theme changes in one 200 ms crossfade | Remove a crossfade of your own round `toggleDark()`; if you keep it, glass's stays out of it and the theme lands inside yours |
+| `isDark`, the class on `<html>` and `color-scheme` change together, a frame after a write | Code that reads the class in the same task as the write now reads the old theme. Watch `isDark`, or use `onFlipSettled` |
+| On an iPhone the ground behind Safari's bars turns with the page | Paint the page's ground on `<body>`, not on a wrapper inside it, and leave `<html>` without a background of its own. Draw a picture behind the page as an element at a negative `z-index`, not as a `background-image` on `<body>`, if it is partly clear |
+| A toggle of your own whose icon shows its state | Put `data-glyph-mark` on it, so it takes no second edge under More Contrast and forced colours. Put `data-allow-motion` on each part that moves, so `disableTransitions` leaves it running |
 
 ## 11.4.0
 
@@ -3138,7 +3259,7 @@ name or named successor has left since carry that removal too:
 | `CardTier` | type | removed 8.0.0 from `/card` — already folded onto the shared `surface` axis at 5.0.0; use `SurfaceProps["tier"]` / `SurfaceTier` (/axes) |
 | `CardVariant` | type | removed 8.0.0 — the `variant` trio is the one `selected` boolean (presence, not truth) |
 | `CelebrationBurstPreset` | type | removed 5.0.0 — dead-composable sweep; `useCelebrationBurst` retired (0 consumers) |
-| `ClickDelegateOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `ClickDelegateOptions` | type | `/sidebar` |
 | `ColorHarmony` | type | `/color` (`deriveHue`'s second argument, and `DeriveBlobPaletteOptions.harmony`) |
 | `ColorResolver` | type | ~~`/color`~~ removed 10.0.0 with `defaultBlobColorResolver` (see _Two names leave `./color`_ under 10.0.0) |
 | `CompletionSealProps` | type | ~~`/completion-seal`~~ removed 8.0.0 — `./completion-seal` retired; no successor (see _Deleted — `CompletionSeal`_ under 8.0.0) |
@@ -3183,7 +3304,7 @@ name or named successor has left since carry that removal too:
 | `GlassPanelVariant` | type | removed 5.0.0 — /glass-panel retired; the tier-homonym; use `CardTier` (/card) or `SurfaceTier` (/axes) (`CardTier` itself left at 8.0.0 (see _Props — `<Card>`_ under 8.0.0); `SurfaceTier` (/axes) stands) |
 | `HandAnimation` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
 | `HandMarkProps` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
-| `HandShape` | type | ~~`/handmark`~~ removed 12.0.0 — no successor (see _Marks_ under 12.0.0) |
+| `HandShape` | type | `/handmark` |
 | `HapticPattern` | type | removed 5.0.0 — dead-composable sweep; `useHaptic` retired |
 | `HeaderRibbonPosition` | type | removed 5.0.0 — renamed → `HeaderRibbonPlacement` (/header-ribbon) (`HeaderRibbonPlacement` left with `./header-ribbon` at 8.0.0 (see _Deleted — `HeaderRibbon`_ under 8.0.0); no successor) |
 | `HeaderRibbonProps` | type | ~~`/header-ribbon`~~ removed 8.0.0 — `./header-ribbon` retired; no successor (see _Deleted — `HeaderRibbon`_ under 8.0.0) |
@@ -3195,8 +3316,8 @@ name or named successor has left since carry that removal too:
 | `InkPath` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
 | `InstrumentChassisPhase` | type | removed 7.0.0 — phase → state; use `InstrumentChassisState` (/instrument-chassis) (`InstrumentChassisState` left with `./instrument-chassis` at 8.0.0 (see _Deleted — `InstrumentChassis`_ under 8.0.0); no successor) |
 | `JumpTerm` | type | `/easing` |
-| `LazyLoaderOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
-| `LiquidRevealPreset` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
+| `LazyLoaderOptions` | type | `/sidebar` |
+| `LiquidRevealPreset` | type | `/motion` |
 | `MarkBox` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
 | `MAX_NUCLEI` | const | `/aurora` |
 | `MAX_STOPS` | const | `/aurora` |
@@ -3206,8 +3327,8 @@ name or named successor has left since carry that removal too:
 | `MetricBadgeSize` | type | removed 7.0.0 — /metric-badge folded into /metric; use `MetricSize` (/metric) |
 | `MetricCellAppearance` | type | removed 7.0.0 — /metric-cell consolidated into /metric; `MetricCell` itself is removed at 8.0.0, so the destination is `Metric` (/metric) |
 | `MetricCellProps` | type | removed 8.0.0 — `MetricCell` folds into the one `Metric` atom; use `MetricProps` (/metric) and set `posture="cell"` |
-| `MetricRowProps` | type | ~~`/metric`~~ removed 12.0.0 — no successor (see _Readouts_ under 12.0.0) |
-| `MetricStackProps` | type | ~~`/metric`~~ removed 12.0.0 — no successor (see _Readouts_ under 12.0.0) |
+| `MetricRowProps` | type | `/metric` |
+| `MetricStackProps` | type | `/metric` |
 | `MotionCurve` | type | removed 7.0.0 — /motion-curves retired; import easing math from `@mkbabb/value.js/easing` |
 | `MotionCurveKind` | type | removed 7.0.0 — /motion-curves retired; import easing math from `@mkbabb/value.js/easing` |
 | `NavigateOptions` | type | removed 7.0.0 — use `ViewTransitionOptions` (/motion-core) |
@@ -3222,8 +3343,8 @@ name or named successor has left since carry that removal too:
 | `PointerVec2` | type | `/motion-core` |
 | `ScrollCardHeaderProps` | type | removed 7.0.0 — ScrollCard family retired; compose `Card` within a scroll container |
 | `ScrollCardProps` | type | removed 7.0.0 — ScrollCard family retired; compose `Card` within a scroll container |
-| `ScrollToOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
-| `ScrollTrackerOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `ScrollToOptions` | type | `/sidebar` |
+| `ScrollTrackerOptions` | type | `/sidebar` |
 | `SearchableItem` | type | ~~`/search`~~ removed 9.0.0 (the whole `./search` subpath left; nothing replaced it) |
 | `SearchIndex` | type | ~~`/search`~~ removed 9.0.0 (the whole `./search` subpath left; nothing replaced it) |
 | `SearchResult` | type | ~~`/search`~~ removed 9.0.0 (the whole `./search` subpath left; nothing replaced it) |
@@ -3237,9 +3358,9 @@ name or named successor has left since carry that removal too:
 | `SegmentedTabsVariant` | type | `/tabs` |
 | `SelectableChipVariants` | type | removed 5.0.0 — renamed → `ChipVariants` (/chip) |
 | `SheetVariants` | type | removed 5.0.0 — /sheet folded onto `<DialogContent placement>` (/dialog) |
-| `SidebarIndexEntry` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
-| `SidebarSection` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
-| `SidebarState` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `SidebarIndexEntry` | type | `/sidebar` |
+| `SidebarSection` | type | `/sidebar` |
+| `SidebarState` | type | `/sidebar` |
 | `SliderVariants` | type | removed 7.0.0 — use `Slider` `variant`/`size` props + `SliderVariant`/`SliderSize` (/slider) |
 | `SpaViewProps` | type | removed 7.0.0 — /spa-view retired; compose Vue `KeepAlive` + `Transition` |
 | `SpringPresetName` | type | `/motion` |
@@ -3257,8 +3378,8 @@ name or named successor has left since carry that removal too:
 | `ToastVariant` | type | removed 5.0.0 — the tone vocabulary replaces `variant`; use `Tone` (/axes) |
 | `ToggleChipVariants` | type | removed 5.0.0 — /toggle-chip folded onto `<Chip>` (/chip) |
 | `ToggleVariants` | type | removed 7.0.0 — use `ToggleGroupItem` inside `ToggleGroup`; the recipe is private (/toggle-group) |
-| `TreeIndexEntry` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
-| `TreeNode` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `TreeIndexEntry` | type | `/sidebar` |
+| `TreeNode` | type | `/sidebar` |
 | `TriggerPoint` | type | `/motion-core` |
 | `UseAccentToneOptions` | type | `/color` |
 | `UseAccentToneReturn` | type | `/color` |
@@ -3287,8 +3408,8 @@ name or named successor has left since carry that removal too:
 | `UseGlobalDarkReturn` | type | `/dark` |
 | `UseHapticOptions` | type | removed 5.0.0 — dead-composable sweep; `useHaptic` retired |
 | `UseHapticReturn` | type | removed 5.0.0 — dead-composable sweep; `useHaptic` retired |
-| `UseLiquidRevealOptions` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
-| `UseLiquidRevealReturn` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
+| `UseLiquidRevealOptions` | type | `/motion` |
+| `UseLiquidRevealReturn` | type | `/motion` |
 | `UsePaperGridOptions` | type | removed 5.0.0 — renamed → `UseLiquidGridOptions` (/liquid-grid) (`UseLiquidGridOptions` left with `./liquid-grid` at 8.0.0 (see _Deleted — `LiquidGrid`_ under 8.0.0); no successor) |
 | `UsePointerVelocityField` | type | `/motion-core` |
 | `UsePointerVelocityFieldOptions` | type | `/motion-core` |

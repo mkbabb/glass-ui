@@ -15,36 +15,39 @@
    concentrically-nested ROLE grammar). Three roles, each one token a theme sets;
    every alias below reads one of them.
 
-   Role       Token              Value                    On
-   ─ mark     --radius-mark      4px                      a badge (a count or a tag), the
-                                                          keycap, the checkbox's box, the
-                                                          Metric's loading bar, the
-                                                          Slider's readout, the relay's
-                                                          floor
-   ─ control  --radius-control   6px                      Button (its icon arm too),
-                                                          ToggleGroup item, a SegmentedTabs
-                                                          tab and indicator, Input,
-                                                          Textarea, SelectTrigger, the
-                                                          Command field, the Chip's
-                                                          `rounded` and `icon` shapes,
-                                                          `.glass-capsule`, `.input-pill`
-   ─ surface  --radius-surface   10px                     card, the room card, dialog,
-                                                          sheet, popover, menu, select,
-                                                          hint, toast, a table's card,
-                                                          panel, a media tile, the Chip's
-                                                          `cell` shape
+   Role       Token              Value    On
+   ─ mark     --radius-mark      8px      the small corner inside a plate: the relay's
+                                          floor, the Metric's loading bar, the Slider's
+                                          readout; the Checkbox's box and the keycap
+                                          bound it at 4
+   ─ control  --radius-control   round    what you press: Button, ToggleGroup item, a
+                                          SegmentedTabs tab and indicator, the Chip, the
+                                          Badge, the Dialog's close
+   ─ surface  --radius-surface   20px     what holds: card, popover, menu, Select's list,
+                                          toast, a table's card, a media tile
+
+   THE LAW OF ONE ROW. A control never rounds past half of one row of its size
+   (`--_row-end`, set beside its height): one row is a capsule, and a label of three lines
+   stands in a rounded rectangle with the same number. No script measures it, and a box
+   that changes height does not change its corner.
+
+   WHAT YOU TYPE IN OR OPEN is a rounded rectangle at every height: the control corner
+   bounded at `--radius-pill`, 16px (a field, a Select's trigger, a disclosure's heading, a
+   tile, a vertical strip). Round ends mean press.
+
+   A PLATE'S CORNER IS ITS PAD AND THE MARK (tokens/sizing.css, THE PLATE PADS): 8 and 8 is
+   16 for a hint and a small card, 12 and 8 is 20 for a card, a menu and a popover, 20 and 8
+   is 28 for a dialog, a sheet and a room card, each written as that sum at its element. So
+   what sits against the pad rounds at the mark, by the relay's subtraction. No corner that
+   is not half a row passes 28.
 
    Four names stay beside the roles, each for one kind of thing: `--radius-card` and
    `--radius-media` read `--radius-surface`, `--radius-field` reads `--radius-control`,
-   bounded at the pill, and the relay's `--radius-floor` reads `--radius-mark`. A theme sets the three role tokens and reaches every corner
-   except a value named for the round shape. `--radius-control: var(--radius-stadium)`
-   at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
-   the Dialog's close button draws half its own height, and a field (Input, Textarea,
-   the Select trigger, the Command field, `--radius-field`) is bounded at the pill, so
-   it keeps 16 px. A control whose label wraps rounds the same way, half its taller
-   height. A vertical strip is bounded at the pill, as a field is. A menu row
-   and a Select option stay within their plate (utilities/base.css). `--radius-control: var(--radius-pill)` instead gives 16 px
-   corners: a full pill only on a control 32 px tall or less.
+   bounded at the pill, and the relay's `--radius-floor` reads `--radius-mark`. A theme sets
+   the three role tokens and reaches every corner except a value named for the round shape.
+   `--radius-control: 6px; --radius-surface: 10px; --radius-mark: 4px` gives 11.4's corners,
+   but for a Dialog, a Sheet and a room card, whose sum is then 14, and a Badge, 6. A menu
+   row and a Select option stay within their plate (utilities/base.css).
 
    ROUND STAYS ROUND where the shape is the meaning: `--radius-pill`,
    `--radius-circle` and `--radius-stadium` keep their values for true capsules (the
@@ -119,9 +122,9 @@
 @theme static {
     /* The three roles (the canon above). A theme sets these three. Each holds its own
        value, so a site's Tailwind scale and the glass corners move apart. */
-    --radius-mark:    4px;
-    --radius-control: 6px;
-    --radius-surface: 0.625rem;
+    --radius-mark:    0.5rem;                 /*  8 */
+    --radius-control: var(--radius-stadium);  /* round ends, bounded at half of one row */
+    --radius-surface: 1.25rem;                /* 20 */
 
     /* The pill rung: a stadium on a box up to 32px tall, a 16px corner above. */
     --radius-pill: 1rem;
@@ -170,7 +173,7 @@
        the DEFAULT (root) channel values a container overrides per-scope: the
        identity default `--radius-inset: 0px` makes an un-nested card read
        `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (the mark
-       role, 4px) is the minimum a nested corner never rounds below. */
+       role, 8px) is the minimum a nested corner never rounds below. */
     --radius-floor:   var(--radius-mark);
     --radius-ctx:     var(--radius-card);
     --radius-inset:   0px;
@@ -180,10 +183,12 @@
        region is still the `--radius-*` token. These are plain @theme (the radius
        siblings' rationale applies — each alias is its own override point, and the
        semantic shapes are value-identical keywords that must not collapse under
-       inline). Chrome 139+ only (~65% global May 2026); the un-gated `border-radius`
-       round stays the cross-engine CONTRACT and the `@supports (corner-shape:
-       superellipse(2))` gate (glass.css/dock.css) is the PE tier. NEVER make
-       corner-shape the contract — Safari/Firefox have no positive signal through 2026.
+       inline). Chrome 139 and Safari 27.3 (iOS 27.3, 14 December 2026) draw it; the
+       un-gated `border-radius` round stays the cross-engine CONTRACT and the `@supports
+       (corner-shape: superellipse(2))` gate (glass.css/dock.css) is the PE tier. NEVER
+       make corner-shape the contract: Firefox and every older Safari draw it round, and
+       at one radius a superellipse is SQUARER than a round corner, so a surface that
+       takes it needs a larger radius inside the same gate.
 
        Superellipse exponent (MDN authoritative): `superellipse(K)` paints
        |x|^(2K) + |y|^(2K) = 1, so the curve exponent n = 2K. The CSS `squircle`
@@ -223,7 +228,9 @@
        A consumer wanting the Chrome dialog squircle re-adds `--corner-shape-dialog`
        in its own preset and the surface to squircle.css's @supports block. */
     --corner-shape-sheet:   superellipse(var(--corner-k-squircle));
-    --corner-shape-panel:   superellipse(var(--corner-k-squircle));
+    /* The Configurator stays round: its radius is a round corner's, and a superellipse
+       at the same radius squares it. */
+    --corner-shape-panel:   round;
     /* `--corner-shape-hero` RETIRED with the `.glass-hero`
        overlay utility (0-consumer clean break). */
     /* The spectrum slider's track-height thumb reads as a SQUIRCLE

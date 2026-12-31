@@ -109,6 +109,8 @@ export const COMPONENT_CLASS = {
     easing: "PUBLISH", "expandable-container": "PUBLISH",
     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",
+    // Grid paper, the words a ground keeps clear, and one switch for every ground.
+    grounds: "PUBLISH",
     blob: "PUBLISH",
     // The typographic mark: the `mark-*` classes' draw.
     "text-mark": "PUBLISH",

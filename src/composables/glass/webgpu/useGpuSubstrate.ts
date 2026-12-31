@@ -81,6 +81,8 @@ export interface GpuSubstrateOptions {
      * one-shot (zero second bloom), PRM-instant. Default `false` (opt-in per viz).
      */
     revealBloom?: boolean;
+    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
+    idleHz?: number | (() => number);
     /** WebGPU `context.configure` alpha mode (default `"premultiplied"`). */
     alphaMode?: WebGPUCanvasOptions["alphaMode"];
     /** WebGPU adapter/device request options. */
@@ -156,6 +158,7 @@ function buildWebGL2(
         composeIntersectionPark: options.composeIntersectionPark,
         intersectionRootMargin: options.intersectionRootMargin,
         revealBloom: options.revealBloom,
+        idleHz: options.idleHz,
         onContextStateChange: (state) => {
             options.onStatus?.(
                 state === "lost"
@@ -227,6 +230,7 @@ export function createGpuSubstrate(
             composeIntersectionPark: options.composeIntersectionPark,
             intersectionRootMargin: options.intersectionRootMargin,
             revealBloom: options.revealBloom,
+            idleHz: options.idleHz,
             setup: options.setupWGPU as WebGPUCanvasOptions["setup"],
             alphaMode: options.alphaMode,
             adapterOptions: options.adapterOptions,

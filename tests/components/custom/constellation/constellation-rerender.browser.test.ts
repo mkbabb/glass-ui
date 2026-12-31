@@ -1,7 +1,7 @@
 // A pinned Constellation whose parent re-renders with equal behaviour objects
 // (constellation-rerender.fixture.ts). The pinned node's drift runs on through the re-render
 // with its anchor and its leg, and a pin set by `pinNode` stays. A pin held mid-leg by
-// `pause()`, by a freeze or by Reduce Motion turned on stays still, and runs its leg on from
+// `pause()`, once that has eased to a stop, by a freeze or by Reduce Motion turned on stays still, and runs its leg on from
 // where it stood when let go. A new pin set by `pinNode` mid-leg, and a new seed under the pin,
 // paused or running, start its drift afresh where the pin stands, as a load does. A count that
 // drops below the pin and comes back pins the node a load pins. The node already pinned, named
@@ -181,7 +181,8 @@ describe.each([1440, 390])("at %i px", (width) => {
                     return { all: await stopRecording(page), heldAt, releasedAt };
                 });
                 const before = reads.all.slice(0, reads.heldAt);
-                const held = reads.all.slice(reads.heldAt + 10, reads.releasedAt);
+                // A pause eases the field to a stop over 400 ms; the other two stop it at once.
+                const held = reads.all.slice(reads.heldAt + (how === "pause" ? 48 : 10), reads.releasedAt);
                 const after = stepsOf(reads.all.slice(reads.releasedAt - 1));
                 // The first three frames the pin moves on once let go, early in its leg, where
                 // the leg's ease-in has not yet grown the steps.

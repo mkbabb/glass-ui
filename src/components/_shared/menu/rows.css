@@ -20,7 +20,8 @@
         outline-offset: var(--focus-ring-width);
     }
     :where(.menu__trigger:focus-visible) {
-        border-radius: var(--radius-control);
+        /* A Button that opens a menu keeps its one-row corner under the ring. */
+        border-radius: min(var(--radius-control), var(--_row-end, var(--touch-target, 2.75rem) / 2));
     }
 
     /* No browser ring. It weighs nothing, so a row that wears `.interactive-item` keeps the
@@ -85,7 +86,7 @@
        group with no icon keeps its check leading. */
     :is(
             .menu__item[data-indicator]:has(> svg),
-            :is([role="group"], [role="menu"]):has(
+            :is([role="group"], [role="menu"], [data-grow-body]):has(
                     > :is(.menu__item, .menu__sub-trigger) > svg:not(.menu__sub-chevron)
                 )
                 > .menu__item[data-indicator]

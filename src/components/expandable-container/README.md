@@ -44,20 +44,20 @@ collapse button is positioned over the panel's corner and stays above the conten
 </ExpandableContainer>
 ```
 
-- **`origin`** is where the panel grows from and returns to: an element, read at the open
-  and again at the close, or a rect in viewport coordinates. The rule and the frame are
-  the ones a Dialog's `origin` uses (`_shared/overlay/origin.ts`): the panel's resting box
-  is laid over the origin's rect and carried home, its centre and size each moving by a
-  fixed share of their travel, and its opacity is `1 − p` on the same `p`. The panel is
-  laid out at the layer's size, so on its origin it is that layout scaled down; it is
-  seen only as it nears its own size, and on the way back it is gone by the time it
-  reaches the origin. The close goes back to the element where it is then, or to the rect
-  read at the open if the element has left the page. Reduce Motion is read at the open and
-  again at the close: when it is on, the origin is set aside and the panel fades in place.
-  Without an origin the panel grows in place as before.
-- **`moved`** is called once the content is in the layer, before the panel comes in. When
-  it returns a promise, the panel holds unseen where its entrance starts (on its origin,
-  when it has one) until the promise settles and one frame has been shown, so a canvas or
+- **`origin`** is what the panel grows from and goes back into: the card or the figure that
+  was pressed, a rect in viewport coordinates, or a function that returns either, read at the
+  open and again at the close. A plate on the card's own ground, with its corner, comes up
+  over the card and grows to the layer. Once it has covered the card (50 ms) the content
+  moves into the layer, is laid out there once, and comes up in 90 ms; on the way back it
+  goes home once, under the plate. Nothing is scaled. The place the content left is kept at
+  its size, so the page behind does not move. The plate's ground stays behind the content; a
+  panel with a ground of its own, or one set in from the window, stands on the scrim instead.
+  With the origin gone or out of view at the close, the panel fades where it is. Under Reduce
+  Motion, read at the open, the origin is set aside and the panel fades in place. Without an
+  origin the panel grows in place as before.
+- **`moved`** is called once the content is in the layer, before it comes in. When
+  it returns a promise, the content holds unseen (from an origin, inside the plate, which
+  travels meanwhile) until the promise settles and one frame has been shown, so a canvas or
   a map that redraws at its new size enters drawn. The scrim comes in meanwhile. A hook
   that throws or rejects still lets the panel in.
 - **`@settle`** fires once per transition, when its motion has finished, with `"open"` or

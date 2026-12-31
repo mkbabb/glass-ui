@@ -42,7 +42,7 @@ describe("a step's travel", () => {
 
     it("fades every colour it changes on one clock the reduced form shortens", () => {
         expect(css).toContain("--slider-fade: var(--duration-fast);");
-        expect(css.split("var(--slider-fade) var(--ease-standard)").length - 1).toBe(4);
+        expect(css.split("var(--slider-fade) var(--ease-standard)").length - 1).toBe(9);
         expect(css).not.toMatch(/(?:color|box-shadow) var\(--duration-fast\)/);
     });
 

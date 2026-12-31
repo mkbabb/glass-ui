@@ -2,6 +2,8 @@
     .dark-mode-toggle-button {
         --dark-mode-toggle-size: 2.25rem;
         --dark-mode-toggle-padding: 0.375rem;
+        position: relative;
+        isolation: isolate;
         appearance: none;
         display: inline-grid;
         place-items: center;
@@ -13,29 +15,45 @@
         border-radius: var(--radius-control);
         color: var(--foreground);
         background: transparent;
-        opacity: 0.8;
         cursor: pointer;
         /* The ring at rest (`.focus-ring`). */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    /* The plate: one fill behind the glyph that answers hover, focus and a press, fading in
+       as it grows from four fifths. The glyph marks the state, so the plate holds none. */
+    .dark-mode-toggle-button::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--dock-control-hover-bg);
+        opacity: 0;
+        scale: 0.8;
+        pointer-events: none;
         transition:
-            opacity var(--duration-fast) var(--ease-standard),
-            background-color var(--duration-fast) var(--ease-standard),
-            box-shadow var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard);
+            opacity var(--duration-control) var(--ease-standard),
+            scale var(--duration-control) var(--ease-out);
+    }
+
+    .dark-mode-toggle-button:is(:focus-visible, [data-press])::before {
+        opacity: 1;
+        scale: 1;
     }
 
     @media (hover: hover) {
-        .dark-mode-toggle-button:hover {
-            background: var(--surface-tint-10);
+        .dark-mode-toggle-button:hover::before {
             opacity: 1;
+            scale: 1;
         }
     }
 
     .dark-mode-toggle-button:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
-        opacity: 1;
     }
 
     .dark-mode-toggle-button > svg {
@@ -43,6 +61,88 @@
         width: 100%;
         height: 100%;
         fill: currentColor;
+    }
+
+    /* The glyph's gold, on glass's own glyph (`data-glyph-mark`), so a site's own icon in a
+       button of this class keeps its ink: a deep gold by day and a bright one by night, each
+       3:1 or more on a page, a card and light glass. A dark dock lets a bright picture
+       through, so there the gold is paler, in the same hue. `--toggle-tone` on an ancestor
+       draws both faces in one ink, in a dock too. The gold turns on the page's crossfade clock. */
+    .dark-mode-toggle-button[data-glyph-mark] > svg {
+        color: var(--toggle-tone, oklch(0.55 0.11 82));
+        transition:
+            color var(--duration-fast) var(--ease-standard),
+            scale var(--spring-press-duration) var(--spring-press);
+    }
+
+    :where(.dark) .dark-mode-toggle-button[data-glyph-mark] > svg {
+        color: var(--toggle-tone, oklch(0.8 0.13 88));
+    }
+
+    :where(.dark .glass-dock) .dark-mode-toggle-button[data-glyph-mark] > svg {
+        color: var(--toggle-tone, oklch(0.93 0.082 88));
+    }
+
+    /* Under forced colours the glyph takes the button's system ink. The mask keeps its own
+       white and black, so the night still carves. */
+    @media (forced-colors: active) {
+        .dark-mode-toggle-button[data-glyph-mark] > svg {
+            color: inherit;
+        }
+    }
+
+    .dark-mode-toggle-button mask {
+        forced-color-adjust: none;
+    }
+
+    /* THE DAY FACE AT REST: the star whole, the disc inside it, the night off the frame and
+       the crescent not drawn. */
+    .toggle-star,
+    .toggle-disc,
+    .toggle-night {
+        transform-box: view-box;
+        transform-origin: 12px 12px;
+    }
+
+    .toggle-disc {
+        scale: 0.82;
+    }
+
+    .toggle-night {
+        translate: 10px -10px;
+    }
+
+    .toggle-crescent {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .dark-mode-toggle-button[data-press] > svg {
+            scale: 0.96;
+        }
+
+        /* The star turns an eighth and draws its points into the disc as the night
+           slides across it to carve the crescent. One declaration serves both ways, so a
+           second press turns every part round from where it stands. */
+        .dark-mode-toggle-button :is(.toggle-star, .toggle-disc, .toggle-night) {
+            transition:
+                rotate 450ms var(--ease-standard),
+                scale 450ms var(--ease-standard),
+                translate 450ms var(--ease-standard);
+        }
+
+        :where(.dark) .dark-mode-toggle-button .toggle-star {
+            rotate: 45deg;
+            scale: 0.62;
+        }
+
+        :where(.dark) .dark-mode-toggle-button .toggle-disc {
+            scale: 1;
+        }
+
+        :where(.dark) .dark-mode-toggle-button .toggle-night {
+            translate: 0 0;
+        }
     }
 
     .dark-mode-toggle-button[data-size="sm"] {
@@ -90,20 +190,24 @@
         }
     }
 
-    .toggle-sun,
-    .toggle-circle {
-        transform-origin: center;
-        transition-property: transform;
-        transition-duration: var(--spring-dock-duration);
-        transition-timing-function: var(--spring-dock);
-    }
+    /* Under Reduce Motion nothing turns, slides, shrinks or dips: the two faces cross where
+       they stand, and the plate fades at its own size. */
+    @media (prefers-reduced-motion: reduce) {
+        .dark-mode-toggle-button::before {
+            scale: 1;
+        }
 
-    :where(.dark) .dark-mode-toggle-button .toggle-sun {
-        transform: rotate(0.5turn);
-    }
+        :is(.toggle-day, .toggle-crescent) {
+            transition: opacity 150ms var(--ease-standard);
+        }
 
-    :where(.dark) .dark-mode-toggle-button .toggle-circle {
-        transform: translateX(-15%);
+        :where(.dark) .toggle-day {
+            opacity: 0;
+        }
+
+        :where(.dark) .toggle-crescent {
+            opacity: 1;
+        }
     }
 
     /* Forced colours: the ring in the system's ink. */

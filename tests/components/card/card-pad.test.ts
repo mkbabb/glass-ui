@@ -1,4 +1,4 @@
-// `pad="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
+// `pad="room"`: a Card over the page takes the room's padding and corner, on the radius relay.
 import { mount } from "@vue/test-utils";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -31,8 +31,10 @@ describe("Card pad", () => {
         expect(card["--radius-ctx"]).toBe("var(--radius-card)");
         expect(card["--radius-inset"]).toBe("var(--card-pad)");
         expect(card["border-radius"]).toBe("var(--radius-ctx)");
-        // The room draws the card's corner and keeps only its pad.
-        expect(decls('.card[data-pad="room"]')["--radius-ctx"]).toBeUndefined();
+        // Each corner is its pad and the mark: the room 20 and 8, a small card 8 and 8.
+        expect(decls('.card[data-pad="room"]')["--radius-ctx"]).toBe("calc(var(--radius-surface) + var(--radius-mark))");
+        expect(decls('.card[data-size="sm"]')["--radius-ctx"]).toBe("min(var(--radius-card), var(--radius-pill))");
+        expect(decls('.card[data-pad="room"][data-size="sm"]')["--radius-ctx"]).toBe("var(--radius-card)");
     });
 
     it("pads the room with the room pad, and a small room with the card", () => {

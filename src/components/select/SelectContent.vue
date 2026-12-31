@@ -38,6 +38,9 @@ import {
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
+import { useGrows } from "../_shared/overlay/grow";
+import { useFramedRoom } from "./framedRoom";
+import { useSelectGrow } from "./grow";
 import { injectSelectOpenInput } from "./openInput";
 
 defineOptions({
@@ -74,6 +77,31 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
     () => selectRoot?.open.value ?? false,
 );
 
+// The list, in the page or in the shadow root it is drawn in.
+const teleportTarget = useTeleportTarget();
+function list(): HTMLElement | null {
+    const id = selectRoot?.contentId;
+    if (!id || typeof document === "undefined") return null;
+    const trees = [document, layer.to.value?.getRootNode(), teleportTarget()?.getRootNode()];
+    for (const tree of trees) {
+        const el = (tree as Document | ShadowRoot | undefined)?.getElementById?.(id);
+        if (el) return el;
+    }
+    return null;
+}
+// Where it stands, what holds it and its Escape are the contract's
+// (`_shared/overlay/contract.ts`). First of all here: the list's form and its growing ask it
+// for the list.
+const layer = useOverlayLayer({
+    role: "menu",
+    trigger: () => selectRoot?.triggerElement.value,
+    open: () => selectRoot?.open.value ?? false,
+    element: list,
+    emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => emit("pointerDownOutside", event),
+    close: () => selectRoot?.onOpenChange(false),
+});
+
 /* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
  * field they set, and the sheet form above is for a longer list. Below 30rem the short
  * list keeps the sheet's firm plate: it stands over whatever ground the page has at its
@@ -87,16 +115,62 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
  * a release that renames it throws here as the list opens. */
 const SHORT_LIST = 7;
 const long = shallowRef(true);
+const tall = shallowRef(false);
 watch(
     () => selectRoot?.open.value ?? false,
-    (open) => {
-        if (!open) return;
+    (open, was) => {
+        // A list opened again on its way out keeps the form it wears.
+        if (!open || (was === false && list())) return;
+        tall.value = false;
         const count = selectRoot?.optionsSet.value.size ?? 0;
         long.value = count === 0 || count > SHORT_LIST;
     },
     { flush: "sync", immediate: true },
 );
-const sheet = computed(() => narrow.value && long.value);
+
+/* IN A FRAME THERE IS NO SHEET. The foot of an embedded figure's window is the foot of the
+ * figure, and the reader's screen can end far above it. A long list opens at its trigger
+ * there, as a short one does, on the same firm plate, no taller than 20rem
+ * (`data-form="framed"`), and scrolls inside itself. Every list in a frame opens toward the
+ * side with room on the reader's screen (`framedRoom.ts`). */
+const room = useFramedRoom({
+    open: () => selectRoot?.open.value ?? false,
+    trigger: () => selectRoot?.triggerElement.value,
+    list,
+});
+const form = computed(() => {
+    if (!narrow.value) return undefined;
+    if (!long.value) return tall.value ? "sheet" : undefined;
+    return room.framed.value ? "framed" : "sheet";
+});
+
+/* A SHORT LIST THAT FITS ON NEITHER SIDE TAKES THE SHEET. Seven options whose words wrap can
+ * be taller than the room above the trigger and the room below it, and a list there hid its
+ * last rows. The list is measured as it is put in the page, before a frame is drawn, and the
+ * answer is held as the form is. In a frame there is no sheet, so it stays at its trigger and
+ * scrolls. */
+watch(
+    () => selectRoot?.open.value ?? false,
+    (open, was) => {
+        if (!open || was !== false || !narrow.value) return;
+        if (long.value || tall.value || room.framed.value) return;
+        const anchor = (attrs.reference as Element | undefined) ?? restingTrigger();
+        const at = anchor?.getBoundingClientRect();
+        if (!at) return;
+        const most = Math.max(at.top, window.innerHeight - at.bottom) - (props.sideOffset ?? layer.gap.value) - OVERLAY_EDGE;
+        tall.value = (list()?.offsetHeight ?? 0) > most;
+    },
+    { flush: "post" },
+);
+const sheet = computed(() => form.value === "sheet");
+const grows = useGrows();
+const grow = useSelectGrow({
+    grows: () => grows() && form.value === undefined && !room.framed.value && !attrs.reference,
+    list,
+});
+/* A phone's list in a frame has the reader's room and no more, three rows of it at the foot
+ * of the screen, so it opens without the scroll buttons, as the sheet does. */
+const scrollButtons = computed(() => !sheet.value && !(narrow.value && room.framed.value));
 
 /* THE SHEET OPENS CLEAR OF ITS TRIGGER. Its seat is read once as it opens and held while
  * it is open and through its exit, as the form is: a trigger in the upper half of the
@@ -120,10 +194,12 @@ watch(
         const trigger = restingTrigger()?.getBoundingClientRect();
         const height = window.innerHeight;
         const shown = !!trigger && trigger.bottom > 0 && trigger.top < height;
-        const seated = shown && Math.min(trigger.bottom, height) > height / 2;
+        // A short list is here because no place clear of the trigger holds it.
+        const clear = shown && !tall.value;
+        const seated = clear && Math.min(trigger.bottom, height) > height / 2;
         seat.value = {
             seated,
-            padTop: shown && !seated ? Math.max(OVERLAY_EDGE, trigger.bottom + SHEET_GAP) : OVERLAY_EDGE,
+            padTop: clear && !seated ? Math.max(OVERLAY_EDGE, trigger.bottom + SHEET_GAP) : OVERLAY_EDGE,
             foot: seated ? Math.max(OVERLAY_EDGE, trigger.top - SHEET_GAP) : height,
             name: fieldName(selectRoot?.triggerElement.value),
         };
@@ -176,7 +252,28 @@ const rootAttrs = computed(() => ({
               avoidCollisions: false,
               collisionPadding: { top: seat.value?.padTop ?? OVERLAY_EDGE, right: 0, bottom: 0, left: 0 },
           }
-        : placementOf(props, layer.gap.value)),
+        : grow.on.value
+          ? {
+                side: "bottom" as const,
+                sideOffset: 0,
+                align: "start" as const,
+                alignOffset: 0,
+                avoidCollisions: false,
+                collisionPadding: OVERLAY_EDGE,
+            }
+          : {
+                ...placementOf(props, layer.gap.value),
+                ...(room.framed.value
+                    ? {
+                          collisionPadding: {
+                              top: OVERLAY_EDGE + room.hidden.value.top,
+                              right: OVERLAY_EDGE,
+                              bottom: OVERLAY_EDGE + room.hidden.value.bottom,
+                              left: OVERLAY_EDGE,
+                          },
+                      }
+                    : {}),
+            }),
     reference: leaving.reference.value,
     inert: leaving.inert.value,
 }));
@@ -200,23 +297,14 @@ const exitPress = useExitPress(
 const leave = useLeaveFinished({
     kind: "select",
     open: () => selectRoot?.open.value ?? false,
-    emit: () => emit("leaveFinished"),
+    emit: () => {
+        grow.left();
+        emit("leaveFinished");
+    },
 });
 function onPointerDownOutside(event: PointerDownOutsideEvent): void {
     exitPress.letThrough(event);
     emit("pointerDownOutside", event);
-}
-// The list, in the page or in the shadow root it is drawn in.
-const teleportTarget = useTeleportTarget();
-function content(): HTMLElement | null {
-    const id = selectRoot?.contentId;
-    if (!id || typeof document === "undefined") return null;
-    const trees = [document, layer.to.value?.getRootNode(), teleportTarget()?.getRootNode()];
-    for (const tree of trees) {
-        const el = (tree as Document | ShadowRoot | undefined)?.getElementById?.(id);
-        if (el) return el;
-    }
-    return null;
 }
 // A leaving list holds where it is and takes nothing (`_shared/overlay/leaving-popper.ts`).
 const leaving = useLeavingPopper({
@@ -224,11 +312,13 @@ const leaving = useLeavingPopper({
     anchor: () =>
         sheet.value
             ? viewportFoot
-            : ((attrs.reference as Element | undefined) ??
+            : grow.on.value
+              ? grow.reference.value
+              : ((attrs.reference as Element | undefined) ??
               // Against the trigger at rest, so a press does not move the list.
               restingAnchor(selectRoot?.triggerElement.value)),
     trigger: () => selectRoot?.triggerElement.value,
-    content,
+    content: list,
     // A list opened and picked by a pointer hands the trigger back without the ring.
     quiet: () => openInput?.input.value === "pointer",
 });
@@ -237,17 +327,6 @@ const dock = useDockParticipation({
     close: () => {
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
     },
-});
-// Where it stands, what holds it and its Escape are the contract's
-// (`_shared/overlay/contract.ts`).
-const layer = useOverlayLayer({
-    role: "menu",
-    trigger: () => selectRoot?.triggerElement.value,
-    open: () => selectRoot?.open.value ?? false,
-    element: content,
-    emit: (event) => emit("escapeKeyDown", event),
-    outside: (event) => emit("pointerDownOutside", event),
-    close: () => selectRoot?.onOpenChange(false),
 });
 </script>
 
@@ -277,13 +356,16 @@ const layer = useOverlayLayer({
             data-glass-reveal="menu"
             :class="
                 cn(
-                    'relative overflow-hidden text-popover-foreground glass-reveal',
+                    'relative overflow-hidden text-popover-foreground',
+                    grow.on.value ? 'grow-surface' : 'glass-reveal',
                     sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
                     'glass-floating glass-field-portal',
                     props.class,
                 )
             "
-            :data-form="sheet ? 'sheet' : undefined"
+            :data-form="form"
+            :data-seating="room.waiting.value ? '' : undefined"
+            :data-waits="grow.on.value && grow.waits.value ? '' : undefined"
             :data-seated="sheet && seat?.seated ? '' : undefined"
             :data-plate="narrow ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
@@ -307,7 +389,7 @@ const layer = useOverlayLayer({
                  sheet scrolls by touch and wheel, and a row its edge cuts shows there is more, so it
                  opens without them: on an overflowing sheet they were a mount in its first
                  frame and a row of its room. -->
-            <SelectScrollButton v-if="!sheet" direction="up" />
+            <SelectScrollButton v-if="scrollButtons" direction="up" />
             <!-- The viewport is the scroll port and the fade port, one element: the
                  feather lies over its own inset. That inset, the feather's width and
                  the option corner derived from it are precompiled together in
@@ -323,7 +405,7 @@ const layer = useOverlayLayer({
             >
                 <slot />
             </RekaSelectViewport>
-            <SelectScrollButton v-if="!sheet" direction="down" />
+            <SelectScrollButton v-if="scrollButtons" direction="down" />
         </RekaSelectContent>
     </RekaSelectPortal>
 </template>

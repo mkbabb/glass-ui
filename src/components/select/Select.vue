@@ -11,6 +11,11 @@ export interface SelectProps extends FormFieldProps {
     dir?: Direction;
     autocomplete?: string;
     disabled?: boolean;
+    /**
+     * Grow from the field: the list lies over it with the chosen option where the value stood,
+     * and goes back into it. A phone's sheet does not grow.
+     */
+    grow?: boolean;
 }
 
 export interface SelectEmits {
@@ -25,6 +30,7 @@ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
 import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import { useDirection } from "../../composables/dom/useDirection";
 import { isSelectionValue } from "../_shared/selection";
+import { provideGrow } from "../_shared/overlay/grow";
 import { provideSelectOpenInput } from "./openInput";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
@@ -37,12 +43,14 @@ const delegatedProps = computed(() => {
         modelValue: _modelValue,
         defaultValue: _defaultValue,
         disabled: _disabled,
+        grow: _grow,
         ...delegated
     } = props;
     return delegated;
 });
 const forwarded = useForwardProps(delegatedProps);
 const field = provideSelectOpenInput();
+provideGrow(() => props.grow ?? false);
 
 const host = () => field.trigger.value;
 const { value: chosen, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));

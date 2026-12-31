@@ -13,9 +13,8 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        /* The seated single-line field reads the control corner, 6 px, bounded at the
-           pill as every field is (_shared/field/control.css), never the raw
-           `--radius-2xl` primitive. Inline and floating search fields both read this
+        /* The seated single-line field reads the control corner, bounded at the
+           pill, 16 px, as every field is (_shared/field/control.css). Inline and floating search fields both read this
            plate; `bare` opts out via `rounded-none`. */
         border-radius: min(var(--radius-control), var(--radius-pill));
         border: 1px solid var(--glass-border-floating);
@@ -35,7 +34,7 @@
         width: 100%;
         /* The ring at rest (`.focus-ring`). */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
-        outline-offset: 2px;
+        outline-offset: var(--field-ring-offset);
         transition:
             box-shadow var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
@@ -43,7 +42,7 @@
     }
     .input-bar:focus-within {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: 2px;
+        outline-offset: var(--field-ring-offset);
         border-color: var(--border);
     }
 
@@ -138,24 +137,13 @@
     /* ── Divider utilities ── */
     .divider-h {
         height: 2px;
-        background: linear-gradient(
-            to right,
-            transparent 1%,
-            var(--border) 8%,
-            var(--border) 92%,
-            transparent 99%
-        );
+        background: linear-gradient(var(--border), var(--border)) center / 98% 100% no-repeat;
     }
 
+    /* Shorter at both ends, and as even as the first. */
     .divider-h-tapered {
         height: 2px;
-        background: linear-gradient(
-            to right,
-            transparent 3%,
-            var(--border) 15%,
-            var(--border) 85%,
-            transparent 97%
-        );
+        background: linear-gradient(var(--border), var(--border)) center / 90% 100% no-repeat;
     }
 
 }

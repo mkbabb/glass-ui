@@ -54,6 +54,7 @@ export const ENGAGE_MEMBERS = {
     "expandable-container": "disclosed",
     "fading-scroll": "static",
     "fourier-field": "ambient",
+    grounds: "ambient",
     "infinite-scroll": "static",
     input: "field",
     label: "static",

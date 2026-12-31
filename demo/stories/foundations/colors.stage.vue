@@ -130,7 +130,7 @@ const CHART = [
 .colors-swatch {
     inline-size: 4.5rem;
     block-size: 4.5rem;
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-pill);
     border: 1px solid var(--border);
 }
 

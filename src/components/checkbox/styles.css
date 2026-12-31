@@ -4,9 +4,8 @@
      * forced-colors, material, clock) is the `.control-bit` register's, composed.
      *
      * The box is 16 to 20 px, and its square corner is what tells it from a radio, so
-     * it reads the mark role: on the control role a larger control value would draw a
-     * circle, and the mark role never reaches half its side. */
+     * it reads the mark role, bounded at 4 px: at the mark's 8 a 16 px box is a circle. */
     .checkbox {
-        --control-bit-radius: var(--radius-mark); /* 4 — the mark role */
+        --control-bit-radius: min(var(--radius-mark), 4px);
     }
 }

@@ -95,7 +95,7 @@ const TIERS = [
         min-block-size: 4.5rem;
         align-items: center;
         padding-block: var(--sp-3);
-        border-radius: var(--radius-2xl);
+        border-radius: var(--radius-pill);
     }
 }
 </style>

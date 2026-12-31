@@ -12,11 +12,9 @@
        properties resolve order-independently). */
     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
-    --shadow-soft:          0 4px 12px rgba(0, 0, 0, 0.1);
-    --shadow-elevated:      0 8px 24px rgba(0, 0, 0, 0.12);
-    --shadow-modal:
-        -4px 4px 0px 0px var(--cartoon-ink-lead),
-        0 24px 64px color-mix(in srgb, var(--foreground) 12%, transparent);
+    --shadow-soft: 0 0 #0000;
+    --shadow-elevated: 0 0 #0000;
+    --shadow-modal:         -4px 4px 0px 0px var(--cartoon-ink-lead);
 
     /* Tailwind's `--shadow-*` sizes are Tailwind's: glass's own elevations are the tier
        shadows, `--glass-shadow-wash` to `--glass-shadow-overlay` (glass-fx.css). */
@@ -25,10 +23,9 @@
        separate offset-stamp token. */
     --shadow-card: var(--glass-shadow-resting);
 
-    /* Dock pills use an omnidirectional glow; instances can retune it through
-       the dock's local override seam. */
-    --shadow-dock:           0 0 20px color-mix(in srgb, var(--shadow-color) 14%, transparent);
-    --shadow-dock-collapsed: 0 0 12px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+    /* A dock casts none; an instance sets its own through the dock's local override seam. */
+    --shadow-dock: 0 0 #0000;
+    --shadow-dock-collapsed: 0 0 #0000;
 
     /* `--glass-material-rim` is NOT declared here. It was — as a non-inset dark 0.5px
        ring — while glass/rim.css declared the same name as the directional inset

@@ -1,7 +1,7 @@
 // With `unmountOnHide` false, closed content rests as `hidden="until-found"`: the browser finds
 // it, says `beforematch`, and the region opens through its own model. By default it leaves the page.
 import { mount } from "@vue/test-utils";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { provideRowList } from "@glass/components/_shared/menu/rowList";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@glass/components/accordion";
@@ -122,6 +122,24 @@ describe("closed content can be found", () => {
         found(b);
         await frames();
         expect(at.value).toBe("b");
+    });
+
+    it("a found item asks the item closing for it when it is done, and never the page", async () => {
+        const page = vi.fn(() => []);
+        const own = Object.getOwnPropertyDescriptor(document, "getAnimations");
+        Object.defineProperty(document, "getAnimations", { configurable: true, value: page });
+        mount(defineComponent(() => () =>
+            h(Accordion, { type: "single", defaultValue: "a", unmountOnHide: false }, () => ["a", "b"].map((value) =>
+                h(AccordionItem, { value }, () => [h(AccordionTrigger, {}, () => value), h(AccordionContent, { [`data-${value}`]: "" }, () => value)])))), { attachTo: document.body });
+        await frames();
+        const asked = vi.fn(() => []);
+        document.querySelector<HTMLElement>("[data-a]")!.getAnimations = asked;
+        found(document.querySelector("[data-b]")!);
+        await frames();
+        expect(asked).toHaveBeenCalled();
+        expect(page).not.toHaveBeenCalled();
+        if (own) Object.defineProperty(document, "getAnimations", own);
+        else delete (document as Partial<Document>).getAnimations;
     });
 
     it("the arrow keys go by an Accordion's own headers once an item keeps its content", async () => {

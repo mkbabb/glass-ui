@@ -20,8 +20,8 @@
 
    2 · BOX-SHADOW APPENDS, NEVER REPLACES. No rule in this file declares
        `box-shadow`. The rim is declared exactly ONCE, in `.glass-control-edge`,
-       whose list ends in two consumer-owned slots — `--control-edge-inner` (the
-       well) and `--control-edge-ring` (the overlay ring) — that default to a
+       whose list ends in two consumer-owned slots — `--control-edge-inner` (an
+       inner line of a site's own) and `--control-edge-ring` (the overlay ring) — that default to a
        zero-alpha leg. Focus and invalid re-point a slot; they cannot delete the
        silhouette. (HEAD's focus rule replaced the rim outright: legs went 2 → 2 →
        1 and the resting material vanished at the moment the user engaged it.)
@@ -32,8 +32,7 @@
 
    3 · THE RING LIVES ON `outline`. Focus arrives as a real 2px outline in the
        ring's colour (`--focus-ring-color`) with a 2px offset, so it cannot be defeated by a
-       `box-shadow: none` anywhere downstream, plus the house A1 halo in the ring
-       slot. `outline: none` — which this file shipped, on the one element in a
+       `box-shadow: none` anywhere downstream. `outline: none` — which this file shipped, on the one element in a
        form a keyboard user must be able to find — is gone. */
 @layer components.glass {
     .field-control {
@@ -55,20 +54,6 @@
             var(--foreground) calc(var(--ink-perimeter) * 100%),
             transparent
         );
-
-        /* ── THE WELL ──
-           The inner lip that makes a text surface read as a RECESS rather than a
-           plate. It rides the SEAM rung at rest (`--ink-seam`, 0.08 — "a flush
-           plate's own edge") and the EDGE rung on hover (`--ink-edge`, 0.16), so
-           the deepening is a step ALONG the landed ink ladder rather than the
-           0.06 → 0.10 pair the spec drafted before that ladder existed. */
-        --field-control-well: var(--ink-seam);
-        --control-edge-inner: inset 0 1px 2px
-            color-mix(
-                in oklab,
-                var(--foreground) calc(var(--field-control-well) * 100%),
-                transparent
-            );
 
         /* ── THE FILL ──
            The shared control REST register, `--input-on-glass`, which a Select trigger
@@ -132,7 +117,7 @@
            Interpolation is premultiplied, so a zero-alpha start fades in without passing
            through a colour. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
-        outline-offset: 2px;
+        outline-offset: var(--field-ring-offset);
 
         transition:
             background-color var(--field-control-duration)
@@ -221,27 +206,25 @@
     /* ── HOVER — the well deepens by one ink rung, the blur by one radius rung.
        Guarded on a real pointer: a hover answer that fires on a touch tap is a
        stuck state. The blur leg rides the same W-FROST fence as the fill (an
-       opaque fill makes any backdrop radius inert); the WELL is the leg that
-       paints today, so the affordance is real and not a promise. */
+       opaque fill makes any backdrop radius inert); the edge is the leg that
+       paints: it steps deeper and eases back. */
     @media (hover: hover) {
         .field-control:hover:not(
                 [data-state="disabled"],
                 [data-state="readonly"]
             ) {
-            --field-control-well: var(--ink-edge);
+            --field-control-ink: color-mix(in oklab, var(--foreground) 68%, transparent);
             --control-surface-blur: var(--glass-blur-floating);
         }
     }
 
     /* ── FOCUS — an outline, not a shadow swap. The ring is the house ring, the page's
-       ink at full strength, with a 2px offset (so it reads OUTSIDE the border rather than
-       recolouring it), the border keeps its resting ink, and the A1 halo lands in
-       the ring slot. Nothing about the resting silhouette moves. */
+       ink at full strength, drawn over the border, 2px wide, so a focused field has
+       one line and not two. No glow stands beside it, and
+       nothing about the resting silhouette moves. */
     .field-control:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: 2px;
-        --control-edge-ring: 0 0 8px
-            color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+        outline-offset: var(--field-ring-offset);
     }
 
     /* ── INVALID — ONE grammar. The `:is()` is a single selector serving all three
@@ -266,9 +249,8 @@
 
     .field-control:is(:user-invalid, [data-state="invalid"]):focus-visible {
         outline-color: var(--destructive);
-        --control-edge-ring:
-            var(--invalid-ring),
-            0 0 8px color-mix(in srgb, var(--destructive) 15%, transparent);
+        /* Focused, the red ring is the one mark: the tint round an invalid field goes. */
+        --control-edge-ring: 0 0 #0000;
     }
 
     /* ── READONLY — a surface you can select but not author. The fill steps one

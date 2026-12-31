@@ -16,6 +16,8 @@ a synthetic renderer or configuration schema.
 `createCanvasLifecycle` owns backing-store sizing, DPR policy, tab and content
 visibility, optional intersection parking, reduced motion, scheduling, wake, and
 disposal. `createGpuSubstrate` composes that lifecycle for WebGPU and WebGL2.
+With `idleHz` it also slows a field nobody is touching: Aurora rests at 30 draws a
+second, and its metal mediums and Blob, whose edges move faster, at 60.
 `useCanvas2D` is the proportionate adapter for Constellation. Every retained
 surface opens a drawing context; the context-free mark that used to sit outside
 the canvas substrate was `WatercolorDot`, relocated to value.js at BK #55.

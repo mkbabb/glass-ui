@@ -303,11 +303,11 @@ const resolvedGalleryPlacement = computed<ConfiguratorGalleryPlacement>(() =>
 // Inline custom props projected onto the SHELL (they inherit to the whole studio).
 //
 // The Configurator shell publishes its resolved panel corner
-// (`--radius-surface`, painted by `rounded-surface`) as --radius-ctx + its section inset (--configurator-pad-inline)
-// as --radius-inset, so a nested `.configurator-layer` section DERIVES its own corner
-// concentric with the outer:
-//   border-radius: max(var(--radius-floor), calc(var(--radius-ctx) − var(--radius-inset)))
-// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-surface/-inset).
+// (`--radius-surface`, painted by `rounded-surface`) as --radius-ctx + its section inset
+// (--configurator-pad-inline) as --radius-inset. The inset is the row pad, which is where a
+// section's CONTENT stands; a `.configurator-layer` section itself stands at 0 and draws no
+// corner (styles.css). The gear Sheet is the sibling: SheetContent publishes its own corner
+// and its own inset.
 //
 // The `asideWidth` prop (when set) projects the aside band pair onto the SAME root; a single
 // length pins the band (min === max), a [min, max] pair sets each rail. When absent the band

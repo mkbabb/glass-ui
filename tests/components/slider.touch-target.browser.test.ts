@@ -5,8 +5,8 @@
 // `(1 − p)·slop` after it, so it stays inside the box at either end of the travel,
 // and it paints nothing. A single thumb has one, and so has each end of a range. A REAL
 // ENGINE, because the target is a media query and a pseudo-element's box. The sheet moves
-// a thumb to `p·(W − H)` along the track and its target the `p·slop` back, each by
-// `translate`, so the target's box is read with its own shift.
+// a thumb to `p·(W − H)` along the track by `translate`, and its target is placed round it
+// by insets alone, so a mark a site draws in that pseudo is never shifted.
 
 import { readFileSync } from "node:fs";
 import { chromium, webkit, type Browser, type Page } from "playwright";
@@ -61,15 +61,14 @@ async function targets(id: string) {
         return [...root.querySelectorAll(".slider-thumb")].map((t) => {
             const b = t.getBoundingClientRect();
             const a = getComputedStyle(t, "::after");
-            // The target's box, moved along the track by its own `translate`.
-            const shift = a.translate === "none" ? 0 : parseFloat(a.translate);
-            const left = b.left + parseFloat(a.left) + shift;
-            const right = b.right - parseFloat(a.right) + shift;
+            const left = b.left + parseFloat(a.left);
+            const right = b.right - parseFloat(a.right);
             const cy = b.top + b.height / 2;
             const at = (x: number) =>
                 document.elementFromPoint(x, cy)?.closest(".slider-thumb") === t;
             return {
                 painted: b.width,
+                translate: a.translate,
                 width: right - left,
                 inside: left >= box.left - 0.5 && right <= box.right + 0.5,
                 before: at(Math.max(box.left + 1, b.left + b.width / 2 - 18)),
@@ -87,6 +86,7 @@ describe("a Slider thumb under a coarse pointer", () => {
             for (const t of await targets(id)) {
                 expect(t.matches).toBe(true);
                 expect(t.painted).toBe(20);
+                expect(t.translate).toBe("none");
                 expect(t.width).toBeCloseTo(44, 1);
                 expect(t.inside).toBe(true);
                 expect(t.before && t.after).toBe(true);

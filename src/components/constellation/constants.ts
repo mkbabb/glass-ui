@@ -29,9 +29,9 @@ export const BASE_WIDTH = 1280;
  * `edgeAccentAlpha: 0.30` is the accent-incident edge multiplier.
  */
 export const DEFAULT_PALETTE: ConstellationPalette = {
-    node: "#b4afa3",
-    nodeDim: "#cdc8bd",
-    line: "#1c1714",
+    node: "#c5b09b",
+    nodeDim: "#d6c6b8",
+    line: "#bea893",
     edgeAlpha: 0.22,
     edgeFocusAlpha: 0.34,
     alpha: 0.8,

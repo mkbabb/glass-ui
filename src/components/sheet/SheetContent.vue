@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "vue";
+import { type HTMLAttributes, computed, type CSSProperties, ref, shallowRef, watch } from "vue";
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
     DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
+import { useResizeObserver } from "../../composables/dom";
 import { isRtl } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
 import type { DialogScrim } from "../dialog/DialogContent.vue";
+import { useDialogOrigin } from "../dialog/origin";
+import { useAway } from "../_shared/overlay/grow-away";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
@@ -84,7 +87,12 @@ const props = withDefaults(defineProps<SheetContentProps>(), {
     scrim: "default",
 });
 const emits = defineEmits<
-    DismissableContentEmits & { "update:detent": [value: number | null]; leaveFinished: [] }
+    DismissableContentEmits & {
+        "update:detent": [value: number | null];
+        leaveFinished: [];
+        /** A sheet that grows (its Dialog's `origin` or `grow`) has come to rest, or is back. */
+        settle: [state: "open" | "closed"];
+    }
 >();
 
 const delegatedProps = computed(() => {
@@ -164,13 +172,19 @@ useOverlayOutside(
     () => dialogRoot.modal.value,
 );
 
+// THE THIRD ARRIVAL. A sheet with no ladder whose Dialog has an `origin`, or `grow` and a
+// trigger, grows out of what was pressed and goes back into it (`_shared/overlay/grow-away.ts`);
+// with that gone or out of view, it slides to its edge. A ladder keeps its own engine.
+const grown = shallowRef(false);
+const origin = useDialogOrigin(() => dialogRoot.triggerElement.value);
+
 // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
 // spring is seated only on the SLIDING arm: a detented sheet is driven end to end
 // by its own engine (`detents/use.ts`) — `springStyle`, `held` and `scrimAlpha` all read
 // the rung scalar there and nothing on that path reads `presence` at all — so its
 // open edge is gated off `detented` and the kernel never seats a second clock on the one
 // surface whose gesture gate arms G-SPRING-HONEST.
-const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
+const slideOpen = computed(() => !detented.value && !grown.value && dialogRoot.open.value);
 // The slide is a full travel to an edge, so it rides the travel register the detented
 // sheet's engine rides (`bloom`, `detents/use.ts`), which lands dead. `panel` rebounds
 // by design, and on a surface docked to an edge the rebound carried the sheet past its
@@ -187,6 +201,34 @@ const resolveContentEl = (): HTMLElement | null =>
 // it there from its first open.
 const teleportTarget = useTeleportTarget();
 const drawnIn = (): Node | null => contentAnchorEl.value ?? teleportTarget();
+const away = useAway({
+    plate: resolveContentEl,
+    origin,
+    words: () => [...(resolveContentEl()?.children ?? [])].filter((el) => !(el as HTMLElement).hidden),
+    behind: () => {
+        const el = resolveContentEl()?.parentElement?.previousElementSibling;
+        return [el?.getAttribute("data-slot") === "modal-scrim" ? el : null];
+    },
+    heads: () => props.side === "left" || props.side === "right",
+    edge: (el) => {
+        const gap = sheetEdgeGap(el, props.side);
+        const across = (props.side === "left" ? -1 : 1) * (el.offsetWidth + gap);
+        const down = (props.side === "top" ? -1 : 1) * (el.offsetHeight + gap);
+        return props.side === "left" || props.side === "right" ? [across, 0] : [0, down];
+    },
+    landed: () => emits("settle", "open"),
+});
+watch(
+    () => dialogRoot.open.value,
+    (open) => {
+        if (open) {
+            if (!away.present.value) grown.value = live.value && !detented.value && origin() !== undefined;
+            if (grown.value) away.begin();
+        } else if (grown.value) away.close();
+    },
+    { flush: "sync", immediate: true },
+);
+watch(away.present, (present) => present || emits("settle", "closed"), { flush: "sync" });
 const presence = usePresence({ open: slideOpen, preset: "bloom", within: drawnIn });
 const reducedMotion = useReducedMotion();
 
@@ -243,14 +285,14 @@ const sheetDetents = useSheetSlide(
 // nothing fades.
 // Each paints it times the site's own fade of the sheet, `--sheet-fade` (`styles.css`).
 const fade = computed<number | null>(() => {
-    if (!live.value) return null;
+    if (!live.value || grown.value) return null;
     if (detented.value) return sheetDetents.opacity.value;
     return reducedMotion.value ? 1 - presence.position.value : null;
 });
 const fadeOf = (value: number) => `calc(var(--sheet-fade) * ${value})`;
 
 const springStyle = computed<CSSProperties | undefined>(() => {
-    if (!live.value) return undefined;
+    if (!live.value || grown.value) return undefined;
     const opacity = fade.value === null ? undefined : fadeOf(fade.value);
     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
     // box takes: the stylesheet translates only the part of the box below the floor of its
@@ -281,14 +323,25 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     };
 });
 
-// The frost sampler takes the plate's fade.
+// The frost sampler takes the plate's fade, and the plate's corners where a site gives it
+// its own (`readCorners`).
+const plateCorners = ref<string>();
 const haloStyle = computed<CSSProperties | undefined>(() =>
-    fade.value === null ? undefined : { opacity: fadeOf(fade.value) },
+    fade.value === null && !plateCorners.value
+        ? undefined
+        : {
+              ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
+              ...(plateCorners.value ? { "--_plate-corners": plateCorners.value } : {}),
+          },
 );
 
 // Mount-hold — the spring, not a keyframe, owns unmount timing.
 const held = computed(() =>
-    detented.value ? sheetDetents.present.value : presence.present.value,
+    detented.value
+        ? sheetDetents.present.value
+        : grown.value
+          ? away.present.value
+          : presence.present.value,
 );
 const contentForceMount = computed(() =>
     live.value ? held.value || dialogRoot.open.value : props.forceMount,
@@ -300,7 +353,8 @@ const contentForceMount = computed(() =>
 // spelled once — `forceMount` while the spring holds the exit, `open` otherwise.
 // The sheet's root lives by it too, so a site's fade there ends with the sheet.
 const present = computed(() => contentForceMount.value || dialogRoot.open.value);
-const haloPresent = computed(() => props.surface === "glass" && present.value);
+// A sheet that grows is one plate with its own blur, cut as one box, and has no sampler.
+const haloPresent = computed(() => props.surface === "glass" && present.value && !grown.value);
 // A closing sheet is inert (non-interactive, untabbable, out of the a11y tree) while it
 // animates out, so the mounted-but-closing window is never tabbable.
 const closingInert = computed(() =>
@@ -310,7 +364,7 @@ const closingInert = computed(() =>
 // through an interrupt — the rung scalar when there is a ladder, the slide otherwise. A
 // detented sheet's is the slide's own while one runs, and takes the floor from it after.
 const scrimAlpha = computed(() => {
-    if (!live.value) return null;
+    if (!live.value || grown.value) return null;
     return detented.value
         ? scrimDetentRamp(sheetDetents.t.value, sheetDetents.floor.value) *
               (sheetDetents.opacity.value ?? 1)
@@ -418,6 +472,7 @@ const leave = useHeldLeaveFinished({
 const forwardedToContent = computed(() => {
     const {
         onLeaveFinished: _leave,
+        onSettle: _settle,
         onEscapeKeyDown: _escape,
         ...rest
     } = forwarded.value as Record<string, unknown>;
@@ -484,10 +539,60 @@ function readEdgeGap() {
     const el = resolveContentEl();
     if (el) edgeGap.value = sheetEdgeGap(el, props.side);
 }
-watch([() => dialogRoot.open.value, contentAnchorEl], readEdgeGap, {
-    flush: "post",
-    immediate: true,
-});
+watch(
+    [() => dialogRoot.open.value, contentAnchorEl],
+    ([open]) => {
+        readEdgeGap();
+        // Laid out, and not yet painted.
+        if (open && grown.value) away.laid();
+    },
+    { flush: "post", immediate: true },
+);
+useResizeObserver(
+    computed(() => (contentAnchorEl.value && grown.value ? resolveContentEl() : null)),
+    () => away.laid(),
+    { box: "border-box", rafBatch: false },
+);
+// THE SAMPLER'S CORNERS. The stylesheet gives it the corners glass gives the plate, by the
+// same role and the same `data-flush`. A site can give the plate others by a class, and the
+// sampler is no child that could inherit them, so where the two differ it takes the plate's
+// drawn corners: read with the gap, and once a change of it, of the class or of the edge has
+// rendered. A site that sets the sampler's own corners still wins.
+const cornersOf = (el: Element) => {
+    const s = getComputedStyle(el);
+    const all = [
+        s.borderTopLeftRadius,
+        s.borderTopRightRadius,
+        s.borderBottomRightRadius,
+        s.borderBottomLeftRadius,
+    ].map((corner) => corner.split(" "));
+    return `${all.map((c) => c[0]).join(" ")} / ${all.map((c) => c[1] ?? c[0]).join(" ")}`;
+};
+function readCorners() {
+    const plate = resolveContentEl();
+    // None on a server, which has no element to ask about.
+    if (!plate) return;
+    const halo = sibling(plate.nextElementSibling, "glass-graded-halo");
+    if (!halo) return;
+    const copied = halo.hasAttribute("data-corners");
+    halo.removeAttribute("data-corners");
+    const corners = cornersOf(plate);
+    const own = corners === cornersOf(halo);
+    if (copied) halo.setAttribute("data-corners", "");
+    plateCorners.value = own ? undefined : corners;
+}
+watch(
+    [
+        () => dialogRoot.open.value,
+        contentAnchorEl,
+        haloPresent,
+        edgeGap,
+        () => props.class,
+        () => props.side,
+    ],
+    readCorners,
+    { flush: "post", immediate: true },
+);
 // An open plate can move, and the corners and the home-bar pad follow it; a closing plate
 // keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
 // a resize or a pan of the visual viewport, and a window can be resized or turned: each of
@@ -514,6 +619,7 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
         frame = requestAnimationFrame(() => {
             frame = 0;
             readOpen();
+            if (dialogRoot.open.value) readCorners();
         });
     };
     const view = window.visualViewport;
@@ -531,6 +637,33 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
     });
 });
 
+// THE HEADER THAT SHOWS. A bottom sheet's leading header shares the ✕'s row only while it shows
+// (`styles.css`). While a sheet with a grip is drawn, its exit included, a header hidden by an
+// inline `display: none` (`v-show`) carries `data-unshown`: read once as the sheet renders,
+// then as that header's style changes or the region gets another first child, each before the
+// frame is painted. Server markup has the mark from `DialogHeader`.
+const regionEl = ref<HTMLElement | null>(null);
+watch(
+    () =>
+        detented.value && props.side === "bottom" && (dialogRoot.open.value || held.value)
+            ? regionEl.value
+            : null,
+    (region, _, onCleanup) => {
+        if (!region) return;
+        const read = () => {
+            const lead = region.firstElementChild;
+            if (!(lead instanceof HTMLElement) || lead.dataset.slot !== "dialog-header") return;
+            seen.observe(lead, { attributeFilter: ["style"] });
+            lead.toggleAttribute("data-unshown", lead.style.display === "none");
+        };
+        const seen = new MutationObserver(read);
+        seen.observe(region, { childList: true });
+        read();
+        onCleanup(() => seen.disconnect());
+    },
+    { flush: "post", immediate: true },
+);
+
 // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
 // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
 // `--radius-inset`, so a nested card-class surface DERIVES its own corner concentric
@@ -547,7 +680,7 @@ const CONGEAL_TIER =
 
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-surface)",
+    "--radius-ctx": "calc(var(--radius-surface) + var(--radius-mark))",
     "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
@@ -600,6 +733,7 @@ installPress();
                 :data-side="props.side"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"
+                :data-origin="grown ? '' : undefined"
                 :data-flush="edgeGap < 0.5 ? '' : undefined"
                 :data-dragging="sheetDetents.dragging.value ? '' : undefined"
                 :data-scroll="props.scroll ? '' : undefined"
@@ -675,7 +809,7 @@ installPress();
                 <!-- One stable inner region: it packs content at intrinsic height, and
                      `scroll` only changes that region's overflow. The plate and sampler
                      remain stationary siblings. -->
-                <div data-slot="sheet-content-region">
+                <div ref="regionEl" data-slot="sheet-content-region">
                     <slot />
                 </div>
             </RekaDialogContent>
@@ -698,6 +832,8 @@ installPress();
                 :style="haloStyle"
                 data-slot="glass-graded-halo"
                 :data-side="props.side"
+                :data-flush="edgeGap < 0.5 ? '' : undefined"
+                :data-corners="plateCorners ? '' : undefined"
                 :data-detents="detented ? '' : undefined"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 aria-hidden="true"

@@ -140,6 +140,14 @@ export interface CanvasLifecycleOptions {
      * field paints settled from frame 0 (zero ramp). Default `false` (opt-in per viz).
      */
     revealBloom?: boolean;
+    /**
+     * Draws a second once nobody has touched the page for IDLE_AFTER_MS and nothing is
+     * settling. An input, a wake, a pause or a play brings the display's own rate back in
+     * the next frame. The field's time runs on the wall clock, so its motion keeps its
+     * speed. A function is read before each resting draw, for a field whose config decides.
+     * Omitted, the field always draws at the display's rate.
+     */
+    idleHz?: number | (() => number);
 }
 
 export interface CanvasLifecycleHandle {
@@ -207,6 +215,22 @@ const RATE_EASE_MS = 400;
 // an ease would draw in steps, and each frame is likely a long task.
 const EASE_FRAME_MS = 50;
 
+// How long the page goes untouched before a field drops to its `idleHz`.
+const IDLE_AFTER_MS = 2000;
+// A resting field waits on a timer and then asks for one frame, so the display's other
+// refreshes cost the page nothing. The timer ends this long before the frame is due, to
+// ask ahead of the refresh that draws it.
+const IDLE_LEAD_MS = 5;
+const INPUT_EVENTS = [
+    "pointermove",
+    "pointerdown",
+    "pointerup",
+    "wheel",
+    "scroll",
+    "keydown",
+    "input",
+] as const;
+
 export function createCanvasLifecycle(
     options: CanvasLifecycleOptions,
 ): CanvasLifecycleHandle {
@@ -241,6 +265,8 @@ export function createCanvasLifecycle(
     const isRunning = (): boolean => suspended.size === 0;
 
     let raf = 0;
+    let idleTimer: ReturnType<typeof setTimeout> | 0 = 0;
+    let lastActiveMs = 0;
     let hooks: CanvasFrameHooks | null = null;
     let armed = false;
     let disposed = false;
@@ -283,6 +309,52 @@ export function createCanvasLifecycle(
         lastTickMs = now;
         return clockSec;
     }
+    // ── The rate at rest. `raf` or `idleTimer` holds the loop's next frame, never both.
+    const { idleHz } = options;
+    let idleDueMs = 0; // when the resting loop's next draw is due
+    let refreshMs = 0; // the loop's pace when it last drew at the display's rate
+    function scheduleNext(): void {
+        const now = performance.now();
+        const resting =
+            idleHz && now - lastActiveMs >= IDLE_AFTER_MS && !hooks?.settling?.();
+        if (!resting) {
+            refreshMs = loopFrameMs();
+            raf = requestAnimationFrame(tick);
+            return;
+        }
+        // Due a period after the last draw was due, so a late or an early frame does not
+        // shift the ones after it; a loop that has fallen a period behind counts from now.
+        const idleMs = 1000 / (typeof idleHz === "function" ? idleHz() : idleHz);
+        // A display no faster than the resting rate has no refresh to skip, and a late timer
+        // would cost it one. The tenth allows for the jitter in the pace.
+        // The pace is read again here, so a field that went to rest over slow frames finds the
+        // display's own once they pass, and rests then.
+        if (idleMs <= refreshMs * 1.1) {
+            refreshMs = loopFrameMs();
+            raf = requestAnimationFrame(tick);
+            return;
+        }
+        idleDueMs = (now - idleDueMs < idleMs ? idleDueMs : now) + idleMs;
+        idleTimer = setTimeout(() => {
+            idleTimer = 0;
+            raf = requestAnimationFrame(tick);
+        }, idleDueMs - IDLE_LEAD_MS - now);
+    }
+    // Something happened: a resting loop draws in the next frame, and at full rate after it.
+    function rouse(): void {
+        if (!idleHz) return;
+        lastActiveMs = performance.now();
+        if (!idleTimer) return;
+        clearTimeout(idleTimer);
+        idleTimer = 0;
+        raf = requestAnimationFrame(tick);
+    }
+    function cancelNext(): void {
+        cancelAnimationFrame(raf);
+        clearTimeout(idleTimer);
+        idleTimer = 0;
+    }
+
     // A parked loop measures no interval, and one its owner has paused holds at rest.
     function park(): void {
         raf = 0;
@@ -334,11 +406,12 @@ export function createCanvasLifecycle(
         const next = easingOut
             ? rate > 0
             : (!reducedMotion && hooks.shouldContinue()) || (hooks.settling?.() ?? false);
-        if (next) raf = requestAnimationFrame(tick);
+        if (next) scheduleNext();
         else parkHolding();
     }
 
     function wake(): void {
+        rouse();
         if (!armed || raf || !hooks) return;
         if (!isRunning()) {
             owesFrame = true;
@@ -390,7 +463,7 @@ export function createCanvasLifecycle(
         if (next === reducedMotion) return;
         reducedMotion = next;
         if (next) {
-            cancelAnimationFrame(raf);
+            cancelNext();
             // A pause still easing when the preference turns hands its change to held frames.
             parkHolding();
             if (!suspended.has("manual")) holdRate(1);
@@ -405,6 +478,7 @@ export function createCanvasLifecycle(
 
     function suspend(reason: CanvasSuspendReason = "manual"): void {
         if (suspended.has(reason)) return;
+        rouse();
         const wasRunning = isRunning();
         const wasSettling = settling();
         const eases = reason === "manual" && wasRunning && easesPause();
@@ -418,6 +492,7 @@ export function createCanvasLifecycle(
     }
 
     function resume(reason: CanvasSuspendReason = "manual"): void {
+        rouse();
         const wasSuspended = !isRunning();
         suspended.delete(reason);
         // A play eases the field back to full speed; one made while the surface is
@@ -525,7 +600,7 @@ export function createCanvasLifecycle(
             // re-heals normally.
             () => {
                 hooks = null;
-                cancelAnimationFrame(raf);
+                cancelNext();
                 park();
                 options.onContextStateChange?.("lost");
                 clearRestoreTimer();
@@ -555,6 +630,11 @@ export function createCanvasLifecycle(
         // Bind the content-visibility + IO park observers at the leaf (every consumer
         // inherits the park without per-scene wiring).
         visibility.bindPark();
+        rouse();
+        if (idleHz && typeof document !== "undefined") {
+            for (const type of INPUT_EVENTS)
+                document.addEventListener(type, rouse, { capture: true, passive: true });
+        }
         armed = true;
         // arm the one-shot entrance bloom (fires at FIRST-VISIBLE
         // via a dedicated IO, NEVER here at arm; no-op when `revealBloom` is off, under PRM).
@@ -584,7 +664,10 @@ export function createCanvasLifecycle(
 
     function dispose(): void {
         disposed = true;
-        cancelAnimationFrame(raf);
+        cancelNext();
+        if (idleHz && typeof document !== "undefined") {
+            for (const type of INPUT_EVENTS) document.removeEventListener(type, rouse, true);
+        }
         cancelAnimationFrame(pausedPaint);
         raf = 0;
         pausedPaint = 0;

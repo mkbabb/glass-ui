@@ -10,6 +10,9 @@ import SliderStage from "./slider.stage.vue";
 
 const range = ref([20, 70]);
 const hue = ref([55]);
+const colors = ref([5]);
+const detail = ref([1]);
+const LEVELS = ["Low", "Medium", "High"];
 const spectrumTrack = {
     "--glass-slider-track-background":
         "linear-gradient(to right, var(--viz-fourier), var(--viz-legendre), var(--viz-chebyshev))",
@@ -47,6 +50,18 @@ const volume = ref([42]);
                         :style="spectrumTrack"
                         aria-label="Spectrum"
                     />
+                </StoryVariantRow>
+                <StoryVariantRow label="Stops">
+                    <Slider v-model="colors" stops :min="1" :max="12" aria-label="Colors" />
+                    <Slider
+                        v-model="detail"
+                        stops
+                        :max="2"
+                        :value-text="(value) => LEVELS[value]"
+                        aria-label="Detail"
+                    >
+                        <template #word="{ value }">{{ LEVELS[value] }}</template>
+                    </Slider>
                 </StoryVariantRow>
             </StoryVariants>
         </template>

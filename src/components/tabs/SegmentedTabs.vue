@@ -26,6 +26,7 @@ import {
 // indicator always measures via JS, so Chrome and Safari paint the same pixels by
 // construction.
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+import { useTabLens } from "./composables/useTabLens";
 import { useTabResponsive } from "./composables/useTabResponsive";
 import { useStripReading } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
@@ -36,6 +37,7 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
     orientation: "horizontal",
     activation: "automatic",
     responsive: false,
+    lens: true,
 });
 
 // Vue 3.5 defineModel — single-select, typed by the options' value union `T`
@@ -101,6 +103,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
     vertical: isVertical,
     activation: computed(() => props.activation),
     containerRef,
+    scroller: () => scroller(),
     indicatorRef,
     buttonRefs,
 });
@@ -123,6 +126,20 @@ const strip = useStripReading(
 // before a responsive subset or option list changes shape.
 onBeforeUpdate(() => {
     buttonRefs.value = [];
+});
+
+// THE LENS. A hand on the strip lifts the pill's mark, which magnifies what it covers and follows;
+// `:lens="false"` leaves a strip that is pressed and takes no drag.
+const lensOn = computed(() => props.lens && !isUnderline.value);
+const { scroller } = useTabLens({
+    strip: containerRef,
+    port: portRef,
+    indicator: indicatorRef,
+    tabs: buttonRefs,
+    selected: () => stripOptions.value.findIndex((option) => option.value === stripModel.value),
+    vertical: () => isVertical.value,
+    on: () => lensOn.value,
+    select: (idx) => select(stripOptions.value[idx]!.value, idx),
 });
 
 // The mobile Select emits an untyped value; it resolves through the options, so
@@ -178,6 +195,7 @@ installPress();
             isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
         "
         :data-overflow="strip.overflow.value"
+        :data-draggable="lensOn || undefined"
         :class="
             cn(
                 'segmented-tabs',

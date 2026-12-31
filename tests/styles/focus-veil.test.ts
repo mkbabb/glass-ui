@@ -31,12 +31,9 @@
 // pristine-tree run is the stronger evidence (it proves the RED on the real detector, not
 // on an inverted one).
 //
-// THE MECHANISM ARM IS THE POINT. MOTION-CANON §5 settles the one question the row was
-// ever asked — graded blur RADIUS vs uniform blur under a graded MASK — in favour of ONE
-// static-radius plate under an intersect double-ramp. A stacked-band ladder would satisfy
-// "the primitive exists" while being the construction NOVELTIES §13 rejects, so the arm
-// pins the mechanism: one backdrop sample, mask-composite: intersect, and an opacity-only
-// clock (an animated blur radius re-samples the viewport every frame).
+// THE MECHANISM: one backdrop sample, cut to the plate, and an opacity-only clock
+// (an animated blur radius samples the viewport again in every frame). It was masked to a
+// soft pool round the plate until the owner struck painted halos, 30 December 2026.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -84,17 +81,13 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
         expect(glassCascade).toContain('@import "./glass/focus-veil.css";');
     });
 
-    it("uniform blur under an INTERSECT double-ramp mask — never a graded radius", () => {
-        // ONE backdrop sample. A stacked-band ladder (the archive's N-layer proposal)
-        // would show as a second `backdrop-filter` in this file.
+    it("one even blur and one even dim, cut to the plate: no mask, no fade round it", () => {
+        // ONE backdrop sample. A stacked-band ladder would show as a second one here.
         expect(veil.match(/backdrop-filter:/g)).toHaveLength(1);
         expect(veil).toMatch(/backdrop-filter:\s*blur\(var\(--glass-focus-veil-blur\)\)/);
-
-        // The product of an x double-ramp and a y double-ramp, both spellings.
-        expect(veil).toMatch(/mask-composite:\s*intersect/);
-        expect(veil).toMatch(/-webkit-mask-composite:\s*source-in/);
-        expect(veil.match(/linear-gradient\(\s*to right,/g)).toHaveLength(2);
-        expect(veil.match(/linear-gradient\(\s*to bottom,/g)).toHaveLength(2);
+        expect(veil).toMatch(/background:\s*var\(--glass-focus-veil-dim\)/);
+        expect(veil).not.toMatch(/mask|gradient\(/);
+        expect(veil).toMatch(/clip-path:\s*inset\([\s\S]*?var\(--veil-y\)[\s\S]*?round\s+calc\(var\(--radius-surface\) \+ var\(--radius-mark\)\)/);
 
         // The cross-engine floor: plain blur()+saturate under a mask, never url().
         expect(veil).not.toContain("url(");
@@ -175,17 +168,6 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", (
             expect(block).toMatch(/initial-value:\s*50%/);
         }
     });
-
-    it("carries every geometry value through a token — no literals in the recipe", () => {
-        const rule = veil.slice(veil.indexOf(".glass-focus-veil"));
-        const stops = rule.match(/calc\([^)]*var\(--veil-[xy]\)[\s\S]*?\)\n/g) ?? [];
-        expect(stops.length).toBeGreaterThan(0);
-        // Every mask stop is centre ± core ± bloom, all three tokens.
-        expect(rule).toContain("var(--glass-focus-veil-core-x)");
-        expect(rule).toContain("var(--glass-focus-veil-core-y)");
-        expect(rule).toContain("var(--glass-focus-veil-bloom)");
-        expect(rule).toContain("var(--glass-focus-veil-dim)");
-    });
 });
 
 describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers", () => {
@@ -217,23 +199,16 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers", 
 describe("G-RUNG-ONLY · GRADIENT-BLUR arm — mutation bites", () => {
     // A gate that cannot red on a planted defect is the hollow class this tranche
     // abrogated. Each bite plants the exact regression its arm exists to catch.
-    const intersect = /mask-composite:\s*intersect/;
     const oneSample = (css: string): number =>
         (css.match(/backdrop-filter:/g) ?? []).length;
 
     it("bite[stacked-bands]: a second backdrop sample reds the ONE-PLATE arm", () => {
         const planted = veil.replace(
-            "mask-composite: intersect;",
-            "mask-composite: intersect;\n backdrop-filter: blur(3px);",
+            "opacity: 0;",
+            "opacity: 0;\n backdrop-filter: blur(3px);",
         );
         expect(oneSample(veil)).toBe(1);
         expect(oneSample(planted)).toBe(2);
-    });
-
-    it("bite[graded-radius]: dropping the intersect mask reds the MECHANISM arm", () => {
-        const planted = veil.replace(/mask-composite:\s*intersect/g, "mask-image: none");
-        expect(veil).toMatch(intersect);
-        expect(planted).not.toMatch(intersect);
     });
 
     it("bite[animated-blur]: a transitioned filter reds the OPACITY-ONLY arm", () => {

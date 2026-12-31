@@ -1,14 +1,13 @@
 <script setup lang="ts">
-// Radii's stage: the three role corners, the pill and the full round, each one filled
-// shape at natural size. The fill is
+// Radii's stage: each corner glass draws, by its token, as one filled shape, at natural size. The fill is
 // mixed from the ink, so the corner reads against the stage plate in both themes.
 
 const RUNGS = [
-    { cls: "rounded-mark", label: "Mark, 4" },
-    { cls: "rounded-control", label: "Control, 6" },
-    { cls: "rounded-surface", label: "Surface, 10" },
+    { cls: "rounded-mark", label: "Mark, 8" },
     { cls: "rounded-pill", label: "Pill, 16" },
-    { cls: "rounded-full", label: "Full", wide: true },
+    { cls: "rounded-surface", label: "Surface, 20" },
+    { cls: "rounded-[calc(var(--radius-surface)+var(--radius-mark))]", label: "Room, 28" },
+    { cls: "rounded-control", label: "Control", wide: true },
 ] as const;
 </script>
 

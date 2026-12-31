@@ -90,7 +90,7 @@ describe("the error red holds on a dark plate at the bound, over white", () => {
 });
 
 // `--toggle-tint` takes any colour (components/toggle-group/styles.css), so its words are
-// read here over a grid of every tint, on the hovered fill, on the page's field fill and
+// read here over a grid of every tint, on the pressed fill, on a Card and
 // seated in a plate at the bound over the worst ground.
 type Lch = [number, number, number];
 const toLch = (c: Rgb): Lch => {
@@ -107,10 +107,11 @@ const toLch = (c: Rgb): Lch => {
     ];
 };
 const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-const step = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
+/** The most a mark steps under a hand: the press, light and dark. */
+const presses = [/--_on-step: var\(--_on-press, ([\d.]+)%\)/, /--_on-press: ([\d.]+)%/].map((re) => Number(re.exec(toggles)?.[1]) / 100);
 const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
     const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
-    return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
+    return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 13) / 100, step: presses[lSide === "min" ? 0 : 1]! };
 });
 const [light, darkPage, darkSeat] = arms;
 const steps = [0, 51, 102, 153, 204, 255];
@@ -119,24 +120,24 @@ const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
     const [l, c, h] = toLch(tint);
     return rgb(`oklch(${(arm.lSide === "min" ? Math.min : Math.max)(l, arm.l)} ${Math.min(c, arm.c).toFixed(6)} ${h.toFixed(4)})`);
 };
-/** The lowest contrast of any tint's words on its hovered fill over `ground`. */
+/** The lowest contrast of any tint's words on its pressed fill over `ground`. */
 const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
-    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + step, ground))));
+    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + arm.step, ground))));
 
-describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
+describe("a tinted toggle's words hold 4.5:1 for every tint, pressed", () => {
     it("declares three arms: light, dark, and seated in dark", () => {
         expect(arms).toHaveLength(3);
         expect(darkPage.selector).toContain(":where(.dark)");
         expect(darkSeat.selector).toContain("[data-seats]");
-        expect(step).toBeGreaterThan(0);
+        for (const arm of arms) expect(arm.step).toBeGreaterThan(0);
     });
     it("light: on the page, and seated over black", () => {
-        expect(worst(light, rgb(read(onGlass, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
+        expect(worst(light, rgb(read(colours, "--card")))).toBeGreaterThanOrEqual(4.5);
         const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
         expect(worst(light, plate)).toBeGreaterThanOrEqual(4.5);
     });
     it("dark: on the page, and seated over white", () => {
-        expect(worst(darkPage, rgb(read(dark, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
+        expect(worst(darkPage, rgb(read(dark, "--card")))).toBeGreaterThanOrEqual(4.5);
         const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
         expect(worst(darkSeat, plate)).toBeGreaterThanOrEqual(4.5);
     });

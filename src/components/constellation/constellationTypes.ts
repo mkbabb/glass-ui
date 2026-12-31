@@ -11,6 +11,9 @@
 
 import type { SpringPresetName } from "../../composables/motion/spring/springPresets";
 
+import type { Fit } from "./groundField";
+import type { StillPoint } from "./stillField";
+
 export interface ConstellationNode {
     x: number;
     y: number;
@@ -307,9 +310,25 @@ export interface ConstellationField {
  * runs AFTER the neutral passes with the live field.
  */
 export interface ConstellationProps {
-    /** Node count. Default 64. */
+    /**
+     * Px between nodes: no two homes stand nearer. Default 96, which is 22 nodes on a phone and
+     * about 90 at 1440 by 900. A field given a `count` takes the spacing that count needs.
+     */
+    spacing?: number;
+    /**
+     * Places of your own, in the unit square, in the order that matters: a place stays if none
+     * kept before it stands within `spacing`. None is moved and none is added.
+     */
+    nodes?: readonly StillPoint[];
+    /** The places' own width over their height. Default: the box's. */
+    aspect?: number;
+    /** How the places meet the box: whole (`meet`, the default) filled and cropped (`slice`), or stretched to its shape (`fill`). */
+    fit?: Fit;
+    /** The most links one node keeps, nearest first. Default 3. */
+    degree?: number;
+    /** Node count, in place of a spacing; 256 at the most. */
     count?: number;
-    /** Link distance in px (the falloff reach). Default 132. */
+    /** Link distance in px at a 1280 px wide field (the falloff reach). Default: one and a half spacings. */
     link?: number;
     /**
      * Per-instance outer-envelope recession (the Aurora
@@ -322,7 +341,7 @@ export interface ConstellationProps {
     opacityCeiling?: number;
     /** Seed for a reproducible field (number or hashed string); omit for `Math.random`. */
     seed?: number | string;
-    /** Decorative steer-toward-cursor + tap ripples. Default true; auto-off under reduced-motion. */
+    /** Nodes near the page's pointer lean a few px toward it and go home, behind content too. Default true; still under reduced motion. */
     pointerReactive?: boolean;
     /**
      * Click-to-warp: a click warps the focal node to the nearest
@@ -399,18 +418,7 @@ export interface ConstellationProps {
      * path (`freeze || reducedMotion` is the single static-frame predicate).
      */
     freeze?: boolean;
-    /**
-     * The interactive-BACKGROUND feed. A full-bleed
-     * `pointer-events:none` background constellation cannot listen for its own
-     * pointer, so it reads the route chassis's ONE window pointer broadcaster
-     * (`useRoutePointer`, provided by the route chassis) and feeds a SUBTLE pointer
-     * WELL — the attractor/engagement over the shared field, projected by
-     * `constellationWellMapping` and applied by the KEPT per-node well integrator
-     * (`constellationWell.ts`, byte-frozen — the pointer feeds it, it does not
-     * replace it). The background influence is subtle (~2–6%, longer half-life);
-     * the canvas STAYS `pointer-events:none` (the broadcaster is the source). Default
-     * OFF — a foreground demo owns its own host listeners; only a background sets this.
-     */
+    /** The same as `pointerReactive`, which reads the page's pointer now. Kept until 12.0.0. */
     backgroundInteractive?: boolean;
     class?: string;
     /** The skin seam — paints the consumer's focal mark on the live field. */

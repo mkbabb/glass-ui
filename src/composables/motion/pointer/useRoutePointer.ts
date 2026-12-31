@@ -121,6 +121,9 @@ export function useRoutePointer(
     function onLeaveOrBlur(): void {
         active.value = false;
     }
+    function onUp(event: PointerEvent): void {
+        if (event.pointerType !== "mouse") active.value = false;
+    }
 
     const stopReducedMotionWatch = watch(
         reduced,
@@ -134,6 +137,11 @@ export function useRoutePointer(
         // Capture-phase + passive: survives a foreground child stopPropagation,
         // can never preventDefault (passive), never steals a click.
         window.addEventListener("pointermove", onMove, { capture: true, passive: true });
+        // A tap that does not move is a pointer too. A finger that lifts, or that the browser
+        // takes for a scroll, is gone; a mouse that comes up is still there.
+        window.addEventListener("pointerdown", onMove, { capture: true, passive: true });
+        window.addEventListener("pointerup", onUp, { capture: true, passive: true });
+        window.addEventListener("pointercancel", onLeaveOrBlur, { capture: true, passive: true });
         // The pointer leaving the viewport / the tab blurring drops active (no ghost well).
         document.addEventListener("pointerleave", onLeaveOrBlur);
         window.addEventListener("blur", onLeaveOrBlur);
@@ -141,7 +149,10 @@ export function useRoutePointer(
 
     function dispose(): void {
         if (!canWindow) return;
-        window.removeEventListener("pointermove", onMove, { capture: true } as EventListenerOptions);
+        window.removeEventListener("pointermove", onMove, { capture: true });
+        window.removeEventListener("pointerdown", onMove, { capture: true });
+        window.removeEventListener("pointerup", onUp, { capture: true });
+        window.removeEventListener("pointercancel", onLeaveOrBlur, { capture: true });
         document.removeEventListener("pointerleave", onLeaveOrBlur);
         window.removeEventListener("blur", onLeaveOrBlur);
         stopReducedMotionWatch();

@@ -136,11 +136,9 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
         const writes = live(STYLES).match(/--(?:glass-capsule-fill|_glass-capsule-own):[\s\S]*?;/g) ?? [];
         expect(writes.length).toBeGreaterThan(0);
         for (const write of writes) {
-            // Every write COMPOSES over `--glass-veil` — the element-composed plate,
-            // so the tier, the earned-darken clamp and `--glass-level` all survive
-            // inside the mix instead of being replaced by a `:root`-baked literal.
-            expect(write).toMatch(/color-mix\(/);
-            expect(write).toMatch(/var\(--glass-veil\)/);
+            // A write composes over `--glass-veil`, the plate the element composes, or is the
+            // warm brought up: never a colour baked at `:root`.
+            expect(write).toMatch(/var\(--glass-veil\)|\(from var\(--glass-capsule-warm\)/);
             expect(write).not.toMatch(/var\(--glass-plate-[a-z]+\)/);
         }
     });
@@ -386,8 +384,8 @@ describe("Button §5 RUNG — four boxes, one derived pad, one gap pair, three f
             expect(decl).not.toMatch(/calc\(/);
             expect(decl).toMatch(/var\(--space-(residue|atom|body)\)/);
         }
-        // (d) the corner reads the control role; the pad reads the rung token.
-        expect(base![1]).toMatch(/border-radius:\s*var\(--radius-control\)/);
+        // (d) the corner is the control role, never past half of one row; the pad reads the rung token.
+        expect(base![1]).toMatch(/border-radius:\s*min\(var\(--radius-control\), var\(--_row-end\)\)/);
         expect(base![1].match(/padding-inline:\s*([^;]+);/)![1]).toContain("var(--button-size)");
     });
 
@@ -463,16 +461,15 @@ describe("Button §5 TONE — it tints, it never replaces", () => {
         // The tone's block, its light arm for the words' ink, its dark one at rest, on and
         // hovered, and under Reduce Motion the words' ink held down, dark and light.
         expect(blocks.length).toBe(7);
-        // Not `background:` — the fill rides the capsule's own knob; not `box-shadow:`
-        // — the capsule's rim and lift ARE the elevation channel; not a fourth
-        // boundary ink — the edge is the perimeter rung at the tone's hue.
+        // Not `background:`, since the fill rides the capsule's own knob; no `box-shadow:` and
+        // no edge of the tone's own: the one line is the secondary's.
         for (const block of blocks) {
             expect(block).not.toMatch(/\n\s*background:/);
             expect(block).not.toMatch(/\n\s*box-shadow:/);
             expect(block).not.toMatch(/--shadow-sm/);
         }
         expect(blocks[0]).toMatch(/var\(--feedback-tone-strength\)/);
-        expect(blocks[0]).toMatch(/var\(--ink-perimeter\)/);
+        for (const [, edge] of live(STYLES).matchAll(/--button-edge:\s*([^;]+);/g)) expect(edge).toMatch(/^(transparent|rgb\(from var\(--foreground\) r g b \/ var\(--glass-edge-plate\)\))$/);
     });
 
     it("emphasis stays live under tone — no rule keys on two axes at once", () => {

@@ -1,0 +1,102 @@
+/* The lens (composables/motion/morph/lens.ts): the chosen mark of a segmented strip or of a
+ * dock's places, which a hand lifts. At rest it is the soft fill with the row's words again in
+ * the full ink. Lifted it is clear glass: the same ink, thinner, so what lies behind shows
+ * through it, and one even hairline round it. The row beneath is masked where the lens is, so
+ * each word stands once. From rest to lifted and back the tint only thins and thickens; it is
+ * never the bar's own colour. Flat: no light, no shade.
+ *
+ * The frame holds it to where it may stand. `near` is a window whose near end is round and
+ * `far`, inside it, one whose far end is; the row lies in both. Each is longer than the lens by
+ * an end, so its other end is never seen. The hairline is two whole outlines, `line` on the near
+ * window's box and `cap` on the far one's, each cut by the other window; both are solid ink in
+ * one group, `edge`, and the group is what is thin, so where they lie together they are one line. */
+@layer components.glass {
+    .glass-lens {
+        --_lens-r: 9999px;
+        --_lens-fill: color-mix(in oklab, var(--_mark, var(--foreground)) 7%, transparent);
+        --_lens-edge: 14%;
+        position: absolute;
+        z-index: 2;
+        inset: 0 auto auto 0;
+        overflow: clip;
+        /* The line stands on the frame's own edge. */
+        overflow-clip-margin: 1px;
+        opacity: 0;
+        pointer-events: none;
+        color: var(--_mark-word, var(--foreground));
+        -webkit-text-stroke: 0.7px;
+    }
+    .dark .glass-lens {
+        --_lens-fill: color-mix(in oklab, var(--_mark, var(--foreground)) 6%, transparent);
+        --_lens-edge: 16%;
+    }
+    .glass-lens[data-drawn] {
+        opacity: 1;
+    }
+    .glass-lens :is(.glass-lens__near, .glass-lens__far, .glass-lens__row, .glass-lens__line) {
+        position: absolute;
+        inset: 0 auto auto 0;
+        transform-origin: 0 0;
+    }
+    .glass-lens :is(.glass-lens__edge, .glass-lens__cap) {
+        position: absolute;
+        inset: 0;
+    }
+    .glass-lens .glass-lens__seat {
+        box-sizing: border-box;
+    }
+    .glass-lens :is(.glass-lens__near, .glass-lens__far) {
+        overflow: clip;
+        border-radius: var(--_lens-r);
+    }
+    .glass-lens .glass-lens__far {
+        background-color: var(--_mark-fill);
+        transition: background-color 200ms var(--ease-standard);
+    }
+    .glass-lens .glass-lens__edge {
+        opacity: 0;
+        transition: opacity 200ms var(--ease-standard);
+    }
+    .glass-lens :is(.glass-lens__line, .glass-lens__cap) {
+        box-sizing: border-box;
+        border: var(--_lens-line, 1px) solid var(--foreground);
+        border-radius: var(--_lens-r);
+    }
+    .glass-lens[data-lifted] .glass-lens__far {
+        background-color: var(--_lens-fill);
+    }
+    .glass-lens[data-lifted] .glass-lens__edge {
+        opacity: var(--_lens-edge);
+    }
+    /* A place beside or under the lens: two masks, before it and after it, which lens.ts sizes.
+       They reach past the place's box, where a ring or a badge may stand. */
+    [data-lens-cut] {
+        mask: linear-gradient(#000 0 0) -24px -24px no-repeat border-box no-clip, linear-gradient(#000 0 0) right -24px bottom -24px no-repeat border-box no-clip;
+        mask-size: calc(100% + 48px) calc(100% + 48px);
+    }
+    .glass-lens[data-slides] .glass-lens__near,
+    .glass-lens[data-slides] :is(.glass-lens__far, .glass-lens__line) {
+        will-change: translate;
+    }
+    /* A hand near it raises what will travel, so the first frame makes no layer. */
+    :is(.segmented-tabs:hover .glass-lens, .dock-run:hover ~ .glass-lens):not([data-lifted]) :is(.glass-lens__near, .glass-lens__far, .glass-lens__row) {
+        will-change: translate;
+    }
+    @media (forced-colors: active) {
+        .glass-lens {
+            forced-color-adjust: none;
+        }
+        .glass-lens .glass-lens__far,
+        .glass-lens[data-lifted] .glass-lens__far {
+            background-color: Highlight;
+        }
+        .glass-lens[data-lifted] .glass-lens__edge {
+            opacity: 1;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .glass-lens :is(.glass-lens__far, .glass-lens__edge) {
+            transition: none;
+        }
+    }
+}

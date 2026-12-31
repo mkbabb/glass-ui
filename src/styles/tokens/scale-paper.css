@@ -43,6 +43,10 @@
     --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset));
     /* The clear gap between a control's edge and its ring, read by `.focus-ring`. */
     --focus-ring-offset: 2px;
+    /* A field has a line already, so its ring is drawn on that line and not round it: one
+       outline and not two, and nothing round the field can cut it. For the ring outside,
+       `--field-ring-offset: 2px`. */
+    --field-ring-offset: calc(-1 * var(--focus-ring-width));
 
     /* The aria-invalid ring is ONE register: every form control (Input/Textarea/
        NumberField via `.input-pill`, SelectTrigger, ComboboxInput)

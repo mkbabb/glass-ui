@@ -1,8 +1,7 @@
 // The constellation field engine CORE: a pure, framework-free proximity graph.
-// Nodes drift on constant velocities and bounce off the bounds; any two within
-// `link` px are joined by a hairline whose opacity falls off with distance, so
-// the lattice continually re-triangulates. Pointer steering leans the web toward
-// the cursor; taps drop expanding ripples.
+// Every node the component lays has a home, none nearer another than one spacing, and turns
+// slowly round it; any two within `link` px are joined by a hairline whose opacity falls off
+// with distance. Near a hand the nodes lean a few px toward it and go home (`./evenField`).
 //
 // This module owns the SHARED TYPES + the engine core: `seedField`/`refitField`/
 // `stepField` + the CPU edge SET scan (`buildEdges`/`appendPointerWeb`) + the
@@ -23,6 +22,8 @@ import {
 // feature-dir constants home and ships from THERE (BK #19 W-SHIM-PURGE).
 import { NODE_R_MIN, NODE_R_SPREAD } from "./constants";
 import { stepWell } from "./constellationWell";
+import { evenPlaces, makeHome, NEAR, reachOf, spacingOf, stepLines, turnAt, type HandLine, type Home } from "./evenField";
+import { easeHand, HAND_REACH, leanAt, litAt, type Hand } from "../grounds/hand";
 
 // The SHARED field/palette/warp/wander/well/pinned-drift/props TYPE shapes live
 // in the co-located `./constellationTypes`. The step functions below
@@ -37,6 +38,90 @@ import type {
     ConstellationField,
     ConstellationPointer,
 } from "./constellationTypes";
+
+// A laid node's home, and a field's clock and hand. They are the engine's own, so they hang
+// on the objects they belong to and stay off the public shapes. A node written by hand has no
+// home: it drifts on its velocity and bounces off the walls.
+const homes = new WeakMap<ConstellationNode, Home>();
+interface Life {
+    t: number;
+    hand: Hand;
+    lines: HandLine<ConstellationNode>[];
+    /** The field's spacing, where it was not laid by a count. */
+    spacing?: number;
+    /** Whether a node may take one of the hand's lines. */
+    joins?: (node: ConstellationNode, hand: Hand) => boolean;
+}
+const hidden = new WeakSet<ConstellationNode>();
+const lives = new WeakMap<ConstellationField, Life>();
+const lifeOf = (field: ConstellationField): Life => {
+    let life = lives.get(field);
+    if (!life) lives.set(field, (life = { t: 0, hand: { x: 0, y: 0, s: 0, r: HAND_REACH }, lines: [] }));
+    return life;
+};
+
+/** How far a place is lit by the hand over the field, 0 to 1. */
+export function handLight(field: ConstellationField, x: number, y: number): number {
+    return litAt(lifeOf(field).hand, x, y);
+}
+
+/** A node's home, or where it stands if it has none. */
+export function nodeAt(node: ConstellationNode): { x: number; y: number } {
+    return homes.get(node) ?? node;
+}
+
+/** The farthest a node's edge goes from its home, by its turn and a hand together, px. */
+export function swingOf(node: ConstellationNode): number {
+    const home = homes.get(node);
+    return node.r + (home ? home.stray + home.lean : 0);
+}
+
+/** Give a node a home, or move the one it has, and it with it. */
+export function rehome(
+    node: ConstellationNode,
+    x: number,
+    y: number,
+    make?: { rng: () => number; spacing: number },
+): void {
+    if (make) homes.set(node, makeHome(make.rng, x, y, node.z ?? 0.5, make.spacing));
+    const home = homes.get(node);
+    if (!home) return;
+    node.x += x - home.x;
+    node.y += y - home.y;
+    home.x = x;
+    home.y = y;
+}
+
+/** The field's hand, which a frame that eases its own hand sets, and the spacing it reaches by. */
+export function setHand(field: ConstellationField, { x, y, s }: Hand, spacing: number): void {
+    const life = lifeOf(field);
+    Object.assign(life.hand, { x, y, s });
+    life.spacing = spacing;
+}
+
+/** Which nodes a hand may be joined to. One it may not is passed over for the next nearest. */
+export function joinBy(field: ConstellationField, joins: Life["joins"]): void {
+    lifeOf(field).joins = joins;
+}
+
+/** Whether a node is on the ground to be seen: a hand reaches past one that is not. */
+export function show(node: ConstellationNode, shown: boolean): void {
+    if (shown) hidden.delete(node);
+    else hidden.add(node);
+}
+
+/**
+ * The hand's place and the nodes its lines run to, each with its share of a line's ink: nothing
+ * at the reach, and less while the line is coming in or going.
+ */
+export function handLines(field: ConstellationField): { x: number; y: number; to: { node: ConstellationNode; share: number }[] } {
+    const { hand, lines } = lifeOf(field);
+    const to = lines.flatMap(({ node, ink }) => {
+        const share = ink * hand.s * edgeAlpha((node.x - hand.x) ** 2 + (node.y - hand.y) ** 2, hand.r ** 2);
+        return share > 0 ? [{ node, share }] : [];
+    });
+    return { x: hand.x, y: hand.y, to };
+}
 
 /**
  * Seed `count` drifting nodes inside `w × h`. `rng` is a `() => number` in
@@ -72,6 +157,32 @@ export function seedField(
     return nodes;
 }
 
+/** Lay `count` nodes evenly inside `w × h`, each on its own home: the component's own field. */
+export function layField(
+    rng: () => number,
+    count: number,
+    w: number,
+    h: number,
+    speed: number,
+): ConstellationNode[] {
+    const s = spacingOf(count, w, h);
+    return evenPlaces(rng, count, w, h).map(([x, y]) => {
+        const a = rng() * Math.PI * 2;
+        const node: ConstellationNode = {
+            x,
+            y,
+            vx: Math.cos(a) * speed,
+            vy: Math.sin(a) * speed,
+            r: NODE_R_MIN + rng() * NODE_R_SPREAD,
+            dim: rng() < 0.45,
+            // Seeded depth, z ∈ [0,1]: a near node strays and leans farther than a far one.
+            z: rng(),
+        };
+        homes.set(node, makeHome(rng, x, y, node.z!, s));
+        return node;
+    });
+}
+
 /**
  * Re-fit the existing lattice to a NEW canvas size, proportionally, ON the
  * size-change frame. Without it a field seeded at a transitional
@@ -96,17 +207,80 @@ export function refitField(
     for (const p of field.nodes) {
         p.x *= sx;
         p.y *= sy;
+        const home = homes.get(p);
+        if (!home) continue;
+        home.x *= sx;
+        home.y *= sy;
+        home.ox *= sx;
+        home.oy *= sy;
+        home.stray *= Math.sqrt(sx * sy);
     }
     field.warp.x *= sx;
     field.warp.y *= sy;
 }
 
+/** Lean the nodes that have no home toward the pointer, their speed kept. */
+function steer(
+    { nodes, pinnedIndex: pinned }: ConstellationField,
+    k: number,
+    speed: number,
+    pointer: ConstellationPointer,
+    pointerVel: ConstellationPointer | null,
+): void {
+    const infl = 180 * k;
+    // Velocity-aware lean. The existing position lean
+    // (`pull = (1 − d/infl)·0.08`) reads only position; the shared usePointerVelocity
+    // field supplies a per-frame pointer velocity (canvas-local px/frame, fed by
+    // useConstellation off the smoothed pointer). A FAST sweep (`velMag` large) drags a
+    // stronger directional lean (the nodes follow the cursor's MOMENTUM, biased along
+    // the sweep direction), a slow hover is the gentle local gather (velMag ≈ 0 →
+    // the position-only lean). The magnitude scale is bounded
+    // (≤ VEL_LEAN_CAP) so a flick never slingshots; the |v|→sp renorm preserves the
+    // slow geometric drift speed (the cool-down invariant holds). pointerVel null (no
+    // shared field) → velBoost 0 → the position-only lean.
+    const velMag = pointerVel ? Math.hypot(pointerVel.x, pointerVel.y) : 0;
+    const VEL_LEAN_GAIN = 0.05; // per (px/frame) of sweep speed
+    const VEL_LEAN_CAP = 0.16; // the bounded extra lean magnitude (anti-slingshot)
+    const velBoost = Math.min(velMag * VEL_LEAN_GAIN, VEL_LEAN_CAP);
+    // The unit sweep direction (the momentum bias axis); zero when not sweeping.
+    const sweepN = velMag > 1e-4 && pointerVel ? velMag : 0;
+    const swx = sweepN > 0 && pointerVel ? pointerVel.x / sweepN : 0;
+    const swy = sweepN > 0 && pointerVel ? pointerVel.y / sweepN : 0;
+    for (let i = 0; i < nodes.length; i++) {
+        if (i === pinned) continue;
+        const p = nodes[i];
+        const dx = pointer.x - p.x;
+        const dy = pointer.y - p.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 0.5 && d < infl) {
+            const sp = Math.hypot(p.vx, p.vy) || speed;
+            const prox = 1 - d / infl;
+            // The base position pull (byte-identical at velBoost 0) + the
+            // velocity-biased momentum lean along the sweep direction.
+            const pull = prox * 0.08;
+            const lean = prox * velBoost;
+            const nvx = p.vx + ((dx / d) * pull + swx * lean) * sp;
+            const nvy = p.vy + ((dy / d) * pull + swy * lean) * sp;
+            const nsp = Math.hypot(nvx, nvy) || 1;
+            p.vx = (nvx / nsp) * sp;
+            p.vy = (nvy / nsp) * sp;
+        }
+    }
+}
+
+/** What is left of a move that was not the engine's eases away at this rate, seconds. */
+const RETURN_S = 2.5;
+/** The longest step a frame takes, seconds, so a park or a long frame never throws a node. */
+const STEP_MAX_S = 0.05;
+
 /**
- * Advance the field one step: drift + wall-bounce every node, then (if the
- * pointer is live) lean nodes within reach toward the cursor WITHOUT changing
- * their speed (the slow geometric drift is preserved). `k` is the scale factor.
+ * Advance the field one step: every node a further way round its home, and, while a hand is
+ * over the field, leaning toward it. `k` is the scale factor. `pointer` is the hand's place in
+ * canvas px, null (or `x < 0`) when there is none; the lean comes in and goes on its own ease
+ * and does not grow with the pointer's speed. A node `seedField` made has no home: it drifts,
+ * bounces off the walls and is steered by the pointer and by `pointerVel`, its speed.
  *
- * `dt` (seconds since the previous frame) advances the focal-node warp spring
+ * `dt` (seconds since the previous frame) also advances the focal-node warp spring
  * via `warpStep` inside this single per-frame call — no second rAF,
  * NO `useSpring`. The warp rides the substrate's ONE parked rAF; a `dt` of `0`
  * (omitted / first frame) leaves the spring untouched.
@@ -121,21 +295,87 @@ export function stepField(
     field: ConstellationField,
     k: number,
     speed: number,
-    pointer: ConstellationPointer | null,
+    pointer: ConstellationPointer | null | undefined,
     dt = 0,
     now = 0,
     rng: () => number = Math.random,
     pointerVel: ConstellationPointer | null = null,
 ): void {
     const { nodes, w, h } = field;
-    // The pinned node is held by every step pass — its drift,
-    // wall-bounce, pointer-steer, and gravity-well are all skipped so it stays at its
+    // The gravity-well force pass — a held-pointer inverse-square pull
+    // composed ON the same frame (no new rAF). The well ADDS velocity while held
+    // (the field heats — the perturb), with the no-singularity floor + the
+    // no-slingshot clamp; an ALWAYS-ON `|v|→speed` ease-back renormalises the field
+    // back toward `speed`. Absent (`field.well` undefined) → the pass is skipped.
+    stepWell(field, k, speed, dt);
+    const pulled = !!field.well && field.well.strength > 0 && field.well.x >= 0;
+
+    const life = lifeOf(field);
+    const step = Math.min(dt > 0 ? dt : 1 / 60, STEP_MAX_S);
+    life.t += step;
+    const { hand } = life;
+    // A pointer handed in is eased here; without one the field keeps the hand `setHand` gave it.
+    const on = !!pointer && pointer.x >= 0;
+    if (on) {
+        hand.x = pointer.x;
+        hand.y = pointer.y;
+    }
+    if (pointer !== undefined) easeHand(hand, on, step);
+    const left = Math.exp(-step / RETURN_S);
+    if (hand.s > 0) {
+        // The nearest homes to the hand, nearest first: how far it reaches, and its three lines.
+        const near: number[] = [];
+        const who: ConstellationNode[] = [];
+        for (const p of nodes) {
+            const home = homes.get(p);
+            if (!home || hidden.has(p) || home.x < 0 || home.y < 0 || home.x > w || home.y > h) continue;
+            const d = Math.hypot(home.x - hand.x, home.y - hand.y);
+            if (near.length === NEAR && d >= near[NEAR - 1]!) continue;
+            let at = near.length;
+            while (at > 0 && near[at - 1]! > d) at--;
+            near.splice(at, 0, d);
+            who.splice(at, 0, p);
+            if (near.length > NEAR) near.length = who.length = NEAR;
+        }
+        hand.r = reachOf(life.spacing ?? spacingOf(nodes.length, w, h), near);
+        const { joins } = life;
+        life.lines = stepLines(life.lines, joins ? who.filter((n) => joins(n, hand)) : who, step);
+    } else life.lines = [];
+
+    // The pinned node is held by every step pass, so it stays at its
     // seeded anchor (the gentle `pinnedDrift` mode is the ONLY thing that moves it).
     // `pinnedIndex === -1` (the default) skips no node → the plain field.
     const pinned = field.pinnedIndex;
     for (let i = 0; i < nodes.length; i++) {
-        if (i === pinned) continue;
         const p = nodes[i];
+        const home = homes.get(p);
+        if (home) {
+            const [tx, ty] = turnAt(home, life.t);
+            if (i === pinned) {
+                // Held: where it stands is measured off its turn, so once let go it eases back.
+                home.ox = p.x - tx;
+                home.oy = p.y - ty;
+                continue;
+            }
+            // A held well carries the node on its velocity; let go, the node eases home.
+            home.ox = pulled ? home.ox + p.vx * k * step * 60 : home.ox * left;
+            home.oy = pulled ? home.oy + p.vy * k * step * 60 : home.oy * left;
+            let x = tx + home.ox;
+            let y = ty + home.oy;
+            if (hand.s > 0) {
+                const dx = hand.x - x;
+                const dy = hand.y - y;
+                const d = Math.hypot(dx, dy) || 1;
+                const lean = (home.lean * hand.s * leanAt(d, hand.r)) / d;
+                x += dx * lean;
+                y += dy * lean;
+            }
+            // A field runs on past its edge, so a node is held inside only against a well's pull.
+            p.x = pulled ? Math.max(0, Math.min(w, x)) : x;
+            p.y = pulled ? Math.max(0, Math.min(h, y)) : y;
+            continue;
+        }
+        if (i === pinned) continue;
         p.x += p.vx * k;
         p.y += p.vy * k;
         if (p.x < 0) {
@@ -153,56 +393,8 @@ export function stepField(
             p.vy *= -1;
         }
     }
-    if (pointer && pointer.x >= 0) {
-        const infl = 180 * k;
-        // Velocity-aware lean. The existing position lean
-        // (`pull = (1 − d/infl)·0.08`) reads only position; the shared usePointerVelocity
-        // field supplies a per-frame pointer velocity (canvas-local px/frame, fed by
-        // useConstellation off the smoothed pointer). A FAST sweep (`velMag` large) drags a
-        // stronger directional lean (the nodes follow the cursor's MOMENTUM, biased along
-        // the sweep direction), a slow hover is the gentle local gather (velMag ≈ 0 →
-        // the position-only lean). The magnitude scale is bounded
-        // (≤ VEL_LEAN_CAP) so a flick never slingshots; the |v|→sp renorm preserves the
-        // slow geometric drift speed (the cool-down invariant holds). pointerVel null (no
-        // shared field) → velBoost 0 → the position-only lean.
-        const velMag = pointerVel ? Math.hypot(pointerVel.x, pointerVel.y) : 0;
-        const VEL_LEAN_GAIN = 0.05; // per (px/frame) of sweep speed
-        const VEL_LEAN_CAP = 0.16; // the bounded extra lean magnitude (anti-slingshot)
-        const velBoost = Math.min(velMag * VEL_LEAN_GAIN, VEL_LEAN_CAP);
-        // The unit sweep direction (the momentum bias axis); zero when not sweeping.
-        const sweepN = velMag > 1e-4 && pointerVel ? velMag : 0;
-        const swx = sweepN > 0 && pointerVel ? pointerVel.x / sweepN : 0;
-        const swy = sweepN > 0 && pointerVel ? pointerVel.y / sweepN : 0;
-        for (let i = 0; i < nodes.length; i++) {
-            if (i === pinned) continue;
-            const p = nodes[i];
-            const dx = pointer.x - p.x;
-            const dy = pointer.y - p.y;
-            const d = Math.hypot(dx, dy);
-            if (d > 0.5 && d < infl) {
-                const sp = Math.hypot(p.vx, p.vy) || speed;
-                const prox = 1 - d / infl;
-                // The base position pull (byte-identical at velBoost 0) + the
-                // velocity-biased momentum lean along the sweep direction.
-                const pull = prox * 0.08;
-                const lean = prox * velBoost;
-                const nvx = p.vx + ((dx / d) * pull + swx * lean) * sp;
-                const nvy = p.vy + ((dy / d) * pull + swy * lean) * sp;
-                const nsp = Math.hypot(nvx, nvy) || 1;
-                p.vx = (nvx / nsp) * sp;
-                p.vy = (nvy / nsp) * sp;
-            }
-        }
-    }
-    // The gravity-well force pass — a held-pointer inverse-square pull
-    // composed ON the same frame (no new rAF). The well ADDS velocity while held
-    // (the field heats — the perturb), with the no-singularity floor + the
-    // no-slingshot clamp; an ALWAYS-ON `|v|→speed` ease-back renormalises the field
-    // back toward `speed` (the field-cools invariant), so once the well releases
-    // (`target → 0`, `strength` eases to 0) the lattice re-settles. Absent
-    // (`field.well` undefined) → the entire pass + ease-back are skipped, so the
-    // default render is the plain pre-well field.
-    stepWell(field, k, speed, dt);
+
+    if (on) steer(field, k, speed, pointer, pointerVel);
 
     // The autonomous pinned-anchor drift gently eases the pinned
     // node around its seeded anchor on a jittered cadence (a closed-form easeInOutQuad

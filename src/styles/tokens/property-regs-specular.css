@@ -10,25 +10,11 @@
    arm) retunes ON THE CASCADE — never a re-buried literal. Override on `:root`
    to retune library-wide; the cartoon-shadow override contract is the precedent.
 
-   With the central screen-disc replaced by a
-   BOUNDED plus-lighter edge gleam (glass.css), the gleam is a whisper at every
-   rung, so the cohort drops further (the 0.22/0.32 ceiling still lifted the
-   whole-tile disc on hover):
-     • rest   0    — static, unwired surfaces are CLEAN; the gleam wakes only on
-                     hover/active or on a pointer-wired surface. Aligns the painted
-                     rest with the @property `--specular-intensity { initial-value:
-                     0 }` dormancy.
-     • hover  0.10 — a whisper edge gleam, not a bloom.
-     • active 0.16 — the press whisper. */
+   Every state is 0: glass paints no light on a surface. A site that arms
+   `.glass-specular-track` and wants the glow sets the hover and active here, 0.1 and 0.16 as
+   11.4 drew them. */
 :root {
     --glass-specular-intensity-rest: 0;
-    --glass-specular-intensity-hover: 0.1;
-    --glass-specular-intensity-active: 0.16;
-}
-
-/* Over the deep canvas `plus-lighter` still lifts, so the dark arm runs a touch
-   softer on the interaction rungs (rest already 0). */
-.dark {
-    --glass-specular-intensity-hover: 0.08;
-    --glass-specular-intensity-active: 0.12;
+    --glass-specular-intensity-hover: 0;
+    --glass-specular-intensity-active: 0;
 }

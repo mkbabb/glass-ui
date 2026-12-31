@@ -144,12 +144,16 @@ export const ROSTER_MD_PATH =
 // is read off the shipped sheet by `tests/styles/spring-curves.test.ts`. The ids are kept,
 // so both semantic-class digests stand.
 //
-// [2026-12-29 · 12.0.0, corners and the Chip] Moved `d7321c82…` → `d0cb57af…` by two rows:
-// `radius.dialog.card-bind` and `behavior.chip.mode-transition-clears-semantics`. The dialog's
-// corner has no name of its own and the Chip takes booleans in place of `mode`, so their two
-// checks carry new titles. The ids are kept, so both semantic-class digests stand.
+// [2026-12-31 · 11.5.0, the corners] Moved `d7321c82…` → `42ab7bd3…` by one row:
+// `radius.dialog.card-bind`. A Dialog's corner is the surface and the mark, 28px, where it
+// was the card's own, and its check is named for that. The id is kept.
+//
+// [2026-12-31 · 12.0.0, the Chip] Moved `42ab7bd3…` → `92df825c…` by one row:
+// `behavior.chip.mode-transition-clears-semantics`. The Chip takes booleans in place of
+// `mode`, so its check carries a new title. The id is kept, so both semantic-class digests
+// stand.
 export const PINNED_ROSTER_SHA256 =
-    "d0cb57af7414e7737c8e74cd1b1d99fd5bcf3ece550dd9c9ce352bfb57ea020a";
+    "92df825ca67526f53ca8a08ea536a4db6fa4baa58f5265a5b1a8067ade356d7b";
 
 // The declared budget, now itself CHECKED against §B.5's heading, family table and sum
 // line rather than standing as the only independent record of the ceiling.

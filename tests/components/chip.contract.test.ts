@@ -108,6 +108,27 @@ describe("Chip semantics", () => {
         expect(wrapper.find("input").exists()).toBe(false);
     });
 
+    it("says some of its group as pressed mixed, and a press on it asks for all", async () => {
+        const wrapper = mount(Chip, {
+            props: { selectable: true, sign: true, modelValue: "indeterminate" },
+            slots: { default: "Schools" },
+        });
+        const button = wrapper.get("button");
+        expect(button.attributes("aria-pressed")).toBe("mixed");
+        expect(button.attributes("data-state")).toBe("indeterminate");
+        expect(button.get(".glass-chip__sign").attributes("aria-hidden")).toBe("true");
+        await button.trigger("click");
+        expect(wrapper.emitted("update:modelValue")).toEqual([[true]]);
+        // The site has not answered, so it still says some.
+        expect(button.attributes("aria-pressed")).toBe("mixed");
+        await wrapper.setProps({ modelValue: true });
+        expect(button.attributes("aria-pressed")).toBe("true");
+        await wrapper.setProps({ modelValue: false });
+        expect(button.attributes("data-state")).toBe("off");
+        await wrapper.setProps({ sign: false });
+        expect(button.find(".glass-chip__sign").exists()).toBe(false);
+    });
+
     it("renders an action Chip as an ordinary button without pressed state", async () => {
         const click = vi.fn();
         const wrapper = mount(Chip, {

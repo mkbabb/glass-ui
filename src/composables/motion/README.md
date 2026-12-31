@@ -68,6 +68,17 @@ useScrollLatch({ inset: 56 });
   `--motion-tempo`.
 - The state is `data-latch="in"` or `"out"`, and `data-latch-from` names the edge
   (`start` or `end`). Each is written once a flip, never while the page merely scrolls.
+- The state is written under Reduce Motion, in print and in forced colours too, where
+  glass hides nothing. A rule of yours that leaves a part undrawn while its unit is out
+  needs the media query glass's own rule has, or the part stays blank there:
+
+  ```css
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      [data-latch="out"] .bars {
+          scale: 1 0;
+      }
+  }
+  ```
 - A unit that is out is hidden and takes no pointer, nor does anything in it, whatever
   `pointer-events` a part inside sets, `::before` and `::after` included, so the part
   of it still on screen is neither hovered nor

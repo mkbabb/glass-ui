@@ -74,7 +74,7 @@ describe("constellationField — the pure proximity-graph engine", () => {
         expect(again[39]).toEqual(nodes[39]);
     });
 
-    it("stepField bounces a node off a wall (velocity sign flips, position clamps)", () => {
+    it("stepField bounces a node written by hand off a wall (velocity sign flips, position clamps)", () => {
         const field = makeField([{ x: 1, y: 300, vx: -10, vy: 0, r: 2, dim: false }]);
         // x = 1 + (-10) → -9 < 0 → clamp to 0, flip vx to +10.
         stepField(field, 1, 0.16, null);
@@ -90,7 +90,7 @@ describe("constellationField — the pure proximity-graph engine", () => {
         expect(field.nodes[0].vy).toBe(-10);
     });
 
-    it("pointer steering preserves node speed (leans, does not accelerate)", () => {
+    it("a pointer changes no node's speed (it leans, it does not accelerate)", () => {
         const field = makeField([{ x: 400, y: 300, vx: 0.16, vy: 0, r: 2, dim: false }]);
         const speedBefore = Math.hypot(field.nodes[0].vx, field.nodes[0].vy);
         // pointer just off the node, within the 180px influence radius.

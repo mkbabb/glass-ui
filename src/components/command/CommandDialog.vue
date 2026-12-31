@@ -32,6 +32,7 @@ const props = withDefaults(defineProps<CommandDialogProps>(), {
     defaultOpen: undefined,
     modal: undefined,
     unmountOnHide: undefined,
+    grow: undefined,
 });
 const emit = defineEmits<CommandDialogEmits>();
 /* The attributes a host sets on the dialog are the palette's: `ignore-filter`,

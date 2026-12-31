@@ -165,9 +165,10 @@
        measures the vertical axis from the block-end, which is the axis this rim
        already grows along. */
 
-    /* THE GLIDE'S CLOCK. A jump glides, and a scroll does not: the script runs the lag
-       from where the ring stood to 0 on this clock and curve, as a Web Animation on the
-       rim, so a host's own `transition` on the rim does not reach it (ScrollProgressRim.vue).
+    /* THE GLIDE'S CLOCK. A jump glides, and a scroll does not, but for a wheel's notch, on
+       six tenths of this clock and `ease-out`: the script runs the lag from where the ring
+       stood to 0 on this clock and curve, as a Web Animation on the rim, so a host's own
+       `transition` on the rim does not reach it (ScrollProgressRim.vue).
        [2026-12-02 · 11.2.0] ~~`transition: clip-path` on the fill and the stroke~~: each
        frame of a scroll restarted the glide from where the ring stood, so the ring
        trailed the page and kept moving after it stopped. */

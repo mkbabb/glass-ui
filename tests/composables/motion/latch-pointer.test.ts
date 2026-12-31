@@ -56,6 +56,15 @@ describe("the pointer while a latched unit is out", () => {
         expect(css).not.toMatch(/data-latch-live|:not\(\[data-latch/);
     });
 
+    it("is hidden in one media, which the README gives a site for its own undrawn rules", () => {
+        const media = "screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)";
+        expect(css).toContain(`@media ${media} { @layer components.glass { [data-latch="out"] {`);
+        expect(readFileSync("src/composables/motion/scroll/vLatch.ts", "utf8")).toContain(`const MOVING = "${media}";`);
+        const readme = readFileSync("src/composables/motion/README.md", "utf8");
+        expect(readme.replace(/\s+/g, " ")).toContain("The state is written under Reduce Motion, in print and in forced colours too");
+        expect(readme).toContain(`@media ${media} {\n      [data-latch="out"]`);
+    });
+
     it("writes only the state and the edge, and reads no style after its writes", async () => {
         vi.stubGlobal("matchMedia", (q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }));
         const root = document.body.appendChild(document.createElement("section"));

@@ -20,7 +20,8 @@ export interface Built {
     sheet: string;
 }
 
-export async function buildPage(minify = false): Promise<Built> {
+/** Builds the page of one fixture: this folder's, or the one `entry` names from here. */
+export async function buildPage(minify = false, entry = "./presentations.fixture.ts"): Promise<Built> {
     const out = await build({
         configFile: false,
         logLevel: "silent",
@@ -31,7 +32,7 @@ export async function buildPage(minify = false): Promise<Built> {
             write: false,
             minify,
             cssCodeSplit: false,
-            lib: { entry: at("./presentations.fixture.ts"), formats: ["iife"], name: "fixture" },
+            lib: { entry: at(entry), formats: ["iife"], name: "fixture" },
             rollupOptions: { output: { inlineDynamicImports: true } },
         },
     });

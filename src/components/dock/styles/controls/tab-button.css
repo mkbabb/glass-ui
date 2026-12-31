@@ -59,7 +59,7 @@
            components — so this declaration is a fallback, not a ceiling. */
         font-size: var(--type-small);
         line-height: 1;
-        color: var(--muted-foreground);
+        color: color-mix(in srgb, var(--muted-foreground) var(--_dock-word-rest, 100%), transparent);
         text-decoration: none;
         cursor: pointer;
         white-space: nowrap;
@@ -86,7 +86,7 @@
         @media (hover: hover) {
             &:hover:not(:disabled):not([aria-disabled="true"]) {
                 background: var(--dock-control-hover-bg);
-                color: var(--foreground);
+                color: var(--dock-fg-on-aurora, var(--foreground));
             }
         }
 
@@ -122,7 +122,7 @@
 
         &:is(.is-active, .active, [aria-current="page"], [aria-pressed="true"]) {
             background: var(--dock-control-active-bg);
-            color: var(--foreground);
+            color: var(--dock-fg-on-aurora, var(--foreground));
         }
     }
 
@@ -164,20 +164,12 @@
     .dock-icon-button[data-tier="secondary"] {
         background: color-mix(in srgb, var(--card) 50%, transparent);
         border: 1px solid var(--glass-border-quiet);
-        box-shadow: var(--border-hairline);
     }
 
     @media (hover: hover) {
         .dock-tab-button[data-tier="secondary"]:hover:not(:disabled):not([aria-disabled="true"]),
         .dock-icon-button[data-tier="secondary"]:hover:not(:disabled):not([aria-disabled="true"]) {
             background: color-mix(in srgb, var(--card) 65%, transparent);
-            /* The composed PAIR, never the lit leg alone. `--glass-rim-top` is half of
-               `--glass-material-rim`: read on its own it puts a catch-light on the
-               key-facing edge with nothing grounding the opposite one, which is a halo, not
-               a key. Every surface in the library reads the pair by its one name. */
-            box-shadow:
-                var(--glass-material-rim),
-                0 0.5px 0 0 rgb(0 0 0 / 0.06);
         }
     }
 }

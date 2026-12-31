@@ -80,6 +80,31 @@ A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill
 `--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
 single value draws only with `knob`. Set either on the Slider or on any ancestor.
 
+A Slider with few values can draw each as a dot: `stops`, or `stops="auto"` for 16 or fewer. Its `stop`
+slot puts a mark in a dot's seat and its `word` slot a word under it:
+
+```vue
+<Slider v-model="detail" :max="2" stops :value-text="(v) => LEVELS[v]" aria-label="Detail">
+    <template #word="{ value }">{{ LEVELS[value] }}</template>
+</Slider>
+```
+
+A page can lie on ruled paper, on a Constellation, or on both. `v-ground-clear` keeps the nodes and links
+out of bare words, and `useGrounds().paused` holds every ground still:
+
+```vue
+<script setup lang="ts">
+import { GridPaper, vGroundClear } from "@mkbabb/glass-ui/grounds";
+</script>
+
+<template>
+    <main class="relative">
+        <GridPaper class="absolute inset-0" />
+        <h1 v-ground-clear class="relative">A page on ruled paper</h1>
+    </main>
+</template>
+```
+
 The fonts come in two optional entries. `styles/fonts` declares Plus Jakarta Sans and Fira
 Code; `styles/font-files` declares those and IBM Plex Sans. Each face points at its WOFF2 file,
 so your bundler copies the files and the browser downloads a face only when your text uses it.
@@ -181,6 +206,7 @@ import { Textarea } from "@mkbabb/glass-ui/textarea";
 import { GlassDock, DockLayerGroup, DockLayer } from "@mkbabb/glass-ui/dock";
 import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
 import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
+import { GridPaper, useGrounds, vGroundClear } from "@mkbabb/glass-ui/grounds";
 import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
 import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
 ```
@@ -230,9 +256,13 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
 | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
 | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
 
-**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab and a selected toggle item stand by their flat tint and a heavier word. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
 
-**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
+**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, 13% in dark, and the words in the same hue, with a rim at 55% under `prefers-contrast: more`. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the warm tint, `--control-tint`, under words in the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
+
+**The dark toggle's colour.** `DarkModeToggle` draws a gold star by day and a gold crescent by night. `--toggle-tone` on it, or on anything round it, is its colour: `var(--foreground)` draws both in the page's ink.
+
+**The lens.** A SegmentedTabs' mark lifts as a small lens while it is dragged or pressed, and lands on the nearest tab. `:lens="false"` slides it flat.
 
 **Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host for solid cards inside one; set on the page round it, it stops at the host in some WebKit builds.
 
@@ -267,9 +297,9 @@ Five of the six shadow rungs are bridged: `--glass-shadow-capsule` has no `--sha
 | `--shadow-color` | the colour every elevation shadow mixes from |
 | `--glass-shadow-wash`, `--glass-shadow-quiet`, `--glass-shadow-resting`, `--glass-shadow-floating`, `--glass-shadow-overlay` | the five glass tiers, one complete `box-shadow` list each |
 | `--glass-shadow-capsule` | capsule chrome (dock controls, segmented pills); it defaults to the floating tier |
-| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
+| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the small shadow under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
 | `--shadow-cartoon`, `--shadow-cartoon-hover`, `--shadow-cartoon-sm`, `--shadow-cartoon-md`, `--shadow-cartoon-lg` | the offset stamp of cartoon cards |
-| `--shadow-dock`, `--shadow-dock-collapsed` | the dock's glow, open and collapsed |
+| `--shadow-dock`, `--shadow-dock-collapsed` | the dock's shadow, open and collapsed |
 | `--shadow-dock-override` | unset by default; set it on a dock to replace both dock shadows with one value |
 
 Every other `--shadow-*` name in the stylesheets is internal and may change in a minor release.
@@ -316,6 +346,24 @@ so it keeps the attribute's floor. `.control-bit` is the binary-control register
 (checkbox · switch · radio): the host itself is the ≥44 seat, in flow, and the
 paint sits on the smaller `.control-bit__face` child — so the rect the pointer
 hits is the rect `getBoundingClientRect` reads, and the paint stays small.
+
+## Growing from what was pressed
+
+What a press opens can start as the box that was pressed and go back into it. Nothing is scaled, a
+press in flight turns it round from where it is, and Reduce Motion fades it in place. It's off
+until you ask:
+
+| Part | Write | It grows from |
+|---|---|---|
+| `Popover`, `DropdownMenu`, `Select` | `grow` | its trigger; a Select lays the chosen option where the value stood |
+| `Dialog`, and a `SheetContent` in it | `grow` | its `DialogTrigger` |
+| | `:origin="row"` | a row, a card or a mark of yours; a rect; or a function that returns either |
+| `ExpandableContainer` | `:origin="card"` | the card, whose content moves into the enlarged plate |
+
+An `origin` is read at the open and again at the close. One that is gone or out of view leaves a
+Dialog to fade where it stands and a Sheet to slide to its edge. A Select's phone sheet and a Sheet
+with `detents` keep their own opening. See the [Dialog](./src/components/dialog/README.md) and
+[ExpandableContainer](./src/components/expandable-container/README.md) pages.
 
 ## Closing a surface
 

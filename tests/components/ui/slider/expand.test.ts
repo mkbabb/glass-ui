@@ -195,4 +195,34 @@ describe("the expanded view", () => {
             w.unmount();
         }
     });
+
+    it("is placed by script while a box round it moves, and asks that box alone, never the page", async () => {
+        const page = vi.fn(() => []);
+        vi.stubGlobal("CSSTransition", class {});
+        const own = Object.getOwnPropertyDescriptor(document, "getAnimations");
+        Object.defineProperty(document, "getAnimations", { configurable: true, value: page });
+        const mover = document.body.appendChild(document.createElement("div"));
+        const slide = { playState: "running", effect: { target: mover, getKeyframes: () => [{ translate: "0 8px" }] } };
+        mover.getAnimations = () => [slide as unknown as Animation];
+        const wrapper = mount(Slider, { props: { modelValue: [40], "aria-label": "Level" }, attachTo: mover });
+        await nextTick();
+        const root = wrapper.element as HTMLElement;
+        const body = root.querySelector<HTMLElement>(".slider-body")!;
+        let open = false;
+        Object.assign(body, { showPopover: () => void (open = true), hidePopover: () => void (open = false) });
+        const matches = body.matches.bind(body);
+        body.matches = ((selector: string) => (selector === ":popover-open" ? open : matches(selector))) as typeof body.matches;
+        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+        await new Promise((ok) => setTimeout(ok, 50));
+        expect(open).toBe(true);
+        expect(body.hasAttribute("data-placed")).toBe(true);
+        slide.playState = "finished";
+        await new Promise((ok) => setTimeout(ok, 50));
+        expect(body.hasAttribute("data-placed")).toBe(false);
+        expect(page).not.toHaveBeenCalled();
+        wrapper.unmount();
+        if (own) Object.defineProperty(document, "getAnimations", own);
+        else delete (document as Partial<Document>).getAnimations;
+        vi.unstubAllGlobals();
+    });
 });

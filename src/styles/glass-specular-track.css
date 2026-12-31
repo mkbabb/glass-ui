@@ -6,8 +6,7 @@
  * `v-specular` and the class together, on a large surface that is not a control.
  *
  * This file carries ONLY the reduced-motion + reduced-transparency a11y
- * brackets for that class, and the reduced-transparency drop of the still state
- * light beside it.
+ * brackets for that class.
  */
 
 /* ── Reduced-motion: pin the specular STATIC ───────────────────────────────
@@ -26,22 +25,9 @@
     /* ── Reduced-transparency: drop the specular ───────────────────────────────
        When the user requests reduced transparency the surface goes opaque (the
        glass.css bracket maps the blurs to `none`); a travelling catch-light on a
-       flat opaque surface is decoration without substrate, so it drops too, with the
-       state light a rung, dock control or glass Button carries (glass/material.css). */
+       flat opaque surface is decoration without substrate, so it drops too. */
     @media (prefers-reduced-transparency: reduce) {
-        .glass-specular-track::before,
-        :is(
-                .glass-wash,
-                .glass-quiet,
-                .glass-resting,
-                .glass-floating,
-                .glass-overlay,
-                .dock-icon-button,
-                .dock-tab-button,
-                .dock-select-trigger,
-                .dock-dropdown-trigger,
-                :where(.button.glass-capsule)
-            )::before {
+        .glass-specular-track::before {
             display: none;
         }
     }

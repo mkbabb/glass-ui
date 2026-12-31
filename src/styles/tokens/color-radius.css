@@ -260,23 +260,20 @@
        Only `--constellation-accent` (the anomaly tint) stays a CONSUMER preset
        (slides aliases it to `--ncsu-red`); the library ships a neutral default.
 
-       PLAIN-hsl LITERALS, per arm — NEVER `light-dark()` and NEVER a
-       `var(--neutral-*)`/`var(--foreground)`/`var(--border)`/`var(--card)`
-       alias. Canvas2D silently REJECTS a `light-dark()` value into
-       `strokeStyle`/`fillStyle` (the 86.3%-red-splatter cardinal defect),
-       and the rejection is identical whether the value is a literal
-       `light-dark(…)` OR a `var()` that RESOLVES to one — so the constellation
-       tokens are plain-hsl LEAVES, the `:root` vs `.dark` cascade carrying two
-       literals. `proof:constellation-tokens` clause (c) machine-locks this
-       (the no-`light-dark(`-substring NOR transitive-`var()` static assertion).
+       No `light-dark()` here: Canvas2D rejects one in `strokeStyle` and `fillStyle`, and reads
+       black or the last colour. Each arm sets `--ground-ink` to one colour, and the field reads
+       the resolved value.
        ═══════════════════════════════════════════════ */
-    /* Node tones — readable on the warm-cream ground. The two-tone split (the
-       `dim` half rides `-node-dim`). Warm-grey ink, NOT a neutral-ladder alias. */
-    --constellation-node:      hsl(36 8% 46%);
-    --constellation-node-dim:  hsl(36 8% 60%);
-    /* Edge hairline stroke — warm near-black on cream (the plain-hsl complement
-       the slides deck reads to fix the `--foreground` light-dark() leak). */
-    --constellation-line:      hsl(24 14% 14%);
+    /* The ground's ink, for a Constellation and GridPaper: the paper's own hue, deeper. Its
+       strength is not set here. Each part draws it at the opacity that stands a set contrast off
+       the paper and leaves the page's words 4.5 to 1 over it (`components/grounds/law.ts`). A
+       site sets the hue. `--ground-paper` is the page's `--background` unless a site sets it. */
+    --ground-ink: oklch(0.50 0.085 64);
+    /* The middle node's dot; a far one is 0.7 of it and a near one 1.4. */
+    --constellation-node-size: 4px;
+    --constellation-node:      var(--ground-ink);
+    --constellation-node-dim:  var(--ground-ink);
+    --constellation-line:      var(--ground-ink);
     /* Anomaly tint — NEUTRAL library default (a desaturated warm accent). The
        consumer overrides this (slides → `--ncsu-red`); the library does NOT
        bake a brand hue. This is the single consumer-preset boundary. */
@@ -286,10 +283,8 @@
        the focus-proximity edge reads a touch stronger. */
     --constellation-edge-alpha:          0.22;
     --constellation-edge-focus-alpha:  0.34;
-    /* §7 field-yields-to-type translucency knob — the legible-but-RECESSIVE
-       MIDPOINT, NOT max-legibility. On cream the node tones already read, so the
-       field recedes further: BELOW the slides 0.92 max-legibility reference. */
-    --constellation-alpha:               0.80;
+    /* The whole field's strength, over the opacity the paper and the page's words allow it. */
+    --constellation-alpha:               1;
     /* ACCENT-edge skin weights — the flagged-node EDGE legibility
        set the optional `drawEdges(…, accentIndex)` pass reads. `--constellation-accent`
        (above) is the edge TINT; `-edge-floor` is the neutral-edge alpha MINIMUM so a

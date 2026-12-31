@@ -5,8 +5,7 @@
     /* ── The glass pager pill chassis (.glass-pager-ring) ──────────
        The ONE pager-CHASSIS ring register: a `--radius-pill` glass-floating pill
        (the DockRail-chip recipe — `--glass-plate-floating` + `--glass-blur-floating`
-       + the one rim leg + the soft drop + the `.dark`
-       box-shadow arm). It encapsulates BOTH the `<PagerDots ring>` dot rail AND
+       + one hairline + one small shadow). It encapsulates BOTH the `<PagerDots ring>` dot rail AND
        the `<CarouselPager>` counter (the counter re-registers OFF the opaque
        `bg-card` slab onto this — the dark-slab class dies in the same
        edit). NEVER an opaque `bg-card` plate: this is the house "controls in a
@@ -44,7 +43,8 @@
         backdrop-filter: var(--glass-blur-floating);
         box-shadow:
             var(--glass-material-rim),
-            0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 22%, transparent);
+            var(--glass-hairline),
+            var(--glass-shadow-resting);
         /* §6 EASING DOCTRINE — the surface channel cross-fades on the bezier
            `--ease-standard` (NEVER a spring; a surface prop on a spring is the
            violation). */
@@ -52,16 +52,6 @@
             background-color var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard);
-    }
-    /* SHADOWS stay `.dark {}` (idiom-reversal). This
-       dark box-shadow arm is a PLAIN per-mode arm, NEVER a `light-dark()` — a
-       `light-dark()` wrapping shadow fragments computes the whole box-shadow to
-       `none` (the inset-shadow trap). Colors go the other way (light-dark()
-       canonical); shadows/insets stay here. proof:glass DA4 asserts this arm survives. */
-    .dark .glass-pager-ring {
-        box-shadow:
-            var(--glass-material-rim),
-            0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 30%, transparent);
     }
 
 }

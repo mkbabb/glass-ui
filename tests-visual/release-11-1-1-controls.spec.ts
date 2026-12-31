@@ -27,6 +27,8 @@ type Corner = { what: string; h: number; r: number };
 // 6 px control corner (`--radius-control`), a SegmentedTabs tab and its indicator included,
 // and a touch tab keeps the desktop tab's corner. The strip's ends stay seated: its corner
 // is the tab's plus its trim.
+// Restated in 11.5.0: the control corner is the round one, so each corner is read as it is
+// drawn, no more than half its box.
 for (const strip of ["compact", "wide"] as const) {
     test(`round · a ${strip} SegmentedTabs strip on touch seats its ends round tabs at the control corner`, async ({ page }, info) => {
         test.skip(!isPhone(info.project.name), "the touch floor and its shape are a coarse-pointer claim");
@@ -36,7 +38,7 @@ for (const strip of ["compact", "wide"] as const) {
             const corner = (what: string, el: Element): Corner => {
                 const cs = getComputedStyle(el);
                 const r = el.getBoundingClientRect();
-                return { what, h: r.height, r: Math.min(parseFloat(cs.borderTopLeftRadius), parseFloat(cs.borderBottomRightRadius)) };
+                return { what, h: r.height, r: Math.min(parseFloat(cs.borderTopLeftRadius), parseFloat(cs.borderBottomRightRadius), r.height / 2) };
             };
             // The control corner as the strip's own scope resolves it.
             const probe = document.createElement("div");
@@ -59,9 +61,10 @@ for (const strip of ["compact", "wide"] as const) {
         expect(read.strip.h, "the strip holds a 44 px tab and its trim").toBeGreaterThanOrEqual(44);
         for (const c of read.inner) {
             if (c.what !== "plate") expect(c.h, `${c.what}: a 44 px touch target ${all}`).toBeGreaterThanOrEqual(44 - 0.5);
-            expect(Math.abs(c.r - read.control), `${c.what}: corner ${c.r} at the control corner ${read.control} ${all}`).toBeLessThanOrEqual(0.5);
+            expect(Math.abs(c.r - Math.min(read.control, c.h / 2)), `${c.what}: corner ${c.r} at the control corner ${read.control} ${all}`).toBeLessThanOrEqual(0.5);
         }
-        expect(Math.abs(read.strip.r - (read.control + read.trim)), `strip: corner ${read.strip.r} seated round the tabs (${read.control} + ${read.trim}) ${all}`).toBeLessThanOrEqual(0.5);
+        const tab = read.inner[0].r;
+        expect(Math.abs(read.strip.r - (tab + read.trim)), `strip: corner ${read.strip.r} seated round the tabs (${tab} + ${read.trim}) ${all}`).toBeLessThanOrEqual(0.5);
     });
 }
 

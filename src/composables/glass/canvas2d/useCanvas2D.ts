@@ -86,6 +86,8 @@ export interface Canvas2DOptions {
      * re-arms (one static frame) on un-reduce. Default `true`.
      */
     respectReducedMotion?: boolean;
+    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
+    idleHz?: number | (() => number);
     /** `getContext("2d", …)` attributes. */
     contextAttrs?: CanvasRenderingContext2DSettings;
     /**
@@ -212,6 +214,7 @@ export function useCanvas2D(options: Canvas2DOptions): Canvas2DHandle {
             dprPolicy,
             composeIntersectionPark: true,
             intersectionRootMargin: rootMargin,
+            idleHz: options.idleHz,
             resize: (size) => resizeTo(size),
             // NO bindContextEvents — a 2D context cannot be lost the WebGL way, so
             // the core's self-heal-on-restore machinery stays unused (correct).

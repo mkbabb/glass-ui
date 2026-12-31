@@ -4,6 +4,16 @@ import { isOwnAnimation } from "../../../composables/motion/core/ownAnimation";
 import { frameStep } from "../../../composables/motion/spring/exitClock";
 import { isRunSeat } from "./useDockRunMark";
 
+/** The run's boxes, through any wrapper that has none of its own (a site's group of places in
+ *  `display: contents`): a run read by its children alone took such a group for no seats, and
+ *  called itself whole on what stood beside it. */
+function boxesOf(el: Element): HTMLElement[] {
+    return [...el.children].flatMap((c) => {
+        if (!(c instanceof HTMLElement) || !isRunSeat(c)) return [];
+        return getComputedStyle(c).display === "contents" ? boxesOf(c) : [c];
+    });
+}
+
 type Axis = "horizontal" | "vertical";
 
 function getSize(el: HTMLElement, axis: Axis): number {
@@ -574,8 +584,8 @@ export function useDockExpandedSize(
         let end = -Infinity;
         // The open seat's length.
         let open = -1;
-        for (const seat of run.children) {
-            if (!(seat instanceof HTMLElement) || !isRunSeat(seat) || seat.offsetParent !== run) continue;
+        for (const seat of boxesOf(run)) {
+            if (seat.offsetParent !== run) continue;
             const offset = horizontal ? seat.offsetLeft : seat.offsetTop;
             const length = horizontal ? seat.offsetWidth : seat.offsetHeight;
             start = Math.min(start, offset);

@@ -11,8 +11,8 @@
 // gate, no minted multiplier.
 //
 // BORN-RED at HEAD, every clause, measured on a pristine `git archive HEAD` tree:
-//   radius        `rounded-dialog` → --radius-card → 16, not the room rung (11.4.0: the
-//                 room readers and the card share the surface role, 10)
+//   radius        `rounded-dialog` → --radius-card → 16, not the room's own corner
+//                 (12.0.0: the surface role and the mark, 28)
 //   padding       `[--overlay-pad-inline:--spacing(6)]` + a `*1.272` block multiplier
 //                 → 30.528 / 24, block ≠ inline, and 1.272 is on no series
 //   gutter        none at all — x 0, w 393, innerWidth 393 at the mobile capture
@@ -63,8 +63,8 @@ const close = () =>
     blockOf(dialogCss(), /:where\(\[data-slot="dialog-close"\]\)\s*\{([^}]*)\}/);
 
 describe("G-DLG-ROOM · the plate is a room", () => {
-    it("rounds on the surface role, the card's corner", () => {
-        expect(declOf(plate(), "border-radius")).toBe("var(--radius-surface)");
+    it("rounds at the room's corner, its pad and the mark", () => {
+        expect(declOf(plate(), "border-radius")).toBe("calc(var(--radius-surface) + var(--radius-mark))");
     });
 
     it("pads block === inline on ONE named rung, with no minted multiplier", () => {

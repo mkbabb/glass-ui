@@ -54,9 +54,16 @@
         padding-inline-end: calc(var(--field-control-height) + 0.25rem);
     }
 
-    .number-field__step {
+    /* A step is a sign in the field with no fill at rest, in a circle 4 px inside the
+       field's line, so neither its hover nor its press covers the line that tells the field.
+       On touch its target is the field's own height (_shared/hit/HitArea.ts). */
+    .number-field > .number-field__step.button {
         z-index: 1;
-        align-self: stretch;
+        margin: 4px;
+        inline-size: calc(var(--button-size) - 8px);
+        block-size: calc(var(--button-size) - 8px);
+        min-block-size: 0;
+        --button-quiet-ink: var(--foreground);
     }
 
     .number-field__step--decrement {

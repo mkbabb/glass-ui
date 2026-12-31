@@ -26,14 +26,18 @@ describe("overlay plate — one inline bound", () => {
         );
     });
 
-    it("reads it on every anchored arm and never measures room in vw", () => {
+    it("reads it on every anchored arm and measures room in vw only before reka has", () => {
         // `none` is the sheet form, which spans the screen and is not anchored. The
         // overlay arm, the tooltip arm and the Select plate each read the bound.
         const caps = (plate.match(/max-inline-size:\s*[^;]+;/g) ?? []).filter((c) => !c.endsWith("none;"));
         // The panel arm holds its own 21rem inside it.
         expect(caps.length).toBe(4);
         for (const cap of caps) expect(cap).toContain("var(--overlay-inline-cap)");
-        expect(plate).not.toMatch(/100vw\s*-/);
+        // A phone's list is laid out once before reka measures the room, and takes it from the
+        // window there: a phone's scrollbar takes no width.
+        const first = "var(--reka-popper-available-width, calc(100vw - 2rem))";
+        expect(plate.split(first)).toHaveLength(2);
+        expect(plate.replace(first, "")).not.toMatch(/100vw\s*-/);
     });
 
     it("lets the Select viewport follow its plate", () => {

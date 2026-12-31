@@ -44,7 +44,8 @@
     /* A trigger also wears `.focus-ring` and, in a row, `.interactive-item`. Their sheet
        loads in either order with this one, so the class is written twice here. */
     .disclosure-trigger.disclosure-trigger {
-        border-radius: var(--radius-control);
+        /* A heading is a row to open, so it takes a field's corner at every height. */
+        border-radius: min(var(--radius-control), var(--radius-pill));
         touch-action: manipulation;
         /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;

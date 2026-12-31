@@ -359,23 +359,32 @@ this table must agree). Four classes: **primitive** (the numeric ladder), **sema
 Every corner reads one of three role tokens. A theme sets these three and reaches every
 corner except a value named for the round shape.
 
-| Role    | Token              | Value          | Pixel | On                                                         |
-| ------- | ------------------ | -------------- | ----- | ---------------------------------------------------------- |
-| mark    | `--radius-mark`    | 4px            | 4 px | A badge, the keycap, the checkbox's box, the Metric's loading bar, the Slider's readout, the relay's floor |
-| control | `--radius-control` | 6px            | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
-| surface | `--radius-surface` | 0.625rem       | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
+| Role    | Token              | Value | On                                                         |
+| ------- | ------------------ | ----- | ---------------------------------------------------------- |
+| mark    | `--radius-mark`    | 8 px  | The small corner inside a plate: the relay's floor, a menu row, a nested card, the Metric's loading bar, the Slider's readout. The Checkbox's box and the keycap bound it at 4 |
+| control | `--radius-control` | round | What you press: Button, ToggleGroup item, a SegmentedTabs tab and indicator, the Chip, the Badge, the Dialog's close button |
+| surface | `--radius-surface` | 20 px | What holds: Card, Popover, menu, Select listbox, Toast, a table's card, panel, a media tile |
 
-A site that wants 11.3's round ends back sets `--radius-control: var(--radius-stadium)` at its
-root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
-height, and every field (Input, Textarea, NumberField, SelectTrigger, the Command field,
-`.input-pill`, `.input-bar`) reads `min(var(--radius-control), var(--radius-pill))` at its
-element, so it keeps 16 px. A control whose label wraps rounds the same way, half its taller
-height. A vertical strip is bounded at the pill, as a field is. A menu row and a Select option stay within their plate.
-`--radius-control: var(--radius-pill)` instead rounds every control to 16 px, a full pill up to
-32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
-`--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
-pager dots, the status dot, scrollbars, a sheet's grip, avatars with `shape="circle"`, the
-dock's `shape="pill"`).
+**One row is a capsule.** A Button, a ToggleGroup item and a Chip never round past half of one row
+of their size (`--_row-end`): 20 px on a 40 px Button. A label of three lines stands in a rounded
+rectangle with the same 20 px, so no large shape is an ellipse, and a box that changes height does
+not change its corner.
+
+**What you type in or open is 16 px at every height**: `min(var(--radius-control),
+var(--radius-pill))` at the element of a field (Input, Textarea, NumberField, SelectTrigger, the
+Command field, `.input-pill`, `.input-bar`), a disclosure's heading, a tile (`shape="cell"`) and the
+vertical strip.
+
+**A plate's corner is its pad and the mark**: 16 on a hint and a small card (pad 8), 20 on a card, a
+menu and a popover (pad 12), 28 on a Dialog, a Sheet and a room card (pad 20), each written as that
+sum at its element: `calc(var(--radius-surface) + var(--radius-mark))` is the room's. What sits
+against the pad rounds at 8, on the same centre.
+
+11.4's corners are three lines at a root: `--radius-control: 6px; --radius-surface: 10px;
+--radius-mark: 4px`. A Dialog, a Sheet and a room card are then 14, and a Badge 6. Round stays round
+where the shape is the meaning: `--radius-pill`, `--radius-circle` and `--radius-stadium` keep their
+values for true capsules (the Slider's band, pager dots, the status dot, scrollbars, a sheet's grip,
+avatars with `shape="circle"`, the dock's `shape="pill"`).
 
 ### Tailwind's scale, and the round values
 
@@ -398,12 +407,12 @@ the root at Tailwind's values, under `@theme default`.
 
 | Token               | Resolves to        | Pixel | Role                                                        |
 | ------------------- | ------------------ | ----- | ---------------------------------------------------------- |
-| `--radius-mark`     | 4px                | 4 px  | The mark role                                              |
-| `--radius-control`  | 6px                | 6 px  | The control role                                           |
-| `--radius-surface`  | 0.625rem           | 10 px | The surface role                                           |
-| `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
-| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
-| `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
+| `--radius-mark`     | 0.5rem             | 8 px  | The mark role                                              |
+| `--radius-control`  | var(--radius-stadium) | half a row | The control role                                    |
+| `--radius-surface`  | 1.25rem            | 20 px | The surface role                                           |
+| `--radius-media`    | var(--radius-surface) | 20 px | Media tile: a Skeleton alone; the most a square Avatar takes, a quarter of its side |
+| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 16 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
+| `--radius-card`     | var(--radius-surface) | 20 px | Content card, menu, popover, toast                       |
 | `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |
 | `--radius-dock-card`| var(--radius-3xl)  | 24 px | Big-dock card shell (density-scaled)                       |
 
@@ -413,7 +422,7 @@ the root at Tailwind's values, under `@theme default`.
 | ---------------- | ------------------ | -------------------------------------------------------- |
 | `--radius-ctx`   | var(--radius-card) | A container publishes its resolved outer corner here     |
 | `--radius-inset` | 0px                | …and its inner pad here                                  |
-| `--radius-floor` | var(--radius-mark) | Minimum a nested corner never rounds below (4px)         |
+| `--radius-floor` | var(--radius-mark) | Minimum a nested corner never rounds below (8px)         |
 
 A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − --radius-inset))`.
 
@@ -424,10 +433,10 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
 | `--corner-k-squircle`    | 2                                  | The lone squircle exponent (superellipse(2), n=4) |
 | `--corner-shape-bigdock` | superellipse(var(--corner-k-squircle)) | Large glass overlay                 |
 | `--corner-shape-sheet`   | superellipse(var(--corner-k-squircle)) | Coarse-pointer side slide           |
-| `--corner-shape-panel`   | superellipse(var(--corner-k-squircle)) | Group box                           |
+| `--corner-shape-panel`   | round                              | The Configurator                        |
 | `--corner-shape-thumb`   | superellipse(var(--corner-k-squircle)) | Spectrum slider knob                |
 
-**The three values and the concentric rule.** The roles step by about √φ: 4 px, 6 px (4·√φ) and 10 px (4·φ²). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
+**The three values and the concentric rule.** The pads and the mark are steps of 4 px, and every plate's corner is the sum of the two. **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a role, never a magic number.
 
 ### 8.0 CSS-token ledger — the radius delta (clean break, no alias)
 
@@ -1279,6 +1288,17 @@ token `:root` is unlayered and beats every layered consumer `:root`, so override
 token on a wrapper or on the slider in any layer, or on an unlayered `:root`; a `:root`
 override inside `@theme` or `@layer glass-overrides` loses. The table above is the
 default paint.
+
+**A Slider with stops** (`stops`, off by default) draws each value it can rest on. Its band is
+the rung's plus `--slider-expand-outset`, so 20, 28 and 36 px, and its length is
+`band + (stops − 1) × pitch`, where the pitch is half the band plus a dot of 4, 6 or 8 px: 14, 20
+and 26 px. A mark in the seat makes the pitch 22, 30 and 38 px, and words make it 72, or
+what the widest pair needs to stand 12 px clear; `--slider-stop-pitch` sets another. Words that
+would come within 8 px, in a narrow row or at a set pitch, are left out: every second is kept, or every
+third, and so on, with the last always. Closer than half the band plus half a dot, where a dot
+would touch the fill's cap, no dot is drawn. A dot is `--foreground` ahead of the value and
+`--background` at 64% on the fill, 3:1 or more in both themes; a site with a pale fill sets
+`--slider-stop-passed`.
 
 ### Slider keep-dock-open contract
 

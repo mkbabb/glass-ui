@@ -141,9 +141,11 @@
    `nearestThumb`).
    UNDER A MOUSE THE FLOOR IS 24PX (WCAG 2.5.8) and only the targets take it: the box keeps
    the band's height, so nothing beside the slider moves, and the band's own reach (the
-   root's `::before`) and each thumb's run past it, unseen. A thumb's reach is placed by its
-   insets here, not by `translate`, so a site that draws in this pseudo, or sets its own
-   reach there, replaces all of it with `inset`. */
+   root's `::before`) and each thumb's run past it, unseen.
+   A MARK A SITE DRAWS IN A THUMB'S `::after` STAYS WHERE THE SITE PUT IT, and is then all
+   of that thumb's reach. The reach is under `:where()`, so any rule of the site's wins in
+   either order, and it is placed by its insets alone: a `translate` here would move a mark
+   whose own rule doesn't name one. */
 .glass-slider {
     --slider-target-floor: max(var(--slider-track-height, 0.375rem), 24px);
     --slider-end-slop: calc(
@@ -151,41 +153,43 @@
     );
 }
 
+/* The band's own reach, under a mouse alone: on touch the box itself is the target. */
 @media not (pointer: coarse) {
-    .glass-slider::before {
+    :where(.glass-slider)::before {
         content: "";
         position: absolute;
         inset-block: calc(-0.5 * var(--slider-end-slop));
         inset-inline: 0;
     }
 
-    .glass-slider[data-orientation="vertical"]::before {
+    :where(.glass-slider[data-orientation="vertical"])::before {
         inset-block: 0;
         inset-inline: calc(-0.5 * var(--slider-end-slop));
     }
+}
 
-    .glass-slider .slider-thumb::after {
-        --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        content: "";
-        position: absolute;
-        inset-block: var(--slider-reach-across);
-        inset-inline: var(--slider-reach-back) var(--slider-reach-on);
-    }
+/* Each thumb's reach, for either pointer: the floor alone tells them apart. */
+:where(.glass-slider .slider-thumb)::after {
+    --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    content: "";
+    position: absolute;
+    inset-block: var(--slider-reach-across);
+    inset-inline: var(--slider-reach-back) var(--slider-reach-on);
+}
 
-    .glass-slider[data-inverted] .slider-thumb::after {
-        inset-inline: var(--slider-reach-on) var(--slider-reach-back);
-    }
+:where(.glass-slider[data-inverted] .slider-thumb)::after {
+    inset-inline: var(--slider-reach-on) var(--slider-reach-back);
+}
 
-    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
-        inset-block: var(--slider-reach-on) var(--slider-reach-back);
-        inset-inline: var(--slider-reach-across);
-    }
+:where(.glass-slider[data-orientation="vertical"] .slider-thumb)::after {
+    inset-block: var(--slider-reach-on) var(--slider-reach-back);
+    inset-inline: var(--slider-reach-across);
+}
 
-    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
-        inset-block: var(--slider-reach-back) var(--slider-reach-on);
-    }
+:where(.glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb)::after {
+    inset-block: var(--slider-reach-back) var(--slider-reach-on);
 }
 
 @media (pointer: coarse) {
@@ -202,46 +206,6 @@
 
     .glass-slider[data-orientation="vertical"] {
         min-inline-size: var(--slider-target-floor);
-    }
-
-    .glass-slider .slider-thumb::after {
-        --slider-end-shift: calc(var(--slider-p, 0) * var(--slider-end-slop));
-        content: "";
-        position: absolute;
-    }
-
-    .glass-slider:not([data-orientation="vertical"]) .slider-thumb::after {
-        inset-block: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-    }
-
-    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
-        left: calc(-1 * var(--slider-thumb-edge, 0px));
-        right: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: calc(-1 * var(--slider-end-shift)) 0;
-    }
-
-    .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
-        right: calc(-1 * var(--slider-thumb-edge, 0px));
-        left: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: var(--slider-end-shift) 0;
-    }
-
-    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
-        inset-inline: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-    }
-
-    .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
-        bottom: calc(-1 * var(--slider-thumb-edge, 0px));
-        top: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: 0 var(--slider-end-shift);
-    }
-
-    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
-        top: calc(-1 * var(--slider-thumb-edge, 0px));
-        bottom: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: 0 calc(-1 * var(--slider-end-shift));
     }
 }
 
@@ -299,7 +263,8 @@
    (the lower end of a range, 0 with one thumb). The root is a size container on its
    travel axis, so `100cqi` (`100cqb` vertical) is the track's length W, and
    `--slider-travel` is W − H, the distance between the two end caps' centres. Every part
-   a value moves rides `translate`, so a playing scrubber writes no layout per frame.
+   a value moves rides `translate`, so a playing scrubber writes no layout per frame, but for
+   one unseen box: a thumb's reach is placed by insets (above), and lays out alone.
    - The thumb is held at the travel's start and moves by `p·(W − H)`. reka writes the
      thumb's place as an inline offset; the rules below hold that offset at the start, and
      reka's own centring transform is `none` through its variable.
@@ -432,16 +397,16 @@
 
 /* THE KNOB. A range draws one at each end, and a single value draws one when its site
    sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
-   on it is the thumb's and reka's grab box never changes. It paints the page's colour,
-   `--background`, over `--glass-shadow-wash`: the fill is the accent, so the page's colour reads
-   on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
+   on it is the thumb's and reka's grab box never changes. It is a warm
+   white in both themes, with one even edge in a dark ink: the page's colour made it a black
+   disc at night. A site recolours it with `--slider-thumb-bg`, as it recolours
    the fill with `--slider-range-bg`. */
 .slider-knob {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--slider-thumb-bg, var(--background));
-    box-shadow: var(--glass-shadow-wash);
+    background: var(--slider-thumb-bg, #fffbf6);
+    box-shadow: inset 0 0 0 1px rgb(45 31 22 / 0.14);
     pointer-events: none;
 }
 
@@ -629,6 +594,224 @@
 .glass-slider[data-orientation="vertical"] .slider-range {
     width: 100%;
     height: auto;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   THE STOPS (`stops`, off by default). A Slider with few values draws each as a dot over
+   the fill, on a thicker band whose length its stops set. All else is the Slider's own.
+   · The band is the size's own plus the grow's step (`--slider-expand-outset`): 20, 28
+     and 36px.
+   · A stop comes every half band and one dot (`--slider-stop-pitch` sets another), so the
+     next dot stands half a dot off the fill's cap. A stop and the cap share a centre at
+     every value, since a mark's place is the thumb's (THE MARKS, above).
+   · In a narrower row the stops close up, and closer than a dot's clearance none is drawn.
+   · A dot is the text's ink ahead of the value and the page's colour at 64% on the fill
+     (`--slider-stop-passed`, for a pale fill), one colour tween both ways.
+   · A dragged value travels to each stop it crosses, as a key step does (Slider.vue).
+   · `#stop` puts a mark in the dot's seat, 12, 16 or 20px, and `#word` a word under it, in
+     a row the root holds. The stops stand 72px apart then, or as far as the words need,
+     and in a narrower row the words that would meet are left out.
+   ════════════════════════════════════════════════════════════════════════ */
+.glass-slider[data-stops] {
+    --slider-dot: var(--value-mark-size, 0.375rem);
+    --slider-seat: 1rem;
+    --slider-track-height: calc(var(--slider-track-height-md) + var(--slider-expand-outset, 0.5rem));
+    --slider-pitch: var(--slider-stop-pitch, calc(var(--slider-half) + var(--slider-dot)));
+    /* 1 where the stops stand clear of the cap, and 0 closer than that. */
+    --slider-dot-room: calc(
+        (var(--slider-travel) - var(--slider-cuts) * (var(--slider-half) + var(--slider-dot) / 2) + 0.5px) * 999
+    );
+    --slider-stops-length: calc(var(--slider-track-height) + var(--slider-cuts) * var(--slider-pitch));
+    inline-size: var(--slider-stops-length);
+    max-inline-size: 100%;
+}
+
+.glass-slider[data-stops][data-size="sm"] {
+    --slider-dot: var(--value-mark-size, 0.25rem);
+    --slider-seat: 0.75rem;
+    --slider-track-height: calc(var(--slider-track-height-sm) + var(--slider-expand-outset, 0.5rem));
+}
+
+.glass-slider[data-stops][data-size="lg"] {
+    --slider-dot: var(--value-mark-size, 0.5rem);
+    --slider-seat: 1.25rem;
+    --slider-track-height: calc(var(--slider-track-height-lg) + var(--slider-expand-outset, 0.5rem));
+}
+
+.glass-slider[data-stops][data-marked] {
+    --slider-pitch: var(--slider-stop-pitch, calc(var(--slider-half) + var(--slider-seat)));
+}
+
+.glass-slider[data-stops][data-worded] {
+    --slider-pitch: var(--slider-stop-pitch, max(4.5rem, var(--slider-word-pitch, 0px)));
+}
+
+.glass-slider[data-stops="fill"] {
+    inline-size: 100%;
+}
+
+.glass-slider[data-stops][data-orientation="vertical"] {
+    inline-size: var(--slider-track-height);
+    max-block-size: 100%;
+}
+
+.glass-slider[data-stops][data-orientation="vertical"]:not([data-stops="fill"]) {
+    block-size: var(--slider-stops-length);
+}
+
+.slider-stop {
+    color: var(--value-mark-color, var(--foreground));
+    transition:
+        color var(--slider-fade) var(--ease-standard),
+        opacity var(--slider-fade) var(--ease-standard);
+}
+
+.slider-stop[data-passed] {
+    color: var(--slider-stop-passed, color-mix(in srgb, var(--background) 64%, transparent));
+}
+
+.slider-stop::before {
+    inline-size: clamp(0px, var(--slider-dot-room), var(--slider-dot));
+    block-size: clamp(0px, var(--slider-dot-room), var(--slider-dot));
+    background: currentColor;
+}
+
+/* A mark in the seat takes the dot's place; a slot that draws nothing leaves the dot. */
+.slider-stop:has(> .slider-seat:not(:empty))::before {
+    content: none;
+}
+
+.slider-seat {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    inline-size: clamp(0px, var(--slider-dot-room), var(--slider-seat));
+    block-size: clamp(0px, var(--slider-dot-room), var(--slider-seat));
+    overflow: clip;
+    translate: -50% -50%;
+}
+
+.glass-slider[data-disabled] :is(.slider-stops, .slider-words) {
+    opacity: var(--opacity-disabled);
+}
+
+/* THE WORDS stand 14px under the band, 6 clear of the grown ground, in the root's own
+   padding: the floating body lies on the content box, so they never move. */
+.glass-slider[data-stops][data-worded] {
+    --slider-word-line: 1.25rem;
+    padding-block-end: calc(0.875rem + var(--slider-word-line));
+    min-block-size: calc(var(--slider-track-height) + 0.875rem + var(--slider-word-line));
+}
+
+.slider-words {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--slider-word-line);
+    font-size: var(--type-caption);
+    line-height: var(--slider-word-line);
+    white-space: nowrap;
+    color: var(--muted-foreground);
+}
+
+/* Each word is centred on a line of no width at its stop; the first and the last stand
+   flush with the band's ends. The value's own is the full ink, a stroke heavier. */
+.slider-word {
+    position: absolute;
+    inset-inline-start: calc(var(--slider-half) + var(--slider-at) * var(--slider-travel));
+    display: flex;
+    justify-content: center;
+    inline-size: 0;
+    -webkit-text-stroke: 0.35px transparent;
+    transition:
+        color var(--slider-fade) var(--ease-standard),
+        -webkit-text-stroke-color var(--slider-fade) var(--ease-standard);
+}
+
+.slider-word[data-edge="start"] {
+    inset-inline-start: 0;
+    justify-content: flex-start;
+}
+
+.slider-word[data-edge="end"] {
+    inset-inline-start: 100%;
+    justify-content: flex-end;
+}
+
+/* No word is drawn before the row is read, nor one that would meet another (Slider.vue). One
+   comes in on the fade and leaves at once, since the word beside it is by then too near. */
+.slider-word > span {
+    transition: opacity var(--slider-fade) var(--ease-standard);
+}
+
+.slider-words:not([data-fitted]) .slider-word > span,
+.slider-word[data-unfit] > span {
+    opacity: 0;
+    transition: none;
+}
+
+.slider-word[data-current] {
+    color: var(--foreground);
+    -webkit-text-stroke-color: var(--foreground);
+}
+
+/* A CHANGED COUNT. The box takes its new length in one frame, and holds the old one as a
+   margin while it shrinks, so its neighbours never lie under the paint. The band's end
+   rides from the old length (`--slider-recut-from`, Slider.vue) to the new. */
+.glass-slider[data-recut] {
+    margin-inline-end: max(0px, var(--slider-recut-from) - var(--slider-stops-length));
+}
+
+.glass-slider[data-recut] .slider-body:not(:popover-open) > .slider-track {
+    overflow: visible;
+    background: none;
+}
+
+.glass-slider[data-recut] .slider-body:not(:popover-open) > .slider-track::before {
+    --slider-ridden: max(var(--slider-recut-from), 100cqi);
+    --slider-ride-from: calc(var(--slider-ridden) - var(--slider-recut-from));
+    --slider-ride-to: calc(var(--slider-ridden) - 100cqi);
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--slider-ridden);
+    background: var(--slider-ground);
+    animation: slider-recut var(--duration-fast) var(--ease-out) both;
+}
+
+.glass-slider[data-recut]:dir(rtl) .slider-body:not(:popover-open) > .slider-track::before {
+    animation-name: slider-recut-rtl;
+}
+
+@keyframes slider-recut {
+    from {
+        clip-path: inset(0 var(--slider-ride-from) 0 0 round var(--slider-radius));
+    }
+    to {
+        clip-path: inset(0 var(--slider-ride-to) 0 0 round var(--slider-radius));
+    }
+}
+
+@keyframes slider-recut-rtl {
+    from {
+        clip-path: inset(0 0 0 var(--slider-ride-from) round var(--slider-radius));
+    }
+    to {
+        clip-path: inset(0 0 0 var(--slider-ride-to) round var(--slider-radius));
+    }
+}
+
+.slider-stop[data-gone] {
+    opacity: 0;
+}
+
+@starting-style {
+    .glass-slider[data-recut] .slider-stop:not([data-gone]) {
+        opacity: 0;
+    }
 }
 
 /* ════════════════════════════════════════════════════════════════════════
@@ -1066,6 +1249,13 @@
     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
+    }
+    .slider-stop {
+        forced-color-adjust: none;
+        color: CanvasText;
+    }
+    .slider-stop[data-passed] {
+        color: HighlightText;
     }
     .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
         background: Canvas;

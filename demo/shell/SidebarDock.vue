@@ -124,7 +124,7 @@ function openConfigurator(): void {
 .demo-sidebar-face {
     display: grid;
     place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: var(--dock-control-size);
+    block-size: var(--dock-control-size);
 }
 </style>

@@ -335,6 +335,13 @@
         text-align: end;
     }
 
+    /* A row runs the width of the box that scrolls it, so its ring is inside the row: outside,
+       the box cut both its sides. */
+    tr.data-table-row-interactive,
+    tr.data-table-row-interactive:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
     .data-table-row-interactive {
         cursor: pointer;
         transition:

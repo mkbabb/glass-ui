@@ -46,6 +46,10 @@
            glyph/label ink over an unknown field. */
         --dock-fg-on-aurora: var(--foreground);
         --muted-foreground: var(--foreground);
+        /* A word that is not chosen stands at the icons' weight. The chosen one takes the
+           full ink, on a fill that brings its ground nearer to that ink, so at one weight
+           it would be the faintest word in its row (tab-button.css). */
+        --_dock-word-rest: calc(var(--opacity-icon-muted) * 100%);
     }
 
     /* NO `@container style(--glass-backdrop: light)` bucket for the dock's own ink. It

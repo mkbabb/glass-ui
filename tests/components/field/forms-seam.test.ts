@@ -97,11 +97,9 @@ describe("W-FIELD — the forms-seam lane battery", () => {
         expect(register).not.toMatch(/border-width:\s*1\.5px/);
         expect(register).not.toMatch(/border-width:\s*2px/);
 
-        // The well is an INSET leg riding named ink rungs, deepening by exactly
-        // one rung on hover — never a hand-set alpha.
-        expect(register).toMatch(/--field-control-well:\s*var\(--ink-seam\)/);
-        expect(register).toMatch(/--field-control-well:\s*var\(--ink-edge\)/);
-        expect(register).toMatch(/--control-edge-inner:\s*inset/);
+        // No shade inside the field: a pointer deepens its edge.
+        expect(register).not.toMatch(/--control-edge-inner:\s*inset/);
+        expect(register).toMatch(/:hover[\s\S]*?--field-control-ink:\s*color-mix\(in oklab, var\(--foreground\) 68%/);
 
         // The fill still resolves the shared handle, un-forked: this lane does not
         // re-derive a transmissive fill locally while the token it would shadow is
@@ -170,14 +168,16 @@ describe("W-FIELD — the forms-seam lane battery", () => {
         // delete it — and `outline: none` is gone from the one element in a form a
         // keyboard user must be able to find.
         expect(register).toMatch(/:focus-visible\s*\{[^}]*outline:\s*var\(--focus-ring-width\)\s+solid/);
-        expect(register).toMatch(/outline-offset:\s*2px/);
+        expect(register).toMatch(/outline-offset:\s*var\(--field-ring-offset\)/);
         expect(register).not.toMatch(/outline:\s*none/);
 
-        // The steppers carry a resting material rather than the chromeless arm
-        // that painted nothing at rest on a 44×44 target.
+        // The steppers are signs in the field, in the full ink, each 4 px inside its line: a
+        // filled circle over the field broke the line that tells it.
         const step = read("src/components/number-field/NumberFieldStep.vue");
-        expect(step).toContain('emphasis="secondary"');
-        expect(step).not.toContain('emphasis="quiet"');
+        expect(step).toContain('emphasis="quiet"');
+        const sheet = strip(read(NF_SHEET)).replace(/\s+/g, " ");
+        expect(sheet).toContain("--button-quiet-ink: var(--foreground);");
+        expect(sheet).toContain("margin: 4px; inline-size: calc(var(--button-size) - 8px); block-size: calc(var(--button-size) - 8px);");
 
         const wrapper = mount({
             components: { NumberField, NumberFieldInput, NumberFieldStep },

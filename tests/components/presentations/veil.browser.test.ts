@@ -121,7 +121,8 @@ async function underPlate(page: Page, z: number) {
     const strips = {
         leftEdge: strip(p.x + 8, p.y + p.height / 2 - 12),
         head: strip(p.x + p.width / 2 - 12, p.y + 8),
-        topLeft: strip(p.x + 8, p.y + 8),
+        // Inside the 28 px corner: nearer than this the strip holds the edge's own curve.
+        topLeft: strip(p.x + 14, p.y + 14),
         centre: strip(p.x + p.width / 2 - 12, p.y + p.height / 2 - 12),
     };
     const read = async () =>

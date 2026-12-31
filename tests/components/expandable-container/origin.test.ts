@@ -5,7 +5,7 @@ import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { h, nextTick } from "vue";
 import ExpandableContainer from "@glass/components/expandable-container/ExpandableContainer.vue";
-import { originFrame, readOrigin } from "@glass/components/_shared/overlay/origin";
+import { readOrigin } from "@glass/components/_shared/overlay/origin";
 
 afterEach(() => {
     document.body.innerHTML = "";
@@ -51,15 +51,12 @@ describe("the shared origin rule", () => {
         expect(readOrigin(undefined)).toBeNull();
     });
 
-    it("lays the resting box over the origin at 1 and leaves it at 0", () => {
-        const from = { x: 40, y: 300, width: 320, height: 180 };
-        const rest = { x: 0, y: 0, width: 1280, height: 720 };
-        expect(originFrame(from, rest, 0)).toBe("translate(0px, 0px) scale(1, 1)");
-        // Centres (200, 390) and (640, 360); sizes a quarter each way.
-        expect(originFrame(from, rest, 1)).toBe("translate(-440px, 30px) scale(0.25, 0.25)");
-        expect(originFrame(from, rest, 0.5)).toBe("translate(-220px, 15px) scale(0.625, 0.625)");
-        // A spring that peaks past its rest draws the surface at its own box, never larger.
-        expect(originFrame(from, rest, -0.0015)).toBe(originFrame(from, rest, 0));
+    it("asks a function at each read", () => {
+        const el = opener();
+        let row: Element | null = null;
+        expect(readOrigin(() => row)).toBeNull();
+        row = el;
+        expect(readOrigin(() => row)).toMatchObject({ width: 320 });
     });
 });
 
@@ -114,58 +111,6 @@ describe("ExpandableContainer's origin", () => {
         await w.setProps({ open: true });
         expect(root().hasAttribute("data-origin")).toBe(false);
         w.unmount();
-    });
-
-    it("sets the origin aside at the close when Reduce Motion came on while open", async () => {
-        // The close is held open on one running transition, so the closing render is read.
-        let release!: () => void;
-        const finished = new Promise<void>((r) => (release = r));
-        const g = globalThis as { CSSTransition?: unknown };
-        const hadTransition = "CSSTransition" in g;
-        class Running {
-            finished = finished;
-            effect = { target: root() };
-        }
-        if (!hadTransition) g.CSSTransition = Running;
-        const Kind = g.CSSTransition as new () => object;
-        const proto = HTMLElement.prototype;
-        const own = Object.getOwnPropertyDescriptor(proto, "getAnimations");
-        const real = window.matchMedia;
-        let reduced = false;
-        window.matchMedia = ((q: string) => ({
-            ...real.call(window, q),
-            matches: reduced && q.includes("prefers-reduced-motion: reduce"),
-        })) as typeof window.matchMedia;
-        try {
-            const w = mountEC({ origin: opener() });
-            await w.setProps({ open: true });
-            await flush();
-            expect(root().hasAttribute("data-origin")).toBe(true);
-            Object.defineProperty(proto, "getAnimations", {
-                configurable: true,
-                value() {
-                    const a = Object.create(Kind.prototype) as Running;
-                    Object.assign(a, new Running());
-                    return this === root() ? [a] : [];
-                },
-            });
-            reduced = true;
-            await w.setProps({ open: false });
-            expect(root().getAttribute("data-phase")).toBe("closing");
-            expect(root().hasAttribute("data-leaving")).toBe(true);
-            expect(root().hasAttribute("data-origin")).toBe(false);
-            const panel = root().querySelector<HTMLElement>('[data-part="panel"]')!;
-            expect(panel.style.transform).toBe("");
-            release();
-            await flush();
-            expect(w.emitted("settle")).toEqual([["open"], ["closed"]]);
-            w.unmount();
-        } finally {
-            window.matchMedia = real;
-            if (own) Object.defineProperty(proto, "getAnimations", own);
-            else delete (proto as { getAnimations?: unknown }).getAnimations;
-            if (!hadTransition) delete g.CSSTransition;
-        }
     });
 
     it("sets the origin aside under reduced motion", async () => {

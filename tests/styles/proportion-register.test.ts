@@ -239,8 +239,10 @@ describe("PROPORTION §1.1 — the library space series", () => {
                 .map(([, prelude]) => `${relative(".", file)}: @media ${prelude.trim()}`);
         });
 
-        // The caption floor's arm is type, not spacing: the one other width query here.
+        // The caption floor's arm is type, and the plate's is the width a phone's Select list
+        // has before it is measured: neither is spacing, and no other width query is here.
         expect(widthConditional).toEqual([
+            "src/styles/glass/overlay-plate.css: @media (width < 30rem)",
             "src/styles/tokens/light-dark.css: @media (width < 768px)",
             "src/styles/tokens/sizing.css: @media (max-width: 768px)",
         ]);
@@ -380,16 +382,16 @@ describe("the CWT-2:1533 tranche-wide register — per-component rows", () => {
         expect(rem * 16).toBe(px);
     });
 
-    it("sortable · a corner inside the plate reads the relay's floor — card 10, pad 12", () => {
-        // The card is the surface role (11.4.0) and the row pad `--space-body`, so the
-        // relay's `max(floor, card − pad)` lands on the floor, the residue rung. Computed
+    it("sortable · a corner inside the plate is the card less its pad, the mark — card 20, pad 12", () => {
+        // The card is the surface role and the row pad `--space-body`, so the relay's
+        // `max(floor, card − pad)` lands on the mark. Computed
         // from the declarations, so it reds if either moves without the other.
         const radiusCss = read("src/styles/theme/radius.css");
         const pad = num(decl(desktopArm, "--space-body")) * 16;
         expect(decl(radiusCss, "--radius-card")).toBe("var(--radius-surface)");
         const card = num(decl(radiusCss, "--radius-surface")) * 16;
-        const floor = num(decl(desktopArm, "--space-residue")) * 16;
-        expect(Math.max(floor, card - pad)).toBe(floor);
+        const mark = num(decl(radiusCss, "--radius-mark")) * 16;
+        expect(card - pad).toBe(mark);
     });
 
     it("sortable · the state fills are the FILL pair, and hover ≠ selected", () => {

@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "vue";
 import type { Surface } from "../_shared/axes";
+import type { CheckedState } from "../_shared/selection";
 import type { ChipVariants } from "./chipVariants";
 
 interface ChipVisualProps {
@@ -21,6 +22,7 @@ export interface StaticChipProps extends ChipVisualProps {
     modelValue?: never;
     defaultValue?: never;
     disabled?: never;
+    sign?: never;
     removeLabel?: never;
 }
 
@@ -30,6 +32,24 @@ export interface SelectableChipProps extends ChipVisualProps {
     removable?: false;
     action?: false;
     modelValue?: boolean | null;
+    defaultValue?: boolean;
+    disabled?: boolean;
+    sign?: false;
+    removeLabel?: never;
+}
+
+/** A Chip that stands for a group: none, some or all of it. */
+export interface SignedChipProps extends ChipVisualProps {
+    selectable: true;
+    removable?: false;
+    action?: false;
+    /**
+     * A leading seat that is never empty: a plus for none, a minus for some, a tick for
+     * all, so neither the word nor the Chip's width moves.
+     */
+    sign: true;
+    /** `"indeterminate"` is some, said as pressed "mixed". Only the site sets it; a press on it emits `true`. */
+    modelValue?: CheckedState | null;
     defaultValue?: boolean;
     disabled?: boolean;
     removeLabel?: never;
@@ -43,6 +63,7 @@ export interface SelectableRemovableChipProps extends ChipVisualProps {
     modelValue?: boolean | null;
     defaultValue?: boolean;
     disabled?: boolean;
+    sign?: never;
     /** Accessible name for the remove button. */
     removeLabel: string;
 }
@@ -53,6 +74,7 @@ export interface ActionChipProps extends ChipVisualProps {
     selectable?: false;
     removable?: false;
     disabled?: boolean;
+    sign?: never;
     modelValue?: never;
     defaultValue?: never;
     removeLabel?: never;
@@ -66,6 +88,7 @@ export interface RemovableChipProps extends ChipVisualProps {
     disabled?: boolean;
     /** Accessible name for the remove button. */
     removeLabel: string;
+    sign?: never;
     modelValue?: never;
     defaultValue?: never;
 }
@@ -74,6 +97,7 @@ export interface RemovableChipProps extends ChipVisualProps {
 export type ChipProps =
     | StaticChipProps
     | SelectableChipProps
+    | SignedChipProps
     | SelectableRemovableChipProps
     | ActionChipProps
     | RemovableChipProps;

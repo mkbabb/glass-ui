@@ -73,10 +73,13 @@ export function readReducedClock(host?: Element | null): ExitClock | null {
 
 /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
  *  stylesheet. Under reduced motion the clock is held to at most 150 ms. Null
- *  where no stylesheet resolves them. With `within`, the probe is read in that node's
- *  tree: in the shadow root that holds it, where a host that adopts glass's sheet in its
- *  shadow roots (its `:root` rules also naming `:host`) resolves the tokens and its
- *  document does not; otherwise in the document's body. */
+ *  where no stylesheet resolves them. With `within`, the probe is read inside that element,
+ *  so only its own subtree takes the probe's style: WebKit restyles everything beside a node
+ *  put in a shadow root or a body, one long frame at each close on a page of thousands of
+ *  elements. Where nothing is read there (an element that shows no children of its own, or
+ *  none at all), it is read in the shadow root that holds `within`, where a host that adopts
+ *  glass's sheet in its shadow roots (its `:root` rules also naming `:host`) resolves the
+ *  tokens and its document does not; otherwise in the document's body. */
 export function readExitClock(
     row: SpringPresetName,
     reduced: boolean,
@@ -85,17 +88,20 @@ export function readExitClock(
 ): ExitClock | null {
     if (typeof document === "undefined") return null;
     const root = within?.getRootNode();
-    const parent = typeof ShadowRoot !== "undefined" && root instanceof ShadowRoot ? root : document.body;
-    if (!parent) return null;
+    const tree = typeof ShadowRoot !== "undefined" && root instanceof ShadowRoot ? root : document.body;
     const probe = document.createElement("div");
     probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve)`;
-    parent.appendChild(probe);
-    const cs = getComputedStyle(probe);
-    const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
-    const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
-    const ease = bezierOf(cs.transitionTimingFunction);
-    probe.remove();
-    return ms > 0 && ease ? { ms, ease } : null;
+    for (const parent of [within instanceof Element ? within : null, tree]) {
+        if (!parent) continue;
+        parent.appendChild(probe);
+        const cs = getComputedStyle(probe);
+        const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
+        const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
+        const ease = bezierOf(cs.transitionTimingFunction);
+        probe.remove();
+        if (ms > 0 && ease) return { ms, ease };
+    }
+    return null;
 }
 
 /** Runs the clock, calling `frame` with its eased progress on every animation frame and

@@ -6,6 +6,7 @@ independent from geometry:
 ```vue
 <Chip>Static label</Chip>
 <Chip v-model="selected" selectable>Filter</Chip>
+<Chip :model-value="schools" selectable sign @update:model-value="setAll">Schools</Chip>
 <Chip action @click="run">Run</Chip>
 <Chip removable remove-label="Remove Fourier" @remove="remove">Fourier</Chip>
 <Chip v-model="on" selectable removable remove-label="Remove 2024" @remove="remove">2024</Chip>
@@ -26,10 +27,13 @@ independent from geometry:
   leaving Chip to the next item, which then stands unseen until it comes back.
 - `shape: rounded | cell | icon` — geometry only. It never changes role, focus,
   state, or events. `rounded`, the default, takes the control corner
-  (`--radius-control`); `icon` is a square box sized to its glyph, on the control corner,
-  and widens for its remove button where it has one;
-  `cell` is a column chip on the card corner (`--radius-card`). For round ends, set
-  `--radius-control: var(--radius-stadium)` on the Chip or on the row that holds it.
+  (`--radius-control`), never past half of its one row, so one row is a capsule; `icon` is a
+  square box sized to its glyph, on the control corner, and widens for its remove button where
+  it has one; `cell` is a column chip, 16 px (`--radius-card`, bounded at `--radius-pill`).
+- `sign` — a selectable Chip that stands for a group: a plus for none of it, a minus for
+  some, a tick for all, in a leading seat that is never empty. Its `modelValue` takes
+  `"indeterminate"` for some, said as `aria-pressed="mixed"`. Only the owner of the group
+  sets it, and a press on it emits `true`.
 - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
   default. On a coarse pointer an INTERACTIVE chip still takes the 44px touch floor

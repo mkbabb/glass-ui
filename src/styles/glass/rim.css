@@ -43,13 +43,11 @@
        reason: a rim composed on the material group alone left every surface outside
        that group resolving whatever else happened to carry the name.
 
-       The rim is ONE static leg plus the shade. The lit catch rides the key-facing top
-       edge, the warm under-shadow grounds the opposite edges, and which edge is which
-       comes from the `--glass-key-{lit,shade}-{x,y}` sign pair — so the rim and the
-       cartoon cast agree on one light source. Plain per-mode arms via `--glass-rim-top`
-       / `--glass-rim-bottom` (glass-fx.css light, dark-arm.css dark): NEVER a
-       `light-dark()` around an inset fragment, which computes the whole box-shadow to
-       `none` and takes the rim with it. */
+       Both its layers are clear (tokens/glass-fx.css): the plates that read it draw a
+       border, which is their one edge, and no light is painted along it. A plate with no
+       border draws `--glass-hairline`. A site that sets its own rim sets
+       `--glass-rim-top` / `--glass-rim-bottom` or this name. NEVER a `light-dark()` around
+       an inset fragment, which computes the whole box-shadow to `none`. */
     :root {
         --glass-material-rim: var(--glass-rim-top), var(--glass-rim-bottom);
     }

@@ -241,6 +241,16 @@
         border-radius: var(--dock-cap-rest);
     }
 
+    /* A side dock is as wide folded as it is open: its face is laid across the seats' own
+       column, and is as tall as a seat, so one glyph folds to a circle. The square face was
+       34 px where a seat is 40, so the dock narrowed by 6 px as it folded and every icon
+       stepped 3 px aside. */
+    .glass-dock.vertical .dock-layer--summary {
+        aspect-ratio: auto;
+        min-inline-size: 0;
+        min-block-size: var(--dock-control-size);
+    }
+
     /* The folded face's keyboard ring is the dock seats' ring (index.css), on the
        pill's corner, never the UA's square one. */
     .glass-dock .dock-layer--summary:focus-visible {
@@ -408,10 +418,10 @@
        survives here is the RIM half, which is a different axis: the border quiets to
        the floating ring so the held-cursor cue reads on the edge while the body opens. */
     .glass-dock[data-held] .dock-plate {
-        /* Both ends of the edge are `--glass-border-floating`, so the edge is that
-           token at every t, unmixed (dock.css). */
-        --_dock-edge-expanded-ink: var(--glass-border-floating);
-        --_dock-edge-lerp: var(--glass-border-floating);
+        /* Both ends of the edge are the folded colour, so the edge is that at every t,
+           unmixed (dock.css). */
+        --_dock-edge-expanded-ink: var(--_dock-edge-floating);
+        --_dock-edge-lerp: var(--_dock-edge-floating);
         transition: border-color var(--duration-fast) var(--ease-standard);
     }
 
