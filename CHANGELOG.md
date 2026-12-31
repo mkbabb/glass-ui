@@ -12,6 +12,9 @@ between the two. MIGRATION.md's section for this version moves a site from 11.4.
   its own, the dock folds, the place is taken out), the lens stayed over what came next at full
   strength for up to 0.4 s and then went in one frame. It now fades and moves as the row does. The
   same holds for a dock that is unmounted with the lens in the air.
+- **The chosen mark stays when the lens lands.** As the lens went, the seat under it lost its fill for
+  a frame and took it back over about 0.1 s, at every landing. The seat now has its whole mark in the
+  frame the lens goes.
 - **A side dock's icons stand still.** It folds round the chosen place, where that place is, and opens
   from it; the other icons fade where they stand. Give `#collapsed` the chosen place's own icon and
   that icon never changes. The folded dock keeps its open length in your layout. One with
@@ -28,8 +31,10 @@ between the two. MIGRATION.md's section for this version moves a site from 11.4.
 
 ### SegmentedTabs
 
-- A strip that is unmounted, or loses its value, while the lens is in the air keeps drawing it, and
-  the lens fades out. It went in one frame.
+- In a strip that loses its value while the lens is in the air, the lens fades out. It went in one
+  frame.
+- In a strip that is unmounted then, the lens stays as it is drawn and goes with whatever fades the
+  strip. It went at once, ahead of the strip.
 
 ### Motion
 
@@ -40,6 +45,8 @@ between the two. MIGRATION.md's section for this version moves a site from 11.4.
 
 - A side dock with a `#persistent` or `#persistent-end` folds round that part, so its buttons travel
   with the glass and come back. In a 440 px window, with a divider as well, its last icon is cut.
+- A dock folded by your code as the lens lands, and opened again within about 0.1 s, draws the lens
+  beside its place for some 70 ms.
 - A drag of the lens works out styles in every frame: 3.5 ms a frame on a dock.
 - A side dock in a 440 px box shows one place at a time, so the lens lifts from that place alone.
 - A letter that crosses the lens's rim is cut there.
