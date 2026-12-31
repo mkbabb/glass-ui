@@ -42,7 +42,7 @@ const playing = ref(false);
                 aria-label="Cards, day and night, and the music"
                 :collapsed-label="`Open the dock. On top: ${current.label}`"
             >
-                <DockControl
+                <DockControl :data-fill="c.id === 'food' ? undefined : ''"
                     v-for="c in CARDS"
                     :key="c.id"
                     :aria-label="c.label"

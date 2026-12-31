@@ -8,6 +8,8 @@
 // in it takes focus or a press, whatever component it holds.
 import { computed, useTemplateRef } from "vue";
 import { useElementSize } from "@vueuse/core";
+import DockGround from "./DockGround.vue";
+import { arms } from "./arms";
 
 defineProps<{
     place: "top" | "bottom" | "start" | "top-end" | "bottom-end" | "center";
@@ -20,7 +22,8 @@ const narrow = computed(() => width.value > 0 && width.value < 480);
 
 <template>
     <div ref="el" class="scene" :data-place="place">
-        <div v-if="$slots.context" class="scene-context" aria-hidden="true" inert>
+        <DockGround />
+        <div v-if="$slots.context && arms.behind === 'page'" class="scene-context" aria-hidden="true" inert>
             <slot name="context" :narrow="narrow" />
         </div>
         <div class="scene-dock">
@@ -33,6 +36,8 @@ const narrow = computed(() => width.value > 0 && width.value < 480);
 .scene {
     /* The context's clearance from the dock's edge. */
     --scene-clear: 5rem;
+    position: relative;
+    border-radius: inherit;
     display: grid;
     grid-template: "scene" minmax(0, 1fr) / minmax(0, 1fr);
     box-sizing: border-box;

@@ -102,16 +102,6 @@ const ROWS = ["Flights", "Lodging", "Budget"] as const;
                                         </DropdownMenuItem>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
-                                <DockSeparator />
-                                <Popover @update:open="hold">
-                                    <DockTrigger for="popover" aria-label="About">
-                                        <Info class="h-4 w-4" aria-hidden="true" />
-                                    </DockTrigger>
-                                    <PopoverContent side="bottom" class="w-56 text-small">
-                                        A sketchbook for shapes and colour.
-                                    </PopoverContent>
-                                </Popover>
-                                <DarkModeToggle size="dock" />
                             </div>
                         </DockLayer>
                         <DockLayer id="page" label="Page">
@@ -131,6 +121,18 @@ const ROWS = ["Flights", "Lodging", "Budget"] as const;
                             </div>
                         </DockLayer>
                     </DockCrossfade>
+
+                    <template #capsule>
+                        <Popover @update:open="hold">
+                            <DockTrigger for="popover" aria-label="About">
+                                <Info class="h-4 w-4" aria-hidden="true" />
+                            </DockTrigger>
+                            <PopoverContent side="bottom" class="w-56 text-small">
+                                A sketchbook for shapes and colour.
+                            </PopoverContent>
+                        </Popover>
+                        <DarkModeToggle size="dock" />
+                    </template>
                 </GlassDock>
             </div>
         </Transition>

@@ -238,7 +238,8 @@ onMounted(() => {
         <!-- PERSISTENT CHROME IS NOT THE WORLD. The route grammar's `zoom`/`collapse`
              classes recede the root snapshot — blur, dim and travel — and the rail and
              the footer dock sit inside it, so without a name of their own they ghost
-             against their own unmoved copies for the length of the flight. Naming them
+             against their own unmoved copies for the length of the flight. Naming them for the
+             flight (`data-route-chrome`, routeTransition; a name held at rest stops their blur)
              lifts both out of BOTH root snapshots: they are the continuity object
              GREENFIELD-TERMINAL R-D says the dock already is, and they simply stay put.
              This is the consumer naming its own chrome; the LIBRARY still names no dock,
@@ -246,7 +247,8 @@ onMounted(() => {
              is untouched — nothing here animates a dock. -->
         <nav
             class="demo-sidebar-rail"
-            style="view-transition-name: gl-shell-rail; view-transition-class: gl-route-chrome"
+            data-route-chrome="gl-shell-rail"
+            style="view-transition-class: gl-route-chrome"
             aria-label="Category navigation"
             data-shell-region="category-navigation"
         >
@@ -279,7 +281,8 @@ onMounted(() => {
 
         <!-- The pager dock, laid over the end of `main`. -->
         <BottomDock
-            style="view-transition-name: gl-shell-footer; view-transition-class: gl-route-chrome"
+            data-route-chrome="gl-shell-footer"
+            style="view-transition-class: gl-route-chrome"
         />
     </div>
 

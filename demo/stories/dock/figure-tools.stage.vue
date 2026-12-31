@@ -5,6 +5,8 @@
 import { reactive } from "vue";
 import { ChevronDown, Download, Maximize2, MoreHorizontal, SlidersHorizontal, Table2 } from "@lucide/vue";
 import { DockControl, GlassDock } from "@glass/components/dock";
+import DockGround from "./_parts/DockGround.vue";
+import { arms } from "./_parts/arms";
 import { Card, CardContent, CardTitle } from "@glass/components/card";
 
 withDefaults(defineProps<{ face?: "handle" | "words" }>(), { face: "handle" });
@@ -29,7 +31,9 @@ const points = (values: readonly number[]): string => {
 
 <template>
     <div class="figures">
-        <Card v-for="f in FIGURES" :key="f" size="sm" class="figure">
+        <Card v-for="f in FIGURES" :key="f" size="sm" class="figure" :data-behind="arms.behind">
+            <!-- These docks stand on a card, so what can stand behind one stands in each card. -->
+            <DockGround />
             <div class="figure-head">
                 <CardTitle as="h3" class="figure-title text-body">{{ f }}</CardTitle>
                 <div class="figure-dock">
@@ -54,7 +58,7 @@ const points = (values: readonly number[]): string => {
                         <DockControl aria-label="Enlarge"><Maximize2 aria-hidden="true" /></DockControl>
 
                         <template #persistent-end>
-                            <DockControl
+                            <DockControl data-fill
                                 aria-label="Table view"
                                 :active="table[f] ? true : undefined"
                                 :aria-pressed="!!table[f]"
@@ -111,7 +115,15 @@ const points = (values: readonly number[]): string => {
     }
 }
 
+.figure {
+    position: relative;
+}
+.figure:not([data-behind="page"]) :is(.figure-title, .figure-body) {
+    visibility: hidden;
+}
+
 .figure-head {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;

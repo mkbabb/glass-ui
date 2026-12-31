@@ -10,7 +10,7 @@ import NavStage from "./nav.stage.vue";
 const tabs = ref<"words" | "icons">("words");
 const icons = computed(() => tabs.value === "icons");
 
-const snippet = `<GlassDock :collapse="false" fit-content aria-label="Site">
+const snippet = `<GlassDock collapse="open" fit-content aria-label="Site">
     <DockControl
         v-for="p in pages"
         :key="p.id"
@@ -20,9 +20,10 @@ const snippet = `<GlassDock :collapse="false" fit-content aria-label="Site">
     >
         {{ p.label }}
     </DockControl>
-    <template #persistent-end>
-        <DockSeparator />
-        <DarkModeToggle size="dock" />
+    <template #collapsed>{{ current.label }}</template>
+    <template #capsule>
+        <DarkModeToggle data-glass-dock-seat size="dock" />
+        <DockControl aria-label="Find"><Search /></DockControl>
     </template>
 </GlassDock>`;
 </script>

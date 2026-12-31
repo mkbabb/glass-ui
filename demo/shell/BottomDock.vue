@@ -1,13 +1,17 @@
 <script setup lang="ts">
-// BottomDock: the pager dock. Folded, it names the current page and keeps Previous and
-// Next live; open, it lists the section's pages and steps between sections. It opens
+// BottomDock: the pager dock, in two pieces of glass. One names the place: the page's title,
+// and a chevron that says it opens; open, it lists the section's pages and steps between
+// sections. The other moves: Previous and Next, live folded and open. A step slides the title
+// the way the list moved. It opens
 // on hover where the pointer is fine and on a press where it is coarse. Where there is
 // no rail, its leading seat opens the categories in a Sheet.
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
+import { useMediaQuery } from "@vueuse/core";
 import {
     ChevronLeft,
     ChevronRight,
+    ChevronUp,
     ChevronsLeft,
     ChevronsRight,
     PanelLeft,
@@ -36,6 +40,26 @@ const route = useRoute();
 
 const pageTitle = computed(() => String(route.meta.title ?? "Glass UI"));
 
+/* The way the list moved: by the arrow pressed, else by where the two pages stand in it. */
+const way = ref<"next" | "prev">("next");
+let pressed = false;
+function step(to: "next" | "prev"): void {
+    pressed = true;
+    way.value = to;
+    (to === "next" ? next : prev)();
+}
+watch(
+    current,
+    (now, was) => {
+        if (!pressed && now && was) {
+            const by = now.categoryIndex - was.categoryIndex || now.storyIndex - was.storyIndex;
+            way.value = by < 0 ? "prev" : "next";
+        }
+        pressed = false;
+    },
+    { flush: "sync" },
+);
+
 const categoryStories = computed(() => {
     const loc = current.value;
     if (!loc) return [];
@@ -51,6 +75,8 @@ function goToStory(storyId: string): void {
 }
 
 const sheetOpen = ref(false);
+// The rail's own condition (dock-nav.css).
+const hasRail = useMediaQuery("(width > 48rem) and (orientation: landscape)");
 
 // Hover opens the dock under a fine pointer; a coarse pointer opens it by a press.
 const coarse = ref(false);
@@ -78,9 +104,9 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
             data-testid="bottom-dock-collapsible"
         >
             <!-- The categories seat, only where there is no rail. -->
-            <template #persistent>
+            <template v-if="!hasRail" #persistent>
                 <div
-                    class="demo-shell-category-menu contents"
+                    class="contents"
                     data-shell-region="category-navigation"
                 >
                     <Dialog v-model:open="sheetOpen">
@@ -122,7 +148,14 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
             </template>
 
             <template #collapsed>
-                <span class="demo-pager-title text-small text-foreground" data-pager-title>{{ pageTitle }}</span>
+                <span class="demo-pager">
+                    <span class="demo-pager-name" :data-way="way">
+                        <Transition name="pager">
+                            <span :key="pageTitle" class="demo-pager-title" data-pager-title>{{ pageTitle }}</span>
+                        </Transition>
+                    </span>
+                    <ChevronUp class="demo-pager-more" aria-hidden="true" />
+                </span>
             </template>
 
             <TooltipProvider :delay-duration="250">
@@ -175,14 +208,15 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
 
             <!-- Previous and Next stay live while the dock is folded. -->
             <template #persistent-end>
+                <DockSeparator />
                 <TooltipProvider :delay-duration="250">
-                    <div class="contents" role="group" aria-label="Pages">
+                    <div class="demo-pager-pair" role="group" aria-label="Pages">
                         <Tooltip>
                             <TooltipTrigger as-child>
                                 <DockControl
                                     type="button"
                                     aria-label="Previous page"
-                                    @click="prev()"
+                                    @click="step('prev')"
                                 >
                                     <ChevronLeft class="h-4 w-4" aria-hidden="true" />
                                 </DockControl>
@@ -196,7 +230,7 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
                                 <DockControl
                                     type="button"
                                     aria-label="Next page"
-                                    @click="next()"
+                                    @click="step('next')"
                                 >
                                     <ChevronRight class="h-4 w-4" aria-hidden="true" />
                                 </DockControl>
@@ -227,16 +261,75 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
     flex: 0 0 auto;
 }
 
-/* The folded face: the page's title, one line. The library holds the folded face to
-   a fixed square today, so the title is clipped to it (LIBRARY-FAULTS, recorded in
-   the P0 record); it sizes to its words when the face sizes to its content. */
-/* The folded face sizes to its content (the library's summary pane takes its
-   min-content width), so a title shows whole; one past 24 characters stops there. */
+/* The folded face: the page's title, the strongest word in the dock, and a small chevron. It
+   sizes to its words; a title past 24 characters stops there. */
+.demo-pager {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem 0.625rem;
+}
+.demo-pager-name {
+    position: relative;
+    display: block;
+}
 .demo-pager-title {
     display: block;
     max-inline-size: 24ch;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--dock-ink);
+}
+.demo-pager .demo-pager-more {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    stroke-width: 2.5;
+    color: color-mix(in srgb, var(--dock-ink) 70%, transparent);
+}
+.demo-pager-pair {
+    display: flex;
+}
+
+/* The titles trade: one goes the way the list moved, the other comes in from the far side. */
+.demo-pager-name {
+    --_to: -0.5rem;
+}
+.demo-pager-name[data-way="prev"] {
+    --_to: 0.5rem;
+}
+.pager-leave-active {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transition:
+        opacity 90ms var(--ease-standard),
+        translate 90ms var(--ease-standard);
+}
+.pager-enter-active {
+    transition:
+        opacity 120ms var(--ease-standard) 60ms,
+        translate 230ms var(--ease-out) 60ms;
+}
+.pager-leave-to {
+    opacity: 0;
+    translate: var(--_to) 0;
+}
+.pager-enter-from {
+    opacity: 0;
+    translate: calc(-1 * var(--_to)) 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.pager-leave-active, .pager-enter-active) {
+        transition: opacity 150ms var(--exit-curve);
+    }
+    :is(.pager-leave-to, .pager-enter-from) {
+        translate: 0 0;
+    }
 }
 </style>

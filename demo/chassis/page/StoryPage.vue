@@ -7,6 +7,7 @@ import { useRoute } from "vue-router";
 import { TooltipProvider } from "@glass/components/tooltip";
 import TransitionRouteLink from "../TransitionRouteLink.vue";
 import { useStoryNavigation } from "../useStoryNavigation";
+import DockArms from "../../stories/dock/_parts/DockArms.vue";
 
 interface StoryPageProps {
     /** `editor`: the studio is the page, under a shorter header. */
@@ -46,6 +47,7 @@ const lede = computed(() => current.value?.story.lede ?? "");
                 <p v-if="lede" class="story-header-lede">{{ lede }}</p>
             </header>
 
+            <DockArms v-if="current?.category.id === 'dock'" />
             <slot name="stage" />
             <slot name="variants" />
             <slot name="code" />

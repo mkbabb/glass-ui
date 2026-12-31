@@ -59,11 +59,6 @@
 .demo-bottom-dock__shell {
     pointer-events: auto;
     max-width: min(100%, 64rem);
-    /* The one place the demo sets a dock variable: the pager dock's plate is raised
-       to the floating tier so its ink reads over the content passing under it.
-       LIBRARY-FAULTS.md F6; this rule is deleted when the library's plate is firm. */
-    --dock-plate-collapsed-tier: var(--glass-veil-floating);
-    --dock-plate-expanded-tier: var(--glass-veil-floating);
 }
 
 /* The rail seats along the abundant axis: landscape wider than 48rem has a rail;
@@ -71,10 +66,6 @@
 @media (width > 48rem) and (orientation: landscape) {
     .demo-sidebar-rail {
         display: flex;
-    }
-
-    .demo-shell-category-menu {
-        display: none;
     }
 
     .demo-main-scroller {
