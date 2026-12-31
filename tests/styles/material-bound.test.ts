@@ -69,6 +69,26 @@ describe("the glass bound holds the muted ink over any ground", () => {
     });
 });
 
+describe("a dark dock's words hold over white, and the chosen one is the strongest", () => {
+    const shell = readFileSync("src/components/dock/styles/shell.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const ink = rgb(read(dark, "--foreground"));
+    const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
+    const seat = Number(/--dock-control-active-bg: [^;]*?(\d+)%/.exec(dark)![1]) / 100;
+    const rest = Number(/--_dock-word-rest: min\((\d+)%/.exec(shell)![1]) / 100;
+    it("stands at the bound, open and folded", () => {
+        expect(shell).toMatch(/--dock-plate-collapsed-tier: var\(--glass-bound\);\s*--dock-plate-expanded-tier: var\(--glass-bound\);/);
+    });
+    it("reads", () => {
+        const word = contrast(over(ink, rest, plate), plate);
+        expect(word).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(ink, over(ink, seat, plate))).toBeGreaterThanOrEqual(word);
+    });
+    it("keeps the plate's own lens while held, with none over its ink", () => {
+        expect(shell).toMatch(/\.dock-plate:has\(> \.glass-grasp-carrier\[data-grasp="grasp"\]\) \{\s*backdrop-filter: var\(--dock-surface-blur\);/);
+        expect(shell).toMatch(/\.dock-plate\s*> \.glass-grasp-carrier\[data-grasp\] \{\s*backdrop-filter: none;/);
+    });
+});
+
 describe("the error red holds on a dark plate at the bound, over white", () => {
     const strip = (f: string): string => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     const lift = (source: string, name: string): Rgb => {
