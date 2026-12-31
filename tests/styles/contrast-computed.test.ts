@@ -1255,18 +1255,16 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         // since the plates under them sample a backdrop this arithmetic cannot see. These
         // rows hold each form, and the one figure the token table moves.
 
-        // The selected pill's 1 px rim is an edge of `--foreground`, one mix deep, at the
-        // perimeter rung in dark and at its own share in light.
-        it("the selected pill's rim is an edge of --foreground, with a light share of its own", () => {
+        // The selected pill is a fill of the ink and draws no edge: its word takes the full ink
+        // where the others stand at 70 %, so the choice is not carried by the fill alone.
+        it("the selected pill is a fill of the ink, and its word the ink itself", () => {
+            const mark = stripComments(read("src/components/dock/styles/controls/mark.css")).replace(/\s+/g, " ");
+            expect(mark).toContain("--_mark-fill: color-mix(in oklab, var(--_mark) 17%, transparent);");
+            expect(mark).toContain("--_mark-fill: color-mix(in oklab, var(--_mark) 13%, transparent);");
+            expect(mark).toContain("--_quiet: color-mix(in srgb, var(--dock-ink, var(--foreground)) 70%, transparent);");
             const css = stripComments(read(SEGMENTED)).replace(/\s+/g, " ");
-            expect(css).toContain(
-                ".segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator { box-shadow: inset 0 0 0 1px color-mix( in oklab, var(--foreground) calc(var(--_segmented-edge, var(--ink-perimeter)) * 100%), transparent ), inset 0 1px 2px var(--tab-track-recess-ink); }",
-            );
-            const light = css.match(
-                /\.segmented-tabs:not\(\.segmented-tabs--underline\):not\(\.dark \*\) \.segmented-indicator \{ --_segmented-edge: ([\d.]+); \}/,
-            );
-            expect(light, "light declares the edge's share").not.toBeNull();
-            expect(Number(light![1])).toBeGreaterThan(Number(lightScope["--ink-perimeter"]));
+            expect(css).toContain(".segmented-tabs[data-lens] .segmented-tab { color: var(--_quiet, var(--muted-foreground));");
+            expect(css).not.toMatch(/box-shadow: inset/);
         });
 
         // A DataTable's header cells and its cards' field labels draw the strong muted rung.

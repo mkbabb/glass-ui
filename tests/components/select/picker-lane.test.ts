@@ -243,7 +243,7 @@ describe("W-PICKER lane battery", () => {
         );
         expect(plate).toContain("--radius-ctx: var(--radius-card);");
         expect(plate).toContain("--radius-inset: var(--overlay-viewport-inset);");
-        expect(plate).toContain("--overlay-viewport-inset: 4px");
+        expect(plate).toContain("--overlay-viewport-inset: var(--overlay-pad);");
     });
 
     /* ── G6 REKA-SURFACE ─────────────────────────────────────────────────────

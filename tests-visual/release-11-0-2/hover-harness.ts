@@ -1,8 +1,8 @@
 // A GlassDock carrying every seat type, for the hover-shift reading:
 // an icon DockControl, a DockControl with a label, a compact one, a tab-shaped one, a
-// DockControl inside a Tooltip, a DockTrigger (dropdown), a DockBackgroundToggle, a
-// slotted <button> and a slotted <a>; one icon DockControl in `#persistent` and one in
-// `#persistent-end`, plus a popover DockTrigger with a text label (the size of fourier's
+// DockControl inside a Tooltip, a DockTrigger (dropdown), a slotted <button> and a
+// slotted <a> (W-I.8: the DockBackgroundToggle seat goes with the component, RULINGS-6's
+// REMOVES); one icon DockControl in `#persistent` and one in `#persistent-end`, plus a popover DockTrigger with a text label (the size of fourier's
 // wordmark trigger, with its `--dock-trigger-min-height: var(--dock-control-size)`) and a
 // DarkModeToggle. Each seat carries `data-seat="<kind>"`.
 //   ?site=daraksha          daraksha's pair instead: two `fit-content` docks side by side
@@ -21,7 +21,6 @@ import { createApp, h } from "vue";
 import GlassDock from "../../src/components/dock/GlassDock.vue";
 import DockControl from "../../src/components/dock/DockControl.vue";
 import DockTrigger from "../../src/components/dock/DockTrigger.vue";
-import DockBackgroundToggle from "../../src/components/dock/DockBackgroundToggle.vue";
 import DropdownMenu from "../../src/components/menu/DropdownMenu.vue";
 import Popover from "../../src/components/popover/Popover.vue";
 import DarkModeToggle from "../../src/components/dark-mode-toggle/DarkModeToggle.vue";
@@ -46,7 +45,6 @@ const seats = () => [
     h(DockControl, { shape: "tab", "aria-label": "Week", ...seat("tab") }, () => "Week"),
     h(Tooltip, { text: "Search" }, () => [h(DockControl, { "aria-label": "Search", ...seat("tooltip") }, () => glyph("⌕"))]),
     h(DropdownMenu, { modal: false }, () => [h(DockTrigger, { for: "dropdown", "aria-label": "Speed", ...seat("trigger") }, () => "1×")]),
-    h(DockBackgroundToggle, seat("background")),
     h("button", { type: "button", "aria-label": "Slotted button", ...seat("button") }, "B"),
     h("a", { href: "#a", "aria-label": "Slotted link", ...seat("link") }, "L"),
     h(Popover, null, () => [

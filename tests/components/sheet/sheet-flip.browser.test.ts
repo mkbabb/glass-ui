@@ -60,7 +60,8 @@ afterAll(async () => {
     await browser?.close();
 });
 
-/** Each frame for `frames` frames after the turn to light: the muted line's contrast over its
+/** Each frame for `frames` frames from the one the turn to light lands in (glass writes the
+ *  scheme inside the turn's view transition, a frame after the write): the muted line's contrast over its
  *  ground (the page, the scrim and the plate's fill at their opacities, composited), and the
  *  contrast its resting ink, the colour it holds in the last frame, has over the same ground. */
 async function turn(shape: Shape, motion: "no-preference" | "reduce", frames: number) {
@@ -125,6 +126,7 @@ async function turn(shape: Shape, motion: "no-preference" | "reduce", frames: nu
                     const reads: ReturnType<typeof read>[] = [];
                     (window as unknown as { fixture: Fixture }).fixture.toLight();
                     const step = () => {
+                        if (document.documentElement.classList.contains("dark")) return void requestAnimationFrame(step);
                         reads.push(read());
                         if (reads.length < n) return void requestAnimationFrame(step);
                         const rest = reads.at(-1)!.ink;

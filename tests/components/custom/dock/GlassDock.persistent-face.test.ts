@@ -18,9 +18,10 @@ import { DOCK_LONG_PRESS_MS, HOVER_INTENT_MS } from "@glass/components/dock/cons
 
 const wrappers: VueWrapper[] = [];
 
-/** A pointer move inside the dock: the hover intent counts from it, not from the enter. */
+/** A pointer move inside the dock: the hover intent counts from it, not from the enter
+ *  (W-I.8 R-2, RU-3: a move is one whose client coordinates differ from the last seen). */
 const moveIn = (el: Element) =>
-    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
+    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
 
 function pointer(type: string, init: { pointerType?: string; x?: number; y?: number } = {}): Event {
     const event = new Event(type, { bubbles: true, cancelable: true, composed: true });
@@ -165,7 +166,8 @@ describe("a press on a persistent seat is the seat's", () => {
     it("a hover-opened dock the pointer leaves after a seat press collapses at once", async () => {
         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
         root.dispatchEvent(new MouseEvent("mouseenter"));
-        moveIn(root);
+        // W-I.8 R-2 (RU-3), restated at the merge (RU-66): the dwell counts from the first real move.
+        root.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
         await wait(HOVER_INTENT_MS + 20);
         await nextTick();
         expect(root.classList.contains("expanded")).toBe(true);
@@ -182,7 +184,8 @@ describe("a press on a persistent seat is the seat's", () => {
     it("a press on the run keeps the linger", async () => {
         const { root } = mountDock({ persistent: () => h("button", { "data-seat": "theme" }) });
         root.dispatchEvent(new MouseEvent("mouseenter"));
-        moveIn(root);
+        // W-I.8 R-2 (RU-3), restated at the merge (RU-66): the dwell counts from the first real move.
+        root.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
         await wait(HOVER_INTENT_MS + 20);
         await nextTick();
         const run = root.querySelector<HTMLElement>('[data-seat="run"]')!;

@@ -73,12 +73,28 @@ async function mountSwitcher(withThirdFace = false) {
     dockVm.expand();
     await nextTick();
     await nextTick();
+    // The dock reads itself in its first frame; let that pass before a face is swapped.
+    if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(1200);
     return { wrapper, active };
 }
 
 describe("dock switcher a11y contract (APG tabs)", () => {
-    beforeEach(() => vi.useFakeTimers());
-    afterEach(() => vi.useRealTimers());
+    // A face's fade is the sheet's, so a test ends it by hand: `fades` holds each one's end.
+    const fades: Array<() => void> = [];
+    let getAnimations: typeof HTMLElement.prototype.getAnimations;
+    beforeEach(() => {
+        vi.useFakeTimers();
+        fades.length = 0;
+        getAnimations = HTMLElement.prototype.getAnimations;
+        HTMLElement.prototype.getAnimations = function (this: HTMLElement) {
+            if (!this.matches(".dock-face")) return [];
+            return [{ finished: new Promise<void>((end) => fades.push(end)) }] as unknown as Animation[];
+        };
+    });
+    afterEach(() => {
+        HTMLElement.prototype.getAnimations = getAnimations;
+        vi.useRealTimers();
+    });
 
     it("1. ROLES — the switcher is role=tablist with role=tab triggers", async () => {
         const { wrapper } = await mountSwitcher();
@@ -226,42 +242,28 @@ describe("dock switcher a11y contract (APG tabs)", () => {
         expect(indicator.attributes("aria-hidden")).toBe("true");
     });
 
-    it("keeps entering and leaving faces co-present until the spring settles", async () => {
+    it("keeps entering and leaving faces co-present until the leaving one has faded", async () => {
         const { wrapper, active } = await mountSwitcher();
 
         active.value = "b";
         await nextTick();
         await nextTick();
 
-        const crossfade = wrapper.get(".dock-crossfade");
-        const entering = wrapper
-            .get(".pane-b-btn")
-            .element.closest<HTMLElement>(".dock-face")!;
-        const leaving = wrapper
-            .get(".pane-a-btn")
-            .element.closest<HTMLElement>(".dock-face")!;
-
-        expect(crossfade.attributes("data-crossfading")).toBe("");
+        const face = (pane: string) => wrapper.get(`.pane-${pane}-btn`).element.closest<HTMLElement>(".dock-face")!;
+        const [entering, leaving] = [face("b"), face("a")];
+        // The sheet fades both (crossfade.css); the leaving face stands, inert, until its own
+        // fade has run, and no opacity is written from script.
         expect(entering.classList).toContain("is-active");
         expect(entering.hasAttribute("inert")).toBe(false);
         expect(leaving.classList).toContain("is-leaving");
         expect(leaving.hasAttribute("inert")).toBe(true);
+        expect(entering.style.opacity + leaving.style.opacity).toBe("");
 
-        await vi.advanceTimersByTimeAsync(24);
-        const progress = Number.parseFloat(
-            entering.style.getPropertyValue("--dock-t"),
-        );
-        expect(progress).toBeGreaterThan(0);
-        expect(progress).toBeLessThan(1);
-        expect(leaving.style.getPropertyValue("--dock-t")).toBe(
-            entering.style.getPropertyValue("--dock-t"),
-        );
-
-        await vi.advanceTimersByTimeAsync(1200);
-        expect(crossfade.attributes("data-crossfading")).toBeUndefined();
+        await vi.advanceTimersByTimeAsync(80);
+        expect(leaving.classList).toContain("is-leaving");
+        fades.splice(0).forEach((end) => end());
+        await vi.advanceTimersByTimeAsync(1);
         expect(wrapper.find(".dock-face.is-leaving").exists()).toBe(false);
-        expect(entering.style.getPropertyValue("--dock-t")).toBe("");
-        expect(leaving.style.getPropertyValue("--dock-t")).toBe("");
         wrapper.unmount();
     });
 
@@ -271,29 +273,19 @@ describe("dock switcher a11y contract (APG tabs)", () => {
         active.value = "b";
         await nextTick();
         await vi.advanceTimersByTimeAsync(24);
-        const paneB = wrapper
-            .get(".pane-b-btn")
-            .element.closest<HTMLElement>(".dock-face")!;
-        const before = Number.parseFloat(paneB.style.getPropertyValue("--dock-t"));
-        expect(before).toBeGreaterThan(0);
-        expect(before).toBeLessThan(1);
-
         active.value = "c";
         await nextTick();
-        const paneC = wrapper
-            .get(".pane-c-btn")
-            .element.closest<HTMLElement>(".dock-face")!;
-        const leavingT = Number.parseFloat(
-            paneB.style.getPropertyValue("--dock-t"),
-        );
-
-        expect(paneB.classList).toContain("is-leaving");
-        expect(paneC.classList).toContain("is-active");
-        expect(1 - leavingT).toBeCloseTo(before, 8);
-        expect(paneC.style.getPropertyValue("--dock-t")).toBe("0");
-
-        await vi.advanceTimersByTimeAsync(1200);
+        await nextTick();
+        const face = (pane: string) => wrapper.get(`.pane-${pane}-btn`).element.closest<HTMLElement>(".dock-face")!;
+        // The partly entered face leaves from where the sheet's transition has it: it keeps its
+        // element, and only its class changes. The first face, already out, is let go.
+        expect(face("a").classList).not.toContain("is-leaving");
+        expect(face("b").classList).toContain("is-leaving");
+        expect(face("c").classList).toContain("is-active");
+        fades.splice(0).forEach((end) => end());
+        await vi.advanceTimersByTimeAsync(1);
         expect(wrapper.find(".dock-face.is-leaving").exists()).toBe(false);
+        expect(face("c").classList).toContain("is-active");
         wrapper.unmount();
     });
 

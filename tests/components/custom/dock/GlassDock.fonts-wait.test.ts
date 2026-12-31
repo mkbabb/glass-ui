@@ -1,7 +1,9 @@
-// A dock on a page with a ResizeObserver never reads `document.fonts.ready`. In Chromium
-// that read lays the page out, and at mount it was the dock's longest forced layout. A
-// web font that lands resizes what the observer already watches. On a page with no
-// observer the dock still waits on the fonts and measures once they land.
+// A dock never reads `document.fonts` (11.2.1 row 07, carried by W-I.8 RU-242). In
+// Chromium reading `ready` lays the page out, and at mount it was the dock's longest
+// forced layout. A web font that lands resizes what the carrier's observer already
+// watches, and a travel reads a stale box once before it starts (RU-194), so the carrier
+// waits on no font, with a ResizeObserver or without one. The stub has no listener
+// methods, so a listener on it throws as a read would.
 
 import { afterEach, describe, expect, it } from "vitest";
 import { createApp, defineComponent, h, type App } from "vue";
@@ -55,11 +57,11 @@ describe("GlassDock — the wait on web fonts", () => {
         expect(count.reads).toBe(0);
     });
 
-    it("still waits on the fonts on a page with no ResizeObserver", async () => {
+    it("reads none on a page with no ResizeObserver either", async () => {
         const count = countFontReads();
         globalThis.ResizeObserver = undefined as unknown as typeof ResizeObserver;
         mount();
         await frame();
-        expect(count.reads).toBeGreaterThan(0);
+        expect(count.reads).toBe(0);
     });
 });

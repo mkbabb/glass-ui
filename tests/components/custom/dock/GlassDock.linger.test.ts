@@ -1,5 +1,6 @@
-// The linger: a dock the pointer or focus leaves folds after half the time they spent
-// inside it since it opened, at least 400 ms and at most six seconds. A pointer resting
+// The linger: a dock a hover or a focus opened folds 2.4 s after the pointer and focus leave
+// it (question 32's default, VEHICLES question 4); a dock a press, a mount open or a host's
+// `expand()` opened keeps the six-second idle window (11.2.1's wait by dwell is out). A pointer resting
 // on it, or the keyboard's focus resting in it or in a menu of its own, holds it open.
 // Focus is the keyboard's where the keyboard put it since the dock last folded: where
 // Tab, an arrow, Home or End moved it, where another key moved it on from focus the
@@ -17,11 +18,12 @@ import {
     useDockState,
     type UseDockStateReturn,
 } from "@glass/components/dock/composables/useDockState";
-import {
-    DOCK_COLLAPSE_DELAY_MS,
-    HOVER_INTENT_MS,
-    dockLinger,
-} from "@glass/components/dock/constants";
+import { DOCK_COLLAPSE_DELAY_MS, DOCK_HOVER_LINGER_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
+
+/* The wait by the open's cause: 2.4 s for a dock a hover or a focus opened, the six-second
+   idle window for one a press, a mount open or a host's `expand()` opened. 11.2.1's growing
+   wait and its own cases are out; its keyboard, portal and Escape cases stand. */
+const LINGER = DOCK_HOVER_LINGER_MS;
 
 const undo: Array<() => void> = [];
 
@@ -67,11 +69,17 @@ function mountDock(collapse: "closed" | "open" = "closed", persistentFace = fals
         keepOpen: () => void;
         release: () => void;
         collapse: () => void;
+        expand: () => void;
     };
     const expanded = () => w.classes().includes("expanded");
+    // RU-3's move test reads client coordinates against the page-wide record, so each
+    // enter is a move to a point the page has not seen.
     const enter = async () => {
         root.dispatchEvent(new MouseEvent("mouseenter"));
-        await w.trigger("pointermove", { screenX: 5, screenY: 5 });
+        root.dispatchEvent(
+            new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }),
+        );
+        await nextTick();
     };
     const leave = () =>
         root.dispatchEvent(
@@ -162,71 +170,6 @@ function bareDock(resting: { v: boolean }, attachTo: Element = document.body) {
     return { handle, root };
 }
 
-it("the linger is half the dwell, from 400 ms to six seconds", () => {
-    expect(DOCK_COLLAPSE_DELAY_MS).toBe(6000);
-    expect([0, 300, 800, 2000, 4800, 9000, 12000, 60000].map(dockLinger)).toEqual([
-        400, 400, 400, 1000, 2400, 4500, 6000, 6000,
-    ]);
-});
-
-it("a sweep past folds 400 ms after the leave", async () => {
-    const d = mountDock();
-    await d.hoverOpen();
-    d.leave();
-    await foldsAt(d, 400);
-});
-
-it("four seconds inside lingers two seconds", async () => {
-    const d = mountDock();
-    await d.hoverOpen();
-    await d.wait(4000);
-    d.leave();
-    await foldsAt(d, 2000);
-});
-
-it("a minute inside lingers six seconds", async () => {
-    const d = mountDock();
-    await d.hoverOpen();
-    await d.wait(60_000);
-    expect(d.expanded(), "a resting pointer holds it").toBe(true);
-    d.leave();
-    await foldsAt(d, 6000);
-});
-
-it("coming back within the wait cancels it, and the time inside adds up", async () => {
-    const d = mountDock();
-    await d.hoverOpen();
-    await d.wait(1500);
-    d.leave();
-    await d.wait(300);
-    d.root.dispatchEvent(new MouseEvent("mouseenter"));
-    await d.wait(1500);
-    expect(d.expanded()).toBe(true);
-    d.leave();
-    await foldsAt(d, 1500);
-});
-
-it("a dock opened by focus folds by its focus dwell", async () => {
-    const d = mountDock();
-    await d.focusOpen();
-    await d.wait(3000);
-    d.outside.focus();
-    await foldsAt(d, 1500);
-});
-
-it("focus in a menu of its own counts as time inside", async () => {
-    const d = mountDock();
-    const item = d.menuItem();
-    await d.focusOpen();
-    item.focus();
-    await d.wait(3000);
-    expect(d.expanded(), "focus in its menu keeps it open").toBe(true);
-    d.control().focus();
-    item.parentElement!.remove();
-    d.outside.focus();
-    await foldsAt(d, 1500);
-});
-
 it("focus resting in it holds it when the last hold lets go; its leaving starts the linger", async () => {
     const d = mountDock();
     await d.focusOpen();
@@ -237,7 +180,7 @@ it("focus resting in it holds it when the last hold lets go; its leaving starts 
     await d.wait(10_000);
     expect(d.expanded(), "focus never left; open 10 s after the release").toBe(true);
     d.outside.focus();
-    await foldsAt(d, 6000);
+    await foldsAt(d, LINGER);
 });
 
 it("focus resting in a menu of its own holds it; leaving the menu for the page folds it", async () => {
@@ -262,7 +205,7 @@ it("the focus a press leaves on a control does not hold it", async () => {
     await press(d.control());
     d.control().focus();
     d.leave();
-    await foldsAt(d, 400);
+    await foldsAt(d, LINGER);
 });
 
 for (const [label, init] of [
@@ -280,10 +223,10 @@ for (const [label, init] of [
         d.leave();
         await d.wait(150);
         window.dispatchEvent(new KeyboardEvent("keydown", init));
-        await d.wait(200);
-        expect(d.expanded(), "open 350 ms after the leave").toBe(true);
+        await d.wait(LINGER - 200);
+        expect(d.expanded(), "open just before the linger ends").toBe(true);
         await d.wait(100);
-        expect(d.expanded(), "folded 450 ms after the leave").toBe(false);
+        expect(d.expanded(), "folded just after it").toBe(false);
     });
 
 it("a key pressed while an earlier dock was mounted is forgotten once no dock is", async () => {
@@ -294,7 +237,7 @@ it("a key pressed while an earlier dock was mounted is forgotten once no dock is
     await d.hoverOpen();
     d.control().focus();
     d.leave();
-    await foldsAt(d, 400);
+    await foldsAt(d, LINGER);
 });
 
 it("focus that left through a menu of its own is not counted in a later opening", async () => {
@@ -312,7 +255,7 @@ it("focus that left through a menu of its own is not counted in a later opening"
     d.leave();
     await d.wait(10_000);
     d.vm.release();
-    await foldsAt(d, 400);
+    await foldsAt(d, LINGER);
 });
 
 it("the last hold's release, with the pointer gone, starts the linger of its dwell", async () => {
@@ -324,7 +267,7 @@ it("the last hold's release, with the pointer gone, starts the linger of its dwe
     await d.wait(3000);
     expect(d.expanded(), "the hold keeps it open").toBe(true);
     d.vm.release();
-    await foldsAt(d, 1000);
+    await foldsAt(d, LINGER);
 });
 
 it("the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger", async () => {
@@ -341,7 +284,7 @@ it("the focus an overlay hands back to its trigger after a mouse closed it does 
     // The overlay's close returns focus to its trigger, which may show a ring.
     d.control().focus();
     expect(d.control().matches(":focus-visible"), "the returned focus shows a ring").toBe(true);
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves", async () => {
@@ -357,7 +300,7 @@ it("after a pointer pick, the ringed focus a select hands back holds nothing onc
     d.control().focus();
     expect(d.control().matches(":focus-visible"), "the returned focus shows a ring").toBe(true);
     d.leave();
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes", async () => {
@@ -371,7 +314,7 @@ it("an open menu of its own that takes no hold keeps it open; it folds a linger 
     expect(d.expanded(), "its menu is open").toBe(true);
     await press(item);
     item.parentElement!.remove();
-    await d.wait(600);
+    await d.wait(LINGER);
     expect(d.expanded(), "folded within a linger of the close").toBe(false);
 });
 
@@ -384,8 +327,8 @@ it("a pointer that leaves onto a menu of its own folds within a wait of its clos
     await d.wait(3000);
     expect(d.expanded(), "open while it is").toBe(true);
     menu.remove();
-    await d.wait(600);
-    expect(d.expanded(), "folded within a wait (500 ms) of its close").toBe(false);
+    await d.wait(LINGER);
+    expect(d.expanded(), "folded within a wait of its close").toBe(false);
 });
 
 // A glass hint opens on any focus its control takes that a press on that control did not
@@ -407,7 +350,7 @@ it("a hint that focus handed back opened does not hold the dock: the leave folds
     await d.wait(1000);
     d.overlay("tooltip");
     d.leave();
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("a pointer that leaves onto a hint of its own folds by the dwell, with the hint still open", async () => {
@@ -416,7 +359,7 @@ it("a pointer that leaves onto a hint of its own folds by the dwell, with the hi
     await d.wait(1000);
     const hint = d.overlay("tooltip");
     d.root.dispatchEvent(new MouseEvent("mouseleave", { relatedTarget: hint }));
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("a linger that lapses under a resting pointer folds nothing; the leave starts it again", () => {
@@ -431,10 +374,11 @@ it("a linger that lapses under a resting pointer folds nothing; the leave starts
     expect(handle.expanded.value, "a resting pointer holds it").toBe(true);
     resting.v = false;
     handle.onMouseLeave();
-    vi.advanceTimersByTime(4950);
-    expect(handle.expanded.value, "open 4,950 ms after the leave").toBe(true);
+    // `expand()` opened it: the idle window, not a hover's wait.
+    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
+    expect(handle.expanded.value, "open just before the linger ends").toBe(true);
     vi.advanceTimersByTime(100);
-    expect(handle.expanded.value, "folded 5,050 ms after the leave").toBe(false);
+    expect(handle.expanded.value, "folded just after it").toBe(false);
 });
 
 it("keyboard focus in a dock inside a shadow root holds it too", () => {
@@ -455,28 +399,12 @@ it("keyboard focus in a dock inside a shadow root holds it too", () => {
     expect(handle.expanded.value, "folded once focus has gone").toBe(false);
 });
 
-it("a press in the release's grace starts the idle window again, never an earlier linger", () => {
-    const { handle, root } = bareDock({ v: false });
-    handle.onMouseEnter();
-    handle.expand();
-    handle.onMouseLeave();
-    vi.advanceTimersByTime(500);
-    expect(handle.expanded.value, "the sweep lingered 400 ms").toBe(false);
-    // An opening no pointer or focus reaches, held and let go: grace, then the window.
-    handle.expand();
-    handle.keepOpen();
-    handle.release();
-    vi.advanceTimersByTime(300);
-    // A tap: down, up and its click. A finger still down holds the dock.
-    const tap = { pointerType: "touch", bubbles: true, isPrimary: true };
-    const inside = root.querySelector("#in")!;
-    inside.dispatchEvent(new PointerEvent("pointerdown", tap));
-    inside.dispatchEvent(new PointerEvent("pointerup", tap));
-    inside.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
-    expect(handle.expanded.value, "open 5,950 ms after the press").toBe(true);
-    vi.advanceTimersByTime(100);
-    expect(handle.expanded.value, "folded 6,050 ms after the press").toBe(false);
+it("a dock a host's expand() opened folds after the idle window, with no pointer or focus on it", async () => {
+    const d = mountDock();
+    d.vm.expand();
+    await nextTick();
+    expect(d.expanded(), "expand() opened it").toBe(true);
+    await foldsAt(d, DOCK_COLLAPSE_DELAY_MS);
 });
 
 it("a dock no pointer or focus has reached keeps the idle window on its release", async () => {
@@ -484,18 +412,18 @@ it("a dock no pointer or focus has reached keeps the idle window on its release"
     d.vm.keepOpen();
     await d.wait(10_000);
     d.vm.release();
-    await foldsAt(d, 800 + DOCK_COLLAPSE_DELAY_MS);
+    await foldsAt(d, DOCK_COLLAPSE_DELAY_MS);
 });
 
-it("a dock mounted open folds six seconds after mount, and by its dwell once visited", async () => {
+it("a dock mounted open folds six seconds after mount, and six after a visit's leave", async () => {
     const a = mountDock("open");
-    await foldsAt(a, 6000);
+    await foldsAt(a, DOCK_COLLAPSE_DELAY_MS);
     const b = mountDock("open");
     await b.wait(1000);
     b.root.dispatchEvent(new MouseEvent("mouseenter"));
     await b.wait(200);
     b.leave();
-    await foldsAt(b, 400);
+    await foldsAt(b, DOCK_COLLAPSE_DELAY_MS);
 });
 
 // THE KEYBOARD'S FOCUS, as a whole: focus holds the dock only where the keyboard put
@@ -517,7 +445,7 @@ for (const k of ["PageDown", " ", "Enter", "ArrowDown", "k"])
         d.leave();
         await d.wait(150);
         keyOn(d.control(), k);
-        await foldsAt(d, 400 - 150);
+        await foldsAt(d, LINGER - 150);
     });
 
 it("a key that moves focus makes it the keyboard's, after a press too", async () => {
@@ -531,7 +459,7 @@ it("a key that moves focus makes it the keyboard's, after a press too", async ()
     await d.wait(10_000);
     expect(d.expanded(), "the keyboard moved focus; open 10 s later").toBe(true);
     d.outside.focus();
-    await foldsAt(d, 5000);
+    await foldsAt(d, LINGER);
 });
 
 it("a field a key types into holds it, however focus reached it", async () => {
@@ -546,7 +474,7 @@ it("a field a key types into holds it, however focus reached it", async () => {
     await d.wait(10_000);
     expect(d.expanded(), "typing; open 10 s after the leave").toBe(true);
     d.outside.focus();
-    await foldsAt(d, 5000);
+    await foldsAt(d, LINGER);
 });
 
 it("a pointer's press ends the keyboard's hold, even on the focus it had", async () => {
@@ -567,7 +495,7 @@ it("the window giving focus back places nothing, and keeps the keyboard's", asyn
     keyOn(a.control(), "PageDown");
     refocus(a.control());
     a.leave();
-    await foldsAt(a, 400);
+    await foldsAt(a, LINGER);
     undo.pop()!();
     const b = mountDock();
     await b.focusOpen();
@@ -586,7 +514,7 @@ it("the fold's hand-off to the persistent seat does not open it again", async ()
     await press(d.control());
     d.control().focus();
     d.leave();
-    await foldsAt(d, 400);
+    await foldsAt(d, LINGER);
     await d.wait(100);
     expect(document.activeElement, "focus handed to Home").toBe(d.seat("Home"));
     expect(d.expanded(), "still folded after the hand-off").toBe(false);
@@ -610,7 +538,7 @@ it("Escape hands focus to the persistent seat and stays folded; then the dwell",
     await d.hoverOpen();
     await d.wait(1000);
     d.leave();
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("a key pressed with focus parked on the persistent seat places nothing", async () => {
@@ -624,7 +552,7 @@ it("a key pressed with focus parked on the persistent seat places nothing", asyn
     await d.hoverOpen();
     await d.wait(1000);
     d.leave();
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("focus the keyboard puts on the persistent seat holds it until it folds", async () => {
@@ -641,7 +569,7 @@ it("focus the keyboard puts on the persistent seat holds it until it folds", asy
     await d.wait(50);
     await d.hoverOpen();
     d.leave();
-    await foldsAt(d, 400);
+    await foldsAt(d, LINGER);
 });
 
 // An overlay's close moves focus to its control by code, after Escape or Enter. That
@@ -657,7 +585,7 @@ it("Escape closing a menu a click opened hands back focus that holds nothing", a
     item.parentElement!.remove();
     d.control().focus();
     d.leave();
-    await foldsAt(d, 500);
+    await foldsAt(d, LINGER);
 });
 
 it("Escape closing a menu the keyboard opened hands back focus that holds", async () => {
@@ -672,7 +600,7 @@ it("Escape closing a menu the keyboard opened hands back focus that holds", asyn
     await d.wait(10_000);
     expect(d.expanded(), "the keyboard's focus came back; open 10 s later").toBe(true);
     d.outside.focus();
-    await foldsAt(d, 5000);
+    await foldsAt(d, LINGER);
 });
 
 it("an arrow in a menu a click opened makes the focus it hands back the keyboard's", async () => {
@@ -691,7 +619,7 @@ it("an arrow in a menu a click opened makes the focus it hands back the keyboard
     await d.wait(10_000);
     expect(d.expanded(), "the keyboard picked; open 10 s after the leave").toBe(true);
     d.outside.focus();
-    await foldsAt(d, 5000);
+    await foldsAt(d, LINGER);
 });
 
 it("Escape with the keyboard's focus on the persistent seat folds it at once", async () => {
@@ -706,7 +634,7 @@ it("Escape with the keyboard's focus on the persistent seat folds it at once", a
     expect(document.activeElement, "focus stays on Home").toBe(d.seat("Home"));
     await d.hoverOpen();
     d.leave();
-    await foldsAt(d, 400);
+    await foldsAt(d, LINGER);
 });
 
 // The trailing persistent region takes the face's Escape as the leading one does, alone

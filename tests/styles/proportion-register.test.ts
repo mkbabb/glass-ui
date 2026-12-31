@@ -387,17 +387,16 @@ describe("the CWT-2:1533 tranche-wide register — per-component rows", () => {
         expect(rem * 16).toBe(px);
     });
 
-    it("sortable · a corner inside the plate reads the relay's floor — card 10, pad 12", () => {
-        // The card is the surface role (11.4.0) and the row pad `--space-body`, so the
-        // relay's `max(floor, card − pad)` lands on the floor, the residue rung. Computed
+    it("sortable · a corner inside the plate is the card less its pad, the mark — card 20, pad 12", () => {
+        // The card is the surface role and the row pad `--space-body`, so the relay's
+        // `max(floor, card − pad)` lands on the mark. Computed
         // from the declarations, so it reds if either moves without the other.
         const radiusCss = read("src/styles/theme/radius.css");
         const pad = num(decl(desktopArm, "--space-body")) * 16;
         expect(decl(radiusCss, "--radius-card")).toBe("var(--radius-surface)");
-        expect(decl(radiusCss, "--radius-surface")).toBe("var(--radius)");
-        const card = num(decl(radiusCss, "--radius")) * 16;
-        const floor = num(decl(desktopArm, "--space-residue")) * 16;
-        expect(Math.max(floor, card - pad)).toBe(floor);
+        const card = num(decl(radiusCss, "--radius-surface")) * 16;
+        const mark = num(decl(radiusCss, "--radius-mark")) * 16;
+        expect(card - pad).toBe(mark);
     });
 
     it("sortable · the state fills are the FILL pair, and hover ≠ selected", () => {

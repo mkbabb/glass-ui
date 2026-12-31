@@ -4,8 +4,8 @@
 // run's coordinates. A PagerDots in the `group` register marks its current dot with
 // `aria-current="true"`, which is a position inside the pager, not a destination of the
 // dock, so the plate must not glide onto it. The pager's pips and targets size by one
-// rule, so a rail its parent squeezes keeps each tap on its pip and stays in its box; and
-// the dock's content-box fill clip does not reach a consumer's capsule.
+// rule, so a rail its parent squeezes keeps each tap on its pip and stays in its box. A real
+// destination's crossing is in GlassDock.run-mark.test.ts.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -80,14 +80,6 @@ describe("PagerDots in a dock", () => {
         wrapper.unmount();
     });
 
-    it("still draws the mark on a real destination beside the pager", async () => {
-        const wrapper = dockWithPager(1);
-        await settle();
-        const run = wrapper.find(".dock-run").element as HTMLElement;
-        expect(markOf(run)).not.toBeNull();
-        wrapper.unmount();
-    });
-
     it("sizes the bed's pips and the targets by one rule, and never pins the rail", () => {
         const sfc = strip(
             readFileSync(resolve(process.cwd(), "src/components/pager-dots/PagerDots.vue"), "utf8"),
@@ -102,13 +94,10 @@ describe("PagerDots in a dock", () => {
         }
     });
 
-    it("clips only the dock's own icon control to its content box", () => {
+    it("clips no fill to a content box, a consumer's capsule included", () => {
         const css = strip(
             readFileSync(resolve(process.cwd(), "src/styles/glass/glass-capsule.css"), "utf8"),
         );
-        const clips = [...css.matchAll(/([^{}]+)\{[^{}]*background-clip:\s*content-box/g)].map(
-            (m) => m[1]!.trim().replace(/\s+/g, " "),
-        );
-        expect(clips).toEqual([".glass-dock .dock-icon-button.glass-capsule-hover"]);
+        expect(css).not.toMatch(/background-clip:\s*content-box/);
     });
 });

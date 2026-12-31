@@ -30,6 +30,7 @@ const WARNINGS: [text: string, gatedAt: RegExp][] = [
     ["[Timeline] non-monotone", new RegExp(GATE)],
     ["MusicStaff: `clef` does not apply in loading mode", new RegExp(GATE)],
     ["[TextMark] the host is not an inline box", new RegExp(GATE)],
+    ["holds six. Group the rest behind one seat's menu.", new RegExp(GATE)],
 ];
 
 const SRC = resolve(__dirname, "../../src");

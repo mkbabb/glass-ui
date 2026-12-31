@@ -173,7 +173,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
          * not a disc) rode bundler ordering rather than the cascade. The register's own
          * fallback idiom removes the tie: the ROLE declares or it does not, and the
          * face's `var()` fallback is the disc every non-declaring member wears. */
-        expect(checkbox).toContain("--control-bit-radius: var(--radius-mark)"); // 4, the mark role
+        expect(checkbox).toContain("--control-bit-radius: min(var(--radius-mark), var(--radius-sm))"); // 4
         expect(register).toContain(
             "border-radius: var(--control-bit-radius, var(--radius-pill))",
         );
@@ -200,7 +200,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
      * (the switch re-listed `--glass-material-rim, --glass-shadow-wash` on three
      * separate focus rules purely to survive its own delivery mechanism). The
      * measured contrast cells are the π row's. */
-    it("reads the perimeter rung and keeps the resting rim under focus", () => {
+    it("reads the perimeter rung and paints no rim, at rest or under focus", () => {
         const register = code(REGISTER);
 
         expect(register).toContain("var(--ink-perimeter)");
@@ -215,9 +215,8 @@ describe("W-CONTROL-BIT — the binary triad", () => {
             /^\s*--control-ring:/m,
         );
 
-        // the two rim legs are byte-identical at rest and under focus
-        const rims = [...register.matchAll(/var\(--glass-rim-top\),\s*\n?\s*var\(--glass-rim-bottom\)/g)];
-        expect(rims.length).toBe(2);
+        // no light is painted on it, at rest or under focus (owner, 2026-12-30)
+        expect(register).not.toMatch(/--glass-rim-(top|bottom)/);
 
         // the ring lives on `outline`; no lane sheet delivers focus on box-shadow
         expect(register).not.toContain("--focus-ring-shadow");

@@ -30,10 +30,11 @@ function mountDock(props: Record<string, unknown> = {}) {
 const isExpanded = (w: ReturnType<typeof mountDock>) => w.classes().includes("expanded");
 
 // The pointer comes in and moves, as a real one does, so the case reads the same whether
-// the wait counts from the enter or from the first move inside.
+// the wait counts from the enter or from the first move inside. W-I.8 R-2 (RU-3), restated
+// at M0: a move is one whose client coordinates differ from the last the page saw.
 async function hoverFor(w: ReturnType<typeof mountDock>, ms: number) {
     await w.trigger("mouseenter");
-    await w.trigger("pointermove", { screenX: 5, screenY: 5 });
+    w.element.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
     vi.advanceTimersByTime(ms);
     await nextTick();
 }

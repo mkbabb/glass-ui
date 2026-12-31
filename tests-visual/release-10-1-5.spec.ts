@@ -75,6 +75,17 @@
 //   q3  (O-187) exactly one `--dock-run` scroll timeline in the dock, the active run's
 import { expect, test, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
+import { installPaintReads } from "./dock-paint";
+
+// W-I.8 (RU-22 (a)): the corner is read as the plate paints it, its used value.
+test.beforeEach(({ page }) => installPaintReads(page));
+
+/* The tests of the stadium itself mount `shape="pill"` (RU-343, RU-332, RU-373): since the dock
+   redesign a dock that names no shape rests on the card's corner. */
+const pill = (page: Page) =>
+    page.addInitScript(() => {
+        (window as unknown as { __dockShape?: string }).__dockShape = "pill";
+    });
 
 async function open(page: Page, query: string): Promise<void> {
     await page.goto(`/tests-visual/release-10-1-5/harness.html?${query}`);
@@ -112,12 +123,7 @@ function readPlate(page: Page): Promise<PlateRead> {
             // Layout border box: the morph's `scale` never reaches it.
             w: plate.getBoundingClientRect().width,
             h: plate.getBoundingClientRect().height,
-            radii: [
-                cs.borderTopLeftRadius,
-                cs.borderTopRightRadius,
-                cs.borderBottomRightRadius,
-                cs.borderBottomLeftRadius,
-            ],
+            radii: window.__usedRadii(plate),
             runs: [...dock.querySelectorAll<HTMLElement>(".dock-run")].map((run) => ({
                 sw: run.scrollWidth,
                 cw: run.clientWidth,
@@ -218,6 +224,7 @@ function g1(width: number): void {
     test(`g1 rest dock at ${width}: one corner = half its height, nothing to scroll, pointer off and on the trailing seat`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         await open(page, "scene=dock");
         if (test.info().project.use.isMobile) await expectCoarse(page);
@@ -295,6 +302,7 @@ g1(1280);
 test("g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut", async ({
     page,
 }) => {
+    await pill(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "scene=dock&seats=12");
     await pointerOff(page);
@@ -307,14 +315,17 @@ test("g1 an overflowing run at scroll 0: the leading cap rests at half the block
         expect(r, `leading corner ${r} is one length (${JSON.stringify(read)})`).toMatch(/^[\d.]+px$/);
         expect(Math.abs(Number.parseFloat(r) - read.h / 2), `leading ${r} = h/2`).toBeLessThanOrEqual(0.5);
     }
+    // W-I.8 R-1 (RU-13) deletes the cut cap's writes to the plate: what says the run
+    // scrolls is drawn on the run's port (W-I.1), and the plate stays a stadium.
     for (const r of [tr, br]) {
-        expect(Number.parseFloat(r), `trailing corner ${r} is cut below h/2`).toBeLessThan(read.h / 2 - 4);
+        expect(Math.abs(Number.parseFloat(r) - read.h / 2), `trailing ${r} = h/2: the plate is not cut`).toBeLessThanOrEqual(0.5);
     }
 });
 
 /* ── g2 · the collapsed seal, and every other posture ────────────────────────── */
 
 test("g2 collapsed: the plate is a circle, half its extent on both axes", async ({ page }) => {
+    await pill(page);
     await open(page, "scene=dock&collapse=closed");
     await pointerOff(page);
     await settle(page, 400);
@@ -333,6 +344,7 @@ test("g2 collapsed: the plate is a circle, half its extent on both axes", async 
 });
 
 test("g2 expanded (collapsible), each layer and input mode hold g1", async ({ page }) => {
+    await pill(page);
     await open(page, "scene=dock&collapse=open");
     await pointerOff(page);
     const expanded = await readPlate(page);
@@ -583,6 +595,7 @@ async function expectFocusedRingWhole(page: Page, witness: string): Promise<void
             }
             if (a.classList.contains("glass-dock")) break;
         }
+        const run = el.closest<HTMLElement>(".dock-run");
         return {
             focusVisible: el.matches(":focus-visible"),
             hover: el.matches(":hover"),
@@ -592,13 +605,21 @@ async function expectFocusedRingWhole(page: Page, witness: string): Promise<void
             ink,
             ring,
             clips,
+            fits: !!el.closest(".glass-dock")?.hasAttribute("data-run-fits"),
+            offset: run ? run.scrollLeft + run.scrollTop : 0,
         };
     });
     const cell = `${witness} (${JSON.stringify(read)})`;
     expect(read.focusVisible && read.hover, `${cell}: focused and hovered`).toBe(true);
     await expectHoverScale(page, String(read.scale), cell);
     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
-    expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+    // W-I.8 RU-52, restated: a run whose seats all show is not a scroll port (its overflow is
+    // visible under `data-run-fits`), so it neither clips nor scrolls; the shipped promise that a
+    // fitting run keeps up to two rings of scroll for the ring is reversed. On a fitting run the
+    // end seat's ring paints whole at offset 0: the run's offset is 0 and the ring lies inside
+    // every clipping box between the seat and the dock root. A run that does not fit is read as before.
+    if (read.fits) expect(read.offset, `${cell}: a fitting run rests at offset 0`).toBe(0);
+    else expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
     for (const c of read.clips) {
         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
@@ -637,6 +658,7 @@ function e1(width: number): void {
     test(`e1 at ${width}: a label-wide tab under the pointer gives the run no reach and cuts no corner`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         await openSeats(page, LONG_TAB);
         const tab = page.locator('[data-witness="S2"]');
@@ -722,6 +744,7 @@ function e4(width: number): void {
     test(`e4 at ${width}: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         const kinds = "persistent=1&kinds=icon,icon,tab:Settings";
         await openSeats(page, kinds);
@@ -839,6 +862,7 @@ test.describe("h1 at 2x", () => {
         test(`h1 ${preset} at 390: a seat cut by the trailing clip paints nothing past the plate's corner arc`, async ({
             page,
         }) => {
+            await pill(page);
             await page.setViewportSize({ width: 390, height: 400 });
             const kinds = ["tab:Home", ...Array(6).fill("icon"), "tab:Settings", "tab:Library", "icon", "icon", "tab:Profile"];
             await openSeats(page, `maxw=360&kinds=${encodeURIComponent(kinds.join(","))}${preset === "cockpit" ? "&preset=cockpit" : ""}`);
@@ -866,7 +890,7 @@ test.describe("h1 at 2x", () => {
                         scroll: run.scrollLeft,
                         range: run.scrollWidth - run.clientWidth,
                         plate: [p.left, p.top, p.right, p.bottom],
-                        radii: [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(Number.parseFloat),
+                        radii: window.__usedRadii(plate).map(Number.parseFloat),
                         run: getComputedStyle(run).borderTopRightRadius,
                     };
                 }, target);
@@ -874,7 +898,8 @@ test.describe("h1 at 2x", () => {
                 expect(geo.hovered, `${cell}: the seat is hovered`).toBe(true);
                 expect(geo.scroll, `${cell}: scrolled mid-run`).toBeGreaterThan(0);
                 expect(geo.scroll, `${cell}: scrolled mid-run`).toBeLessThan(geo.range);
-                for (const rad of geo.radii) expect(rad, `${cell}: every corner is cut`).toBeLessThan(20);
+                // W-I.8 R-1 (RU-13): the plate is not cut; every corner is half its cross extent.
+                for (const rad of geo.radii) expect(Math.abs(rad - (geo.plate[3]! - geo.plate[1]!) / 2), `${cell}: every corner is the stadium's`).toBeLessThanOrEqual(0.5);
                 const [l, t, rr, bb] = geo.plate;
                 const clip = { x: Math.floor(l) - 2, y: Math.floor(t) - 2, width: Math.ceil(rr - l) + 4, height: Math.ceil(bb - t) + 4 };
                 const shown = (await page.screenshot({ clip })).toString("base64");
@@ -986,6 +1011,7 @@ test("h3 a ticking seat label constructs no ResizeObserver", async ({ page }) =>
 
 /** h4 (H4): the rest corner is measured when the dock attaches, observer or not. */
 test("h4 with no ResizeObserver the plate rests at half its block extent", async ({ page }) => {
+    await pill(page);
     await page.setViewportSize({ width: 390, height: 800 });
     await openSeats(page, "noro=1&kinds=icon,icon,icon");
     expect(await page.evaluate(() => typeof ResizeObserver), "no ResizeObserver").toBe("undefined");
@@ -1017,22 +1043,46 @@ function runAt(page: Page): Promise<{ pos: number; max: number }> {
  * inactive and it clips square).
  */
 async function expectRingInsideRun(page: Page, witness: string, cell: string): Promise<void> {
+    // W-I.8 RU-52, restated: a run whose seats all show is not a scroll port (its overflow is
+    // visible under `data-run-fits`), so it neither clips nor scrolls; the shipped promise that a
+    // fitting run keeps up to two rings of scroll for the ring is reversed. On a fitting run the
+    // end seat's ring paints whole at offset 0: the run's offset is 0 and the ring lies inside
+    // every clipping box between the seat and the dock root. A run that does not fit is read as before.
     const read = await page.locator(`[data-witness="${witness}"]`).evaluate((el) => {
         const run = el.closest<HTMLElement>(".dock-run")!;
         const cs = getComputedStyle(el);
         const s = cs.scale === "none" ? 1 : Number.parseFloat(cs.scale);
         const ink = (Number.parseFloat(cs.outlineWidth) + Number.parseFloat(cs.outlineOffset)) * s;
         const r = el.getBoundingClientRect();
-        const p = run.getBoundingClientRect();
+        const fits = !!el.closest(".glass-dock")?.hasAttribute("data-run-fits");
+        // On a fitting run the box to stay inside is every clipping box up to the dock root; the run is not one.
+        let p = run.getBoundingClientRect();
+        let w = run.clientWidth, hgt = run.clientHeight;
+        if (fits) {
+            p = new DOMRect(-1e6, -1e6, 2e6, 2e6);
+            w = 2e6; hgt = 2e6;
+            for (let a = el.parentElement; a; a = a.parentElement) {
+                const o = getComputedStyle(a);
+                if (o.overflowX !== "visible" || o.overflowY !== "visible") {
+                    const b = a.getBoundingClientRect();
+                    const l = Math.max(p.left, b.left), t = Math.max(p.top, b.top);
+                    const rr = Math.min(p.left + w, b.left + a.clientWidth), bb = Math.min(p.top + hgt, b.top + a.clientHeight);
+                    p = new DOMRect(l, t, rr - l, bb - t); w = rr - l; hgt = bb - t;
+                }
+                if (a.classList.contains("glass-dock")) break;
+            }
+        }
         return {
+            fits,
+            offset: run.scrollLeft + run.scrollTop,
             focusVisible: el.matches(":focus-visible"),
             outline: cs.outlineStyle,
             ink: +ink.toFixed(2),
             past: {
                 l: +(p.left - (r.left - ink)).toFixed(2),
-                r: +(r.right + ink - (p.left + run.clientWidth)).toFixed(2),
+                r: +(r.right + ink - (p.left + w)).toFixed(2),
                 t: +(p.top - (r.top - ink)).toFixed(2),
-                b: +(r.bottom + ink - (p.top + run.clientHeight)).toFixed(2),
+                b: +(r.bottom + ink - (p.top + hgt)).toFixed(2),
             },
             seat: [r.left, r.right, r.top, r.bottom].map((v) => +v.toFixed(2)),
         };
@@ -1040,8 +1090,9 @@ async function expectRingInsideRun(page: Page, witness: string, cell: string): P
     const at = `${cell} ${witness} (${JSON.stringify(read)})`;
     expect(read.focusVisible, `${at}: keyboard focus`).toBe(true);
     expect(read.outline, `${at}: the ring paints`).not.toBe("none");
+    if (read.fits) expect(read.offset, `${at}: a fitting run rests at offset 0`).toBe(0);
     for (const [side, past] of Object.entries(read.past)) {
-        expect(past, `${at}: ring inside the run (${side})`).toBeLessThanOrEqual(0.5);
+        expect(past, `${at}: ring inside ${read.fits ? "every clipping box" : "the run"} (${side})`).toBeLessThanOrEqual(0.5);
     }
 }
 
@@ -1183,12 +1234,18 @@ test("k2 vertical: a wide tab at a flush edge keeps its whole ring, at the start
  * and coarse: it scrolls at most the ring floor's shortfall, the plate rests at four
  * corners of half its block extent, and the keyboard-focused end seats keep their ring.
  */
-function k3(): void {
-    test("k3 at 320: a capped dock whose seats all show holds the fit law and rests round", async ({ page }) => {
-        await page.setViewportSize({ width: 320, height: 800 });
-        await openSeats(page, "kinds=tab:Home,icon,icon,tab:Settings");
+/* W-I.8 RU-55, restated fixture: k3's dock reached the viewport's cap through the icon
+   library's default 24 px tab glyph, which no ruling chose; the fixture now pins its own tab
+   glyphs at 24 px (`tabglyph=24`), and a second cell reads the same law on the default dock
+   (unsized tab glyphs at 1.5 em) at a viewport narrow enough to cap it. The assertion is
+   unchanged: the dock is capped by the viewport, then the fit law. */
+function k3(width = 320, glyphs = "&tabglyph=24"): void {
+    test(`k3 at ${width}${glyphs ? "" : ", unsized tab glyphs"}: a capped dock whose seats all show holds the fit law and rests round`, async ({ page }) => {
+        await pill(page);
+        await page.setViewportSize({ width, height: 800 });
+        await openSeats(page, `kinds=tab:Home,icon,icon,tab:Settings${glyphs}`);
         const read = await readPlate(page);
-        expect(read.w, "the dock is capped by the viewport").toBeGreaterThanOrEqual(316);
+        expect(read.w, "the dock is capped by the viewport").toBeGreaterThanOrEqual(width - 4);
         const seats = await page.evaluate(() => {
             const run = document.querySelector<HTMLElement>(".dock-run.is-active")!;
             const k = [...run.children] as HTMLElement[];
@@ -1219,10 +1276,12 @@ test.describe("critique 5, coarse phone", () => {
     test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
     k1();
     k3();
+    k3(306, "");
 });
 
 k1();
 k3();
+k3(306, "");
 
 /* ── l1 · critique round 6: the cap after the overflow vanishes ────────────────────
    (docs/release-10.1.5/critique-6.md L1). RED on the round-6 tip 4c9c15008, GREEN after. */
@@ -1274,6 +1333,7 @@ function l1(): void {
     for (const kinds of ["tab:Home,icon,icon,icon,tab:Settings", "icon,icon,icon,icon,icon,icon"]) {
         for (const pos of ["end", "mid"] as const) {
             test(`l1 a cap lifted under a run scrolled to its ${pos} rests round (${kinds})`, async ({ page }) => {
+                await pill(page);
                 await page.setViewportSize({ width: 390, height: 800 });
                 await openSeats(page, `kinds=${kinds}&maxw=200`);
                 expect((await runAt(page)).max, "the capped run overflows").toBeGreaterThan(0);
@@ -1291,6 +1351,7 @@ function l1(): void {
     }
 
     test("l1 a viewport resize 390 → 844 under a run scrolled to its end rests round", async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width: 390, height: 800 });
         await openSeats(page, `kinds=tab:Home,${Array.from({ length: 6 }, () => "icon").join(",")},tab:Settings&maxw=360`);
         await page.evaluate(() => {
@@ -1307,6 +1368,7 @@ function l1(): void {
     });
 
     test("l1 a vertical run's stage grown under a run scrolled to its end rests round", async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width: 1280, height: 900 });
         await openSeats(page, `kinds=${Array.from({ length: 8 }, () => "icon").join(",")}&orientation=vertical&stageH=240`);
         expect((await runAt(page)).max, "the vertical run overflows").toBeGreaterThan(0);
@@ -1356,7 +1418,7 @@ function plateFrames(page: Page, ms: number): Promise<{ w: number; h: number; ra
                     out.push({
                         w: plate.offsetWidth,
                         h: plate.offsetHeight,
-                        radii: [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius],
+                        radii: window.__usedRadii(plate),
                     });
                     if (performance.now() - t0 < ms) requestAnimationFrame(step);
                     else res(out);
@@ -1379,6 +1441,7 @@ function expectCircleFrame(f: { w: number; h: number; radii: string[] }, at: str
 function m1(): void {
     for (const [width, pos] of [[390, "mid"], [390, "end"], [1440, "end"]] as const) {
         test(`m1 at ${width}: a collapse from a run scrolled to its ${pos} seals round`, async ({ page }) => {
+            await pill(page);
             await page.setViewportSize({ width, height: 800 });
             await open7(page, "scene=dock&collapse=closed&maxw=220&kinds=" + encodeURIComponent("tab:Home,icon,icon,icon,icon,icon,icon,icon,tab:Settings"));
             await page.mouse.move(2, 2);
@@ -1399,7 +1462,8 @@ function m1(): void {
             await settle(page, 1500);
             const read = await readPlate(page);
             const sl = (await runAt(page)).pos;
-            if (sl > 0) expect(read.radii.some((r) => Math.abs(Number.parseFloat(r) - read.h / 2) > 0.5), `re-expanded at ${sl}: the cut returns (${JSON.stringify(read)})`).toBe(true);
+            // W-I.8 R-1 (RU-13): no cut returns to the plate; it rests a stadium scrolled or not.
+            if (sl > 0) expect(read.radii.every((r) => Math.abs(Number.parseFloat(r) - read.h / 2) <= 0.5), `re-expanded at ${sl}: the plate rests round (${JSON.stringify(read)})`).toBe(true);
         });
     }
 }
@@ -1407,6 +1471,7 @@ function m1(): void {
 /** M2: a vertical run whose seats fit has nothing to scroll; the flag says so too. */
 function m2(): void {
     test("m2 a vertical run whose seats fit scrolls at most the ring floor's shortfall, across the fit edge", async ({ page }) => {
+        await pill(page);
         test.setTimeout(240_000);
         await page.setViewportSize({ width: 600, height: 900 });
         const bad: unknown[] = [];
@@ -1428,6 +1493,7 @@ function m2(): void {
 function m4(): void {
     for (const width of [390, 1440]) {
         test(`m4 at ${width}: a layered overflowing run rests at its start, the leading corner round`, async ({ page }) => {
+            await pill(page);
             await page.setViewportSize({ width, height: 800 });
             await open7(page, "scene=layers&maxw=260");
             await page.mouse.move(2, 2);
@@ -1436,7 +1502,7 @@ function m4(): void {
                 const run = document.querySelector<HTMLElement>(".dock-run")!;
                 const plate = document.querySelector<HTMLElement>(".glass-dock > .dock-plate")!;
                 const cs = getComputedStyle(plate);
-                return { sl: run.scrollLeft, sw: run.scrollWidth, cw: run.clientWidth, h: plate.offsetHeight, lead: [cs.borderTopLeftRadius, cs.borderBottomLeftRadius] };
+                return { sl: run.scrollLeft, sw: run.scrollWidth, cw: run.clientWidth, h: plate.offsetHeight, lead: [window.__usedRadii(plate)[0], window.__usedRadii(plate)[3]] };
             });
             expect(r.sw, "the layered run overflows").toBeGreaterThan(r.cw);
             expect(r.sl, `rests at 0 (${JSON.stringify(r)})`).toBe(0);
@@ -1521,7 +1587,7 @@ function m3Summary(): void {
                 collapsed: document.querySelector(".glass-dock")!.classList.contains("collapsed"),
                 outline: s.outlineStyle,
                 radius: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius],
-                plate: getComputedStyle(plate).borderTopLeftRadius,
+                plate: window.__usedRadii(plate)[0],
             };
         });
         expect(r.summary && r.fv && r.collapsed, `Escape folds and focus stands on the summary (${JSON.stringify(r)})`).toBe(true);
@@ -1582,17 +1648,26 @@ function m3PressMidExpand(): void {
             if (coarse) await page.touchscreen.tap(sum.x + sum.width / 2, sum.y + sum.height / 2);
             else await page.mouse.click(sum.x + sum.width / 2, sum.y + sum.height / 2);
             await page.waitForTimeout(delay);
+            // W-I.8 R-1 (C-9, RU-22 (a)): hit follows paint, so the press is aimed at the part
+            // of the seat that paints, inside its lane and the plate. A seat with nothing
+            // painted yet is not under the press, and the press activates nothing.
             const at = await page.evaluate(() => {
-                const r = document.querySelector<HTMLElement>('[data-witness="S2"]')!.getBoundingClientRect();
-                return { x: r.left + r.width / 2, y: r.top + r.height / 2, morphing: document.querySelector(".glass-dock")!.hasAttribute("data-morphing") };
+                const el = document.querySelector<HTMLElement>('[data-witness="S2"]')!;
+                const v = window.__visibleBox(el);
+                const p = window.__plateBox();
+                const l = Math.max(v.l, p.left), r = Math.min(v.r, p.right);
+                const t = Math.max(v.t, p.top), b = Math.min(v.b, p.bottom);
+                return { x: (l + r) / 2, y: (t + b) / 2, painted: r - l > 4 && b - t > 4, morphing: document.querySelector(".glass-dock")!.hasAttribute("data-morphing") };
             });
-            if (coarse) await page.touchscreen.tap(at.x, at.y);
-            else await page.mouse.click(at.x, at.y);
+            if (at.painted) {
+                if (coarse) await page.touchscreen.tap(at.x, at.y);
+                else await page.mouse.click(at.x, at.y);
+            }
             await page.waitForTimeout(1500);
-            rows.push({ delay, morphing: at.morphing, clicks: await page.evaluate(() => (window as unknown as { __clicks: Record<string, number> }).__clicks.S2 ?? 0) });
+            rows.push({ delay, morphing: at.morphing, painted: at.painted, clicks: await page.evaluate(() => (window as unknown as { __clicks: Record<string, number> }).__clicks.S2 ?? 0) });
         }
-        expect(rows.some((r) => (r as { morphing: boolean }).morphing), `a press lands mid-morph (${JSON.stringify(rows)})`).toBe(true);
-        for (const r of rows) expect((r as { clicks: number }).clicks, `exactly once (${JSON.stringify(rows)})`).toBe(1);
+        expect(rows.some((r) => (r as { morphing: boolean; painted: boolean }).morphing && (r as { painted: boolean }).painted), `a press lands on the painted seat mid-morph (${JSON.stringify(rows)})`).toBe(true);
+        for (const r of rows) expect((r as { clicks: number }).clicks, `exactly once (${JSON.stringify(rows)})`).toBe((r as { painted: boolean }).painted ? 1 : 0);
     });
 }
 
@@ -2028,6 +2103,7 @@ for (const width of [1440, 390]) {
     test(`q1 O-186 at ${width}: a fit-content static dock under hover on every control keeps one rest corner, half its cross extent, no percentage`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 800 });
         // Every read is banked and judged at the end, so a RED names each path that fails
         // (the rest corner, and each hovered control's lens), not only the first.
@@ -2201,7 +2277,7 @@ function runRead(page: Page) {
         const plate = dock.querySelector<HTMLElement>(":scope > .dock-plate")!;
         const cs = getComputedStyle(plate);
         const half = Math.min(plate.offsetWidth, plate.offsetHeight) / 2;
-        const radii = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius];
+        const radii = window.__usedRadii(plate);
         return {
             collapsed: dock.classList.contains("collapsed"),
             fits: dock.hasAttribute("data-run-fits"),
@@ -2220,6 +2296,7 @@ function runRead(page: Page) {
 /** s1 (R1, O-205): a run's scrollable overflow is exactly the active face's content. */
 function s1(width: number): void {
     test(`s1 O-205 at ${width}: no collapsed dock has a scrolling run, and a hidden wider face adds nothing to a fitting run`, async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         const bad: unknown[] = [];
         for (const layers of [1, 0]) {
@@ -2273,7 +2350,7 @@ function fitRead(page: Page) {
         const plate = dock.querySelector<HTMLElement>(":scope > .dock-plate")!;
         const cs = getComputedStyle(plate);
         const half = Math.min(plate.offsetWidth, plate.offsetHeight) / 2;
-        const radii = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius];
+        const radii = window.__usedRadii(plate);
         const kids = [...run.children] as HTMLElement[];
         const at = (el: HTMLElement) => (vertical ? el.offsetTop : el.offsetLeft);
         const ext = (el: HTMLElement) => (vertical ? el.offsetHeight : el.offsetWidth);
@@ -2329,6 +2406,7 @@ async function expectFitting(page: Page, cell: string): Promise<void> {
  */
 function s2(width: number): void {
     test(`s2 O-201 at ${width}: at every cap through the fit edge the first and end seats keep their whole ring, and a run that hides nothing rests round`, async ({ page }) => {
+        await pill(page);
         test.setTimeout(420_000);
         await page.setViewportSize({ width, height: 844 });
         await open11(page, "scene=o201&at=end", 1000);
@@ -2369,6 +2447,7 @@ function s2(width: number): void {
  */
 function t1(): void {
     test("t1 O-201 vertical: through the fit edge the end seats keep their whole ring, bounded in the yield band", async ({ page }) => {
+        await pill(page);
         test.setTimeout(420_000);
         await page.goto("/tests-visual/release-10-1-5/critic-10.html?scene=seats&collapse=false&orientation=vertical&stageH=420&kinds=icon,icon,icon,icon,icon,icon");
         await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
@@ -2543,15 +2622,22 @@ test("m3 O-159 the dock README names every DockProps member and no other", async
     const table = readme.slice(readme.indexOf("## GlassDock props"), readme.indexOf("## Slots"));
     const named = [...table.matchAll(/^\| `(\w+)` \|/gm)].map((m) => m[1]).sort();
     expect(named).toEqual(members);
-    const delay = readFileSync(new URL("constants.ts", root), "utf8").match(/DOCK_COLLAPSE_DELAY_MS = (\d+)/)![1];
-    expect(readme, "the idle window is the constant's").toContain(`(${delay} ms)`);
+    // The waits by what opened the dock: a hover or a focus folds on the hover linger, a press,
+    // a mount and `expand()` on the idle window; each is named with its constant's value.
+    const constants = readFileSync(new URL("constants.ts", root), "utf8");
+    const ms = (name: string) => constants.match(new RegExp(`${name} = (\\d+)`))![1];
+    expect(readme, "the hover linger is the constant's").toContain(`\`DOCK_HOVER_LINGER_MS\` (${ms("DOCK_HOVER_LINGER_MS")} ms)`);
+    expect(readme, "the idle window is the constant's").toContain(`\`DOCK_COLLAPSE_DELAY_MS\` (${ms("DOCK_COLLAPSE_DELAY_MS")} ms;`);
 });
 
 test("m3 O-160 no cut-cap or clip keyframe carries a percentage radius", async () => {
     const { readFileSync } = await import("node:fs");
     const css = readFileSync(new URL("../src/components/dock/styles/run.css", import.meta.url), "utf8");
     const frames = [...css.matchAll(/@keyframes (gl-dock-(?:cap|clip)-[\w-]+) \{([\s\S]*?)\n\}/g)];
-    expect(frames.length).toBe(8);
+    // W-I.8 R-1 (RU-13): the cut cap's four keyframes leave with its writes to the plate;
+    // the run's four clip keyframes stay, and none of them carries a percentage.
+    expect(frames.filter(([, n]) => n!.startsWith("gl-dock-cap-")).length, "no cut-cap keyframe").toBe(0);
+    expect(frames.filter(([, n]) => n!.startsWith("gl-dock-clip-")).length, "the run's four clip keyframes").toBe(4);
     for (const [, name, body] of frames) {
         for (const decl of body!.matchAll(/radius:\s*([^;]+);/g)) expect(decl[1], `${name}`).not.toMatch(/%/);
     }

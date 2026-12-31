@@ -173,11 +173,13 @@ describe("W-FIELD — the forms-seam lane battery", () => {
         expect(register).toMatch(/outline-offset:\s*2px/);
         expect(register).not.toMatch(/outline:\s*none/);
 
-        // The steppers carry a resting material rather than the chromeless arm
-        // that painted nothing at rest on a 44×44 target.
+        // The steppers are signs in the field, in the full ink, each 4 px inside its line: a
+        // filled circle over the field broke the line that tells it.
         const step = read("src/components/number-field/NumberFieldStep.vue");
-        expect(step).toContain('emphasis="secondary"');
-        expect(step).not.toContain('emphasis="quiet"');
+        expect(step).toContain('emphasis="quiet"');
+        const sheet = strip(read(NF_SHEET)).replace(/\s+/g, " ");
+        expect(sheet).toContain("--button-quiet-ink: var(--foreground);");
+        expect(sheet).toContain("margin: 4px; inline-size: calc(var(--button-size) - 8px); block-size: calc(var(--button-size) - 8px);");
 
         const wrapper = mount({
             components: { NumberField, NumberFieldInput, NumberFieldStep },

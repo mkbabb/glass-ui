@@ -29,6 +29,13 @@ import {
 } from "../../src/components/menu";
 
 const params = new URLSearchParams(location.search);
+/* The docks' shape: `shape=` in the query, or a test's `__dockShape` (the tests of the stadium
+   itself take `shape="pill"`, the default being the rounded dock since the dock redesign). */
+const dockShape = (params.get("shape") ?? (window as unknown as { __dockShape?: string }).__dockShape) as
+    | "pill"
+    | "rounded"
+    | "card"
+    | undefined;
 const scene = params.get("scene") ?? "";
 const w = window as unknown as Record<string, unknown>;
 
@@ -94,6 +101,7 @@ const scenes: Record<string, Component> = {
                 h(
                     GlassDock,
                     {
+                        shape: dockShape,
                         fitContent: true,
                         collapse: collapseProp(),
                         ref: (dock: unknown) => {
@@ -133,6 +141,9 @@ const scenes: Record<string, Component> = {
         const persistent = params.get("persistent") === "1";
         const current = Number(params.get("current") ?? 0);
         const nest = params.get("nest") === "1";
+        // `?tabglyph=<px>`: the tab seats' glyphs carry an explicit size, so a fixture that
+        // needs a width does not take it from a glyph default (W-I.8 RU-55, k3).
+        const tabGlyph = params.get("tabglyph");
         const tab = (label: string, i: number) =>
             h(
                 DockControl,
@@ -141,7 +152,12 @@ const scenes: Record<string, Component> = {
                     "data-witness": `S${i + 1}`,
                     "aria-current": current === i + 1 ? "page" : undefined,
                 },
-                () => [glyph(), h("span", label)],
+                () => [
+                    tabGlyph
+                        ? h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", style: `width:${tabGlyph}px;height:${tabGlyph}px;flex-shrink:0` }, [h("circle", { cx: 12, cy: 12, r: 9, fill: "currentColor" })])
+                        : glyph(),
+                    h("span", label),
+                ],
             );
         const nested = (seats: unknown[]) => {
             if (!nest) return seats;
@@ -165,6 +181,7 @@ const scenes: Record<string, Component> = {
                     h(
                         GlassDock,
                         {
+                            shape: dockShape,
                             fitContent: params.get("fit") !== "0",
                             collapse: false,
                             orientation,
@@ -217,7 +234,7 @@ const scenes: Record<string, Component> = {
             stage(
                 h(
                     GlassDock,
-                    { fitContent: true, collapse: collapseProp() },
+                    { shape: dockShape, fitContent: true, collapse: collapseProp() },
                     {
                         default: () =>
                             h(
@@ -225,7 +242,7 @@ const scenes: Record<string, Component> = {
                                 {
                                     active: active.value,
                                     "onUpdate:active": (v: string) => (active.value = v),
-                                    showSwitcher: false,
+                                    showSwitcher: params.has("switcher"),
                                 },
                                 () => [
                                     h(DockLayer, { id: "actions", label: "Actions" }, () => [

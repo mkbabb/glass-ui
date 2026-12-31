@@ -30,8 +30,9 @@ interface IOShim {
     instances: { trigger(target: Element, isIntersecting?: boolean): void }[];
 }
 
-/** A strip whose layout box is 400×30 and whose painted box is `k` times that. */
-function harness(k: number) {
+/** A strip whose layout box is 400×30 and whose painted box is `k` times that, at `strip` px,
+ *  its tabs `off` px further in and `wide` px wider. */
+function harness(k: number, strip = 0, off = 0, wide = 0) {
     const model = ref("one");
     const writes: string[] = [];
     let container: HTMLElement | null = null;
@@ -61,7 +62,7 @@ function harness(k: number) {
                             containerRef.value = node;
                             container = node;
                             if (!node) return;
-                            node.getBoundingClientRect = () => rect(0, 400 * k, 30 * k);
+                            node.getBoundingClientRect = () => rect(strip, 400 * k, 30 * k);
                             Object.defineProperty(node, "offsetWidth", { configurable: true, value: 400 });
                             Object.defineProperty(node, "offsetHeight", { configurable: true, value: 30 });
                         },
@@ -80,7 +81,7 @@ function harness(k: number) {
                                     buttonRefs.value[i] = node;
                                     // Layout: tab i at x = 200·i, 100 wide, 30 tall.
                                     node.getBoundingClientRect = () =>
-                                        rect(200 * i * k, 100 * k, 30 * k);
+                                        rect(strip + 200 * i * k + off, 100 * k + wide, 30 * k);
                                 },
                             }),
                         ),
@@ -114,6 +115,39 @@ describe("useSelectionIndicator — layout-space measure", () => {
         const vm = wrapper.vm as unknown as { style: Record<string, string> };
         expect(vm.style.width).toBe("100px");
         expect(vm.style.translate).toBe("0px 0px");
+        wrapper.unmount();
+    });
+});
+
+// A 1px edge on a fraction of a device pixel is painted over two at half its ink: at a device
+// scale of 1 the dock's dials read 2.45:1 there. The plant is the place kept with its fraction.
+describe("useSelectionIndicator — the mark's sides land on device pixels", () => {
+    it.each([
+        [1, 0.25],
+        [1, 0.5],
+        [1, 0.75],
+        [2, 0.3],
+        [3, 0.4],
+    ])("at a device scale of %s with the strip and its tabs %s px off", async (dpr, off) => {
+        const was = window.devicePixelRatio;
+        Object.defineProperty(window, "devicePixelRatio", { configurable: true, value: dpr });
+        const strip = 10 + off;
+        const { Harness, model } = harness(1, strip, off / 3, off / 2);
+        const wrapper = mount(Harness, { attachTo: document.body });
+        model.value = "two";
+        await settle();
+        const { left, width, translate } = (wrapper.vm as unknown as { style: Record<string, string> }).style;
+        const start = strip + Number.parseFloat(left!) + Number.parseFloat(translate!);
+        const end = start + Number.parseFloat(width!);
+        const box = wrapper.findAll("button")[1]!.element.getBoundingClientRect();
+        for (const [side, tabSide] of [
+            [start, box.left],
+            [end, box.right],
+        ] as const) {
+            expect(Math.abs(side * dpr - Math.round(side * dpr)), "on a device pixel").toBeLessThan(1e-6);
+            expect(Math.abs(side - tabSide), "beside its tab").toBeLessThanOrEqual(0.5 / dpr + 1e-6);
+        }
+        Object.defineProperty(window, "devicePixelRatio", { configurable: true, value: was });
         wrapper.unmount();
     });
 });

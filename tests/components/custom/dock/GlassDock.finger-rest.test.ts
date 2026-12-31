@@ -4,8 +4,9 @@
 //
 // The lift is the engine's own sequence for a tap: the pointer's release, then the
 // compatibility mouse events (over, enter, move, down, the focus, up) and the click.
-// After it the dock is as after any tap on a phone: the tap's mouse rests on the seat,
-// so the dock stays open until a press elsewhere, which folds it.
+// After it the dock is as after any tap on a phone: W-I.8 R-2 (touch), a tap's dock
+// lingers from the lift and folds when the linger ends, and a press elsewhere folds it
+// at once.
 
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -63,17 +64,31 @@ it("holds an open dock under a resting finger", async () => {
     w.unmount();
 });
 
-it("after the lift, the dock is as after a tap: open until a press elsewhere", async () => {
+it("after the lift, the dock is as after a tap: it lingers from the lift (R-2)", async () => {
     const { w, root, seat } = mountOpen();
     await nextTick();
     vi.advanceTimersByTime(20);
     seat.dispatchEvent(new PointerEvent("pointerdown", touch));
     vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
     lift(root, seat);
-    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS * 3);
+    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
     await nextTick();
     expect(root.classList.contains("expanded"), "after the lift").toBe(true);
     expect(document.activeElement, "the tapped seat keeps focus").toBe(seat);
+    vi.advanceTimersByTime(100);
+    await nextTick();
+    expect(root.classList.contains("collapsed"), "the linger from the lift").toBe(true);
+    w.unmount();
+});
+
+it("after the lift, a press elsewhere folds it at once", async () => {
+    const { w, root, seat } = mountOpen();
+    await nextTick();
+    vi.advanceTimersByTime(20);
+    seat.dispatchEvent(new PointerEvent("pointerdown", touch));
+    lift(root, seat);
+    await nextTick();
+    expect(root.classList.contains("expanded"), "after the lift").toBe(true);
 
     // A press elsewhere on the page folds it, as after any tap.
     document.body.dispatchEvent(new PointerEvent("pointerdown", touch));

@@ -7,12 +7,11 @@
 //
 // I-3: a collapsed horizontal dock was always drawn as `--radius-circle` (50%). A dock
 // whose `#persistent` control sits beside the summary is two cells wide, so 50% drew an
-// oval lozenge over 40 px (atlas F-20). A stadium dock takes half its cross extent there,
-// a capsule; a finite shape keeps a 16 px bar corner (`--radius-pill`).
+// oval lozenge over 40 px (atlas F-20). Every dock of one line is a capsule now.
 //
 // jsdom has no cascade, so these are source detectors on comment-stripped CSS. The
 // engine half is atlas's `PlateDock.browser.spec.ts` (computed `scale` under hover and
-// the collapsed dock's used radius, in three engines). Both arms fail on c3b73337a.
+// the collapsed dock's used radius, in three engines). I-2 fails on c3b73337a.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -26,11 +25,12 @@ function cssFiles(dir: string): string[] {
         .map((e) => join(e.parentPath ?? (e as unknown as { path: string }).path, e.name).slice(process.cwd().length + 1));
 }
 
-/** Every `…:hover… { … }` block whose body declares `scale` or `transform`. */
+/** Every `…:hover… { … }` block that scales a control's own box. The hover's plate is the
+ *  seat's `::before`, which grows from 0.8 to the seat's own box under a still icon. */
 function hoverScales(css: string): string[] {
     const out: string[] = [];
     for (const m of decomment(css).matchAll(/([^{};]*:hover[^{]*)\{([^{}]*)\}/g))
-        if (/(^|[\s;])(scale|transform)\s*:/.test(m[2])) out.push(m[1].trim());
+        if (/(^|[\s;])(scale|transform)\s*:/.test(m[2]) && !/::before\s*$/.test(m[1])) out.push(m[1].trim());
     return out;
 }
 
@@ -50,31 +50,14 @@ describe("U/B8r I-2: no dock control scales on hover", () => {
 });
 
 describe("U/B8r I-3: the two-cell collapsed dock is not drawn as a circle", () => {
-    const morph = decomment(read("src/components/dock/styles/morph.css"));
-    const run = decomment(read("src/components/dock/styles/run.css"));
-
-    it("the circle stays for the square collapsed dock of a finite shape", () => {
-        expect(morph).toMatch(
-            /\.glass-dock\.collapsed:not\(\[data-morphing\]\):not\(\.vertical\):not\(\.shape-pill\)\s*\{\s*border-radius:\s*var\(--radius-circle\);/,
-        );
-    });
-
-    it("a finite-shape collapsed dock with a persistent control beside a summary keeps the bar corner", () => {
-        expect(morph).toMatch(
-            /\.glass-dock\.collapsed:not\(\[data-morphing\]\):not\(\.vertical\):not\(\.shape-pill\)\[data-persistent\]\[data-summary\]\[data-summary="filled"\]\s*\{\s*border-radius:\s*var\(--radius-pill\);/,
-        );
-    });
-
-    it("the stadium's corner is half its cross extent in every posture: a circle on one cell, a capsule on two", () => {
-        expect(run).toMatch(/\.glass-dock\.shape-pill\s*\{\s*border-radius:\s*var\(--dock-cap-rest\);/);
-        // Bounded by the dock's radius token, the stadium by default: a host's
-        // `--radius-dock: 1rem` is the bar corner in every posture.
-        expect(run).toMatch(/--dock-cap-rest:\s*min\(var\(--radius-dock\), calc\(var\(--dock-cross\) \/ 2\)\)/);
-        // The cross extent is the measure, and before the script runs the same extent
-        // from the density tokens: the first paint is already a stadium.
-        expect(run).toMatch(/--dock-cross:\s*var\(\s*--dock-plate-cross-px,\s*calc\(var\(--dock-layer-height\) \+ 2 \* var\(--dock-padding-block\)\)\s*\)/);
-        expect(run).toMatch(/\.glass-dock\.vertical\s*\{\s*--dock-cross:\s*var\(\s*--dock-plate-cross-px,\s*calc\(var\(--dock-control-size\) \+ 2 \* var\(--dock-padding-inline\)\)\s*\)/);
-        // Mid-morph the corner's morph-axis radius is divided by the box's scale.
-        expect(run).toMatch(/\.glass-dock\.shape-pill\[data-morphing\]:not\(\.vertical\)\s*\{\s*border-radius:\s*calc\(var\(--dock-cap-rest\) \/ max\(var\(--dock-size-scale, 1\), 0\.06\)\) \/\s*var\(--dock-cap-rest\);/);
+    it("every dock of one line is a capsule: no posture and no shape sets a corner of its own", () => {
+        // 9999 px is half the cross extent at any height: a circle on one cell, a capsule on two.
+        // The outline draws the same (outline.ts); a dock open to more than one line keeps one
+        // row's end, which useDockGlass writes as `--_dock-corner`.
+        const css = cssFiles("src/components/dock/styles").map((f) => decomment(read(f))).join("\n");
+        expect(css).toMatch(/\.glass-dock\s*\{[^{}]*border-radius:\s*var\(--_dock-corner, 9999px\);/);
+        expect(css).not.toMatch(/\.shape-(pill|rounded|card)/);
+        expect(css).not.toMatch(/--radius-(dock|circle)\b/);
+        for (const [rule] of css.matchAll(/\.glass-dock[^{},]*\.(?:collapsed|expanded)[^{},]*\{[^{}]*\}/g)) expect(rule).not.toMatch(/border-radius/);
     });
 });

@@ -382,26 +382,10 @@ describe("glass material — the structural invariants", () => {
         expect(declarations[0]).toContain("rim.css");
     });
 
-    it("carries ONE static white leg per plate, and dark sits at or below light", () => {
-        // Five sources of white on one surface is not a catch-light, it is a wash. The
-        // dark arm inverts the shipped doctrine deliberately: a 0.40 white ring over a
-        // near-black page is the brightest thing on the screen, not a silhouette.
-        // The alpha is `calc(<literal> * var(--glass-level))`: the level term is what
-        // makes the a11y brackets reach the rim through the ONE clarity knob, so the
-        // literal is read out of the calc rather than off a bare number.
-        const alphaOf = (css: string): number[] =>
-            Array.from(
-                stripComments(css).matchAll(
-                    /--glass-rim-top:[^;]*hsl\(0 0% 100% \/ calc\(([\d.]+) \* var\(--glass-level\)\)\)/g,
-                ),
-                (m) => Number.parseFloat(m[1]),
-            );
-        const lightLegs = alphaOf(read("src/styles/tokens/glass-fx.css"));
-        const darkLegs = alphaOf(read("src/styles/tokens/dark-arm.css"));
-        expect(lightLegs, "light rim declares exactly one level-scaled lit leg").toHaveLength(1);
-        expect(darkLegs, "dark rim declares exactly one level-scaled lit leg").toHaveLength(1);
-        expect(lightLegs[0]).toBeLessThanOrEqual(0.12);
-        expect(darkLegs[0]).toBeLessThanOrEqual(lightLegs[0]);
+    it("carries no white leg on a plate, in light or dark", () => {
+        // The owner, 2026-12-30: no painted light. An edge is one even line.
+        for (const file of styleFiles())
+            expect(stripComments(readFileSync(file, "utf8")), `${file} paints a rim`).not.toMatch(/--glass-rim-(top|bottom)/);
 
         // The struck legs stay struck. Each was a separate white source on the same box.
         for (const dead of [
@@ -802,38 +786,6 @@ describe("grasp register — the material answers the hand", () => {
         );
     });
 
-    it("is MOUNTED by its named consumer, on the plate that carries the hold", () => {
-        // §5.1's E-3 naming duty, checked instead of asserted. Both consumers put
-        // `data-held` on a ROOT that carries no plate while the glass sat on a
-        // descendant, so the register was structurally unmatchable and the gate could
-        // not see it: the arms only ever read grasp.css.
-        const consumers = [
-            ["src/components/dock/GlassDock.vue", "dock-plate"],
-        ] as const;
-        for (const [file, plateClass] of consumers) {
-            const source = read(file);
-            // The element carrying the plate class also carries the hold…
-            const plateTag = new RegExp(`<[^>]*${plateClass}[^>]*>`).exec(source);
-            expect(plateTag, `${file}: no ${plateClass} element`).not.toBeNull();
-            expect(
-                plateTag![0],
-                `${file}: ${plateClass} does not carry the hold — the register cannot match it`,
-            ).toContain("data-held");
-            // …and both carriers mount inside it, unmounting on the release's own
-            // transitionend rather than on a timer.
-            expect(source, `${file}: no rest carrier`).toContain(
-                'class="glass-grasp-carrier" data-grasp="rest"',
-            );
-            expect(source, `${file}: no grasp carrier`).toMatch(
-                /class="glass-grasp-carrier"\s+data-grasp="grasp"/,
-            );
-            expect(source, `${file}: carriers unmount on a timer`).toContain(
-                "@transitionend",
-            );
-            expect(source).not.toMatch(/setTimeout\([^)]*grasp/i);
-        }
-    });
-
     // ── The register's hosts, DISCOVERED from the mounts ──────────────────────────
     // Not a hard-coded pair. A third consumer inherits every arm below by MOUNTING the
     // carriers, not by someone remembering to add it to a list here — which is the only
@@ -948,11 +900,10 @@ describe("grasp register — the material answers the hand", () => {
     };
 
     it("DISCOVERS its hosts from the mounts — no hard-coded pair", () => {
-        // The list this replaces named two files. An arm that names its subjects can
-        // only ever certify the subjects someone remembered, which is the same defect
-        // as a register that enumerates rung classes.
-        expect(graspHosts.length, "no grasp mounts found — the discovery is broken")
-            .toBeGreaterThanOrEqual(2);
+        // No part of glass mounts the carriers now: the dock answers a hold by its seat's fill
+        // (dock/styles/controls/seat.css), over glass that does not change. The register stays
+        // for a site's own surface, and the arms below read any part that mounts it again.
+        expect(graspHosts.map((host) => host.file)).toEqual([]);
         for (const host of graspHosts) {
             expect(host.classes, `${host.file}: the grasp host carries no class`)
                 .not.toEqual([]);

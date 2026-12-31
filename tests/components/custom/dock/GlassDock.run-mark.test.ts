@@ -1,338 +1,215 @@
-// A navigation run's active mark. A run whose destination carries `aria-current` paints
-// ONE selected plate (an inert `.dock-run-mark` element the run renders while marked) and
-// moves it between seats on the dock spring; the marked seat stops painting its own
-// selected fill. The mark is no seat: the horizontal run's `::before` and `::after` stay
-// its reserve boxes, and no seat enumeration counts it. A seat inside its own scroller is
-// not on the run's coordinates and keeps its own plate. The glide itself (intermediate
-// positions, reduced motion cutting it) is measured in the engines, not here.
+// A navigation run's mark. The seat that carries `aria-current` paints its own fill
+// (controls/mark.css). When the attribute moves, one inert element (`.dock-run-mark`) crosses
+// from the old seat to the new one and is gone when it lands; both seats hold their fill clear
+// on the way. It is no seat: nothing that counts or roves the run's seats sees it. A current
+// item inside a composite that is no seat of the run (a pager, a step list), or inside a
+// scroller of its own, draws no crossing. `travel.fixture.ts` plays the crossing on the test's
+// clock, from the boxes the test gives.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
-import { describe, expect, it, vi } from "vitest";
-import { h, nextTick, ref } from "vue";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { h, nextTick, ref, type VNode } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
 import DockControl from "@glass/components/dock/DockControl.vue";
 import { isRunSeat } from "@glass/components/dock/composables/useDockRunMark";
+import { playsAnimations, type Played } from "./travel.fixture";
 
 const RUN_CSS = readFileSync(resolve(process.cwd(), "src/components/dock/styles/run.css"), "utf8")
     .replace(/\/\*[\s\S]*?\*\//g, "");
 
-const frame = (): Promise<void> => new Promise((r) => requestAnimationFrame(() => r()));
+/** A stage scales the page by this. */
+let zoom = 1;
+/** Seats of 60 by 40, 8 apart, from the run's start. */
+const boxes = (el: Element) => {
+    const k = zoom;
+    const at = (left: number, top: number, width: number, height: number) => ({ left: left * k, top: top * k, width: width * k, height: height * k });
+    const run = el.closest(".dock-run");
+    if (!run || el === run) return at(100, 800, 320, 52);
+    const seats = [...run.querySelectorAll("[data-n]")];
+    const i = seats.indexOf(el);
+    return i < 0 ? at(100, 800, 0, 0) : at(100 + i * 68, 806, 60, 40);
+};
 
-async function settle(): Promise<void> {
-    await nextTick();
-    await nextTick();
-    await frame();
-}
+const markOf = (run: Element): HTMLElement | null => run.querySelector(":scope > .dock-run-mark");
+const tab = (i: number, current: number | null): VNode =>
+    h(DockControl, { shape: "tab", "data-n": i, "aria-current": current === i ? "page" : undefined }, () => `T${i}`);
 
-const markOf = (run: Element): Element | null => run.querySelector(":scope > .dock-run-mark");
-
-// happy-dom reads no `overflow` from a stylesheet (""), which the mark would take for a
-// scroller around a seat nested in the run; a browser reads `visible`, so resolve it the same way.
-function visibleOverflow() {
-    const real = window.getComputedStyle.bind(window);
-    return vi.spyOn(window, "getComputedStyle").mockImplementation(
-        (el, pseudo) =>
-            new Proxy(real(el, pseudo), {
-                get(target, prop) {
-                    const value = Reflect.get(target, prop, target);
-                    if ((prop === "overflowX" || prop === "overflowY") && value === "") return "visible";
-                    return typeof value === "function" ? value.bind(target) : value;
-                },
-            }),
-    );
-}
-
-function navDock(current: { value: number | null }, wrap?: "scroller") {
-    const tabs = () =>
-        ["A", "B", "C"].map((label, i) =>
-            h(
-                DockControl,
-                { shape: "tab", "aria-current": current.value === i ? "page" : undefined },
-                () => label,
-            ),
+describe("the run's mark", () => {
+    let played: Played[];
+    let restore: () => void;
+    beforeEach(() => {
+        zoom = 1;
+        vi.useFakeTimers();
+        ({ played, restore } = playsAnimations(boxes));
+        // happy-dom reads no `overflow` from a sheet (""), which the mark would take for a scroller.
+        const real = window.getComputedStyle.bind(window);
+        vi.spyOn(window, "getComputedStyle").mockImplementation(
+            (el, pseudo) =>
+                new Proxy(real(el, pseudo), {
+                    get(target, prop) {
+                        const value = Reflect.get(target, prop, target);
+                        if ((prop === "overflowX" || prop === "overflowY") && value === "") return "visible";
+                        return typeof value === "function" ? value.bind(target) : value;
+                    },
+                }),
         );
-    return mount(GlassDock, {
-        props: { collapse: "open" as const },
-        slots: {
-            default: () => (wrap ? h("div", { style: "overflow-x: auto" }, tabs()) : tabs()),
-        },
-        attachTo: document.body,
+        Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, get(this: HTMLElement) { return this.matches(".dock-run") ? 320 : 0; } });
     });
-}
+    afterEach(() => {
+        Reflect.deleteProperty(HTMLElement.prototype, "offsetWidth");
+        vi.restoreAllMocks();
+        restore();
+        vi.useRealTimers();
+        document.body.innerHTML = "";
+    });
 
-describe("the run's active mark", () => {
-    it("is drawn while a seat is the run's destination, and only then", async () => {
-        const current = ref<number | null>(1);
-        const wrapper = navDock(current);
-        await settle();
+    async function dock(slot: () => VNode | VNode[]) {
+        const wrapper = mount(GlassDock, { props: { collapse: "open" as const }, slots: { default: slot }, attachTo: document.body });
+        await vi.advanceTimersByTimeAsync(20);
         const run = wrapper.find(".dock-run").element as HTMLElement;
-        const mark = markOf(run);
-        expect(mark).not.toBeNull();
-        expect(mark?.getAttribute("aria-hidden")).toBe("true");
-        expect(mark?.hasAttribute("tabindex")).toBe(false);
-        for (const prop of ["x", "y", "w", "h", "r"])
-            expect(run.style.getPropertyValue(`--dock-run-mark-${prop}`)).toMatch(/px$/);
+        const move = async (write: () => void) => {
+            write();
+            await nextTick();
+            await vi.advanceTimersByTimeAsync(0);
+            await nextTick();
+        };
+        return { wrapper, run, move };
+    }
+    const land = () => vi.advanceTimersByTimeAsync(3000);
 
-        current.value = null;
-        await settle();
-        await new Promise((r) => setTimeout(r, 0));
-        await nextTick();
+    it("crosses from the old seat to the new one, and is in the page only while it does", async () => {
+        const current = ref<number | null>(0);
+        const { wrapper, run, move } = await dock(() => [0, 1, 2].map((i) => tab(i, current.value)));
+        expect(markOf(run), "at rest the seat paints itself").toBeNull();
+        await move(() => (current.value = 2));
+        const mark = markOf(run)!;
+        expect(mark).not.toBeNull();
+        expect(mark.getAttribute("aria-hidden")).toBe("true");
+        // Laid where it lands: the third seat, 136 px along, less the run's own start.
+        expect([mark.style.left, mark.style.top]).toEqual(["136px", "6px"]);
+        const travel = played.filter((p) => p.el === mark && !p.pseudo).at(-1)!;
+        expect(travel.frames[0]).toEqual({ translate: "-136.000px 0.000px" });
+        expect(travel.frames.at(-1)).toEqual({ translate: "0.000px 0.000px" });
+        // Both seats hold their own fill clear meanwhile.
+        const held = played.filter((p) => p.state === "running" && p.el.matches("[data-n]")).map((p) => p.el.getAttribute("data-n"));
+        expect(played.filter((p) => p.el.matches("[data-n]") && JSON.stringify(p.frames) === '{"backgroundColor":["transparent","transparent"]}').map((p) => p.el.getAttribute("data-n")).sort()).toEqual(["0", "2"]);
+        expect(held.every((n) => n === "0" || n === "2")).toBe(true);
+        await land();
         expect(markOf(run)).toBeNull();
         wrapper.unmount();
     });
 
-    it("takes its first measure in the next frame, not in the mount task", async () => {
-        const current = ref<number | null>(1);
-        const wrapper = navDock(current);
-        await nextTick();
-        const run = wrapper.find(".dock-run").element as HTMLElement;
+    it("turns to a third seat from where it is drawn", async () => {
+        const current = ref<number | null>(0);
+        const { wrapper, run, move } = await dock(() => [0, 1, 2].map((i) => tab(i, current.value)));
+        await move(() => (current.value = 2));
+        await vi.advanceTimersByTimeAsync(80);
+        await move(() => (current.value = 0));
+        const travel = played.filter((p) => p.el === markOf(run) && !p.pseudo).at(-1)!;
+        const from = Number.parseFloat(String(travel.frames[0]!.translate));
+        expect(from).toBeGreaterThan(1);
+        expect(from).toBeLessThan(136);
+        await land();
         expect(markOf(run)).toBeNull();
-        await frame();
-        await nextTick();
+        wrapper.unmount();
+    });
+
+    it("draws no crossing where nothing was current before, or nothing is after", async () => {
+        const current = ref<number | null>(null);
+        const { wrapper, run, move } = await dock(() => [0, 1].map((i) => tab(i, current.value)));
+        await move(() => (current.value = 1));
+        expect(markOf(run)).toBeNull();
+        await move(() => (current.value = null));
+        expect(markOf(run)).toBeNull();
+        wrapper.unmount();
+    });
+
+    it.each([
+        ["a scroller of its own", (kids: VNode[]) => h("div", { style: "overflow-x: auto" }, kids), false],
+        ["a group a site makes of the seats", (kids: VNode[]) => h("div", { role: "group", "aria-label": "Sections" }, kids), true],
+    ])("the seats in %s", async (_, wrap, crosses) => {
+        const current = ref<number | null>(0);
+        const { wrapper, run, move } = await dock(() => wrap([0, 1, 2].map((i) => tab(i, current.value))));
+        await move(() => (current.value = 1));
+        expect(markOf(run) !== null).toBe(crosses);
+        wrapper.unmount();
+    });
+
+    it("reads the current link inside a declared seat", async () => {
+        const current = ref(0);
+        const { wrapper, run, move } = await dock(() =>
+            [0, 1].map((i) => h("div", { "data-glass-dock-seat": "" }, h("a", { href: "#", "data-n": i, "aria-current": current.value === i ? "page" : undefined }, `L${i}`))),
+        );
+        await move(() => (current.value = 1));
         expect(markOf(run)).not.toBeNull();
         wrapper.unmount();
     });
 
-    it("leaves a destination inside its own scroller to paint itself", async () => {
-        const current = ref<number | null>(0);
-        const wrapper = navDock(current, "scroller");
-        await settle();
-        expect(markOf(wrapper.find(".dock-run").element)).toBeNull();
+    it("a composite's own current item is not the run's", async () => {
+        const step = ref(0);
+        const { wrapper, run, move } = await dock(() => [
+            h("button", { type: "button" }, "Back"),
+            h("div", { role: "group", "aria-label": "Steps" }, [0, 1].map((i) => h("button", { type: "button", "data-n": i, "aria-current": step.value === i ? "true" : undefined }, `${i}`))),
+        ]);
+        await move(() => (step.value = 1));
+        expect(markOf(run)).toBeNull();
         wrapper.unmount();
-    });
-
-    it("is one plate on the run, under the seats, and the marked seat paints no plate of its own", () => {
-        const mark =
-            RUN_CSS.match(/\.glass-dock :where\(\.dock-layers\) > \.dock-run > \.dock-run-mark\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(mark).toMatch(/position:\s*absolute/);
-        expect(mark).toMatch(/z-index:\s*-1/);
-        expect(mark).toMatch(/pointer-events:\s*none/);
-        // Logical offsets: a live change of direction mirrors the mark with the seats.
-        expect(mark).toMatch(/inset-inline-start:\s*var\(--dock-run-mark-x\)/);
-        expect(mark).toMatch(/inset-block-start:\s*var\(--dock-run-mark-y\)/);
-        expect(mark).not.toMatch(/translate:|\bleft:/);
-        expect(mark).toMatch(/background:\s*var\(--dock-control-active-bg\)/);
-        expect(RUN_CSS).toMatch(
-            /\.dock-run\[data-marked\] \[data-glass-dock-seat\] \[aria-current\]:not\(\[aria-current="false"\]\)\s*\{\s*background-color:\s*transparent;\s*box-shadow:\s*none;\s*backdrop-filter:\s*none;/,
-        );
-        // Only the seats the mark can reach give up their plate, or take it back under
-        // reduced motion: a composite's own current item keeps its marker.
-        expect(RUN_CSS).not.toMatch(/\[data-marked\] \[aria-current\]/);
-        // The run says it is marked on its own element (GlassDock), so no rule asks a
-        // `:has()` about the mark: a `> *` subject part after one restyled the run's
-        // seats on every insertion in a page that marks its root as a `:has()` subject.
-        expect(RUN_CSS).not.toMatch(/:has\(> \.dock-run-mark\)/);
-        // No pseudo-element of the run is the mark: `::before` and `::after` are the
-        // horizontal run's reserve boxes, gated on a seat, never on the mark.
-        expect(RUN_CSS).not.toMatch(/data-run-mark/);
-        expect(RUN_CSS).toMatch(/\.dock-run:has\(> :not\(\.dock-run-mark\)\)::before/);
-        expect(RUN_CSS).not.toMatch(/\.dock-run:has\(> \*\)/);
-    });
-
-    it("a current item inside a seat that is not the run's destination draws no mark", async () => {
-        // A composite in the run (a pager, a step list) marks its own current item; it is
-        // no seat, so the mark neither lands there nor passes over a current seat after it.
-        const spy = visibleOverflow();
-        const width = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth");
-        Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
-            configurable: true,
-            get(this: HTMLElement) {
-                return this.matches("a") ? 77 : 24;
-            },
-        });
-        const home = ref(false);
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "open" as const },
-            slots: {
-                default: () => [
-                    h("button", { type: "button" }, "Back"),
-                    h("div", { role: "group", "aria-label": "Steps" }, [
-                        h("button", { type: "button" }, "1"),
-                        h("button", { type: "button", "aria-current": "true" }, "2"),
-                    ]),
-                    h("a", { href: "#home", "aria-current": home.value ? "page" : undefined }, "Home"),
-                ],
-            },
-            attachTo: document.body,
-        });
-        try {
-            await settle();
-            const run = wrapper.find(".dock-run").element as HTMLElement;
-            expect(markOf(run)).toBeNull();
-            expect(run.hasAttribute("data-marked")).toBe(false);
-            home.value = true;
-            await settle();
-            await nextTick();
-            expect(markOf(run)).not.toBeNull();
-            expect(run.style.getPropertyValue("--dock-run-mark-w")).toBe("77px");
-        } finally {
-            wrapper.unmount();
-            spy.mockRestore();
-            if (width) Object.defineProperty(HTMLElement.prototype, "offsetWidth", width);
-            else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetWidth;
-        }
-    });
-
-    it.each([
-        [
-            "a declared seat that a site holds in a group of its own",
-            () =>
-                h("div", { role: "group", "aria-label": "Sections" }, ["A", "B", "C"].map((label, i) =>
-                    h(DockControl, { shape: "tab", "aria-current": i === 1 ? "location" : undefined }, () => label),
-                )),
-        ],
-        [
-            "the current link inside a declared seat",
-            () => h("div", { "data-glass-dock-seat": "" }, h("a", { href: "#home", "aria-current": "page" }, "Home")),
-        ],
-    ])("still marks %s", async (_, slot) => {
-        const spy = visibleOverflow();
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "open" as const },
-            slots: { default: slot },
-            attachTo: document.body,
-        });
-        try {
-            await settle();
-            await nextTick();
-            expect(markOf(wrapper.find(".dock-run").element)).not.toBeNull();
-        } finally {
-            wrapper.unmount();
-            spy.mockRestore();
-        }
     });
 
     it("is no seat: not a roving stop, and the run stays a toolbar of its seats", async () => {
-        const current = ref<number | null>(1);
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "open" as const },
-            slots: {
-                default: () =>
-                    ["A", "B", "C"].map((label, i) =>
-                        h(
-                            DockControl,
-                            { label, "aria-current": current.value === i ? "page" : undefined },
-                            () => label,
-                        ),
-                    ),
-            },
-            attachTo: document.body,
-        });
-        await settle();
-        await nextTick();
-        const run = wrapper.find(".dock-run").element as HTMLElement;
-        const mark = markOf(run);
-        expect(mark).not.toBeNull();
-        expect(isRunSeat(mark as Element)).toBe(false);
+        const current = ref<number | null>(0);
+        const { wrapper, run, move } = await dock(() => [0, 1, 2].map((i) => tab(i, current.value)));
+        await move(() => (current.value = 1));
+        const mark = markOf(run)!;
+        expect(isRunSeat(mark)).toBe(false);
         expect([...run.children].filter(isRunSeat)).toHaveLength(3);
         expect(run.getAttribute("role")).toBe("toolbar");
-        expect(mark?.hasAttribute("tabindex")).toBe(false);
+        expect(mark.hasAttribute("tabindex")).toBe(false);
         wrapper.unmount();
     });
 
-    it("mounts and marks without a ResizeObserver", async () => {
+    it("mounts and crosses without a ResizeObserver", async () => {
         const saved = globalThis.ResizeObserver;
         // @ts-expect-error: a host with no ResizeObserver
         delete globalThis.ResizeObserver;
         try {
-            const current = ref<number | null>(1);
-            const wrapper = navDock(current);
-            await settle();
-            await nextTick();
-            expect(markOf(wrapper.find(".dock-run").element)).not.toBeNull();
+            const current = ref<number | null>(0);
+            const { wrapper, run, move } = await dock(() => [0, 1].map((i) => tab(i, current.value)));
+            await move(() => (current.value = 1));
+            expect(markOf(run)).not.toBeNull();
             wrapper.unmount();
         } finally {
             globalThis.ResizeObserver = saved;
         }
     });
 
-    it("re-measures when any seat resizes, not only the run and the destination", async () => {
-        // A seat BEFORE the destination that widens shifts the destination along a run
-        // whose own size holds (a phone-width or fixed-width dock): its resize must reach
-        // the mark. The stub records what the mark's own observer watches (other dock
-        // composables observe seats for their own reasons).
-        const saved = globalThis.ResizeObserver;
-        let observed = new Set<Element>();
-        globalThis.ResizeObserver = class {
-            own = new Set<Element>();
-            observe(el: Element) {
-                this.own.add(el);
-                if (new Error().stack?.includes("useDockRunMark")) observed = this.own;
-            }
-            unobserve(el: Element) {
-                this.own.delete(el);
-            }
-            disconnect() {
-                this.own.clear();
-            }
-        } as unknown as typeof ResizeObserver;
-        try {
-            const current = ref<number | null>(2);
-            const wrapper = navDock(current);
-            await settle();
-            await nextTick();
-            const run = wrapper.find(".dock-run").element as HTMLElement;
-            const seats = [...run.children].filter(isRunSeat);
-            expect(seats.length).toBe(3);
-            for (const seat of seats) expect(observed.has(seat)).toBe(true);
-            expect(observed.has(run)).toBe(true);
-            expect(observed.has(markOf(run) as Element)).toBe(false);
-            wrapper.unmount();
-        } finally {
-            globalThis.ResizeObserver = saved;
-        }
+    it("reads layout lengths, so a zoom above the run scales it once", async () => {
+        zoom = 1.25;
+        const current = ref<number | null>(0);
+        const { wrapper, run, move } = await dock(() => [0, 1, 2].map((i) => tab(i, current.value)));
+        await move(() => (current.value = 1));
+        const { left, top } = markOf(run)!.style;
+        expect([Number.parseFloat(left), Number.parseFloat(top)]).toEqual([68, 6]);
+        wrapper.unmount();
     });
 
-    it("measures layout boxes, so a zoom or a transform above the run scales the plate once", async () => {
-        // The dock sits in a stage scaled by 1.25: every viewport rect is the layout box
-        // times 1.25, and the run lays out and then scales the mark's lengths itself. So
-        // the lengths written on the run are the seat's layout box, not its rect.
-        const K = 1.25;
-        const seatBox = { left: 40, top: 4, width: 100, height: 36 };
-        const proto = HTMLElement.prototype;
-        const saved = new Map<PropertyKey, PropertyDescriptor | undefined>();
-        const stub = (key: string, get: (el: HTMLElement) => unknown) => {
-            saved.set(key, Object.getOwnPropertyDescriptor(proto, key));
-            Object.defineProperty(proto, key, { configurable: true, get() { return get(this); } });
-        };
-        const current = (el: HTMLElement) => el.matches('[aria-current="page"]');
-        stub("offsetParent", (el) => (current(el) ? el.closest(".dock-run") : null));
-        stub("offsetLeft", (el) => (current(el) ? seatBox.left : 0));
-        stub("offsetTop", (el) => (current(el) ? seatBox.top : 0));
-        stub("offsetWidth", (el) => (current(el) ? seatBox.width : 0));
-        stub("offsetHeight", (el) => (current(el) ? seatBox.height : 0));
-        const rect = Element.prototype.getBoundingClientRect;
-        Element.prototype.getBoundingClientRect = function (this: Element) {
-            const b = current(this as HTMLElement) ? seatBox : { left: 0, top: 0, width: 0, height: 0 };
-            return DOMRect.fromRect({ x: b.left * K, y: b.top * K, width: b.width * K, height: b.height * K });
-        };
-        try {
-            const wrapper = navDock(ref<number | null>(1));
-            await settle();
-            await nextTick();
-            const run = wrapper.find(".dock-run").element as HTMLElement;
-            const read = (k: string) => run.style.getPropertyValue(`--dock-run-mark-${k}`);
-            expect([read("x"), read("y"), read("w"), read("h")]).toEqual(["40px", "4px", "100px", "36px"]);
-            wrapper.unmount();
-        } finally {
-            Element.prototype.getBoundingClientRect = rect;
-            for (const [key, desc] of saved) {
-                if (desc) Object.defineProperty(proto, key, desc);
-                else delete (proto as unknown as Record<PropertyKey, unknown>)[key];
-            }
-        }
+    it("lies under the seats, and `:has()` never asks about it", () => {
+        const mark = RUN_CSS.match(/\.glass-dock :where\(\.dock-layers\) > \.dock-run > \.dock-run-mark\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(mark).toMatch(/position:\s*absolute/);
+        expect(mark).toMatch(/z-index:\s*-1/);
+        expect(mark).toMatch(/pointer-events:\s*none/);
+        // A `:has()` about the mark restyled every seat each time it came and went.
+        expect(RUN_CSS).not.toMatch(/:has\(> \.dock-run-mark\)/);
+        expect(RUN_CSS).toMatch(/\.dock-run:has\(> :not\(\.dock-run-mark\)\)::before/);
+        expect(RUN_CSS).not.toMatch(/\.dock-run:has\(> \*\)/);
     });
 
-    it("glides on the dock spring preset, never a literal", () => {
-        const src = readFileSync(
-            resolve(process.cwd(), "src/components/dock/composables/useDockRunMark.ts"),
-            "utf8",
-        );
-        expect(src).toMatch(/useDockSpring\(DOCK_SPRING\)/);
-        const constants = readFileSync(resolve(process.cwd(), "src/components/dock/constants.ts"), "utf8");
-        expect(constants).toMatch(/springPreset\("dock"\)\.response/);
+    it("rides the dock's spring preset, never a literal", () => {
+        const read = (f: string) => readFileSync(resolve(process.cwd(), f), "utf8");
+        expect(read("src/components/dock/composables/useDockRunMark.ts")).toMatch(/playTravel\(new Map/);
+        expect(read("src/composables/motion/morph/playTravel.ts")).toMatch(/const SPRING = springPreset\("dock"\);/);
     });
 });

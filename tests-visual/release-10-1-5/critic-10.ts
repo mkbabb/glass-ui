@@ -12,6 +12,13 @@ import DockControl from "../../src/components/dock/DockControl.vue";
 import DarkModeToggle from "../../src/components/dark-mode-toggle/DarkModeToggle.vue";
 
 const params = new URLSearchParams(location.search);
+/* The docks' shape: `shape=` in the query, or a test's `__dockShape` (the tests of the stadium
+   itself take `shape="pill"`, the default being the rounded dock since the dock redesign). */
+const dockShape = (params.get("shape") ?? (window as unknown as { __dockShape?: string }).__dockShape) as
+    | "pill"
+    | "rounded"
+    | "card"
+    | undefined;
 const scene = params.get("scene") ?? "";
 const w = window as unknown as Record<string, unknown>;
 if (params.get("dir")) document.documentElement.dir = params.get("dir")!;
@@ -40,6 +47,7 @@ const scenes: Record<string, Component> = {
                     h(
                         GlassDock,
                         {
+                            shape: dockShape,
                             fitContent: true,
                             collapse: false,
                             backdropMode: params.get("backdrop") === "static" ? "static" : undefined,
@@ -58,7 +66,7 @@ const scenes: Record<string, Component> = {
                     ),
                     h(
                         GlassDock,
-                        { fitContent: true, collapse: false, "data-witness": "ctl-dock" },
+                        { shape: dockShape, fitContent: true, collapse: false, "data-witness": "ctl-dock" },
                         {
                             default: () => [
                                 h(DockControl, { "aria-label": "Prev", "data-witness": "C1" }, glyph),
@@ -104,6 +112,7 @@ const scenes: Record<string, Component> = {
                     h(
                         GlassDock,
                         {
+                            shape: dockShape,
                             fitContent: params.get("fit") !== "0",
                             collapse: params.get("collapse") === "closed" ? "closed" : false,
                             orientation,

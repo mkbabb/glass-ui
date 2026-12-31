@@ -42,8 +42,10 @@ interface At {
     pointerType?: string;
 }
 
+// W-I.8 R-2 (RU-3), restated at M0: the dock reads a move from client coordinates, so each
+// event carries the point in both frames.
 function fire(el: EventTarget, type: string, at: At, init: MouseEventInit = {}) {
-    const e = new MouseEvent(type, { screenX: at.x, screenY: at.y, ...init });
+    const e = new MouseEvent(type, { screenX: at.x, screenY: at.y, clientX: at.x, clientY: at.y, ...init });
     Object.defineProperties(e, {
         movementX: { value: at.dx ?? 0 },
         movementY: { value: at.dy ?? 0 },
@@ -54,8 +56,9 @@ function fire(el: EventTarget, type: string, at: At, init: MouseEventInit = {}) 
 
 const bubbles = { bubbles: true };
 
-/** A pointer move on the page outside the dock: where the pointer last stood. */
-const standAt = (x: number, y: number) => fire(document.body, "pointermove", { x, y, dx: 1 });
+/** A pointer move on the page outside the dock: where the pointer last stood. It bubbles,
+ *  as a pointer move does, to the page-wide record (W-I.8 RU-3). */
+const standAt = (x: number, y: number) => fire(document.body, "pointermove", { x, y, dx: 1 }, bubbles);
 
 type Order = "chromium" | "gecko" | "webkit";
 
@@ -131,8 +134,12 @@ describe.each<Order>(["chromium", "gecko", "webkit"])("the hover intent, in %s's
         expect(expanded(w)).toBe(true);
     });
 
-    it("a move into the dock as the page's first pointer event opens it once it reports movement", async () => {
+    // W-I.8 R-2 (RU-3), restated at M0: the record is page-wide and outlives a dock, so the
+    // point the page does not know is the one it lost (here, a blur). The page's very first
+    // pointer event keeps RU-3's rule: it differs from none seen, so it counts.
+    it("a move into the dock where the page does not know the pointer opens it once it reports movement", async () => {
         const w = mountDock();
+        window.dispatchEvent(new Event("blur"));
         moveIn(w.element, order, { x: 120, y: 300 });
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         await nextTick();
@@ -293,7 +300,9 @@ describe("what else opens and closes the dock", () => {
         expect(expanded(w)).toBe(true);
     });
 
-    it("a dock opened by focus and folded under the resting pointer is not reopened by a move inside, as before", async () => {
+    // W-I.8 R-2 (C2-13, RU-6), restated at M0: a fold the idle window started is not a
+    // dismissal, so a real move inside opens the dock again after the wait.
+    it("a dock opened by focus and folded under the resting pointer opens again on a move inside", async () => {
         const w = mountDock();
         standAt(120, 300);
         comeUnder(w.element, "chromium", { x: 120, y: 300 });
@@ -307,6 +316,6 @@ describe("what else opens and closes the dock", () => {
         fire(w.element, "pointermove", { x: 122, y: 300, dx: 2 }, bubbles);
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         await nextTick();
-        expect(expanded(w)).toBe(false);
+        expect(expanded(w)).toBe(true);
     });
 });

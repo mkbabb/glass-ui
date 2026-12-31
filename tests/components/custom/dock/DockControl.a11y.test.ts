@@ -36,14 +36,12 @@ describe("DockControl — aria-pressed tri-state (W1-B)", () => {
         expect(w.get("button").attributes("aria-pressed")).toBe("true");
     });
 
-    it("keeps data-active + glass-capsule truthy-gated (present only when on)", () => {
+    it("keeps data-active truthy-gated (present only when on)", () => {
         const on = mount(DockControl, { props: { active: true }, slots });
         const off = mount(DockControl, { props: { active: false }, slots });
         const nav = mount(DockControl, { slots });
         expect(on.get("button").attributes("data-active")).toBe("");
-        expect(on.get("button").classes()).toContain("glass-capsule");
         expect(off.get("button").attributes("data-active")).toBeUndefined();
-        expect(off.get("button").classes()).not.toContain("glass-capsule");
         expect(nav.get("button").attributes("data-active")).toBeUndefined();
     });
 });

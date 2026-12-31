@@ -1,14 +1,11 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
-import { nextTick, ref } from "vue";
+import { describe, expect, it, vi } from "vitest";
+import { h, nextTick } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
-import { useDockExpandedSize } from "@glass/components/dock/composables/dockMorphMeasure";
-import { TestResizeObserver } from "../../../setup";
 
-import { mountComposable } from "../../../utils/mountComposable";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // BK #47 GF-DOCK — THE FOUR DOCK SEATS (G-DOCK-BUDGET · G-DOCK-RUN · G-DOCK-REACH ·
@@ -176,7 +173,7 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
      * R-FIGDOCK §3 G-1..G-3): `expandOn`, `anchor`, `collapsedLabel`, each defaulting to
      * the behaviour the six already had. The set is named, so a tenth member still fails.
      */
-    it("DockProps is the six GF-DOCK members plus the three figure-dock members", () => {
+    it("DockProps is its eleven named members", () => {
         const props = interfaceMembers(`${DOCK}/composables/useDockShellProps.ts`, "DockProps");
         expect([...props].sort(), `DockProps: ${props.join(", ")}`).toEqual(
             [
@@ -184,7 +181,6 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
                 // A figure dock whose run never scrolls.
                 "run",
                 "backdropMode",
-                "shape",
                 "orientation",
                 "collapse",
                 "backgroundCanvas",
@@ -193,6 +189,8 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
                 "collapsedLabel",
                 // How long a pointer stays before the hover opens the dock.
                 "hoverIntent",
+                // The current place's mark is a lens a hand can lift.
+                "lens",
             ].sort(),
         );
     });
@@ -255,32 +253,13 @@ describe("G-DOCK-BUDGET — the run is the sole flexible member, and the surface
 
 describe("G-DOCK-RUN — the platform is the detent engine", () => {
     /**
-     * The pitch pair is `@property`-REGISTERED, and registration is load-bearing rather
-     * than tidy: a reader of either through `getComputedStyle` (a probe, a gate) gets an
-     * unregistered custom property's literal author text
-     * (`calc(var(--dock-seat) + var(--dock-run-gap))`) which `parseFloat` reads as NaN.
-     * Registered, the same read resolves to a used length. The `<number>` on
-     * `--dock-open-pitches` is what keeps `m` an integer count rather than a string.
-     *
-     * BORN-RED at HEAD: neither property existed.
+     * The pitch is read off the seats as they are laid (`readFit`, useDockFit.ts): the
+     * distance from the first seat's start to the second's. No token states it, so it is
+     * right at any root size and any density.
      */
-    it("the pitch pair is registered with resolvable syntax", () => {
-        const index = read(`${STYLES}/index.css`);
-        expect(index).toMatch(/@property --dock-pitch \{[^}]*syntax:\s*"<length>"/);
-        expect(index).toMatch(/@property --dock-open-pitches \{[^}]*syntax:\s*"<number>"/);
-    });
-
-    /**
-     * P IS DERIVED, NEVER A LITERAL. `2.75rem` is right at a 16px root and wrong at every
-     * other one, and a consumer setting `font-size` on `html` is not exotic. Binding the
-     * pitch to the painted seat makes it correct on every register the density cascade
-     * can reach — fine, coarse, cockpit, a consumer `--dock-mobile-scale` — with no
-     * re-derivation anywhere.
-     */
-    it("the pitch is seat + gap, computed", () => {
-        expect(declarations(`${STYLES}/run.css`)).toMatch(
-            /--dock-pitch:\s*calc\(\s*var\(--dock-seat\)\s*\+\s*var\(--dock-run-gap\)\s*\)/,
-        );
+    it("the pitch is read from the seats, and no token states it", () => {
+        for (const { file, css } of bandCss()) expect(css, file).not.toMatch(/--dock-(pitch|open-pitches|open-seat)\b/);
+        expect(read(`${DOCK}/composables/useDockFit.ts`)).toMatch(/if \(n\+\+ === 1\) pitch = start - first;/);
     });
 
     /**
@@ -317,7 +296,11 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
         // the current page sits in the middle of the strip with a seat peeking either side,
         // where `start` put it at the strip's edge (the owner, 2026-12-07).
         expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*center/);
-        expect(run).not.toMatch(/scroll-snap-align:\s*start/);
+        // W-I.8 RU-224: start alignment only for an even whole-seat window, whose centred rest
+        // would cut two seats.
+        // Twice: a row's even window, and a side dock's window of whole seats.
+        expect(run.match(/scroll-snap-align:\s*start/g) ?? []).toHaveLength(2);
+        expect(run).toMatch(/\[data-run-window="even"\] > :not\(\.dock-run-mark\)\s*\{\s*scroll-snap-align:\s*start/);
     });
 
     /** `proximity` anywhere in the band is the de-quantisation mutation, spelled out. */
@@ -328,59 +311,14 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
     });
 
     /**
-     * THE CUT CAP IS A NAMED, SCOPED TIMELINE — and the name is the whole mechanism.
-     * `timeline-scope` on `.glass-dock` (already the common ancestor: zero new DOM),
-     * `scroll-timeline` on the port, `animation-timeline` on the plate.
-     *
-     * The anonymous form is the mutation GF-DOCK names, and it is a REAL trap rather than
-     * a style preference: `animation-timeline: scroll(self inline)` on the plate measured
-     * 9999px INERT in both engines, because the plate is a `position: absolute` overlay
-     * SIBLING of the port and scroll timelines resolve DOWN, never up.
-     * `styles/scroll-driven.css:30-46` documents that trap already.
+     * NOTHING CUTS THE RUN'S CORNERS AS IT SCROLLS. The run shows whole seats
+     * (`data-run-whole`) and its corner is the dock's less the pad, so no scroll timeline
+     * and no keyframe is left in the band's run.
      */
-    it("the cap rides a named scoped timeline, never an anonymous one", () => {
+    it("no scroll timeline and no keyframed corner is left on the run", () => {
         const run = declarations(`${STYLES}/run.css`);
-        expect(run).toMatch(/\.glass-dock\s*\{[^{}]*timeline-scope:\s*--dock-run/);
-        expect(run).toMatch(/scroll-timeline:\s*--dock-run (inline|block)/);
-        expect(run).toMatch(/animation-timeline:\s*--dock-run, --dock-run/);
-        for (const { file, css } of bandCss()) {
-            expect(css, `${file}: anonymous timeline on a sibling overlay is inert`).not.toMatch(
-                /animation-timeline:\s*scroll\(/,
-            );
-        }
-    });
-
-    /**
-     * BOTH ENDPOINTS ARRIVE THROUGH THE TOKEN PAIR, so retargeting a shape is a token
-     * line and never a keyframe edit — and `from: 9999px`, which the half-box clamp pins
-     * until t=0.9988 (measured: t=0.999 still reads 25.98px), appears nowhere.
-     * `--dock-cap-rest` is a LENGTH on the stadium, half the plate's measured cross
-     * extent (O-129 r1, O-123 OD-5): `50%` resolved per axis and painted an ellipse on
-     * any plate wider than tall. A capsule dock's plate runs the same keyframes: the
-     * leading arm may leave from the plate's own corner (`--_dock-cap-lead`), each arm
-     * may be divided by its morph-axis scale (`--_dock-cap-m`) and the trailing arm
-     * multiplied by its seam (`--_dock-cap-seam`); on any other plate they are the rest
-     * corner, 1 and 1.
-     */
-    it("the cap keyframes only through the rest/cut token pair", () => {
-        const run = read(`${STYLES}/run.css`);
-        const frames = [...run.matchAll(/@keyframes gl-dock-cap-[\w-]+ \{([\s\S]*?)\n\}/g)];
-        expect(frames).toHaveLength(4);
-        const corner = /(?:var\(--dock-cap-(?:rest|cut)\)|var\(--_dock-cap-lead, var\(--dock-cap-rest\)\))/
-            .source;
-        const arm = `(?:${corner}|calc\\( ?${corner}(?: \\* var\\(--_dock-cap-seam, 1\\))?(?: \\/ var\\(--_dock-cap-m, 1\\))? ?\\))`;
-        for (const [, body] of frames) {
-            for (const [, value] of body!.matchAll(/border-[\w-]+-radius:\s*([^;]+);/g)) {
-                expect(value!.trim().replace(/\s+/g, " ")).toMatch(new RegExp(`^${arm}(?: ${arm})?$`));
-            }
-        }
-        const decls = declarations(`${STYLES}/run.css`);
-        expect(decls).toMatch(/--dock-cap-rest:\s*min\(var\(--radius-dock\), calc\(var\(--dock-cross\) \/ 2\)\)/);
-        expect(decls).not.toMatch(/--dock-cap-rest:\s*[\d.]+%/);
-        // Declarations only: `from: 9999px` is NAMED in the docblock as the rejected
-        // alternative, and a detector that cannot tell a rejection from a declaration
-        // would RED the file for explaining itself.
-        expect(decls).not.toContain("9999px");
+        expect(run).not.toMatch(/timeline|@keyframes/);
+        expect(run).toMatch(/\.glass-dock \.dock-layers > \.dock-run\s*\{\s*border-radius:\s*calc\(var\(--_dock-corner, 9999px\)/);
     });
 
     /**
@@ -418,38 +356,9 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
 // ═════════════════════════════════════════════════════════════════════════════
 
 describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () => {
-    /**
-     * The open seat is `m·P − gap` wide by declaration, so every seat after it sits
-     * `(m−1)·P` further along the run.
-     */
-    it("the open seat's width is authored from the pitch", () => {
-        const css = declarations(`${STYLES}/run.css`);
-        expect(css).toMatch(/inline-size:\s*min\(var\(--dock-open-seat\), var\(--_dock-run-open, var\(--dock-open-seat\)\)\)/);
-        expect(css).toMatch(
-            /--dock-open-seat:\s*calc\(\s*var\(--dock-open-pitches\) \* var\(--dock-pitch\) - var\(--dock-run-gap\)\s*\)/,
-        );
-    });
-
-    /**
-     * THE OPEN SEAT GIVES WAY. A centred open seat shows its neighbours only where the port
-     * is longer than it: at 390 px the port is 167 px and three pitches are 148, so each
-     * neighbour showed 1.5 px, and under 375 px the seat outgrew the snapport. The open
-     * seat is at most the port less a pitch, held at once (`max-*-size`) and eased toward
-     * on the exchange's clock, never under a closed seat. A run with less than a pitch of
-     * seats beside it keeps the seat whole, so the run's fitting never turns on the bound.
-     * The measure writes the port and the seats beside the open seat.
-     */
-    it("the open seat gives way to a pitch of its neighbours", () => {
-        const css = declarations(`${STYLES}/run.css`);
-        expect(css).toMatch(
-            /--_dock-run-open:\s*max\(\s*var\(--dock-seat\),\s*var\(--_dock-run-port\) - var\(--dock-pitch\) \+ 1000 \* max\(0px, var\(--dock-pitch\) - var\(--_dock-run-beside\)\)\s*\)/,
-        );
-        expect(css).toMatch(/max-inline-size:\s*var\(--_dock-run-open, none\)/);
-        expect(css).toMatch(/max-block-size:\s*var\(--_dock-run-open, none\)/);
-        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
-        expect(measure).toMatch(/const RUN_PORT = "--_dock-run-port"/);
-        expect(measure).toMatch(/const RUN_BESIDE = "--_dock-run-beside"/);
-        expect(measure).toMatch(/end - start - open/);
+    /** Every seat of a run is one seat wide, the current one included. */
+    it("no rule gives the open seat a width of its own", () => {
+        for (const { file, css } of bandCss()) expect(css, file).not.toMatch(/--dock-open-seat/);
     });
 
     /**
@@ -483,22 +392,14 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
      * range, and `centreFor` clamps the same way, so a seat near an end rests with the run
      * flush there, the end seat whole beside the reserve. The reserve boxes and the vertical
      * padding stay the reserve, and the measure reads no shortest seat and no end rest.
-     * Each cut cap's range starts at its terminal, on the plate and on the run's clip, so
-     * at a flush end the cap is off: it cuts only where more seats lie beyond.
      */
-    it("a scrolling run takes no room at its ends, and each cut cap starts at its terminal", () => {
+    it("a scrolling run takes no room at its ends", () => {
         const run = declarations(`${STYLES}/run.css`);
         expect(run).toMatch(
             /\.dock-run:has\(> :not\(\.dock-run-mark\)\)::after\s*\{\s*content: "";\s*flex: 0 var\(--dock-run-yield\) auto;\s*inline-size:\s*var\(--dock-run-reserve-inline\);/,
         );
         expect(run).not.toMatch(/inline-size:\s*calc\(50%/);
         expect(run).not.toMatch(/--_dock-run-(seat|lead|trail)/);
-        const ranges = run.match(
-            /animation-range:\s*0 var\(--dock-pitch\),\s*calc\(100% - var\(--dock-pitch\)\) 100%;/g,
-        );
-        expect(ranges?.length).toBe(3);
-        const measure = read(`${DOCK}/composables/dockMorphMeasure.ts`);
-        expect(measure).not.toMatch(/--_dock-run-(seat|lead|trail)/);
     });
 
     /** `touch-action: auto` on the run gives the gesture back to the document. */
@@ -555,6 +456,41 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
     });
 
     /**
+     * The open seat is read from the state the tree declares, with no box read: a current
+     * element inside an inactive face of its seat (an `inert` layer) is not the seat's, and
+     * one a page hides with its own CSS is still the seat's tab stop, as in 11.2.2. The
+     * centring keeps 11.2.2's rendered test (`currentSeatOf`).
+     */
+    it("the tab stop reads the declared state, not a box", async () => {
+        // A browser gives an element hidden by `display: none` no client rects.
+        const real = Element.prototype.getClientRects;
+        const rects = vi.spyOn(Element.prototype, "getClientRects").mockImplementation(function (this: Element) {
+            return (this as HTMLElement).style?.display === "none" ? ([] as unknown as DOMRectList) : real.call(this);
+        });
+        const w = mount(GlassDock, {
+            props: { collapse: "open" as const },
+            slots: {
+                default: [
+                    '<div data-glass-dock-seat data-seat="0"><span inert><a aria-current="page">old</a></span><a>s0</a></div>',
+                    '<div data-glass-dock-seat data-seat="1"><a aria-current="page" style="display: none">s1</a></div>',
+                    '<button data-glass-dock-seat data-seat="2">s2</button>',
+                ].join(""),
+            },
+            attachTo: document.body,
+        });
+        await nextTick();
+        const tabbable = w.findAll("[data-seat]").filter((s) => s.attributes("tabindex") === "0");
+        expect(tabbable.map((s) => s.attributes("data-seat"))).toEqual(["1"]);
+        w.find('[data-seat="2"]').element.setAttribute("aria-current", "page");
+        w.find('[data-seat="1"] a').element.removeAttribute("aria-current");
+        await nextTick();
+        await nextTick();
+        expect(w.findAll("[data-seat]").filter((s) => s.attributes("tabindex") === "0").map((s) => s.attributes("data-seat"))).toEqual(["2"]);
+        rects.mockRestore();
+        w.unmount();
+    });
+
+    /**
      * ARROW TRAVEL, AND NO WRAP. A toolbar's ends are real: wrapping a route dock sends
      * the user from the last destination to the first on one keypress with no cue that it
      * happened, and the lattice's terminals are exactly where the cap teaches
@@ -575,6 +511,37 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
         expect(await press(2, "Home")).toBe("0");
         // The terminals refuse rather than wrap.
         expect(await press(0, "ArrowLeft")).toBe("0");
+        w.unmount();
+    });
+
+    /** A seat the host makes `inert` takes no focus: the arrows pass over it, Home and End stop
+     *  at the seats around it, and it holds no Tab stop until it is live again. Plant: with
+     *  the `inert` test out of `declaredSeatsOf`, the arrow asks the inert seat for focus and
+     *  the focus is lost (null for "2"). */
+    it("the arrows pass over an inert seat, and it holds no stop", async () => {
+        const w = dockWithSeats(1);
+        await nextTick();
+        const seats = w.findAll("[data-seat]");
+        const stop = () => seats.filter((s) => s.attributes("tabindex") === "0" && s.attributes("inert") === undefined).map((s) => s.attributes("data-seat"));
+        const press = async (from: number, key: string) => {
+            const e = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+            seats[from]!.element.dispatchEvent(e);
+            await nextTick();
+            return document.activeElement?.getAttribute("data-seat");
+        };
+        expect(stop()).toEqual(["1"]);
+        for (const i of [1, 3]) seats[i]!.element.setAttribute("inert", "");
+        await nextTick();
+        expect(stop()).toEqual(["0"]);
+        expect(await press(0, "ArrowRight")).toBe("2");
+        expect(await press(2, "ArrowLeft")).toBe("0");
+        expect(await press(0, "End")).toBe("2");
+        for (const i of [1, 3]) seats[i]!.element.removeAttribute("inert");
+        await nextTick();
+        expect(await press(2, "ArrowRight")).toBe("3");
+        expect(await press(3, "ArrowLeft")).toBe("2");
+        expect(await press(2, "ArrowLeft")).toBe("1");
+        expect(seats.filter((s) => s.attributes("tabindex") === "0")).toHaveLength(1);
         w.unmount();
     });
 
@@ -610,84 +577,17 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
 // ═════════════════════════════════════════════════════════════════════════════
 
 describe("G-DOCK-MORPH — a morph never starts against an unmeasured target", () => {
-    function sized(size: () => number): HTMLElement {
-        const el = document.createElement("div");
-        Object.defineProperties(el, {
-            offsetWidth: { get: size },
-            offsetHeight: { get: () => 48 },
-        });
-        el.getBoundingClientRect = () =>
-            ({ width: size(), height: 48, top: 0, left: 0, right: size(), bottom: 48 }) as DOMRect;
-        return el;
-    }
-
     /**
-     * THE FALSIFIER. GF-DOCK calls the defect this guards "the largest motion defect in
-     * the component" and it shipped, in the cure's first draft, with no test that could
-     * tell the cure from the defect: reverting the guard survived 29/29 of the dock's
-     * existing motion seats. This is the assertion whose absence let that stand.
-     *
-     * THE MECHANISM, reproduced exactly. On a collapsed→expanded flip the `watch` fires in
-     * the same tick the ref changes: `expanded.value` is already `true` while the root is
-     * still laid out at its COLLAPSED span. An unconditional capture reads that collapsed
-     * number and stores it as `expandedPx` — the expanded ENDPOINT seeded with the
-     * collapsed box. The morph then arms against it, runs to the wrong target, holds there
-     * while the spring settles, and snaps to the real span the moment the ResizeObserver
-     * delivers an honest measurement: 186 of 311, ~350ms of hold, then +125px in one frame
-     * at t≈657.
-     *
-     * THE BITE, since 10.1.2 (O-101a). There is no posture ref and no flip capture: the
-     * measure reads the posture from the DOM (the full pane's `.is-active`) and reads an
-     * endpoint from the root laid out with that endpoint's pane in flow. Below, the DOM
-     * is collapsed and the root stays at its collapsed span unless the full pane is put
-     * in flow. Read the expanded endpoint off the root as it stands, without placing the
-     * full pane, and it publishes 64px, identical to `--dock-collapsed-px`: a dock whose
-     * expand travels nowhere and then jumps.
+     * The travel's target is read once the posture's patch has laid the dock where it lands,
+     * never from the box the dock had before it: the faces swap and the glass is armed before
+     * the patch, and the travel sets out after it. (A target read too early opened the dock to
+     * 186 of 311 px and jumped the rest at the landing.) The numbers are read in
+     * GlassDock.motion-parity.test.ts: from the folded width to the open one.
      */
-    it("the expanded endpoint is never read from the collapsed box", async () => {
-        const COLLAPSED_SPAN = 64;
-        const CHROME = 20;
-        const full = sized(() => 220);
-        const summary = sized(() => 44);
-        const fullInFlow = () =>
-            full.classList.contains("is-active") || full.style.getPropertyValue("position") === "relative";
-        const root = sized(() => (fullInFlow() ? CHROME + 220 : COLLAPSED_SPAN));
-        const content = sized(() => 44);
-        summary.classList.add("is-active");
-        root.append(content);
-
-        const { unmount } = mountComposable(() =>
-            useDockExpandedSize({
-                rootEl: ref(root),
-                contentEl: ref(content),
-                expandedEl: ref(full),
-                collapsedEl: ref(summary),
-                axis: ref("horizontal" as const),
-            }),
-        );
-        await nextTick();
-        TestResizeObserver.deliverInitial(); // the frame: the first capture (G-M1-6)
-        expect(root.style.getPropertyValue("--dock-collapsed-px")).toBe(`${COLLAPSED_SPAN}px`);
-
-        const expandedPx = Number.parseFloat(root.style.getPropertyValue("--dock-expanded-px"));
-        expect(
-            expandedPx,
-            "the expanded endpoint was read from the collapsed root — the morph will run to the wrong target and then jump",
-        ).not.toBe(COLLAPSED_SPAN);
-        expect(expandedPx).toBe(CHROME + 220);
-        unmount();
-    });
-
-    /** The source half: the posture is the DOM's, and chrome is read only at rest. */
-    it("the measure reads the posture from the DOM and chrome only at rest", () => {
-        const src = read(`${DOCK}/composables/dockMorphMeasure.ts`);
-        expect(src).toMatch(/const expanded = full\.classList\.contains\("is-active"\)/);
-        // The rest test is named once, gates the chrome latch, and at rest the root's
-        // own box is the posture's endpoint.
-        expect(src).toMatch(
-            /const morphing = root\.hasAttribute\("data-morphing"\);\s*const rootNow = morphing \? 0 : getSize\(root, a\);\s*if \(!morphing\) \{\s*const chrome = /,
-        );
-        expect(src).not.toMatch(/watch\(expanded/);
+    it("the travel is armed before the posture's patch and sets out after it", () => {
+        const sfc = read(`${DOCK}/GlassDock.vue`);
+        expect(sfc).toMatch(/glass\.arm\(\);[\s\S]*?\{ flush: "pre" \},/);
+        expect(sfc).toMatch(/glass\.go\(\);[\s\S]*?\{ flush: "post" \},/);
     });
 
     /**
@@ -712,65 +612,18 @@ describe("G-DOCK-MORPH — a morph never starts against an unmeasured target", (
 
 describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () => {
     /**
-     * BORN-RED at HEAD: `index.css` declared `box-shadow: var(--dock-ring); outline:
-     * none` on the four control families. One property was carrying two independent
-     * facts — the focus ring AND every control's hover/press/selected elevation — so
-     * whichever rule won the cascade erased the other. The file's own comment documented
-     * the workaround (keep class specificity, "NOT `:where()`, which would … let a
-     * per-control :hover box-shadow override the focus ring"), which is the defect
-     * describing itself: a specificity ladder holding up a keyboard user's focus ring
-     * until the next control ships a more specific hover.
-     *
-     * `outline` is a different property, so it composes with any elevation; it is what
-     * forced-colors mode honours (a box-shadow ring vanishes there entirely — total loss
-     * of focus visibility, not degraded); and `outline-offset` seats it outside the box.
+     * `outline` carries the ring and nothing else: it composes with any fill, and forced
+     * colours keep it. A seat holds it clear at rest and inks it on `:focus-visible`, so no
+     * rule has to take an outline away, but the one yield (below).
      */
-    it("the ring is an outline, and every outline: none in the band is licensed", () => {
-        const idx = declarations(`${STYLES}/index.css`);
-        expect(idx).toMatch(/:focus-visible[^{}]*\{[^{}]*outline:\s*var\(--dock-ring-width\)/);
-        expect(idx).toMatch(/outline-offset:\s*var\(--dock-ring-offset\)/);
-
-        // The recursion this arm's truth depends on. If `bandCss()` ever goes flat again,
-        // the four `controls/` partials leave the band and this whole arm starts greening
-        // on a subset — the exact failure it was cured of. Assert coverage, not trust.
-        expect(bandCss().filter(({ file }) => file.includes("/controls/")).length).toBe(4);
-
-        // The whole band: an `outline: none` is the mutation that silently restores the
-        // old collision by deleting the channel the ring now rides. SIX are licensed and
-        // each is licensed for a STATED reason; anything else RED.
-        //
-        // TWO GROUNDS license a suppressor, and every entry below is tagged with the one
-        // it stands on. Document order — this is a census, so it reads in the order a
-        // reader opening the files would meet them.
-        //
-        // [SHADOWED] The control's BASE rule zeroes the UA outline at (0,1,0); the ring
-        //   rule (index.css:271-277) re-declares it at (0,2,0) on the same element for
-        //   `:focus-visible`. (0,2,0) > (0,1,0), so the ring wins wherever it applies and
-        //   the reset only ever governs the non-focus-visible states — which is its job:
-        //   suppress the UA ring on mouse/programmatic focus, where the design shows
-        //   nothing. `.dock-select-trigger` and `.dock-dropdown-trigger` are named in the
-        //   ring rule directly. `.dock-trigger` is NOT, and does not need to be: no
-        //   element ever wears it alone. `DockTrigger.vue:42-49` builds the class list
-        //   unconditionally as `dock-trigger` + (`dock-select-trigger` when
-        //   `for="select"`, else `dock-dropdown-trigger`), so every `.dock-trigger`
-        //   element carries a ringed companion BY CONSTRUCTION.
-        //
-        // [DISJOINT] Stronger than shadowing, and independent of specificity:
-        //   `:not(:focus-visible)` makes the rule's match set provably disjoint from the
-        //   ring's `:focus-visible` match set, so it cannot suppress the ring in any
-        //   state at any weight. (The DEAD `box-shadow: none` halves that sat beside
-        //   these two were a separate defect and were struck — see the source files.)
-        //
-        // [YIELD] The one suppressor that suppresses the ring ON PURPOSE, for a control
-        //   hosting consumer indicator content; it names its own subject (arm below).
-        expect(outlineNoneSites()).toEqual([
-            /* SHADOWED */ `${STYLES}/controls/icon-button.css: .dock-icon-button`,
-            /* DISJOINT */ `${STYLES}/controls/icon-button.css: .dock-icon-button:focus:not(:focus-visible)`,
-            /* SHADOWED */ `${STYLES}/controls/tab-button.css: .dock-tab-button`,
-            /* SHADOWED */ `${STYLES}/controls/triggers.css: .dock-trigger, .dock-select-trigger, .dock-dropdown-trigger`,
-            /* DISJOINT */ `${STYLES}/controls/triggers.css: .dock-trigger:focus:not(:focus-visible), .dock-select-trigger:focus:not(:focus-visible), .dock-dropdown-trigger:focus:not(:focus-visible)`,
-            /* YIELD    */ `${STYLES}/index.css: .glass-dock [data-ring-yield]:focus-visible`,
-        ]);
+    it("the ring is an outline, and only the yield takes one away", () => {
+        const seat = declarations(`${STYLES}/controls/seat.css`);
+        expect(seat).toMatch(/outline:\s*var\(--focus-ring-width\) solid transparent;/);
+        expect(seat).toMatch(/:focus-visible\s*\{\s*outline-color:\s*var\(--_ink\);/);
+        expect(seat).not.toMatch(/box-shadow/);
+        // The recursion this arm's truth depends on: `controls/` is in the band.
+        expect(bandCss().filter(({ file }) => file.includes("/controls/")).length).toBe(3);
+        expect(outlineNoneSites()).toEqual([`${STYLES}/controls/seat.css: .glass-dock [data-ring-yield]:focus-visible`]);
     });
 
     /**
@@ -849,6 +702,12 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             `${STYLES}/layers.css: .glass-dock.expanded:not(.fit-content) .dock-layer--full { width: 100% }`,
             /* FLOOR · releases the flex/grid min-content floor on the scroll axis */
             `${STYLES}/run.css: .glass-dock :where(.dock-layers) > .dock-run { min-inline-size: 0 }`,
+            /* CAP   · W-I.8 RU-27's whole-seat window, on the scroll axis. It caps the CONTENT
+                       box (the run is content-box), so the leading reserve stays in the padding
+                       and the trailing one is inside the cap: the ring keeps its room. */
+            `${STYLES}/run.css: .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] { inline-size: var(--_dock-run-window) }`,
+            /* WINDOW · a side dock's own, as many whole seats as its room holds */
+            `${STYLES}/run.css: .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] { block-size: var(--_dock-run-window) }`,
             /* FLOOR · the same release, rotated */
             `${STYLES}/run.css: .glass-dock.vertical :where(.dock-layers) > .dock-run { min-block-size: 0 }`,
             /* FLOOR · vertical layer stack */
@@ -862,77 +721,23 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
      * still deleting whatever elevation the control carried — a silent double miss.
      */
     it("the ring yield suppresses the ring that actually exists", () => {
-        expect(declarations(`${STYLES}/index.css`)).toMatch(
+        expect(declarations(`${STYLES}/controls/seat.css`)).toMatch(
             /\[data-ring-yield\]:focus-visible \{\s*outline:\s*none;\s*\}/,
         );
     });
 
     /**
-     * THE CORNER HAS ONE ANIMATED OWNER, AND IT IS THE CUT CAP.
-     *
-     * BORN-RED at HEAD: `shape.css` LERPed `.glass-dock`'s `border-radius` between a
-     * `--dock-shape-from`/`--dock-shape-to` pair on `--dock-expand-t`, and resolved a
-     * `clip-path` from a `--dock-shape-clip-*` pair across two `[data-morphing]` forks.
-     * Measured, the four tokens had ZERO setters: their only declarations in the repo
-     * were density.css's own, assigning exactly the fallbacks the rules already read.
-     * So the corner arithmetic was `r + (r − r)·t` — the identity at every t — and every
-     * clip branch resolved `none`, the property's initial value.
-     *
-     * That is worse than dead code: it is a live-looking SECOND CLAIMANT on the dock's
-     * corner, indistinguishable from a working parameter until someone sets a token and
-     * discovers the design. W5's cut cap is the real animated corner (`.dock-plate`,
-     * run.css, two rungs down the series on the edge that still hides content), and it
-     * can only mean "there is more that way" if nothing else is moving a radius.
-     *
-     * The arm is a BICONDITIONAL over the band, the same shape as the pairing law: the
-     * shell's resting corner is STATIC, and the ONLY `border-*radius` under an
-     * `animation`/`@keyframes` in the whole band is the cap's. Re-introduce either half
-     * — a token-driven lerp on the shell, or a second animated radius anywhere — and it
-     * REDs.
+     * THE CORNER HAS ONE OWNER: the outline the glass is cut to (outline.ts). The root's own
+     * radius is that outline's (`--_dock-corner`, set where the dock is open to more than one
+     * line) and a capsule everywhere else, and no keyframe carries a corner.
      */
-    it("the shell's corner is static and the cut cap is the band's only animated radius", () => {
-        // 1. The four struck tokens are gone from every DECLARATION in the band. The
-        //    strike prose naming them survives in `~~…~~` brackets, which `declarations`
-        //    strips — a detector that could not tell those apart would RED the wave for
-        //    doing exactly what the wave was asked to do.
-        const resurrected = bandCss().filter(({ css }) => /--dock-shape-/.test(css));
-        expect(resurrected.map(({ file }) => file)).toEqual([]);
-
-        // 2. The shell's resting corner is one static token read, not a calc().
-        expect(declarations(`${STYLES}/shape.css`)).toMatch(
-            /\.glass-dock \{\s*border-radius:\s*var\(--radius-dock\);\s*\}/,
-        );
-
-        // 3. The band's ONLY keyframed radii are the cut cap's: the plate's (a capsule
-        //    dock's plate included, through its two factors) and the run's clip, which
-        //    follows the plate's corner on the same timeline.
-        const keyframed = bandCss()
-            .flatMap(({ file, css }) =>
-                [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{[\s\S]*?\n\}/g)].map((m) => ({
-                    file,
-                    name: m[1]!,
-                    body: m[0],
-                })),
-            )
-            .filter(({ body }) => /border-[\w-]*radius/.test(body));
-        expect(keyframed.map(({ name }) => name).sort()).toEqual([
-            "gl-dock-cap-block-end",
-            "gl-dock-cap-block-start",
-            "gl-dock-cap-inline-end",
-            "gl-dock-cap-inline-start",
-            "gl-dock-clip-block-end",
-            "gl-dock-clip-block-start",
-            "gl-dock-clip-inline-end",
-            "gl-dock-clip-inline-start",
+    it("the dock's box has one corner, the outline's, and no keyframe carries one", () => {
+        expect(bandCss().filter(({ css }) => /--dock-(shape|cap)-/.test(css)).map(({ file }) => file)).toEqual([]);
+        expect(bandDeclSites(/^\s*border-radius\s*:/).filter(({ chain }) => /\.glass-dock$/.test(chain)).map(({ decl }) => decl)).toEqual([
+            "border-radius: var(--_dock-corner, 9999px)",
         ]);
-        // The run's clip reads the cap's own endpoints and the cap's own timeline.
-        const run = declarations(`${STYLES}/run.css`);
-        expect(run).toMatch(/--dock-run-corner-rest:\s*max\(0px, var\(--dock-cap-rest\) - var\(--dock-run-inset\)\)/);
-        expect(run).toMatch(/--dock-run-corner-cut:\s*max\(0px, var\(--dock-cap-cut\) - var\(--dock-run-inset\)\)/);
-        expect(run).toMatch(
-            /\.glass-dock :where\(\.dock-layers\) > \.dock-run\.is-active \{[^{}]*animation-timeline:\s*--dock-run, --dock-run;/,
-        );
-        expect(new Set(keyframed.map(({ file }) => file))).toEqual(new Set([`${STYLES}/run.css`]));
+        for (const { file, css } of bandCss())
+            for (const [frames] of css.matchAll(/@keyframes\s+[\w-]+\s*\{[\s\S]*?\n\s*\}\s*\n\s*\}/g)) expect(frames, file).not.toMatch(/border-[\w-]*radius/);
     });
 });
 
@@ -973,18 +778,45 @@ describe("G-DOCK-STATE — one selected seat, carried on at least two channels",
      * at m=1 the open seat is `1·P − gap` = exactly a closed seat, the geometric carrier
      * vanishes, and the count drops to one.
      */
-    it("the geometric carrier is real on both orientations", () => {
-        const css = declarations(`${STYLES}/run.css`);
-        const inline = Number(css.match(/\.glass-dock \{[\s\S]*?--dock-open-pitches:\s*(\d+)/)![1]);
-        const block = Number(
-            css.match(/\.glass-dock\.vertical \{[\s\S]*?--dock-open-pitches:\s*(\d+)/)![1],
+    /*
+     * W-I.8 RU-41: selection is the current seat's mark. The open seat's width (the old
+     * geometric carrier) is struck by RU-28; the promise is restated on the mark, as a passing
+     * witness: in both orientations exactly one seat of a run carries the mark, no rule of the
+     * band gives a marked seat a size of its own (so its box is every other seat's), and the
+     * marked seat's fill is a declared rung that a resting seat does not paint. The indicator
+     * that glides between seats is 12.0.0's, with W-R.1's seats.
+     */
+    it("selection is the current seat's mark: one seat, no size of its own, a fill of its own", async () => {
+        for (const orientation of ["horizontal", "vertical"] as const) {
+            const w = mount(GlassDock, {
+                props: { orientation, collapse: false },
+                slots: {
+                    default: () => [0, 1, 2, 3].map((k) =>
+                        h("button", { "data-glass-dock-seat": "", "aria-label": `s${k}`, ...(k === 2 ? { "aria-current": "page" } : {}) }),
+                    ),
+                },
+                attachTo: document.body,
+            });
+            await nextTick();
+            const seats = w.findAll(".dock-run > [data-glass-dock-seat]");
+            expect(seats.length).toBe(4);
+            const marked = seats.filter((s) => {
+                const v = s.attributes("aria-current");
+                return v != null && v !== "false";
+            });
+            expect(marked.length).toBe(1);
+            w.unmount();
+        }
+        const mark = /\[aria-current|\[data-active\]|\.is-active|\[aria-pressed="true"\]/;
+        const sized = bandDeclSites(/(^|[\s;{])(inline-size|block-size|width|height|min-width|min-inline-size)\s*:/).filter(
+            // the seat's own box; a mark's pseudo-element (the rail's accent) is the mark, not the seat
+            (site) => mark.test(site.chain) && !/::(before|after)/.test(site.chain) && /dock-(icon|tab)-button|dock-run|data-glass-dock-seat/.test(site.chain),
         );
-        expect(inline).toBeGreaterThanOrEqual(2);
-        expect(block).toBeGreaterThanOrEqual(2);
-        // …and the rail's m is SMALLER, deliberately: at m=3 a block-axis open seat is
-        // 148px tall around a 24px glyph and an 11.5px label.
-        expect(block).toBeLessThan(inline);
-        expect(css).toMatch(/block-size:\s*min\(var\(--dock-open-seat\), var\(--_dock-run-open, var\(--dock-open-seat\)\)\)/);
+        expect(sized).toEqual([]);
+        // The fill, the word's ink and its weight: three carriers, none of them a size.
+        expect(declarations(`${STYLES}/controls/seat.css`)).toMatch(
+            /\{\s*color:\s*var\(--_mark-word\);\s*-webkit-text-stroke-color:\s*currentColor;\s*background-color:\s*var\(--_mark-fill\);/,
+        );
     });
 
     /**
@@ -994,9 +826,9 @@ describe("G-DOCK-STATE — one selected seat, carried on at least two channels",
      * readers negate the false pole so any truthy token — `page`, `true`, `step` — counts.
      */
     it("selection is aria-current, negated the same way in CSS and JS", () => {
-        expect(declarations(`${STYLES}/run.css`)).toContain(
-            '[aria-current]:not([aria-current="false"])',
-        );
+        // Every reader of the attribute in the band negates it as JS does.
+        for (const { file, css } of bandCss())
+            expect(css.replaceAll('[aria-current]:not([aria-current="false"])', ""), file).not.toContain("[aria-current]");
         expect(read(`${DOCK}/composables/useDockRun.ts`)).toMatch(
             /current != null && current !== "false"/,
         );

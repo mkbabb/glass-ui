@@ -80,15 +80,12 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
     "--radius-strip": "semantic-role",
     "--radius-tab": "semantic-role",
     "--radius-badge": "semantic-role",
-    "--radius-dock": "semantic-role",
-    "--radius-dock-card": "semantic-role",
     // context-relay — the concentric-nesting channel (law 1)
     "--radius-ctx": "context-relay",
     "--radius-inset": "context-relay",
     "--radius-floor": "context-relay",
     // shape-axis — the corner-shape superellipse
     "--corner-k-squircle": "shape-axis",
-    "--corner-shape-bigdock": "shape-axis",
     "--corner-shape-sheet": "shape-axis",
     "--corner-shape-panel": "shape-axis",
     "--corner-shape-thumb": "shape-axis",
@@ -176,10 +173,10 @@ describe("2. clean break — dead names absent from source/manifest/live docs; l
 });
 
 describe("3. exact W1 bindings", () => {
-    it("Avatar square → --radius-media (not a different semantic radius)", () => {
-        const css = read("src/components/avatar/styles.css");
+    it("Avatar square → a quarter of its side, between the mark and --radius-media", () => {
+        const css = strip(read("src/components/avatar/styles.css"));
         expect(css).toMatch(
-            /\[data-shape="square"\][^{]*\{\s*border-radius:\s*var\(--radius-media\)/,
+            /\[data-shape="square"\][^{]*\{\s*border-radius:\s*clamp\(var\(--radius-mark\), 25%, var\(--radius-media\)\)/,
         );
     });
 
@@ -189,7 +186,7 @@ describe("3. exact W1 bindings", () => {
         expect(layerAt).toBeGreaterThan(0);
         // the LAYERED block owns the default radius
         expect(sk.slice(layerAt)).toMatch(
-            /@layer components\s*\{[^}]*\.skeleton\s*\{[^}]*border-radius:\s*var\(--radius-media\)/,
+            /@layer components\s*\{[^}]*\.skeleton\s*\{[^}]*border-radius:\s*min\(\s*var\(--radius-media\),\s*max\(var\(--radius-floor\), calc\(var\(--radius-ctx\) - var\(--radius-inset\)\)\)\s*\)/,
         );
         // the UNLAYERED .skeleton rule must NOT own a radius (no hard owner)
         expect(sk.slice(0, layerAt)).not.toContain("border-radius");
@@ -223,7 +220,7 @@ describe("3. exact W1 bindings", () => {
     it("Segmented tab buttons → the orientation-aware contextual seam, no raw literals", () => {
         const seg = strip(read("src/components/tabs/styles/segmented.css"));
         // both tab-button rules read the seam
-        expect(rule(seg, "\\.segmented-tab")).toContain(
+        expect(rule(seg, "\\n\\s*\\.segmented-tab")).toContain(
             "border-radius: var(--bouncy-slider-radius)",
         );
         expect(seg).toMatch(
@@ -286,15 +283,71 @@ describe("3. exact W1 bindings", () => {
         expect(RADIUS_DECLS.get("--radius-field")).toBe(B);
     });
 
-    it("bounds a bar and the vertical strip at 12 px, so the stadium line keeps 11.3's corner there", () => {
-        const B = "min(var(--radius-control), var(--radius-xl))";
-        expect(RADIUS_DECLS.get("--radius-bar")).toBe(B);
-        expect(RADIUS_DECLS.get("--radius-strip")).toBe(B);
-        // Under `--radius-control: var(--radius-stadium)` (a radius past any half-height).
-        const stadium = new Map(RADIUS_DECLS).set("--radius-control", "100000px");
-        for (const t of ["--radius-bar", "--radius-strip"]) expect(px(resolveAlias(stadium, t)), t).toBe(12);
-        for (const t of ["--radius-button", "--radius-tab"]) expect(px(resolveAlias(stadium, t)), t).toBe(100000);
-        expect(px(resolveAlias(stadium, "--radius-field"))).toBe(16);
+    it("holds 11.4's corners under the five lines the CHANGELOG gives", () => {
+        const old = new Map(RADIUS_DECLS);
+        for (const [t, v] of [["control", "6px"], ["surface", "10px"], ["mark", "4px"], ["dialog", "10px"], ["badge", "4px"]]) old.set(`--radius-${t}`, v!);
+        for (const t of ["tab", "field", "strip", "bar"]) expect(px(resolveAlias(old, `--radius-${t}`)), t).toBe(6);
+        for (const t of ["card", "panel", "media", "dialog"]) expect(px(resolveAlias(old, `--radius-${t}`)), t).toBe(10);
+        for (const t of ["badge", "floor"]) expect(px(resolveAlias(old, `--radius-${t}`)), t).toBe(4);
+    });
+
+    // THE LAW OF ONE ROW: each control sets half of its own row, and its corner is never past it.
+    it("bounds every control that can grow at half of its one row", () => {
+        const B = "border-radius: min(var(--radius-control), var(--_row-end));";
+        const button = strip(read("src/components/button/styles.css"));
+        const toggle = strip(read("src/components/toggle-group/styles.css"));
+        const chip = strip(read("src/styles/glass/glass-chip.css"));
+        expect(button).toContain("--_row-end: calc(var(--button-size) / 2);");
+        expect(button).toContain(B);
+        expect(toggle).toContain("--_row-end: calc(var(--toggle-group-item-size) / 2);");
+        expect(toggle).toContain(B);
+        expect(chip).toContain("--_row-end: calc((var(--chip-size, 1lh + 2 * var(--_chip-pad, 0.5rem))) / 2);");
+        expect(chip).toContain("max(var(--chip-size, 1lh + 2 * var(--_chip-pad, 0.5rem)), var(--touch-target, 2.75rem)) / 2");
+        const open = "border-radius: min(var(--radius-control), var(--_row-end, var(--touch-target, 2.75rem) / 2));";
+        expect(strip(read("src/styles/glass/glass-capsule.css"))).toContain(open);
+        expect(strip(read("src/styles/glass/overlay-plate.css"))).toContain(open);
+        // No script's attribute chooses a corner.
+        for (const css of [button, toggle, strip(read("src/components/tabs/styles/segmented.css"))]) expect(css).not.toContain('[data-shape="bar"]');
+    });
+
+    it("bounds a heading and a well at 16 px, as a field is", () => {
+        for (const rel of ["src/components/_shared/disclosure/disclosure.css", "src/styles/glass/surface-axis.css"]) {
+            const css = strip(read(rel));
+            expect(css, rel).toContain("border-radius: min(var(--radius-control), var(--radius-pill));");
+            expect(css, rel).not.toContain("border-radius: var(--radius-control);");
+        }
+    });
+
+    it("bounds the button's name at half of a touch row, for a box of a site's own", () => {
+        expect(RADIUS_DECLS.get("--radius-button")).toBe("min(var(--radius-control), calc(var(--touch-target) / 2))");
+        expect(strip(read("src/components/toast/ToastAction.vue"))).toContain("rounded-button");
+    });
+
+    it("draws a Card inside a plate at 16, by one class of weight", () => {
+        const css = strip(read("src/components/card/styles.css")).replace(/\s+/g, " ");
+        const nested = ':where(.card, .glass-overlay-plate, [data-slot="dialog-content"], [data-slot="sheet-content"]) .card { --radius-ctx: min(var(--radius-card), var(--radius-pill)); }';
+        expect(css).toContain(nested);
+        // It wins over `.card` by coming after it.
+        expect(css.indexOf(nested)).toBeGreaterThan(css.indexOf(".card { --card-pad"));
+    });
+
+    it("pads a Select's list by the plate's pad, so its option is a menu's row", () => {
+        expect(strip(read("src/styles/glass/overlay-plate.css"))).toContain("--overlay-viewport-inset: var(--overlay-pad);");
+    });
+
+    it("draws no edge and no corner on a Configurator's section", () => {
+        const css = strip(read("src/components/configurator/styles.css"));
+        const layer = css.match(/\.configurator-layer \{([^}]*)\}/)![1]!;
+        expect(layer).toContain("border-width: 0;");
+        expect(layer).toContain("border-radius: 0;");
+    });
+
+    it("rounds each plate at its pad and the mark", () => {
+        const sizing = declMap(read("src/styles/tokens/sizing.css"));
+        expect(sizing.get("--pad-plate-sm")).toBe("0.5rem");
+        for (const [t, floor] of [["--pad-plate", "0.75rem"], ["--pad-room", "1.25rem"]]) expect(sizing.get(t!)).toMatch(new RegExp(`^clamp\\(${floor}, var\\(--radius-surface\\) - var\\(--radius-mark\\), `));
+        expect(px(resolveAlias(RADIUS_DECLS, "--radius-dialog"))).toBe(20 + 8);
+        expect(px(resolveAlias(RADIUS_DECLS, "--radius-card"))).toBe(12 + 8);
     });
 
     it("reads one name on both fields, so a subtree's control corner reaches a whole form", () => {
@@ -316,14 +369,12 @@ describe("4. canon truth — the executable inventory and the DESIGN.md human ta
         expect(missing).toEqual([]);
     });
 
-    it("explicitly carries the seven rungs the C2 ruling names", () => {
+    it("explicitly carries the rungs the C2 ruling names", () => {
         for (const t of [
             "--radius-button",
             "--radius-strip",
             "--radius-badge",
-            "--radius-dock",
             "--radius-tab",
-            "--radius-dock-card",
         ]) {
             expect(hasToken(live, t)).toBe(true);
         }
@@ -341,9 +392,10 @@ describe("5. residue flip — the two segmented raw radii are gone", () => {
 // ═════════════════════════════════════════════════════════════════════════════
 // THE ROLE SPINE (11.4.0) — three roles a theme sets, and the round values.
 //
-// Every corner reads one of three roles: mark 4 · control 6 · surface 10. The round
-// values stay apart (the pill rung 16, the circle, the stadium), and the ladder keeps
-// three rungs no role reads (12, 16, 24) for a site's own use and the big dock's card.
+// Every corner reads one of three roles: mark 8 · control round · surface 20, with a field
+// bounded at 16 and a room at 28. The round values stay apart (the pill rung 16, the
+// circle, the stadium), and the ladder keeps its rungs (4, 6, 10, 12, 16, 24) for a site's
+// own use. The dock has no name here: its end is half of one row (dock/styles/dock.css).
 // This suite enforces the invariant: every live rung belongs to exactly one role, a
 // ladder seat or a round value, and every member of a role resolves to that role's ONE
 // value. A rung that drifts off its role's value fails; a new rung with no seat fails.
@@ -367,6 +419,8 @@ const resolveAlias = (map: Map<string, string>, token: string): string => {
         const value = map.get(cur)!;
         // A field's corner is bounded at the pill: `min(var(--a), var(--b))` resolves
         // to the smaller of the two.
+        const sum = value.match(/^calc\(\s*var\(\s*(--[\w-]+)\s*\)\s*\+\s*var\(\s*(--[\w-]+)\s*\)\s*\)$/);
+        if (sum) return `${px(resolveAlias(map, sum[1]!)) + px(resolveAlias(map, sum[2]!))}px`;
         const bound = value.match(/^min\(\s*var\(\s*(--[\w-]+)\s*\)\s*,\s*var\(\s*(--[\w-]+)\s*\)\s*\)$/);
         if (bound) {
             const [a, b] = [bound[1]!, bound[2]!].map((t) => px(resolveAlias(map, t)));
@@ -382,6 +436,7 @@ const resolveAlias = (map: Map<string, string>, token: string): string => {
 /** `12px` / `0.75rem` → px number (root font-size 16). Spelling-independent, so
  *  two names at one value can never hide behind two different units. */
 const px = (value: string): number => {
+    if (value === "calc(infinity * 1px)") return Number.POSITIVE_INFINITY;
     const m = value.match(/^(-?[\d.]+)(px|rem)$/);
     if (!m) return Number.NaN;
     return m[2] === "rem" ? Number(m[1]) * 16 : Number(m[1]);
@@ -389,28 +444,21 @@ const px = (value: string): number => {
 
 const RADIUS_DECLS = declMap(radius);
 
-type RadiusRole = "mark" | "control" | "surface" | "pill" | "relay";
+type RadiusRole = "mark" | "control" | "field" | "surface" | "room" | "pill" | "relay";
 
 /** The role spine, keyed to the names that carry each role ON DISK. `cell` (0) has no
  *  token by construction — it is the absence of a silhouette. */
 const ROLE_OF: Readonly<Record<string, RadiusRole>> = Object.freeze({
-    "--radius-xs": "mark",
-    "--radius-sm": "mark",
     "--radius-mark": "mark",
-    "--radius-badge": "mark",
     "--radius-floor": "mark",
-    "--radius-md": "control",
     "--radius-control": "control",
-    "--radius-button": "control",
-    "--radius-field": "control",
     "--radius-tab": "control",
-    "--radius-bar": "control",
-    "--radius-strip": "control",
-    "--radius": "surface",
-    "--radius-lg": "surface",
+    "--radius-field": "field",
+    "--radius-badge": "field",
+    "--radius-strip": "field",
     "--radius-surface": "surface",
     "--radius-card": "surface",
-    "--radius-dialog": "surface",
+    "--radius-dialog": "room",
     "--radius-panel": "surface",
     "--radius-media": "surface",
     "--radius-pill": "pill",
@@ -423,24 +471,23 @@ const CIRCLE = "--radius-circle";
 /** The stadium is its own value too: an unbounded radius the engine clamps to half the
  *  shorter side, so it has no px seat on the spine. */
 const STADIUM = "--radius-stadium";
-/** Roles that ARE the stadium: the dock rests as a capsule, its corner half its cross
- *  extent in every posture, so it has no px seat on the spine either. */
-const STADIUM_ALIASES = ["--radius-dock"] as const;
 
 /** The role values, verbatim from the settlement's terminal table. */
 const ROLE_PX: Readonly<Record<Exclude<RadiusRole, "relay">, number>> = Object.freeze({
-    mark: 4,
-    control: 6,
-    surface: 10,
+    mark: 8,
+    control: Number.POSITIVE_INFINITY,
+    field: 16,
+    surface: 20,
+    room: 28,
     // U/B7: the pill rung is 1rem — a stadium on a box up to 32px tall, a 16px
     // corner above (the owner's order of 2026-10-19, "this pill is too rounded to be
     // that large").
     pill: 16,
 });
 
-/** The ladder rungs no role reads (12, 16, 24), kept for a site's own use, and the big
- *  dock's card shell, which reads the 24 rung until the dock redesign. Named, not hidden. */
-const LADDER_ONLY = ["--radius-xl", "--radius-2xl", "--radius-3xl", "--radius-dock-card"] as const;
+/** The ladder rungs no role reads, kept for a site's own use, and the two names a site's own box reads.
+ *  Named, not hidden. */
+const LADDER_ONLY = ["--radius", "--radius-xs", "--radius-sm", "--radius-md", "--radius-lg", "--radius-xl", "--radius-2xl", "--radius-3xl", "--radius-bar", "--radius-button"] as const;
 
 /** Every paintable source file under `src/`, repo-relative. A census, not a list —
  *  a fourth squircle fork added anywhere is found without editing this suite. */
@@ -471,7 +518,7 @@ const supportsRanges = (src: string): Array<[number, number]> => {
     return ranges;
 };
 
-describe("6. the role spine — 3 roles, and every member of a role is ONE value", () => {
+describe("6. the role spine — every member of a role is ONE value", () => {
     const radiusRungs = declaredRungs().filter((t) => t.startsWith("--radius"));
 
     it("assigns every live radius rung to a role (a new rung with no role fails)", () => {
@@ -479,16 +526,10 @@ describe("6. the role spine — 3 roles, and every member of a role is ONE value
             (t) =>
                 !(t in ROLE_OF) &&
                 !LADDER_ONLY.includes(t as never) &&
-                !STADIUM_ALIASES.includes(t as never) &&
                 t !== CIRCLE &&
                 t !== STADIUM,
         );
         expect(roleless).toEqual([]);
-    });
-
-    it("resolves the dock corner to the stadium (a capsule in every posture)", () => {
-        for (const t of STADIUM_ALIASES)
-            expect(resolveAlias(RADIUS_DECLS, t), t).toBe("calc(infinity * 1px)");
     });
 
     it("declares the circle as 50%, apart from the pill rung", () => {
@@ -523,7 +564,7 @@ describe("6. the role spine — 3 roles, and every member of a role is ONE value
     it("seats no role on a ladder-only rung", () => {
         const ladder = new Set(LADDER_ONLY.map((t) => px(resolveAlias(RADIUS_DECLS, t))));
         const onLadder = Object.entries(ROLE_OF)
-            .filter(([, r]) => r !== "relay" && r !== "pill")
+            .filter(([, r]) => r !== "relay" && r !== "pill" && r !== "field")
             .filter(([t]) => ladder.has(px(resolveAlias(RADIUS_DECLS, t))))
             .map(([t]) => t);
         expect(onLadder).toEqual([]);
@@ -561,47 +602,24 @@ describe("7. this wave's role bindings", () => {
         expect(close![1]).not.toMatch(/--radius-(?:xs|sm)\b/);
     });
 
-    it("Dialog plate wears the surface role, and pads on the family rung", () => {
-        // The dialog and the sheet read the surface role (10), the card's corner, and pad
-        // on `--space-family` (20); a card inside reads the relay's floor.
+    it("Dialog plate wears the room's corner, and pads on the room pad", () => {
+        // The dialog and the sheet pad on `--pad-room` (20) and round at that and the mark,
+        // 28; a card inside reads 8.
         const plate = strip(read("src/components/dialog/styles.css")).match(
             /:where\(\[data-slot="dialog-content"\]\)\s*\{([^}]*)\}/,
         );
         expect(plate, "the plate rule exists").not.toBeNull();
-        expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-surface\);/);
-        expect(plate![1]).toMatch(/padding-inline:\s*var\(--space-family\);/);
-        expect(plate![1]).toMatch(/padding-block:\s*var\(--space-family\);/);
-        expect(px(resolveAlias(RADIUS_DECLS, "--radius-surface"))).toBe(ROLE_PX.surface);
+        expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-dialog\);/);
+        expect(plate![1]).toMatch(/padding-inline:\s*var\(--pad-room\);/);
+        expect(plate![1]).toMatch(/padding-block:\s*var\(--pad-room\);/);
     });
 
-    it("dock shape=rounded is the CARD role, never the off-series 12px rung", () => {
-        const shell = strip(read("src/components/dock/styles/shell.css"));
-        for (const sel of [
-            "\\.glass-dock\\.vertical\\.shape-rounded",
-            "\\.glass-dock:not\\(\\.vertical\\)\\.shape-rounded",
-        ]) {
-            const body = rule(shell, sel);
-            expect(body).toBeDefined();
-            expect(body).toContain("border-radius: var(--radius-card)");
-            expect(body).not.toContain("--radius-xl");
-        }
-        // the prop doc moves with the paint — a doc that still says 12 is a lie
-        const props = read("src/components/dock/composables/useDockShellProps.ts");
-        expect(props).toContain("--radius-card");
-        expect(props).not.toContain("`--radius-xl`");
-    });
-
-    it("Button reads the control role, and refuses min()", () => {
+    it("Button reads the control role, never the pill rung", () => {
         const body = rule(read("src/components/button/styles.css"), "\\.button");
         expect(body).toBeDefined();
-        expect(body).toContain("border-radius: var(--radius-control)");
-        expect(body).not.toContain("border-radius: var(--radius-pill)");
+        expect(body).not.toContain("var(--radius-pill)");
         // --button-size IS the control cohort, so the bound tracks the size arms
         expect(body).toContain("--button-size: var(--control-h-md)");
-        // the refused mechanism, kept refused
-        expect(strip(read("src/components/button/styles.css"))).not.toMatch(
-            /border-radius:\s*min\(/,
-        );
     });
 
     /* ~~ToggleGroup derives its concentric pair from ONE published inset~~
@@ -626,13 +644,7 @@ describe("7. this wave's role bindings", () => {
         // …and the sentinel-producing calc goes with it, in EITHER spelling: the
         // literal D-5 recorded and the relay #23 re-expressed it as.
         expect(strippedSheet).not.toMatch(/var\(--radius-pill\)\s*\+/);
-        // One corner, one spelling: the control role, the Button's. Past the rung the
-        // item is a bar.
-        const item = rule(sheet, "\\.toggle-group__item");
-        expect(item).toContain("border-radius: var(--radius-control)");
-        expect(strippedSheet).toMatch(
-            /\.toggle-group__item\[data-shape="bar"\]\s*\{\s*border-radius:\s*var\(--radius-bar\);/,
-        );
+        // One corner, one spelling: the law of one row, the Button's (section 3).
     });
 
     it("mints no radius token to do any of it", () => {
@@ -641,7 +653,7 @@ describe("7. this wave's role bindings", () => {
         const inventoried = Object.keys(RADIUS_ROLE_INVENTORY).filter((t) =>
             t.startsWith("--radius"),
         );
-        const spined = [...Object.keys(ROLE_OF), ...LADDER_ONLY, ...STADIUM_ALIASES, CIRCLE, STADIUM];
+        const spined = [...Object.keys(ROLE_OF), ...LADDER_ONLY, CIRCLE, STADIUM];
         expect([...spined].sort()).toEqual([...inventoried].sort());
     });
 });
@@ -695,17 +707,16 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", () 
 
 describe("9. U-29 — the squircle fork register (the Safari floor, accepted)", () => {
     // ACCEPTANCE, recorded executably: the superellipse is a PROGRESSIVE tier over a
-    // `border-radius` round CONTRACT, it exists at exactly two registered sites, and
+    // `border-radius` round CONTRACT, it exists at one registered site, and
     // every one states its round fallback. Safari/Firefox paint the round contract —
     // that IS the sanctioned floor, not a masked failure. A THIRD unregistered fork,
     // or a fork without a round arm underneath it, fails here. The Slider's spectrum
     // handle is a ring of the band's height, a circle, so it carries no squircle.
     const FORKS = [
         "src/styles/glass/squircle.css",
-        "src/components/dock/styles/shell.css",
     ] as const;
 
-    it("registers exactly two corner-shape forks across the whole of src", () => {
+    it("registers exactly one corner-shape fork across the whole of src", () => {
         const found = srcFiles().filter((rel) =>
             /@supports\s*\(\s*corner-shape:\s*superellipse\(2\)\s*\)/.test(strip(read(rel))),
         );
@@ -727,7 +738,7 @@ describe("9. U-29 — the squircle fork register (the Safari floor, accepted)", 
         }
     });
 
-    it("keeps ONE squircle exponent vocabulary across both", () => {
+    it("keeps ONE squircle exponent vocabulary", () => {
         for (const rel of FORKS) {
             const src = read(rel);
             if (!/corner-shape:\s*var\(/.test(src)) continue;

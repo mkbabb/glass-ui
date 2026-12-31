@@ -370,8 +370,8 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         expect(css).not.toContain("scroll-padding-inline");
         expect(css).not.toContain("overscroll-behavior-inline");
         expect(css).not.toContain("safe center");
-        // The item reads the control role, the Button's corner.
-        expect(css).toContain("border-radius: var(--radius-control)");
+        // The item reads the law of one row, the Button's corner.
+        expect(css).toContain("border-radius: min(var(--radius-control), var(--_row-end))");
         // Rules whose selector ENDS at the group host — a descendant rule
         // (`.toggle-group[data-size="sm"] .toggle-group__item`) paints the item and
         // is not the group's silhouette.
