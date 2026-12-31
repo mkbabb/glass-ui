@@ -65,7 +65,7 @@ export function useSelectGrow(o: {
     function drop(): void {
         copy?.remove();
         copy = null;
-        for (const el of held) el.removeAttribute("data-held");
+        for (const el of held) el.removeAttribute("data-copied");
         held = [];
     }
     /** Lay a copy of the value over the option that says the same. */
@@ -88,10 +88,10 @@ export function useSelectGrow(o: {
         const raw = wordsOf(words);
         if (!was && Math.abs(raw.width - own.width) > 0.1)
             copy.animate?.([{ transform: `translate(${raw.left - own.left}px, ${raw.top - own.top}px) scale(${raw.width / own.width})` }, { transform: "none" }], { duration: FADE, easing: "ease-out" });
-        for (const el of held) el.removeAttribute("data-held");
+        for (const el of held) el.removeAttribute("data-copied");
         // The copy is the one that is drawn, so the words are never there twice.
         held = [option, words];
-        for (const el of held) el.setAttribute("data-held", "");
+        for (const el of held) el.setAttribute("data-copied", "");
     }
 
     const away = useAway({

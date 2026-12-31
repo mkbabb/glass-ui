@@ -944,10 +944,12 @@ describe("grasp register — the material answers the hand", () => {
         // a host makes the engage shed EASE in the `[data-held]`-without-`:active`
         // window (the passive touchstart acquire suppresses activation) — the exact
         // two-clock defect the release-window arm below cannot see.
+        // A leg that is itself a step eases nothing: the glass a growing plate has borrowed
+        // (`grow.css`, `[data-lent]`) tells of a theme's turn by one, out of sight.
         for (const host of graspHosts) {
             for (const { selector, body } of hostRules(host.classes)) {
                 expect(
-                    /transition[^;]*background/.test(body),
+                    /transition[^;]*background/.test(body.replace(/background-color 1ms step-start/g, "")),
                     `${host.file}: \`${selector.trim()}\` transitions the background channel — engage ink must step, never ease`,
                 ).toBe(false);
             }

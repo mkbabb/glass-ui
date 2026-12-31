@@ -50,6 +50,8 @@ describe("a Slider's press and drag", () => {
             await page.mouse.move(at + 3, y);
             await page.waitForTimeout(40);
             const [first] = await values(page, "one");
+            // Another part's rule for its own mark hid what a hand holds (`data-held`).
+            expect(await page.locator("#one .glass-slider").isVisible()).toBe(true);
             expect(first).toBeGreaterThanOrEqual(80);
             expect(first).toBeLessThanOrEqual(86);
             await page.mouse.move(at - 22, y);
