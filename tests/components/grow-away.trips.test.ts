@@ -118,8 +118,8 @@ const page = (part: "Dialog" | "Sheet" | "card") => {
         { attachTo: document.body, global: { stubs: { teleport: false } } },
     );
 };
-const left = () => document.querySelectorAll('[data-lent], [data-growing], .grow-line, [data-slot="dialog-content"], [data-slot="sheet-content"], .expandable-container__plate').length;
-const lent = () => row.value!.hasAttribute("data-lent");
+const left = () => document.querySelectorAll('[data-grow-lent], [data-growing], .grow-line, [data-slot="dialog-content"], [data-slot="sheet-content"], .expandable-container__plate').length;
+const lent = () => row.value!.hasAttribute("data-grow-lent");
 const set = async (on: boolean) => {
     open.value = on;
     for (let i = 0; i < 6; i++) await nextTick();
@@ -184,7 +184,7 @@ describe.each(["Dialog", "Sheet", "card"] as const)("a %s and what was pressed",
         await set(true);
         await run(600);
         w.unmount();
-        expect(el.hasAttribute("data-lent")).toBe(false);
+        expect(el.hasAttribute("data-grow-lent")).toBe(false);
     });
 });
 
@@ -297,7 +297,7 @@ it.each([["Dialog", DialogContent], ["Sheet", SheetContent]] as const)("opens a 
         on.value = i !== null;
         for (let k = 0; k < 6; k++) await nextTick();
     };
-    const away = () => rows.map((r) => r.hasAttribute("data-lent"));
+    const away = () => rows.map((r) => r.hasAttribute("data-grow-lent"));
     await nextTick();
     await press(0);
     await run(600);

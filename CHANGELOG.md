@@ -10,7 +10,7 @@ These look or move differently without you doing anything, and each has its own 
 
 - in a dock, the words you haven't chosen are a little quieter;
 - the scroll line eases each notch of a wheel;
-- a `Dialog` or an `ExpandableContainer` with an `origin` opens as the thing that was pressed and goes back
+- a `Dialog`, the Sheet in one, or an `ExpandableContainer` with an `origin` opens as the thing that was pressed and goes back
   into it;
 - a Constellation is laid evenly, in warm inks, and leans to the pointer. It no longer draws a dot
   under the pointer, rings on a tap or a jump on a flick, and a `seed` gives a different field.
@@ -59,6 +59,8 @@ These change how a page looks without you doing anything:
   closes. It scaled out of it and faded where it stood. It opens from its title down. What was
   pressed is out of sight while the Dialog is open, and its place is kept. With `:origin="null"` the Dialog fades in
   place, where it swelled from 95%;
+- a `SheetContent` in a Dialog with an `origin` does the same, where it slid from its edge. If what was pressed is gone
+  at the close, it slides to its edge. One with `detents` keeps its own opening;
 - an `ExpandableContainer` with an `origin` comes up on a plate with the card's own ground and corner and grows to the
   window; the content moves into it once the card is covered, 50ms in, and is never scaled. The place it left is kept, so
   a site that held it open itself can stop. A panel with a ground of its own, or set in from the window, still stands on
@@ -77,8 +79,6 @@ Added, all off until you ask:
 - **`grow` on `Select`.** The list lies over its field with the chosen option where the value stood, and the option you
   press comes home to the field. The four placement props aren't read. The phone's sheet doesn't grow.
 - **`grow` on `Dialog`.** It, or the Sheet in it, grows from its trigger and goes back into it.
-- A `SheetContent` reads its Dialog's `origin`. With that gone at the close it slides to its edge. One with `detents`
-  keeps its own opening.
 - `origin` also takes a function that returns an element or a rect, for a row your page draws again while its record is
   open.
 - `settle` on `DialogContent` and `SheetContent`, `"open"` or `"closed"`, when a surface that grows has landed or is back.

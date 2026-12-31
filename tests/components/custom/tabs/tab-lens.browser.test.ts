@@ -86,6 +86,25 @@ describe.each(["no-preference", "reduce"] as const)(`the strip's lens goes, ${en
         });
     });
 
+    // The growing hides what it lends a page, once by the mark a panning strip carries too.
+    it("and a strip with more tabs than it shows stays in sight while it is held", async () => {
+        await open(motion, false, async (page) => {
+            const strip = page.locator(".segmented-tabs");
+            await strip.evaluate((el) => {
+                el.parentElement!.style.inlineSize = "150px";
+                el.style.maxInlineSize = "150px";
+            });
+            await page.waitForTimeout(300);
+            const tab = (await page.locator(".segmented-tabs__port > .segmented-tab").first().boundingBox())!;
+            await page.mouse.move(tab.x + tab.width / 2, tab.y + tab.height / 2);
+            await page.mouse.down();
+            await page.waitForTimeout(500);
+            const held = await strip.evaluate((el) => [el.hasAttribute("data-lent"), getComputedStyle(el).opacity]);
+            await page.mouse.up();
+            expect(held).toEqual([true, "1"]);
+        });
+    });
+
     it("fading, where the strip has no value any more, and lifts again once it has one", async () => {
         await open(motion, true, async (page) => {
             await drag(page);
