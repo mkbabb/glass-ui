@@ -13,6 +13,7 @@
 // The dock is laid out where it lands on the first frame. What is read is read there, and the
 // browser plays the rest; at the landing every style written here comes off.
 import { onBeforeUnmount, onMounted, type Ref } from "vue";
+import { OUT } from "../../../composables/motion/morph/lens";
 import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Share, type Travel } from "../../../composables/motion/morph/playTravel";
 import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
 import { outline, type Box } from "./outline";
@@ -354,7 +355,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             }
             return b;
         };
-        parts.push({ el: frame, at: (r) => inside(lane(r), laid, r) });
+        // A lens in the air stands out past the bar, and lands as the glass does.
+        course("over", { at: [frame.querySelector(".glass-lens[data-drawn]") ? OUT : 0] }, [0]);
+        parts.push({ el: frame, at: (r) => inside(lane(r).map((x, i) => x + (i < 2 ? -1 : 1) * r("over")[0]!), laid, r) });
         // The face that leaves stands where it was drawn; the other is laid where it lands.
         for (const el of [o.run.value, o.summary.value]) {
             if (!el) continue;

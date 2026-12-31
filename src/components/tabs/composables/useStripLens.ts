@@ -57,6 +57,6 @@ export function useStripLens(o: UseStripLensOptions): { held: Ref<boolean>; scro
         { flush: "post" },
     );
     onMounted(() => lens.rest());
-    onBeforeUnmount(() => lens.stop());
+    onBeforeUnmount(() => (lens.unmount(), lens.stop()));
     return { held, scroller: stage.scroller };
 }

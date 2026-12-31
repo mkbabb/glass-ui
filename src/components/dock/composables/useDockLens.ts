@@ -29,10 +29,15 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
 
     const isPlace = (el: Element): el is HTMLElement =>
         el instanceof HTMLElement && el.getClientRects().length > 0 && el.matches(`[${DOCK_SEAT_ATTR}], a[href], button`) && !el.matches("[aria-haspopup], [aria-expanded]");
+    /** Not one of a layer the dock has put away. */
+    const isOut = (el: Element): boolean => {
+        const shut = el.closest("[inert]");
+        return !!shut && !!o.run.value?.contains(shut);
+    };
     /** The current seat's row: the seats beside it, up to a separator, of its own kind. A dock set inside this one lifts its own. */
     function places(): HTMLElement[] {
         const run = o.run.value;
-        current = run ? ([...run.querySelectorAll<HTMLElement>(`${CURRENT}`)].find((el) => isPlace(el) && !node?.contains(el) && el.closest(".glass-dock") === o.root.value) ?? null) : null;
+        current = run ? ([...run.querySelectorAll<HTMLElement>(`${CURRENT}`)].find((el) => isPlace(el) && !isOut(el) && !node?.contains(el) && el.closest(".glass-dock") === o.root.value) ?? null) : null;
         if (!current) return [];
         const row: HTMLElement[] = [];
         // A seat a site also marks `active` says `aria-pressed`; beside one that does not, a toggle is no place.
@@ -110,8 +115,11 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
     });
     onBeforeUnmount(() => {
         off();
+        // One in the air is drawn on, and goes with the dock.
+        const still = lens.idle();
+        lens.unmount();
         lens.stop();
-        remove();
+        if (still) remove();
     });
     return lens;
 }

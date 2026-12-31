@@ -1,0 +1,114 @@
+// The lens goes with its row. A place chosen by a slide may take its row away: the dock turns to
+// that page's tools, or folds, or the seat leaves. The lens stayed over what came next, at full
+// strength, until it had landed, and then went in one frame. A REAL ENGINE, because happy-dom
+// plays no animation and lays nothing out. `GLASS_BROWSER=webkit` runs it in Playwright's
+// WebKit. The page is dock-lens-leaves.fixture.ts, built by Vite in memory with glass's sheet.
+
+import { fileURLToPath } from "node:url";
+import tailwindcss from "@tailwindcss/vite";
+import vue from "@vitejs/plugin-vue";
+import { chromium, webkit, type Browser } from "playwright";
+import { build } from "vite";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Leaving } from "./dock-lens-leaves.fixture";
+
+type Fixture = typeof import("./dock-lens-leaves.fixture");
+
+const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
+const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+
+let browser: Browser;
+let bundle = "";
+let sheet = "";
+
+beforeAll(async () => {
+    const out = await build({
+        configFile: false,
+        logLevel: "silent",
+        plugins: [tailwindcss(), vue()],
+        resolve: { alias: { "@glass": at("../../../../src") } },
+        define: { "process.env.NODE_ENV": JSON.stringify("production") },
+        build: {
+            write: false,
+            minify: false,
+            cssCodeSplit: false,
+            lib: { entry: at("./dock-lens-leaves.fixture.ts"), formats: ["iife"], name: "fixture" },
+        },
+    });
+    for (const output of [out].flat())
+        if ("output" in output)
+            for (const file of output.output) {
+                if (file.type === "chunk") bundle += file.code;
+                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
+            }
+    browser = await engine.launch();
+}, 120_000);
+
+afterAll(async () => {
+    await browser?.close();
+});
+
+/** One frame after the hand lets go: how strongly the lens and its row are drawn, and how far the
+ *  lens's frame stands from the seat it landed on, against where it stood before. */
+interface Frame {
+    t: number;
+    lens: number;
+    row: number;
+    off: number;
+}
+
+describe("the lens goes with its row", () => {
+    it.each<[string, Leaving]>([
+        ["a layer swap", "layer"],
+        ["a fold", "fold"],
+        ["a seat taken out", "seat"],
+        ["a dock taken out", "dock"],
+    ])("%s", async (_name, leaving) => {
+        const context = await browser.newContext({ viewport: { width: 900, height: 400 } });
+        try {
+            const page = await context.newPage();
+            await page.setContent(`<style>${sheet}</style>`);
+            await page.addScriptTag({ content: bundle });
+            await page.evaluate((leaving) => (window as unknown as { fixture: Fixture }).fixture.mount(leaving), leaving);
+            await page.waitForTimeout(600);
+            const [from, to] = [await page.locator(".place-0").first().boundingBox(), await page.locator(".place-3").first().boundingBox()];
+            const y = from!.y + from!.height / 2;
+            const [a, b] = [from!.x + from!.width / 2, to!.x + to!.width / 2];
+            await page.mouse.move(a, y);
+            await page.waitForTimeout(100);
+            await page.mouse.down();
+            for (let i = 1; i <= 12; i++) await page.mouse.move(a + ((b - a) * i) / 12, y);
+            await page.waitForTimeout(500);
+            await page.evaluate(() => {
+                const seat = document.querySelector(".dock-run .place-3")!;
+                const frames: Frame[] = ((window as unknown as { frames: Frame[] }).frames = []);
+                const left = () => (seat.isConnected ? seat.getBoundingClientRect().left : Number.NaN);
+                const lens = document.querySelector(".glass-lens")!;
+                const apart = lens.getBoundingClientRect().left - left();
+                const start = performance.now();
+                const drawn = (from: Element) => {
+                    let by = from.isConnected ? 1 : 0;
+                    for (let el: Element | null = from; el; el = el.parentElement) by *= Number(getComputedStyle(el).opacity);
+                    return by;
+                };
+                const read = () => {
+                    frames.push({ t: performance.now() - start, lens: drawn(lens), row: drawn(seat), off: lens.getBoundingClientRect().left - left() - apart });
+                    if (performance.now() - start < 900) next();
+                };
+                // After the frame's own observers, so what is read is what was painted.
+                const next = () => requestAnimationFrame(() => setTimeout(read));
+                next();
+            });
+            await page.mouse.up();
+            await page.waitForTimeout(1100);
+            const frames = await page.evaluate(() => (window as unknown as { frames: Frame[] }).frames);
+            // As strong as its row on every frame, and never in another place than its row.
+            expect(Math.max(...frames.map((f) => f.lens - f.row))).toBeLessThan(0.15);
+            expect(frames.some((f) => f.lens > 0.1 && f.lens < 0.9)).toBe(true);
+            for (const f of frames) if (f.lens > 0 && f.off !== null) expect(Math.abs(f.off)).toBeLessThan(1);
+            expect(frames.at(-1)!.lens).toBe(0);
+        } finally {
+            await context.close();
+        }
+    });
+});
