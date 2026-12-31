@@ -371,7 +371,7 @@
        group with no icon keeps its check leading. */
     :is(
             .menu__item[data-indicator]:has(> svg),
-            :is([role="group"], [role="menu"]):has(
+            :is([role="group"], [role="menu"], [data-grow-body]):has(
                     > :is(.menu__item, .menu__sub-trigger) > svg:not(.menu__sub-chevron)
                 )
                 > .menu__item[data-indicator]
