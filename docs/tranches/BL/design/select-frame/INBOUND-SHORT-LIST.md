@@ -11,3 +11,5 @@ Found by /school-grades on 11.4.1; it was not so on its older glass. Picture: `/
 **Also for the frame's row.** The long list stays open while the article scrolls, and a swipe that starts on the list does nothing. After the cure a swipe on the list scrolls the list.
 
 Critic: read this row as part of the brief. If the build closed without it, that is blocking.
+
+**RULED (2026-12-31 01:24), answering round 1's third block:** build this row here, in this lane, on the page itself as well as in a frame. It outranks the brief's "nothing changes on the page" for a short list below 30rem that does not fit at its trigger, and for nothing else.
