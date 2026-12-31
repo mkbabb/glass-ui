@@ -188,3 +188,45 @@ The six rows and `prototype.patch` apply in order with `git apply` to a clean ar
 ### Left on disk
 
 `tools/critic-look3.mjs`, `tools/critic3.sh` and `tools/graze.mjs`, under 25 KB.
+
+## The closing round
+
+31 December 2026, 15:18 by `date`. Critic: claude-opus-5-6. Read: the four items of `CLOSE.md`, `rows/on-v11.5.0/`, and the page of `ready/` (15:01) in Chromium's GPU lane.
+
+**Verdict: clean.** Nothing blocks. The patches can go to 11.6.0.
+
+### The four items
+
+| Asked | Read |
+|---|---|
+| 1. The texts say what the build does | The three wrong sentences of round 3 are gone. By `tools/ink-figures.mjs` on this source, light: the page's ink over a near node 5.78, under a hand 4.83; `#cc0000` drawn at 0.25, 0.40 and 0.54. All as written. The dark figures and the quiet word's were not summed again. The README's token table says `var(--ground-ink)`, as `color-radius.css` and `dark-arm.css` do. `OWNER-READ.md` gives 46 for the simulator and 30 for the two browsers |
+| 2. No line to the hand within 8 px of another shown dot | `PASS` in `laidField.ts`, with a test that fails without it (`gates/close-tests.log`). Twelve hands at 1440, light and dark, and the one in `shots/final/proposed-both-390-light.png`, where round 3 saw the fault: no line runs along a dot |
+| 3. The page on the new head | below |
+| 4. WebKit, the dock, one site | by the build seat's logs, not run again: the gates asked hold after the paper's lines were changed, gate 14 at 14 of 14 cells. Gate 18's one NO is a reading over 0 ms, written as `null`; the four after it are 0 |
+
+The change nobody ordered, the paper's lines through a mask in place of a conic gradient, is right: it removes a fault WebKit showed on a still page, and Chromium's picture moves by 2 of 255 at the most.
+
+### The patches
+
+- All nine apply in order with `git apply` to a clean archive of v11.5.0 (now 5fd06aea8). `src`, `tests`, `package.json` and the CHANGELOG equal `trees/v1150/whole`; `payload.json` differs by the tag's own later bound.
+- On `release/11.6.0` at 551e81916 eight of the nine apply. `changelog.patch` does not, as `ROWS.md` says it will not: its text goes in by hand, under the heading that is there.
+- `vue-tsc` finds nothing. The whole unit suite on that archive: 3,916 pass and 42 fail (`gates/crit4-unit.log`), with three files that could not load. The failures I read want `docs/`, `dist/` or `dist-demo/`, or are the comment census, which counts no line in this folder. Five of the files that read `dist/`, the public surface among them, pass on the build seat's built tree, 121 tests.
+
+### How it looks
+
+`shots/critic4/`, at 1440 and 390, light and dark (`gates/crit4-look.log`, no page error).
+
+- The field is one joined drawing, sparse and warm. A hand joins it by three lines, or two where a third would run along something, and nothing heaps. In dark the links are thin at 1440 and can still be followed.
+- The paper reads as ruled at first sight, with its two weights, and the bow has no edge at the hand.
+- The theme pressed both ways, with a site's own green paper and without: the grounds turn with the page, no old ink and no seam.
+- 150 px opened above marked words: the room follows them. The quiet line reads 4.61 in light and 6.42 in dark over a fine line; 8 pixels at crossings read 4.22 in light.
+
+### Notes, none of them a block
+
+- `OWNER-READ.md`, "Not read yet", says the build was read in Safari on the simulator. That was before the 8 px rule and the paper's new lines. Its heading still says 07:50, and its pictures are of 15:06.
+- On the assembled 11.6.0: `npm run payload` again, and the demo's boot ceiling, which was not read here with these patches in.
+- Frame cost was not read again with the 8 px rule. By the code it adds one pass over the nodes for each node in the hand's reach, in frames under a hand alone.
+
+### Left on disk
+
+`shots/critic4/`, `tools/critic-look4.mjs`, `gates/crit4-*.log`. The two trees I applied the patches to are deleted.

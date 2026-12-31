@@ -1,0 +1,169 @@
+diff --git a/src/components/constellation/Constellation.vue b/src/components/constellation/Constellation.vue
+--- a/src/components/constellation/Constellation.vue
++++ b/src/components/constellation/Constellation.vue
+@@ -63,17 +63,17 @@
+ // pattern). A full-bleed `pointer-events:none` background cannot listen for its own
+ // pointer, so it reads the route chassis's ONE window broadcaster (provided by the route
+ // chassis — `StoryHero`) and leans to it. The broadcaster is
+-// reused when an ancestor already provided one (one listener per route). The route read is
+-// built ONLY for a background (`backgroundInteractive`); a foreground demo owns its own host
+-// listeners, so it stays undefined there and the field is host-driven as before.
++// reused when an ancestor already provided one (one listener per route). A foreground field
++// is host-driven, so the read is null there; `backgroundInteractive` is live either way.
+ const route = useRoutePointer();
+-const routePointer = props.backgroundInteractive
+-    ? () => ({
+-          x: route.pointer.value.x,
+-          y: route.pointer.value.y,
+-          active: route.active.value,
+-      })
+-    : undefined;
++const routePointer = () =>
++    props.backgroundInteractive
++        ? {
++              x: route.pointer.value.x,
++              y: route.pointer.value.y,
++              active: route.active.value,
++          }
++        : null;
+ 
+ const interactive = computed(
+     () => !props.backgroundInteractive && (props.warpOnClick || !!props.gravityWell),
+diff --git a/src/components/constellation/composables/useConstellation.ts b/src/components/constellation/composables/useConstellation.ts
+--- a/src/components/constellation/composables/useConstellation.ts
++++ b/src/components/constellation/composables/useConstellation.ts
+@@ -322,13 +322,14 @@
+         // Listeners attach once and read the live props, so a change of `freeze`,
+         // `warpOnClick` or `gravityWell` needs no remount.
+         const still = (): boolean => isFrozen.value || paused.value;
+-        if (!routePointer) {
++        const background = (): boolean => !!routePointer?.();
++        {
+             listen("pointerenter", (() => {
+                 if (still()) return;
+                 handle?.wake();
+             }) as EventListener);
+             listen("pointermove", ((event: PointerEvent) => {
+-                if (reducedMotionNow() || still()) return;
++                if (background() || reducedMotionNow() || still()) return;
+                 const local = toLocal(event);
+                 if (local) {
+                     pointer.x = local.x;
+@@ -349,7 +350,7 @@
+                 releaseWell();
+             }) as EventListener);
+             listen("pointerdown", ((event: PointerEvent) => {
+-                if (reducedMotionNow() || still()) return;
++                if (background() || reducedMotionNow() || still()) return;
+                 const local = toLocal(event);
+                 if (!local) return;
+                 pointer.x = local.x;
+@@ -509,19 +510,19 @@
+                         field.well.y = -1;
+                     }
+ 
+-                    if (routePointer && !staticFrame) {
+-                        const route = routePointer();
+-                        const rect = route?.active ? canvas.getBoundingClientRect() : null;
++                    const route = staticFrame ? null : (routePointer?.() ?? null);
++                    if (route) {
++                        const rect = route.active ? canvas.getBoundingClientRect() : null;
+                         const at = (v: number, view: number, from: number, size: number) =>
+                             size ? (v * view - from) / size : -1;
+-                        const x = rect ? at(route!.x, window.innerWidth, rect.left, rect.width) : -1;
+-                        const y = rect ? at(route!.y, window.innerHeight, rect.top, rect.height) : -1;
++                        const x = rect ? at(route.x, window.innerWidth, rect.left, rect.width) : -1;
++                        const y = rect ? at(route.y, window.innerHeight, rect.top, rect.height) : -1;
+                         const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+                         pointer.x = inside ? x * w : -1;
+                         pointer.y = inside ? y * h : -1;
+                     }
+ 
+-                    const reactive = !!routePointer || props.pointerReactive !== false;
++                    const reactive = !!route || props.pointerReactive !== false;
+                     const place = reactive && !staticFrame && pointer.x >= 0 ? pointer : null;
+                     const hand = watchHand(place, now, presses);
+                     if (place) pointerField.setPointer(place.x / w, place.y / h);
+diff --git a/src/composables/motion/pointer/useRoutePointer.ts b/src/composables/motion/pointer/useRoutePointer.ts
+--- a/src/composables/motion/pointer/useRoutePointer.ts
++++ b/src/composables/motion/pointer/useRoutePointer.ts
+@@ -121,6 +121,9 @@
+     function onLeaveOrBlur(): void {
+         active.value = false;
+     }
++    function onUp(event: PointerEvent): void {
++        if (event.pointerType !== "mouse") active.value = false;
++    }
+ 
+     const stopReducedMotionWatch = watch(
+         reduced,
+@@ -134,6 +137,11 @@
+         // Capture-phase + passive: survives a foreground child stopPropagation,
+         // can never preventDefault (passive), never steals a click.
+         window.addEventListener("pointermove", onMove, { capture: true, passive: true });
++        // A tap that does not move is a pointer too. A finger that lifts, or that the browser
++        // takes for a scroll, is gone; a mouse that comes up is still there.
++        window.addEventListener("pointerdown", onMove, { capture: true, passive: true });
++        window.addEventListener("pointerup", onUp, { capture: true, passive: true });
++        window.addEventListener("pointercancel", onLeaveOrBlur, { capture: true, passive: true });
+         // The pointer leaving the viewport / the tab blurring drops active (no ghost well).
+         document.addEventListener("pointerleave", onLeaveOrBlur);
+         window.addEventListener("blur", onLeaveOrBlur);
+@@ -141,7 +149,10 @@
+ 
+     function dispose(): void {
+         if (!canWindow) return;
+-        window.removeEventListener("pointermove", onMove, { capture: true } as EventListenerOptions);
++        window.removeEventListener("pointermove", onMove, { capture: true });
++        window.removeEventListener("pointerdown", onMove, { capture: true });
++        window.removeEventListener("pointerup", onUp, { capture: true });
++        window.removeEventListener("pointercancel", onLeaveOrBlur, { capture: true });
+         document.removeEventListener("pointerleave", onLeaveOrBlur);
+         window.removeEventListener("blur", onLeaveOrBlur);
+         stopReducedMotionWatch();
+diff --git a/tests/components/custom/constellation/Constellation.ground.test.ts b/tests/components/custom/constellation/Constellation.ground.test.ts
+--- a/tests/components/custom/constellation/Constellation.ground.test.ts
++++ b/tests/components/custom/constellation/Constellation.ground.test.ts
+@@ -72,3 +72,42 @@
+     await vi.waitFor(() => expect(substrate.wake).toHaveBeenCalled());
+     delete document.documentElement.dataset.theme;
+ });
++
++const send = (type: string, x: number, y: number, pointerType = "touch") =>
++    window.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerType }));
++/** The farthest a node within reach of the hand has moved over `n` frames, less its own turn. */
++function moved(f: ConstellationField, n: number, x: number, y: number) {
++    const at = f.nodes.map((p) => [p.x, p.y] as const);
++    frames(n);
++    return Math.max(0, ...f.nodes.flatMap((p, i) => (Math.hypot(at[i]![0] - x, at[i]![1] - y) < 260 ? [Math.hypot(p.x - at[i]![0], p.y - at[i]![1])] : [])));
++}
++it.each(["pointerup", "pointercancel"])("behind the page, answers a tap that never moves, and %s ends it", (end) => {
++    vi.stubGlobal("innerWidth", 1440);
++    vi.stubGlobal("innerHeight", 900);
++    const { field: f } = field({ backgroundInteractive: true });
++    frames(600); // on their turns
++    const p = f.nodes.reduce((a, b) => (Math.hypot(a.x - 720, a.y - 450) + -3 * a.z! < Math.hypot(b.x - 720, b.y - 450) - 3 * b.z! ? a : b));
++    const [x, y] = [Math.round(p.x) + 54, Math.round(p.y)];
++    expect(moved(f, 10, x, y)).toBeLessThan(1);
++    send("pointerdown", x, y);
++    expect(moved(f, 5, x, y)).toBeGreaterThan(1);
++    send(end, x, y);
++    frames(80);
++    expect(moved(f, 10, x, y)).toBeLessThan(1);
++    vi.unstubAllGlobals();
++});
++
++it("backgroundInteractive turns on and off while the field runs", async () => {
++    vi.stubGlobal("innerWidth", 1440);
++    vi.stubGlobal("innerHeight", 900);
++    const w = field();
++    const p = w.field.nodes[30]!;
++    const [x, y] = [Math.round(p.x) + 54, Math.round(p.y)];
++    frames(60);
++    send("pointermove", x, y);
++    expect(moved(w.field, 6, x, y)).toBeLessThan(1);
++    await w.setProps({ backgroundInteractive: true });
++    send("pointermove", x + 1, y);
++    expect(moved(w.field, 6, x, y)).toBeGreaterThan(1);
++    vi.unstubAllGlobals();
++});

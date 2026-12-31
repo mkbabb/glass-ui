@@ -1,0 +1,94 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,90 @@
+ # Changelog
+ 
++## 11.6.0 — the date is set at the tag
++
++No export, prop or token is removed or renamed. A Constellation no longer draws a dot under the pointer,
++rings on a tap or a jump on a flick.
++
++### Grounds
++
++- **New: `GridPaper`, from `@mkbabb/glass-ui/grounds`.** Ruled paper behind a page: a 1px line each
++  1.5rem and a stronger one each fifth. It is ruled in once, turns a square when its `offset` changes,
++  the way it went, and its lines bow a little toward the pointer. At rest it runs no script. Its
++  paper is a warm cream in light and a brown-black in dark; `--ground-paper` sets your own.
++  `.paper-grid` paints as it did.
++- **Leave the paper out for one theme** with `display: none` on `GridPaper`. It runs nothing while it is
++  out, and is ruled in again when it comes back.
++- **New: `v-ground-clear`.** Put it on bare words and a Constellation's nodes and links stay 24px
++  out of them, and GridPaper's stronger lines pass behind them as faint as the rest. Mark each quiet
++  word that stands on a ground with no plate: a link or a stronger line under one you did not mark
++  can leave it under 4.5:1. A marked word is followed as it moves: in an entrance, or when something
++  opens above it.
++- **New: `useGrounds()`.** Its `paused` holds every Aurora, Constellation and GridPaper on the page.
++  Bind a button to it: WCAG 2.2.2 asks for one wherever something moves by itself.
++- **New: `--ground-ink` and `--ground-paper`.** The hue of a ground and the paper it lies on. Glass
++  works out how strong each line and node may be from the page's own `--foreground` and
++  `--muted-foreground`, so the page's ink keeps 4.5:1 over all of them in any theme, and quiet words
++  over a fine line.
++
++### Constellation
++
++- **New: `nodes`, `aspect` and `fit`.** The live field takes your own places, as `StillConstellation`
++  does. It keeps the ones that stand `spacing` apart, in the order you give them, moves none and adds
++  none. `fit="fill"`, new on both, stretches them to the field's own shape. A place in open country
++  is linked farther, so few stand alone.
++- **New: `spacing`, and a default of 96px.** With no `count` a field is as dense on a phone as on a
++  wide screen, up to about 256 nodes, and a larger window shows more of the same field. With a `count` it
++  has that many.
++- **New: `degree`, three links a node at the most.** Links no longer cross.
++- **Depth.** Nodes come in three sizes, `--constellation-node-size` (4px) for the middle one. A
++  near one is stronger, strays farther and leans farther. A node's size no longer follows the width.
++- **It arrives.** Nodes come in across the page, then their links, in about a second. It asks for 30
++  draws a second once nobody has touched the page for two seconds, and a pause eases it to a stop.
++- **`pointerReactive` reads the page's pointer**, so a field behind content answers without
++  `backgroundInteractive`, which now does the same thing.
++- **Its strength comes from the page.** `--constellation-node`, `-node-dim` and `-line` are
++  `--ground-ink`, and `--constellation-alpha` is `1`: set it lower to dim the field.
++  `--constellation-edge-alpha`, `-edge-focus-alpha` and `-edge-floor` are read by `readPalette` alone.
++- **`StillConstellation` takes `spacing`.** It then thins your places, draws dots of three sizes as
++  filled circles in the box's own px, and takes the same inks.
++- **A Constellation's nodes are laid evenly, and stay so.** They were dropped at random and drifted
++  off, so some stood on each other and others alone. Each has a home now, no two nearer than one
++  spacing, and turns slowly round it. A `seed` gives a different field than it did. `seedField`
++  returns what it did.
++- **A Constellation leans to the pointer and lets go.** Nodes near it move toward it by 6px at the
++  most, at once, and go home when a mouse stops for 0.6 seconds or leaves. Held still, the pointer
++  used to gather a third of the field. Up to three lines join it to the nearest nodes, where every
++  node in reach had one; none crosses a marked word, lies along a link or runs past another node. The
++  dot under the pointer, the rings on a tap and the jump on a flick are gone. `backgroundInteractive`
++  leans the same way, where it was a slow pull. Under Reduce Motion the field is still, as before.
++- **A Constellation moves by the clock.** On a 120Hz screen it ran twice as fast as at 60.
++- **With no `link` given, a Constellation's links reach one and a half spacings.** The default was
++  132px on a field 1280px wide and shrank with the width, so on a phone 26 of 64 nodes had no link.
++  Set `:link="132"` to keep it.
++- **A Constellation hears `data-theme`.** Its colours were read again only when the page's `class`
++  changed.
++- **A Constellation behind the page answers a finger.** `backgroundInteractive` and `useRoutePointer`
++  hear a tap, a lift and a touch the browser takes for a scroll; they heard movement alone.
++  `backgroundInteractive` can be turned on and off while the field runs.
++- **A Constellation asks less of the page.** A frame reads no style and no layout, and links of one
++  strength share a stroke, where each had its own. `--constellation-k-floor` is read with the colours,
++  where it was read in every frame.
++- **A Constellation is warm.** Its nodes and links were near-greys and are a warm brown in light and a
++  warm cream in dark. On glass's page `--foreground` reads 5.78:1 over a near node in light and 4.97:1
++  in dark, 4.83 and 4.60 under a hand, where it was 4 and 1.6 over a node. `--muted-foreground` over a
++  link reads 3.71:1 in light and 4.54:1 in dark, 2.74 and 3.35 under a hand: mark quiet words that
++  stand on a field with `v-ground-clear`.
++- **A node or line colour of your own is a hue now.** The field draws it at the opacity the page's
++  words allow, so it is paler than it was: `#cc0000` nodes are drawn at 0.25, 0.40 and 0.54 on glass's
++  light page. `--constellation-node-dim` is no longer drawn.
++- **A `StillConstellation` that sets no colour draws warm dots**, since it takes
++  `--constellation-node`. One that sets the token keeps its own, at full strength, unless it is given a
++  `spacing`.
++
++### Aurora
++
++- **New: `pointerReactive`.** The field reads the page's pointer itself. It is off unless you ask.
++
+ ## 11.5.0 — 2026-12-31
+ 
+ A minor on 11.4.2, with everything that patch has. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.

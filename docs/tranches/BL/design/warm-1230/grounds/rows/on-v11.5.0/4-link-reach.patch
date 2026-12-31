@@ -1,0 +1,148 @@
+diff --git a/src/components/constellation/Constellation.vue b/src/components/constellation/Constellation.vue
+--- a/src/components/constellation/Constellation.vue
++++ b/src/components/constellation/Constellation.vue
+@@ -43,7 +43,6 @@
+  */
+ const props = withDefaults(defineProps<ConstellationProps>(), {
+     count: 64,
+-    link: 132,
+     pointerReactive: true,
+     warpOnClick: false,
+     wander: false,
+diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
+--- a/src/components/constellation/README.md
++++ b/src/components/constellation/README.md
+@@ -139,7 +139,7 @@
+ | Prop | Type | Default | Notes |
+ |---|---|---|---|
+ | `count` | `number` | `64` | node count |
+-| `link` | `number` | `132` | edge-join radius (px at the 1280 base width; scaled by `k`) |
++| `link` | `number` | — | edge-join radius (px at the 1280 base width; scaled by `k`). Omit it and a link reaches one and a half spacings at any size |
+ | `speed` | `number` | `0.16` | node drift speed |
+ | `seed` | `number \| string` | — | omit → fresh `Math.random` field; supply → reproducible `mulberry32` field (string hashed via `hashString`) |
+ | `pointerReactive` | `boolean` | `true` | nodes near the pointer lean up to 6 px toward it, and three lines join it to the nearest; both go when it stops or leaves (disabled under reduced-motion) |
+diff --git a/src/components/constellation/composables/useConstellation.ts b/src/components/constellation/composables/useConstellation.ts
+--- a/src/components/constellation/composables/useConstellation.ts
++++ b/src/components/constellation/composables/useConstellation.ts
+@@ -29,7 +29,7 @@
+     warpTo as warpFieldTo,
+ } from "../constellationInteraction";
+ import { drawEdges, drawNodes, readPalette } from "../constellationRender";
+-import { createHandWatch } from "../evenField";
++import { createHandWatch, LINK_SPACINGS, spacingOf } from "../evenField";
+ import {
+     BASE_WIDTH,
+     DEFAULT_PALETTE,
+@@ -100,7 +100,10 @@
+     const routePointer = options.routePointer;
+     // Every prop is read where it is used, so a change reaches the running field.
+     const count = (): number => Math.min(props.count ?? 64, MAX_NODES);
+-    const link = (): number => props.link ?? 132;
++    // With none given, a link reaches one and a half spacings, whatever the box, so a phone's
++    // field is joined as a wide one is. In the field's own unit, which `k` scales.
++    const link = (): number =>
++        props.link ?? (LINK_SPACINGS * spacingOf(count(), field.w, field.h)) / field.k;
+     const ceiling = (): number => props.opacityCeiling ?? 1;
+     // `speed`/`parallax` retired as public props (zero setters) → the opinionated
+     // defaults resolve here (parallax off; the flat-lattice drift at 0.16).
+@@ -256,7 +259,7 @@
+     let presence = 1;
+     let presenceTarget = 1;
+     let replaceQueued = false;
+-    let linkDrawn = link();
++    let linkDrawn = props.link ?? 0;
+     let ceilingDrawn = ceiling();
+     let lastEaseMs = -1;
+     const settling = (): boolean =>
+@@ -431,6 +434,8 @@
+                         field.w = w;
+                         field.h = h;
+                         field.k = k;
++                        // A new box is a new spacing, and its links are drawn at once.
++                        if (props.link === undefined) linkDrawn = link();
+                         if (field.nodes.length) {
+                             refitField(field, previousWidth, previousHeight);
+                         } else {
+diff --git a/src/components/constellation/constellationTypes.ts b/src/components/constellation/constellationTypes.ts
+--- a/src/components/constellation/constellationTypes.ts
++++ b/src/components/constellation/constellationTypes.ts
+@@ -321,7 +321,7 @@
+ export interface ConstellationProps {
+     /** Node count. Default 64. */
+     count?: number;
+-    /** Link distance in px (the falloff reach). Default 132. */
++    /** Link distance in px at a 1280 px wide field (the falloff reach). Default: one and a half spacings. */
+     link?: number;
+     /**
+      * Per-instance outer-envelope recession (the Aurora
+diff --git a/tests/components/custom/constellation/Constellation.ground.test.ts b/tests/components/custom/constellation/Constellation.ground.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/components/custom/constellation/Constellation.ground.test.ts
+@@ -0,0 +1,66 @@
++// The live field as a ground: its links at any size, the theme it hears, the page's pointer,
++// and what a frame asks of the page. The Canvas2D substrate is mocked, one render a frame.
++import { readFileSync } from "node:fs";
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import type { ConstellationField } from "@glass/components/constellation";
++
++const substrate = vi.hoisted(() => ({
++    render: undefined as ((ctx: CanvasRenderingContext2D, now: number) => void) | undefined,
++    wake: vi.fn(),
++}));
++vi.mock("@glass/composables/glass/canvas2d", () => ({
++    useCanvas2D: (o: { setup: (c: unknown) => { render: typeof substrate.render } }) => {
++        substrate.render = o.setup({}).render;
++        return { reducedMotion: false, dispose() {}, wake: substrate.wake, suspend() {}, resume() {} };
++    },
++}));
++import Constellation from "@glass/components/constellation/Constellation.vue";
++import { DEFAULT_PALETTE } from "@glass/components/constellation";
++
++let wall = 0;
++let lines: [number, number, number, number][] = [];
++let strokes = 0;
++let fills: number[] = [];
++let from: [number, number] = [0, 0];
++const ctx = {
++    clearRect() {}, beginPath() {}, arc() {}, save() {}, restore() {},
++    fill: () => fills.push(ctx.globalAlpha),
++    moveTo: (x: number, y: number) => (from = [x, y]),
++    lineTo: (x: number, y: number) => lines.push([...from, x, y]),
++    stroke: () => strokes++,
++    globalAlpha: 1,
++};
++function frames(n = 1, ms = 16) {
++    for (; n > 0; n--) {
++        wall += ms;
++        [lines, strokes, fills] = [[], 0, []];
++        substrate.render?.(ctx as unknown as CanvasRenderingContext2D, wall);
++    }
++}
++const wrappers: { unmount(): void }[] = [];
++function field(props: Record<string, unknown> = {}, w = 1440, h = 900) {
++    vi.spyOn(HTMLCanvasElement.prototype, "width", "get").mockReturnValue(w);
++    vi.spyOn(HTMLCanvasElement.prototype, "height", "get").mockReturnValue(h);
++    vi.spyOn(HTMLCanvasElement.prototype, "getBoundingClientRect").mockImplementation(
++        () => new DOMRect(0, 0, w, h),
++    );
++    const mounted = mount(Constellation, { props: { seed: "ground", ...props }, attachTo: document.body });
++    wrappers.push(mounted);
++    frames();
++    return Object.assign(mounted, { field: (mounted.vm as unknown as { field: ConstellationField }).field });
++}
++beforeEach(() => {
++    wall = 1000;
++    vi.spyOn(performance, "now").mockImplementation(() => wall);
++});
++afterEach(() => {
++    wrappers.splice(0).forEach((w) => w.unmount());
++    vi.restoreAllMocks();
++});
++
++it.each([[390, 844], [1440, 900], [2560, 1440]])("with no link given, joins all but a few nodes at %i by %i", (w, h) => {
++    const { field: f } = field({}, w, h);
++    const joined = new Set(lines.flatMap(([a, b, c, d]) => [`${a},${b}`, `${c},${d}`]));
++    expect(f.nodes.filter((n) => !joined.has(`${n.x},${n.y}`)).length).toBeLessThanOrEqual(3);
++});

@@ -1,0 +1,1271 @@
+diff --git a/src/components/constellation/Constellation.vue b/src/components/constellation/Constellation.vue
+--- a/src/components/constellation/Constellation.vue
++++ b/src/components/constellation/Constellation.vue
+@@ -11,8 +11,8 @@
+ 
+ /**
+  * Constellation — a slow, geometric proximity-graph lattice rendered on the
+- * Canvas2D substrate. Nodes drift and bounce; near nodes link with distance-falloff
+- * hairlines; the web leans toward the cursor and a flick fires a focal burst. It
++ * Canvas2D substrate. Nodes are laid evenly and turn slowly round their homes; near nodes
++ * link with distance-falloff hairlines, and lean a few px toward the pointer. It
+  * composes `useCanvas2D` over the shared lifecycle leaf, inheriting offscreen and
+  * tab-hidden parking plus the reduced-motion static frame without a local scheduler.
+  *
+@@ -63,7 +63,7 @@
+ // Interactive-background behavior follows the FourierField
+ // pattern). A full-bleed `pointer-events:none` background cannot listen for its own
+ // pointer, so it reads the route chassis's ONE window broadcaster (provided by the route
+-// chassis — `StoryHero`) and feeds a SUBTLE well over the shared field. The broadcaster is
++// chassis — `StoryHero`) and leans to it. The broadcaster is
+ // reused when an ancestor already provided one (one listener per route). The route read is
+ // built ONLY for a background (`backgroundInteractive`); a foreground demo owns its own host
+ // listeners, so it stays undefined there and the field is host-driven as before.
+diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
+--- a/src/components/constellation/README.md
++++ b/src/components/constellation/README.md
+@@ -1,9 +1,9 @@
+ # Constellation
+ 
+-A slow, geometric proximity-graph lattice — a field of nodes that drift on constant velocities,
+-bounce off the bounds, and join with hairline edges wherever two fall within `link` px, so the web
++A slow, geometric proximity-graph lattice — a field of nodes laid evenly, each turning slowly
++round its own home, that join with hairline edges wherever two fall within `link` px, so the web
+ continually re-triangulates. It is a Canvas2D substrate primitive: the neutral lattice (edges,
+-nodes, pointer-web, tap ripples) ships in the library; any focal/branded mark (a flagged "anomaly"
++nodes, the lean to a hand) ships in the library; any focal/branded mark (a flagged "anomaly"
+ node, an annotation callout) is painted by the consumer through an injected `drawOverlay` pass.
+ 
+ It is the Canvas2D sibling of the WebGL substrates ([`Aurora`](../aurora/), [`Blob`](../blob/)):
+@@ -15,7 +15,7 @@
+ > **Research-backed.** This README documents the constellation as it ships, with the proximity-graph
+ > and Canvas2D-substrate techniques cited under [`## References`](#references) (the Garey–Johnson
+ > proximity-graph / particle-network-motif ancestry). The neutral lattice — drifting nodes,
+-> distance-falloff edges, pointer steer, ripples — ships in the library; the branded focal content
++> distance-falloff edges, the lean to a hand — ships in the library; the branded focal content
+ > (an anomaly ring, an annotation callout) stays a consumer skin painted through `drawOverlay`, not a
+ > library export. The focal node is a first-class engine concept: a **click-to-warp** spring
+ > (`warpTo` + `warpOnClick`), an auto-**`wander`** cadence, and a pointer-held **`gravityWell`** all
+@@ -31,8 +31,8 @@
+ 
+ A **proximity graph** (a geometric / unit-disk graph) animated frame by frame:
+ 
+-- **Field** — `count` nodes seeded in the canvas, each with a constant velocity. They drift and
+-  reflect off the walls. Any two nodes within `link` px are joined by a hairline edge whose opacity
++- **Field** — `count` nodes laid evenly in the canvas (a Poisson-disc fill), each with a home it
++  strays from by an eighth of a spacing at most, on turns of 20 to 32 seconds. Any two nodes within `link` px are joined by a hairline edge whose opacity
+   falls off with distance (`alpha ∝ 1 − d²/link²`), so the lattice is never static — it continually
+   re-triangulates as nodes pass in and out of range. This is the same "near neighbours are linked,
+   far ones are not" structure as the canonical particle-network motif, but slow and geometric, not a
+@@ -42,9 +42,9 @@
+   reproducible web — the same field every load, which a capture/snapshot mode needs. Omit it for a
+   fresh `Math.random` field per mount.
+ - **Passes** — the render is independent passes over the same field, sharing only the 2D context:
+-  edges, ambient node dots, the pointer-web, and the tap ripples — then the consumer's `drawOverlay`
++  edges and ambient node dots — then the consumer's `drawOverlay`
+   LAST. The split keeps the neutral lattice and the branded skin cleanly separated: the library
+-  paints the four neutral passes; the consumer paints whatever focal content it wants on top.
++  paints the two neutral passes; the consumer paints whatever focal content it wants on top.
+ - **Substrate** — it composes the shared [`useCanvas2D`](../../../composables/glass/canvas2d/)
+   Canvas2D substrate, which owns the canvas lifecycle: dpr-clamped resize, the RAF loop, and the
+   full pause machinery (offscreen, tab-hidden, reduced-motion). The constellation never bootstraps
+@@ -142,7 +142,7 @@
+ | `link` | `number` | `132` | edge-join radius (px at the 1280 base width; scaled by `k`) |
+ | `speed` | `number` | `0.16` | node drift speed |
+ | `seed` | `number \| string` | — | omit → fresh `Math.random` field; supply → reproducible `mulberry32` field (string hashed via `hashString`) |
+-| `pointerReactive` | `boolean` | `true` | nodes steer gently toward the cursor + taps drop ripples (disabled under reduced-motion) |
++| `pointerReactive` | `boolean` | `true` | nodes near the pointer lean up to 6 px toward it, and three lines join it to the nearest; both go when it stops or leaves (disabled under reduced-motion) |
+ | `warpOnClick` | `boolean` | `false` | pointer activation warps the focal node to the nearest drifting node; Enter/Space targets the field center through the same warp owner. Enabling it gives the host a named button contract. Disabled under reduced-motion |
+ | `wander` | `boolean \| { minIdle?, jitter? }` | `false` | auto-DRIFT: a periodic auto-pick re-points the focal node to a random node on a jittered cadence, on the SAME warp spring (no second rAF). `true` uses the 8–16s default cadence; the object tunes `minIdle`/`jitter` (ms). PRM-gated — the cadence lives inside the `!reducedMotion` step block, so under reduced-motion it never advances |
+ | `gravityWell` | `boolean \| { holdMs?, gain?, reach?, ramp?, maxSpeed? }` | `false` | pointer hold/release and keyboard press/release drive the same inverse-square well target. Enabling it gives the host a named button contract. `true` uses the tokenised defaults; an object overrides them. Disabled under reduced-motion |
+@@ -213,11 +213,14 @@
+ 
+ When `pointerReactive` (the default, off under reduced-motion):
+ 
+-- **Steer** — nodes within reach of the cursor curve gently TOWARD it but keep their speed, so the
+-  lattice leans in without clumping or accelerating; the slow geometric drift is preserved.
+-- **Pointer-web** — the cursor itself joins the web: faint edges link it to every node within reach,
+-  plus a soft cursor node.
+-- **Ripple** — a tap/click drops an expanding ring that fades over ~0.9s.
++- **Lean** — nodes near the pointer are drawn toward it: 6 px at the most for a near one, 4 for a far
++  one, whole at 0.45 of the reach and nothing at the pointer itself, so none can gather on it. A
++  little more of their ink shows there. The reach is 120 px or two and a half spacings, and up to
++  420 px where nodes are few. The lean is in within a quarter of a second, does not grow with the
++  pointer's speed, and goes 0.6 s after a mouse stops, or as soon as the pointer leaves. A mouse at
++  rest is answered again once it has gone 3 px, or is pressed.
++- **Lines** — three at the most, from the pointer to the three nodes nearest it, fainter with length.
++- **Tap** — a tap leans the nodes round it the same way, held 240 ms so it is seen.
+ 
+ Listeners attach to the host element and map viewport coordinates into canvas-local px via
+ `getBoundingClientRect`, keeping the mapping correct under CSS scale or zoom. Route backgrounds
+diff --git a/src/components/constellation/composables/useConstellation.ts b/src/components/constellation/composables/useConstellation.ts
+--- a/src/components/constellation/composables/useConstellation.ts
++++ b/src/components/constellation/composables/useConstellation.ts
+@@ -13,35 +13,24 @@
+ import { usePointerVelocityField } from "../../../composables/motion/pointer/usePointerVelocityField";
+ import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+ import {
+-    constellationWellMapping,
+-    snapshotField,
+-} from "../../../composables/motion/pointer/pointerFieldMappings";
+-import {
+-    appendPointerWeb,
+     buildEdges,
+     refitField,
+-    seedField,
++    handLines,
++    layField,
+     stepField,
+     type ConstellationField,
+     type ConstellationPalette,
+     type ConstellationPointer,
+     type ConstellationProps,
+-    type ConstellationRipple,
+ } from "../constellationField";
+ import {
+-    fireBurst,
+     readInteractionConfig,
+     warpSettled as fieldWarpSettled,
+     warpTo as warpFieldTo,
+ } from "../constellationInteraction";
++import { drawEdges, drawNodes, readPalette } from "../constellationRender";
++import { createHandWatch } from "../evenField";
+ import {
+-    drawEdges,
+-    drawNodes,
+-    drawPointer,
+-    drawRipples,
+-    readPalette,
+-} from "../constellationRender";
+-import {
+     BASE_WIDTH,
+     DEFAULT_PALETTE,
+     DEFAULT_PARALLAX,
+@@ -67,14 +56,6 @@
+     routePointer?: () => ConstellationRoutePointerRead | null;
+ }
+ 
+-const ROUTE_WELL_OVERRIDE = {
+-    gain: 5200,
+-    reach: 480,
+-    maxSpeed: 1.6,
+-    soften: 24,
+-    ramp: 4,
+-} as const;
+-const ROUTE_WELL_STRENGTH = 0.5;
+ const FROZEN_NOW = 0;
+ 
+ export interface ConstellationExpose {
+@@ -126,8 +107,7 @@
+     const speed = 0.16;
+     const parallax = DEFAULT_PARALLAX;
+     const warpOnClick = (): boolean => props.warpOnClick ?? false;
+-    const gravityWell = () =>
+-        props.gravityWell || (routePointer ? { ...ROUTE_WELL_OVERRIDE } : false);
++    const gravityWell = () => props.gravityWell || false;
+ 
+     // A seeded field draws from a generator made from its seed, fresh at each seeding, so a
+     // field replaced by a live change of count or seed is the one a load with those props shows.
+@@ -160,21 +140,14 @@
+     const { field } = state;
+     let { wanderOverride, wellOverride } = state;
+     const pointer: ConstellationPointer = { x: -1, y: -1 };
+-    const ripples: ConstellationRipple[] = [];
++    // Whether the field leans this frame; the pointer's place is eased by `pointerField`.
++    const watchHand = createHandWatch();
++    // A press answers a pointer that has not moved, wherever on the page it lands.
++    let presses = 0;
+     const toLocalRef = ref<
+         ((point: { clientX: number; clientY: number }) => ConstellationPointer | null) | null
+     >(null);
+-    const pointerField = usePointerVelocityField(
+-        routePointer
+-            ? {
+-                  respectReducedMotion: true,
+-                  halfLifeMs: 600,
+-                  mass: 1.3,
+-                  damping: 0.9,
+-                  attractorResponse: 0.5,
+-              }
+-            : { respectReducedMotion: true },
+-    );
++    const pointerField = usePointerVelocityField({ respectReducedMotion: true });
+     const rendererStatus = shallowRef<RendererStatus>(pendingRenderer("canvas2d"));
+ 
+     let handle: ReturnType<typeof useCanvas2D> | null = null;
+@@ -330,6 +303,9 @@
+             handle?.wake();
+         };
+ 
++        const onPress = (): void => void presses++;
++        window.addEventListener("pointerdown", onPress, { capture: true, passive: true });
++
+         const target = hostRef.value ?? canvas;
+         const listeners: Array<[
+             string,
+@@ -346,14 +322,12 @@
+         if (!routePointer) {
+             listen("pointerenter", (() => {
+                 if (still()) return;
+-                pointerField.onPointerEnter();
+                 handle?.wake();
+             }) as EventListener);
+             listen("pointermove", ((event: PointerEvent) => {
+                 if (reducedMotionNow() || still()) return;
+-                pointerField.onPointerMove(event);
+                 const local = toLocal(event);
+-                if (props.pointerReactive !== false && local) {
++                if (local) {
+                     pointer.x = local.x;
+                     pointer.y = local.y;
+                 } else {
+@@ -367,7 +341,6 @@
+                 handle?.wake();
+             }) as EventListener);
+             listen("pointerleave", (() => {
+-                pointerField.onPointerLeave();
+                 pointer.x = -1;
+                 pointer.y = -1;
+                 releaseWell();
+@@ -376,8 +349,8 @@
+                 if (reducedMotionNow() || still()) return;
+                 const local = toLocal(event);
+                 if (!local) return;
+-                if (props.pointerReactive !== false)
+-                    ripples.push({ ...local, start: -1 });
++                pointer.x = local.x;
++                pointer.y = local.y;
+                 if (warpOnClick()) warpFieldTo(field, local.x, local.y);
+                 if (props.gravityWell && field.well) {
+                     field.well.x = local.x;
+@@ -461,7 +434,7 @@
+                         if (field.nodes.length) {
+                             refitField(field, previousWidth, previousHeight);
+                         } else {
+-                            field.nodes = seedField(rng, count(), w, h, speed);
++                            field.nodes = layField(rng, count(), w, h, speed);
+                             field.warp.x = w / 2;
+                             field.warp.y = h / 2;
+                         }
+@@ -504,7 +477,7 @@
+                     if (replaceQueued && presence <= PRESENCE_EPSILON) {
+                         replaceQueued = false;
+                         rng = seeded();
+-                        field.nodes = seedField(rng, count(), w, h, speed);
++                        field.nodes = layField(rng, count(), w, h, speed);
+                         field.focalIndex = -1;
+                         field.warp.targetIdx = -1;
+                         field.warp.x = w / 2;
+@@ -533,54 +506,35 @@
+ 
+                     if (routePointer && !staticFrame) {
+                         const route = routePointer();
+-                        let inside = false;
+-                        if (route?.active) {
+-                            const rect = canvas.getBoundingClientRect();
+-                            if (rect.width && rect.height) {
+-                                const x =
+-                                    (route.x * window.innerWidth - rect.left) /
+-                                    rect.width;
+-                                const y =
+-                                    (route.y * window.innerHeight - rect.top) /
+-                                    rect.height;
+-                                inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+-                                if (inside) pointerField.setPointer(x, y);
+-                            }
+-                        }
+-                        pointerField.setActive(inside);
++                        const rect = route?.active ? canvas.getBoundingClientRect() : null;
++                        const at = (v: number, view: number, from: number, size: number) =>
++                            size ? (v * view - from) / size : -1;
++                        const x = rect ? at(route!.x, window.innerWidth, rect.left, rect.width) : -1;
++                        const y = rect ? at(route!.y, window.innerHeight, rect.top, rect.height) : -1;
++                        const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
++                        pointer.x = inside ? x * w : -1;
++                        pointer.y = inside ? y * h : -1;
+                     }
+ 
++                    const reactive = !!routePointer || props.pointerReactive !== false;
++                    const place = reactive && !staticFrame && pointer.x >= 0 ? pointer : null;
++                    const hand = watchHand(place, now, presses);
++                    if (place) pointerField.setPointer(place.x / w, place.y / h);
++                    // A hand that arrives is met where it is, not chased from where the last one left.
++                    if (hand.arrived) pointerField.reset();
+                     pointerField.tick(staticFrame ? 0 : deltaMs);
+-                    if (routePointer && field.well && !staticFrame) {
+-                        const mapped = constellationWellMapping(
+-                            snapshotField(pointerField),
+-                        );
+-                        field.well.x = mapped.x * w;
+-                        field.well.y = mapped.y * h;
+-                        field.well.target =
+-                            mapped.engagement * ROUTE_WELL_STRENGTH;
+-                    }
+-
+-                    const pointerReactive = props.pointerReactive !== false;
+-                    const livePointer = pointerReactive ? pointer : null;
+-                    let velocity: ConstellationPointer | null = null;
+-                    if (livePointer && !staticFrame) {
+-                        const value = pointerField.velocity.value;
+-                        velocity = { x: (value.x * w) / 60, y: (value.y * h) / 60 };
+-                        if (pointer.x >= 0)
+-                            fireBurst(field, pointer, pointerField.burst.value, ripples);
+-                    }
+-                    if (!staticFrame)
++                    if (!staticFrame) {
++                        const eased = pointerField.smoothedPosition.value;
+                         stepField(
+                             field,
+                             k,
+                             speed,
+-                            livePointer,
++                            hand.on ? { x: eased.x * w, y: eased.y * h } : null,
+                             dt,
+                             fieldNow,
+                             rng,
+-                            velocity,
+                         );
++                    }
+ 
+                     const accentIndex = props.accentEdges
+                         ? field.pinnedIndex >= 0
+@@ -588,24 +542,15 @@
+                             : field.focalIndex
+                         : -1;
+                     const edges = buildEdges(field, linkDrawn, accentIndex, E_MAX);
+-                    if (pointerReactive && !staticFrame)
+-                        appendPointerWeb(edges, field, linkDrawn, pointer, E_MAX);
++                    // The pointer is joined to its three nearest nodes.
++                    const { x: ax, y: ay, to } = handLines(field);
++                    for (const { node, share } of to)
++                        edges.push({ ax, ay, bx: node.x, by: node.y, alpha: share, accent: 0, focus: 1 });
+ 
+                     const opacity = ceilingDrawn * presence;
+                     ctx.clearRect(0, 0, w, h);
+                     drawEdges(ctx, field, edges, palette, opacity);
+-                    drawNodes(
+-                        ctx,
+-                        field,
+-                        palette,
+-                        opacity,
+-                        livePointer,
+-                        staticFrame ? 0 : parallax,
+-                    );
+-                    if (pointerReactive && !staticFrame) {
+-                        drawPointer(ctx, field, pointer, palette, opacity);
+-                        drawRipples(ctx, field, now, ripples, palette, opacity);
+-                    }
++                    drawNodes(ctx, field, palette, opacity, null, parallax);
+ 
+                     if (props.drawOverlay) {
+                         ctx.save();
+@@ -635,6 +580,7 @@
+         cleanup = () => {
+             if (holdTimer !== undefined) clearTimeout(holdTimer);
+             paletteObserver?.disconnect();
++            window.removeEventListener("pointerdown", onPress, { capture: true });
+             for (const [type, listener] of listeners)
+                 target.removeEventListener(type, listener);
+             pointerField.dispose();
+diff --git a/src/components/constellation/constellationField.ts b/src/components/constellation/constellationField.ts
+--- a/src/components/constellation/constellationField.ts
++++ b/src/components/constellation/constellationField.ts
+@@ -1,8 +1,7 @@
+ // The constellation field engine CORE: a pure, framework-free proximity graph.
+-// Nodes drift on constant velocities and bounce off the bounds; any two within
+-// `link` px are joined by a hairline whose opacity falls off with distance, so
+-// the lattice continually re-triangulates. Pointer steering leans the web toward
+-// the cursor; taps drop expanding ripples.
++// Every node the component lays has a home, none nearer another than one spacing, and turns
++// slowly round it; any two within `link` px are joined by a hairline whose opacity falls off
++// with distance. Near a hand the nodes lean a few px toward it and go home (`./evenField`).
+ //
+ // This module owns the SHARED TYPES + the engine core: `seedField`/`refitField`/
+ // `stepField` + the CPU edge SET scan (`buildEdges`/`appendPointerWeb`) + the
+@@ -23,6 +22,22 @@
+ // feature-dir constants home and ships from THERE (BK #19 W-SHIM-PURGE).
+ import { NODE_R_MIN, NODE_R_SPREAD } from "./constants";
+ import { stepWell } from "./constellationWell";
++import {
++    easeHand,
++    evenPlaces,
++    HAND_REACH,
++    leanAt,
++    litAt,
++    makeHome,
++    NEAR,
++    reachOf,
++    spacingOf,
++    stepLines,
++    turnAt,
++    type Hand,
++    type HandLine,
++    type Home,
++} from "./evenField";
+ 
+ // The SHARED field/palette/warp/wander/well/pinned-drift/props TYPE shapes live
+ // in the co-located `./constellationTypes`. The step functions below
+@@ -38,7 +53,41 @@
+     ConstellationPointer,
+ } from "./constellationTypes";
+ 
++// A laid node's home, and a field's clock and hand. They are the engine's own, so they hang
++// on the objects they belong to and stay off the public shapes. A node written by hand has no
++// home: it drifts on its velocity and bounces off the walls.
++const homes = new WeakMap<ConstellationNode, Home>();
++interface Life {
++    t: number;
++    hand: Hand;
++    lines: HandLine<ConstellationNode>[];
++}
++const lives = new WeakMap<ConstellationField, Life>();
++const lifeOf = (field: ConstellationField): Life => {
++    let life = lives.get(field);
++    if (!life) lives.set(field, (life = { t: 0, hand: { x: 0, y: 0, s: 0, r: HAND_REACH }, lines: [] }));
++    return life;
++};
++
++/** How far a place is lit by the hand over the field, 0 to 1. */
++export function handLight(field: ConstellationField, x: number, y: number): number {
++    return litAt(lifeOf(field).hand, x, y);
++}
++
+ /**
++ * The hand's place and the nodes its lines run to, each with its share of a line's ink: nothing
++ * at the reach, and less while the line is coming in or going.
++ */
++export function handLines(field: ConstellationField): { x: number; y: number; to: { node: ConstellationNode; share: number }[] } {
++    const { hand, lines } = lifeOf(field);
++    const to = lines.flatMap(({ node, ink }) => {
++        const share = ink * hand.s * edgeAlpha((node.x - hand.x) ** 2 + (node.y - hand.y) ** 2, hand.r ** 2);
++        return share > 0 ? [{ node, share }] : [];
++    });
++    return { x: hand.x, y: hand.y, to };
++}
++
++/**
+  * Seed `count` drifting nodes inside `w × h`. `rng` is a `() => number` in
+  * `[0, 1)` (the glass-ui `mulberry32`/`Math.random`); a seeded `rng` lays out a
+  * reproducible field. Every node drifts; a focal node is pinnable — the
+@@ -72,6 +121,32 @@
+     return nodes;
+ }
+ 
++/** Lay `count` nodes evenly inside `w × h`, each on its own home: the component's own field. */
++export function layField(
++    rng: () => number,
++    count: number,
++    w: number,
++    h: number,
++    speed: number,
++): ConstellationNode[] {
++    const s = spacingOf(count, w, h);
++    return evenPlaces(rng, count, w, h).map(([x, y]) => {
++        const a = rng() * Math.PI * 2;
++        const node: ConstellationNode = {
++            x,
++            y,
++            vx: Math.cos(a) * speed,
++            vy: Math.sin(a) * speed,
++            r: NODE_R_MIN + rng() * NODE_R_SPREAD,
++            dim: rng() < 0.45,
++            // Seeded depth, z ∈ [0,1]: a near node strays and leans farther than a far one.
++            z: rng(),
++        };
++        homes.set(node, makeHome(rng, x, y, node.z!, s));
++        return node;
++    });
++}
++
+ /**
+  * Re-fit the existing lattice to a NEW canvas size, proportionally, ON the
+  * size-change frame. Without it a field seeded at a transitional
+@@ -96,17 +171,80 @@
+     for (const p of field.nodes) {
+         p.x *= sx;
+         p.y *= sy;
++        const home = homes.get(p);
++        if (!home) continue;
++        home.x *= sx;
++        home.y *= sy;
++        home.ox *= sx;
++        home.oy *= sy;
++        home.stray *= Math.sqrt(sx * sy);
+     }
+     field.warp.x *= sx;
+     field.warp.y *= sy;
+ }
+ 
++/** Lean the nodes that have no home toward the pointer, their speed kept. */
++function steer(
++    { nodes, pinnedIndex: pinned }: ConstellationField,
++    k: number,
++    speed: number,
++    pointer: ConstellationPointer,
++    pointerVel: ConstellationPointer | null,
++): void {
++    const infl = 180 * k;
++    // Velocity-aware lean. The existing position lean
++    // (`pull = (1 − d/infl)·0.08`) reads only position; the shared usePointerVelocity
++    // field supplies a per-frame pointer velocity (canvas-local px/frame, fed by
++    // useConstellation off the smoothed pointer). A FAST sweep (`velMag` large) drags a
++    // stronger directional lean (the nodes follow the cursor's MOMENTUM, biased along
++    // the sweep direction), a slow hover is the gentle local gather (velMag ≈ 0 →
++    // the position-only lean). The magnitude scale is bounded
++    // (≤ VEL_LEAN_CAP) so a flick never slingshots; the |v|→sp renorm preserves the
++    // slow geometric drift speed (the cool-down invariant holds). pointerVel null (no
++    // shared field) → velBoost 0 → the position-only lean.
++    const velMag = pointerVel ? Math.hypot(pointerVel.x, pointerVel.y) : 0;
++    const VEL_LEAN_GAIN = 0.05; // per (px/frame) of sweep speed
++    const VEL_LEAN_CAP = 0.16; // the bounded extra lean magnitude (anti-slingshot)
++    const velBoost = Math.min(velMag * VEL_LEAN_GAIN, VEL_LEAN_CAP);
++    // The unit sweep direction (the momentum bias axis); zero when not sweeping.
++    const sweepN = velMag > 1e-4 && pointerVel ? velMag : 0;
++    const swx = sweepN > 0 && pointerVel ? pointerVel.x / sweepN : 0;
++    const swy = sweepN > 0 && pointerVel ? pointerVel.y / sweepN : 0;
++    for (let i = 0; i < nodes.length; i++) {
++        if (i === pinned) continue;
++        const p = nodes[i];
++        const dx = pointer.x - p.x;
++        const dy = pointer.y - p.y;
++        const d = Math.hypot(dx, dy);
++        if (d > 0.5 && d < infl) {
++            const sp = Math.hypot(p.vx, p.vy) || speed;
++            const prox = 1 - d / infl;
++            // The base position pull (byte-identical at velBoost 0) + the
++            // velocity-biased momentum lean along the sweep direction.
++            const pull = prox * 0.08;
++            const lean = prox * velBoost;
++            const nvx = p.vx + ((dx / d) * pull + swx * lean) * sp;
++            const nvy = p.vy + ((dy / d) * pull + swy * lean) * sp;
++            const nsp = Math.hypot(nvx, nvy) || 1;
++            p.vx = (nvx / nsp) * sp;
++            p.vy = (nvy / nsp) * sp;
++        }
++    }
++}
++
++/** What is left of a move that was not the engine's eases away at this rate, seconds. */
++const RETURN_S = 2.5;
++/** The longest step a frame takes, seconds, so a park or a long frame never throws a node. */
++const STEP_MAX_S = 0.05;
++
+ /**
+- * Advance the field one step: drift + wall-bounce every node, then (if the
+- * pointer is live) lean nodes within reach toward the cursor WITHOUT changing
+- * their speed (the slow geometric drift is preserved). `k` is the scale factor.
++ * Advance the field one step: every node a further way round its home, and, while a hand is
++ * over the field, leaning toward it. `k` is the scale factor. `pointer` is the hand's place in
++ * canvas px, null (or `x < 0`) when there is none; the lean comes in and goes on its own ease
++ * and does not grow with the pointer's speed. A node `seedField` made has no home: it drifts,
++ * bounces off the walls and is steered by the pointer and by `pointerVel`, its speed.
+  *
+- * `dt` (seconds since the previous frame) advances the focal-node warp spring
++ * `dt` (seconds since the previous frame) also advances the focal-node warp spring
+  * via `warpStep` inside this single per-frame call — no second rAF,
+  * NO `useSpring`. The warp rides the substrate's ONE parked rAF; a `dt` of `0`
+  * (omitted / first frame) leaves the spring untouched.
+@@ -128,14 +266,77 @@
+     pointerVel: ConstellationPointer | null = null,
+ ): void {
+     const { nodes, w, h } = field;
+-    // The pinned node is held by every step pass — its drift,
+-    // wall-bounce, pointer-steer, and gravity-well are all skipped so it stays at its
++    // The gravity-well force pass — a held-pointer inverse-square pull
++    // composed ON the same frame (no new rAF). The well ADDS velocity while held
++    // (the field heats — the perturb), with the no-singularity floor + the
++    // no-slingshot clamp; an ALWAYS-ON `|v|→speed` ease-back renormalises the field
++    // back toward `speed`. Absent (`field.well` undefined) → the pass is skipped.
++    stepWell(field, k, speed, dt);
++    const pulled = !!field.well && field.well.strength > 0 && field.well.x >= 0;
++
++    const life = lifeOf(field);
++    const step = Math.min(dt > 0 ? dt : 1 / 60, STEP_MAX_S);
++    life.t += step;
++    const { hand } = life;
++    const on = !!pointer && pointer.x >= 0;
++    if (on) {
++        hand.x = pointer.x;
++        hand.y = pointer.y;
++    }
++    easeHand(hand, on, step);
++    const left = Math.exp(-step / RETURN_S);
++    if (hand.s > 0) {
++        // The nearest homes to the hand, nearest first: how far it reaches, and its three lines.
++        const near: number[] = [];
++        const who: ConstellationNode[] = [];
++        for (const p of nodes) {
++            const home = homes.get(p);
++            if (!home || home.x < 0 || home.y < 0 || home.x > w || home.y > h) continue;
++            const d = Math.hypot(home.x - hand.x, home.y - hand.y);
++            if (near.length === NEAR && d >= near[NEAR - 1]!) continue;
++            let at = near.length;
++            while (at > 0 && near[at - 1]! > d) at--;
++            near.splice(at, 0, d);
++            who.splice(at, 0, p);
++            if (near.length > NEAR) near.length = who.length = NEAR;
++        }
++        hand.r = reachOf(spacingOf(nodes.length, w, h), near);
++        life.lines = stepLines(life.lines, who, step);
++    } else life.lines = [];
++
++    // The pinned node is held by every step pass, so it stays at its
+     // seeded anchor (the gentle `pinnedDrift` mode is the ONLY thing that moves it).
+     // `pinnedIndex === -1` (the default) skips no node → the plain field.
+     const pinned = field.pinnedIndex;
+     for (let i = 0; i < nodes.length; i++) {
+-        if (i === pinned) continue;
+         const p = nodes[i];
++        const home = homes.get(p);
++        if (home) {
++            const [tx, ty] = turnAt(home, life.t);
++            if (i === pinned) {
++                // Held: where it stands is measured off its turn, so once let go it eases back.
++                home.ox = p.x - tx;
++                home.oy = p.y - ty;
++                continue;
++            }
++            // A held well carries the node on its velocity; let go, the node eases home.
++            home.ox = pulled ? home.ox + p.vx * k * step * 60 : home.ox * left;
++            home.oy = pulled ? home.oy + p.vy * k * step * 60 : home.oy * left;
++            let x = tx + home.ox;
++            let y = ty + home.oy;
++            if (hand.s > 0) {
++                const dx = hand.x - x;
++                const dy = hand.y - y;
++                const d = Math.hypot(dx, dy) || 1;
++                const lean = (home.lean * hand.s * leanAt(d, hand.r)) / d;
++                x += dx * lean;
++                y += dy * lean;
++            }
++            p.x = Math.max(0, Math.min(w, x));
++            p.y = Math.max(0, Math.min(h, y));
++            continue;
++        }
++        if (i === pinned) continue;
+         p.x += p.vx * k;
+         p.y += p.vy * k;
+         if (p.x < 0) {
+@@ -153,56 +354,8 @@
+             p.vy *= -1;
+         }
+     }
+-    if (pointer && pointer.x >= 0) {
+-        const infl = 180 * k;
+-        // Velocity-aware lean. The existing position lean
+-        // (`pull = (1 − d/infl)·0.08`) reads only position; the shared usePointerVelocity
+-        // field supplies a per-frame pointer velocity (canvas-local px/frame, fed by
+-        // useConstellation off the smoothed pointer). A FAST sweep (`velMag` large) drags a
+-        // stronger directional lean (the nodes follow the cursor's MOMENTUM, biased along
+-        // the sweep direction), a slow hover is the gentle local gather (velMag ≈ 0 →
+-        // the position-only lean). The magnitude scale is bounded
+-        // (≤ VEL_LEAN_CAP) so a flick never slingshots; the |v|→sp renorm preserves the
+-        // slow geometric drift speed (the cool-down invariant holds). pointerVel null (no
+-        // shared field) → velBoost 0 → the position-only lean.
+-        const velMag = pointerVel ? Math.hypot(pointerVel.x, pointerVel.y) : 0;
+-        const VEL_LEAN_GAIN = 0.05; // per (px/frame) of sweep speed
+-        const VEL_LEAN_CAP = 0.16; // the bounded extra lean magnitude (anti-slingshot)
+-        const velBoost = Math.min(velMag * VEL_LEAN_GAIN, VEL_LEAN_CAP);
+-        // The unit sweep direction (the momentum bias axis); zero when not sweeping.
+-        const sweepN = velMag > 1e-4 && pointerVel ? velMag : 0;
+-        const swx = sweepN > 0 && pointerVel ? pointerVel.x / sweepN : 0;
+-        const swy = sweepN > 0 && pointerVel ? pointerVel.y / sweepN : 0;
+-        for (let i = 0; i < nodes.length; i++) {
+-            if (i === pinned) continue;
+-            const p = nodes[i];
+-            const dx = pointer.x - p.x;
+-            const dy = pointer.y - p.y;
+-            const d = Math.hypot(dx, dy);
+-            if (d > 0.5 && d < infl) {
+-                const sp = Math.hypot(p.vx, p.vy) || speed;
+-                const prox = 1 - d / infl;
+-                // The base position pull (byte-identical at velBoost 0) + the
+-                // velocity-biased momentum lean along the sweep direction.
+-                const pull = prox * 0.08;
+-                const lean = prox * velBoost;
+-                const nvx = p.vx + ((dx / d) * pull + swx * lean) * sp;
+-                const nvy = p.vy + ((dy / d) * pull + swy * lean) * sp;
+-                const nsp = Math.hypot(nvx, nvy) || 1;
+-                p.vx = (nvx / nsp) * sp;
+-                p.vy = (nvy / nsp) * sp;
+-            }
+-        }
+-    }
+-    // The gravity-well force pass — a held-pointer inverse-square pull
+-    // composed ON the same frame (no new rAF). The well ADDS velocity while held
+-    // (the field heats — the perturb), with the no-singularity floor + the
+-    // no-slingshot clamp; an ALWAYS-ON `|v|→speed` ease-back renormalises the field
+-    // back toward `speed` (the field-cools invariant), so once the well releases
+-    // (`target → 0`, `strength` eases to 0) the lattice re-settles. Absent
+-    // (`field.well` undefined) → the entire pass + ease-back are skipped, so the
+-    // default render is the plain pre-well field.
+-    stepWell(field, k, speed, dt);
++
++    if (on) steer(field, k, speed, pointer, pointerVel);
+ 
+     // The autonomous pinned-anchor drift gently eases the pinned
+     // node around its seeded anchor on a jittered cadence (a closed-form easeInOutQuad
+diff --git a/src/components/constellation/constellationRender.ts b/src/components/constellation/constellationRender.ts
+--- a/src/components/constellation/constellationRender.ts
++++ b/src/components/constellation/constellationRender.ts
+@@ -3,9 +3,8 @@
+     ConstellationField,
+     ConstellationPalette,
+     ConstellationPointer,
+-    ConstellationRipple,
+ } from "./constellationTypes";
+-import { parallaxNodePos } from "./constellationField";
++import { handLight, parallaxNodePos } from "./constellationField";
+ import { DEFAULT_K_FLOOR, DEFAULT_PALETTE } from "./constants";
+ 
+ /** Visual sizes floor independently from field geometry. */
+@@ -81,6 +80,9 @@
+     ctx.globalAlpha = 1;
+ }
+ 
++/** How much more of its ink a node shows with the hand on it. */
++const LIT = 0.3;
++
+ /** Paint ambient nodes, applying only the visual parallax offset. */
+ export function drawNodes(
+     ctx: CanvasRenderingContext2D,
+@@ -91,7 +93,6 @@
+     parallax = 0,
+ ): void {
+     const scale = kVisOf(field);
+-    ctx.globalAlpha = opacity;
+     for (const node of field.nodes) {
+         const position = parallaxNodePos(
+             node,
+@@ -100,55 +101,11 @@
+             field.h,
+             parallax,
+         );
++        ctx.globalAlpha = Math.min(1, opacity * (1 + LIT * handLight(field, node.x, node.y)));
+         ctx.fillStyle = node.dim ? palette.nodeDim : palette.node;
+         ctx.beginPath();
+         ctx.arc(position.x, position.y, node.r * scale, 0, Math.PI * 2);
+         ctx.fill();
+-    }
+-    ctx.globalAlpha = 1;
+-}
+-
+-/** Paint the pointer node after its focus edges. */
+-export function drawPointer(
+-    ctx: CanvasRenderingContext2D,
+-    field: ConstellationField,
+-    pointer: ConstellationPointer | null,
+-    palette: ConstellationPalette,
+-    opacity = 1,
+-): void {
+-    if (!pointer || pointer.x < 0) return;
+-    ctx.globalAlpha = 0.55 * opacity;
+-    ctx.fillStyle = palette.node;
+-    ctx.beginPath();
+-    ctx.arc(pointer.x, pointer.y, 2.6 * kVisOf(field), 0, Math.PI * 2);
+-    ctx.fill();
+-    ctx.globalAlpha = 1;
+-}
+-
+-/** Paint and retire tap/flick ripples. */
+-export function drawRipples(
+-    ctx: CanvasRenderingContext2D,
+-    field: ConstellationField,
+-    now: number,
+-    ripples: ConstellationRipple[],
+-    palette: ConstellationPalette,
+-    opacity = 1,
+-): void {
+-    const scale = kVisOf(field);
+-    ctx.strokeStyle = palette.line;
+-    for (let i = ripples.length - 1; i >= 0; i--) {
+-        const ripple = ripples[i];
+-        if (ripple.start < 0) ripple.start = now;
+-        const phase = (now - ripple.start) / 900;
+-        if (phase >= 1) {
+-            ripples.splice(i, 1);
+-            continue;
+-        }
+-        ctx.globalAlpha = (1 - phase) * 0.5 * opacity;
+-        ctx.lineWidth = 1.4 * scale;
+-        ctx.beginPath();
+-        ctx.arc(ripple.x, ripple.y, (8 + phase * 130) * scale, 0, Math.PI * 2);
+-        ctx.stroke();
+     }
+     ctx.globalAlpha = 1;
+ }
+diff --git a/src/components/constellation/constellationTypes.ts b/src/components/constellation/constellationTypes.ts
+--- a/src/components/constellation/constellationTypes.ts
++++ b/src/components/constellation/constellationTypes.ts
+@@ -334,7 +334,7 @@
+     opacityCeiling?: number;
+     /** Seed for a reproducible field (number or hashed string); omit for `Math.random`. */
+     seed?: number | string;
+-    /** Decorative steer-toward-cursor + tap ripples. Default true; auto-off under reduced-motion. */
++    /** Nodes near the pointer lean a few px toward it and go home. Default true; auto-off under reduced-motion. */
+     pointerReactive?: boolean;
+     /**
+      * Click-to-warp: a click warps the focal node to the nearest
+@@ -414,13 +414,8 @@
+     /**
+      * The interactive-BACKGROUND feed. A full-bleed
+      * `pointer-events:none` background constellation cannot listen for its own
+-     * pointer, so it reads the route chassis's ONE window pointer broadcaster
+-     * (`useRoutePointer`, provided by the route chassis) and feeds a SUBTLE pointer
+-     * WELL — the attractor/engagement over the shared field, projected by
+-     * `constellationWellMapping` and applied by the KEPT per-node well integrator
+-     * (`constellationWell.ts`, byte-frozen — the pointer feeds it, it does not
+-     * replace it). The background influence is subtle (~2–6%, longer half-life);
+-     * the canvas STAYS `pointer-events:none` (the broadcaster is the source). Default
++     * pointer, so it reads the page's (`useRoutePointer`, one window listener a route) and
++     * leans to it as a foreground field does to its own. Default
+      * OFF — a foreground demo owns its own host listeners; only a background sets this.
+      */
+     backgroundInteractive?: boolean;
+diff --git a/src/components/constellation/evenField.ts b/src/components/constellation/evenField.ts
+new file mode 100644
+--- /dev/null
++++ b/src/components/constellation/evenField.ts
+@@ -0,0 +1,245 @@
++// THE EVEN FIELD: where a node lives, how it turns round that place, and how it leans to a
++// hand. Pure sums, and the engine's own: nothing here is exported from the package.
++//
++// Every node has a HOME. The homes are a Poisson-disc fill (Bridson 2007), so no two stand
++// nearer than one spacing, and a node only ever leaves its home by a bounded turn and a
++// bounded lean. Nothing adds speed to a node, so no heap can form under a held pointer.
++
++/** Nodes a Poisson-disc fill lays to one spacing squared of area. */
++const FILL = 0.62;
++/** The hand's reach at the least and at the most, CSS px, and the least in spacings. */
++export const HAND_REACH = 120;
++const REACH_MOST = 420;
++const REACH_SPACINGS = 2.5;
++/** A link's reach, in spacings. */
++export const LINK_SPACINGS = 1.5;
++
++/** The spacing at which `count` nodes fill `w × h`. */
++export function spacingOf(count: number, w: number, h: number): number {
++    return Math.sqrt((FILL * Math.max(w, 1) * Math.max(h, 1)) / Math.max(count, 1));
++}
++
++/** Bridson's fill of `w × h`: no two places nearer than `s`. */
++function fill(rng: () => number, w: number, h: number, s: number): [number, number][] {
++    const cell = s / Math.SQRT2;
++    const cols = Math.ceil(w / cell);
++    const rows = Math.ceil(h / cell);
++    const grid = new Int32Array(cols * rows).fill(-1);
++    const places: [number, number][] = [];
++    const open: number[] = [];
++    const put = (x: number, y: number): void => {
++        grid[Math.floor(y / cell) * cols + Math.floor(x / cell)] = places.length;
++        open.push(places.length);
++        places.push([x, y]);
++    };
++    const free = (x: number, y: number): boolean => {
++        if (x < 0 || y < 0 || x >= w || y >= h) return false;
++        const cx = Math.floor(x / cell);
++        const cy = Math.floor(y / cell);
++        for (let j = Math.max(0, cy - 2); j <= Math.min(rows - 1, cy + 2); j++)
++            for (let i = Math.max(0, cx - 2); i <= Math.min(cols - 1, cx + 2); i++) {
++                const q = places[grid[j * cols + i]!];
++                if (q && (q[0] - x) ** 2 + (q[1] - y) ** 2 < s * s) return false;
++            }
++        return true;
++    };
++    put(rng() * w, rng() * h);
++    while (open.length) {
++        const n = Math.floor(rng() * open.length);
++        const [px, py] = places[open[n]!]!;
++        let laid = false;
++        for (let t = 0; t < 30 && !laid; t++) {
++            const a = rng() * Math.PI * 2;
++            const r = s * (1 + rng());
++            const x = px + Math.cos(a) * r;
++            const y = py + Math.sin(a) * r;
++            if ((laid = free(x, y))) put(x, y);
++        }
++        if (!laid) open.splice(n, 1);
++    }
++    return places;
++}
++
++/**
++ * `count` places, evenly. The fill lands a few over or under the count its spacing asks for,
++ * so it is drawn a little close until it has enough, and the most crowded go until the count
++ * is met: taking one away never brings two others nearer.
++ */
++export function evenPlaces(
++    rng: () => number,
++    count: number,
++    w: number,
++    h: number,
++): [number, number][] {
++    if (!(count > 0) || !(w > 0) || !(h > 0)) return [];
++    let s = spacingOf(count, w, h);
++    let places = fill(rng, w, h, s);
++    while (places.length < count) places = fill(rng, w, h, (s *= 0.97));
++    while (places.length > count) {
++        let most = 0;
++        let near = Infinity;
++        places.forEach(([x, y], i) => {
++            // The two nearest neighbours, so of a close pair the one hemmed in goes.
++            let a = Infinity;
++            let b = Infinity;
++            places.forEach(([u, v], j) => {
++                if (i === j) return;
++                const d = Math.hypot(u - x, v - y);
++                if (d < a) [a, b] = [d, a];
++                else if (d < b) b = d;
++            });
++            if (a + b / 4 < near) [near, most] = [a + b / 4, i];
++        });
++        places.splice(most, 1);
++    }
++    return places;
++}
++
++/** A node's home and its turn: two circles run against each other, 20 to 32 s and 0.618 of that. */
++export interface Home {
++    x: number;
++    y: number;
++    /** The farthest the node strays, px. */
++    stray: number;
++    /** The slow circle's rate, radians a second, and each circle's start. */
++    rate: number;
++    a: number;
++    b: number;
++    /** The farthest it leans to a hand, px. */
++    lean: number;
++    /** What is left of a move that was not the engine's (a pin let go, a well), easing to 0. */
++    ox: number;
++    oy: number;
++}
++
++/** A home at `(x, y)` in a field of spacing `s`; `z` is the node's depth, 1 nearest. */
++export function makeHome(rng: () => number, x: number, y: number, z: number, s: number): Home {
++    const home: Home = {
++        x,
++        y,
++        stray: (s / 8) * (0.5 + 0.5 * z),
++        rate: (2 * Math.PI) / (20 + 12 * rng()),
++        a: rng() * Math.PI * 2,
++        b: rng() * Math.PI * 2,
++        lean: Math.min(4 + 2 * z, s / 4),
++        ox: 0,
++        oy: 0,
++    };
++    // The node starts on its home and eases on to its turn.
++    const [px, py] = turnAt(home, 0);
++    home.ox = x - px;
++    home.oy = y - py;
++    return home;
++}
++
++/** Where a node stands at `t` seconds, before any lean. A closed form: any frame rate draws one path. */
++export function turnAt(h: Home, t: number): [number, number] {
++    const p = h.rate * t + h.a;
++    const q = 1.618 * h.rate * t + h.b;
++    return [
++        h.x + h.stray * (0.7 * Math.cos(p) + 0.3 * Math.cos(q)),
++        h.y + h.stray * (0.7 * Math.sin(p) - 0.3 * Math.sin(q)),
++    ];
++}
++
++/**
++ * The share of a lean at `d` px from the hand, for a reach of `r`: none at the hand, so nothing
++ * is pulled on to it, whole at 0.45 of the reach, and none, with no slope, at the reach.
++ */
++export function leanAt(d: number, r = HAND_REACH): number {
++    const x = d / r;
++    return x >= 1 ? 0 : 3.494 * x * (1 - x * x) ** 2;
++}
++
++/** A hand over the field: its place, px, its strength, 0 to 1, and how far it reaches, px. */
++export interface Hand {
++    x: number;
++    y: number;
++    s: number;
++    r: number;
++}
++
++/** The homes nearest a hand that a field asks after. */
++export const NEAR = 13;
++/**
++ * How far a hand reaches in a field of spacing `s`. `near` holds its distances to its `NEAR`
++ * nearest homes, nearest first. Where homes are sparse the reach grows until the second one leans
++ * whole, and it stops before the thirteenth comes within three quarters of it.
++ */
++export function reachOf(s: number, near: readonly number[]): number {
++    const grown = Math.min(REACH_MOST, (near[1] ?? Infinity) / 0.447, (near[NEAR - 1] ?? Infinity) / 0.75);
++    return Math.max(HAND_REACH, REACH_SPACINGS * s, grown);
++}
++
++/** A line from the hand to a node, and how far it has come in, 0 to 1. */
++export interface HandLine<N> {
++    node: N;
++    ink: number;
++}
++const LINES = 3;
++const LINE_S = 0.1;
++/**
++ * The lines from a hand to the three nodes nearest it, `dt` seconds on. A line whose node is no
++ * longer one of them goes before the next takes its place, so there are never more than three.
++ */
++export function stepLines<N>(lines: readonly HandLine<N>[], nearest: readonly N[], dt: number): HandLine<N>[] {
++    const three = nearest.slice(0, LINES);
++    const next = lines
++        .map(({ node, ink }) => ({ node, ink: Math.min(1, ink + (three.includes(node) ? dt : -dt) / LINE_S) }))
++        .filter((l) => l.ink > 0);
++    for (const node of three)
++        if (next.length < LINES && !next.some((l) => l.node === node)) next.push({ node, ink: 0 });
++    return next;
++}
++
++const RISE_S = 0.08;
++const FALL_S = 0.15;
++
++/** Bring the hand's strength toward its target over `dt` seconds. */
++export function easeHand(hand: Hand, on: boolean, dt: number): void {
++    hand.s += ((on ? 1 : 0) - hand.s) * (1 - Math.exp(-dt / (on ? RISE_S : FALL_S)));
++    if (!on && hand.s < 0.005) hand.s = 0;
++}
++
++/** How far a place `d` px from the hand is lit, 0 to 1. */
++export function litAt(hand: Hand, x: number, y: number): number {
++    if (hand.s === 0) return 0;
++    const q = ((x - hand.x) ** 2 + (y - hand.y) ** 2) / hand.r ** 2;
++    return q >= 1 ? 0 : hand.s * (1 - q) ** 2;
++}
++
++/** A mouse that has stopped is let go after this long, so no lean stands under what is read. */
++const IDLE_MS = 600;
++/** Once let go, a mouse has to travel this far to be answered again, px, or be pressed. */
++const TRAVEL = 3;
++/** A tap is held this long, so its answer finishes rising. */
++const TAP_MS = 240;
++
++/**
++ * Whether the field should lean to the pointer this frame. `place` is the pointer in the
++ * field's own px, null when it is not over the field; `presses` counts the page's presses.
++ */
++export function createHandWatch(): (
++    place: { x: number; y: number } | null,
++    now: number,
++    presses?: number,
++) => { on: boolean; arrived: boolean } {
++    let last: { x: number; y: number } | null = null;
++    let movedAt = -Infinity;
++    let since = -Infinity;
++    let was = false;
++    let pressed = 0;
++    return (place, now, presses = 0) => {
++        const travel = place && last ? Math.hypot(place.x - last.x, place.y - last.y) : Infinity;
++        const moved = !!place && (presses !== pressed || (was ? travel > 0 : travel >= TRAVEL));
++        if (moved) movedAt = now;
++        pressed = presses;
++        const over = !!place && now - movedAt < IDLE_MS;
++        const arrived = over && !was && now - since >= TAP_MS;
++        if (arrived) since = now;
++        // At rest, travel is from where the pointer stopped.
++        if (moved || !place) last = place && { ...place };
++        was = over || now - since < TAP_MS;
++        return { on: was, arrived };
++    };
++}
+diff --git a/tests/components/custom/constellation/Constellation.rerender.test.ts b/tests/components/custom/constellation/Constellation.rerender.test.ts
+--- a/tests/components/custom/constellation/Constellation.rerender.test.ts
++++ b/tests/components/custom/constellation/Constellation.rerender.test.ts
+@@ -109,7 +109,7 @@
+     const control = await pinnedRun(false);
+     queue = [];
+     const rerendered = await pinnedRun(true);
+-    expect(control.moved).toBeGreaterThan(5);
++    expect(control.moved).toBeGreaterThan(2);
+     expect(rerendered.moved).toBeGreaterThan(control.moved * 0.9);
+     expect(rerendered.sameDrift).toBe(true);
+     expect(rerendered.sameLeg).toBe(true);
+diff --git a/tests/components/custom/constellation/constellationField.test.ts b/tests/components/custom/constellation/constellationField.test.ts
+--- a/tests/components/custom/constellation/constellationField.test.ts
++++ b/tests/components/custom/constellation/constellationField.test.ts
+@@ -72,7 +72,7 @@
+         expect(again[39]).toEqual(nodes[39]);
+     });
+ 
+-    it("stepField bounces a node off a wall (velocity sign flips, position clamps)", () => {
++    it("stepField bounces a node written by hand off a wall (velocity sign flips, position clamps)", () => {
+         const field = makeField([{ x: 1, y: 300, vx: -10, vy: 0, r: 2, dim: false }]);
+         // x = 1 + (-10) → -9 < 0 → clamp to 0, flip vx to +10.
+         stepField(field, 1, 0.16, null);
+@@ -88,7 +88,7 @@
+         expect(field.nodes[0].vy).toBe(-10);
+     });
+ 
+-    it("pointer steering preserves node speed (leans, does not accelerate)", () => {
++    it("a pointer changes no node's speed (it leans, it does not accelerate)", () => {
+         const field = makeField([{ x: 400, y: 300, vx: 0.16, vy: 0, r: 2, dim: false }]);
+         const speedBefore = Math.hypot(field.nodes[0].vx, field.nodes[0].vy);
+         // pointer just off the node, within the 180px influence radius.
+diff --git a/tests/components/custom/constellation/evenField.test.ts b/tests/components/custom/constellation/evenField.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/components/custom/constellation/evenField.test.ts
+@@ -0,0 +1,159 @@
++// The live field is even, stays even, and gives to a hand by a few px and no more.
++import { describe, expect, it } from "vitest";
++import { mulberry32 } from "@glass/composables/glass/procedural/prng";
++import { handLines, layField, refitField, seedField, stepField } from "@glass/components/constellation/constellationField";
++import type { ConstellationField } from "@glass/components/constellation";
++import { createHandWatch, reachOf, spacingOf } from "@glass/components/constellation/evenField";
++
++const lay = (seed: number, count = 64, w = 1440, h = 900): ConstellationField => ({
++    nodes: layField(mulberry32(seed), count, w, h, 0.16),
++    canvas: null, w, h, k: w / 1280, dpr: 1, focalIndex: -1, pinnedIndex: -1,
++    warp: { x: 0, y: 0, vx: 0, vy: 0, targetIdx: -1 },
++});
++const nearest = (f: ConstellationField) =>
++    f.nodes.map((p, i) => Math.min(...f.nodes.map((q, j) => (i === j ? Infinity : Math.hypot(p.x - q.x, p.y - q.y)))));
++/** Clark and Evans: 1 is chance, 2.15 a hexagon mesh. */
++const evenness = (f: ConstellationField) =>
++    nearest(f).reduce((a, b) => a + b, 0) / f.nodes.length / (0.5 * Math.sqrt((f.w * f.h) / f.nodes.length));
++const run = (f: ConstellationField, seconds: number, hand: { x: number; y: number } | null, hz = 60) => {
++    for (let i = 0; i < seconds * hz; i++) stepField(f, f.k, 0.16, hand, 1 / hz);
++};
++
++describe("the even field", () => {
++    it.each([[390, 844], [1440, 900], [2560, 1440]])("lays the count it is given, evenly, at %i by %i", (w, h) => {
++        for (let seed = 1; seed <= 10; seed++) {
++            const f = lay(seed, 64, w, h);
++            expect(f.nodes).toHaveLength(64);
++            expect(evenness(f)).toBeGreaterThan(1.6);
++            expect(Math.min(...nearest(f))).toBeGreaterThan(0.8 * spacingOf(64, w, h));
++        }
++    });
++
++    it("lays one node, and none in a box with no area", () => {
++        expect(layField(mulberry32(1), 1, 300, 200, 0.16)).toHaveLength(1);
++        expect(layField(mulberry32(1), 5, 0, 200, 0.16)).toHaveLength(0);
++    });
++
++    it("draws one path at any frame rate, each node within an eighth of a spacing of its home", () => {
++        const [a, b] = [lay(3), lay(3)];
++        const home = a.nodes.map(({ x, y }) => ({ x, y }));
++        run(a, 40, null, 120);
++        run(b, 40, null, 30);
++        a.nodes.forEach((p, i) => {
++            expect(Math.hypot(p.x - b.nodes[i]!.x, p.y - b.nodes[i]!.y)).toBeLessThan(0.01);
++            expect(Math.hypot(p.x - home[i]!.x, p.y - home[i]!.y)).toBeLessThan(spacingOf(64, 1440, 900) / 8 + 0.01);
++        });
++    });
++
++    it("makes no heap under a pointer held still for two minutes", () => {
++        const hand = { x: 720, y: 450 };
++        const near = (f: ConstellationField) => f.nodes.filter((p) => Math.hypot(p.x - 720, p.y - 450) < 60).length;
++        for (let seed = 1; seed <= 6; seed++) {
++            const f = lay(seed);
++            const before = near(f);
++            run(f, 120, hand, 30);
++            expect(near(f)).toBeLessThanOrEqual(before + 2);
++        }
++    });
++
++    it("leans toward the hand by 6 px at the most, soon, and goes home", () => {
++        const [still, held] = [lay(5), lay(5)];
++        run(still, 5, null);
++        run(held, 5, null);
++        const p = held.nodes[20]!;
++        // At 0.45 of the least reach, two and a half spacings here.
++        const hand = { x: p.x + 0.45 * 2.5 * spacingOf(64, 1440, 900), y: p.y };
++        const off = (i: number) => Math.hypot(held.nodes[i]!.x - still.nodes[i]!.x, held.nodes[i]!.y - still.nodes[i]!.y);
++        run(still, 0.1, hand && null);
++        run(held, 0.1, hand);
++        expect(held.nodes[20]!.x - still.nodes[20]!.x).toBeGreaterThan(0.6 * (4 + 2 * p.z!));
++        run(still, 1, null);
++        run(held, 1, hand);
++        held.nodes.forEach((_, i) => expect(off(i)).toBeLessThanOrEqual(6));
++        run(still, 1, null);
++        run(held, 1, null);
++        held.nodes.forEach((_, i) => expect(off(i)).toBeLessThan(0.05));
++    });
++
++    it("stays even when the box is resized", () => {
++        const f = lay(7, 64, 1000, 800);
++        run(f, 3, null);
++        [f.w, f.h] = [1300, 1000];
++        refitField(f, 1000, 800);
++        run(f, 10, null);
++        expect(evenness(f)).toBeGreaterThan(1.55);
++    });
++
++    it("answers a hand at nine places in ten, with 3 px or more, and moves no crowd", () => {
++        for (const [w, h] of [[1440, 900], [390, 844]]) {
++            let [places, answered] = [0, 0];
++            for (let y = 10; y < h!; y += 110)
++                for (let x = 10; x < w!; x += 110) {
++                    // The lean alone: a second in one place, less the turn, which is under a pixel.
++                    const g = lay(11, 64, w, h);
++                    const still = lay(11, 64, w, h);
++                    run(g, 0.5, { x, y }, 30);
++                    run(still, 0.5, null, 30);
++                    const off = g.nodes.map((p, i) => Math.hypot(p.x - still.nodes[i]!.x, p.y - still.nodes[i]!.y));
++                    places++;
++                    if (Math.max(...off) >= 3) answered++;
++                    expect(off.filter((d) => d > 2).length).toBeLessThanOrEqual(24);
++                }
++            expect(answered / places).toBeGreaterThan(0.9);
++        }
++    });
++
++    it("reaches farther where homes are few, and never takes in a thirteenth", () => {
++        expect(reachOf(36, [10, 20])).toBe(120);
++        expect(reachOf(36, [90, 100])).toBeCloseTo(100 / 0.447);
++        expect(reachOf(36, [])).toBe(420);
++        expect(reachOf(36, [...Array(12).fill(100), 120])).toBeCloseTo(160);
++        expect(reachOf(96, [10, 20])).toBe(240);
++    });
++
++    it("joins the hand to its three nearest nodes and no more, each line in and out over five frames", () => {
++        const f = lay(5);
++        const hand = { x: 300, y: 450 };
++        const was = new Map<unknown, number>();
++        for (let i = 0; i < 240; i++) {
++            hand.x += 3;
++            stepField(f, f.k, 0.16, hand, 1 / 60);
++            const { to } = handLines(f);
++            expect(to.length).toBeLessThanOrEqual(3);
++            const now = new Map(to.map((l) => [l.node as unknown, l.share]));
++            for (const k of new Set([...was.keys(), ...now.keys()]))
++                expect(Math.abs((now.get(k) ?? 0) - (was.get(k) ?? 0))).toBeLessThan(0.2);
++            was.clear();
++            now.forEach((v, k) => was.set(k, v));
++        }
++        expect(handLines(f).to.length).toBe(3);
++        run(f, 1, null);
++        expect(handLines(f).to).toHaveLength(0);
++    });
++
++    it("lets a mouse at rest go, and is brought back by 3 px or a press, not by a tremor", () => {
++        const watch = createHandWatch();
++        let now = 0;
++        const at = (x: number, ms: number, presses = 0) => {
++            let on = false;
++            for (const end = now + ms; now < end; now += 16) on = watch({ x, y: 100 }, now, presses).on;
++            return on;
++        };
++        expect(at(100, 300)).toBe(true);
++        expect(at(100, 700)).toBe(false);
++        for (let i = 1; i <= 2; i++) expect(at(100 + i, 200)).toBe(false);
++        expect(at(99, 200)).toBe(false);
++        expect(at(103, 200)).toBe(true);
++        expect(at(103, 900)).toBe(false);
++        expect(at(103, 100, 1)).toBe(true);
++    });
++
++    it("leaves `seedField` as it was: the head's nodes, place for place", () => {
++        const rng = mulberry32(1);
++        const head = Array.from({ length: 64 }, () => {
++            const a = rng() * Math.PI * 2;
++            return { x: rng() * 1440, y: rng() * 900, vx: Math.cos(a) * 0.16, vy: Math.sin(a) * 0.16, r: 1.6 + rng() * 1.6, dim: rng() < 0.45, z: rng() };
++        });
++        expect(seedField(mulberry32(1), 64, 1440, 900, 0.16)).toEqual(head);
++    });
++});

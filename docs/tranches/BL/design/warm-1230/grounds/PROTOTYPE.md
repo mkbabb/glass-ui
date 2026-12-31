@@ -1,6 +1,44 @@
 # The prototype: a constellation that joins, and ruled paper
 
-STAMP, third round, 08:02 on 31 December. **The patches to take are in `rows/on-6fa4f4390/`**, cut on release/11.5.0's head of 07:39; they apply as they are to 88d748fe6 too, its head at 08:02 (`tools/recut.py`). `ready/`, the pictures and every gate below are of `trees/proto`, which stands on the older head 4da7093f5 with two lanes' patches under it, `idle-rate/idle-1150.patch` and `sheet-writes/writes-1150.patch`; both lanes have since landed on the branch. The design is `DESIGN.md`, the order `BUILD.md`. The aim is a small release after 11.5.0; the patches are cut again when that branch moves: run `tools/recut.py`.
+STAMP, third round, 08:02 on 31 December. The patches of that round are in `rows/on-6fa4f4390/`, cut on release/11.5.0's head of 07:39; they apply as they are to 88d748fe6 too, its head at 08:02 (`tools/recut.py`). `ready/`, the pictures and every gate below are of `trees/proto`, which stands on the older head 4da7093f5 with two lanes' patches under it, `idle-rate/idle-1150.patch` and `sheet-writes/writes-1150.patch`; both lanes have since landed on the branch. The design is `DESIGN.md`, the order `BUILD.md`. The aim is a small release after 11.5.0; the patches are cut again when that branch moves: run `tools/recut.py`.
+
+## The closing round, 31 December, 14:29 to 15:10
+
+The order is `CLOSE.md`. **The patches to take are in `rows/on-v11.5.0/`; `ROWS.md` there has their order.** What stands below this heading is round 3's, on an older head, but for gate 14, whose cause is found.
+
+**What applied.** All seven steps joined the tag with no clash (`tools/cut-1150.py merge`). Between 6fa4f4390 and the tag, none of the 21 files that moved is one a row touches, but for `CHANGELOG.md`. That one was joined by hand: its lines are one patch of their own now, under a heading "11.6.0". On a bare copy of the tag the patches give `trees/v1150/whole`, file for file. The tag moved to 5fd06aea8 while this ran, by one size bound; they apply there too.
+
+**What changed in the parts.**
+
+| | Before | Now |
+|---|---|---|
+| A line to the hand that passes within 8 px of the middle of another dot (`laidField.ts`, `joinBy`) | at 4.4 to 8.5 % of places over a 20 px mesh | 0 %; the next nearest dot takes the line, and 95 % of places or more still have all three (`gates/close-lines.log`). Its test fails with the rule taken out (`gates/close-tests.log`) |
+| The paper's lines in WebKit | a conic gradient, whose hard edge went soft along some lines in 1 picture of 24 of a still page, and in 2 of 10 the time before, with no hand and nothing written to it (`shots/critic3/flip-pair.png`) | one ink seen through a mask of two straight gradients: 24 pictures the same (`gates/close-wk2.log`). In Chromium no pixel differs by more than 2 of 255 (`gates/close-same.log`) |
+
+The second was not in the order. Gates 4 and 8 failed on it in WebKit, and it was the cause of gate 14's pale rim too, which round 3 could not name: that gate held at 1 of 14 cells and now holds at all 14, with no pixel off by more than 1. Whether Safari on a phone ever showed it is not known.
+
+**What a site reads.** The CHANGELOG's entries on contrast and on a site's own colour give `law.ts`'s figures (`tools/ink-figures.mjs`), and the README's token section is written again. Read against the whole build, four more lines were not so and are changed: "16 strokes at the most", "30 times a second", "three lines", and that a link always leaves a quiet word under 4.5. The README did not say that `StillConstellation` with a `spacing` reads `--ground-ink` alone. `--constellation-node-dim` is no longer drawn, and the CHANGELOG says so.
+
+**What was read.**
+
+| | |
+|---|---|
+| Each row's constellation tests on its own tree | 97, 100, 101, 104, 106 and 109 pass (`gates/close-tests.log`) |
+| The whole: grounds, constellation, styles, surface | 855 of 857. One reads `docs/`, which the tree does not hold; the other counts gradients and passes since its line went |
+| Types, library build | nothing found; built. The whole suite was not run |
+| The page on this head, light and dark, 1440 and 390, the theme pressed both ways | `tools/critic3.sh`'s seven lanes, before the paper's lines were drawn by a mask (`gates/close-look.log`, `shots/critic3/`): the grounds turn with the page in both directions, no seam and no old ink. The pictures in `shots/final/` are after it |
+| Chromium's gates 5, 7, 12, 13, 21, 22, 25 | hold (`gates/close-chromium.log`, `-2.log`, `close-dock.log`) |
+| WebKit's gates 1, 3, 4, 8, 11, 12, 14, 18, 21, and 6 | hold (`gates/close-webkit.log`, `close-wk2.log`, `close-wk4.log`). Gate 18 prints NO for the constellation: its first reading after a pause is 0 px over 0 ms, which the script writes as `null`; the other four are 0 |
+| Gate 15, the dock over a ground, 1440 | its faintest word reads 11.8 in light and 10.5 in dark over any ground, with a hand or without. The gate asked for less than 0.1 off the bare page: light moves by up to 0.2 and dark by up to 1.6, most of that from the paper being lighter than the page (`gates/close-dock.log`) |
+| Atlas at 376f12a8 on the tarball | its type check and its build pass, `rc 0` (`tools/close-site.sh`). It makes the package's script, types and styles; no page of atlas was opened. It uses `StillConstellation`, and neither the live field nor GridPaper |
+
+Two things seen and left. Words that sway without end have 9 pixels of a stronger line in their box, since a moving word is read each 150 ms. At a scale of 2 one crossing under the quiet line reads 4.22, four pixels in 100,000.
+
+**Size.** Constellation is 28,599 bytes gzipped with all it loads, where its bound was 20,224; `payload.patch` raises it.
+
+**Not read.** An iPhone, the simulator on this build, frame cost with the mask beyond one turn of the page (no frame over 25 ms in 360), the dock at 390, other sites. Glass's own demo has no page for GridPaper yet.
+
+**Left on disk**, all of this lane's: `trees/v1150`, `trees/close-demo`, `trees/ready-r3` (round 3's `ready/`), and `shots/critic3`.
 
 ## See it
 

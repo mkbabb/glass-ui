@@ -1,0 +1,27 @@
+diff --git a/src/components/constellation/composables/useConstellation.ts b/src/components/constellation/composables/useConstellation.ts
+--- a/src/components/constellation/composables/useConstellation.ts
++++ b/src/components/constellation/composables/useConstellation.ts
+@@ -406,7 +406,7 @@
+                   });
+         paletteObserver?.observe(document.documentElement, {
+             attributes: true,
+-            attributeFilter: ["class"],
++            attributeFilter: ["class", "data-theme"],
+         });
+ 
+         handle = useCanvas2D({
+diff --git a/tests/components/custom/constellation/Constellation.ground.test.ts b/tests/components/custom/constellation/Constellation.ground.test.ts
+--- a/tests/components/custom/constellation/Constellation.ground.test.ts
++++ b/tests/components/custom/constellation/Constellation.ground.test.ts
+@@ -64,3 +64,11 @@
+     const joined = new Set(lines.flatMap(([a, b, c, d]) => [`${a},${b}`, `${c},${d}`]));
+     expect(f.nodes.filter((n) => !joined.has(`${n.x},${n.y}`)).length).toBeLessThanOrEqual(3);
+ });
++
++it("hears a theme that is only a data-theme", async () => {
++    field();
++    substrate.wake.mockClear();
++    document.documentElement.dataset.theme = "white";
++    await vi.waitFor(() => expect(substrate.wake).toHaveBeenCalled());
++    delete document.documentElement.dataset.theme;
++});
