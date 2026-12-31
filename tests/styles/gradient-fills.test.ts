@@ -106,13 +106,10 @@ const LISTED: Record<string, readonly [number, string]> = {
     // Kept as 11.4.0 draws them, each a question for the owner.
     "components/configurator/styles.css": [1, "a loading preset's sweep"],
     "components/scroll-progress-rim/ScrollProgressRim.vue": [1, "the rim's spectrum"],
-    "components/sheet/styles.css": [1, "the sheet's edge halo"],
     "components/skeleton/Skeleton.vue": [1, "the skeleton's shimmer"],
-    "styles/glass/material.css": [2, "the glass's highlight"],
-    "styles/glass/overlay-plate.css": [8, "the field behind a portal, and the Select list's warm layer"],
+    "styles/glass/material.css": [1, "the pointer's light, at no strength until a site sets one"],
     "styles/glass/track-flow.css": [2, "a track's running light"],
-    "styles/tokens/glass-fx.css": [1, "the glass's curvature"],
-    "styles/utilities/components.css": [2, "a divider's tapered ends"],
+    "styles/tokens/glass-fx.css": [1, "the glass's curvature, at strength 0; no part reads it"],
 };
 
 describe("gradient fills", () => {

@@ -395,23 +395,25 @@ describe("W-TOGGLE-ROW — the selection row", () => {
     // The selected chip reads at a glance in both themes: a 20% ink fill (the lane's)
     // and a 55% ink rim (the register's on rim) at the item's one weight; the
     // unselected chip is untouched.
-    it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
+    it("the selected chip carries its fill and its weight, and the register its on rim under more contrast", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
         // the fill is the background colour, so a site's own replaces it; a site's
         // `--toggle-tint` stands in for the ink
         expect(on).toContain("--_on-fill: 20%;");
-        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
+        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--toggle-tint, var(--control-tint)) calc(var(--_on-fill) + var(--_on-step)), transparent );");
         expect(on).not.toContain("--control-surface-fill");
         expect(on).toContain("color: var(--_on-ink);");
         // the rim is the register's on rim, a registered colour (control-surfaces.css)
         const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
         expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
+        expect(register).toContain("@media not (prefers-contrast: more) { .toggle-group__item.control-surface[data-state] { --control-surface-rim: transparent; } }");
+        // the weight is a stroke, so a chosen word keeps its width
         expect(on).not.toContain("font-weight");
-        // dark lifts only the inks; the fill and the rim are the same rule in both themes
-        // (seated in a dark plate the fill steps down, tests/styles/material-bound.test.ts)
+        expect(on).toContain("-webkit-text-stroke-color: var(--_on-ink);");
+        // dark takes a lighter fill and lifts the inks
         const dark = css.match(/\.dark\)[^{]*data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(dark.trim()).toMatch(/^--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
+        expect(dark.trim()).toMatch(/^--_on-fill: 13%;\s*--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
     });
 
     // A pick recolours fill, rim and label at once; the register the item composes
@@ -444,8 +446,8 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         expect(css).not.toContain("scroll-padding-inline");
         expect(css).not.toContain("overscroll-behavior-inline");
         expect(css).not.toContain("safe center");
-        // The item reads the control role, the Button's corner.
-        expect(css).toContain("border-radius: var(--radius-control)");
+        // The item reads the law of one row, the Button's corner.
+        expect(css).toContain("border-radius: min(var(--radius-control), var(--_row-end))");
         // Rules whose selector ENDS at the group host — a descendant rule
         // (`.toggle-group[data-size="sm"] .toggle-group__item`) paints the item and
         // is not the group's silhouette.

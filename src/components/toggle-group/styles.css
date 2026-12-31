@@ -64,16 +64,18 @@
         display: inline-flex;
         flex: none;
         min-inline-size: var(--toggle-group-item-size);
-        /* An item never outgrows the row: past it, its label wraps between words and
-           the item is a bar. */
+        /* An item never outgrows the row: past it, its label wraps between words. */
         max-inline-size: 100%;
         min-block-size: var(--toggle-group-item-size);
         align-items: center;
         justify-content: center;
         gap: 0.5rem;
+        /* One row's height is `min-block-size`; the block pad shows once the words wrap. */
+        padding-block: calc(var(--toggle-group-item-size) * 0.15);
         padding-inline: 0.75rem;
-        /* The control role at every size; past the rung the item is a bar (below). */
-        border-radius: var(--radius-control);
+        /* The law of one row (theme/radius.css), as the Button's. */
+        --_row-end: calc(var(--toggle-group-item-size) / 2);
+        border-radius: min(var(--radius-control), var(--_row-end));
         color: var(--muted-foreground-strong);
         font: inherit;
         font-size: var(--control-text);
@@ -83,11 +85,32 @@
         appearance: none;
         touch-action: manipulation;
         user-select: none;
+        /* Off, an item is its word: no fill and no frame. The weight a chosen word gains is a
+           stroke every word carries, clear until it is chosen, so none changes its width. */
+        --glass-floor-fill: transparent;
+        -webkit-text-stroke: 0.35px transparent;
     }
 
-    /* Past its rung the item is a bar (U/B7 G1-7, `useBarShape`). */
-    .toggle-group__item[data-shape="bar"] {
-        border-radius: var(--radius-bar);
+    /* An icon gains the same weight by its own line: its stroke goes to `--glyph-stroke-on`
+       and comes back on the fill's clock. An icon that is a filled shape has no line to
+       thicken, so it gains one in its own ink. */
+    .toggle-group__item:not([data-shape="cell"]) svg:is([stroke="currentColor"], [fill="currentColor"]) {
+        --_transition-reduced: stroke-width var(--duration-control) var(--ease-standard);
+        transition: stroke-width var(--engage-control-engage-release) var(--ease-standard);
+    }
+
+    .toggle-group__item:not([data-shape="cell"]) svg[fill="currentColor"]:not([stroke]) {
+        stroke: currentColor;
+        stroke-width: 0;
+        stroke-linejoin: round;
+    }
+
+    .toggle-group__item[data-state="on"]:not([data-shape="cell"]) svg[stroke="currentColor"] {
+        stroke-width: var(--glyph-stroke-on);
+    }
+
+    .toggle-group__item[data-state="on"]:not([data-shape="cell"]) svg[fill="currentColor"]:not([stroke]) {
+        stroke-width: calc(var(--glyph-stroke-on) - 2);
     }
 
     .toggle-group[data-size="sm"] .toggle-group__item {
@@ -138,46 +161,27 @@
         min-inline-size: 0;
     }
 
-    /* THE ON-STATE CARRIES ON INK AND FILL, AT THE ITEM'S ONE WEIGHT. A bolder
-       selected label widened a word-sized item and pushed its neighbours, so the
-       weight no longer changes with the state. It used to be a
-       four-carrier slab: an opaque `--accent` fill, a 28%-α `--primary` border, a
-       `--shadow-sm`, and the ink. The shadow was the real defect — it tied the focus
-       ring at (0,2,0) against (0,2,0), so which one a focused-and-selected pill
-       showed was decided by bundle order. `box-shadow` is the ring's property here,
-       and the resting rim's; a selected state does not get to spend it.
+    /* ONE MARK. An item that is on is a flat tint and its word in the full ink, a stroke
+       heavier: 20 % of the warm tint in light, 24 under a pointer and 28 under a press; 13 and
+       14 in dark. The tint alone stands 1.35 to 1.43:1 off its ground, which not every eye sees, so
+       the weight is not optional. No line is added: under `prefers-contrast: more` and forced
+       colours the rim is back, at 3:1 (glass/control-surfaces.css).
 
-       THE TINT. `--toggle-tint`, set on an item or on the group, is the colour of the
-       on-state's three channels: the fill at 20%, the rim at 55%, and the words.
-       The words keep the tint's hue. Their lightness is bounded, and so is their chroma,
-       because a saturated colour reads darker or lighter than its OKLCH lightness says
-       and leaves sRGB near either end. Both bounds are solved over every tint on the
-       hovered fill (tests/styles/material-bound.test.ts): 4.5:1 on the page's field fill,
-       and seated in a Popover over any ground. Unset, all three are the page's ink. It
-       paints nothing on an item that is off.
+       THE TINT. `--toggle-tint`, set on an item or on the group, is the colour of the fill and
+       the words, and unset the fill is `--control-tint`. The words keep the tint's hue. Their lightness is bounded, and so is their
+       chroma, because a saturated colour reads darker or lighter than its OKLCH lightness says
+       and leaves sRGB near either end. Unset, they are the page's ink. It paints nothing on an
+       item that is off.
 
-       THE FILL IS THE BACKGROUND COLOUR, the wash mixed over the field fill, so a site's
-       own `background-color` on a pressed item replaces it, as it always has, and the
-       hover's own rule replaces the hover's. Hovered, the wash takes 4 points more. The
-       register's hover wash, an image over the fill, stays clear on an item that is on.
-
-       0.20 and its hover step are the ONLY two fill literals in this sheet, both with a MARKED
-       SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
-       second look in dark, so the on-state also takes the register's on rim, 55% ink
-       (glass/control-surfaces.css): the rim the register draws, never a border of its
-       own. One rule, both themes.
-
-       A THIRD literal — CWT-3 §3.5's unselected hover at 0.05 — is NOT written here,
-       and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
-       arrives from the register: `.control-surface:hover:not(:disabled,
-       [data-disabled])` reads `--control-surface-bg-hover`
-       (glass/control-surfaces.css), an 8% wash of ink over the field fill, AND carries
-       the `[data-disabled]` guard the lane's old copied hover rule was missing. */
+       THE FILL IS THE BACKGROUND COLOUR, so a site's own `background-color` on a pressed item
+       replaces it. The register's hover wash, an image over the fill, stays clear on an item
+       that is on. An item that is off takes that wash: 6.5 % under a pointer, 10 under a press
+       (glass/control-surfaces.css). */
     .toggle-group__item[data-state="on"] {
         --_on-fill: 20%;
         --_on-step: 0%;
         --_on-ink: oklch(
-            from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1
+            from var(--toggle-tint, var(--foreground)) min(l, 0.34) min(c, 0.14) h / 1
         );
         /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
         --_on-rim: oklch(
@@ -185,13 +189,15 @@
         );
         background-color: color-mix(
             in oklab,
-            var(--control-surface-bg, var(--input-on-glass)),
-            var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step))
+            var(--toggle-tint, var(--control-tint)) calc(var(--_on-fill) + var(--_on-step)),
+            transparent
         );
+        -webkit-text-stroke-color: var(--_on-ink);
         color: var(--_on-ink);
     }
 
     :where(.dark) .toggle-group__item[data-state="on"] {
+        --_on-fill: 13%;
         --_on-ink: oklch(
             from var(--toggle-tint, var(--foreground)) max(l, 0.9) min(c, 0.1) h / 1
         );
@@ -199,17 +205,27 @@
     }
 
     /* Seated in a dark plate over a bright ground the item stands on a mid tone, so the
-       fill is a quarter lighter and the words go nearer white. */
+       words go nearer white. */
     :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
-        --_on-fill: 15%;
         --_on-ink: oklch(
             from var(--toggle-tint, var(--foreground)) max(l, 0.94) min(c, 0.08) h / 1
         );
     }
 
     .toggle-group__item[data-state="on"]:hover:not(:disabled) {
-        --_on-step: 4%;
+        --_on-step: var(--_on-hover, 4%);
         --control-surface-fill: transparent;
+    }
+
+    .toggle-group__item[data-state="on"]:active:not(:disabled) {
+        --_on-step: var(--_on-press, 8%);
+    }
+
+    /* In dark the mark steps 1 % and no more: at 15 % its word falls under 4.5:1 over a white
+       ground. */
+    :where(.dark) .toggle-group__item[data-state="on"] {
+        --_on-hover: 1%;
+        --_on-press: 1%;
     }
 
     .toggle-group__item:disabled {

@@ -221,13 +221,6 @@
         }
     }
 
-    /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
-       radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
-       concentric track follow it, under a coarse pointer too. */
-    .segmented-tabs[data-shape="bar"]:not(.segmented-tabs--vertical) {
-        --bouncy-slider-radius: var(--radius-bar);
-    }
-
     /* ── The vertical orientation axis (the block stack) ── */
     .segmented-tabs--vertical {
         display: inline-flex;
@@ -235,7 +228,7 @@
         grid-auto-flow: unset;
         grid-auto-columns: unset;
         align-items: stretch;
-        /* The vertical arm reads `--radius-strip`, the control corner bounded at 12 px;
+        /* The vertical arm reads `--radius-strip`, the control corner bounded at 16 px;
            the concentric track calc (`--bouncy-track-radius`, above) re-resolves the
            track corner off it. */
         --bouncy-slider-radius: var(--radius-strip);
@@ -284,15 +277,6 @@
        `.segmented-indicator` (0,1,0) wherever it sits, but it TIES the vertical arm
        directly above; coming after, it wins on order, which leaves that arm carrying
        only its genuine deltas instead of having to restate these. */
-    /* SEATED (glass/glass-capsule.css): the selected tab stands by a 1 px edge in the
-       perimeter ink, 3:1 against the plate, with no rim, recess or backdrop of its own.
-       The fill stays, as the mark under the label. */
-    :is([data-seats], .glass-dock) .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
-        backdrop-filter: none;
-        box-shadow: inset 0 0 0 1px
-            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
-    }
-
     .segmented-tabs--underline .segmented-indicator {
         background: none;
         border-radius: 0;
@@ -304,28 +288,51 @@
         border-inline-start: var(--paper-ink-mark-weight) solid var(--paper-ink-mark-color);
     }
 
-    /* The pill's rest paint: its 1 px rim is an edge in the perimeter ink, over the inset
-       recess it sits in. It is one paint, never transitioned, in both themes. The fill
-       alone sets the pill off its track by 1.6:1 at most, so the edge is what shows the
-       choice without colour (WCAG 1.4.11 and 1.4.1). It is an inset ring, so the pill
-       keeps its size, and its ink is one `color-mix()` of `--foreground`, as a checkbox's
-       edge is. In dark the perimeter rung stands at 4.0:1 or more against the track. In
-       light a glass Dialog's plate is darker than the page, and there that rung read
-       1.9:1, so light takes its own share, which stands at 3.3:1 or more there, on a card
-       and on the page. */
+    /* ONE MARK: a flat tint under the chosen tab and nothing on its boundary, 20 % of the warm
+       tint in light, 24 under a pointer and 28 under a press; 13 and 14 in dark. The tint alone is
+       under 3:1, so the chosen word is in the full ink and a stroke heavier (below), and the
+       1 px edge, 3:1 against the track, is back under `prefers-contrast: more`. */
     .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
-        box-shadow:
-            inset 0 0 0 1px
-                color-mix(
-                    in oklab,
-                    var(--foreground) calc(var(--_segmented-edge, var(--ink-perimeter)) * 100%),
-                    transparent
-                ),
-            inset 0 1px 2px var(--tab-track-recess-ink);
+        --_mark: 20%;
+        background: color-mix(in oklab, var(--control-tint) var(--_mark), transparent);
+        backdrop-filter: none;
+        box-shadow: none;
     }
 
-    .segmented-tabs:not(.segmented-tabs--underline):not(.dark *) .segmented-indicator {
-        --_segmented-edge: 0.72;
+    /* On a strip whose mark can be dragged the chosen tab lets the pointer through to the
+       mark, so the hand is on one or the other. */
+    @media (hover: hover) {
+        .segmented-tabs:not(.segmented-tabs--underline):has(.segmented-tab[data-active]:hover) .segmented-indicator,
+        .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator:hover {
+            --_mark: 24%;
+        }
+    }
+
+    .segmented-tabs:not(.segmented-tabs--underline):has(.segmented-tab[data-active]:active) .segmented-indicator,
+    .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator:active {
+        --_mark: 28%;
+    }
+
+    .segmented-tabs:not(.segmented-tabs--underline):is(.dark *) .segmented-indicator {
+        --_mark: 13%;
+    }
+
+    @media (hover: hover) {
+        .segmented-tabs:not(.segmented-tabs--underline):is(.dark *):has(.segmented-tab[data-active]:hover) .segmented-indicator,
+        .segmented-tabs:not(.segmented-tabs--underline):is(.dark *) .segmented-indicator:hover {
+            --_mark: 14%;
+        }
+    }
+
+    .segmented-tabs:not(.segmented-tabs--underline):is(.dark *):has(.segmented-tab[data-active]:active) .segmented-indicator,
+    .segmented-tabs:not(.segmented-tabs--underline):is(.dark *) .segmented-indicator:active {
+        --_mark: 14%;
+    }
+
+    @media (prefers-contrast: more) {
+        .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
+            box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 72%, transparent);
+        }
     }
 
     /* The JS-measured glide. The indicator is moved by inline `translate`/`width`
@@ -343,7 +350,8 @@
                 translate var(--tab-indicator-duration) var(--spring-dock),
                 width var(--tab-indicator-duration) var(--spring-dock),
                 height var(--tab-indicator-duration) var(--spring-dock),
-                opacity var(--duration-fast) ease;
+                opacity var(--duration-fast) ease,
+                background-color var(--duration-control) var(--ease-standard);
         }
     }
 
@@ -352,6 +360,7 @@
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
         --_transition-reduced:
             color var(--duration-control) var(--ease-standard),
+            -webkit-text-stroke-color var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         position: relative;
         /* One rung over the indicator (`z-index: 0`), inside the strip's own context. */
@@ -393,8 +402,12 @@
            the token that table certifies — and the 36:1 is honoured on the LIFT
            channel, where the active label's step to full ink is the whole budget. */
         color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
+        /* The weight a chosen word gains is a stroke every word carries, clear until it is
+           chosen, so no tab changes its width. */
+        -webkit-text-stroke: 0.35px transparent;
         transition:
             color var(--duration-fast) var(--ease-standard),
+            -webkit-text-stroke-color var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
     }
 
@@ -426,10 +439,24 @@
         color: var(--foreground);
     }
 
-    /* Hover on an inactive pill tab is colour only: the label moves toward full ink
-       by `--hover-ink-mix`. No scale, no lift, no catch-light. */
+    .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab[data-active] {
+        -webkit-text-stroke-color: currentColor;
+    }
+
+    /* An icon in a chosen tab gains the weight by its own line, as a ToggleGroup item's does. */
+    .segmented-tab svg[stroke="currentColor"] {
+        --_transition-reduced: stroke-width var(--duration-control) var(--ease-standard);
+        transition: stroke-width var(--duration-fast) var(--ease-standard);
+    }
+
+    .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab[data-active] svg[stroke="currentColor"] {
+        stroke-width: var(--glyph-stroke-on);
+    }
+
+    /* Hover on an inactive pill tab is colour only: the label goes to the full ink. No scale,
+       no lift, no light. */
     .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
-        color: color-mix(in oklab, var(--muted-foreground), var(--foreground) var(--hover-ink-mix));
+        color: var(--foreground);
     }
 
     .segmented-tab.is-disabled {

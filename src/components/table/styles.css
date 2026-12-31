@@ -8,7 +8,7 @@
    corner pixels outside the radius are the page. Nothing on a row or a cell has to
    know it is at a corner.
 
-   The box sits on the quiet plate's colour and the material rim. It adds no border:
+   The box sits on the quiet plate's colour and the glass hairline. It adds no border:
    the rows draw their own inner rules, and the rim is a box-shadow with no layout box,
    so the container edge carries one line, not two. The plate is the box's own
    background, not a positioned layer, so it stays put while the content scrolls.
@@ -22,7 +22,7 @@
         overflow: auto;
         border-radius: var(--radius-card);
         background: var(--glass-plate-quiet);
-        box-shadow: var(--glass-material-rim);
+        box-shadow: var(--glass-material-rim), var(--glass-hairline);
     }
 
     /* Inside a glass surface (a Card, a Dialog, a Sheet) that surface is the one plate:

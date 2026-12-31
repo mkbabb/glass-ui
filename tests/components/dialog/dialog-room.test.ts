@@ -63,8 +63,8 @@ const close = () =>
     blockOf(dialogCss(), /:where\(\[data-slot="dialog-close"\]\)\s*\{([^}]*)\}/);
 
 describe("G-DLG-ROOM · the plate is a room", () => {
-    it("rounds on the surface role, the card's corner", () => {
-        expect(declOf(plate(), "border-radius")).toBe("var(--radius-surface)");
+    it("rounds at the room's corner, its pad and the mark", () => {
+        expect(declOf(plate(), "border-radius")).toBe("var(--radius-dialog)");
     });
 
     it("pads block === inline on ONE named rung, with no minted multiplier", () => {

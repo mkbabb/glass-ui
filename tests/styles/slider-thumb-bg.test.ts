@@ -1,8 +1,8 @@
 // The knob's colour hook. A scrubber's thumb node paints nothing (a single value is
 // thumbless by default); where a knob is drawn, `.slider-knob` paints
-// `var(--slider-thumb-bg, var(--background))`, so a site recolours the knob by token as it
-// recolours the fill with `--slider-range-bg`, and with the token unset the paint is the
-// page's colour, which reads on the accent fill. The forced-colors block keeps its own
+// `var(--slider-thumb-bg, #fffbf6)`, so a site recolours the knob by token as it
+// recolours the fill with `--slider-range-bg`, and with the token unset the paint is a
+// warm white in both themes. The forced-colors block keeps its own
 // system colours.
 
 import { readFileSync } from "node:fs";
@@ -21,9 +21,9 @@ const body = (selector: string): string => {
 };
 
 describe("slider thumb colour token", () => {
-    it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over --background", () => {
+    it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over a warm white", () => {
         expect(body(".slider-thumb")).toMatch(/background:\s*none;/);
-        expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--background\)\);/);
+        expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*#fffbf6\);/);
         expect(body(".slider-knob")).toMatch(/pointer-events:\s*none;/);
     });
 

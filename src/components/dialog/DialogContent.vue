@@ -448,7 +448,7 @@ const exitPress = useExitPress(
 // concentric with it, down to the relay's floor.
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-surface)",
+    "--radius-ctx": "var(--radius-dialog)",
     "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),

@@ -47,10 +47,14 @@
         --button-edge: transparent;
         /* The glass plate's hover step toward the foreground; a press doubles it. */
         --_button-hover-step: 12%;
+        --_button-step-ink: var(--foreground);
+        /* 1 while the Button is on or open: a hover and a press step from there. */
+        --_button-lit: 0;
         /* Alpha a light plate gains while hovered, on top of that step. The plate is the
            card already, so it gains none unless a site asks. */
         --button-hover-veil: 0;
         --_button-hover-rung: var(--button-hover-veil);
+        --_button-ink-end: black;
         /* How much of the tone the destructive plate takes, against the shared strength. */
         --_button-tone-weight: 1;
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
@@ -73,17 +77,19 @@
         /* The gap, named so the in-flight mark's slot can take it back while it opens. */
         --_button-gap: var(--space-atom);
         gap: var(--_button-gap);
+        /* One row's height is `min-block-size`; the block pad shows once the words wrap. */
+        padding-block: calc(var(--button-size) * 0.15);
         padding-inline: calc(var(--button-size) / 2 - var(--space-residue));
         /* ONE geometry for every cell. The edge is present and transparent at rest so
            a toned command re-points its COLOUR alone — an edge that exists only on the
            toned arm makes the toned box 2px narrower in its content than the neutral
            box beside it, at the same `size`. */
         border: 1px solid var(--button-edge);
-        /* The control role, at every size and on the icon arm: an icon-only button is
-           a rounded square. Past its rung (a wrapped label, a box taller than
-           `--button-size`, or wider than 20rem) the button carries `data-shape="bar"`
-           and reads `--radius-bar`, the control corner bounded at 12 px. */
-        border-radius: var(--radius-control);
+        /* THE LAW OF ONE ROW (theme/radius.css): the control role, never past half of
+           this size's one row. One row is a capsule, an icon Button a circle, and a
+           wrapped or taller Button keeps the same number. */
+        --_row-end: calc(var(--button-size) / 2);
+        border-radius: min(var(--radius-control), var(--_row-end));
         color: var(--button-ink);
         font: inherit;
         font-size: var(--control-text);
@@ -113,6 +119,11 @@
             opacity var(--engage-control-engage-release) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+    }
+
+    /* An Avatar in a Button stands in the block pad, so it grows no one-row Button. */
+    .button > .avatar {
+        margin-block: calc(var(--button-size) * -0.15);
     }
 
     /* On a light page the plain muted ink read as low as 3.6:1 under a quiet Button's words,
@@ -203,12 +214,44 @@
         --glass-blur-floating: var(--glass-blur-quiet);
     }
 
+    /* A BUTTON STANDS BY ITS FILL. It sits in the page and casts nothing, and its one line,
+       where it has one, is its border. */
+    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]) {
+        --glass-hairline: 0 0 #0000;
+    }
+
+    /* A fill that stays the same on every ground meets one of its own lightness somewhere, a
+       peach or a tan page, so the secondary has the plate's one even line as well. The
+       neutral arms step toward the warm tint and not the ink, which turned them grey. */
+    .button:where(:not([data-tone="destructive"])) {
+        --_button-step-ink: var(--control-tint);
+    }
+
+    .button:where(:not([data-tone="destructive"], .dark *)) {
+        --_button-hover-step: 17%;
+    }
+
+    /* The secondary is a share of the warm tint (`--control-tint`) on the Button's own plate,
+       the card at the rung's strength. The tint is 1.22:1 or more off glass's own
+       page and card, and the plate keeps its word over a map, a picture or a coloured band.
+       In dark the rung's near-black ink is a veil too thin for that, so the plate is the card
+       there too, at the strength the rung has in light, and under a red one as well. It is the capsule's own default and
+       not the host's hook, so a fill set on the Button or round it still paints. */
+    .button[data-emphasis="secondary"] {
+        --button-edge: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
+        --_glass-capsule-own: color-mix(in oklab, var(--control-tint) 14%, var(--glass-veil));
+    }
+
+    .button:is([data-emphasis="secondary"], [data-tone="destructive"]):where(.dark *) {
+        --glass-veil-ink: var(--card);
+        --glass-veil-tier: 0.932;
+    }
+
     /* The primary command stands off the page at least as far as the secondary does, by its
        warm floor. In light the plate is the card at every rung and the secondary stands off a
        tan page by being lighter, so the primary goes the other way and further: the theme's
        own capsule warm, a fifth darker, at over half of the fill, a honey plate on the page
-       and on a card. In dark both plates are the page's own ink, and the warm at half the
-       fill lifts the primary clear of the ground. It is the capsule's own default and not the
+       and on a card. It is the capsule's own default and not the
        host's hook, so a fill set on the Button or on anything round it still paints. A tone's
        fill, below, replaces it, and there the primary stands out by nearly twice the tone in
        light. */
@@ -221,8 +264,17 @@
         );
     }
 
+    /* In dark it is the lit thing on the page: the capsule's warm brought up to a honey, with
+       the page's own colour for its words. */
     .button[data-emphasis="primary"]:where(.dark *) {
-        --_glass-capsule-own: color-mix(in oklab, var(--glass-veil), var(--glass-capsule-warm) 50%);
+        --_glass-capsule-own: oklch(from var(--glass-capsule-warm) 0.765 0.105 h);
+        --_button-plate-ink: var(--background);
+    }
+
+    /* Its fill is light already, so it steps toward a lighter honey, by more. */
+    .button[data-emphasis="primary"]:where(.dark *):where(:not([data-tone="destructive"])) {
+        --_button-step-ink: oklch(from var(--glass-capsule-warm) 0.95 0.09 h);
+        --_button-hover-step: 22%;
     }
 
     /* ── Tone TINTS; it never replaces ────────────────────────────────────────
@@ -235,11 +287,8 @@
        source rather than stacking on it — which is the right answer anyway, a
        destructive command carrying destructive chroma instead of cream.
 
-       The edge takes the perimeter rung at the tone's own hue, in place of the fourth
-       boundary ink the HEAD form minted beside the capsule's rim; the label takes an
-       ink set for the tone's plate (below); and `--shadow-sm` is gone, because the
-       capsule's rim and lift ARE the elevation channel and a second one beside it is a
-       second owner. */
+       No edge: the red plate tells it. The label takes an ink set for the tone's plate
+       (below). */
     .button[data-tone="destructive"] {
         --button-tone: var(--destructive);
         --button-accent: var(--destructive);
@@ -252,14 +301,9 @@
         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
         /* The glass arms' words sit on the tone's own plate, which is the red mixed into
            the veil, so the red at full chroma read as low as 4.4:1 there at rest on a
-           dark paper. They take the quiet arm's engaged ink, which reads 4.6:1 and up there
-           at rest; a hover and a press step the plate, and take inks of their own below. */
-        --_button-plate-ink: var(--_button-tone-ink);
-        --button-edge: color-mix(
-            in oklab,
-            var(--destructive) calc(var(--ink-perimeter) * 100%),
-            transparent
-        );
+           dark paper. In dark they are drawn 50% toward the page's ink, which reads 4.5:1 and
+           up at rest over any ground, a white one too; a hover and a press step the plate, and take inks of their own below. */
+        --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
         --glass-capsule-fill: color-mix(
             in oklab,
             var(--glass-veil),
@@ -285,6 +329,7 @@
     }
 
     :where(.dark) .button {
+        --_button-ink-end: white;
         --_button-hover-step: 8%;
         --_button-hover-rung: 0;
     }
@@ -320,6 +365,22 @@
         text-underline-offset: 0.25em;
     }
 
+    /* A glass Button that is on, or that holds something open, is one step deeper, flat
+       over the whole plate and eased with it. A pointer and a press each step from there. */
+    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is(
+            [aria-pressed="true"],
+            [aria-expanded="true"],
+            [aria-selected="true"],
+            [aria-current="page"]
+        ):not(:disabled, [aria-disabled="true"], [data-loading]) {
+        --_button-lit: 1;
+        background-color: color-mix(
+            in oklab,
+            var(--glass-capsule-rest),
+            var(--_button-step-ink) var(--_button-hover-step)
+        );
+    }
+
     /* Hover is fenced behind a fine pointer: on a coarse one `:hover` latches on tap
        and stays latched, painting a command as permanently pointed-at. The coarse
        answer is the press rung below, which every arm carries. */
@@ -340,18 +401,18 @@
             background-color: color-mix(
                 in oklab,
                 var(--glass-capsule-rest),
-                var(--foreground) var(--_button-hover-step)
+                var(--_button-step-ink) calc((var(--_button-lit) + 1) * var(--_button-hover-step))
             );
         }
 
         /* A hovered plate is lighter in dark, and the rest's words read 3.8:1 on it over a
-           glass pane. They step 60% toward the page's ink with it, which reads 4.9:1 and up. In
+           glass pane. They step 80% toward the page's ink with it, which reads 4.5:1 and up over any ground. In
            light the words are the page's ink already and read 7:1 and up. */
         .button[data-tone="destructive"]:is(
                 [data-emphasis="primary"],
                 [data-emphasis="secondary"]
             ):where(.dark *):hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
-            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);
+            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 80%);
         }
 
         .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -452,7 +513,7 @@
             background-color: color-mix(
                 in oklab,
                 var(--glass-capsule-rest),
-                var(--foreground) calc(2 * var(--_button-hover-step))
+                var(--_button-step-ink) calc((var(--_button-lit) + 2) * var(--_button-hover-step))
             );
         }
 
@@ -476,6 +537,17 @@
             ):not(.dark *):active:not(:disabled, [aria-disabled="true"]) {
             --_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);
         }
+    }
+
+    /* A secondary or red Button that is on takes its firmest words, since a pointer and a press
+       step its plate again from there. A dark one's plate over a white ground needs them. */
+    .button.button:is([data-emphasis="secondary"], [data-tone="destructive"]):is(
+            [aria-pressed="true"],
+            [aria-expanded="true"],
+            [aria-selected="true"],
+            [aria-current="page"]
+        ):not(:disabled, [aria-disabled="true"], [data-loading]) {
+        --_button-plate-ink: color-mix(in oklab, var(--foreground), var(--_button-ink-end) 80%);
     }
 
     /* ── The box axis — four rungs, one derived pad, one gap pair, three type faces ── */
@@ -504,11 +576,6 @@
         block-size: var(--button-size);
         min-block-size: var(--button-size);
         padding: 0;
-    }
-
-    /* Past its rung the button is a bar (U/B7 G1-7, `useBarShape`). */
-    .button[data-shape="bar"] {
-        border-radius: var(--radius-bar);
     }
 
     /* ── Disabled — DIM, and dim is not desaturate ────────────────────────────

@@ -60,17 +60,11 @@ describe("W4 typed-seam — generic `--track-bg` is absent (§3.1)", () => {
         expect(src(rel)).not.toMatch(/--track-bg/);
     });
 
-    it("the well register declares SHAPE and RECESS INK, never a ground", () => {
+    it("the well register declares SHAPE alone, never a ground or a line", () => {
         const body = stripComments(WELL);
-        /* The groove's own paint is ONE top-only inset edge, composed off the ink
-           register's EDGE rung rather than typed as a literal — and its zero-alpha
-           arm is `oklch(0 0 0 / 0)`, never bare `transparent` (the WebKit
-           black-premultiply hole). Mutation: spell the alpha as a literal, or open
-           the inset to all four sides, and this reds. */
-        expect(body).toMatch(/box-shadow:\s*inset 0 1px 0\b/);
-        expect(body).toMatch(/var\(--ink-edge\)/);
-        expect(body).toMatch(/oklch\(0 0 0 \/ 0\)/);
-        expect(body).not.toMatch(/,\s*transparent\s*\)/);
+        /* The groove is its shape and its darker ground: no line, no shade. */
+        expect(body).toMatch(/border-radius:/);
+        expect(body).not.toMatch(/box-shadow/);
         // and NO background: the ground is the consuming surface's, read from the
         // one host-relative derivation. A `background:` here re-mints the shared
         // paint axis the typed split exists to prevent.

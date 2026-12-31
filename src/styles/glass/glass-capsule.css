@@ -64,19 +64,17 @@
         );
         background: var(--glass-capsule-rest);
         backdrop-filter: var(--glass-blur-floating);
-        /* The lifted-plate composite: the directional rim (bright top catch-light +
-           warm bottom under-shadow — the iOS-27 top-light/bottom-shadow thickness)
-           PLUS a layered glass under-shadow lifting the plate ~2-3px off the quiet
-           track. */
-        /* The capsule reads the CAPSULE shadow name, which defaults to the floating
-           rung. That indirection is the point: chrome carrying a capsule footprint
-           re-points ONE token instead of each surface picking a variant, and a consumer
-           of the capsule never has to know which rung it resolves to. */
+        /* One even hairline and no shadow. No light is painted on the capsule: the
+           rim's two layers are clear unless a site sets them. */
+        /* The capsule reads the CAPSULE shadow name, clear unless a site sets it. */
         box-shadow:
             var(--glass-rim-top),
             var(--glass-rim-bottom),
+            var(--glass-hairline),
             var(--glass-shadow-capsule);
-        border-radius: var(--radius-control);
+        /* The law of one row: a control that knows its row sets `--_row-end`, half of it.
+           One that does not is a capsule to 44 px tall and keeps 22 px past that. */
+        border-radius: min(var(--radius-control), var(--_row-end, var(--touch-target, 2.75rem) / 2));
     }
 
     /* ── .glass-capsule-track — the recessed warm channel (the iOS-27 sunken well) ──
@@ -86,13 +84,14 @@
        recess is static (a sunken channel does not pulse — never a @keyframes
        target; `proof:no-layout-animation` holds). */
     .glass-capsule-track {
-        /* A well is drawn in ink: the light plate is the card, and a card on a card sinks
+        /* A well is drawn in the warm tint: the light plate is the card, and a card on a card sinks
            nothing. In dark the quiet plate is an ink already. */
-        background: color-mix(in oklab, var(--foreground) 8%, transparent);
+        background: color-mix(in oklab, var(--control-tint) 9%, transparent);
         backdrop-filter: var(--glass-blur-quiet);
         box-shadow:
             var(--glass-rim-top),
             var(--glass-rim-bottom),
+            var(--glass-hairline),
             inset 0 1px 2px var(--tab-track-recess-ink);
     }
 

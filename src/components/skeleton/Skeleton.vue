@@ -108,10 +108,14 @@ watch(
    utility (rounded-full for an avatar specimen, rounded-card for a card specimen —
    merged onto this element by `cn('skeleton', props.class)`) wins from the later
    utilities layer. An unlayered radius here would outrank those utilities and defeat
-   the public shape seam. --radius-media is the media/tile default, not a hard owner. */
+   the public shape seam. --radius-media is the media/tile default, not a hard owner.
+   Inside a plate it follows the relay (theme/radius.css): 8 px in a card, 20 alone. */
 @layer components {
     .skeleton {
-        border-radius: var(--radius-media);
+        border-radius: min(
+            var(--radius-media),
+            max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
+        );
     }
 }
 

@@ -40,20 +40,21 @@
         --card-pad: var(--pad-plate); /* 12, at every width */
         --card-gap: var(--space-atom); /* 8 — intra-group */
         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
-        --radius-ctx: var(--radius-card); /* the surface role, 10 */
+        --radius-ctx: var(--radius-card); /* the surface role, 20 */
         --radius-inset: var(--card-pad);
         border-radius: var(--radius-ctx);
         color: var(--card-foreground);
     }
 
-    /* The room keeps its pad and draws the card's corner, the surface role that
-       Dialog and Sheet read too. */
+    /* A plate's corner is its pad and the mark: the room, 20 and 8, is the Dialog's 28. */
     .card[data-corner="room"] {
         --card-pad: var(--pad-room); /* 20 */
+        --radius-ctx: var(--radius-dialog); /* 28 */
     }
 
     .card[data-size="sm"] {
         --card-pad: var(--pad-plate-sm); /* 8 */
+        --radius-ctx: min(var(--radius-card), var(--radius-pill)); /* 16 */
         --card-gap: var(--space-residue); /* 4 */
         --card-group-gap: var(--space-atom); /* 8 */
     }
@@ -61,23 +62,22 @@
     /* A small room card is one rung down, as a small card is. */
     .card[data-corner="room"][data-size="sm"] {
         --card-pad: var(--pad-plate); /* 12 */
+        --radius-ctx: var(--radius-card); /* 20 */
     }
 
-    /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.
-       A FLOATING plate's boundary is `--ink-edge` (0.16); a FLUSH plate's own
-       edge is `--ink-seam` (0.08). The rung's own `--glass-border-resting` paints
-       4% in BOTH arms, so elevation carried no boundary discrimination at all —
-       a card that says "I am raised" and a card that says "I am flush" drew the
-       same line. EXACTLY TWO boundary channels: this ink and the ONE white rim
-       leg the ladder composes (`--glass-material-rim`, glass/rim.css). The rung
-       ink is re-pointed, never the accent seam — `--glass-border-accent`
-       (glass/rim.css) still mixes a consumer's `--glass-accent` onto it. */
+    /* A Card inside a plate is one step down the plates, 16. One class of weight: a size, a
+       room and a site's own class still set their own corner. */
+    :where(.card, .glass-overlay-plate, [data-slot="dialog-content"], [data-slot="sheet-content"])
+        .card {
+        --radius-ctx: min(var(--radius-card), var(--radius-pill)); /* 16 */
+    }
+
+    /* ── EDGE — one line, the plate's own, on every Card: 12 % of the ink in light and 14 in
+       dark (tokens/glass.css). `data-shadow` no longer changes it. The rung ink is re-pointed,
+       never the accent seam: `--glass-border-accent` (glass/rim.css) still mixes a site's
+       `--glass-accent` onto it. */
     .card {
-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-seam));
-    }
-
-    .card[data-shadow] {
-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-edge));
+        --glass-border-rung: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
     }
 
     /* ── CAST — the rim and ONE outer layer, `--card-cast-rung`, which reads
@@ -104,6 +104,19 @@
 
     .card.glass-resting[data-shadow] {
         box-shadow: var(--card-cast);
+    }
+
+    /* In dark a Card is the theme's own card colour at the light Card's strength, 97 %, and
+       solid where `--glass-level` is 0, as a rung is (glass/veil.css). The dark veil is a near-black ink
+       at a fifth of its strength, which drew the page's own colour: an outline on black. The
+       value is set on the plate and not on the veil's ink, which every control inside the
+       Card composes its own plate from. */
+    .dark .card {
+        --glass-veil: color-mix(
+            in srgb,
+            oklch(from var(--card) l c h / 0.97) calc(var(--glass-level) * 100%),
+            var(--card)
+        );
     }
 
     /* ── ENGAGEMENT — the register the card advertised and never wore.
@@ -140,9 +153,8 @@
 
     /* The ring is an `outline`: a `box-shadow` ring loses to
        `button/styles.css`'s (0,4,0) rule on any card that contains a button, and
-       a ring that the thing it rings can delete is not a ring. The glow leg is
-       legal here because this rule owns the COMPLETE resting list (C-7) — it
-       appends to `--card-cast` instead of replacing it. */
+       a ring that the thing it rings can delete is not a ring. No glow stands
+       beside it. */
     .card[role="option"] {
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
@@ -150,10 +162,6 @@
     .card[role="option"]:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
-    }
-
-    .card.glass-resting[role="option"][data-shadow]:focus-visible {
-        box-shadow: var(--card-cast), 0 0 8px oklch(from var(--foreground) l c h / 0.15);
     }
 
     /* Persistent state. `--fill-selected` (0.12) is a rung hover cannot mint. */

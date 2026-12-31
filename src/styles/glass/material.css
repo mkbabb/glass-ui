@@ -117,35 +117,13 @@
        dark, where the rim is the silhouette device. To compose the rim's COLOR (an
        accent tint), re-point the leg's own ink; do not rebuild the layer here. */
 
-    /* (a)+(c) The `::before` catch-light. Two hosts carry it. The opt-in
-       `.glass-specular-track`: a masked radial-gradient glow rides the surface at
-       the pointer position (--mouse-x/--mouse-y → the typed --specular-* channel).
-       And every rung, dock control and glass Button: the same disc, still and
-       centred, the state light (below). No rung, card or control carries the moving
-       light. The box, the ink and the blend are shared here.
-
-       The box is on each of them at all times, at opacity 0 with no state. A state
-       then fades the light in and its loss fades it out, on the transition below: a
-       `::before` made only while a state holds would be created and destroyed with the
-       state, and a box that has just been created has no opacity to tween from.
-
-       The glass Button joins as `.button.glass-capsule`, not as `.glass-capsule`,
-       which a chip and the segmented tabs' indicator carry too. It sits inside
-       `:where()` so it weighs one class like every other member here, and the armed
-       class's rules below still win on an armed surface. */
-    .glass-specular-track::before,
-    :is(
-            .glass-wash,
-            .glass-quiet,
-            .glass-resting,
-            .glass-floating,
-            .glass-overlay,
-            .dock-icon-button,
-            .dock-tab-button,
-            .dock-select-trigger,
-            .dock-dropdown-trigger,
-            :where(.button.glass-capsule)
-        )::before {
+    /* (a)+(c) The `::before` light: one host, the opt-in `.glass-specular-track`, a masked
+       radial glow at the pointer (--mouse-x/--mouse-y → the typed --specular-* channel). Its
+       strength is 0 at every state (tokens/property-regs-specular.css), so it draws nothing
+       until a site sets one. No rung, dock control or Button carries a light: a Button that
+       holds a state shows it by its fill (button/styles.css), a dock control by its own, and a
+       rung of a site's by the flat ink below. */
+    .glass-specular-track::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -178,22 +156,6 @@
            a plain low-alpha warm overlay (the gleam composes normally — no blend, no
            blowout), the no-workaround floor; NOT a `screen` fallback. */
         mix-blend-mode: plus-lighter;
-        /* The state light's paint: the disc centred and still, dark until a state
-           lights it. The armed class re-points all four below. */
-        background: radial-gradient(
-            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
-                50% 50%,
-            var(--glass-specular-disc) 0%,
-            transparent 70%,
-            transparent 100%
-        );
-        mask-image: radial-gradient(
-            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
-                50% 50%,
-            black 0%,
-            black 60%,
-            transparent 100%
-        );
         /* The light rides the registered intensity (initial 0), so a box made on a
            live host starts from 0 in WebKit, not from opacity 1. */
         --specular-intensity: 0;
@@ -264,9 +226,6 @@
             black 60%,
             transparent 100%
         );
-        /* The position legs of the transition ride the armed class alone (the block
-           below); a host that only carries the state light tweens its opacity and
-           nothing else. */
     }
 
     /* The moving-specular transition rides the armed surface only. */
@@ -326,24 +285,26 @@
         --specular-intensity: var(--glass-specular-intensity-rest, 0);
     }
 
-    /* The state light. A selected, checked, on, pressed, expanded or current rung,
-       dock control or glass Button lights the shared disc above, centred and still, at
-       `--glass-specular-intensity-active`. It reads no pointer position. Under hover
-       and press it fades to nothing on the same clock, so the pointer never brightens
-       a surface, and it returns on leave. It stays until selection is shown by fill
-       steps alone. */
-    :is(
-            .glass-wash,
-            .glass-quiet,
-            .glass-resting,
-            .glass-floating,
-            .glass-overlay,
-            .dock-icon-button,
-            .dock-tab-button,
-            .dock-select-trigger,
-            .dock-dropdown-trigger,
-            :where(.button.glass-capsule)
-        ):not(.glass-specular-track):is(
+    /* A rung of a site's own that holds a state (chosen, checked, on, pressed, expanded,
+       current) takes one flat layer of ink over its fill, eased in and out. It pools nowhere.
+       A Card draws its own (`--card-fill`, card/styles.css). */
+    :is(.glass-wash, .glass-quiet, .glass-resting, .glass-floating, .glass-overlay):where(
+            :not(.glass-specular-track, .card)
+        )::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: var(--foreground);
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-standard);
+        --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
+    }
+    :is(.glass-wash, .glass-quiet, .glass-resting, .glass-floating, .glass-overlay):not(
+            .glass-specular-track,
+            .card
+        ):is(
             .is-active,
             .active,
             [data-active],
@@ -353,58 +314,7 @@
             [aria-selected="true"],
             [aria-expanded="true"],
             [aria-current="page"]
-        )::before {
-        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+        ):not(:disabled, [data-disabled], [aria-disabled="true"])::before {
+        opacity: 0.08;
     }
-    /* Hover needs a pointer that hovers: on touch, `:hover` sticks to the last tapped
-       element, so an unfenced arm would hold the seat just tapped dark. The press
-       arm is outside the fence, as the Button's is. */
-    @media (hover: hover) {
-        :is(
-                .glass-wash,
-                .glass-quiet,
-                .glass-resting,
-                .glass-floating,
-                .glass-overlay,
-                .dock-icon-button,
-                .dock-tab-button,
-                .dock-select-trigger,
-                .dock-dropdown-trigger,
-                :where(.button.glass-capsule)
-            ):not(.glass-specular-track):hover::before {
-            --specular-intensity: 0;
-        }
-    }
-    :is(
-            .glass-wash,
-            .glass-quiet,
-            .glass-resting,
-            .glass-floating,
-            .glass-overlay,
-            .dock-icon-button,
-            .dock-tab-button,
-            .dock-select-trigger,
-            .dock-dropdown-trigger,
-            :where(.button.glass-capsule)
-        ):not(.glass-specular-track):active::before {
-        --specular-intensity: 0;
-    }
-    :is(
-            .glass-wash,
-            .glass-quiet,
-            .glass-resting,
-            .glass-floating,
-            .glass-overlay,
-            .dock-icon-button,
-            .dock-tab-button,
-            .dock-select-trigger,
-            .dock-dropdown-trigger,
-            :where(.button.glass-capsule)
-        ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
-        --specular-intensity: 0;
-    }
-
-    /* Under reduced motion the light still fades, centred and still, as it is an opacity:
-       its legs ride the fast and normal clocks, which reduced motion holds to 150 ms
-       (tokens/scheme-motion.css). */
 }

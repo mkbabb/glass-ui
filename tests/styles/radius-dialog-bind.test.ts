@@ -6,10 +6,8 @@ import { describe, expect, it } from "vitest";
 // follow each `var(--x)` chain to its terminal literal. The assertions read the alias
 // GRAPH, not a repainted pixel.
 //
-// SCOPE NOTE. The dialog and sheet plates read `--radius-surface` directly, the role the
-// card reads too (11.4.0), so the dialog's corner and the card's are one value. The
-// `--radius-dialog` alias still binds the card and governs its other readers (the
-// configurator relay, the demo preset knob, the radii story).
+// SCOPE NOTE. The dialog and the sheet read `--radius-dialog`, the room: the surface and the
+// mark, 28, which is their 20 px pad and 8. The card reads the surface, 20.
 
 const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
 
@@ -30,6 +28,8 @@ const resolve = (map: Map<string, string>, token: string): string => {
         seen.add(cur);
         const value = map.get(cur)!;
         const alias = value.match(/^var\(\s*(--[\w-]+)\s*\)$/);
+        const sum = value.match(/^calc\(\s*var\((--[\w-]+)\)\s*\+\s*var\((--[\w-]+)\)\s*\)$/);
+        if (sum) return `${parseFloat(resolve(map, sum[1])) + parseFloat(resolve(map, sum[2]))}rem`;
         if (!alias) return value;
         cur = alias[1];
     }
@@ -57,14 +57,11 @@ const borderRadiusIn = (css: string, re: RegExp): string | undefined => {
     return decl ? decl[1].replace(/\s+/g, " ").trim() : undefined;
 };
 
-describe("dialog-corner harmony — the card bind", () => {
-    it("binds --radius-dialog directly onto --radius-card", () => {
-        expect(radius.get("--radius-dialog")).toBe("var(--radius-card)");
-    });
-
-    it("resolves the dialog corner to the same terminal as the card (default)", () => {
-        expect(resolve(radius, "--radius-dialog")).toBe(resolve(radius, "--radius-card"));
-        expect(resolve(radius, "--radius-dialog")).toBe("0.625rem");
+describe("dialog-corner harmony — the room", () => {
+    it("rounds the room at the surface and the mark", () => {
+        expect(radius.get("--radius-dialog")).toBe("calc(var(--radius-surface) + var(--radius-mark))");
+        expect(resolve(radius, "--radius-card")).toBe("1.25rem");
+        expect(resolve(radius, "--radius-dialog")).toBe("1.75rem");
     });
 
     it("stays value-equal under the demo neutral preset (both --radius-xl)", () => {
@@ -74,7 +71,7 @@ describe("dialog-corner harmony — the card bind", () => {
 
     it("routes the concentric relay through the card corner", () => {
         expect(radius.get("--radius-ctx")).toBe("var(--radius-card)");
-        expect(resolve(radius, "--radius-ctx")).toBe(resolve(radius, "--radius-dialog"));
+        for (const f of ["dialog/DialogContent.vue", "sheet/SheetContent.vue"]) expect(read(`src/components/${f}`)).toContain('"--radius-ctx": "var(--radius-dialog)"');
     });
 });
 
@@ -118,10 +115,9 @@ describe("dialog inner controls — the concentric inversion, cured by subtracti
     });
 
     it("keeps the plate strictly rounder than the control it contains", () => {
-        // The plate takes the surface role (10) and the control its own role (6); the
-        // inversion is impossible by construction once the override is gone.
-        expect(resolve(radius, "--radius-surface")).toBe("0.625rem");
-        expect(resolve(radius, "--radius-card")).toBe("0.625rem");
-        expect(resolve(radius, "--radius-control")).toBe("6px");
+        // The room takes 28 and a field is bounded at the pill, 16.
+        expect(resolve(radius, "--radius-dialog")).toBe("1.75rem");
+        expect(radius.get("--radius-field")).toBe("min(var(--radius-control), var(--radius-pill))");
+        expect(radius.get("--radius-pill")).toBe("1rem");
     });
 });

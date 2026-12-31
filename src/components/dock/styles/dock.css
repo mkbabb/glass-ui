@@ -144,15 +144,18 @@
            invalid at computed-value time, and the edge is the lerp of the two library
            ends. With one set, the edge mixes the host's colour toward the other end's
            library colour by t. */
+        --_dock-edge-floating: rgb(
+            from var(--glass-border-floating) r g b / min(alpha, var(--glass-edge-dock-folded))
+        );
         --_dock-edge-lerp: color-mix(
             in srgb,
             var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
-            var(--glass-border-floating)
+            var(--_dock-edge-floating)
         );
         --_dock-edge-by-expanded: color-mix(
             in srgb,
             var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
-            var(--dock-plate-collapsed-border, var(--glass-border-floating))
+            var(--dock-plate-collapsed-border, var(--_dock-edge-floating))
         );
         --_dock-edge-by-collapsed: color-mix(
             in srgb,

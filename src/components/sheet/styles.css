@@ -550,7 +550,7 @@
     }
 
     :where([data-slot="glass-graded-halo"]) {
-        /* The shade the band grades: the scrim's ink at the overlay plate's weight in
+        /* The shade under the plate: the scrim's ink at the overlay plate's weight in
            light, whose plate is the card and would draw a glow, and that plate in dark. */
         --_halo-ink: color-mix(in oklab, var(--overlay-scrim-ink) 22%, transparent);
         position: fixed;
@@ -562,22 +562,11 @@
         /* one rung under the surface it grades, so the plate is never sampled through it */
         z-index: calc(var(--z-modal) - 1);
         pointer-events: none;
-        background: linear-gradient(
-            var(--sheet-edge-direction),
-            color-mix(in oklab, var(--_halo-ink) 10%, transparent) 0,
-            color-mix(in oklab, var(--_halo-ink) 16%, transparent) 40px,
-            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 120px,
-            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 100%
-        );
+        /* One frost and one shade over the whole plate. It ramped in over 120 px from the
+           sheet's edge, which drew a band of light there. */
+        background: color-mix(in oklab, var(--_halo-ink) 34%, transparent);
         backdrop-filter: blur(calc(34px * var(--glass-level)))
             saturate(var(--glass-saturate));
-        mask-image: linear-gradient(
-            var(--sheet-edge-direction),
-            rgb(0 0 0 / 0.325) 0,
-            rgb(0 0 0 / 0.45) 40px,
-            black 120px,
-            black 100%
-        );
     }
 
     /* The live-behind band, one rung under the surface — which is itself one under the dock. */
@@ -588,28 +577,24 @@
         z-index: calc(var(--z-dock) - 2);
     }
 
-    /* The ramp's axis and the plate's own two inner corners, per edge. The radii are the
+    /* The plate's own two inner corners, per edge. The radii are the
      * SURFACE's — the sampler is its shape, so it takes the same logical longhands rather than
      * a second set that could diverge from it under `direction: rtl`. */
     :where([data-slot="glass-graded-halo"][data-side="top"]) {
-        --sheet-edge-direction: to top;
-        border-end-start-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
-        --sheet-edge-direction: to bottom;
-        border-start-start-radius: var(--radius-surface);
-        border-start-end-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-start-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="left"]) {
-        --sheet-edge-direction: to left;
-        border-start-end-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="right"]) {
-        --sheet-edge-direction: to right;
-        border-start-start-radius: var(--radius-surface);
-        border-end-start-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-end-start-radius: var(--radius-dialog);
     }
 
     /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
@@ -844,20 +829,20 @@
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--radius-surface);
-        border-start-end-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-start-end-radius: var(--radius-dialog);
     }
     :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--radius-surface);
-        border-end-start-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-end-start-radius: var(--radius-dialog);
     }
 
     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens

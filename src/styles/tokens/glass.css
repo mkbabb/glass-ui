@@ -109,21 +109,19 @@
     --glass-blur-overlay:  blur(calc(var(--glass-blur-overlay-radius) * var(--glass-level))) saturate(var(--glass-saturate));
 
     /* The FOCUS-VEIL cohort (glass/focus-veil.css, `.glass-focus-veil`): ONE fixed
-       full-viewport plate, uniform blur under an intersect double-ramp mask centred on
-       the ENGAGED element — frost at the control, monotone falloff, far context
-       untouched.
+       full-viewport plate, one blur and one dim, cut to the plate it stands under.
 
        THE PREFIX IS `--glass-focus-veil-*`, NOT `--glass-veil-*`: that prefix is the
        INK-VEIL PLATE REGISTER above. Two unrelated registers under one prefix is the
        G-ONE-NAME class.
          • `-blur`     the plate radius, BOUND to the ladder's floating rung rather than
                        an off-ladder literal; the token is the authority.
-         • `-core-x/-y` the half-extents out to which the frost holds full, from the
-                       veil centre. JS-written from the engaged control's own
-                       half-extent; the 13rem default is the centred-modal case.
-         • `-bloom`    the transition band beyond the core out to which the frost eases
-                       to the sharp page.
-         • `-dim`      the centre-weighted dim. Light: the scrim's ink at a tenth, never
+         • `-core-x/-y` the half-extents of the box the frost is cut to, from its centre.
+                       JS-written from the plate's own; the 13rem default is a plate
+                       with no box yet.
+         • `-bloom`    the width of the fade round it. There is none now and nothing reads
+                       this; the name stays for a site that masks a veil of its own.
+         • `-dim`      the dim. Light: the scrim's ink at a tenth, never
                        a plate colour, which is the card here and would brighten the page
                        it covers. Dark: the overlay plate's ink at 40%
                        (tokens/dark-arm.css). */
@@ -221,22 +219,26 @@
        full-perimeter warm-ink hairline at 11-22% α over a near-white cream plate reads
        as a black bar — worst on the TOP edge, where the bright catch-light ring sits
        just inside a dark border and the two are at war on the same edge. The silhouette
-       is carved by the directional rim (`--glass-rim-top` catch-light +
-       `--glass-rim-bottom` under-shadow, glass-fx.css). So each rung drops to ≤5% α: the
-       hue stays `--foreground` (warm, not tinted), only the PRESENCE falls below the
-       read-threshold. The +1% on floating/overlay holds a faint tier ordering without
-       crossing it. */
-    --glass-border-wash:     color-mix(in srgb, var(--foreground) 4%, transparent);
-    --glass-border-quiet:    color-mix(in srgb, var(--foreground) 4%, transparent);
-    --glass-border-resting:  color-mix(in srgb, var(--foreground) 4%, transparent);
+       is one even hairline and no rim and no shadow, so the hairline alone tells
+       a plate from its ground: 12% on a plate in the page, a Card among them, and 20% on one
+       that floats (a menu, a popover, a dialog, a sheet), since it opens over a card of its
+       own colour; in dark 14 and 16
+       (tokens/dark-arm.css). */
+    --glass-border-wash: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
+    --glass-border-quiet: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
+    --glass-border-resting: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
     /* The floating and dock hairlines' ink strengths. Both hairlines are relative
        colours of the ink at that strength, not mixes with `transparent`: the dock
        plate's edge mixes one into the other (dock.css), and a `color-mix()` whose two
        arms are both translucent mixes kills the page in Playwright WebKit. */
-    --glass-edge-floating:   5%;
+    --glass-edge-plate:      12%;
+    --glass-edge-floating:   20%;
     --glass-edge-dock:       8%;
+    /* The most a dock's folded or held edge takes of the floating one. A number, since `min()`
+       reads it beside a colour's alpha. */
+    --glass-edge-dock-folded: 0.14;
     --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
-    --glass-border-overlay:  color-mix(in srgb, var(--foreground) 5%, transparent);
+    --glass-border-overlay:  rgb(from var(--foreground) r g b / var(--glass-edge-floating));
     /* The dock is FLOATING chrome over an UNKNOWN backdrop, unlike a content card on
        the page, so it earns a readable warm-INK hairline. 8% warm ink is still a
        whisper (`--foreground` H≈56° → a WARM rim, never a gray line). */

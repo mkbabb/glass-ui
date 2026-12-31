@@ -8,9 +8,15 @@ MIGRATION.md's 11.5.0 section has each token that moved, with the line that keep
 These defaults change how a page looks or answers without you doing anything, and each has its own
 entry below:
 
+- corners are round again: a Button, a Chip, a toggle, a tab and a Badge are capsules on one row, a
+  field is 16px, a card and a menu 20, a Dialog and a Sheet 28. Five lines at your root keep 11.4's
+  (Corners, below), except on a square Avatar of 24 or 32px, a Skeleton in a Card and a `pill` Chip over
+  32px tall. `--radius-bar` no longer reaches a Button, a ToggleGroup item or a SegmentedTabs strip;
 - light glass is the theme's own card, warm paper where it was a grey wash, and a primary Button
   stands further off the page than a secondary one, light and dark;
-- a Select trigger, an Input and a ToggleGroup item share one field fill, and a highlighted menu row
+- a chosen toggle or tab is one flat tint with a heavier word and no outline, and an item that is off
+  has no fill or frame;
+- a Select trigger and an Input share one field fill, and a highlighted menu row
   is a warm amber tint;
 - menus, popovers and hints are denser in dark;
 - titles, headings and group labels are regular weight, a Metric speaks in one voice, and captions
@@ -23,7 +29,10 @@ entry below:
 - a good, waiting or active StatusDot is quiet, a held NumberField grows by 6% on its height, and
   EasingPicker draws one curve;
 - the words of a quiet Button and of a ToggleGroup item that is off are darker in light;
+- a chosen Chip in light is a deeper cream, a Chip answers a pointer and a press, and a Card has a warm
+  colour in dark;
 - in a right-to-left page glass's parts read right to left;
+- no part paints a sheen, a lit edge or a glow, and nothing casts a soft shadow;
 - under forced colours a selected part keeps its size.
 
 ### Glass and colour
@@ -53,9 +62,9 @@ entry below:
   `hsl(30 85% 97%)`.
 - **A Select trigger and an Input are one field.** The trigger's fill goes from
   `var(--glass-plate-quiet)` to `var(--input-on-glass)`, read at the control, so an
-  `--input-on-glass` you set on a panel reaches both. The trigger draws the Input's edge, and a
-  ToggleGroup item stands on the same fill. `--control-surface-bg` still replaces it on the trigger
-  and the item, on any element round them; glass no longer gives it a value at the root, so a rule
+  `--input-on-glass` you set on a panel reaches both. The trigger draws the Input's edge.
+  `--control-surface-bg` still replaces it on the trigger, on any element round it; a ToggleGroup item
+  has no fill while it is off and no longer reads one from around it. Glass no longer gives it a value at the root, so a rule
   of yours that reads it needs a fallback, `var(--control-surface-bg, var(--input-on-glass))`. The
   hover, `--control-surface-bg-hover`, is now the
   page's ink at 8%.
@@ -72,48 +81,91 @@ entry below:
   `--muted-foreground-strong` while the row is highlighted, and to the row's own ink while it is
   pressed that way, so they read 4.5:1 there too. The list a phone raises from the foot of the
   screen goes from `.26` to `.77` in dark.
+- **A Card has a colour in dark.** It paints the theme's `--card` at 97%, 1.4:1 off the page, where it
+  drew the page's own colour inside a line. Menus, popovers and dialogs are as they were. To keep the
+  old one, set `--glass-veil: var(--glass-plate-resting)` on `.dark .card`.
 - **A dark card holds its words over a bright field.** Where a page sets `--glass-backdrop-luma`,
   the dark plate now stays at OKLab lightness 0.40 or under. It used to add 8% of ink and stop.
 - **A primary Button stands off the page at least as far as a secondary one**, in both themes. In
-  light it is a honey plate, further from the page than the secondary's cream. In dark it takes more
-  of the theme's warm, half of the fill where 11.4 gave 16%, and stands further out than the
-  secondary, which it did not on 11.4. A fill of your own in `--glass-capsule-fill`, on the Button or
+  light it is a honey plate, further from the page than the secondary's cream. In dark it is a
+  honey with words in the page's colour, 9.3:1 off the page. A fill of your own in `--glass-capsule-fill`, on the Button or
   on anything round it, still replaces it, and `--glass-capsule-warm` sets the warm it takes. A primary
   destructive Button takes 32% of the red in light and a secondary one 18%, where both took 18%.
-- **Hovers and presses on glass Buttons step 12% and 24% toward the page's ink in light**, as they do
-  by 8% and 16% in dark. `--button-hover-veil` still adds to a light plate's alpha on hover, and its
+- **Hovers on glass Buttons step 17% toward the warm tint in light and 8% in dark**, a dark primary
+  22% toward a lighter honey, and a red one 12% or 8% toward the page's ink; under Reduce Motion a press takes twice that. A Button that is on or open stands
+  one step deeper, and a pointer steps it again from there. `--button-hover-veil` still adds to a light plate's alpha on hover, and its
   default goes from `calc(var(--glass-veil-resting) * 1.1)` to `0`.
-- **A pressed ToggleGroupItem keeps its fill in `background-color`**, 20% of the page's ink over the
-  field fill and 24% hovered, so a `background-color` of yours replaces it as before. Inside a
-  Popover or a dock in dark the fill is 15% and 19%, and its words are a shade lighter.
+- **A pressed ToggleGroupItem keeps its fill in `background-color`**, so one of yours replaces it as
+  before. The fill is 20% of the warm tint over whatever the item stands on, 24% hovered and 28%
+  pressed; in dark 13% and 14%.
 - **The two tier colours can be read as words in light.** `--tier-featured` goes from
   `oklch(0.841 0.173 84.2)` to `oklch(0.500 0.103 84.2)`, and `--tier-saved` from
   `oklch(0.676 0.176 252.3)` to `oklch(0.500 0.150 252.3)`.
+- **The Configurator's corners are round in every browser.** `--corner-shape-panel` goes from
+  `superellipse(2)` to `round`. Safari 27.3 began to draw that shape, and at one radius it is squarer
+  than a round corner. Set the token to have it back.
+- **No part paints light.** Each of these is a flat fill and one even hairline where no border draws the
+  edge. Gone are the white line along the top of a plate and the dark one along
+  its foot; the disc of light on a Button or a dock control that is on or open, which is one step
+  deeper now; the shade along the top of a tab track, `.track-well` and `.glass-well`; the glow beside
+  a focus ring on a Card, a Checkbox, a Radio and a Switch; the glow round a dock; the 120px ramp
+  along a glass Sheet's edge; the fade of the frost round a modal Dialog, which is cut to the plate
+  now; the shade inside a text field, whose edge deepens under a pointer in its place; the
+  halo round a metal ink, and the emboss on `.text-engraved`. `.divider-h` is one
+  even line.
+- **One edge tells a plate from its ground.** A plate in the page, a Card among them, has a line of 12% of
+  the ink in light and 14% in dark, from 4 (a Card 8, or 16 with its shadow); a menu, a Select's list, a
+  popover, a toast, a dialog and a sheet 20% and 16%, from 5 (the list 16), since one opens over a card of its
+  own colour. A folded dock stops at 14% and 16%. `--glass-edge-plate` is new and `--glass-edge-floating` was
+  there: set the two.
+- **Nothing casts a soft shadow.** `--shadow-sm` to `--shadow-2xl`, `--shadow-soft`,
+  `--shadow-elevated`, `--shadow-dock`, `--shadow-dock-collapsed`, `--glass-shadow-capsule` and the
+  `--glass-under-shadow-*` are `0 0 #0000`. Every part still reads them, so one you set still draws.
+  Write a cleared one as `0 0 #0000` and never `none`, which voids a list. `--shadow-modal` keeps its
+  offset stamp and loses its 64px layer. The dock's halo is gone, so a copy of it in your page (a
+  stand-in drawn while pages change, say) goes in the same release.
+- **`--control-tint` is new**: one deep warm tone of `--glass-capsule-warm`, a warm ivory in dark. A secondary
+  Button, a field, a tab's track and the mark of a chosen toggle or tab are shares of it, so one line retints them.
+- **`<Card :shadow="false">` changes nothing now**: no Card has a rim or a shadow, and each keeps its edge.
+- **A Button stands by its fill.** A `secondary` is a warm tint, `--control-tint`, at 14% on a plate
+  of `--card`, so its word reads over a map or a coloured band in light and in dark, inside the plate's
+  one even line, which tells it on a ground of its own lightness; a `primary` in dark is a honey with words in the page's colour; a `destructive` keeps its red fill,
+  loses its frame, and in dark stands on `--card` too, its words nearer the ink. `--glass-capsule-fill` still sets a fill of your own.
+- **`.scroll-chrome` shows a line, not a shadow**, as content scrolls under it. `--chrome-shadow-lift` is
+  that line's strength, 12% in light and 14% in dark, from 18%.
+- **`--glass-hairline` is new**: the edge of a glass plate that has no border. `--glass-rim-top` and
+  `--glass-rim-bottom` are clear and still read, so a rim of your own still draws.
+  `.glass-specular-track` draws nothing until you set `--glass-specular-intensity-hover`.
 - **Other plates that stand on the page are warm paper in light too**: a Table's container, a Metric
   cell, an Avatar with no photo, an empty slot and the search bar. Each keeps its edge.
 - **Fills that borrowed a plate's colour are drawn in ink in light**, at about the weight they had:
-  the SegmentedTabs track (8%), the dock's hover, active and press fills (12%, 16% and 18%), the
+  the dock's hover, active and press fills (12%, 16% and 18%), the
   configurator's chosen preset (12%), a Sheet's seams (8%) and the focus veil's dim (10%). The
   dock's chosen layer, `--dock-layer-switcher-active`, goes from `var(--glass-plate-floating)` to
   the page's ink at 16%. A MusicStaff's folio is its cream paper.
 - **A checked Checkbox, Radio or Switch is one flat colour.** `--control-checked-bg` goes from
   `--primary` at 88% over the floating plate to `--primary` at 90%, in both themes.
+- **A chosen Chip in light is darker than one that is not.** Light added over its fill turned it white.
+  The fill is the Chip's tone at 32% over the card, with nothing over it, and a Chip with no tone takes
+  a warm brown in place of the theme's `--primary`: a deeper cream. Its word is the page's ink for every
+  tone, as it was in dark, where a plain colour's had been worked out in script for the fill at rest. `--accent-ink` still
+  holds that one. A tone near black in
+  light, or near white in dark, is brought in a little so that word reads. In dark the rest is as it was.
 - **Two colours of yours that are each a `color-mix()` can end the page in one test browser.** The
   WebKit that Playwright 1.61.0 and 1.61.1 install (build 2311) stops the page when it draws a mix
-  whose two arms each hold a mix. Glass now makes two such mixes from your colours. A light plate
+  whose two arms each hold a mix. Glass now makes one such mix from your colours. A light plate
   mixes `--glass-veil-ink`, which is your `--card`, with `--card`, so a page whose light `--card` is
-  a `color-mix()` stops there. A pressed ToggleGroupItem mixes your field fill with
-  `--toggle-tint`, or with `--foreground` when no tint is set, so it stops when both are mixes. The
+  a `color-mix()` stops there. The
   later build we read (2370, Playwright 1.64.1) draws them all, as Chromium does. Move Playwright past
   1.61, or write one of the two as a plain colour: in light, a plain `--glass-veil-ink` is enough.
   No CSS of ours avoids it, since a registered colour that holds a mix stops that build too.
 
 New:
 
-- **`--toggle-tint`** on a ToggleGroupItem or its group colours an item while it is on: the fill,
-  the rim and the words. The words keep the colour's hue and read 4.5:1 or more for any colour,
+- **`--toggle-tint`** on a ToggleGroupItem or its group colours an item while it is on: the fill
+  and the words, and the rim under more contrast. The words keep the colour's hue and read 4.5:1 or more for any colour,
   hovered too, on the page and inside a Popover. Unset, a pressed item takes the page's ink, held to the same
-  bounds (OKLCH lightness 0.36 at most in light, 0.90 at least in dark).
+  bounds (OKLCH lightness 0.34 at most in light, 0.90 at least in dark).
 - **`--glass-bound`** (`0.892` in light, `0.77` in dark) is the least alpha at which glass's own
   words on a plate read over any ground. It rises with a base you set above it. Set
   `--glass-veil-tier: var(--glass-bound)` on glass of your own that carries text over a picture or
@@ -124,6 +176,82 @@ New:
   does not reach a shadow root. Set `--glass-level: 0` on the host for solid cards in there. Set on
   the page it stops at the host in WebKit 2370, unless the shadow sheet has
   `@layer properties { :host { --glass-level: inherit } }` after glass's CSS.
+
+### Corners
+
+Three numbers set every corner outside a dock. 11.4 squared them, to 6, 10 and 4 px; that order was
+about large shapes drawn as full ellipses, and it was read too widely.
+
+- **A control is a capsule, a plate's corner is 20px and the corner inside a plate is 8px.**
+  `--radius-control` goes from `var(--radius-md)`, 6px, to `var(--radius-stadium)`; `--radius-surface`
+  from `var(--radius)`, 10px, to `1.25rem`; `--radius-mark` from `var(--radius-sm)`, 4px, to `0.5rem`.
+  `--radius`, `--radius-sm`, `--radius-md` and `--radius-xl` keep 10, 4, 6 and 12px. For 11.4's
+  corners, set `--radius-control: 6px; --radius-surface: 10px; --radius-mark: 4px; --radius-dialog:
+  10px; --radius-badge: 4px` at your root. Three things differ under them: a square Avatar of 24 or
+  32px draws 6 or 8, a Skeleton in a Card 4, and a `pill` Chip over 32px tall half its height. A site
+  that sets the three roles itself keeps its own.
+- **`--radius-button` stops at 22px**, half of a touch row, since a box of your own that reads it can
+  grow. `--radius-control` and `--radius-tab` have no bound: they are for a box of one row.
+- **A NumberField's step buttons are signs in the field**, a plus and a minus in the full ink with no
+  fill at rest. Under a pointer each shows a circle 4px inside the field's line; a filled square lay over
+  each end of the line before. On touch the target is still the field's height.
+- **A control keeps the corner of its one row.** A Button, a ToggleGroup item and a Chip never round
+  past half of one row of their size: 20px on a 40px Button. One row is a capsule, an icon Button a
+  circle, and a label of three lines stands in a rounded rectangle with the same 20px. A Button wider
+  than 20rem on one row is a capsule too. `data-shape="bar"` is still written on a control past its
+  rung and chooses no corner now, and no part of glass reads `--radius-bar`, which keeps its value for
+  your own bars. A Chip with `shape="pill"` is a capsule on a 44px touch target too, where it stopped
+  at 16px.
+- **`--chip-size` is new: one row of a Chip, as `--button-size` is one row of a Button.** Set it and the
+  Chip is that tall and still a capsule. Unset, nothing changes.
+- **A Button or a ToggleGroup item whose words wrap keeps a space above its first line and below its
+  last**, 15% of its size: 6px on a 40px Button, where the first line touched the edge. On one row its height is as it was.
+- **What you type in or open is a rounded rectangle, 16px at every height**: an Input, a Textarea, a
+  Select trigger, an Accordion's and a Collapsible's heading, a ToggleGroup tile, a Chip with
+  `shape="cell"` and `.glass-well`. The vertical SegmentedTabs strip, `--radius-strip`, goes to 16px
+  from a bound of 12. A Badge is a capsule on one line and 16px past it: `--radius-badge` goes from
+  `var(--radius-mark)` to `min(var(--radius-control), var(--radius-pill))`.
+- **A plate's corner is its padding and 8px.** A hint and a small Card, padded by 8, round at 16; a
+  Card, a menu, a Popover and a Toast, by 12, at 20; a Dialog, a Sheet and a room Card, by 20, at 28.
+  So a box against the padding rounds at 8, on the same centre. A Card inside a Card, a menu, a Dialog
+  or a Sheet is 16, wherever it stands; one that lies against the padding on every side takes the strict
+  corner with `--radius-ctx: var(--radius-floor)`. `--radius-dialog` goes from
+  `var(--radius-card)` to `calc(var(--radius-surface) + var(--radius-mark))`, and the Dialog and the
+  Sheet read it: a `--radius-dialog` you set reached neither before. `--pad-plate` and `--pad-room` are
+  the corner less the mark, where they were the corner less 4px: 12 and 20px, as they were.
+- **A row is 8px in every floating list.** A Select's list pads its options by 12px, as a menu and a
+  Command do, where it padded them by 4: the list is 16px taller, and its options round at 8. For the
+  old inset, set `--overlay-viewport-inset: 4px` on the list.
+- **A square Avatar rounds by a quarter of its side**, between 8 and 20px, so it is never a circle. A
+  Skeleton takes 8px inside a Card and 20 alone. A Checkbox's box and a keycap keep 4px.
+- **A Configurator's sections run flush in its frame**, with one line between two of them and no edge
+  or corner of their own. A section's square card stood inside the round frame. A section
+  heading's focus ring stands inside the heading. A preset's focus ring and its offset stamp are whole: the row that
+  scrolls them cut both.
+- **A chosen ToggleGroup item is one flat mark.** A warm tint, 20% in light and 13% in dark, and its
+  word in the full ink, a stroke heavier in the same width. An icon's line goes to `--glyph-stroke-on`, 2.75
+  from 2. Its 55% rim is drawn under
+  `prefers-contrast: more` alone. An item or a tile that is off has no fill, no frame and no blur, and answers a
+  pointer; over a picture or a coloured band give the group a plate, since its words stand on the ground itself. `--toggle-tint` and `--selection-tone` still colour the mark.
+- **A SegmentedTabs' chosen tab is one flat mark**, as a ToggleGroup item's is, with its word a stroke
+  heavier and an icon's line at `--glyph-stroke-on`. The track under it is the warm tint at 9%, where it was the ink at 8. Its 1px edge is drawn under `prefers-contrast: more` alone.
+- **A Slider's knob is a warm white in both themes.** It was the page's colour, a black disc in dark.
+  `--slider-thumb-bg` still sets it.
+- **Two icons carry their place.** An Alert's sign is 24px, from 16, in a column to match; a dock's icon
+  is 20px at least, from 16.
+- **A field's fill follows your card**: `--input-on-glass` is 8% of `--control-tint` on `--card` in light and 7% in
+  dark, where it was a colour of its own. A Select's trigger and the Command's field take it too.
+- **Glass has no grain by default.** `--glass-grain-opacity` goes from 0.025 to 0; paper keeps its own.
+- **A Command with no plate of its own no longer clips**, so its field's line and focus ring are whole.
+  One that wears `glass-floating` or `glass-overlay`, and the one in a CommandDialog, clip as before.
+- **Two more focus rings are whole**: a selectable table's row, whose ring the scrolling box cut at both sides, and the
+  Configurator's controls, whose ring the panel cut at its lower corners.
+- **A focused field shows one line, not two.** An Input, a Textarea, a NumberField, a Select's trigger, a
+  Command's field and `.input-bar` draw the 2px focus ring in place of their edge, where it stood 2px outside it.
+  No size changes, and Buttons and other controls keep their ring. For the ring outside, set
+  `--field-ring-offset: 2px`, at your root or on one field; an `outline-offset` of your own on a field still wins. A
+  Select's trigger reads this name in place of a root `--focus-ring-offset`. Under forced colours the system's outline
+  stays outside.
 
 ### A Button's words
 
@@ -268,6 +396,11 @@ Changed:
   used to go 20 % past. One let go on its rest, or past it and still going, moves no further
   out: a Sheet at its top stop stays there, and a tabs plate turns back from the hand.
 
+- **A ScrollProgressRim draws your scroll in its frame however long the page's frames are.** It told a
+  scroll from a jump by a wheel or touch in the last 100ms, so on a page with a 100ms frame it glided
+  some steps of one scroll. It counts two frames instead. Each step is still drawn in one frame, so on
+  such a page the ring moves in jumps of one size.
+
 ### Engagement
 
 - **New: `data-engagement`.** A control says what it is to a hand: `pressed`, `chosen`,
@@ -304,6 +437,10 @@ Changed:
   yourself, from `focusin` say, you can drop that.
 - In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
   could stand a pixel or two off.
+
+- **A Chip answers the hand.** An interactive Chip deepens under a pointer and deepens again under a
+  press, chosen or not, each eased in and out; it showed nothing. A ToggleGroup item takes a second
+  step under a press.
 
 ### ToggleGroup
 

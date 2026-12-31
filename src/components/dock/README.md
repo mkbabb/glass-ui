@@ -133,9 +133,10 @@ sampling or filtering (a `"live"` dock samples the painted backdrop by default).
 
 The plate's edge mixes two colours by how far the dock is open. The open colour is
 `--dock-plate-expanded-border`, or with it unset `--glass-border-dock`; the folded colour
-is `--dock-plate-collapsed-border`, or with it unset `--glass-border-floating`. Set them
+is `--dock-plate-collapsed-border`, or with it unset `--glass-border-floating`, at 14% at most
+in light and 16% in dark (`--glass-edge-dock-folded`). Set them
 on `.glass-dock` or an ancestor. A live dock that is held, with no open colour set, takes
-`--glass-border-floating` as its open colour, and a static dock with neither set draws
+that folded colour as its open one, and a static dock with neither set draws
 `--glass-border-dock` alone. Glass writes both rings as relative colours of the root's
 `--foreground`, so a root `--foreground` that holds a `color-mix()`, as a mix or a
 `light-dark()` of mixes does, makes both of them hold one. The WebKit build that

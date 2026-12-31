@@ -22,15 +22,10 @@ import type { OriginBox } from "../_shared/overlay/origin";
  * this seat supplies measurement only.
  *
  * THE FOCUS VEIL IS GEOMETRY, so it is a decision the CALLER makes, not a constant.
- * `.glass-focus-veil` (styles/glass/focus-veil.css, MOTION-CANON §5) is a centre-weighted
- * frost mask: a `--glass-focus-veil-core-x/-y` core plus a 7rem bloom, centred at
- * `--veil-x`/`--veil-y`. The Dialog hands it the plate's resting box, and the core is
- * that box, so the frost holds full under the whole plate wherever it is seated and eases
- * off around it; with no box yet it keeps the 13rem core at the viewport's centre. A
- * SIDE SHEET is not a centred plate: the engaged surface is anchored at an edge, so an
- * unconditional veil paints a ~640×640 frost pool in the middle of the viewport with
- * nothing engaged inside it — the pool measured against a 384-wide sheet at the far right
- * of a 1440 viewport. Slide-gating cannot save it either, because the sheet drives
+ * `.glass-focus-veil` (styles/glass/focus-veil.css) is the glass under the plate: one frost
+ * cut to the plate's resting box, which the Dialog hands it (`--veil-x/-y`,
+ * `--glass-focus-veil-core-x/-y`). A SIDE SHEET is not a centred plate: the engaged surface is anchored at an edge, so an
+ * unconditional veil would frost a box in the middle of the page with nothing over it. Slide-gating cannot save it either, because the sheet drives
  * `slideT` and the centre-path plate leaves it null.
  *
  * So the veil takes an explicit boolean and `DialogContent` is its ONE passer. This is not
@@ -54,7 +49,7 @@ interface ModalOverlayProps {
     /** Hold the scrim mounted through the spring exit (mirrors the content forceMount). */
     forceMount?: boolean;
     /**
-     * Paint the centre-weighted focus veil. TRUE only for the centred modal's plate. An
+     * Paint the focus veil. TRUE only for the centred modal's plate. An
      * edge-anchored surface passes nothing and gets the dim alone.
      */
     veil?: boolean;

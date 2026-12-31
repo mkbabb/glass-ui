@@ -397,16 +397,16 @@
 
 /* THE KNOB. A range draws one at each end, and a single value draws one when its site
    sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
-   on it is the thumb's and reka's grab box never changes. It paints the page's colour,
-   `--background`, over `--shadow-sm`: the fill is the accent, so the page's colour reads
-   on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
+   on it is the thumb's and reka's grab box never changes. It is a warm
+   white in both themes, with one even edge in a dark ink: the page's colour made it a black
+   disc at night. A site recolours it with `--slider-thumb-bg`, as it recolours
    the fill with `--slider-range-bg`. */
 .slider-knob {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--slider-thumb-bg, var(--background));
-    box-shadow: var(--shadow-sm);
+    background: var(--slider-thumb-bg, #fffbf6);
+    box-shadow: inset 0 0 0 1px rgb(45 31 22 / 0.14);
     pointer-events: none;
 }
 

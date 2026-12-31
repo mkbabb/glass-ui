@@ -43,10 +43,13 @@
     --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset));
     /* Reads the house `--focus-ring-color` (off the shadcn
        `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
-    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
-        0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent);
     /* The clear gap between a control's edge and its ring, read by `.focus-ring`. */
     --focus-ring-offset: 2px;
+    /* A field has a line already, so its ring is drawn on that line and not round it: one
+       outline and not two, and nothing round the field can cut it. For the ring outside,
+       `--field-ring-offset: 2px`. */
+    --field-ring-offset: calc(-1 * var(--focus-ring-width));
 
     /* The destructive twin of --focus-ring-shadow. The
        aria-invalid ring is ONE register: every form control (Input/Textarea/

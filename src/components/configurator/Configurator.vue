@@ -321,10 +321,9 @@ const resolvedGalleryPlacement = computed<ConfiguratorGalleryPlacement>(() =>
 // The Configurator shell publishes its resolved panel corner
 // (`--radius-panel`, painted by `rounded-panel`)
 // the containerClass paints) as --radius-ctx + its section inset (--configurator-pad-inline)
-// as --radius-inset, so a nested `.configurator-layer` section DERIVES its own corner
-// concentric with the outer:
-//   border-radius: max(var(--radius-floor), calc(var(--radius-ctx) − var(--radius-inset)))
-// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-dialog/-inset).
+// as --radius-inset. The inset is the row pad, which is where a section's CONTENT stands;
+// a `.configurator-layer` section itself stands at 0 and draws no corner (styles.css).
+// The gear Sheet is the sibling: SheetContent publishes --radius-dialog and its own inset.
 //
 // The `asideWidth` prop (when set) projects the aside band pair onto the SAME root; a single
 // length pins the band (min === max), a [min, max] pair sets each rail. When absent the band

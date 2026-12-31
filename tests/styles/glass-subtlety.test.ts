@@ -359,26 +359,23 @@ describe("glass material — the structural invariants", () => {
         expect(declarations[0]).toContain("rim.css");
     });
 
-    it("carries ONE static white leg per plate, and dark sits at or below light", () => {
-        // Five sources of white on one surface is not a catch-light, it is a wash. The
-        // dark arm inverts the shipped doctrine deliberately: a 0.40 white ring over a
-        // near-black page is the brightest thing on the screen, not a silhouette.
-        // The alpha is `calc(<literal> * var(--glass-level))`: the level term is what
-        // makes the a11y brackets reach the rim through the ONE clarity knob, so the
-        // literal is read out of the calc rather than off a bare number.
-        const alphaOf = (css: string): number[] =>
-            Array.from(
-                stripComments(css).matchAll(
-                    /--glass-rim-top:[^;]*hsl\(0 0% 100% \/ calc\(([\d.]+) \* var\(--glass-level\)\)\)/g,
-                ),
-                (m) => Number.parseFloat(m[1]),
-            );
-        const lightLegs = alphaOf(read("src/styles/tokens/glass-fx.css"));
-        const darkLegs = alphaOf(read("src/styles/tokens/dark-arm.css"));
-        expect(lightLegs, "light rim declares exactly one level-scaled lit leg").toHaveLength(1);
-        expect(darkLegs, "dark rim declares exactly one level-scaled lit leg").toHaveLength(1);
-        expect(lightLegs[0]).toBeLessThanOrEqual(0.12);
-        expect(darkLegs[0]).toBeLessThanOrEqual(lightLegs[0]);
+    it("paints no light on a plate: the rim is clear, the edge one even hairline, and no shadow", () => {
+        // The owner, 30 December 2026: a lit edge, a sheen, a glow and light pooled in a
+        // plate are struck. The names stay, so a site can set its own.
+        const fx = stripComments(read("src/styles/tokens/glass-fx.css"));
+        const dark = stripComments(read("src/styles/tokens/dark-arm.css"));
+        for (const leg of ["--glass-rim-top", "--glass-rim-bottom"]) {
+            expect(fx).toContain(`${leg}: inset 0 0 #0000;`);
+            expect(dark).not.toContain(`${leg}:`);
+        }
+        // One line, the same on every side, per theme.
+        for (const css of [fx, dark]) expect(css).toMatch(/--glass-hairline: inset 0 0 0 1px color-mix\(in srgb, var\(--foreground\) 1\d%, transparent\);/);
+        // Nothing casts a soft shadow: every name of the scale, the dock and the fills is clear.
+        const shadow = stripComments(read("src/styles/tokens/shadow.css"));
+        const cast = [...`${shadow}${fx}${dark}`.matchAll(/--(?:shadow-(?:sm|md|lg|xl|2xl|soft|elevated|dock|dock-collapsed)|glass-under-shadow-\w+|glass-shadow-capsule):\s*([^;]+);/g)];
+        expect(cast.length).toBeGreaterThanOrEqual(13);
+        for (const [, value] of cast) expect(value).toBe("0 0 #0000");
+        expect(stripComments(read("src/styles/tokens/property-regs-specular.css"))).not.toMatch(/--glass-specular-intensity-(?:hover|active): 0\./);
 
         // The struck legs stay struck. Each was a separate white source on the same box.
         for (const dead of [
@@ -1035,3 +1032,37 @@ describe("grasp register — the material answers the hand", () => {
     });
 });
 
+// NO SOFT SHADOW, over the library: no `box-shadow`, `text-shadow` or `drop-shadow()`, and no
+// name that holds one, blurs. A hard offset in the cartoon's ink has no blur and passes.
+describe("glass casts no soft shadow", () => {
+    const DRAWN: Record<string, string> = {
+        "tokens/shadow.css": "the Blob's two drop shadows, which are its drawing",
+        "theme/literals.css": "--text-shadow-xs to -lg, public names no part reads",
+        "glass/glass-capsule.css": "the tab track's inner shade, clear until a site sets --tab-track-recess-ink",
+        "utilities/metal.css": "a metal word's halo, at no strength until a site sets one",
+    };
+    /** The blur of each layer in a value: the third length of `x y blur`. */
+    const blurs = (value: string): number[] =>
+        [...value.trim().matchAll(/(?:^|,|drop-shadow\()\s*(?:inset\s+)?-?[\d.]+(?:px|rem|em)?\s+-?[\d.]+(?:px|rem|em)?\s+([\d.]+)(?:px|rem|em)?(?![\w.%])/g)].map((m) => Number(m[1]));
+
+    it("in no sheet and no part, outside the listed", () => {
+        const found: string[] = [];
+        for (const path of styleFiles()) {
+            const css = stripComments(readFileSync(path, "utf8"));
+            for (const [, name, value] of css.matchAll(/(?:^|[;{\s])((?:box|text)-shadow|--[\w-]*shadow[\w-]*|--control-edge-ring|filter)\s*:\s*([^;{}]+)/g)) {
+                if (name === "filter" && !value!.includes("drop-shadow")) continue;
+                if (!blurs(value!).some((b) => b > 0)) continue;
+                if (Object.keys(DRAWN).some((file) => path.endsWith(file))) continue;
+                found.push(`${path.split("/src/")[1]}: ${name}: ${value!.replace(/\s+/g, " ").trim()}`);
+            }
+        }
+        expect(found).toEqual([]);
+    });
+
+    it("and sees a planted one", () => {
+        expect(blurs("0 4px 20px rgb(0 0 0 / 0.1)")).toEqual([20]);
+        expect(blurs("-4px 4px 0px 0px var(--cartoon-ink-lead)")).toEqual([0]);
+        expect(blurs("0 0 0 1px red, 0 0 8px red")).toEqual([0, 8]);
+        expect(blurs("0 0 #0000")).toEqual([]);
+    });
+});

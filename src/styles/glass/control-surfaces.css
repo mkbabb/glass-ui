@@ -118,6 +118,7 @@
             --control-surface-rim var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
+            -webkit-text-stroke-color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
             box-shadow var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
@@ -127,11 +128,11 @@
             --control-surface-rim var(--engage-control-engage-release) var(--ease-standard),
             background-color var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
+            -webkit-text-stroke-color var(--engage-control-engage-release) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
     }
-    /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
-       so the selection reads in dark as well as light. The ink is the item's own
-       (`--_on-rim`, toggle-group/styles.css), which a site may tint. */
+    /* Under more contrast a control surface that is on (a selected toggle item) draws its rim
+       at 55% ink, 3:1. The ink is the item's own (`--_on-rim`, toggle-group/styles.css). */
     .control-surface[data-state="on"] {
         --control-surface-rim: color-mix(
             in oklab,
@@ -151,6 +152,31 @@
     }
     .control-surface:hover:not(:disabled, [data-disabled]) {
         --control-surface-fill: var(--control-surface-bg-hover);
+    }
+    /* A ToggleGroup item steps again under a press, and its word takes the full ink, which
+       the deeper fill needs in dark. The other parts that wear this surface open something,
+       and answer a press by opening. */
+    .toggle-group__item.control-surface:active:not(:disabled, [data-disabled], [data-state="on"]) {
+        --control-surface-fill: color-mix(in oklab, var(--control-tint) 12%, transparent);
+        color: var(--foreground);
+    }
+    /* ONE MARK: an item draws no frame, on or off, and no blur of its own, which would draw a
+       capsule of the ground's colours over a picture. The rim is back under more contrast, and
+       under forced colours the item draws the system's. */
+    .toggle-group__item.control-surface:where([data-state]) {
+        --control-surface-bg: transparent;
+        --control-surface-bg-hover: color-mix(in oklab, var(--control-tint) 7%, transparent);
+        backdrop-filter: none;
+    }
+    @media not (prefers-contrast: more) {
+        .toggle-group__item.control-surface[data-state] {
+            --control-surface-rim: transparent;
+        }
+    }
+    @media (hover: hover) {
+        .toggle-group__item.control-surface[data-state="off"]:hover:not(:disabled) {
+            color: var(--foreground);
+        }
     }
 
     /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
@@ -174,21 +200,16 @@
         --control-surface-rim: transparent;
     }
 
-    /* A TILE (`<ToggleGroup shape="cell">`) is an option on its host's plate. At rest it
-       draws one edge, the perimeter ink at the rung a seat carries, and no fill, floor,
-       rim light or backdrop; its hover steps the fill as every control's does. Selected,
-       it draws a 2px perimeter in the selection ink: its 1px edge takes the ink and a
-       layer inside it adds the other pixel, so nothing in the tile moves and a paint
-       containment around it cuts none of it. The ink is the tile's tone (`--selection-tone`,
-       else the `--toggle-tint` a toggle takes, else the foreground) made solid, its
-       lightness held away from the plate, so any hue keeps 3:1. The selected fill is 8% of
-       the tone, 11% under the pointer, light because a tile's content brings its own inks;
-       it is the register's one fill, so the hover's wash never lies under it. Selection is
-       read from the ARIA the group writes, since a Tooltip or Popover trigger around a tile
-       writes its own `data-state` over the item's. An invalid group colours the edge, and
-       the layer then draws the second pixel of ink as an inset shadow, a colour that fades
-       in where a wider border would jump. Disabled, the edge is dashed: the solid one fades
-       out as the dashes fade in. */
+    /* A TILE (`<ToggleGroup shape="cell">`) is an option on its host's plate. Off, it draws no
+       frame and no fill, and a pointer steps the fill as on every control. On, it is one flat
+       tint of its tone, 20 % in light and 13 in dark, and its words go to the full ink, a stroke
+       heavier. The tone is `--selection-tone`, else the `--toggle-tint` a toggle takes, else the
+       warm tint. Selection is read from the ARIA the group writes, since a Tooltip or Popover
+       trigger around a tile writes its own `data-state` over the item's. Under more contrast,
+       and under forced colours, a tile has its frame back: one edge in the perimeter ink off,
+       and on a 2px perimeter in the tone made solid, its 1px edge and a layer inside it, so
+       nothing moves and a paint containment around it cuts none of it. An invalid group
+       colours the edge. Disabled, the edge is dashed. */
     .toggle-group__item.control-surface[data-shape="cell"] {
         --ink-perimeter: 0.55;
         --_tile-edge: color-mix(
@@ -196,7 +217,10 @@
             var(--foreground) calc(var(--ink-perimeter) * 100%),
             transparent
         );
-        --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
+        --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--control-tint)));
+        --_tile-mark: 20%;
+        --_tile-mark-hover: 24%;
+        --_tile-mark-press: 28%;
         --_tile-ink: oklch(from var(--_tile-tone) min(l, 0.42) c h / 1);
         /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
         --muted-foreground: var(--on-glass-muted-strong);
@@ -207,13 +231,15 @@
             transparent
         );
         --glass-floor-fill: transparent;
-        --control-surface-rim: var(--_tile-edge);
         --glass-rim-top: 0 0 #0000;
         --glass-rim-bottom: 0 0 #0000;
         backdrop-filter: none;
     }
     .dark .toggle-group__item.control-surface[data-shape="cell"] {
         --_tile-ink: oklch(from var(--_tile-tone) max(l, 0.8) c h / 1);
+        --_tile-mark: 13%;
+        --_tile-mark-hover: 14%;
+        --_tile-mark-press: 14%;
     }
     .toggle-group__item[data-shape="cell"]::before,
     .toggle-group__item[data-shape="cell"]::after {
@@ -238,17 +264,29 @@
         border: 1px dashed var(--_tile-edge);
     }
     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
-        --control-surface-rim: var(--_tile-ink);
-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 8%, transparent);
+        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark), transparent);
         background-color: transparent;
         color: var(--foreground);
     }
     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 11%, transparent);
+        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-hover), transparent);
         background-color: transparent;
     }
-    .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
-        opacity: 1;
+    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):active:not(:disabled) {
+        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-press), transparent);
+    }
+    @media (prefers-contrast: more) {
+        .toggle-group__item.control-surface[data-shape="cell"] {
+            --control-surface-rim: var(--_tile-edge);
+        }
+        .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
+            --control-surface-rim: var(--_tile-ink);
+        }
+    }
+    @media (prefers-contrast: more), (forced-colors: active) {
+        .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
+            opacity: 1;
+        }
     }
     .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"]) {
         --control-surface-rim: transparent;
@@ -353,6 +391,8 @@
        (_shared/field/control.css). A class the site passes still wins. */
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
+        /* Its ring is a field's, on its own line (tokens/scale-paper.css). */
+        --focus-ring-offset: var(--field-ring-offset);
 
         /* Its rung, and the block padding a trigger keeps that isn't marked `data-grows`. */
         block-size: var(--control-h-md);
@@ -376,6 +416,12 @@
        which paints nothing round a centred line in a set height, so there it is nought and opens
        past `--_select-line` alone. A padding class of the site's doesn't change that, nor under a
        mouse does its CSS. */
+    /* Invalid and focused, its one mark is the ring, in red. */
+    [data-slot="select-trigger"]:is([aria-invalid="true"], :user-invalid):focus-visible {
+        --focus-ring-color: var(--destructive);
+        --invalid-ring: 0 0 #0000;
+    }
+
     [data-slot="select-trigger"][data-grows] {
         min-block-size: fit-content;
         padding-block: var(--_select-pad);

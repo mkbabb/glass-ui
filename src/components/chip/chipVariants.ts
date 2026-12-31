@@ -4,11 +4,12 @@ const BASE =
     "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans";
 const INTERACTIVE =
     "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer select-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
+/* `--_chip-pad` is the block pad, for the corner of one row (glass/glass-chip.css). */
 const SIZE = {
-    xs: "gap-0.5 px-1 py-0.5 text-micro",
-    sm: "gap-1 px-2.5 py-1 text-caption",
-    md: "gap-1.5 px-3.5 py-1.5 text-small",
-    lg: "gap-2 px-5 py-2 text-body",
+    xs: "gap-0.5 px-1 py-0.5 text-micro [--_chip-pad:0.125rem]",
+    sm: "gap-1 px-2.5 py-1 text-caption [--_chip-pad:0.25rem]",
+    md: "gap-1.5 px-3.5 py-1.5 text-small [--_chip-pad:0.375rem]",
+    lg: "gap-2 px-5 py-2 text-body [--_chip-pad:0.5rem]",
 } as const;
 const SHAPE = {
     rounded: "",

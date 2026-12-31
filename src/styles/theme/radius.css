@@ -4,7 +4,7 @@
    Plain (not inline) on purpose — the radius scale has no tokens.css twin, so
    each `--radius-*` is the lone declaration + single override point. Inline is
    WRONG here: it substitutes the VALUE, so two aliases resolving to one
-   primitive (`--radius-card` → `--radius-2xl`, `--radius-dialog` → `--radius-card`) collapse
+   primitive (`--radius-card` and `--radius-panel` → `--radius-surface`) collapse
    to an identical value and v4 drops one `rounded-*` utility when both are
    scanned. Plain mints each alias's own var, so value-identical siblings never
    collide. This partial MUST @import BEFORE theme/bridges.css (the inline
@@ -15,40 +15,36 @@
    concentrically-nested ROLE grammar). Three roles, each one token a theme sets;
    every alias below reads one of them.
 
-   Role       Token              Value   Reads            On
-   ─ mark     --radius-mark      4px     --radius-sm      a badge (a count or a tag), the
-                                                          keycap, the checkbox's box, the
-                                                          Metric's loading bar, the
-                                                          Slider's readout, the relay's
-                                                          floor
-   ─ control  --radius-control   6px     --radius-md      Button (its icon arm too),
-                                                          ToggleGroup item, a SegmentedTabs
-                                                          tab and indicator, Input,
-                                                          Textarea, SelectTrigger, the
-                                                          Command field, the Chip's
-                                                          `rounded` and `icon` shapes,
-                                                          `.glass-capsule`, `.input-pill`
-   ─ surface  --radius-surface   10px    --radius         card, the room card, dialog,
-                                                          sheet, popover, menu, select,
-                                                          hint, toast, a table's card,
-                                                          panel, a media tile, the Chip's
-                                                          `cell` shape
+   Role       Token              Value   On
+   ─ mark     --radius-mark      8px     the small corner inside a plate: the relay's
+                                         floor, the Metric's loading bar, the Slider's
+                                         readout; the Checkbox's box and the keycap
+                                         bound it at 4
+   ─ control  --radius-control   round   what you press: Button, ToggleGroup item, a
+                                         SegmentedTabs tab and indicator, the Chip, the
+                                         Badge, the Dialog's close
+   ─ surface  --radius-surface   20px    what holds: card, popover, menu, Select's list,
+                                         toast, a table's card, a media tile
 
-   The aliases read their role: `--radius-tab`, `--radius-button`, `--radius-field`,
-   `--radius-bar` and `--radius-strip` read `--radius-control` (the last three
-   bounded); `--radius-badge` and
-   `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
-   `--radius-media` read `--radius-surface`, and `--radius-dialog` follows
-   `--radius-card`. A theme sets the three role tokens and reaches every corner
-   except a value named for the round shape. `--radius-control: var(--radius-stadium)`
-   at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
-   the Dialog's close button draws half its own height, and a field (Input, Textarea,
-   the Select trigger, the Command field, `--radius-field`) is bounded at the pill, so
-   it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
-   (`--radius-strip`) are bounded at `--radius-xl`, so they keep 11.3's 12 px rather
-   than round ends. A menu row and a Select option stay within their plate
-   (utilities/base.css). `--radius-control: var(--radius-pill)` instead gives 16 px
-   corners: a full pill only on a control 32 px tall or less.
+   THE LAW OF ONE ROW. A control never rounds past half of one row of its size
+   (`--_row-end`, set beside its height): one row is a capsule, and a label of three lines
+   stands in a rounded rectangle with the same number. No script measures it, and a box
+   that changes height does not change its corner.
+
+   WHAT YOU TYPE IN OR OPEN is a rounded rectangle at every height: the control corner
+   bounded at `--radius-pill`, 16px (a field, a Select's trigger, a disclosure's heading, a
+   tile, the vertical strip). Round ends mean press.
+
+   A PLATE'S CORNER IS ITS PAD AND THE MARK (tokens/sizing.css, THE PLATE PADS): 8 and 8 is
+   16 for a hint and a small card, 12 and 8 is 20 for a card, a menu and a popover, 20 and 8
+   is 28 for a dialog, a sheet and a room card (`--radius-dialog`). So what sits against the
+   pad rounds at the mark, by the relay's subtraction. No corner that is not half a row
+   passes 28.
+
+   A theme sets the three role tokens and reaches every corner except a value named for the
+   round shape. 11.4's corners are `--radius-control: 6px; --radius-surface: 10px;
+   --radius-mark: 4px; --radius-dialog: 10px; --radius-badge: 4px`. A menu row and a Select
+   option stay within their plate (utilities/base.css).
 
    ROUND STAYS ROUND where the shape is the meaning: `--radius-pill`,
    `--radius-circle` and `--radius-stadium` keep their values for true capsules (the
@@ -132,37 +128,38 @@
     --radius-stadium: calc(infinity * 1px);
 
     /* The three roles (the canon above). A theme sets these three. */
-    --radius-mark:    var(--radius-sm);
-    --radius-surface: var(--radius);
+    --radius-mark:    0.5rem;   /*  8 */
+    --radius-surface: 1.25rem;  /* 20 */
 
     /* Semantic radius aliases — plain @theme (not inline; see header note).
-       Value-identical siblings (e.g. --radius-card + --radius-dialog) would
+       Value-identical siblings (e.g. --radius-card + --radius-panel) would
        collapse + drop a rounded-* utility under inline; plain mints each
        alias's own var. */
     --radius-lg:      var(--radius);
     --radius-card:    var(--radius-surface);
     --radius-panel:   var(--radius-surface);
-    /* The bar: a Button, ToggleGroupItem or SegmentedTabs past its rung (a wrapped
-       label, a box taller than its rung, or wider than 20rem) carries
-       `data-shape="bar"` and takes this corner: the control corner, bounded at 12 px,
-       so a control that rounds its ends does not round a bar into a capsule. */
+    /* A bar of a site's own: the control corner, bounded at 12 px. No part of glass
+       reads it: a control that grows keeps the corner of its one row (the canon above). */
     --radius-bar:     min(var(--radius-control), var(--radius-xl));
-    /* The dialog's corner follows the card's. */
-    --radius-dialog:  var(--radius-card);
+    /* The room (Dialog, Sheet, a room card): its 20 px pad plus the mark, 28. */
+    --radius-dialog:  calc(var(--radius-surface) + var(--radius-mark));
     /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
     --radius-media:   var(--radius-surface);
-    --radius-button:  var(--radius-control);
+    /* A box of a site's own that reads this can grow, and nothing bounds it there as a
+       Button bounds itself, so the value is bounded here: half of a touch row, 22 px. */
+    --radius-button:  min(var(--radius-control), calc(var(--touch-target) / 2));
     /* The field corner: the control corner, bounded at the pill, as glass's own fields
        draw it at their element (_shared/field/control.css). */
     --radius-field:   min(var(--radius-control), var(--radius-pill));
-    /* The vertical SegmentedTabs strip's corner: the control corner, bounded at
-       12 px as the bar is; the concentric track calc re-resolves the track's corner
+    /* The vertical SegmentedTabs strip's corner: the control corner, bounded at the
+       pill as a field is; the concentric track calc re-resolves the track's corner
        off it. */
-    --radius-strip:   min(var(--radius-control), var(--radius-xl));
-    /* The control role: a finite corner on every control at every height, the
-       touch floor included. A badge is a count or a tag, so it reads the mark role. */
-    --radius-control: var(--radius-md);
-    --radius-badge:   var(--radius-mark);
+    --radius-strip:   min(var(--radius-control), var(--radius-pill));
+    /* The control role: round ends. A control bounds it at half of its own one-row
+       height (`--_row-end`), so it is a capsule at one row and a rounded rectangle at
+       three. A badge is one row, so it takes the capsule too, bounded at the pill. */
+    --radius-control: var(--radius-stadium);
+    --radius-badge:   min(var(--radius-control), var(--radius-pill));
     /* The dock rests as a capsule: its corner is half its cross extent in every
        posture (a stadium open, a circle collapsed square, a capsule collapsed wide), so
        the morph between postures changes no silhouette. A host that wants the bar
@@ -195,7 +192,7 @@
        the DEFAULT (root) channel values a container overrides per-scope: the
        identity default `--radius-inset: 0px` makes an un-nested card read
        `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (the mark
-       role, 4px) is the minimum a nested corner never rounds below. */
+       role, 8px) is the minimum a nested corner never rounds below. */
     --radius-floor:   var(--radius-mark);
     --radius-ctx:     var(--radius-card);
     --radius-inset:   0px;
@@ -205,10 +202,12 @@
        region is still the `--radius-*` token. These are plain @theme (the radius
        siblings' rationale applies — each alias is its own override point, and the
        semantic shapes are value-identical keywords that must not collapse under
-       inline). Chrome 139+ only (~65% global May 2026); the un-gated `border-radius`
-       round stays the cross-engine CONTRACT and the `@supports (corner-shape:
-       superellipse(2))` gate (glass.css/dock.css) is the PE tier. NEVER make
-       corner-shape the contract — Safari/Firefox have no positive signal through 2026.
+       inline). Chrome 139 and Safari 27.3 (iOS 27.3, 14 December 2026) draw it; the
+       un-gated `border-radius` round stays the cross-engine CONTRACT and the `@supports
+       (corner-shape: superellipse(2))` gate (glass.css/dock.css) is the PE tier. NEVER
+       make corner-shape the contract: Firefox and every older Safari draw it round, and
+       at one radius a superellipse is SQUARER than a round corner, so a surface that
+       takes it needs a larger radius inside the same gate.
 
        Superellipse exponent (MDN authoritative): `superellipse(K)` paints
        |x|^(2K) + |y|^(2K) = 1, so the curve exponent n = 2K. The CSS `squircle`
@@ -248,7 +247,9 @@
        A consumer wanting the Chrome dialog squircle re-adds `--corner-shape-dialog`
        in its own preset and the surface to squircle.css's @supports block. */
     --corner-shape-sheet:   superellipse(var(--corner-k-squircle));
-    --corner-shape-panel:   superellipse(var(--corner-k-squircle));
+    /* The Configurator stays round: its radius is a round corner's, and a superellipse
+       at the same radius squares it. */
+    --corner-shape-panel:   round;
     /* `--corner-shape-hero` RETIRED with the `.glass-hero`
        overlay utility (0-consumer clean break). */
     /* The spectrum slider's track-height thumb reads as a SQUIRCLE

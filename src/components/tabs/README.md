@@ -61,15 +61,15 @@ stops; everything else changes state without moving.
 | Channel | Behaviour |
 |---|---|
 | Indicator position and size | `translate` and `width` (`height` on the vertical axis) on `--spring-dock` over `--tab-indicator-duration` (zero overshoot). Its `scale` is 1 on every frame. |
-| Indicator paint | One rest paint in both themes, never transitioned: the capsule rim over the inset recess. |
+| Indicator paint | One flat share of the warm tint, 20% in light and 13% in dark, a step deeper under a pointer and a press. No rim but under `prefers-contrast: more`. |
 | Track | Static. Its background never changes. |
-| Labels | The leaving label fades to the muted ink and the arriving label to `--foreground` on `--duration-fast` with `--ease-standard` and no delay. |
-| Hover (inactive tab) | Colour only: the label moves toward `--foreground` by `--hover-ink-mix` (45%). No scale, no lift. |
+| Labels | The leaving label fades to the muted ink and the arriving label to `--foreground`, a stroke heavier in the same width, on `--duration-fast` with `--ease-standard` and no delay. |
+| Hover (inactive tab) | Colour only: the label goes to `--foreground`. No scale, no lift. |
 | Press | No squish. The indicator starting to move is the acknowledgement. |
 | Focus | The house focus ring, instant. |
 | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
 | Phone (`:responsive`) | The `<Select>` form, unchanged. |
-| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar`, the control corner bounded at 12px. A vertical strip reads `--radius-strip`, bounded the same way. |
+| Shape | On one row the track, each tab and the indicator are capsules (`--radius-tab`), at every width and pointer. A vertical strip reads `--radius-strip`, the control corner bounded at 16px, with the track that corner plus its trim. |
 
 The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
 reached through `useSelectionGroup`. It writes geometry only; nothing in the engine

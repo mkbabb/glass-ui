@@ -107,7 +107,7 @@ function undo(): void {
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-mark);
     background-color: color-mix(in srgb, var(--foreground) 85%, transparent);
     color: var(--background);
     font-family: var(--font-display);

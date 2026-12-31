@@ -64,6 +64,9 @@
     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
        `:not([class*=size-])` host-sized-icon escape intact. */
+    /* The line of an icon in a chosen ToggleGroup item or tab, in the icon's own units, where 2
+       is its line at rest: the weight a chosen word gains, for a glyph. */
+    --glyph-stroke-on: 2.75;
     --ui-glyph:    calc(1rem     * var(--ui-scale));
     --ui-glyph-sm: calc(0.875rem * var(--ui-scale));
 
@@ -149,14 +152,14 @@
 
     /* THE PLATE PADS. A plate's padding belongs to its role and holds at every width; the
        rungs above step down at 768px and carry the gaps. Each pad is set from the plate's
-       corner: the corner less 4px, so what sits against the padding rounds by 4, and never
-       under the role's own floor, which the 10px surface corner is under. A theme that
+       corner: the corner less the mark, so what sits against the padding rounds by the mark,
+       and never under the role's own floor, where the 20px surface corner puts it. A theme that
        rounds its surfaces past the floor (`--radius-surface: 1.5rem`) deepens the pads
        with them, up to a bound. Content that bleeds to a plate's edge pulls out by the
        same name (`margin-inline: calc(-1 * var(--pad-room))`). */
     --pad-plate-sm: 0.5rem; /* 8 — a small card, a hint */
-    --pad-plate: clamp(0.75rem, var(--radius-surface) - 4px, 2rem); /* 12 — a card, a menu, a popover, a toast */
-    --pad-room: clamp(1.25rem, var(--radius-surface) - 4px, 3.25rem); /* 20 — a dialog, a sheet, a room card */
+    --pad-plate: clamp(0.75rem, var(--radius-surface) - var(--radius-mark), 2rem); /* 12 — a card, a menu, a popover, a toast */
+    --pad-room: clamp(1.25rem, var(--radius-surface) - var(--radius-mark), 3.25rem); /* 20 — a dialog, a sheet, a room card */
 
     /* φ² and φ³ — a DERIVED pair off the series on purpose: they name the audacious
        chassis' own φ-continuation, not a rank, so they neither extend the six rungs
@@ -194,10 +197,10 @@
        THE SUBSTITUTION-VS-INHERITANCE TRAP: `--dock-layer-height` is painted only on
        `.glass-dock[data-size]` (density.css), so this `:root` declaration resolves the
        inline FALLBACK ladder; density.css RE-RESOLVES `--dock-icon-glyph` inside each
-       `[data-size]` scope so the density-painted height flows in. The 16px floor keeps
+       `[data-size]` scope so the density-painted height flows in. The 20px floor keeps
        a sub-1 density or coarse register from dropping the glyph below legibility. */
     --dock-icon-glyph-ratio: 0.5;
-    --dock-icon-glyph-floor: 1rem;
+    --dock-icon-glyph-floor: 1.25rem;
     --dock-icon-glyph: max(
         calc(var(--dock-layer-height, calc(2.5rem * var(--dock-scale))) * var(--dock-icon-glyph-ratio)),
         var(--dock-icon-glyph-floor)
@@ -275,12 +278,9 @@
     --dock-active-border: none;
     --dock-active-shadow: none;
 
-    /* THE SELECTED register: a luminance lift, never a saturated brand hue. This is
-       the SINGLE retint knob for the selected affordance, defaulting to a translucent
-       foreground-over-transparent "brighter material" so it auto-FLIPS with
-       `--foreground` (dark mode resolves a light lift over the dark plate). Only the
-       vertical-dock leading-edge accent bar consumes it; the selected GLYPH stays
-       `--foreground` warm ink and never carries the accent token. */
+    /* No part of glass reads this. It was the ink of a bar beside a vertical dock's chosen
+       icon, and that icon's fill, `--dock-control-active-bg`, is the one mark. The name stays
+       for a site that reads it. */
     --dock-selected-accent: color-mix(in oklab, var(--foreground) 14%, transparent);
 
     /* THE ONE RING CONTRACT: every dock control's focus-visible ring, selected accent

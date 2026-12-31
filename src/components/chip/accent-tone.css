@@ -8,9 +8,10 @@
      --accent-band  active BAND — the bolder selected fill.
      --accent-edge  active EDGE — the selected border's colour. A Chip draws no
                                  border, so it paints nothing there.
-     --accent-ink   label INK  — the contrast-SAFE label colour ON the band, written
-                                 by useAccentTone (the JS half) via value.js
-                                 safeAccentColor; the CSS fallback is the warm ink.
+     --accent-ink   label INK  — an ink of the tone for a site's own words on the band at
+                                 rest, written by useAccentTone (the JS half) via value.js
+                                 safeAccentColor; the CSS fallback is the warm ink. The
+                                 Chip's word does not read it: it is the page's ink.
 
    The mix space is `in oklab` (the perceptual glass-tint family) —
    NOT `in srgb` (the `--surface-tint-*` brand-overlay fence). This is the
@@ -37,7 +38,7 @@
         --accent-band: color-mix(
             in oklab,
             var(--surface, var(--card)),
-            var(--tone, var(--primary)) var(--accent-band-strength)
+            var(--_tone-band, var(--tone, var(--primary))) var(--accent-band-strength)
         );
         --accent-edge: color-mix(
             in oklab,

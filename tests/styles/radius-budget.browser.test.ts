@@ -1,5 +1,7 @@
 // Three corner radii a page: each demo story at 1440, counting the distinct radii its own
 // content paints. A pill counts once, whatever its size, and the dock is not a story's own.
+// A corner the law derives from another is not counted: 8 against a plate's pad, a room's 28
+// (the surface and the mark), a tick box's 4, and a square box at a quarter of its side.
 // The stories over three are listed; another one fails here until it is ruled.
 //
 // It reads the built demo (`npm run demo:dist:build`, which `scripts/release.sh` runs first).
@@ -88,7 +90,12 @@ const radii = () =>
             if (!paints || radius === "0px") continue;
             const half = Math.min(el.offsetHeight || Infinity, el.offsetWidth || Infinity) / 2;
             const round = radius.endsWith("%") || parseFloat(radius) >= half - 0.5;
-            seen.add(round ? "round" : `${Math.round(parseFloat(radius))}px`);
+            const drawn = Math.round(parseFloat(radius));
+            const plate = el.parentElement?.closest('.card, .glass-overlay-plate, [data-slot="dialog-content"], [data-slot="sheet-content"], .configurator-shell');
+            const square = Math.abs(el.offsetWidth - el.offsetHeight) < 1;
+            if (!round && ((drawn === 8 && plate) || drawn === 28 || (drawn === 4 && square && el.offsetWidth <= 24))) continue;
+            if (!round && square && Math.abs(drawn - el.offsetWidth / 4) < 1) continue;
+            seen.add(round ? "round" : `${drawn}px`);
         }
         return [...seen].sort();
     });

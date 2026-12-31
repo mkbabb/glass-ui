@@ -408,10 +408,10 @@
        survives here is the RIM half, which is a different axis: the border quiets to
        the floating ring so the held-cursor cue reads on the edge while the body opens. */
     .glass-dock[data-held] .dock-plate {
-        /* Both ends of the edge are `--glass-border-floating`, so the edge is that
-           token at every t, unmixed (dock.css). */
-        --_dock-edge-expanded-ink: var(--glass-border-floating);
-        --_dock-edge-lerp: var(--glass-border-floating);
+        /* Both ends of the edge are the folded colour, so the edge is that at every t,
+           unmixed (dock.css). */
+        --_dock-edge-expanded-ink: var(--_dock-edge-floating);
+        --_dock-edge-lerp: var(--_dock-edge-floating);
         transition: border-color var(--duration-fast) var(--ease-standard);
     }
 

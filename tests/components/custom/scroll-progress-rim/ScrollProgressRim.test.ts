@@ -268,6 +268,20 @@ describe("ScrollProgressRim edge=\"border\"", () => {
             const count = glides.length;
             for (let notch = 1; notch <= 6; notch++) await at(3, 0.73 + notch * 0.04, true);
             expect(glides).toHaveLength(count);
+            // The same notches on a page whose every frame is 100 ms long: still the reader's.
+            await at(30, 0.1, true);
+            const long = glides.length;
+            for (let notch = 1; notch <= 6; notch++) {
+                wheel();
+                now += 100;
+                await at(1, 0.1 + notch * 0.04);
+                await at(3, value);
+            }
+            expect(glides).toHaveLength(long);
+            // A wheel at the page's end moves nothing, and a jump three frames later glides.
+            wheel();
+            await at(3, 0.97);
+            expect(glides).toHaveLength(long + 1);
             // The value lands in the render that carries the change, on the stroke.
             expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("97.000%");
             wrapper.unmount();

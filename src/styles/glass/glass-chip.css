@@ -33,6 +33,8 @@
 
     .dark .glass-chip {
         --chip-tint-floor: 15%;
+        /* A tone near white is held at lightness 0.84, so the page's ink reads 4.5:1 on its band. */
+        --_tone-band: oklch(from var(--tone, var(--primary)) min(l, 0.84) c h);
     }
 
     /* In light a Chip at rest is its fill and its rim. The floating rung's veil, the rim
@@ -40,6 +42,13 @@
        takes the quiet rung and no lift. The lift is a clear shadow rather than `none`,
        which would void the rim legs listed beside it. */
     .glass-chip:not(.dark *) {
+        /* Chosen, with no tone of its own, it is a deeper cream: the capsule's own warm, a
+           mid tone, at 32 %. The theme's primary is near black and gave a grey. A tone near
+           black is lifted to lightness 0.25, so the page's ink reads 4.5:1 on it pressed. */
+        --_tone-band: oklch(
+            from var(--tone, oklch(from var(--glass-capsule-warm) 0.58 0.08 h)) max(l, 0.25) c h
+        );
+        --accent-band-strength: max(20%, calc(var(--chip-tint-floor) + 20%));
         --glass-veil-tier: var(--glass-veil-quiet);
         --glass-shadow-capsule: 0 0 0 0 oklch(0.9 0.05 75 / 0);
     }
@@ -51,30 +60,21 @@
         --chip-flood-t: 1;
         background-color: var(--accent-band);
         border-color: var(--accent-edge);
-        color: var(--accent-ink);
-    }
-
-    /* In dark a selected Chip's words take the page's ink. A concrete tone's ink is
-       solved against the light card (useAccentTone; the Chip passes no surface), and
-       over the dark band it all but vanished. Solved against the dark card it still
-       reads under the page's ink, since the flood lifts the band past the band the
-       solve works from. */
-    .dark .glass-chip[data-mode="selectable"][data-state="on"] {
+        /* The page's ink in both themes, whatever the tone: the fill carries the tone. An
+           ink worked out for the band at rest loses its word on the band a hand deepens. */
         color: var(--foreground);
     }
 
     /* The flood is light added over the band, one even wash of it, so a selected Chip
-       reads the same from end to end at any length and shape: a wash centred on the
-       box lit a long Chip's middle above its ends. It is an image, so forced colours
-       drop it. In light it lies inside the capsule's 1px rim, which a wash over it
-       lifted to white; in dark it covers the rim, whose light edge stays a catch-light
-       above the fill. It lies under the words, in the Chip's own stacking context
-       (`isolation: isolate` above): over them it washed a dark ink to 2 to 3:1 in
-       light. In light the wash is the band at 60 %. In dark it is a quarter of the
-       band, so the page's ink reads 4.5:1 over the band of a light tone: at 60 % an
-       untoned Chip's words read 3.8:1 and a pale green one's 3.1:1. */
+       reads the same from end to end at any length and shape. It is an image, so forced
+       colours drop it, and it lies under the words, in the Chip's own stacking context
+       (`isolation: isolate` above). In light there is none: added light turned the band
+       white, paler than a Chip that is not chosen, and the band alone is the mark. In
+       dark it is a quarter of the band and covers the rim, so the page's ink reads
+       4.5:1 over the band of a light tone: at 60 % an untoned Chip's words read 3.8:1
+       and a pale green one's 3.1:1. */
     .glass-chip[data-mode="selectable"]::after {
-        --_chip-flood: 60%;
+        --_chip-flood: 0%;
         content: "";
         position: absolute;
         inset: 1px;
@@ -100,17 +100,26 @@
         inset: 0;
     }
 
-    /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
-       `pill` keeps the pill rung, 16 px, round ends up to 32 px tall; `cell` reads the
-       card corner; `icon` is a square box on the control corner. */
+    /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s corner, the law
+       of one row; `pill` draws the same capsule whatever a theme's control corner is;
+       `cell` is a tile, 16 px; `icon` is a square box on the control corner.
+
+       Half of a Chip's one row is half of a line and its size's block pads (`--_chip-pad`,
+       chip/chipVariants.ts), or half of `--chip-size`: a site sets that to make the row
+       taller, and the Chip is then at least that tall. */
+    .glass-chip {
+        --_row-end: calc((var(--chip-size, 1lh + 2 * var(--_chip-pad, 0.5rem))) / 2);
+        min-block-size: var(--chip-size, auto);
+    }
+
     .glass-chip--pill,
     .glass-chip--pill.glass-capsule {
-        border-radius: var(--radius-pill);
+        border-radius: var(--_row-end);
     }
 
     .glass-chip--cell,
     .glass-chip--cell.glass-capsule {
-        border-radius: var(--radius-card);
+        border-radius: min(var(--radius-card), var(--radius-pill));
     }
 
     .glass-chip--icon,
@@ -145,18 +154,67 @@
         cursor: pointer;
     }
 
+    /* An interactive Chip answers the hand by its fill, as a glass Button does: one step
+       toward the ink under a pointer, two under a press, and the words take the firmer
+       ink. A chosen one steps its band the same way, but in dark toward the page: its word
+       is light there, and a lighter band took it under 4.5:1. The step is one mix on the
+       fill's colour, on the capsule's clock. */
+    .glass-chip--interactive {
+        --_chip-step: 12%;
+        --_chip-face: var(--glass-capsule-rest);
+        --_chip-toward: var(--foreground);
+        transition-duration:
+            var(--engage-control-engage-release), var(--engage-control-engage-release),
+            var(--engage-control-engage-release), var(--duration-instant);
+    }
+    .dark .glass-chip--interactive {
+        --_chip-step: 8%;
+    }
+    .glass-chip--interactive[data-mode="selectable"][data-state="on"] {
+        --_chip-face: var(--accent-band);
+    }
+    .dark .glass-chip--interactive[data-mode="selectable"][data-state="on"] {
+        --_chip-step: 10%;
+        --_chip-toward: var(--background);
+    }
+    @media (hover: hover) {
+        .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled]) {
+            background-color: color-mix(in oklab, var(--_chip-face), var(--_chip-toward) var(--_chip-step));
+        }
+        .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled], [data-state="on"]) {
+            color: var(--muted-foreground-strong);
+        }
+    }
+    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled]) {
+        background-color: color-mix(
+            in oklab,
+            var(--_chip-face),
+            var(--_chip-toward) calc(2 * var(--_chip-step))
+        );
+    }
+    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled], [data-state="on"]) {
+        color: var(--foreground);
+    }
+
     .glass-chip[data-disabled] {
         opacity: var(--opacity-disabled);
     }
 
     @media (pointer: coarse) {
+        .glass-chip--interactive,
+        .glass-chip[data-mode="removable"] {
+            --_row-end: calc(
+                max(var(--chip-size, 1lh + 2 * var(--_chip-pad, 0.5rem)), var(--touch-target, 2.75rem)) / 2
+            );
+        }
+
         .glass-chip--interactive {
             min-inline-size: var(--touch-target, 2.75rem);
-            min-block-size: var(--touch-target, 2.75rem);
+            min-block-size: max(var(--chip-size, 0px), var(--touch-target, 2.75rem));
         }
 
         .glass-chip[data-mode="removable"] {
-            min-block-size: var(--touch-target, 2.75rem);
+            min-block-size: max(var(--chip-size, 0px), var(--touch-target, 2.75rem));
         }
 
         .glass-chip[data-mode="removable"]::after {

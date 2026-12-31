@@ -11,14 +11,13 @@
  * is authored here, and none may be.
  */
 
-/* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
- * glass surface's is. The inline gutter clamp is load-bearing — at 393
+/* THE PLATE. Its corner is the room's (`--radius-dialog`): its pad and the mark, 28. The inline gutter clamp is load-bearing — at 393
  * the plate sat flush to both viewport edges (x 0, w 393), and two consumers hand-rolled
  * their own gutter and disagreed. `--space-section` is 32 desktop / 20 mobile, so the
  * clamp yields 512px capped at wide widths and a real 20px gutter per side at 393. */
 @layer components {
     :where([data-slot="dialog-content"]) {
-        border-radius: var(--radius-surface);
+        border-radius: var(--radius-dialog);
         display: grid;
         /* One column the plate's width: an implicit `auto` column takes the widest
            child's min-content (a long file name in a description) and runs past the

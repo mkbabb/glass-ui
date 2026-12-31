@@ -30,16 +30,66 @@ the new ink unless it sets that too.
 - **In dark, menus, popovers, hints and a Select's list** stand at `.77`, where they stood at `.22` and
   `.26`. For 11.4's, set `--glass-veil-tier: var(--glass-veil-floating)` on the surface and check its
   words over your grounds.
-- **A field's fill.** A Select trigger and a ToggleGroup item read
+- **A field's fill** is 8% of `--control-tint` on `--card`, 7% in dark. For the old colour set
+  `--input-on-glass`: `hsl(36 40% 92%)`, and `hsl(26 12% 22%)` in dark. A Select trigger reads
   `var(--control-surface-bg, var(--input-on-glass))` at the control. Glass gives `--control-surface-bg`
   no value at the root now, so a rule of yours that reads it needs that fallback. A page that coloured
-  its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead.
-- **A primary Button's plate** is a honey in light and takes more of the warm in dark. Your own
+  its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead. A ToggleGroup item that is off has no fill: set the same name
+  on the item for one.
+- **A primary Button's plate** is a honey in light, and in dark a brighter one with words in the page's colour. Your own
   `--glass-capsule-fill`, on the Button or round it, replaces it.
 - **A quiet Button's words in light** read `--muted-foreground-strong`, and so do the words of a
   ToggleGroup item that is off, in both themes. Where you set `--muted-foreground`, set the strong one too.
 - **Code that parses glass's plate.** `--glass-veil-ink` is `var(--card)` in light, and the rungs above
   and beside the base are `min(…, var(--glass-bound))`. Resolve them on an element.
+
+### Corners
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--radius-control` | `var(--radius-md)`, 6px | `var(--radius-stadium)`, half of one row | `--radius-control: 6px;` |
+| `--radius-surface` | `var(--radius)`, 10px | `1.25rem`, 20px | `--radius-surface: 10px;` |
+| `--radius-mark` | `var(--radius-sm)`, 4px | `0.5rem`, 8px | `--radius-mark: 4px;` |
+| `--radius-dialog` | `var(--radius-card)`, 10px | `calc(var(--radius-surface) + var(--radius-mark))`, 28px | `--radius-dialog: 10px;` |
+| `--radius-badge` | `var(--radius-mark)`, 4px | `min(var(--radius-control), var(--radius-pill))` | `--radius-badge: 4px;` |
+| `--corner-shape-panel` | `superellipse(2)` | `round` | set it |
+| `--radius-button` | `var(--radius-control)` | the same, 22px at most | `--radius-button: 6px;` |
+| a Select's list, `--overlay-viewport-inset` | 4px | the plate's pad, 12px | set it to `4px` on the list |
+| a Card in dark | the veil, the page's own colour | `var(--card)` at 97% | `.dark .card { --glass-veil: var(--glass-plate-resting) }` |
+
+- **A `--radius-surface`, `--radius-control` or `--radius-stadium` of your own still wins.** One that you
+  wrote to match 11.4's 6 and 10px squares your controls and cards: delete it.
+- **Set the roles at your root.** A Dialog and a Sheet read `--radius-dialog`, which is worked out there, so
+  a `--radius-surface` set on a section no longer reaches a Dialog inside it. Set `--radius-dialog` too.
+- **To make one row taller, set the row and not the height:** `--button-size` on a Button,
+  `--toggle-group-item-size` on an item, `--chip-size` on a Chip. The corner is half of that. A Button of
+  size `md` set 56px tall by `height` draws 20px, and not a capsule.
+- **`--radius-control` and `--radius-tab` are for a box of one row.** They have no bound, so a box of your
+  own that can grow draws an ellipse with them. It reads `--radius-button` for something pressed,
+  `--radius-field` for something typed in and `--radius-card` for something that holds.
+- **A Card inside a Card, a menu, a Dialog or a Sheet is 16px.** One that lies against the padding on every
+  side takes the strict corner, 8, with `--radius-ctx: var(--radius-floor)`.
+
+### Shading
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--glass-rim-top` | a white line, 10% in light and 8% in dark | clear | `--glass-rim-top: inset 0 1px 0 rgb(255 255 255 / 0.1);` |
+| `--glass-rim-bottom` | a dark line on the foot and the left | clear | `--glass-rim-bottom: inset 0 -1px 0 rgb(0 0 0 / 0.06);` |
+| `--shadow-lg`, a Card | `0 4px 20px`, 12% | `0 0 #0000` | `--shadow-card: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);` |
+| `--shadow-xl`, a menu and a Popover | `0 8px 24px`, 14% | `0 0 #0000` | set `--glass-shadow-floating` |
+| `--shadow-2xl`, a Dialog | `0 25px 50px -12px`, 25% | `0 0 #0000` | set `--glass-shadow-overlay` |
+| `--shadow-dock`, `--shadow-dock-collapsed` | a glow of 20px and 12px | `0 0 #0000` | set them |
+| `--glass-shadow-capsule`, a Button and a Chip | `var(--glass-shadow-floating)` | `0 0 #0000` | set it |
+| `--glass-specular-intensity-hover`, `-active` | 0.1, 0.16 | 0 | set them |
+| `--glyph-stroke-on`, the line of a chosen icon | not declared | 2.75, whatever the icon's line at rest | the icon's own line, `--glyph-stroke-on: 1.75;` for one drawn at 1.25, say |
+| `--metal-glow-opacity-default` | 0.35 | 0 | set it |
+| `--field-ring-offset` | not declared; a field's ring stood 2px outside it | minus the ring's width | `--field-ring-offset: 2px;` |
+| `--control-tint` | not declared | a deep warm tone, a warm ivory in dark | `--control-tint: var(--foreground);` draws these shares in the ink |
+| `--dock-selected-accent` | the ink of a faint bar beside a vertical dock's chosen icon | read by nothing: the icon's fill is the mark | `--dock-control-active-bg` sets that fill |
+| `--glass-edge-floating`, `--glass-border-overlay` | 5% | 20%, 16% in dark | `--glass-edge-floating: 5%;` |
+| `--glass-border-wash`, `-quiet`, `-resting` | 4% | 12%, 14% in dark, by the new `--glass-edge-plate` | `--glass-edge-plate: 4%;` |
+| `--glass-focus-veil-bloom` | the width of a fade round a Dialog's frost | read by nothing: the frost is cut to the plate | no way back; mask a veil of your own |
 
 ### Type
 
