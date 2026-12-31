@@ -534,6 +534,10 @@
     :where([data-slot="sheet-content"][data-surface="glass"]) {
         backdrop-filter: none;
     }
+    /* A sheet that grows out of what was pressed is cut as one box, so its glass is its own. */
+    [data-slot="sheet-content"][data-surface="glass"][data-origin] {
+        backdrop-filter: var(--glass-blur-floating);
+    }
 
     /* A light glass sheet shows the scrim through it, so under the strong scrim (80 %) its
      * words read 1.7:1 over a blank page. A strong scrim firms its plate as a request for
