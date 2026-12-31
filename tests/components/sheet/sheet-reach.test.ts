@@ -395,7 +395,9 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
             rulesWhere(
                 css,
                 (selector) =>
-                    selector.includes(`[data-detents][data-side="${side}"]`) &&
+                    // Only while the plate is flush: a plate that stands clear has page
+                    // beyond it, where the surplus would show.
+                    selector.includes(`[data-flush]:not([data-corners])[data-detents][data-side="${side}"]`) &&
                     selector.includes('[data-slot="glass-graded-halo"]'),
             ).join("\n");
 

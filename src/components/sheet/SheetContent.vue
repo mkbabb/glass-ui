@@ -275,13 +275,16 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     };
 });
 
-// The frost sampler takes the plate's fade, and while a later layer covers the sheet it
-// stands with the sheet's own scrim, under the plate.
+// The frost sampler takes the plate's fade, and the plate's corners where a site gives it
+// its own (`readCorners`), and while a later layer covers the sheet it stands with the
+// sheet's own scrim, under the plate.
+const plateCorners = ref<string>();
 const haloStyle = computed<CSSProperties | undefined>(() =>
-    fade.value === null && !layer.covered.value
+    fade.value === null && !layer.covered.value && !plateCorners.value
         ? undefined
         : {
               ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
+              ...(plateCorners.value ? { "--_plate-corners": plateCorners.value } : {}),
               ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
           },
 );
@@ -479,6 +482,44 @@ watch([() => dialogRoot.open.value, contentAnchorEl], readEdgeGap, {
     flush: "post",
     immediate: true,
 });
+// THE SAMPLER'S CORNERS. The stylesheet gives it the corners glass gives the plate, by the
+// same role and the same `data-flush`. A site can give the plate others by a class, and the
+// sampler is no child that could inherit them, so where the two differ it takes the plate's
+// drawn corners: read with the gap, and once a change of it, of the class or of the edge has
+// rendered. A site that sets the sampler's own corners still wins.
+const cornersOf = (el: Element) => {
+    const s = getComputedStyle(el);
+    const all = [
+        s.borderTopLeftRadius,
+        s.borderTopRightRadius,
+        s.borderBottomRightRadius,
+        s.borderBottomLeftRadius,
+    ].map((corner) => corner.split(" "));
+    return `${all.map((c) => c[0]).join(" ")} / ${all.map((c) => c[1] ?? c[0]).join(" ")}`;
+};
+function readCorners() {
+    const plate = resolveContentEl();
+    const halo = sibling(plate?.nextElementSibling ?? null, "glass-graded-halo");
+    if (!plate || !halo) return;
+    const copied = halo.hasAttribute("data-corners");
+    halo.removeAttribute("data-corners");
+    const corners = cornersOf(plate);
+    const own = corners === cornersOf(halo);
+    if (copied) halo.setAttribute("data-corners", "");
+    plateCorners.value = own ? undefined : corners;
+}
+watch(
+    [
+        () => dialogRoot.open.value,
+        contentAnchorEl,
+        haloPresent,
+        edgeGap,
+        () => props.class,
+        () => props.side,
+    ],
+    readCorners,
+    { flush: "post", immediate: true },
+);
 // An open plate can move, and the corners and the home-bar pad follow it; a closing plate
 // keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
 // a resize or a pan of the visual viewport, and a window can be resized or turned: each of
@@ -505,6 +546,7 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
         frame = requestAnimationFrame(() => {
             frame = 0;
             readOpen();
+            if (dialogRoot.open.value) readCorners();
         });
     };
     const view = window.visualViewport;
@@ -712,6 +754,8 @@ installPress();
                 :style="haloStyle"
                 data-slot="glass-graded-halo"
                 :data-side="props.side"
+                :data-flush="edgeGap < 0.5 ? '' : undefined"
+                :data-corners="plateCorners ? '' : undefined"
                 :data-detents="detented ? '' : undefined"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 aria-hidden="true"

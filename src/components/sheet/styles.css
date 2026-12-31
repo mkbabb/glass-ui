@@ -577,9 +577,13 @@
         z-index: calc(var(--z-dock) - 2);
     }
 
-    /* The plate's own two inner corners, per edge. The radii are the
-     * SURFACE's — the sampler is its shape, so it takes the same logical longhands rather than
-     * a second set that could diverge from it under `direction: rtl`. */
+    /* The plate's corners: the two inner ones per edge, and all four
+     * where the plate stands clear of its edge (no `data-flush`, the plate's own mark), so no
+     * square corner of blur shows past a round one. A plate a site gives corners of its own is
+     * copied (`--_plate-corners`, SheetContent.vue). */
+    :where([data-slot="glass-graded-halo"]:not([data-flush])) {
+        border-radius: var(--radius-dialog);
+    }
     :where([data-slot="glass-graded-halo"][data-side="top"]) {
         border-end-start-radius: var(--radius-dialog);
         border-end-end-radius: var(--radius-dialog);
@@ -597,7 +601,15 @@
         border-end-start-radius: var(--radius-dialog);
     }
 
-    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
+    :where([data-slot="glass-graded-halo"][data-corners]) {
+        border-radius: var(--_plate-corners);
+    }
+
+    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE — while the
+     * plate is flush with its edge. A plate that stands clear of its edge has page beyond
+     * it, where the surplus would show as a second, square blur, so there the sampler takes
+     * the plate's own box at every rung; and so it does under corners a site gives the plate,
+     * two of which would else lie at the surplus's far end, past the window.
      *
      * A backdrop sample is re-derived whenever the box it is taken over changes, and on this
      * arm that box IS the rung, so a drag re-filters a region of a new size on every frame of
@@ -620,19 +632,19 @@
      * PHYSICAL, per this file's lines 24-26: the side names, the ramp directions and the
      * placements are all physical, and releasing a LOGICAL inset among them anchored the ramp
      * ±865px off its own edge under `direction: rtl`. */
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="bottom"]) {
         height: 100dvh;
         bottom: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="top"]) {
         height: 100dvh;
         top: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="left"]) {
         width: 100dvw;
         left: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="right"]) {
         width: 100dvw;
         right: auto;
     }
