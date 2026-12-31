@@ -34,11 +34,14 @@ function holdPlace(el: HTMLElement): void {
     const letGo = () => void (held = false);
     for (const hand of HANDS) window.addEventListener(hand, letGo, { capture: true, passive: true });
     scroller.style.overflowAnchor = "none";
+    // The regions that can move this one: those closing in the box that scrolls it. Each is
+    // asked for its own animations, since a page-wide list sorts every one on the page.
+    const within = port ?? (el.getRootNode() as Document | ShadowRoot);
     let quiet = 0;
     const frame = () => {
-        const closing = (document.getAnimations?.() ?? []).some(
-            (a) => (a as CSSAnimation).animationName === "disclosure-close" && a.playState === "running",
-        );
+        const closing = [...within.querySelectorAll('.disclosure-content[data-armed][data-state="closed"]')]
+            .flatMap((region) => region.getAnimations?.() ?? [])
+            .some((a) => (a as CSSAnimation).animationName === "disclosure-close" && a.playState === "running");
         quiet = closing ? 0 : quiet + 1;
         if (held) {
             const moved = el.getBoundingClientRect().top - at;

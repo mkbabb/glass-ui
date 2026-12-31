@@ -950,11 +950,11 @@ function anchorReadsTransforms(): boolean {
     anchored layer where such an animation started until it ends, so the body is placed by
     script while one runs. */
 function moving(): boolean {
-    const els = new Set(lineage.map(([el]) => el));
+    // Each element is asked for its own: a page-wide list sorts every animation on the page.
     // A page with no Web Animations (a site's unit test) runs nothing to wait on.
-    for (const animation of document.getAnimations?.() ?? []) {
+    for (const animation of lineage.flatMap(([el]) => el.getAnimations?.() ?? [])) {
         const effect = animation.effect as KeyframeEffect | null;
-        if (animation.playState !== "running" || !effect?.target || !els.has(effect.target)) continue;
+        if (animation.playState !== "running" || !effect) continue;
         let moves = movesBox.get(animation);
         if (moves === undefined) {
             const props =
