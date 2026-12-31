@@ -1,0 +1,3871 @@
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 61379cf37..cdd451933 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -196,8 +196,6 @@
+        relies on this edge to be seen. */
+     :is([data-seats], .glass-dock) .field-control {
+         --control-surface-bg: transparent;
+-        --glass-rim-top: 0 0 #0000;
+-        --glass-rim-bottom: 0 0 #0000;
+         --control-edge-inner: 0 0 #0000;
+         backdrop-filter: none;
+     }
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 6cdea36e7..d18c53737 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -63,21 +63,12 @@
+         --card-pad: var(--space-body); /* 12 */
+     }
+ 
+-    /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.
+-       A FLOATING plate's boundary is `--ink-edge` (0.16); a FLUSH plate's own
+-       edge is `--ink-seam` (0.08). The rung's own `--glass-border-resting` paints
+-       4% in BOTH arms, so elevation carried no boundary discrimination at all —
+-       a card that says "I am raised" and a card that says "I am flush" drew the
+-       same line. EXACTLY TWO boundary channels: this ink and the ONE white rim
+-       leg the ladder composes (`--glass-material-rim`, glass/rim.css). The rung
++    /* ── EDGE — one even line, the page's own (`--glass-edge-page`), whether or not the card asks
++       for a shadow: no card casts one. The rung
+        ink is re-pointed, never the accent seam — `--glass-border-accent`
+        (glass/rim.css) still mixes a consumer's `--glass-accent` onto it. */
+     .card {
+-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-seam));
+-    }
+-
+-    .card[data-shadow] {
+-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-edge));
++        --glass-border-rung: oklch(from var(--foreground) l c h / var(--glass-edge-page));
+     }
+ 
+     /* ── CAST — the rim and ONE outer layer, `--card-cast-rung`, which reads
+@@ -152,10 +143,6 @@
+         outline-offset: 2px;
+     }
+ 
+-    .card.glass-resting[role="option"][data-shadow]:focus-visible {
+-        box-shadow: var(--card-cast), 0 0 8px oklch(from var(--foreground) l c h / 0.15);
+-    }
+-
+     /* Persistent state. `--fill-selected` (0.12) is a rung hover cannot mint. */
+     .card[role="option"][data-selected="true"] {
+         --card-fill: oklch(from var(--foreground) l c h / var(--fill-selected));
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 82adb6a28..6a4742182 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -31,6 +31,7 @@ import { useDockClickIntegrity } from "./composables/useDockClickIntegrity";
+ // The run: reach to the seat's snap position via subtree capture, roving tabindex, and
+ // the live-region announcement.
+ import { useDockRun } from "./composables/useDockRun";
++import { useDockLens } from "./composables/useDockLens";
+ import { useDockRunMark } from "./composables/useDockRunMark";
+ 
+ /* The attrs contract. Fall-through attrs (class, data-testid, aria-*, the container
+@@ -62,6 +63,7 @@ const props = withDefaults(defineProps<DockProps>(), {
+     run: "scroll",
+     anchor: "center",
+     collapsedLabel: "Expand dock",
++    lens: true,
+ });
+ const attrs = useAttrs();
+ const siteId = computed(() => (typeof attrs.id === "string" ? attrs.id : undefined));
+@@ -269,7 +271,7 @@ const {
+     carry: useDockScroll(fullEl, () => orientation.value === "vertical"),
+ });
+ /* What crosses a navigation run as its `aria-current` moves (run.css). */
+-const choosing = useDockRunMark(fullEl, markEl);
++const choosing = useDockRunMark(fullEl, markEl, () => lens.follow());
+ 
+ const isTransitioning = ref(false);
+ const dockId = `glass-dock-${useId()}`;
+@@ -321,6 +323,15 @@ const dockContext = {
+ };
+ provideDockContext(dockContext);
+ 
++/* A hand on the current place lifts its mark and slides it along the row. */
++const lens = useDockLens({
++    run: fullEl,
++    root: dockEl,
++    vertical: () => orientation.value === "vertical",
++    on: () => props.lens && visualExpanded.value,
++    held: (now) => (now ? keepOpen() : release()),
++});
++
+ /* A dock whose root has an id registers under it. */
+ watchEffect(() => {
+     const id = siteId.value;
+@@ -647,6 +658,7 @@ defineExpose({
+         :data-backdrop-mode="props.backdropMode"
+         :data-run="props.run === 'plain' ? 'plain' : undefined"
+         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
++:data-lens="props.lens || undefined"
+         :data-held="graspHeld || undefined"
+         :data-persistent="$slots.persistent || $slots['persistent-end'] || regionWanted(siteId, 'persistent') || regionWanted(siteId, 'persistent-end') ? '' : undefined"
+         @mouseenter="onMouseEnter"
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index 4afc99fa9..a7058a0c6 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -57,6 +57,7 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
+ | `hoverIntent` | ms | `60` |
+ | `anchor` | `center`, `start`, `end` | `center` |
+ | `collapsedLabel` | string | `"Expand dock"` |
++| `lens` | boolean: a hand can lift the current place's mark, slide it along the row and press the place it lands on (`useDockLens`) | `true` |
+ | `backdropMode` | `live`, `static` | `live` |
+ | `fitContent` | boolean | `false` |
+ | `run` | `scroll`, `plain` | `scroll` |
+@@ -175,7 +176,7 @@ All of a dock's glass is one layer, `.dock-glass`, cut to one outline drawn roun
+ of the dock, so one blur serves the group and two pieces that join are one shape. Its card is
+ `--dock-strength` opaque (0.8 in light, 0.69 in dark) over `--_dock-blur`; under reduced
+ transparency, forced colours, `data-glass="opaque"` or `backdropMode="static"` it is solid
+-and samples nothing. Its lit edge is 1 px inside the same outline. A cut layer casts no
++and samples nothing. Its edge, one even line of the ink, is 1 px inside the same outline. A cut layer casts no
+ shadow, so a dock has none.
+ 
+ The chosen seat has a soft fill and no line, ring or second edge. Its own word and icon say
+diff --git a/src/components/dock/composables/useDockFit.ts b/src/components/dock/composables/useDockFit.ts
+index 8702ea6fb..fef955bea 100644
+--- a/src/components/dock/composables/useDockFit.ts
++++ b/src/components/dock/composables/useDockFit.ts
+@@ -5,13 +5,30 @@
+ import { isRunSeat } from "./useDockRunMark";
+ 
+ export interface FitReading {
+-    /** Seats that span no more than the run's room. */
++    /** Seats that span no more than the run's room, a side dock's less its two end pads. */
+     readonly fits: boolean;
+ }
+ 
++/** The run's boxes, through any wrapper that has none of its own (a group of places). */
++function boxesOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
++    for (const c of el.children) {
++        if (!(c instanceof HTMLElement) || !isRunSeat(c)) continue;
++        if (c.offsetParent !== null) out.push(c);
++        else if (getComputedStyle(c).display === "contents") boxesOf(c, out);
++    }
++    return out;
++}
++
+ /** The whole-seat window's content length: the largest odd number of whole seats from three,
+- *  two where three do not fit, one where two do not. */
+-function windowOf(run: HTMLElement, port: number, pitch: number, gap: number, reserve: number): string | null {
++ *  two where three do not fit, one where two do not. A side dock's seats rest at its start, so
++ *  it shows as many as there is room for. */
++function windowOf(run: HTMLElement, port: number, pitch: number, gap: number, reserve: number, vertical: boolean): string | null {
++    if (vertical) {
++        const k = Math.floor((port - 2 * reserve + gap + 0.5) / pitch);
++        if (k < 1) return null;
++        run.dataset.runWindow = "even";
++        return `${Math.round((k * pitch - gap) * 100) / 100}px`;
++    }
+     let k = Math.floor((port - 3 * reserve + gap + 0.5) / pitch);
+     if (k < 1) return null;
+     if (k >= 3 && k % 2 === 0) k -= 1;
+@@ -32,8 +49,7 @@ export function readFit(root: HTMLElement, run: HTMLElement, vertical: boolean):
+     let pitch = 0;
+     let same = true;
+     let n = 0;
+-    for (const c of run.children) {
+-        if (!(c instanceof HTMLElement) || c.offsetParent === null || !isRunSeat(c)) continue;
++    for (const c of boxesOf(run)) {
+         const start = vertical ? c.offsetTop : c.offsetLeft;
+         const length = vertical ? c.offsetHeight : c.offsetWidth;
+         if (n++ === 1) pitch = start - first;
+@@ -43,22 +59,63 @@ export function readFit(root: HTMLElement, run: HTMLElement, vertical: boolean):
+         else same &&= Math.abs(length - size) <= 0.5;
+     }
+     const span = Math.max(0, last - first);
++    put(root, "--_dock-floor", "");
+     run.removeAttribute("data-run-whole");
+     delete run.dataset.runWindow;
+-    const port = vertical ? run.clientHeight : run.clientWidth;
+-    const fits = span > 0 && span <= port;
++    let port = vertical ? run.clientHeight : run.clientWidth;
+     const reserve = Number.parseFloat(getComputedStyle(run).paddingInlineStart) || 0;
++    if (vertical && n >= 1 && size > 0 && port + 0.5 < size + 2 * reserve) {
++        put(root, "--_dock-floor", `${Math.ceil(root.offsetHeight + size + 2 * reserve - port)}px`);
++        port = run.clientHeight;
++    }
++    // A side dock's seats keep the pad at each end: one that would eat into it shows a seat fewer.
++    const fits = span > 0 && span <= port - (vertical ? 2 * reserve - 1 : 0);
+     const window =
+-        !vertical && !fits && same && n >= 2 && pitch > size && root.getAttribute("data-run") !== "plain"
+-            ? windowOf(run, port, pitch, pitch - size, reserve)
++        !fits && same && n >= 2 && pitch > size && root.getAttribute("data-run") !== "plain"
++            ? windowOf(run, port, pitch, pitch - size, reserve, vertical)
+             : null;
+     const shown = window ? Number.parseFloat(window) : 0;
+     run.toggleAttribute("data-run-whole", window !== null);
+     put(run, "--_dock-run-window", window ?? "");
+-    // The root keeps the room it had with every seat in the run; the glass sheds what is left.
+-    put(root, "--_dock-ghost", window ? `${(span + reserve - shown) / 2 + 1}px` : "");
+-    put(root, "--_dock-shed", window ? `${Math.max(0, (port - 2 * reserve - shown) / 2).toFixed(2)}px` : "");
++    // A side dock takes the window's length. A row's root keeps the room it had with every seat in the run; the glass sheds what is left.
++    put(root, "--_dock-ghost", window && !vertical ? `${(span + reserve - shown) / 2 + 1}px` : "");
++    put(root, "--_dock-shed", window && !vertical ? `${Math.max(0, (port - 2 * reserve - shown) / 2).toFixed(2)}px` : "");
+     put(root, "--dock-run-room-block", vertical && fits ? `${Math.floor((port - span) * 50) / 100}px` : "");
+     root.toggleAttribute("data-run-fits", fits);
+     return { fits };
+ }
++
++/** What a side dock stands clear of the window's edges, px. */
++const CLEAR = 16;
++/** Where a side dock may stand: the window, for one held to it (it, or what holds it, is `fixed`);
++ *  the box that would cut it, for one in the page, with the room at its foot it has at its head, 8 px at most;
++ *  null where the page scrolls to all of it. */
++function holdOf(root: HTMLElement): [number, number] | null {
++    let cut: [number, number] | null = null;
++    for (let el: HTMLElement | null = root; el; el = el.parentElement) {
++        const { position, overflowY } = getComputedStyle(el);
++        if (position === "fixed") return [CLEAR, window.innerHeight - CLEAR];
++        if (el === root || cut) continue;
++        if (overflowY === "auto" || overflowY === "scroll") return null;
++        if (overflowY === "visible" || el === document.body) continue;
++        const box = el.getBoundingClientRect();
++        const head = Math.min(CLEAR / 2, Math.max(0, root.getBoundingClientRect().top - box.top));
++        cut = [box.top + head, box.bottom - head];
++    }
++    return cut;
++}
++/** A side dock is no longer than the room it stands in, and its run scrolls what is over. */
++export function readRoom(root: HTMLElement, run: HTMLElement | null): void {
++    put(root, "--_dock-room", "");
++    // Read at its full length, not at the window of seats the last reading left it.
++    run?.removeAttribute("data-run-whole");
++    const hold = holdOf(root);
++    if (!hold) return;
++    // A dock centred on its place gives up as much at each end, so it is read until it fits.
++    for (let i = 0; i < 4; i++) {
++        const r = root.getBoundingClientRect();
++        const over = Math.max(r.bottom - hold[1], hold[0] - r.top);
++        if (over <= 0.5 || r.height <= over) return;
++        put(root, "--_dock-room", `${Math.floor(root.offsetHeight - over)}px`);
++    }
++}
+diff --git a/src/components/dock/composables/useDockGlass.ts b/src/components/dock/composables/useDockGlass.ts
+index 1f64d149b..0e3035ed6 100644
+--- a/src/components/dock/composables/useDockGlass.ts
++++ b/src/components/dock/composables/useDockGlass.ts
+@@ -16,7 +16,7 @@ import { onBeforeUnmount, onMounted, type Ref } from "vue";
+ import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Share, type Travel } from "../../../composables/motion/morph/playTravel";
+ import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
+ import { outline, type Box } from "./outline";
+-import { readFit } from "./useDockFit";
++import { readFit, readRoom } from "./useDockFit";
+ import { isMarkRecord, isRunSeat } from "./useDockRunMark";
+ 
+ type Point = [number, number];
+@@ -188,6 +188,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+     /** Read the dock as it is laid, and draw its glass there. */
+     function read(): Scene {
+         const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
++        if (o.vertical()) readRoom(root, run);
+         if (posture && run && run.offsetParent !== null) readFit(root, run, o.vertical());
+         rootSize = sizeOf(root);
+         const scene = measure();
+diff --git a/src/components/dock/composables/useDockLens.ts b/src/components/dock/composables/useDockLens.ts
+new file mode 100644
+index 000000000..f1c94f659
+--- /dev/null
++++ b/src/components/dock/composables/useDockLens.ts
+@@ -0,0 +1,117 @@
++// The lens on a dock's places (composables/motion/morph/lens.ts): the row that holds the current
++// seat, a link to a page or a button that shows one. At rest each seat paints its own mark, so the
++// lens is in the page only from a hand's arrival to its landing: a copy of the row's seats, made
++// as a pointer comes to it, in one inert element beside the run.
++//
++// Let go, it presses the seat it lands on, once. A site that takes the press moves
++// `aria-current`, and the seat takes its mark back; one that does not gets the lens back where it was.
++import { onBeforeUnmount, onMounted, type Ref } from "vue";
++import { copyOf, createLens, lensNode, type Lens } from "../../../composables/motion/morph/lens";
++import { DOCK_SEAT_ATTR } from "../constants";
++
++const CURRENT = '[aria-current]:not([aria-current="false"])';
++/** How long a site may take to show the page it was asked for, ms. */
++const PATIENCE = 1500;
++
++export interface UseDockLensOptions {
++    run: Ref<HTMLElement | null>;
++    root: Ref<HTMLElement | null>;
++    vertical: () => boolean;
++    on: () => boolean;
++    /** Hold the dock open while the hand has the lens. */
++    held: (held: boolean) => void;
++}
++
++export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"> {
++    let node: HTMLElement | null = null;
++    let current: HTMLElement | null = null;
++    let copies: HTMLElement[] = [];
++
++    const isPlace = (el: Element): el is HTMLElement =>
++        el instanceof HTMLElement && el.getClientRects().length > 0 && el.matches(`[${DOCK_SEAT_ATTR}], a[href], button`) && !el.matches("[aria-haspopup], [aria-expanded]");
++    /** The current seat's row: the seats beside it, up to a separator, of its own kind. */
++    function places(): HTMLElement[] {
++        const run = o.run.value;
++        current = run ? ([...run.querySelectorAll<HTMLElement>(`${CURRENT}`)].find((el) => isPlace(el) && !node?.contains(el)) ?? null) : null;
++        if (!current) return [];
++        const row: HTMLElement[] = [];
++        // A seat a site also marks `active` says `aria-pressed`; beside one that does not, a toggle is no place.
++        const [link, pressed] = [current.matches("a"), current.matches("[aria-pressed]")];
++        for (const el of current.parentElement!.children) {
++            if (el.matches(".dock-separator")) {
++                if (row.includes(current)) break;
++                row.length = 0;
++            } else if (isPlace(el) && el.matches("a") === link && (pressed || !el.matches("[aria-pressed]"))) row.push(el);
++        }
++        return row;
++    }
++    /** Copy the row as a hand comes to it. */
++    function make(): void {
++        const run = o.run.value;
++        if (!run || !o.on() || !lens.idle()) return;
++        const row = places();
++        if (row.length < 2) return remove();
++        node ??= lensNode("dock-run-mark");
++        copies = row.map((el) => {
++            const copy = copyOf(el);
++            copy.classList.add("is-active", "glass-lens__seat");
++            return copy;
++        });
++        node.querySelector(".glass-lens__row")!.replaceChildren(...copies);
++        // Beside the run, not in it: a run that scrolls would cut the lens at the bar's edge.
++        if (node.parentElement !== run.parentElement) run.after(node);
++    }
++    function remove(): void {
++        node?.remove();
++    }
++
++    const lens = createLens({
++        host: () => o.run.value,
++        bar: () => o.root.value,
++        lens: () => (node?.isConnected ? node : null),
++        places,
++        chosen: () => {
++            const row = places();
++            return current ? row.indexOf(current) : -1;
++        },
++        copies: () => copies,
++        vertical: o.vertical,
++        on: o.on,
++        rests: false,
++        pans() {
++            for (let el = current?.parentElement ?? null; el && el !== o.root.value; el = el.parentElement) {
++                const [far, room] = o.vertical() ? [el.scrollHeight, el.clientHeight] : [el.scrollWidth, el.clientWidth];
++                if (far > room + 1 && getComputedStyle(el)[o.vertical() ? "overflowY" : "overflowX"] !== "visible") return el;
++                if (el === o.run.value) break;
++            }
++            return null;
++        },
++        choose: (i) => places()[i]?.click(),
++        patience: PATIENCE,
++        held: o.held,
++        drawn: (now) => o.run.value?.toggleAttribute("data-lensed", now),
++    });
++
++    let off = (): void => {};
++    onMounted(() => {
++        const run = o.run.value;
++        if (!run) return;
++        const arrive = (e: PointerEvent): void => {
++            if (e.type === "pointerdown" ? e.pointerType !== "mouse" || !node?.isConnected : e.pointerType === "mouse") make();
++        };
++        run.addEventListener("pointerenter", arrive);
++        run.addEventListener("pointerdown", arrive);
++        const detach = lens.attach(run);
++        off = () => {
++            run.removeEventListener("pointerenter", arrive);
++            run.removeEventListener("pointerdown", arrive);
++            detach();
++        };
++    });
++    onBeforeUnmount(() => {
++        off();
++        lens.stop();
++        remove();
++    });
++    return lens;
++}
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index dcba0da2a..4520456b1 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -325,7 +325,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         let to = now + offset / (k > 0 ? k : 1) - (Number.parseFloat(held[v ? 1 : 0] ?? "") || 0);
+         // An even whole-seat window rests its seats at their starts (run.css), a
+         // pitch apart from the run's start, so the current seat rests in the nearer middle slot.
+-        if (run.dataset.runWindow === "even" && seat.parentElement === run) {
++        if (run.dataset.runWindow === "even" && (v || seat.parentElement === run)) {
+             const pitch = pitchOf(run);
+             if (pitch > 0) {
+                 const a = Math.floor(to / pitch) * pitch;
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index 9c8792288..42cb0ceac 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -55,7 +55,8 @@ const fillOf = (seat: HTMLElement): string => {
+     return cs.getPropertyValue(`--_mark-${name}`);
+ };
+ 
+-export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLElement | null>): Readonly<Ref<boolean>> {
++/** `carried` is true where the lens takes the choice (useDockLens). */
++export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLElement | null>, carried: () => boolean): Readonly<Ref<boolean>> {
+     const travels = ref(false);
+     let seat: HTMLElement | null = null;
+     let travel: Travel | null = null;
+@@ -77,6 +78,10 @@ export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLE
+         if (!run) return;
+         const [last, next] = [seat, destinationOf(run)];
+         if (next === last) return;
++        if (carried()) {
++            seat = next;
++            return stop();
++        }
+         const now = travel?.drop("mark");
+         seat = next;
+         if (!next || !shows(next) || (!now && !shows(last)) || readReducedMotion() || !document.timeline) return stop();
+diff --git a/src/components/dock/composables/useDockShellProps.ts b/src/components/dock/composables/useDockShellProps.ts
+index 1f819d288..5029f4a90 100644
+--- a/src/components/dock/composables/useDockShellProps.ts
++++ b/src/components/dock/composables/useDockShellProps.ts
+@@ -112,6 +112,9 @@ export interface DockProps {
+      * dock, e.g. `"Tools for Fund balance by year"`.
+      */
+     collapsedLabel?: string;
++    /** The current place's mark is a lens a hand can lift and slide along the row of places; let
++     *  go, it presses the one it lands on. On unless `false`. */
++    lens?: boolean;
+     /**
+      * The hover intent: how long, in ms, a pointer stays on a collapsed dock's face before
+      * the hover opens it, counted from the first real move on the face, a move off the
+diff --git a/src/components/dock/styles/controls/mark.css b/src/components/dock/styles/controls/mark.css
+index c8b561ef7..f9359c3d3 100644
+--- a/src/components/dock/styles/controls/mark.css
++++ b/src/components/dock/styles/controls/mark.css
+@@ -7,7 +7,7 @@
+  * the lightness and caps the chroma, so its word reads 4.5:1 in any hue; the hue is the site's.
+  * The seat reads these by its own rule, so a new colour or a new theme arrives by itself. */
+ @layer components {
+-    :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
++    :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+         --_mark: var(--dock-ink, var(--foreground));
+         --_mark-word: var(--_mark);
+         --_mark-fill: color-mix(in oklab, var(--_mark) 17%, transparent);
+@@ -15,26 +15,26 @@
+         --_mark-press: color-mix(in oklab, var(--_mark) 27%, transparent);
+         --_quiet: color-mix(in srgb, var(--dock-ink, var(--foreground)) 70%, transparent);
+     }
+-    .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
++    .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+         --_mark-fill: color-mix(in oklab, var(--_mark) 13%, transparent);
+-        --_mark-hover: color-mix(in oklab, var(--_mark) 16%, transparent);
+-        --_mark-press: color-mix(in oklab, var(--_mark) 19%, transparent);
++        --_mark-hover: color-mix(in oklab, var(--_mark) 14%, transparent);
++        --_mark-press: color-mix(in oklab, var(--_mark) 14%, transparent);
+     }
+     @supports (color: oklch(from red 0.5 min(c, 0.2) h)) {
+-        :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
++        :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+             --_mark: var(--_mark-toned, var(--dock-ink, var(--foreground)));
+             --_mark-toned: oklch(from var(--seat-tone) 0.44 min(c, 0.2) h);
+             --_mark-word: var(--_mark-toned-word, var(--dock-ink, var(--foreground)));
+             --_mark-toned-word: oklch(from var(--seat-tone) 0.27 min(c, 0.16) h);
+         }
+-        .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
++        .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+             --_mark-toned: oklch(from var(--seat-tone) 0.78 min(c, 0.2) h);
+             --_mark-toned-word: oklch(from var(--seat-tone) 0.92 min(c, 0.09) h);
+         }
+     }
+     @media (forced-colors: active) {
+         /* As strong as the dark scheme's own rule above. */
+-        :is(.dark, *) :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
++        :is(.dark, *) :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+             --_mark: Highlight;
+             --_mark-fill: Highlight;
+             --_mark-hover: Highlight;
+diff --git a/src/components/dock/styles/controls/seat.css b/src/components/dock/styles/controls/seat.css
+index 9154e2e73..4f62ad8ab 100644
+--- a/src/components/dock/styles/controls/seat.css
++++ b/src/components/dock/styles/controls/seat.css
+@@ -106,9 +106,14 @@
+ 
+     /* A SEAT THAT COULD BE CHOSEN and is not: a place beside the current one, a switch that is
+        off. A seat that only acts keeps the full ink. */
+-    :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :hover, :active, :focus-visible, [aria-expanded="true"]) {
++    :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, :focus-visible, [aria-expanded="true"]) {
+         color: var(--_quiet);
+     }
++    @media (hover: hover) {
++        :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, :focus-visible, [aria-expanded="true"]):hover {
++            color: var(--_ink);
++        }
++    }
+     @media (prefers-reduced-motion: reduce) {
+         :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
+             --duration-control: 150ms;
+diff --git a/src/components/dock/styles/dock.css b/src/components/dock/styles/dock.css
+index ed16cd652..5a894ce50 100644
+--- a/src/components/dock/styles/dock.css
++++ b/src/components/dock/styles/dock.css
+@@ -9,8 +9,7 @@
+  * are one shape. The layer reaches past the outline, so the blur near an end reads what lies
+  * past it. Its colour narrows the page's lightness (light: a quarter of white under the card;
+  * dark: three fifths of black), so the page's hue comes through and the words keep their
+- * contrast. `::before` is its lit edge, 1 px inside the same path: bright along the top, a
+- * faint shade along the foot. A cut layer casts no shadow, so the dock has none.
++ * contrast. `::before` is its edge, 1 px inside the same path: one even line of the ink. A cut layer casts no shadow, so the dock has none.
+  *
+  * Nothing that holds the layer has an opacity, a filter or a name for a view transition: each
+  * would leave the blur nothing of the page to sample. */
+@@ -26,28 +25,25 @@
+         --_dock-blur: blur(10px) saturate(1.5);
+         --_dock-clear: calc(var(--glass-level) * (1 - var(--dock-strength)));
+         --_dock-under: rgb(255 255 255) calc(25% * var(--_dock-clear));
+-        --_dock-sheen: rgb(255 255 255 / 0.34);
+-        --_dock-lit: rgb(255 255 255 / 0.95) 2rem, rgb(255 255 255 / 0.4) 40%, color-mix(in srgb, var(--shadow-color) 22%, transparent);
+         border-radius: var(--_dock-corner, 9999px);
+         /* The root is laid out where the dock lands; only what is drawn takes a press. */
+         pointer-events: none;
+     }
+     :is(.dark .glass-dock, .glass-dock.dark) {
+-        --dock-strength: 0.69;
++        --dock-strength: 0.78;
+         --_dock-under: rgb(0 0 0) calc(60% * var(--_dock-clear));
+-        --_dock-sheen: rgb(255 255 255 / 0.06);
+-        --_dock-lit: rgb(255 255 255 / 0.34) 2rem, rgb(255 255 255 / 0.09) 45%, rgb(255 255 255 / 0.16);
+     }
+     .glass-dock > * {
+         pointer-events: auto;
+     }
+     .glass-dock > .dock-glass {
+         position: absolute;
+-        inset: -2rem;
++        /* In px, as the outline is drawn (useDockGlass.ts, ROOM): larger text must not move it. */
++        inset: -32px;
+         z-index: -1;
+         /* The gap between two pieces, which useDockGlass reads. */
+         scroll-margin-top: var(--_dock-gap);
+-        background: linear-gradient(var(--_dock-sheen) 2rem, transparent 3.75rem) color-mix(in srgb, var(--card) calc(100% * (1 - var(--_dock-clear))), var(--_dock-under));
++        background-color: color-mix(in srgb, var(--card) calc(100% * (1 - var(--_dock-clear))), var(--_dock-under));
+         backdrop-filter: var(--_dock-blur);
+         transition:
+             background-color 150ms var(--_dock-fade),
+@@ -58,7 +54,7 @@
+         position: absolute;
+         inset: 0;
+         clip-path: var(--_dock-line);
+-        background: linear-gradient(var(--_dock-lit) calc(100% - 2rem));
++        background-color: var(--glass-border-floating);
+         pointer-events: none;
+     }
+     /* Before its first read, on a server's page, the group is one capsule. */
+@@ -123,7 +119,7 @@
+     }
+ 
+     /* Another part set in a dock is a seat: a capsule, with no glass of its own. */
+-    .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs, .segmented-tab, .segmented-lens *, .dark-mode-toggle-button, .button, .dock-layer-tab, .dock-layer-tab-indicator, .dock-layer--summary) {
++    .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs, .segmented-tab, .dark-mode-toggle-button, .button, .dock-layer-tab, .dock-layer-tab-indicator, .dock-layer--summary) {
+         border-radius: 9999px;
+     }
+     .glass-dock :is(.dark-mode-toggle-button, .segmented-tab, .button, .dock-layer-tab):focus-visible {
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 3c2fae8ca..2845e261a 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -106,6 +106,12 @@
+         --dock-run-reserve-inline: round(up, var(--dock-ring-reserve), 1px);
+         --dock-run-reserve-block: round(up, var(--dock-ring-reserve), 1px);
+     }
++    /* A side dock's run shows whole seats, so its clip may stand as far out as the next seat is:
++       the arc at its ends then clears a badge on a seat's corner. */
++    .glass-dock.expanded.vertical {
++        --dock-run-reserve-inline: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
++        --dock-run-reserve-block: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
++    }
+ 
+     /* ── THE BUDGET LAW ──────────────────────────────────────────────────────────
+        The run is the sole flexible member; everything else is counted. `.dock-layers`
+@@ -446,6 +452,17 @@
+         min-inline-size: 0;
+     }
+ 
++    /* A side dock's window is as many whole seats as its room holds, at their starts, and the
++       dock is no longer than that, so each end stands one pad from a whole seat. */
++    .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] {
++        flex: 0 0 auto;
++        block-size: var(--_dock-run-window);
++        & > :not(.dock-run-mark, [role="group"]),
++        & > [role="group"] > * {
++            scroll-snap-align: start;
++        }
++    }
++
+     /* An even window (two seats where three do not fit) has no centred rest that cuts no seat: its seats rest at their starts, whole, and the
+        current seat in the nearer middle slot (useDockRun's `centreFor`). */
+     .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole][data-run-window="even"] > :not(.dock-run-mark) {
+@@ -566,6 +583,57 @@
+         border-radius: inherit;
+     }
+ 
++    /* THE LENS (useDockLens, styles/glass/lens.css) is that mark in a hand. While it is drawn no
++       seat shows a mark or an answer to a pointer, and the run takes no snap. */
++    .glass-dock .dock-layers > .glass-lens {
++        z-index: 2;
++    }
++    /* A lens that lands under the pointer lands in the tone the seat will answer with. */
++    @media (hover: hover) {
++        .glass-dock .dock-run:has([aria-current]:not([aria-current="false"]):hover) ~ .glass-lens {
++            --_mark-fill: var(--_mark-hover);
++        }
++    }
++    .glass-dock .dock-run[data-lensed] {
++        scroll-snap-type: none;
++        cursor: grabbing;
++    }
++    .glass-dock .dock-run[data-lensed] :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) {
++        background-color: transparent !important;
++        color: var(--_quiet) !important;
++        -webkit-text-stroke-color: transparent !important;
++        transition: none;
++        &::before {
++            opacity: 0 !important;
++            transition: none;
++        }
++    }
++    /* Nor is the icon of the place it left filled or heavier, while it is in the hand. */
++    .glass-dock .dock-run:has(~ .glass-lens[data-slides]) :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) svg {
++        stroke-width: revert-layer;
++        &:is([data-fill], [data-fill] > *) {
++            fill: revert-layer;
++        }
++    }
++    .glass-dock .glass-lens .glass-lens__seat.glass-lens__seat {
++        position: absolute;
++        margin: 0;
++        background: none;
++        transition: none;
++    }
++    /* Along a run that shows every seat a slide is the lens's, across it the page's; in one that
++       pans, the current seat alone gives the lens. */
++    .glass-dock:not(.vertical)[data-lens]:is([data-run-fits], [data-run="plain"]) .dock-run:has([aria-current]:not([aria-current="false"])),
++    .glass-dock:not(.vertical)[data-lens] .dock-run [aria-current]:not([aria-current="false"]) {
++        touch-action: pan-y pinch-zoom;
++        -webkit-touch-callout: none;
++    }
++    .glass-dock.vertical[data-lens]:is([data-run-fits], [data-run="plain"]) .dock-run:has([aria-current]:not([aria-current="false"])),
++    .glass-dock.vertical[data-lens] .dock-run [aria-current]:not([aria-current="false"]) {
++        touch-action: pan-x pinch-zoom;
++        -webkit-touch-callout: none;
++    }
++
+     /* An idle run is no scroll container; a leaving one keeps its offset. */
+     .glass-dock :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
+         overflow: clip;
+diff --git a/src/components/dock/styles/shell.css b/src/components/dock/styles/shell.css
+index 3f8d5cb1d..8246b066b 100644
+--- a/src/components/dock/styles/shell.css
++++ b/src/components/dock/styles/shell.css
+@@ -30,7 +30,9 @@
+         flex-direction: column;
+         align-items: stretch;
+         justify-content: flex-start;
+-        max-block-size: var(--dock-max-block-size);
++        max-block-size: min(var(--dock-max-block-size), var(--_dock-room, 100dvh));
++        /* Never too short for one whole seat (useDockFit.ts), whatever holds it. */
++        min-block-size: var(--_dock-floor, 0) !important;
+         padding: var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem));
+         white-space: normal;
+     }
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index 3d2f5d7e0..4091c7840 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -183,7 +183,7 @@ src/components/tabs/
+ │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
+ │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
+ │   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
+-│   └── useStripLens.ts        # the mark: a lens that travels, stretches and can be dragged
++│   └── useStripLens.ts        # the mark: a lens that travels, stretches and can be lifted
+ ├── styles/
+ │   ├── segmented.css          # the strip, its lens and the rest paint
+ │   └── drag.css               # the `.glass-drag-*` classes the sortable list uses
+@@ -224,8 +224,10 @@ edit. A consumer row that wants the same colour-only hover writes
+   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
+   not hand-roll a second keyboard handler.
+ - `useStripLens`: the soft mark over the row. A second row of words, in the chosen ink, shows
+-  only where the lens lies. With `draggable` a finger can take it from where it is, a flight
+-  included, and it lands on the nearest option. Keys and ARIA are the strip's own.
++  only where the lens lies. A hand lifts it by a press on the chosen tab or a slide from any tab
++  (`lens`, on by default): it stands 6 px past the strip, shows its words 1.15 times larger, follows,
++  and lands on the nearest option. In a strip that pans, the chosen tab alone gives it. The motion is
++  `composables/motion/morph/lens.ts`, which the dock's places share. Keys and ARIA are the strip's own.
+ 
+ ---
+ 
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 57d77faa7..c69ef9f91 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -38,7 +38,7 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
+     orientation: "horizontal",
+     activation: "automatic",
+     responsive: false,
+-    draggable: false,
++    lens: true,
+ });
+ 
+ const motionAxis = useMotionAxis(() => props.motion);
+@@ -109,6 +109,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
+     vertical: isVertical,
+     activation: computed(() => props.activation),
+     containerRef,
++    scroller: () => scroller(),
+     indicatorRef,
+     buttonRefs,
+ });
+@@ -137,14 +138,15 @@ onBeforeUpdate(() => {
+ // THE LENS: the pill's mark, laid over the row (useStripLens). The measured indicator stays the
+ // strip's one record of where the selected tab is, and the underline's own mark.
+ const lensRef = ref<HTMLElement | null>(null);
+-const { held } = useStripLens({
++const lensOn = computed(() => props.lens && !isUnderline.value && (props.motion ?? "full") === "full");
++const { held, scroller } = useStripLens({
+     strip: containerRef,
+     port: portRef,
+     lens: lensRef,
+     tabs: buttonRefs,
+     selected: () => stripOptions.value.findIndex((option) => option.value === stripModel.value),
+     vertical: () => isVertical.value,
+-    draggable: () => props.draggable,
++    on: () => lensOn.value,
+     select: (idx) => select(stripOptions.value[idx]!.value, idx),
+ });
+ 
+@@ -201,7 +203,7 @@ function onMobileUpdate(value: unknown) {
+         :data-motion="motionAxis.dataMotion.value"
+         :data-shape="barShape"
+         :data-overflow="strip.overflow.value"
+-        :data-draggable="(props.draggable && !isUnderline) || undefined"
++        :data-draggable="lensOn || undefined"
+         :data-held="held || undefined"
+         :style="motionAxis.hostStyle.value"
+         :class="
+@@ -305,17 +307,21 @@ function onMobileUpdate(value: unknown) {
+                 </button>
+             </template>
+ 
+-            <!-- The lens: two windows, and the row again in the full ink. -->
+-            <div v-if="!isUnderline" ref="lensRef" class="segmented-lens" aria-hidden="true" inert>
+-                <div class="segmented-lens__near">
+-                    <div class="segmented-lens__far">
+-                        <div class="segmented-lens__row">
++            <!-- The lens, over the row: two windows, the row again in the full ink, and its line. -->
++            <div v-if="!isUnderline" ref="lensRef" class="glass-lens segmented-lens" aria-hidden="true" inert>
++                <div class="glass-lens__near">
++                    <div class="glass-lens__far">
++                        <div class="glass-lens__row">
+                             <span v-for="option in stripOptions" :key="option.value" class="segmented-lens__tab">
+                                 <span>
+                                     <slot name="option" :option="option" :active="true">{{ option.label }}</slot>
+                                 </span>
+                             </span>
+                         </div>
++                        <div class="glass-lens__edge">
++                            <div class="glass-lens__line"></div>
++                            <div class="glass-lens__cap"></div>
++                        </div>
+                     </div>
+                 </div>
+             </div>
+diff --git a/src/components/tabs/composables/stripStage.ts b/src/components/tabs/composables/stripStage.ts
+new file mode 100644
+index 000000000..141c9040a
+--- /dev/null
++++ b/src/components/tabs/composables/stripStage.ts
+@@ -0,0 +1,39 @@
++// The room a lens has on a strip that pans. A scroller cuts what stands past it on every side, so
++// a lens inside one could not stand out of its bar. While the lens is up, such a strip lends its
++// scroll to the port inside it (`data-lent`, segmented.css) and the lens stands beside the port:
++// the port still cuts the tabs at the strip's edge, and nothing cuts the lens. At rest the strip
++// is its own scroller, as a site finds it.
++import { revealInScroller } from "./useTabRovingFocus";
++
++export interface StripStage {
++    /** What scrolls the tabs now. */
++    scroller: () => HTMLElement | null;
++    /** Lend the scroll for a lens that lifts, or take it back; the selected tab comes into view. */
++    set: (up: boolean) => void;
++}
++
++export function createStripStage(
++    strip: () => HTMLElement | null,
++    port: () => HTMLElement | null,
++    lens: () => HTMLElement | null,
++    tab: () => HTMLElement | undefined,
++): StripStage {
++    let lent: { bar: HTMLElement; row: HTMLElement } | null = null;
++    const scroller = (): HTMLElement | null => lent?.row ?? strip();
++    return {
++        scroller,
++        set(up) {
++            // What was lent goes back to the strip it came from, whatever the row is now.
++            const [bar, row] = lent ? [lent.bar, lent.row] : [strip(), port()];
++            if (!bar || !row || up === !!lent || (up && !bar.hasAttribute("data-overflow"))) return;
++            const left = (lent ? row : bar).scrollLeft;
++            lent = up ? { bar, row } : null;
++            bar.toggleAttribute("data-lent", up);
++            const node = lens();
++            if (node) (up ? bar : row).append(node);
++            (up ? row : bar).scrollTo({ left, behavior: "instant" });
++            const at = tab();
++            if (at) revealInScroller(at);
++        },
++    };
++}
+diff --git a/src/components/tabs/composables/useStripLens.ts b/src/components/tabs/composables/useStripLens.ts
+index a217c4f01..b7b30bc56 100644
+--- a/src/components/tabs/composables/useStripLens.ts
++++ b/src/components/tabs/composables/useStripLens.ts
+@@ -1,23 +1,9 @@
+-// The strip's lens: the mark of the selected tab, laid over the row. It is a capsule of soft fill
+-// with a second copy of the row inside it, in the full ink and heavier, so whatever it covers
+-// reads as chosen. One spring moves it (playTravel), from a press, a key or a hand alike.
+-//
+-// Two windows, each as long as the strip, hold it: the near one's round end is the lens's near
+-// end, the far one's its far end, and the row inside moves back by both, so it stays on the row
+-// beneath. Each moves by `translate` alone.
+-//
+-// Where the site asks for it (`draggable`) a hand takes the lens where it is drawn, in flight or
+-// at rest, and it follows one to one. Let go, it lands on the tab nearest where it would come to
+-// rest. A hand anywhere else on the strip presses a tab or pans the strip, as before: one
+-// gesture has one owner from start to end.
++// The strip's lens (composables/motion/morph/lens.ts): the mark of the selected tab, laid over the
++// row at rest too. It holds a second copy of the row in the full ink and heavier, so whatever it
++// covers reads as chosen.
+ import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
+-import { dropOf, playTravel, REDUCED, shift, type Travel } from "../../../composables/motion/morph/playTravel";
+-import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+-
+-/** How far a hand moves before it drags, px, and how much longer each end is in the hand. */
+-const SLOP = 3;
+-/** The share of a second a thrown lens would run on. */
+-const THROW = 0.12;
++import { createLens } from "../../../composables/motion/morph/lens";
++import { createStripStage } from "./stripStage";
+ 
+ export interface UseStripLensOptions {
+     strip: Ref<HTMLElement | null>;
+@@ -26,207 +12,51 @@ export interface UseStripLensOptions {
+     tabs: Ref<HTMLElement[]>;
+     selected: () => number;
+     vertical: () => boolean;
+-    draggable: () => boolean;
++    on: () => boolean;
+     select: (index: number) => void;
+ }
+ 
+-export function useStripLens(o: UseStripLensOptions): { held: Ref<boolean> } {
++export function useStripLens(o: UseStripLensOptions): { held: Ref<boolean>; scroller: () => HTMLElement | null } {
+     const held = ref(false);
+-    /** The lens's box in the row's frame, and the row's length. */
+-    let box: number[] | null = null;
+-    let long = 0;
+-    let travel: Travel | null = null;
+-    let index = -1;
+-
+-    const k = (): 0 | 1 => (o.vertical() ? 1 : 0);
+-    const layers = (): HTMLElement[] => {
+-        const near = o.lens.value!.firstElementChild as HTMLElement;
+-        const far = near.firstElementChild as HTMLElement;
+-        return [near, far, far.firstElementChild as HTMLElement];
+-    };
+-    /** Where the two windows and the row in them stand for a lens from `a` to `b`. */
+-    const stand = (b: readonly number[]): Keyframe[] => {
+-        const at = (x: number) => (k() ? shift(0, x) : shift(x, 0));
+-        const [near, far] = [b[k()]!, b[k() + 2]!];
+-        return [at(near), at(far - long - near), at(long - far)];
+-    };
+-    function draw(b: number[]): void {
+-        box = b;
+-        layers().forEach((el, i) => (el.style.translate = String(stand(b)[i]!.translate)));
+-    }
+-    /** Lay the lens over the row, and read the selected tab's box in it. */
+-    function read(): number[] | null {
+-        const [strip, port, lens] = [o.strip.value, o.port.value, o.lens.value];
+-        const tab = o.tabs.value[o.selected()];
+-        if (!strip || !port || !lens || !tab?.offsetWidth) return null;
+-        const [all, p, t] = [strip, port, tab].map((el) => el.getBoundingClientRect()) as [DOMRect, DOMRect, DOMRect];
+-        const z = p.width / port.offsetWidth || 1;
+-        const pad = Number.parseFloat(getComputedStyle(strip)[k() ? "paddingTop" : "paddingLeft"]) || 0;
+-        // Along the strip the lens covers the row and its pad; across it, the strip.
+-        const at = [-strip.clientLeft, -strip.clientTop];
+-        const size = [strip.clientWidth, strip.clientHeight];
+-        at[k()]! += (k() ? p.top - all.top : p.left - all.left) / z - pad + (k() ? strip.scrollTop : strip.scrollLeft);
+-        at[1 - k()] = 0;
+-        size[k()] = long = (k() ? port.offsetHeight : port.offsetWidth) + 2 * pad;
+-        Object.assign(lens.style, { left: `${at[0]}px`, top: `${at[1]}px`, width: `${size[0]}px`, height: `${size[1]}px` });
+-        const x = (t.left - all.left) / z - strip.clientLeft + strip.scrollLeft - at[0]!;
+-        const y = (t.top - all.top) / z - strip.clientTop + strip.scrollTop - at[1]!;
+-        return [x, y, x + t.width / z, y + t.height / z];
+-    }
+-    /** Take the lens out of the air where it is drawn. */
+-    function take(): { at: number[]; v: number[] } {
+-        const now = travel?.drop("lens");
+-        travel?.cancel();
+-        travel = null;
+-        if (now) draw(now.at);
+-        return now ?? { at: box!, v: [0, 0, 0, 0] };
+-    }
+-    function land(): void {
+-        const to = read();
+-        if (o.lens.value) o.lens.value.toggleAttribute("data-drawn", !!to);
+-        o.strip.value?.toggleAttribute("data-lens", !!to);
+-        if (to) draw(to);
+-        index = o.selected();
+-    }
+-    function fly(v?: number[]): void {
+-        const to = read();
+-        if (!to || !box || !document.timeline) return land();
+-        const lens = o.lens.value!;
+-        index = o.selected();
+-        const from = take();
+-        if (readReducedMotion()) {
+-            // It goes out where it was and comes in where it lands.
+-            const half = { duration: REDUCED.duration / 2, easing: REDUCED.easing };
+-            void lens.animate({ opacity: [1, 0] }, half).finished.then(
+-                () => {
+-                    land();
+-                    lens.animate({ opacity: [0, 1] }, half);
+-                },
+-                () => {},
+-            );
+-            return;
+-        }
+-        const mine = (travel = playTravel(
+-            new Map([["lens", { from: from.at, to, v: v ?? from.v }]]),
+-            layers().map((el, i) => ({ el, at: (r) => stand(dropOf(r, "lens"))[i]! })),
+-        ));
+-        draw(to);
+-        void Promise.all(mine.animations.map((a) => a.finished)).then(
+-            () => {
+-                if (travel !== mine) return;
+-                mine.cancel();
+-                travel = null;
+-            },
+-            () => {},
+-        );
+-    }
+-
+-    // THE HAND.
+-    let hand: { id: number; start: number; at: number[]; moved: boolean; trail: Array<[number, number]> } | null = null;
+-    const along = (e: PointerEvent): number => {
+-        const r = o.lens.value!.getBoundingClientRect();
+-        return k() ? e.clientY - r.top : e.clientX - r.left;
+-    };
+-    function onDown(e: PointerEvent): void {
+-        if (!o.draggable() || !box || e.button !== 0 || !e.isPrimary) return;
+-        const now = travel?.drop("lens")?.at ?? box;
+-        const u = along(e);
+-        if (u < now[k()]! || u > now[k() + 2]!) return;
+-        // Text on the tab is not selected and the tab's own press still counts until it moves.
+-        hand = { id: e.pointerId, start: u, at: now, moved: false, trail: [[e.timeStamp, u]] };
+-        if (travel) take();
+-    }
+-    function onMove(e: PointerEvent): void {
+-        if (!hand || e.pointerId !== hand.id) return;
+-        const u = along(e);
+-        if (!hand.moved) {
+-            if (Math.abs(u - hand.start) < SLOP) return;
+-            hand.moved = held.value = true;
+-            // Within 3 px of the hand however fast it set out.
+-            hand.start += Math.sign(u - hand.start) * SLOP;
+-            o.strip.value!.setPointerCapture(e.pointerId);
+-        }
+-        hand.trail = [...hand.trail.filter(([t]) => e.timeStamp - t < 80), [e.timeStamp, u]];
+-        const size = hand.at[k() + 2]! - hand.at[k()]!;
+-        const pad = Math.max(0, hand.at[1 - k()]!);
+-        const near = Math.min(long - pad - size, Math.max(pad, hand.at[k()]! + u - hand.start));
+-        const more = Math.min(SLOP, pad, Math.abs(u - hand.start) / 4);
+-        const b = [...hand.at];
+-        [b[k()], b[k() + 2]] = [near - more, near + size + more];
+-        draw(b);
+-        // In a strip that scrolls, the strip follows the lens past its own end.
+-        const strip = o.strip.value!;
+-        const port = o.lens.value!.offsetLeft + near;
+-        if (!k() && strip.hasAttribute("data-overflow")) strip.scrollLeft = Math.min(port, Math.max(port + size - strip.clientWidth, strip.scrollLeft));
+-    }
+-    function onUp(e: PointerEvent): void {
+-        if (!hand || e.pointerId !== hand.id) return;
+-        const { moved, trail } = hand;
+-        hand = null;
+-        held.value = false;
+-        if (!moved) {
+-            if (index === o.selected() && box) fly();
+-            return;
+-        }
+-        // The press ends as a drag: it chooses by where it lands, and no tab is clicked.
+-        const mute = (c: Event) => c.stopImmediatePropagation();
+-        o.strip.value!.addEventListener("click", mute, { capture: true, once: true });
+-        setTimeout(() => o.strip.value?.removeEventListener("click", mute, true), 0);
+-        const [first, last] = [trail[0]!, trail.at(-1)!];
+-        const v = last[0] > first[0] && e.timeStamp - last[0] < 80 ? ((last[1] - first[1]) / (last[0] - first[0])) * 1000 : 0;
+-        const speed = [0, 1, 2, 3].map((i) => (i % 2 === k() ? v : 0));
+-        const rest = (box![k()]! + box![k() + 2]!) / 2 + v * THROW;
+-        const frame = o.lens.value!.getBoundingClientRect();
+-        const middle = (el: HTMLElement) => {
+-            const r = el.getBoundingClientRect();
+-            return k() ? r.top + r.height / 2 - frame.top : r.left + r.width / 2 - frame.left;
+-        };
+-        const [to] = o.tabs.value
+-            .map((el, i) => ({ i, off: Math.abs(middle(el) - rest), shut: (el as HTMLButtonElement).disabled }))
+-            .filter((x) => !x.shut && e.type !== "pointercancel")
+-            .sort((a, b) => a.off - b.off);
+-        if (to && to.i !== o.selected()) {
+-            thrown = speed;
+-            o.select(to.i);
+-        }
+-        if (o.selected() === index) fly(speed);
+-    }
+-    let thrown: number[] | undefined;
+-
+-    watch(
+-        () => o.selected(),
+-        () => {
+-            const v = thrown;
+-            thrown = undefined;
+-            fly(v);
+-        },
+-        { flush: "post" },
+-    );
+-    let ro: ResizeObserver | null = null;
++    const stage = createStripStage(() => o.strip.value, () => o.port.value, () => o.lens.value, () => o.tabs.value[o.selected()]);
++    const lens = createLens({
++        host: () => o.strip.value,
++        bar: () => o.strip.value,
++        lens: () => o.lens.value,
++        places: () => o.tabs.value,
++        copies: () => [...(o.lens.value?.querySelectorAll<HTMLElement>(".segmented-lens__tab") ?? [])],
++        chosen: o.selected,
++        vertical: o.vertical,
++        on: o.on,
++        rests: true,
++        pans: () => (o.strip.value?.hasAttribute("data-overflow") ? stage.scroller() : null),
++        choose: o.select,
++        stage: stage.set,
++        held: (now) => (held.value = now),
++        drawn: (now) => o.strip.value?.toggleAttribute("data-lens", now),
++    });
++    watch(o.selected, () => void lens.follow(), { flush: "post" });
+     watch(
+-        o.strip,
+-        (strip, _, clean) => {
+-            box = null;
+-            if (!strip || !o.lens.value) return;
+-            land();
+-            const on = { pointerdown: onDown, pointermove: onMove, pointerup: onUp, pointercancel: onUp } as Record<string, (e: PointerEvent) => void>;
+-            for (const [name, fn] of Object.entries(on)) strip.addEventListener(name, fn as EventListener);
+-            if (typeof ResizeObserver !== "undefined") {
+-                ro = new ResizeObserver(() => !travel && !hand && land());
+-                ro.observe(strip);
+-                ro.observe(o.port.value!);
+-            }
++        [o.strip, o.lens],
++        ([strip, node], _, clean) => {
++            if (!strip || !node) return;
++            lens.rest();
++            const off = lens.attach(strip);
++            const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => lens.rest());
++            for (const el of [strip, o.port.value, ...o.tabs.value]) if (el) ro?.observe(el);
++            // A live change of direction moves the row and resizes nothing.
++            const mo = typeof MutationObserver === "undefined" ? null : new MutationObserver(() => lens.rest());
++            mo?.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+             clean(() => {
+-                for (const [name, fn] of Object.entries(on)) strip.removeEventListener(name, fn as EventListener);
++                off();
+                 ro?.disconnect();
++                mo?.disconnect();
++                lens.stop();
+             });
+         },
+         { flush: "post" },
+     );
+-    onMounted(() => o.strip.value && !box && land());
+-    onBeforeUnmount(() => {
+-        ro?.disconnect();
+-        travel?.cancel();
+-    });
+-    return { held };
++    onMounted(() => lens.rest());
++    onBeforeUnmount(() => lens.stop());
++    return { held, scroller: stage.scroller };
+ }
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index c3b571f2c..f6dbf8e3b 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -114,6 +114,31 @@
+         display: none;
+     }
+ 
++    /* WHILE ITS LENS IS UP a strip that pans lends its scroll to the port (stripStage.ts), so the
++       lens can stand out of the bar: the port takes the strip's padding box, cuts the tabs where
++       the strip cut them, and carries its feather as a mask that stands still. */
++    .segmented-tabs[data-lent] {
++        overflow: visible;
++    }
++    .segmented-tabs[data-lent] > .segmented-tabs__port {
++        min-inline-size: 0;
++        margin: calc(-1 * var(--_strip-pad));
++        padding: var(--_strip-pad);
++        border-radius: inherit;
++        overflow-x: auto;
++        overscroll-behavior-x: contain;
++        scroll-padding-inline: var(--bouncy-track-trim);
++        scrollbar-width: none;
++    }
++    .segmented-tabs__port::-webkit-scrollbar {
++        display: none;
++    }
++    .segmented-tabs[data-lent][data-overflow]:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
++        animation: none;
++        mask-size: 100% 100%;
++        mask-position: 0 0;
++    }
++
+     /* THE PORT. The indicator and the tabs sit in one inner box, laid out as the strip
+        laid them before it: a row of equal columns, a column on the vertical axis, a
+        spaced row for the underline. The strip keeps its own box and paint, sizes to the
+@@ -297,61 +322,16 @@
+ 
+     /* THE LENS. The pill's mark lies over the row (useStripLens): the soft fill of the strip's
+        colour (`--seat-tone`, dock/styles/controls/mark.css) and, inside it, the row once more in
+-       the full ink and drawn heavier. The row beneath stands in the quiet ink, so what the lens
++       the full ink and drawn heavier; a hand lifts it (styles/glass/lens.css). The row beneath stands in the quiet ink, so what the lens
+        covers is what reads as chosen, a letter at a time. The measured indicator is not painted. */
+     .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
+         visibility: hidden;
+         transition: none;
+     }
+-    .segmented-lens,
+-    .segmented-lens :is(.segmented-lens__near, .segmented-lens__far, .segmented-lens__row) {
+-        position: absolute;
+-        inset: 0;
+-    }
+-    .segmented-lens {
+-        z-index: 2;
+-        overflow: clip;
+-        pointer-events: none;
+-        opacity: 0;
+-        border-radius: inherit;
+-    }
+-    .segmented-lens[data-drawn] {
+-        opacity: 1;
+-    }
+-    .segmented-lens__near {
+-        inset-block: var(--bouncy-track-trim);
+-    }
+-    .segmented-lens :is(.segmented-lens__near, .segmented-lens__far) {
+-        overflow: clip;
+-        border-radius: var(--bouncy-slider-radius);
+-    }
+-    /* A hand on the strip raises what will travel, so the first frame makes no layer. */
+-    .segmented-tabs:is(:hover, :active) .segmented-lens :is(.segmented-lens__near, .segmented-lens__far, .segmented-lens__row) {
+-        will-change: translate;
+-    }
+-    .segmented-lens__far {
+-        background-color: var(--_mark-fill);
+-        transition: background-color var(--duration-control) var(--ease-standard);
+-    }
+-    .segmented-lens .segmented-lens__row {
+-        display: grid;
+-        grid-auto-flow: column;
+-        grid-auto-columns: 1fr;
+-        padding-inline: var(--bouncy-track-trim);
+-        color: var(--_mark-word, var(--foreground));
+-        -webkit-text-stroke: 0.7px;
+-    }
+-    .segmented-tabs--vertical .segmented-lens__near {
+-        inset: 0 var(--bouncy-track-trim);
+-    }
+-    .segmented-tabs--vertical .segmented-lens .segmented-lens__row {
+-        display: flex;
+-        flex-direction: column;
+-        padding-inline: 0;
+-        padding-block: var(--bouncy-track-trim);
+-    }
+-    /* The second row's tabs take the tab's own box (`.segmented-tab`, below). */
++    /* The second row's tabs lie on the tabs beneath (useStripLens places them). */
+     .segmented-lens__tab {
++        position: absolute;
++        box-sizing: border-box;
+         white-space: nowrap;
+         padding: 0.25rem 0.625rem;
+         font-size: var(--type-caption);
+@@ -378,30 +358,32 @@
+     .segmented-tabs:is([data-held], :has(.segmented-tab[data-active]:active)) {
+         --_mark-fill: var(--_mark-press);
+     }
++    /* A slide along a strip that shows every tab is the lens's, from any of them, and across it
++       the page's. In a strip that pans, the lens is taken by the selected tab alone. */
+     .segmented-tabs[data-draggable] .segmented-tab[data-active] {
+         cursor: grab;
+-        touch-action: pan-y;
+     }
++    .segmented-tabs[data-draggable]:not([data-overflow]),
++    .segmented-tabs[data-draggable] .segmented-tab[data-active] {
++        touch-action: pan-y pinch-zoom;
++        -webkit-touch-callout: none;
++    }
++    .segmented-tabs--vertical[data-draggable],
+     .segmented-tabs--vertical[data-draggable] .segmented-tab[data-active] {
+-        touch-action: pan-x;
++        touch-action: pan-x pinch-zoom;
+     }
+     .segmented-tabs[data-held],
+     .segmented-tabs[data-held] .segmented-tab {
+         cursor: grabbing;
+     }
+-    @media (forced-colors: active) {
+-        .segmented-lens {
+-            forced-color-adjust: none;
+-        }
+-    }
+-
+     /* The JS-measured glide. The indicator is moved by inline `translate`/`width`
+        writes; every channel it owns is animated here, in one list. */
+     @media (prefers-reduced-motion: no-preference) {
+         /* A strip that brings a tab into view glides to it: a scroll that names no
+            behaviour of its own (`useStripOverflow`'s, a press's `scrollIntoView`) takes
+            the strip's. */
+-        .segmented-tabs {
++        .segmented-tabs,
++        .segmented-tabs__port {
+             scroll-behavior: smooth;
+         }
+ 
+@@ -484,9 +466,12 @@
+     }
+ 
+     /* Hover on an inactive pill tab is colour only: the label moves toward full ink
+-       by `--hover-ink-mix`. No scale, no lift, no catch-light. */
+-    .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
+-        color: color-mix(in oklab, var(--muted-foreground), var(--foreground) var(--hover-ink-mix));
++       by `--hover-ink-mix`. No scale, no lift, no catch-light. For a pointer that hovers: a
++       finger's tap leaves `:hover` on its tab, and a slide away does not take it off. */
++    @media (hover: hover) {
++        .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
++            color: color-mix(in oklab, var(--muted-foreground), var(--foreground) var(--hover-ink-mix));
++        }
+     }
+ 
+     .segmented-tab.is-disabled {
+@@ -607,7 +592,9 @@
+         color: var(--muted-foreground);
+     }
+ 
+-    .segmented-tabs--underline .segmented-tab:hover {
+-        color: color-mix(in oklab, var(--foreground) 70%, transparent);
++    @media (hover: hover) {
++        .segmented-tabs--underline .segmented-tab:hover {
++            color: color-mix(in oklab, var(--foreground) 70%, transparent);
++        }
+     }
+ }
+diff --git a/src/components/tabs/types.ts b/src/components/tabs/types.ts
+index d2c0db8e0..53a0d296b 100644
+--- a/src/components/tabs/types.ts
++++ b/src/components/tabs/types.ts
+@@ -85,10 +85,11 @@ export interface SegmentedTabsProps<V extends string = string> {
+      */
+     responsive?: boolean | SegmentedTabsResponsive<V>;
+     /**
+-     * A hand can drag the pill's lens along the strip; let go, it lands on the nearest tab. It
+-     * adds to the press and the keys and replaces neither. Off unless asked for.
++     * The pill's mark is a lens a hand can lift: pressed or slid along the strip it stands out,
++     * magnifies what it covers and follows; let go, it lands on the nearest tab. It adds to the
++     * press and the keys and replaces neither. On unless `false`.
+      */
+-    draggable?: boolean;
++    lens?: boolean;
+     /** Motion weight. Reduced motion forces `full → reduced`: the lens crosses in place. */
+     motion?: Motion;
+     class?: HTMLAttributes["class"];
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index d21fed5a6..0b3f6b4db 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -506,8 +506,6 @@ defineExpose({ value });
+         inline-size: var(--timeline-track-h);
+         border-radius: var(--radius-pill);
+         background: var(--tl-accent);
+-        /* The library's ONE lit leg, not a second white minted beside it. */
+-        box-shadow: var(--glass-rim-top);
+         transform: scaleX(var(--stretch, 1)) scaleY(calc(1 / var(--stretch, 1)));
+         pointer-events: none;
+     }
+diff --git a/src/composables/glass/vSpecular.ts b/src/composables/glass/vSpecular.ts
+index dd643e75e..d86af3d90 100644
+--- a/src/composables/glass/vSpecular.ts
++++ b/src/composables/glass/vSpecular.ts
+@@ -4,7 +4,7 @@
+ // (`docs/precepts/affordance-map.md` — the closed five-primitive
+ // set: hover-lift · gleam-track · press-squish · drag-morph · focus-ring). It feeds the
+ // host `--mouse-x/y` write; the armed class's `::before` recipe (glass/material.css) maps
+-// it onto the typed `--specular-x/y` channel and reads the `--glass-specular-intensity-{rest,hover,active}`
++// it onto the typed `--specular-x/y` channel
+ // rungs — so the gleam WAKES on hover (intensity rest 0 → hover) and ILLUMINATES under
+ // the touch-point on press (→ active), the iOS-27 touch-illumination coupled to the
+ // PRESS-SQUISH leg. The position-tracked write rides `--ease-standard` (motion-canon §6
+diff --git a/src/composables/motion/morph/lens.ts b/src/composables/motion/morph/lens.ts
+new file mode 100644
+index 000000000..0368f6dda
+--- /dev/null
++++ b/src/composables/motion/morph/lens.ts
+@@ -0,0 +1,643 @@
++// The lens: the chosen mark of a row, lifted under a hand. It stands out past its bar, its words
++// and icons larger, follows the hand one to one, and lands on the nearest place.
++//
++// The page beneath cannot be bent in Safari, so the lens carries the row's second copy, scaled
++// about the lens's own centre. Two windows hold it: the near one's round end is the lens's near
++// end and it alone is scaled, so an end stays round at every height; the far one's is the other
++// end. The copy moves back by both. The frame round them is where the lens may stand.
++// The lens is clear, so each place under it is masked by the lens's own span along the row: no
++// word is read twice, and what is behind the row shows between the words.
++//
++// A lift, a flight and a landing are played by the browser (playTravel). In the hand one frame
++// loop writes the same parts from the last pointer event, and it stops when nothing moves.
++import { nextTick } from "vue";
++import { readReducedMotion } from "../core/useReducedMotion";
++import { motionTempo } from "../core/motionTempo";
++import { springPreset } from "../spring/springPresets";
++import { dropOf, playTravel, REDUCED, type Course, type Read, type Travel } from "./playTravel";
++
++/** Past the bar on every side, px; how much larger the row reads. */
++const OUT = 6;
++const LARGER = 0.15;
++/** How far a hand moves along the row before it takes the lens, px. */
++const SLOP = 6;
++/** The rear edge trails by its speed times this, ms, and by this much at most, px. */
++const LAG = 24;
++const LONGER = 19;
++/** The share of a second a thrown lens runs on, and how fast a row pans at its edge, px a frame. */
++const THROW = 0.12;
++const PAN = 9;
++/** How far past its place a mask reaches, px, so a ring or a badge outside the box shows. */
++const PAST = 24;
++const WHOLE = `calc(100% + ${2 * PAST}px)`;
++
++export interface LensOptions {
++    /** What takes the hand: the row's box. */
++    host: () => HTMLElement | null;
++    /** The bar the lens stands out of. */
++    bar: () => HTMLElement | null;
++    lens: () => HTMLElement | null;
++    places: () => HTMLElement[];
++    chosen: () => number;
++    /** The copies in the lens, one a place, in the same order. */
++    copies: () => HTMLElement[];
++    vertical: () => boolean;
++    on: () => boolean;
++    /** Whether the lens is drawn at rest, or only while it is up. */
++    rests: boolean;
++    /** The row's own scroller, while it hides something. */
++    pans: () => HTMLElement | null;
++    choose: (index: number) => void;
++    /** It is about to lift, or is at rest: a row that would cut it makes room, and takes it back. */
++    stage?: (up: boolean) => void;
++    /** How long a site may take to answer a choice, ms, before the lens goes back. */
++    patience?: number;
++    /** The hand has it, or has let go. */
++    held?: (held: boolean) => void;
++    /** The lens is drawn, or gone. */
++    drawn?: (drawn: boolean) => void;
++}
++export interface Lens {
++    /** Draw it where the chosen place is laid. */
++    rest(): void;
++    /** The choice moved: travel there. True where the lens carries it. */
++    follow(): boolean;
++    /** Neither held nor in flight. */
++    idle(): boolean;
++    attach(host: HTMLElement): () => void;
++    stop(): void;
++}
++
++/** What a copy of a place may not carry: a name, a role, a target, an id. */
++const DROPPED = /^(id|name|href|for|role|tabindex|title|aria-.*|data-testid|data-state|data-glass-dock-seat|autofocus)$/;
++export function copyOf(place: HTMLElement): HTMLElement {
++    const copy = place.cloneNode(true) as HTMLElement;
++    for (const el of [copy, ...copy.querySelectorAll("*")]) for (const { name } of [...el.attributes]) if (DROPPED.test(name)) el.removeAttribute(name);
++    return copy;
++}
++/** A lens for a row that has none in its markup. */
++export function lensNode(className = ""): HTMLElement {
++    const node = document.createElement("div");
++    node.className = `glass-lens ${className}`.trim();
++    node.setAttribute("aria-hidden", "true");
++    node.inert = true;
++    let into: HTMLElement = node;
++    for (const name of ["near", "far", "row", "edge", "line", "cap"]) {
++        const el = document.createElement("div");
++        el.className = `glass-lens__${name}`;
++        into.append(el);
++        if (name === "near" || name === "far" || name === "edge") into = el;
++    }
++    return node;
++}
++
++type Box = number[];
++/** How much an ancestor scales the page: a layout width is a whole number, so near 1 is 1. */
++const scaleOf = (el: HTMLElement, width: number): number => {
++    const z = width / el.offsetWidth || 1;
++    return Math.abs(z - 1) * el.offsetWidth < 1 ? 1 : z;
++};
++const px = (n: number): string => `${n.toFixed(3)}px`;
++const between = (lo: number, x: number, hi: number): number => Math.max(lo, Math.min(hi, x));
++
++export function createLens(o: LensOptions): Lens {
++    let boxes: Box[] = [];
++    /** Where it stands, its stretch apart: the box, the lift (0 to 1) and how far a rear edge trails. */
++    let box: Box | null = null;
++    let lift = 0;
++    let trail = 0;
++    let travel: Travel | null = null;
++    let index = -1;
++    /** What it is laid by: how far each edge grows, a window's length, the bar's room. */
++    let [grow, long, high] = [0, 0, 0];
++    let up = false;
++    let flight = 0;
++
++    const k = (): 0 | 1 => (o.vertical() ? 1 : 0);
++    const mid = (b: Box): number => (b[k()]! + b[k() + 2]!) / 2;
++    const size = (b: Box): number => b[k() + 2]! - b[k()]!;
++    const parts = (): HTMLElement[] => {
++        const near = o.lens()!.firstElementChild as HTMLElement;
++        const far = near.firstElementChild as HTMLElement;
++        const [row, edge] = far.children;
++        return [near, far, row as HTMLElement, edge!.firstElementChild as HTMLElement];
++    };
++    /** Every part, for a lens drawn at `b` and lifted by `l`. */
++    function stand(b: Box, l: number): Keyframe[] {
++        const i = k();
++        const at = (u: number, v: number): string => (i ? `${px(v)} ${px(u)}` : `${px(u)} ${px(v)}`);
++        const s = 1 + (2 * grow * l) / high;
++        const m = 1 + LARGER * l;
++        const [u, v] = [b[i]! - grow * l, b[1 - i]! - grow * l];
++        const length = (size(b) + 2 * grow * l) / s;
++        const [cu, cv] = [mid(b), (b[1 - i]! + b[3 - i]!) / 2];
++        const far = length - long;
++        return [
++            { translate: at(u, v), scale: `${s}` },
++            { translate: at(far, 0) },
++            { translate: at((cu * (1 - m) - u) / s - far, (cv * (1 - m) - v) / s), scale: `${m / s}` },
++            { translate: at(-far, 0) },
++        ];
++    }
++    /** The box as drawn: its rear edge trailing. */
++    const stretched = (b: Box, t: number): Box => b.map((x, i) => (i % 2 !== k() ? x : i < 2 ? x - Math.max(0, t) : x + Math.max(0, -t)));
++    /** What a place shows beside a lens at `b`, lifted by `l`: its two masks' sizes, before and after. */
++    function beside(place: Box, b: Box, l: number): string {
++        const i = k();
++        const [from, to] = [b[i]! - grow * l, b[i + 2]! + grow * l];
++        const length = size(place);
++        return [from - place[i]!, place[i + 2]! - to].map((x) => px(between(0, x + PAST, length + 2 * PAST))).map((x) => (i ? `${WHOLE} ${x}` : `${x} ${WHOLE}`)).join(", ");
++    }
++    let cut: HTMLElement[] = [];
++    /** Mask the places, or give them back whole. */
++    function mask(on: boolean): void {
++        const next = on ? o.places() : [];
++        for (const el of cut) if (!next.includes(el)) (el.removeAttribute("data-lens-cut"), (el.style.maskSize = ""));
++        for (const el of next) if (!cut.includes(el)) el.setAttribute("data-lens-cut", k() ? "y" : "x");
++        cut = next;
++    }
++    function draw(): void {
++        const b = stretched(box!, trail);
++        const at = stand(b, lift);
++        parts().forEach((el, i) => Object.assign(el.style, at[i]));
++        cut.forEach((el, n) => {
++            const to = boxes[n] && beside(boxes[n]!, b, lift);
++            if (to && el.style.maskSize !== to) el.style.maskSize = to;
++        });
++    }
++    /** A lens that stands outside the row's scroller, so that it is not cut by it, goes where the
++     *  scroller carries the row. */
++    let port: HTMLElement | null = null;
++    let origin = 0;
++    const scrollOf = (el: HTMLElement): number => (k() ? el.scrollTop : el.scrollLeft);
++    function carry(): void {
++        const lens = o.lens();
++        if (port && hand?.slides) hand.scrolled = scrollOf(port) - hand.from;
++        if (!port || !lens || port.contains(lens)) return;
++        const by = px(origin - scrollOf(port));
++        lens.style.translate = k() ? `0 ${by}` : `${by} 0`;
++    }
++    function follows(to: HTMLElement | null): void {
++        port?.removeEventListener("scroll", carry);
++        port = to;
++        port?.addEventListener("scroll", carry, { passive: true });
++        if (port) origin = scrollOf(port);
++    }
++    function show(on: boolean): void {
++        if (!on) follows(null);
++        o.lens()?.toggleAttribute("data-drawn", on);
++        o.drawn?.(on);
++    }
++
++    /** Read the row, and lay the frame over it with `room` px to spare on every side. */
++    function read(lifts: boolean): boolean {
++        const [lens, bar] = [o.lens(), o.bar()];
++        const places = o.places();
++        if (!lens || !bar || !places[0]?.offsetWidth) return false;
++        const i = k();
++        lens.style.translate = "";
++        follows(o.pans());
++        const rects = places.map((el) => el.getBoundingClientRect());
++        const was = lens.getBoundingClientRect();
++        const z = scaleOf(places[0]!, rects[0]!.width);
++        const all = [Math.min(...rects.map((r) => r.left)), Math.min(...rects.map((r) => r.top)), Math.max(...rects.map((r) => r.right)), Math.max(...rects.map((r) => r.bottom))];
++        const b = bar.getBoundingClientRect();
++        high = (i ? rects[0]!.width : rects[0]!.height) / z;
++        const gap = Math.max(0, Math.min(i ? all[0]! - b.left : all[1]! - b.top, i ? b.right - all[2]! : b.bottom - all[3]!) / z);
++        grow = lifts ? Math.min(gap + OUT, room(lens, all, z)) : 0;
++        const styles = getComputedStyle(lens);
++        const left = (Number.parseFloat(styles.left) || 0) + (all[0]! - was.left) / z - grow;
++        const top = (Number.parseFloat(styles.top) || 0) + (all[1]! - was.top) / z - grow;
++        const span = [(all[2]! - all[0]!) / z + 2 * grow, (all[3]! - all[1]!) / z + 2 * grow];
++        boxes = rects.map((r) => [(r.left - all[0]!) / z + grow, (r.top - all[1]!) / z + grow, (r.right - all[0]!) / z + grow, (r.bottom - all[1]!) / z + grow]);
++        const radius = Math.min(Number.parseFloat(getComputedStyle(places[0]!).borderTopLeftRadius) || 0, high / 2, ...boxes.map((x) => size(x) / 2));
++        // Longer than it can be drawn by an end, so an outline's other end is never in the window.
++        long = Math.ceil(Math.max(...boxes.map(size)) + 2 * grow + LONGER + high);
++        Object.assign(lens.style, { left: px(left), top: px(top), width: px(span[0]!), height: px(span[1]!) });
++        lens.toggleAttribute("data-y", !!i);
++        lens.style.setProperty("--_lens-r", px(radius));
++        lens.style.setProperty("--_lens-line", px(1 / (1 + (2 * grow) / high)));
++        for (const el of [parts()[0]!, parts()[1]!, parts()[3]!]) Object.assign(el.style, { width: px(i ? high : long), height: px(i ? long : high) });
++        o.copies().forEach((el, n) => {
++            const at = boxes[n];
++            if (at) Object.assign(el.style, { left: px(at[0]!), top: px(at[1]!), width: px(at[2]! - at[0]!), height: px(at[3]! - at[1]!) });
++        });
++        return true;
++    }
++    /** What a box that clips, or the window, leaves on every side of the row. */
++    function room(lens: HTMLElement, all: number[], z: number): number {
++        // A row that pans hides places past its ends, so only the room across it counts.
++        const pans = !!o.pans();
++        const gaps = (l: number, t: number, r: number, b: number): number =>
++            Math.min(...[all[0]! - l, all[1]! - t, r - all[2]!, b - all[3]!].filter((_, n) => !pans || n % 2 !== k()));
++        let least = gaps(0, 0, document.documentElement.clientWidth, window.innerHeight);
++        for (let el = lens.parentElement; el && el !== document.body; el = el.parentElement) {
++            const cs = getComputedStyle(el);
++            if (cs.overflowX === "visible" && cs.overflowY === "visible" && !/paint|strict|content/.test(cs.contain)) continue;
++            const r = el.getBoundingClientRect();
++            const [x, y] = [r.left + el.clientLeft * z, r.top + el.clientTop * z];
++            least = Math.min(least, gaps(x, y, x + el.clientWidth * z, y + el.clientHeight * z));
++        }
++        return Math.max(0, least / z);
++    }
++
++    /** Take it out of the air where it is drawn, and lay it again with `lifts` room. */
++    function take(lifts = true): Box | null {
++        const now = travel?.now("lens");
++        const drop = travel?.drop("lens");
++        const [i, was] = [k(), boxes[0]];
++        let [at, v] = [box, [0, 0, 0, 0]];
++        if (travel && now && drop) {
++            [at, v] = [now.at, now.v];
++            trail = travel.now("trail")!.at[0]! + (now.at[i]! - drop.at[i]! || now.at[i + 2]! - drop.at[i + 2]!);
++            lift = travel.now("lift")!.at[0]! / 100;
++        }
++        flight++;
++        travel?.cancel();
++        travel = null;
++        const lifted = lift * grow;
++        if (!read(lifts || lift > 0)) return null;
++        // The frame may have moved round the row, and the lift is of another height now.
++        if (at && was) at = at.map((x, n) => x + boxes[0]![n % 2]! - was[n % 2]!);
++        if (grow) lift = Math.min(1, lifted / grow);
++        box = at ? [...at] : [...boxes[o.chosen()]!];
++        return v;
++    }
++
++    function rest(): void {
++        if (travel || hand || waits) return;
++        o.stage?.(false);
++        index = o.chosen();
++        [lift, trail] = [0, 0];
++        up = false;
++        const there = index >= 0 && read(false) && !!boxes[index];
++        // One that is not drawn at rest is laid at the chosen place when it next lifts.
++        box = there && o.rests ? [...boxes[index]!] : null;
++        if (box) draw();
++        o.lens()?.removeAttribute("data-lifted");
++        o.lens()?.removeAttribute("data-lands");
++        mask(false);
++        show(there && o.rests);
++    }
++
++    /** Travel: to a box, at a lift, from where it is drawn. */
++    function play(to: Box, height: number, v: number[], then: () => void): void {
++        const mine = ++flight;
++        const courses = new Map<unknown, Course>([
++            ["lens", { from: box!, to, v }],
++            ["lift", { from: [lift * 100], to: [height * 100] }],
++            // The stretch it had in the hand goes as the flight's own comes.
++            ["trail", { from: [trail], to: [0] }],
++        ]);
++        const drawn = (r: Read): [Box, number] => [stretched(dropOf(r, "lens"), r("trail")[0]!), r("lift")[0]! / 100];
++        const run = (travel = playTravel(courses, [
++            ...parts().map((el, n) => ({ el, at: (r: Read) => stand(...drawn(r))[n]! })),
++            ...cut.flatMap((el, n) => (boxes[n] ? [{ el, at: (r: Read) => ({ maskSize: beside(boxes[n]!, ...drawn(r)) }) }] : [])),
++        ]));
++        [box, lift, trail] = [[...to], height, 0];
++        draw();
++        void Promise.all(run.animations.map((a) => a.finished)).then(
++            () => {
++                if (flight !== mine) return;
++                run.cancel();
++                travel = null;
++                then();
++            },
++            () => {},
++        );
++    }
++
++    let waits: ReturnType<typeof setTimeout> | 0 = 0;
++    /** Fly to a place and come to rest there; where the site has not taken it, go back. */
++    function land(to: number, v: number[]): void {
++        const lens = o.lens()!;
++        index = to;
++        lens.toggleAttribute("data-lands", lift > 0);
++        lens.removeAttribute("data-lifted");
++        const home = (): void => {
++            const settle = (): void => {
++                clearTimeout(waits);
++                waits = 0;
++                const now = o.chosen();
++                if (now === to || now < 0) {
++                    const mine = flight;
++                    const ending = lens.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
++                    void Promise.allSettled(ending.map((a) => a.finished)).then(() => flight === mine && rest());
++                }
++                else land(now, [0, 0, 0, 0]);
++            };
++            if (o.chosen() !== to && o.patience) waits = setTimeout(settle, o.patience);
++            else settle();
++        };
++        const end = boxes[to];
++        if (!end) {
++            up = false;
++            return rest();
++        }
++        if (readReducedMotion() || !document.timeline) return cross(end, home);
++        play(end, 0, v, home);
++    }
++    /** Reduce Motion: out where it was, in where it lands. */
++    function cross(to: Box, then: () => void): void {
++        const mine = ++flight;
++        const lens = o.lens()!;
++        const place = (): void => {
++            [box, lift, trail] = [[...to], 0, 0];
++            draw();
++        };
++        if (!document.timeline) return (place(), then());
++        const half = { duration: REDUCED.duration / 2, easing: REDUCED.easing };
++        void lens.animate({ opacity: [1, 0] }, half).finished.then(
++            () => {
++                if (flight !== mine) return;
++                place();
++                lens.animate({ opacity: [0, 1] }, half);
++                then();
++            },
++            () => {},
++        );
++    }
++
++    function follow(): boolean {
++        if (hand?.slides) return true;
++        if (waits) {
++            clearTimeout(waits);
++            waits = 0;
++            if (o.chosen() !== index) land(o.chosen(), [0, 0, 0, 0]);
++            else rest();
++            return true;
++        }
++        if (o.chosen() === index) return up || o.rests;
++        if (!o.rests && !up) {
++            index = o.chosen();
++            return false;
++        }
++        const lifted = lift > 0 || !!travel;
++        const v = box ? take(lifted) : null;
++        if (!v || o.chosen() < 0) {
++            rest();
++            return true;
++        }
++        land(o.chosen(), v);
++        return true;
++    }
++
++    // THE HAND.
++    interface Hand {
++        readonly id: number;
++        /** Where it pressed and where it is, along the row and across it, in the window. */
++        readonly down: readonly [number, number];
++        at: number;
++        /** The point of the lens it holds, from the lens's centre. */
++        grip: number;
++        readonly inside: boolean;
++        slides: boolean;
++        path: Array<[number, number]>;
++        /** What is left of the way to the hand, and its speed. */
++        off: number;
++        speed: number;
++        /** The row's zero in the window, how far the row has scrolled since, and from where. */
++        zero: number;
++        zoom: number;
++        scrolled: number;
++        from: number;
++        /** What a row that pans shows, from the same zero. */
++        seen: readonly [number, number] | null;
++    }
++    let hand: Hand | null = null;
++    let raf = 0;
++    let last = 0;
++
++    /** The lens's box about a centre: as long as the places it is between. */
++    function boxAt(c: number): Box {
++        const order = [...boxes].sort((a, b) => mid(a) - mid(b));
++        const n = Math.max(1, order.findIndex((b) => mid(b) >= c));
++        const [a, b] = [order[n - 1]!, order[n] ?? order[n - 1]!];
++        const p = mid(b) > mid(a) ? between(0, (c - mid(a)) / (mid(b) - mid(a)), 1) : 0;
++        const half = (size(a) * (1 - p) + size(b) * p) / 2;
++        const out = [...a];
++        [out[k()], out[k() + 2]] = [c - half, c + half];
++        return out;
++    }
++    const ends = (): [number, number] => [Math.min(...boxes.map(mid)), Math.max(...boxes.map(mid))];
++    const reach = (): number => {
++        const [lo, hi] = ends();
++        return between(lo, (hand!.at - hand!.zero) / hand!.zoom + hand!.scrolled - hand!.grip, hi);
++    };
++    /** A row that hides places pans under a lens held at its edge; how far past the edge the lens
++     *  would stand while it does. */
++    function pan(b: Box): number {
++        if (!port || !hand?.seen) return 0;
++        const i = k();
++        const over = Math.min(0, b[i]! - grow - hand.scrolled - hand.seen[0]) || Math.max(0, b[i + 2]! + grow - hand.scrolled - hand.seen[1]);
++        if (Math.abs(over) < 0.5) return 0;
++        const was = hand.scrolled;
++        port.scrollBy({ [i ? "top" : "left"]: between(-PAN, over, PAN), behavior: "instant" });
++        carry();
++        const left = over - (hand.scrolled - was);
++        return hand.scrolled === was ? 0 : Math.sign(over) * Math.max(0, Math.abs(left) - OUT);
++    }
++    function frame(now: number): void {
++        raf = 0;
++        if (!hand?.slides) return;
++        const calm = readReducedMotion();
++        let dt = between(1, now - last, 34);
++        last = now;
++        const was = mid(box!);
++        const spring = springPreset("dock");
++        const omega = (2 * Math.PI) / (spring.response * motionTempo());
++        const turn = (x: number, v: number, h: number): number => v - (omega * omega * x + 2 * spring.dampingFraction * omega * v) * h;
++        const before = was - trail;
++        const ms = dt;
++        for (; dt > 0; dt -= 2) {
++            const h = Math.min(2, dt) / 1000;
++            hand.speed = turn(hand.off, hand.speed, h);
++            hand.off += hand.speed * h;
++            rise = turn(lift - 1, rise, h);
++            lift += rise * h;
++        }
++        if (calm) [hand.off, hand.speed, lift, rise] = [0, 0, 0, 0];
++        if (Math.abs(hand.off) < 0.1 && Math.abs(hand.speed) < 4) [hand.off, hand.speed] = [0, 0];
++        if (!calm && Math.abs(lift - 1) < 0.002 && Math.abs(rise) < 0.05) [lift, rise] = [1, 0];
++        const [lo, hi] = ends();
++        let c = between(lo, reach() + hand.off, hi);
++        c -= pan(boxAt(c));
++        box = boxAt(c);
++        // The rear edge keeps a clock of its own behind the centre.
++        trail = calm ? 0 : between(-LONGER, c - (before + (c - before) * (1 - Math.exp(-ms / LAG))), LONGER);
++        if (Math.abs(trail) < 0.05) trail = 0;
++        draw();
++        const done = hand.off === 0 && trail === 0 && (calm || lift === 1) && Math.abs(reach() - mid(box)) < 0.05;
++        if (!done) raf = requestAnimationFrame(frame);
++    }
++    let rise = 0;
++    function wake(): void {
++        if (raf || !hand?.slides) return;
++        last = performance.now() - 8;
++        raf = requestAnimationFrame(frame);
++    }
++
++    const spot = (e: PointerEvent): number => (k() ? e.clientY : e.clientX);
++    function onDown(e: PointerEvent): void {
++        if (!o.on() || hand || e.button !== 0 || !e.isPrimary || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
++        const chosen = o.chosen();
++        const places = o.places();
++        if (chosen < 0 || places.length < 2 || !(e.target instanceof Element)) return;
++        const lens = o.lens();
++        if (!lens) return;
++        // On the lens where it is drawn, else on a place of a row that shows them all.
++        const live = up || o.rests ? travel?.drop("lens")?.at ?? box : null;
++        let inside: boolean;
++        if (live) {
++            const r = lens.getBoundingClientRect();
++            const u = spot(e) - (k() ? r.top : r.left);
++            const g = grow * (travel ? travel.now("lift")!.at[0]! / 100 : lift);
++            inside = u >= live[k()]! - g && u <= live[k() + 2]! + g;
++        } else inside = places[chosen]!.contains(e.target);
++        if (!inside && (o.pans() || !places.some((p) => p.contains(e.target as Element)))) return;
++        clearTimeout(waits);
++        waits = 0;
++        hand = { id: e.pointerId, down: [spot(e), k() ? e.clientX : e.clientY], at: spot(e), grip: 0, inside, slides: false, path: [[e.timeStamp, spot(e)]], off: 0, speed: 0, zero: 0, zoom: 1, scrolled: 0, from: 0, seen: null };
++        listen(true);
++        if (inside) lifts();
++    }
++    /** Up, where it is. */
++    function lifts(): void {
++        o.stage?.(true);
++        const v = take();
++        if (!v) return;
++        const lens = o.lens()!;
++        up = true;
++        mask(!readReducedMotion());
++        draw();
++        show(true);
++        lens.toggleAttribute("data-lifted", !readReducedMotion());
++        if (!readReducedMotion() && document.timeline) play([...box!], 1, [0, 0, 0, 0], () => {});
++    }
++    function onMove(e: PointerEvent): void {
++        if (!hand || e.pointerId !== hand.id) return;
++        const u = spot(e);
++        if (!hand.slides) {
++            const [along, across] = [Math.abs(u - hand.down[0]), Math.abs((k() ? e.clientX : e.clientY) - hand.down[1])];
++            // Across the row it is the page's.
++            if (across >= SLOP && across > along) return drop();
++            if (along < SLOP) return;
++            slide(e);
++            if (!hand) return;
++        }
++        hand.path = [...hand.path.filter(([t]) => e.timeStamp - t < 80), [e.timeStamp, u]];
++        hand.at = u;
++        wake();
++    }
++    function slide(e: PointerEvent): void {
++        const host = o.host();
++        o.stage?.(true);
++        const v = host && take();
++        if (!v || !hand) return drop();
++        const lens = o.lens()!;
++        const r = lens.getBoundingClientRect();
++        hand.zoom = scaleOf(lens, r.width);
++        hand.zero = k() ? r.top : r.left;
++        const at = (u: number): number => (u - hand!.zero) / hand!.zoom;
++        const seen = o.pans()?.getBoundingClientRect();
++        hand.seen = seen ? [at(k() ? seen.top : seen.left), at(k() ? seen.bottom : seen.right)] : null;
++        hand.grip = hand.inside ? at(hand.down[0]) - mid(box!) : 0;
++        hand.at = spot(e);
++        hand.off = mid(box!) - reach();
++        hand.slides = true;
++        hand.from = port ? scrollOf(port) : 0;
++        rise = 0;
++        up = true;
++        try {
++            host.setPointerCapture(e.pointerId);
++        } catch {
++            // A pointer that is already gone ends by its own event.
++        }
++        const calm = readReducedMotion();
++        if (calm && !hand.inside && document.timeline) lens.animate({ opacity: [0, 1] }, { duration: REDUCED.duration / 2, easing: REDUCED.easing });
++        show(true);
++        lens.toggleAttribute("data-lifted", !calm);
++        lens.setAttribute("data-slides", "");
++        mask(!calm);
++        o.held?.(true);
++        document.getSelection()?.removeAllRanges();
++    }
++    /** The hand is gone, and nothing was chosen by it. */
++    function drop(): void {
++        if (!hand) return;
++        const { slides, inside } = hand;
++        end();
++        if (!slides && !inside) return;
++        const v = take();
++        if (v && o.chosen() >= 0) land(o.chosen(), [0, 0, 0, 0]);
++        else rest();
++    }
++    function end(): void {
++        const was = hand;
++        cancelAnimationFrame(raf);
++        raf = 0;
++        hand = null;
++        listen(false);
++        o.lens()?.removeAttribute("data-slides");
++        if (was?.slides) o.held?.(false);
++    }
++    function onUp(e: PointerEvent): void {
++        if (!hand || e.pointerId !== hand.id) return;
++        if (!hand.slides) return drop();
++        const [first, latest] = [hand.path[0]!, hand.path.at(-1)!];
++        const v = latest[0] > first[0] && e.timeStamp - latest[0] < 80 ? ((latest[1] - first[1]) / (latest[0] - first[0])) * 1000 : 0;
++        const c = mid(box!);
++        const places = o.places();
++        const shut = (el: HTMLElement): boolean => (el as HTMLButtonElement).disabled === true || el.getAttribute("aria-disabled") === "true";
++        const [to] = boxes.map((b, i) => ({ i, off: Math.abs(mid(b) - c - v * THROW) })).filter(({ i }) => places[i] && !shut(places[i]!)).sort((a, b) => a.off - b.off);
++        end();
++        const goes = to ? to.i : o.chosen();
++        const speed = [0, 1, 2, 3].map((i) => (i % 2 === k() && Math.sign(mid(boxes[goes]!) - c) === Math.sign(v) ? v : 0));
++        land(goes, speed);
++        if (goes !== o.chosen()) o.choose(goes);
++        // The press ends as a slide: no place it began or ended on is clicked by it.
++        const mute = (c: Event): void => (c.stopImmediatePropagation(), c.preventDefault());
++        window.addEventListener("click", mute, { capture: true, once: true });
++        setTimeout(() => window.removeEventListener("click", mute, true), 40);
++    }
++    const onCancel = (e: Event): void => {
++        if (hand && (!("pointerId" in e) || (e as PointerEvent).pointerId === hand.id)) drop();
++    };
++    /** A link or a picture under the hand is not dragged away. */
++    const onDrag = (e: Event): void => {
++        if (hand) e.preventDefault();
++    };
++    function listen(on: boolean): void {
++        const turn = on ? "addEventListener" : "removeEventListener";
++        window[turn]("pointermove", onMove as EventListener);
++        window[turn]("pointerup", onUp as EventListener, true);
++        window[turn]("pointercancel", onCancel, true);
++        window[turn]("blur", onCancel);
++        window[turn]("contextmenu", onCancel, true);
++    }
++
++    return {
++        rest: () => void nextTick(rest),
++        follow,
++        idle: () => !hand && !travel && !waits,
++        attach(host) {
++            host.addEventListener("pointerdown", onDown);
++            host.addEventListener("dragstart", onDrag);
++            return () => {
++                host.removeEventListener("pointerdown", onDown);
++                host.removeEventListener("dragstart", onDrag);
++            };
++        },
++        stop() {
++            end();
++            clearTimeout(waits);
++            waits = 0;
++            flight++;
++            travel?.cancel();
++            travel = null;
++            mask(false);
++            follows(null);
++            o.stage?.(false);
++        },
++    };
++}
+diff --git a/src/composables/motion/morph/useSelectionGroup.ts b/src/composables/motion/morph/useSelectionGroup.ts
+index 8f4bf652c..3d272ddef 100644
+--- a/src/composables/motion/morph/useSelectionGroup.ts
++++ b/src/composables/motion/morph/useSelectionGroup.ts
+@@ -84,6 +84,8 @@ export interface UseSelectionGroupParams<O extends SelectionOption> {
+     activation?: ComputedRef<TabActivation> | TabActivation;
+     /** The container scroller root (observed by the indicator's ResizeObserver). */
+     containerRef: Ref<HTMLElement | null>;
++    /** What scrolls the items, where for a time it is not the container. */
++    scroller?: () => HTMLElement | null;
+     /**
+      * The traveling-indicator element (the measured node). Omit (or leave null) for
+      * a group with no glide indicator at all (a plain toggle row). ~~The MEASURE does not no-op, and BK #84's rewording asserted
+@@ -181,6 +183,7 @@ export function useSelectionGroup<O extends SelectionOption>(
+ 
+     const { singleSliderStyle } = useSelectionIndicator<O>({
+         containerRef,
++        scroller: params.scroller,
+         indicatorRef: indicatorRef ?? { value: null } as Ref<HTMLElement | null>,
+         buttonRefs,
+         options,
+diff --git a/src/composables/motion/morph/useSelectionIndicator.ts b/src/composables/motion/morph/useSelectionIndicator.ts
+index 2594a9551..5e8fee911 100644
+--- a/src/composables/motion/morph/useSelectionIndicator.ts
++++ b/src/composables/motion/morph/useSelectionIndicator.ts
+@@ -67,6 +67,8 @@ export interface UseSelectionIndicatorParams<O extends SelectionOption> {
+     containerRef: Ref<HTMLElement | null>;
+     /** The active indicator element (the measured node). */
+     indicatorRef: Ref<HTMLElement | null>;
++    /** What scrolls the items, where for a time it is not the container. */
++    scroller?: () => HTMLElement | null;
+     /** Per-option item refs, index-aligned to `options`. */
+     buttonRefs: Ref<HTMLElement[]>;
+     /** The selectable options (re-measure on change). */
+@@ -85,7 +87,7 @@ export interface UseSelectionIndicatorReturn {
+ export function useSelectionIndicator<O extends SelectionOption>(
+     params: UseSelectionIndicatorParams<O>,
+ ): UseSelectionIndicatorReturn {
+-    const { containerRef, indicatorRef, buttonRefs, options, model, vertical } = params;
++    const { containerRef, scroller, indicatorRef, buttonRefs, options, model, vertical } = params;
+ 
+     // ── The single-select slider style (the ONE JS writer — no anchor branch) ──
+ 
+@@ -149,6 +151,7 @@ export function useSelectionIndicator<O extends SelectionOption>(
+             return;
+         }
+         const btn = buttonRefs.value[idx];
++        const scrolled = scroller?.() ?? container;
+         const containerRect = container.getBoundingClientRect();
+         const btnRect = btn.getBoundingClientRect();
+         // An unlaid-out strip (a closed drawer, `display: none`, a tab not yet in the
+@@ -171,13 +174,13 @@ export function useSelectionIndicator<O extends SelectionOption>(
+         const kx = paintedScale(containerRect.width, container.offsetWidth);
+         const ky = paintedScale(containerRect.height, container.offsetHeight);
+         const x = onDevicePixels(
+-            containerRect.left + (container.clientLeft - container.scrollLeft) * kx,
++            containerRect.left + (container.clientLeft - scrolled.scrollLeft) * kx,
+             btnRect.left,
+             btnRect.width,
+             kx,
+         );
+         const y = onDevicePixels(
+-            containerRect.top + (container.clientTop - container.scrollTop) * ky,
++            containerRect.top + (container.clientTop - scrolled.scrollTop) * ky,
+             btnRect.top,
+             btnRect.height,
+             ky,
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index b2e797ffe..9c403261e 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -10,13 +10,7 @@
+    glass surface — current and future — flattens with no per-rung enumeration. The
+    grain kill stays (it sits off the level axis).
+ 
+-   THE RIM RIDES THE SAME KNOB, and that is why no white-inset kill is enumerated here.
+-   `--glass-rim-top`/`--glass-rim-bottom` scale their alphas by `--glass-level`
+-   (tokens/glass-fx.css, tokens/dark-arm.css), so the material's edge dies with the
+-   material — including under `forced-colors`, which sets the same knob. Re-zeroing a
+-   named shadow token in this bracket would work only for the tokens someone remembered
+-   to list; the level term works for every surface that reads the rim, which is all of
+-   them. */
++   An edge is a border of the ink, so no white inset is left to kill here. */
+ @media (prefers-reduced-transparency: reduce) {
+     :root {
+         --glass-level: 0;
+@@ -166,10 +160,8 @@
+             background: Canvas;
+         }
+ 
+-        /* The decorative catch-light (`::before`: the opt-in `.glass-specular-track`,
+-           and the state light on a rung, dock control or glass Button) paints nothing
++        /* The decorative catch-light (`::before` of a rung, dock control or glass Button) paints nothing
+            meaningful once chroma collapses — yield it entirely. */
+-        .glass-specular-track::before,
+         :is(
+                 .glass-wash,
+                 .glass-quiet,
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index 845b02484..caf70d76c 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -288,7 +288,6 @@
+            are BYTE-IDENTICAL under focus below — a focus indicator may not replace
+            the resting material, which is exactly what `box-shadow` delivery did on
+            all three members. */
+-        box-shadow: var(--glass-rim-top), var(--glass-rim-bottom);
+         /* The ring at rest (`.focus-ring`), on the face that carries it. */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: 2px;
+@@ -340,10 +339,6 @@
+     .control-bit:focus-visible .control-bit__face {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+-        box-shadow:
+-            var(--glass-rim-top),
+-            var(--glass-rim-bottom),
+-            0 0 8px color-mix(in oklab, var(--foreground) 15%, transparent);
+     }
+ 
+     /* INVALID — ONE grammar (K26). The lane shipped FOUR, and the checkbox's was
+diff --git a/src/styles/glass/control-edge.css b/src/styles/glass/control-edge.css
+index 1c63b01c8..7915cf718 100644
+--- a/src/styles/glass/control-edge.css
++++ b/src/styles/glass/control-edge.css
+@@ -1,26 +1,17 @@
+-/* glass/control-edge.css — `.glass-control-edge`, the keyed two-stop control rim.
++/* glass/control-edge.css — `.glass-control-edge`, a control's shadow list.
+ 
+-   THE REGISTER. A control's resting SILHOUETTE: the bright key-facing catch-light
+-   (`--glass-rim-top`) over the faint warm under-shadow (`--glass-rim-bottom`), the
+-   SAME pair `.glass-capsule` reads, so `--glass-key` re-points every keyed edge in
+-   the library from ONE handle. Composed, never re-declared.
++   A control's resting edge is its border, one even line. Its shadow list paints nothing
++   of its own: a well and a ring are OVERLAYS, and a shared utility can only REPLACE a
++   `box-shadow` list, so a consumer that re-listed it could delete a leg.
+ 
+-   THE COMPOSITION LAW, DELIVERED BY CONSTRUCTION. The rim is the RESTING
+-   silhouette; a well and a ring are OVERLAYS. CWT-3 §2 C-7 rules that a shared
+-   utility can only REPLACE a `box-shadow` list, so a consumer wanting to APPEND
+-   had to re-list the rim in its own rule — and a consumer that re-lists can also
+-   forget to, which is exactly how the field register's focus rule came to delete
+-   the rim it was supposed to sit on (legs 2 → 2 → 1).
+-
+-   The list therefore ends in two consumer-owned SLOTS, each defaulting to a
++   The list is two consumer-owned SLOTS, each defaulting to a
+    zero-alpha leg that paints nothing:
+ 
+-     --control-edge-inner   the inner lip / well — an inset leg, under the rim
++     --control-edge-inner   the inner lip / well — an inset leg
+      --control-edge-ring    the overlay ring — focus halo, invalid ring, or both
+ 
+-   A consumer re-points a slot from any rule at any specificity and the rim is
+-   untouched, because the rim is declared exactly ONCE, here. Nothing downstream
+-   can delete it, and `--glass-key` still moves every keyed edge from one handle.
++   A consumer re-points a slot from any rule at any specificity and the other slot is
++   untouched.
+    (This is #83's CURE-4 idiom — the register states the value, the role either
+    speaks into a slot or inherits, and there is no equal-specificity tie for
+    bundler source order to break.)
+@@ -52,8 +43,6 @@
+ @layer components {
+     .glass-control-edge {
+         box-shadow:
+-            var(--glass-rim-top),
+-            var(--glass-rim-bottom),
+             var(--control-edge-inner, 0 0 #0000),
+             var(--control-edge-ring, 0 0 #0000);
+     }
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 014e4a5ff..9f6ba0ce0 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -149,8 +149,6 @@
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
+-        --glass-rim-top: 0 0 #0000;
+-        --glass-rim-bottom: 0 0 #0000;
+         backdrop-filter: none;
+     }
+     :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index e2685a1c3..e2b93545c 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -66,10 +66,7 @@
+            rung. That indirection is the point: chrome carrying a capsule footprint
+            re-points ONE token instead of each surface picking a variant, and a consumer
+            of the capsule never has to know which rung it resolves to. */
+-        box-shadow:
+-            var(--glass-rim-top),
+-            var(--glass-rim-bottom),
+-            var(--glass-shadow-capsule);
++        box-shadow: none;
+         border-radius: var(--radius-control);
+     }
+ 
+@@ -82,10 +79,10 @@
+     .glass-capsule-track {
+         background: var(--glass-plate-quiet);
+         backdrop-filter: var(--glass-blur-quiet);
+-        box-shadow:
+-            var(--glass-rim-top),
+-            var(--glass-rim-bottom),
+-            inset 0 1px 2px var(--tab-track-recess-ink);
++        box-shadow: none;
++        /* One even line, inside the track's own box. */
++        outline: 1px solid color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
++        outline-offset: -1px;
+     }
+ 
+     /* ── SEATED: a control in a plate draws no plate of its own ──
+@@ -98,7 +95,7 @@
+     :is([data-seats], .glass-dock) .glass-capsule-track {
+         background: transparent;
+         backdrop-filter: none;
+-        box-shadow: none;
++        outline: none;
+     }
+     /* A capsule on another part's glass has no glass of its own: no blur, rim or lift. */
+     :is([data-seats], .glass-dock) .glass-capsule {
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index 0a5fc3086..4c61245df 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -41,7 +41,6 @@
+        which would void the rim legs listed beside it. */
+     .glass-chip:not(.dark *) {
+         --glass-veil-tier: var(--glass-veil-quiet);
+-        --glass-shadow-capsule: 0 0 0 0 oklch(0.9 0.05 75 / 0);
+     }
+ 
+     /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
+diff --git a/src/styles/glass/lens.css b/src/styles/glass/lens.css
+new file mode 100644
+index 000000000..d3f96dd52
+--- /dev/null
++++ b/src/styles/glass/lens.css
+@@ -0,0 +1,102 @@
++/* The lens (composables/motion/morph/lens.ts): the chosen mark of a segmented strip or of a
++ * dock's places, which a hand lifts. At rest it is the soft fill with the row's words again in
++ * the full ink. Lifted it is clear glass: the same ink, thinner, so what lies behind shows
++ * through it, and one even hairline round it. The row beneath is masked where the lens is, so
++ * each word stands once. From rest to lifted and back the tint only thins and thickens; it is
++ * never the bar's own colour. Flat: no light, no shade.
++ *
++ * The frame holds it to where it may stand. `near` is a window whose near end is round and
++ * `far`, inside it, one whose far end is; the row lies in both. Each is longer than the lens by
++ * an end, so its other end is never seen. The hairline is two whole outlines, `line` on the near
++ * window's box and `cap` on the far one's, each cut by the other window; both are solid ink in
++ * one group, `edge`, and the group is what is thin, so where they lie together they are one line. */
++@layer components {
++    .glass-lens {
++        --_lens-r: 9999px;
++        --_lens-fill: color-mix(in oklab, var(--_mark, var(--foreground)) 7%, transparent);
++        --_lens-edge: 14%;
++        position: absolute;
++        z-index: 2;
++        inset: 0 auto auto 0;
++        overflow: clip;
++        /* The line stands on the frame's own edge. */
++        overflow-clip-margin: 1px;
++        opacity: 0;
++        pointer-events: none;
++        color: var(--_mark-word, var(--foreground));
++        -webkit-text-stroke: 0.7px;
++    }
++    .dark .glass-lens {
++        --_lens-fill: color-mix(in oklab, var(--_mark, var(--foreground)) 6%, transparent);
++        --_lens-edge: 16%;
++    }
++    .glass-lens[data-drawn] {
++        opacity: 1;
++    }
++    .glass-lens :is(.glass-lens__near, .glass-lens__far, .glass-lens__row, .glass-lens__line) {
++        position: absolute;
++        inset: 0 auto auto 0;
++        transform-origin: 0 0;
++    }
++    .glass-lens :is(.glass-lens__edge, .glass-lens__cap) {
++        position: absolute;
++        inset: 0;
++    }
++    .glass-lens .glass-lens__seat {
++        box-sizing: border-box;
++    }
++    .glass-lens :is(.glass-lens__near, .glass-lens__far) {
++        overflow: clip;
++        border-radius: var(--_lens-r);
++    }
++    .glass-lens .glass-lens__far {
++        background-color: var(--_mark-fill);
++        transition: background-color 200ms var(--ease-standard);
++    }
++    .glass-lens .glass-lens__edge {
++        opacity: 0;
++        transition: opacity 200ms var(--ease-standard);
++    }
++    .glass-lens :is(.glass-lens__line, .glass-lens__cap) {
++        box-sizing: border-box;
++        border: var(--_lens-line, 1px) solid var(--foreground);
++        border-radius: var(--_lens-r);
++    }
++    .glass-lens[data-lifted] .glass-lens__far {
++        background-color: var(--_lens-fill);
++    }
++    .glass-lens[data-lifted] .glass-lens__edge {
++        opacity: var(--_lens-edge);
++    }
++    /* A place beside or under the lens: two masks, before it and after it, which lens.ts sizes.
++       They reach past the place's box, where a ring or a badge may stand. */
++    [data-lens-cut] {
++        mask: linear-gradient(#000 0 0) -24px -24px no-repeat border-box no-clip, linear-gradient(#000 0 0) right -24px bottom -24px no-repeat border-box no-clip;
++        mask-size: calc(100% + 48px) calc(100% + 48px);
++    }
++    .glass-lens[data-slides] .glass-lens__near,
++    .glass-lens[data-slides] :is(.glass-lens__far, .glass-lens__line) {
++        will-change: translate;
++    }
++    /* A hand near it raises what will travel, so the first frame makes no layer. */
++    :is(.segmented-tabs:hover .glass-lens, .dock-run:hover ~ .glass-lens):not([data-lifted]) :is(.glass-lens__near, .glass-lens__far, .glass-lens__row) {
++        will-change: translate;
++    }
++    @media (forced-colors: active) {
++        .glass-lens {
++            forced-color-adjust: none;
++        }
++        .glass-lens .glass-lens__far,
++        .glass-lens[data-lifted] .glass-lens__far {
++            background-color: Highlight;
++        }
++        .glass-lens[data-lifted] .glass-lens__edge {
++            opacity: 1;
++        }
++    }
++    @media (prefers-reduced-motion: reduce) {
++        .glass-lens :is(.glass-lens__far, .glass-lens__edge) {
++            transition: none;
++        }
++    }
++}
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index 14b8be3dc..9050682a9 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -7,22 +7,12 @@
+     /* ── The unified glass material ──────────────────────────────
+        ONE source for the three material atoms that scattered onto
+        opt-in classes + single tiers:
+-         (a) the moving-specular `::before` catch-light (folded here from
+-             glass-specular-track.css — that file now keeps only the thin
+-             `.glass-specular-track` ALIAS + the brackets that point HERE),
+-         (b) the key-driven rim (moved off the floating-only block so EVERY
+-             rung carries it),
+-         (c) the pointer interaction-light hooks (the `--specular-*`
+-             `@property` channel mapped from the consumer's --mouse-x/--mouse-y
+-             write).
++         (a) the rim's place in the shadow list (`--glass-material-rim`), which holds
++             nothing: an edge is one even line,
++         (b) the pointer hooks (the `--specular-*` `@property` channel).
+        The five ladder rungs + `.glass-card` + the dock controls compose the
+-       `position` group below. No light follows the pointer on any of them: a surface
+-       is lit by its rim. The rungs and the glass Button keep a still, centred
+-       `::before` that lights only while they hold a state (the state light, below).
+-       The dock's controls carry none: they keep only `position: relative`, and a dock
+-       control's hover and current are fills. The moving light is the opt-in `.glass-specular-track`'s alone,
+-       which a site arms by name with `v-specular` on a large surface that is not a
+-       control.
++       `position` group below. No light is painted on any of them: a surface is one flat
++       fill, and a control's hover and current are fills.
+ 
+        The selector GROUP is the single source. Adding a surface to the band
+        material is one comma-entry here, not a new opt-in class string. */
+@@ -32,7 +22,6 @@
+     .glass-floating,
+     .glass-overlay,
+     .glass-card,
+-    .glass-specular-track,
+     .dock-icon-button,
+     .dock-tab-button,
+     .dock-select-trigger,
+@@ -117,275 +106,4 @@
+        declaration DROPS and the surface loses its rim AND its drop-shadow. Worst in
+        dark, where the rim is the silhouette device. To compose the rim's COLOR (an
+        accent tint), re-point the leg's own ink; do not rebuild the layer here. */
+-
+-    /* (a)+(c) The `::before` catch-light. Two hosts carry it. The opt-in
+-       `.glass-specular-track`: a masked radial-gradient glow rides the surface at
+-       the pointer position (--mouse-x/--mouse-y → the typed --specular-* channel).
+-       And every rung and glass Button: the same disc, still and centred, the state
+-       light (below). No rung, card or control carries the moving
+-       light. The box, the ink and the blend are shared here.
+-
+-       The box is on each of them at all times, at opacity 0 with no state. A state
+-       then fades the light in and its loss fades it out, on the transition below: a
+-       `::before` made only while a state holds would be created and destroyed with the
+-       state, and a box that has just been created has no opacity to tween from.
+-
+-       The glass Button joins as `.button.glass-capsule`, not as `.glass-capsule`,
+-       which a chip and the segmented tabs' indicator carry too. It sits inside
+-       `:where()` so it weighs one class like every other member here, and the armed
+-       class's rules below still win on an armed surface. */
+-    .glass-specular-track::before,
+-    :is(
+-            .glass-wash,
+-            .glass-quiet,
+-            .glass-resting,
+-            .glass-floating,
+-            .glass-overlay,
+-            :where(.button.glass-capsule)
+-        )::before {
+-        content: "";
+-        position: absolute;
+-        inset: 0;
+-        border-radius: inherit;
+-        pointer-events: none;
+-        z-index: 1;
+-        /* The core is WARM-CREAM (L < 100% so the warm hue survives; an
+-           `hsl(40 30% 100%)` would blow out to white), as a SINGLE-LEVEL oklab mix
+-           toward the consumer data hue, because a color-mix endpoint that is itself a
+-           color-mix drops the whole declaration in Safari.
+-
+-           LAYER ALPHA IS ACCENT-INVARIANT. The mix core is OPAQUE; the disc's 0.50 stop
+-           alpha is re-authored onto it in a FLAT sibling token by relative colour
+-           syntax (`oklch(from …)` — the house idiom, tokens/dark-arm.css), which
+-           touches alpha only and never nests a color-mix inside a color-mix. Riding
+-           the alpha on the cream ENDPOINT instead couples it to the accent: under
+-           premultiplied interpolation the layer alpha becomes `0.5(1 − P) + P`, so any
+-           data-hue surface would paint a heavier gleam. At the resting
+-           `--glass-accent-strength: 0%` the core is `hsl(40 35% 92%)` and the stop
+-           resolves exactly `/0.50`. */
+-        --glass-specular-core: color-mix(
+-            in oklab,
+-            hsl(40 35% 92%),
+-            var(--glass-accent) var(--glass-accent-strength)
+-        );
+-        --glass-specular-disc: oklch(from var(--glass-specular-core) l c h / 0.5);
+-        /* `plus-lighter` (additive but HDR-clamped, Safari 16.4+), NOT
+-           `screen` (a non-linear lightener that lifts the whole tile
+-           toward white — the muddy-card defect). A non-supporting engine degrades to
+-           a plain low-alpha warm overlay (the gleam composes normally — no blend, no
+-           blowout), the no-workaround floor; NOT a `screen` fallback. */
+-        mix-blend-mode: plus-lighter;
+-        /* The state light's paint: the disc centred and still, dark until a state
+-           lights it. The armed class re-points all four below. */
+-        background: radial-gradient(
+-            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
+-                50% 50%,
+-            var(--glass-specular-disc) 0%,
+-            transparent 70%,
+-            transparent 100%
+-        );
+-        mask-image: radial-gradient(
+-            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
+-                50% 50%,
+-            black 0%,
+-            black 60%,
+-            transparent 100%
+-        );
+-        /* The light rides the registered intensity (initial 0), so a box made on a
+-           live host starts from 0 in WebKit, not from opacity 1. */
+-        --specular-intensity: 0;
+-        opacity: var(--specular-intensity);
+-        transition: --specular-intensity var(--duration-fast, 0.2s) var(--ease-standard, ease-out);
+-    }
+-
+-    .glass-specular-track::before {
+-        /* Map the consumer's pointer write onto the typed properties, ON THE
+-           PSEUDO. The `--mouse-x/--mouse-y` write lands on the HOST (inline
+-           style) as UNREGISTERED props that inherit down to this `::before`;
+-           the registered `--specular-*` props are `inherits: false`, so the
+-           mapping is declared HERE where the pseudo owns its typed value. The
+-           `var(--mouse-x, 50%)` floor is the centred fallback. */
+-        --specular-x: var(--mouse-x, 50%);
+-        --specular-y: var(--mouse-y, 50%);
+-        /* The catch-light intensity at REST — reads the token cohort
+-           (tokens.css §specular-intensity), default 0 so a static, unwired
+-           surface is CLEAN and the @property `initial-value: 0` dormancy is no
+-           longer defeated by a floor. Hover/active lift it through the same
+-           cohort (the interaction-light state machine below).
+-
+-           The press-COUPLED magnitude. The specular reads the ONE
+-           `--glass-btn-press-t` spring drive, which an armed surface's own press
+-           spring may write (`useLiquidPress`), so on RELEASE — after the binary CSS
+-           `:active` lets go — the gleam SETTLES with the spring instead of snapping to
+-           rest. `--glass-btn-press-t` defaults 0 (property-regs.css), so an unwritten
+-           surface reads `max(rest, 0.16*0) = rest`. The `<number> * <number>` calc is
+-           engine-safe (NOT a registered var nested in an hsl() alpha — the
+-           Chromium-computes-to-0 class the `opacity` path deliberately avoids). */
+-        --specular-intensity: max(
+-            var(--glass-specular-intensity-rest, 0),
+-            calc(
+-                var(--glass-specular-intensity-active, 0.16) *
+-                    var(--glass-btn-press-t, 0)
+-            )
+-        );
+-        /* A thin, BOUNDED, pointer-anchored EDGE gleam (not a
+-           full-plate central disc that would wash small tiles muddy). The geometry is a
+-           dimension-normalized footprint bounded by `--glass-specular-size` (36% on
+-           each gradient-box axis, an `ellipse` because `circle <percentage>` is invalid
+-           and dropped the whole layer) whose falloff reaches `/0` well INSIDE the plate
+-           (70%) — a tracked catch-light reading the surface near the lit edge, NEVER a
+-           whole-surface wash. The `--specular-intensity` multiplier drives the layer
+-           `opacity`, NOT a per-stop alpha (a registered-`@property` var() nested in an
+-           hsl() alpha computes to 0 in Chromium — the cross-engine-safe path). */
+-        /* ONE layer: the pointer-tracked disc. The static conic rim glint, the cream
+-           hairline box-shadow and the 0.07 rest floor are STRUCK — three white legs on
+-           a pseudo whose whole job is the moving catch-light, and the plate already
+-           carries exactly one static specular leg (the rim, rim.css). The four knobs
+-           those legs read (`--glass-specular-hairline-width`, `-hairline-ink`,
+-           `-rest-hairline`, `--glass-edge-glint-band`) were literals wearing token
+-           names: read with a fallback, declared nowhere. They die with their legs. */
+-        background: radial-gradient(
+-            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
+-                var(--specular-x, 50%) var(--specular-y, 50%),
+-            var(--glass-specular-disc) 0%,
+-            transparent 70%,
+-            transparent 100%
+-        );
+-        /* Rest intensity is 0: an armed surface paints nothing here until hovered. */
+-        opacity: var(--specular-intensity, 0);
+-        /* The disc's own-radius clip — the sole mask now the conic band is gone. */
+-        mask-image: radial-gradient(
+-            ellipse var(--glass-specular-size, 36%) var(--glass-specular-size, 36%) at
+-                var(--specular-x, 50%) var(--specular-y, 50%),
+-            black 0%,
+-            black 60%,
+-            transparent 100%
+-        );
+-        /* The position legs of the transition ride the armed class alone (the block
+-           below); a host that only carries the state light tweens its opacity and
+-           nothing else. */
+-    }
+-
+-    /* The moving-specular transition rides the armed surface only. */
+-    .glass-specular-track::before {
+-        /* Smooth the position + intensity between pointer samples (the typed
+-           @property regs make the percentage stops interpolable). */
+-        transition:
+-            --specular-x var(--duration-fast, 150ms) var(--ease-standard, ease-out),
+-            --specular-y var(--duration-fast, 150ms) var(--ease-standard, ease-out),
+-            opacity var(--duration-normal, 240ms) var(--ease-standard, ease-out);
+-    }
+-    .dark .glass-specular-track::before {
+-        /* Softer over the deep canvas — `plus-lighter` still lifts on dark, so the
+-           `.dark` cohort runs a lower hover/active rung (tokens.css §specular-
+-           intensity `.dark` arm); the rest rung is already 0 so the dark arm only
+-           softens hover/active via the cohort. The rest rung re-reads the (dark)
+-           token here so a dark `:root` override resolves. The
+-           dark arm mirrors the base press-couple `max()` so the `--glass-btn-press-t`
+-           release-settle is NOT dropped in dark (the base opacity floor + the neutral
+-           box-shadow hairline are inherited unchanged). */
+-        --specular-intensity: max(
+-            var(--glass-specular-intensity-rest, 0),
+-            calc(
+-                var(--glass-specular-intensity-active, 0.16) *
+-                    var(--glass-btn-press-t, 0)
+-            )
+-        );
+-    }
+-
+-    /* (c) Hover/active lift the armed surface's intensity. Settles back on leave
+-       via the opacity transition above. */
+-    .glass-specular-track:hover::before {
+-        --specular-intensity: var(--glass-specular-intensity-hover, 0.1);
+-    }
+-    .glass-specular-track:active::before {
+-        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+-    }
+-
+-    /* A selected or dragged armed surface holds the press intensity. */
+-    .glass-specular-track:is(
+-            .is-active,
+-            .active,
+-            [data-active],
+-            [data-dragging],
+-            [data-state="checked"],
+-            [data-state="on"],
+-            [aria-pressed="true"],
+-            [aria-selected="true"],
+-            [aria-expanded="true"],
+-            [aria-current="page"]
+-        )::before {
+-        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+-    }
+-
+-    /* A disabled armed surface cannot wake the light. */
+-    .glass-specular-track:is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+-        --specular-intensity: var(--glass-specular-intensity-rest, 0);
+-    }
+-
+-    /* The state light. A selected, checked, on, pressed, expanded or current rung
+-       or glass Button lights the shared disc above, centred and still, at
+-       `--glass-specular-intensity-active`. It reads no pointer position. Under hover
+-       and press it fades to nothing on the same clock, so the pointer never brightens
+-       a surface, and it returns on leave. It stays until selection is shown by fill
+-       steps alone. */
+-    :is(
+-            .glass-wash,
+-            .glass-quiet,
+-            .glass-resting,
+-            .glass-floating,
+-            .glass-overlay,
+-            :where(.button.glass-capsule)
+-        ):not(.glass-specular-track):is(
+-            .is-active,
+-            .active,
+-            [data-active],
+-            [data-state="checked"],
+-            [data-state="on"],
+-            [aria-pressed="true"],
+-            [aria-selected="true"],
+-            [aria-expanded="true"],
+-            [aria-current="page"]
+-        )::before {
+-        --specular-intensity: var(--glass-specular-intensity-active, 0.16);
+-    }
+-    /* Hover needs a pointer that hovers: on touch, `:hover` sticks to the last tapped
+-       element, so an unfenced arm would hold the seat just tapped dark. The press
+-       arm is outside the fence, as the Button's is. */
+-    @media (hover: hover) {
+-        :is(
+-                .glass-wash,
+-                .glass-quiet,
+-                .glass-resting,
+-                .glass-floating,
+-                .glass-overlay,
+-                :where(.button.glass-capsule)
+-            ):not(.glass-specular-track):hover::before {
+-            --specular-intensity: 0;
+-        }
+-    }
+-    :is(
+-            .glass-wash,
+-            .glass-quiet,
+-            .glass-resting,
+-            .glass-floating,
+-            .glass-overlay,
+-            :where(.button.glass-capsule)
+-        ):not(.glass-specular-track):active::before {
+-        --specular-intensity: 0;
+-    }
+-    :is(
+-            .glass-wash,
+-            .glass-quiet,
+-            .glass-resting,
+-            .glass-floating,
+-            .glass-overlay,
+-            :where(.button.glass-capsule)
+-        ):not(.glass-specular-track):is(:disabled, [data-disabled], [aria-disabled="true"])::before {
+-        --specular-intensity: 0;
+-    }
+-
+-    /* Under reduced motion the light still fades, centred and still, as it is an opacity:
+-       its legs ride the fast and normal clocks, which reduced motion holds to 150 ms
+-       (tokens/scheme-motion.css). */
+ }
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb3543..f75101fd7 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -405,33 +405,16 @@
+             var(--radius-control),
+             max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
+         );
+-        background-image: linear-gradient(
+-            color-mix(
+-                in oklab,
+-                oklch(0.9 0.05 75 / 0),
+-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+-            ),
+-            color-mix(
+-                in oklab,
+-                oklch(0.9 0.05 75 / 0),
+-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+-            )
+-        );
+ 
+         /* THE BOUNDARY IS ONE INK, and it is the library's own figure for the edge
+-           of a floating plate: `--ink-edge` (0.16, color-radius.css §ink — the
+-           rung where a drop shadow sits outside the boundary). The rung's generic
++           of a floating plate: `--glass-edge-floating` (tokens/glass.css). The rung's generic
+            accent border is overridden here rather than composed beside, so exactly
+            one declaration decides what this edge looks like. */
+         border: 1px solid
+-            color-mix(
+-                in oklab,
+-                var(--foreground) calc(var(--ink-edge) * 100%),
+-                transparent
+-            );
++            var(--glass-border-floating);
+ 
+         /* The rim and the floating tier's one outer layer, as every anchored plate. */
+-        box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
++        box-shadow: var(--glass-shadow-floating);
+ 
+         /* THE COLLISION BOUND is the sizing law above (U/B7 D-3): the room reka
+            measured below or above the trigger, less the 16px collision padding it
+@@ -490,85 +473,14 @@
+         border-radius: var(--overlay-option-radius);
+     }
+ 
+-    /* ── .glass-field-portal — the portal-local warm field (route identity) ──
+-       The menu portals to `<body>`, OUTSIDE the route's field, so its
+-       `backdrop-filter` has nothing warm to transmit. A clipped menu-local layer
+-       BEHIND the plate (z -1, and carrying NO `backdrop-filter` of its own — glass
+-       cannot sample glass, avoided by construction) paints a 3-stop warm spine
+-       keyed to `--field-h`. `inset: 0` clips it INSIDE, so the blur bends it
+-       THROUGH the plate as real L-variance rather than leaking a halo around the
+-       box. `--field-h` is a documented custom property: set it on any ancestor to
+-       re-key the spine; unset it falls to 48, the forms terracotta, so a bare
+-       Select still reads warm. */
++    /* The listbox holds its own positioned parts. Nothing is painted behind the plate: its
++       fill is one flat colour (owner, 2026-12-30). */
+     .glass-field-portal {
+         position: relative;
+     }
+-    .glass-field-portal::before {
+-        content: "";
+-        position: absolute;
+-        inset: 0;
+-        z-index: -1;
+-        pointer-events: none;
+-        border-radius: inherit;
+-        background:
+-            radial-gradient(
+-                70% 60% at 24% 22%,
+-                oklch(0.92 0.08 var(--field-h, 48) / 0.55),
+-                transparent 72%
+-            ),
+-            radial-gradient(
+-                64% 58% at 82% 80%,
+-                oklch(0.88 0.07 calc(var(--field-h, 48) + 18) / 0.5),
+-                transparent 70%
+-            ),
+-            radial-gradient(
+-                60% 62% at 60% 40%,
+-                oklch(0.9 0.06 calc(var(--field-h, 48) - 14) / 0.48),
+-                transparent 74%
+-            );
+-    }
+-    /* DARK arm (PLAIN per-mode ancestor, never `:global()` or `light-dark()`) — the
+-       dark field stops lift to a real glow band (L ~0.22–0.30, higher chroma) so
+-       the field reads in dark instead of washing out into near-black. */
+-    .dark .glass-field-portal::before {
+-        background:
+-            radial-gradient(
+-                70% 60% at 24% 22%,
+-                oklch(0.3 0.1 var(--field-h, 48) / 0.55),
+-                transparent 72%
+-            ),
+-            radial-gradient(
+-                64% 58% at 82% 80%,
+-                oklch(0.26 0.09 calc(var(--field-h, 48) + 18) / 0.5),
+-                transparent 70%
+-            ),
+-            radial-gradient(
+-                60% 62% at 60% 40%,
+-                oklch(0.28 0.08 calc(var(--field-h, 48) - 14) / 0.48),
+-                transparent 74%
+-            );
+-    }
+-    /* Honest-degraded arm — an engine without `oklch()` gets an hsl warm spine,
+-       never a gray one. */
+-    @supports not (color: oklch(0.9 0.08 48)) {
+-        .glass-field-portal::before {
+-            background: radial-gradient(
+-                70% 60% at 24% 22%,
+-                hsl(var(--field-h, 48) 60% 88% / 0.5),
+-                transparent 72%
+-            );
+-        }
+-        .dark .glass-field-portal::before {
+-            background: radial-gradient(
+-                70% 60% at 24% 22%,
+-                hsl(var(--field-h, 48) 45% 26% / 0.55),
+-                transparent 72%
+-            );
+-        }
+-    }
+ }
+ 
+-/* PRM is colour-static here — the field, the floor and the cartoon stamp are
++/* PRM is colour-static here — the floor and the cartoon stamp are
+    PAINT, not motion, so they REMAIN under `prefers-reduced-motion: reduce`
+    (un-graying and selection legibility need no motion). The reveal and chevron
+    motion legs live in their own recipes (glass/reveal.css, menu.css); this file
+diff --git a/src/styles/glass/rim.css b/src/styles/glass/rim.css
+index 0ed74fb5e..ed9c8c59f 100644
+--- a/src/styles/glass/rim.css
++++ b/src/styles/glass/rim.css
+@@ -43,15 +43,9 @@
+        reason: a rim composed on the material group alone left every surface outside
+        that group resolving whatever else happened to carry the name.
+ 
+-       The rim is ONE static leg plus the shade. The lit catch rides the key-facing top
+-       edge, the warm under-shadow grounds the opposite edges, and which edge is which
+-       comes from the `--glass-key-{lit,shade}-{x,y}` sign pair — so the rim and the
+-       cartoon cast agree on one light source. Plain per-mode arms via `--glass-rim-top`
+-       / `--glass-rim-bottom` (glass-fx.css light, dark-arm.css dark): NEVER a
+-       `light-dark()` around an inset fragment, which computes the whole box-shadow to
+-       `none` and takes the rim with it. */
++       It holds nothing: a surface's edge is its border, one even line on every side. */
+     :root {
+-        --glass-material-rim: var(--glass-rim-top), var(--glass-rim-bottom);
++        --glass-material-rim: 0 0 #0000;
+     }
+     .glass-wash,
+     .glass-quiet,
+@@ -59,7 +53,6 @@
+     .glass-floating,
+     .glass-overlay,
+     .glass-card,
+-    .glass-specular-track,
+     .dock-icon-button {
+         /* The per-rung border ink, accent-composed. `--glass-border-rung` is set by each
+            rung at its own declaration; the accent mixes onto it so the BORDER half of
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index f7029f007..0a579897b 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -225,14 +225,13 @@
+     /* ── .glass-well — the recessed SEATED field register ──────────────────────
+        (value.js P3 WELL rung ADMIT). A field/track seated
+        INTO the surface: the `--card` plate stepped a whisper darker toward the warm
+-       `--foreground` ink + a soft inset groove, so a nested input/meter reads as
++       `--foreground` ink, one flat tint, so a nested input/meter reads as
+        recessed. It is a FIELD register (like `.input-bar`), NOT a `[data-surface]`
+        plate decoration — a well is a hole in the surface, not a floating plate. The
+        fill composes AT the element off the local `--glass-well-tone` (default 8%,
+        bounded to the P3 [6%,10%] band) so a per-scope override re-resolves (the
+        substitution-vs-inheritance discipline); the oklab mix stays in the perceptual
+-       glass-tint family (NOT the in-srgb brand-overlay fence). The inset groove reads
+-       the same warm ink — a recessed edge, not a drop shadow. */
++       glass-tint family (NOT the in-srgb brand-overlay fence). */
+     .glass-well {
+         --glass-well-tone: 8%;
+         background: color-mix(
+@@ -240,8 +239,6 @@
+             var(--card),
+             var(--foreground) var(--glass-well-tone)
+         );
+-        box-shadow: inset 0 1px 2px
+-            color-mix(in srgb, var(--foreground) 8%, transparent);
+         border-radius: var(--radius-control);
+     }
+ }
+diff --git a/src/styles/glass/surfaces-pager.css b/src/styles/glass/surfaces-pager.css
+index ca0b49d72..be78e4eb9 100644
+--- a/src/styles/glass/surfaces-pager.css
++++ b/src/styles/glass/surfaces-pager.css
+@@ -44,7 +44,7 @@
+         backdrop-filter: var(--glass-blur-floating);
+         box-shadow:
+             var(--glass-material-rim),
+-            0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 22%, transparent);
++            0 0 #0000;
+         /* §6 EASING DOCTRINE — the surface channel cross-fades on the bezier
+            `--ease-standard` (NEVER a spring; a surface prop on a spring is the
+            violation). */
+@@ -61,7 +61,7 @@
+     .dark .glass-pager-ring {
+         box-shadow:
+             var(--glass-material-rim),
+-            0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 30%, transparent);
++            0 0 #0000;
+     }
+ 
+ }
+diff --git a/src/styles/glass-specular-track.css b/src/styles/glass-specular-track.css
+deleted file mode 100644
+index 8e857ae3e..000000000
+--- a/src/styles/glass-specular-track.css
++++ /dev/null
+@@ -1,44 +0,0 @@
+-/* Pointer-anchored moving specular — the iOS-26 Liquid Glass illuminate-from-
+- * within behaviour.
+- *
+- * The `::before` body lives in glass/material.css, on `.glass-specular-track`:
+- * no rung, card or control carries the moving light. A site arms it by name, with
+- * `v-specular` and the class together, on a large surface that is not a control.
+- *
+- * This file carries ONLY the reduced-motion + reduced-transparency a11y
+- * brackets for that class, and the reduced-transparency drop of the still state
+- * light beside it.
+- */
+-
+-/* ── Reduced-motion: pin the specular STATIC ───────────────────────────────
+-   The MANDATORY guard. Under `prefers-reduced-motion: reduce` the catch-light
+-   paints static at rest position, with no pointer-tracking; only its opacity fades
+-   (glass/material.css). */
+-@layer components {
+-    @media (prefers-reduced-motion: reduce) {
+-        .glass-specular-track::before {
+-            --specular-x: 50%;
+-            --specular-y: 50%;
+-            transition-property: opacity;
+-        }
+-    }
+-
+-    /* ── Reduced-transparency: drop the specular ───────────────────────────────
+-       When the user requests reduced transparency the surface goes opaque (the
+-       glass.css bracket maps the blurs to `none`); a travelling catch-light on a
+-       flat opaque surface is decoration without substrate, so it drops too, with the
+-       state light a rung or glass Button carries (glass/material.css). */
+-    @media (prefers-reduced-transparency: reduce) {
+-        .glass-specular-track::before,
+-        :is(
+-                .glass-wash,
+-                .glass-quiet,
+-                .glass-resting,
+-                .glass-floating,
+-                .glass-overlay,
+-                :where(.button.glass-capsule)
+-            )::before {
+-            display: none;
+-        }
+-    }
+-}
+diff --git a/src/styles/glass.css b/src/styles/glass.css
+index e8c5a3ee0..78f225d87 100644
+--- a/src/styles/glass.css
++++ b/src/styles/glass.css
+@@ -131,6 +131,8 @@
+    in it is `:where()` (specificity 0), so a member's own sheet always wins its
+    own channel — the register states the floor, never the answer. */
+ @import "./glass/mark.css";
++/* The lens a hand lifts off a segmented strip or a dock's places. */
++@import "./glass/lens.css";
+ /* The ONE shared liquid-fill register (`.glass-liquid-fill`):
+    the warm glass-cylinder fill the Slider's `.slider-range` AND
+    `<Progress variant="liquid">` COMPOSE (fewer-sharper-primitives).
+diff --git a/src/styles/index.css b/src/styles/index.css
+index eded94e47..9e8dac3e1 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -76,12 +76,6 @@
+  *                              it declares no backdrop-filter, which is why the
+  *                              `glass-` prefix left with it when the register
+  *                              moved up out of glass/ (BK #86+#88, C-1).
+- *  4b. glass-specular-track.css — the pointer-anchored moving specular rung.
+- *                              A `.glass-specular-track` opt-in paints
+- *                              a masked radial catch-light tracking the pointer
+- *                              (@property-animated, reduced-motion-static, var()
+- *                              fallback). Loads after glass.css so it composes
+- *                              over the glass tiers.
+  *   5. paper.css             — paper underpaint + grain overlay utilities.
+  *                              Pairs with (4) for paper-on-glass compositions.
+  *   6. components/dock/styles/index.css — the dock CORE: the `@property --dock-morph-t`
+@@ -206,7 +200,6 @@
+ @import "./theme.css";
+ @import "./glass.css";
+ @import "./track-well.css";
+-@import "./glass-specular-track.css";
+ @import "./paper.css";
+ @import "../components/dark-mode-toggle/dark-mode-toggle.css";
+ @import "../components/dock/styles/index.css";
+diff --git a/src/styles/scroll-chrome.css b/src/styles/scroll-chrome.css
+index 1dcfb4997..092d8a67f 100644
+--- a/src/styles/scroll-chrome.css
++++ b/src/styles/scroll-chrome.css
+@@ -50,10 +50,6 @@
+        0.28 → a 0.72 floor (the bar quiets but is NEVER invisible — the NN/g pale-fade
+        trap forbidden). A consumer that wants no quiet sets it 0. */
+     --chrome-fade-depth: 0.28;
+-    /* The shadow-lift strength — the separation shadow grows from none at rest to 6% more
+-       than this as content scrolls under (Apple shadow-on-scroll). A paint prop,
+-       compositor-safe. */
+-    --chrome-shadow-lift: 18%;
+ }
+ 
+ /* The shrink/quiet RAMP — the SPATIAL (transform) + the EFFECTS (opacity) channels. It
+@@ -78,25 +74,9 @@
+         }
+     }
+ 
+-    /* The shadow LIFT — OUTSIDE the PRM gate (a paint cue, not a vestibular motion): the
+-       separation shadow appears as content scrolls under the chrome. `box-shadow` is a
+-       paint prop (compositor-safe, in the proof:no-layout-animation paint set, NOT the reflow
+-       set). The lift composes the house `--shadow-color: var(--foreground)` so it re-tints
+-       light↔dark for free; it grows from none at rest to 8px down, 20px of blur and
+-       `6% + --chrome-shadow-lift` of the colour at fully collapsed.
+-       The recipe paints no plate and sets no corner. A box shadow follows its box's own
+-       border-radius, so the chrome that composes the recipe brings its plate and its radius
+-       (a glass tier and a rounded class); on a square box with no plate the lift is a square
+-       band. */
++    /* A bar that content has scrolled under shows its one edge, which comes with the fold. */
+     .scroll-chrome {
+-        box-shadow: 0 calc(var(--chrome-collapse-t) * 8px)
+-            calc(var(--chrome-collapse-t) * 20px)
+-            color-mix(
+-                in srgb,
+-                var(--shadow-color)
+-                    calc(var(--chrome-collapse-t) * (6% + var(--chrome-shadow-lift))),
+-                transparent
+-            );
++        box-shadow: 0 1px 0 rgb(from var(--foreground) r g b / calc(var(--chrome-collapse-t) * var(--glass-edge-floating)));
+     }
+ }
+ 
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index 7d3ee1dfb..937ae3569 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -231,11 +231,11 @@
+ 
+     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
+     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
+-    --shadow-soft:     0 4px 12px rgba(0, 0, 0, 0.3);
+-    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.35);
+-    --shadow-modal:
+-        -4px 4px 0px 0px var(--cartoon-ink-lead),
+-        0 24px 64px color-mix(in srgb, var(--foreground) 18%, transparent);
++    --shadow-soft:     0 0 #0000;
++    --shadow-elevated: 0 0 #0000;
++    --shadow-modal:    -4px 4px 0px 0px var(--cartoon-ink-lead);
++    --glass-edge-floating: 16%;
++    --glass-edge-page: 14%;
+ 
+     /* §5c CONSTELLATION — dark arm. The dark-mode lift: the node
+        tones step UP off the ink ground (the light arm's mid-grey would vanish on
+@@ -366,34 +366,6 @@
+        `--glass-material-rim`, whose legs are re-declared below — so the dark rim
+        reaches it without a second per-mode write to keep in sync. */
+ 
+-    /* The rim's DARK leg — plain per-mode pair, NEVER a `light-dark()` round an inset
+-       (an inset fragment inside `light-dark()` computes the WHOLE box-shadow to `none`
+-       and the rim silently vanishes).
+-
+-       0.08, BELOW the light arm's 0.10. This inverts the shipped dark-brighter
+-       doctrine, and deliberately: the old 0.40 made the rim the brightest thing on a
+-       near-black page, which is a bright ring, not a silhouette. A dark plate separates
+-       because the page behind it is dark and the plate's own ink is deeper still — the
+-       rim only has to say where the edge is. The under-shadow holds warm at 6%/4% and
+-       does the grounding in both modes. The key sign tokens are inherited from :root,
+-       not re-declared, so the lit edge agrees with the cartoon cast in both modes. Both
+-       legs carry the `--glass-level` term for the same reason the light arm does: the
+-       rim is the glass's edge, and the a11y brackets flatten the material through that
+-       ONE knob rather than through a second list of tokens. */
+-    --glass-rim-top: inset 0 var(--glass-key-lit-y) 0
+-        hsl(0 0% 100% / calc(0.08 * var(--glass-level)));
+-    --glass-rim-bottom:
+-        inset 0 var(--glass-key-shade-y) 0
+-            color-mix(in srgb, var(--foreground) calc(6% * var(--glass-level)), transparent),
+-        inset var(--glass-key-shade-x) 0 0
+-            color-mix(in srgb, var(--foreground) calc(4% * var(--glass-level)), transparent);
+-
+-    /* The `.glass-capsule-track` recess ink, DARK arm (the
+-       PLAIN per-mode pair's dark leg; the light arm is in `tokens/glass-fx.css`).
+-       NEVER a `light-dark()` fragment (the inset-shadow trap). Deeper on the dark
+-       canvas (11%) so the sunken well still reads against the near-black page. */
+-    --tab-track-recess-ink: color-mix(in srgb, var(--foreground) 11%, transparent);
+-
+     /* The capsule's warm floor, DARK peer. The light arm's `oklch(0.88 0.1 75)` is a
+        near-white cream: painted on a lozenge over a near-black page it is a lamp, not a
+        warm floor, and the fill's ΔL against the field runs far past the light arm's.
+diff --git a/src/styles/tokens/glass-fx.css b/src/styles/tokens/glass-fx.css
+index 52d6e1959..1c71a87fb 100644
+--- a/src/styles/tokens/glass-fx.css
++++ b/src/styles/tokens/glass-fx.css
+@@ -20,12 +20,8 @@
+        PRESENT — never a none→image swap, which is a one-frame decode-and-pop. Collapses
+        to 0ms under PRM. */
+     --glass-grain-engage-duration: 120ms;
+-    /* NO top-edge highlight leg. It was one of five white legs stacked on a single
+-       plate — top-edge highlight, 1.5px specular, the 0.75px perimeter ring, the
+-       `::before` conic glint, the `::before` cream hairline — and five sources of white
+-       on one surface is a wash, not a catch-light. One static leg survives
+-       (`--glass-rim-top`, below); the plate's read comes from what passes THROUGH it,
+-       not from what is painted on it. */
++    /* No white leg on a plate: its read comes from what passes through it, and its edge is
++       one even line. */
+ 
+     /* Hairline-accent — the canonical 2-stop 0.5px catch-light + under-shadow pair the
+        `.hairline-accent` utility (utilities.css) adopts via `box-shadow:`. */
+@@ -73,38 +69,6 @@
+        that leans. The spine rung is INTENTIONALLY omnidirectional — an edge-thickness
+        cue, not a cast — and is left unleaned. */
+     --glass-key-direction: -0.375;
+-    /* The two-stop directional rim, KEY-DRIVEN: the bright catch-light rides the lit
+-       edges, the faint warm under-shadow rides the shade edges, and which edge each
+-       lands on is `--glass-key-{lit,shade}-{x,y}` so the rim and the cartoon cast AGREE
+-       on one light source.
+-
+-       ONE leg only. Two lit edges on a plate whose light source is a single key is a
+-       halo, not a key. The dark arm sits at 0.08, BELOW light: a dark plate does not need
+-       a brighter rim to read — it needs the page behind it to stay dark, and a 0.40 white
+-       ring over a near-black canvas is the loudest thing on the screen.
+-
+-       PLAIN PER-MODE ARMS, never a `light-dark()` fragment: an inset leg inside
+-       `light-dark()` computes the WHOLE `box-shadow` to `none`, and the rim would
+-       silently vanish. The dark arm re-declares both in dark-arm.css.
+-
+-       THE LEVEL TERM IS THE A11Y PATH, and it is scoped like one. Both legs scale their
+-       alpha by `--glass-level`, so the rim dies with the material through the ONE knob
+-       the reduced-transparency and forced-colors brackets already set to 0 — no
+-       per-bracket enumeration, no second token list to keep in sync. WHAT IT DOES NOT DO,
+-       bounded deliberately: these are declared at `:root`, so `var(--glass-level)` inside
+-       them resolves ONCE in `:root`'s scope. Only a bracket setting `--glass-level` AT
+-       `:root` re-runs them, which is exactly what the a11y brackets do. An ELEMENT-scoped
+-       `--glass-level: 0` does NOT re-resolve the rim — the substitution-vs-inheritance
+-       trap glass/surface-axis.css documents — which is why those surfaces keep their rim:
+-       a solid plate with a glass edge, which is what they are for. */
+-    --glass-rim-top: inset 0 var(--glass-key-lit-y) 0
+-        hsl(0 0% 100% / calc(0.1 * var(--glass-level)));
+-    --glass-rim-bottom:
+-        inset 0 var(--glass-key-shade-y) 0
+-            color-mix(in srgb, var(--foreground) calc(6% * var(--glass-level)), transparent),
+-        inset var(--glass-key-shade-x) 0 0
+-            color-mix(in srgb, var(--foreground) calc(4% * var(--glass-level)), transparent);
+-
+     /* The `.glass-capsule` warm floor. `--card` itself is too pale to clear the
+        meanChroma ≥ 0.02 floor (its own OKLab chroma is ~0.015), so the capsule composes a
+        SMALL fixed floor toward an explicitly WARM oklch source carrying real chroma — the
+@@ -114,13 +78,6 @@
+     --glass-capsule-warm: oklch(0.88 0.1 75);
+     --glass-capsule-warm-floor: 16%;
+ 
+-    /* The `.glass-capsule-track` recess ink — the sunken-well inner-top edge. A PLAIN
+-       per-mode pair (this light arm + the dark arm in tokens/dark-arm.css), NEVER a
+-       `light-dark()` fragment: an inset-shadow leg inside `light-dark()` computes the
+-       WHOLE `box-shadow` to `none` and the recess would silently vanish. Bounded warm ink,
+-       so it darkens the inner-top edge without re-coloring the warm fill. */
+-    --tab-track-recess-ink: color-mix(in srgb, var(--foreground) 7%, transparent);
+-
+     /* THE BACKDROP-LUMINANCE SIGNAL is two things and never one, because there is NO web
+        API that reads the pixels painted BEHIND a `backdrop-filter` element:
+ 
+@@ -150,15 +107,6 @@
+        the field's own chroma through the plate, so a painted fringe is a second,
+        fictional source. */
+ 
+-    /* The `::before` light's radius (glass/material.css): the moving light on a surface
+-       armed with `.glass-specular-track`, and the still state light on a rung or glass
+-       Button that holds a state (the dock family sets its own, dock/styles/controls.css).
+-       The ONE knob BOUNDING its geometry as a percentage of the plate so it can NEVER
+-       become a whole-surface disc — an unbounded implicit `circle at …` runs its stops
+-       to 55–75% of the half-diagonal, a wash on a small tile. 36% reads as a tracked
+-       edge glint. */
+-    --glass-specular-size: 36%;
+-
+     /* Chassis curvature illusion — a subtle radial gradient at a plate's top centre that
+        lifts the surface without committing to literal 3D. Built on the warm-cream house
+        identity (L < 100% so the warm hue survives, mirroring the moving gleam), the alpha
+@@ -184,13 +132,12 @@
+     --glass-shadow-wash:     var(--shadow-sm);
+     --glass-shadow-quiet:    var(--shadow-md);
+     --glass-shadow-resting:  var(--shadow-lg);
+-    --glass-shadow-floating: var(--shadow-xl);
+-    --glass-shadow-overlay:  var(--shadow-2xl);
++    --glass-shadow-floating: var(--shadow-sm);
++    --glass-shadow-overlay:  var(--shadow-sm);
+     /* The CAPSULE indirection. Chrome carrying a capsule footprint (dock controls, a
+        segmented pill) reads THIS name, defaulting to the floating rung — so a chrome
+        consumer never resolves a variant, and re-pointing the whole chrome band is one
+        declaration rather than N. */
+-    --glass-shadow-capsule:  var(--glass-shadow-floating);
+ 
+     /* UNDER-SHADOW recipe rungs. A liquid-glass surface carries a 0.5px dark hairline
+        along the bottom edge, reading as under-shadow / glass thickness. Three rungs cover
+@@ -198,9 +145,9 @@
+        box-shadow layer alongside `--glass-shadow-*`; the inset under-shadow stays at the
+        hand-rolled literal where it is load-bearing on chassis-internal surfaces. The X
+        cast leans off the ONE `--glass-key-direction` ratio (0 → a straight-down cast). */
+-    --glass-under-shadow-quiet:   calc(2px * var(--glass-key-direction)) 2px 8px -1px oklch(0 0 0 / 0.04);
+-    --glass-under-shadow-default: calc(4px * var(--glass-key-direction)) 4px 16px -2px oklch(0 0 0 / 0.08);
+-    --glass-under-shadow-vivid:   calc(8px * var(--glass-key-direction)) 8px 32px -4px oklch(0 0 0 / 0.12);
++    --glass-under-shadow-quiet:   0 0 #0000;
++    --glass-under-shadow-default: 0 0 #0000;
++    --glass-under-shadow-vivid:   0 0 #0000;
+ 
+     /* Overlay scrim rungs — three weights covering dialog-scroll (subtle), canonical
+        modal (default) and full-cover (strong).
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index eb53aa3a6..fca22b541 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -196,22 +196,20 @@
+     /* Composed borders. The perimeter hairline is NOT the silhouette device: a
+        full-perimeter warm-ink hairline at 11-22% α over a near-white cream plate reads
+        as a black bar — worst on the TOP edge, where the bright catch-light ring sits
+-       just inside a dark border and the two are at war on the same edge. The silhouette
+-       is carved by the directional rim (`--glass-rim-top` catch-light +
+-       `--glass-rim-bottom` under-shadow, glass-fx.css). So each rung drops to ≤5% α: the
+-       hue stays `--foreground` (warm, not tinted), only the PRESENCE falls below the
+-       read-threshold. The +1% on floating/overlay holds a faint tier ordering without
+-       crossing it. */
+-    --glass-border-wash:     color-mix(in srgb, var(--foreground) 4%, transparent);
+-    --glass-border-quiet:    color-mix(in srgb, var(--foreground) 4%, transparent);
+-    --glass-border-resting:  color-mix(in srgb, var(--foreground) 4%, transparent);
++       just inside a dark border.
++       With no shadow under it the edge is what parts a plate from its ground, so it is one
++       even line all round: ink 12% (dark 14) for what lies in the page, 14 (16) for what floats. */
++    --glass-border-wash:     rgb(from var(--foreground) r g b / var(--glass-edge-page));
++    --glass-border-quiet:    rgb(from var(--foreground) r g b / var(--glass-edge-page));
++    --glass-border-resting:  rgb(from var(--foreground) r g b / var(--glass-edge-page));
+     /* The floating and dock hairlines' ink strengths. Both hairlines are relative
+        colours of the ink at that strength, not mixes with `transparent`: the dock
+        plate's edge mixes one into the other (dock.css), and a `color-mix()` whose two
+        arms are both translucent mixes kills the page in Playwright WebKit. */
+-    --glass-edge-floating:   5%;
++    --glass-edge-floating:   14%;
++    --glass-edge-page:       12%;
+     --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
+-    --glass-border-overlay:  color-mix(in srgb, var(--foreground) 5%, transparent);
++    --glass-border-overlay:  var(--glass-border-floating);
+     /* The dock is FLOATING chrome over an UNKNOWN backdrop, unlike a content card on
+        the page, so it earns a readable warm-INK hairline. 8% warm ink is still a
+        whisper (`--foreground` H≈56° → a WARM rim, never a gray line). */
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index dff55dbdc..c970c9f47 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -50,8 +50,6 @@ export const semanticTokens = {
+     interaction: [
+         "--touch-target", "--focus-ring-width", "--focus-ring-color",
+         "--opacity-disabled", "--scale-hover", "--scale-press",
+-        "--glass-specular-intensity-rest", "--glass-specular-intensity-hover",
+-        "--glass-specular-intensity-active",
+     ],
+ } as const satisfies Record<TokenDomain, readonly `--${string}`[]>;
+ 
+diff --git a/src/styles/tokens/offsets.css b/src/styles/tokens/offsets.css
+index 71e60e7d4..63c2de081 100644
+--- a/src/styles/tokens/offsets.css
++++ b/src/styles/tokens/offsets.css
+@@ -40,7 +40,7 @@
+        per-instance cap at BK #47 W3 LATTICE (shell.css), and the horizontal run
+        scrolls whenever it overflows. The block cap below is the survivor; it bounds
+        the vertical dock's run. */
+-    --dock-max-block-size: min(80vh, 48rem);
++    --dock-max-block-size: min(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px), 48rem);
+ 
+     --max-width-input: 24rem;
+     --input-min-width-sm: 5rem;
+diff --git a/src/styles/tokens/property-regs-specular.css b/src/styles/tokens/property-regs-specular.css
+index affda55b6..1446f922f 100644
+--- a/src/styles/tokens/property-regs-specular.css
++++ b/src/styles/tokens/property-regs-specular.css
+@@ -20,19 +20,8 @@
+                      0 }` dormancy.
+      • hover  0.10 — a whisper edge gleam, not a bloom.
+      • active 0.16 — the press whisper. */
+-:root {
+-    --glass-specular-intensity-rest: 0;
+-    --glass-specular-intensity-hover: 0.1;
+-    --glass-specular-intensity-active: 0.16;
+-}
+-
+ /* Over the deep canvas `plus-lighter` still lifts, so the dark arm runs a touch
+    softer on the interaction rungs (rest already 0). */
+-.dark {
+-    --glass-specular-intensity-hover: 0.08;
+-    --glass-specular-intensity-active: 0.12;
+-}
+-
+ /* The press DRIVE scalar. ONE typed 0..1 custom
+    property Button.vue writes off the `useLiquidPress` spring (0 released → 1
+    pressed, with the ~5% overshoot the spring carries). It is the SINGLE drive the
+diff --git a/src/styles/tokens/scale-paper.css b/src/styles/tokens/scale-paper.css
+index 3d636d916..13c689568 100644
+--- a/src/styles/tokens/scale-paper.css
++++ b/src/styles/tokens/scale-paper.css
+@@ -30,8 +30,7 @@
+     --focus-ring-width: 2px;
+     /* Reads the house `--focus-ring-color` (off the shadcn
+        `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
+-    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
+-        0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
++    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent);
+ 
+     /* The destructive twin of --focus-ring-shadow. The
+        aria-invalid ring is ONE register: every form control (Input/Textarea/
+diff --git a/src/styles/tokens/shadow.css b/src/styles/tokens/shadow.css
+index df4de9ac2..ffa4378e6 100644
+--- a/src/styles/tokens/shadow.css
++++ b/src/styles/tokens/shadow.css
+@@ -12,26 +12,24 @@
+        properties resolve order-independently). */
+     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
+     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
+-    --shadow-soft:          0 4px 12px rgba(0, 0, 0, 0.1);
+-    --shadow-elevated:      0 8px 24px rgba(0, 0, 0, 0.12);
+-    --shadow-modal:
+-        -4px 4px 0px 0px var(--cartoon-ink-lead),
+-        0 24px 64px color-mix(in srgb, var(--foreground) 12%, transparent);
++    --shadow-soft:          0 0 #0000;
++    --shadow-elevated:      0 0 #0000;
++    --shadow-modal:         -4px 4px 0px 0px var(--cartoon-ink-lead);
+ 
+-    /* Elevation scale */
+-    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+-    --shadow-md: 0 4px 16px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+-    --shadow-lg: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+-    --shadow-xl: 0 8px 24px color-mix(in srgb, var(--shadow-color) 14%, transparent);
+-    --shadow-2xl: 0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
++    /* Nothing casts a soft shadow: a part is told from what it lies on by its fill and its one
++       edge. The names stay for a site that sets one; off is a clear layer and never `none`,
++       which would void a list it stands in. */
++    --shadow-sm: 0 0 #0000;
++    --shadow-md: 0 0 #0000;
++    --shadow-lg: 0 0 #0000;
++    --shadow-xl: 0 0 #0000;
++    --shadow-2xl: 0 0 #0000;
+ 
+     /* Cards use the soft elevation scale; cartoon surfaces opt into the
+        separate offset-stamp token. */
+     --shadow-card: var(--glass-shadow-resting);
+ 
+-    /* Dock pills use an omnidirectional glow; instances can retune it through
+-       the dock's local override seam. */
+-    --shadow-dock:           0 0 20px color-mix(in srgb, var(--shadow-color) 14%, transparent);
++    --shadow-dock: 0 0 #0000;
+     /* The dock's one shadow colour, neutral, read by its one
+        outer shadow. */
+     --dock-shadow-color: color-mix(in srgb, var(--shadow-color) 12%, transparent);
+diff --git a/src/styles/track-well.css b/src/styles/track-well.css
+index 4a06d80d6..9eb913510 100644
+--- a/src/styles/track-well.css
++++ b/src/styles/track-well.css
+@@ -78,23 +78,5 @@
+         position: relative;
+         overflow: hidden;
+         border-radius: var(--radius-pill);
+-        /* THE RECESS EDGE — top-only, composed off the ONE ink register at its
+-           EDGE rung (`--ink-edge` 0.16) rather than re-typed as a literal. A
+-           groove is lit from above, so its near lip catches the ink and its far
+-           lip catches nothing; a full-perimeter inset would read as a border,
+-           which is the opposite of recessed.
+-
+-           `--cartoon-ink` is the warm near-black in BOTH modes (its `l` is
+-           clamped), so this reads shadowed at the top without a per-mode fork
+-           and without any `light-dark()` near an inset fragment. The 0-alpha arm
+-           is `oklch(0 0 0 / 0)`, never bare `transparent` — the WebKit
+-           black-premultiply hole. (This spelling is the Timeline's, promoted
+-           here whole; its local third copy of the same law strikes with it.) */
+-        box-shadow: inset 0 1px 0
+-            color-mix(
+-                in oklab,
+-                var(--cartoon-ink) calc(var(--ink-edge) * 100%),
+-                oklch(0 0 0 / 0)
+-            );
+     }
+ }
+diff --git a/demo/demo.css b/demo/demo.css
+index 4fe85619d..2250a2c42 100644
+--- a/demo/demo.css
++++ b/demo/demo.css
+@@ -148,34 +148,3 @@ html.dark {
+ body {
+     background-color: transparent;
+ }
+-
+-/* The dock pages' glass switch (stories/dock/_parts/arms.ts). The library draws the middle
+-   step; these two stand on either side of it. */
+-:root[data-dock-glass="firmer"] .glass-dock {
+-    --dock-strength: 0.84;
+-    --_dock-blur: blur(6px) saturate(1.3);
+-}
+-:root[data-dock-glass="firmer"].dark .glass-dock {
+-    --dock-strength: 0.72;
+-}
+-:root[data-dock-glass="softer"] .glass-dock {
+-    --dock-strength: 0.76;
+-    --_dock-blur: blur(14px) saturate(1.7);
+-}
+-:root[data-dock-glass="softer"].dark .glass-dock {
+-    --dock-strength: 0.66;
+-}
+-
+-/* The dock pages' colour switch (stories/dock/_parts/arms.ts): one tone a site might set. */
+-:root[data-dock-tone="clay"] :is(.glass-dock, .dock-arms) {
+-    --seat-tone: oklch(0.58 0.15 40);
+-}
+-:root[data-dock-tone="moss"] :is(.glass-dock, .dock-arms) {
+-    --seat-tone: oklch(0.55 0.11 130);
+-}
+-:root[data-dock-tone="sea"] :is(.glass-dock, .dock-arms) {
+-    --seat-tone: oklch(0.55 0.1 225);
+-}
+-:root[data-dock-tone="plum"] :is(.glass-dock, .dock-arms) {
+-    --seat-tone: oklch(0.5 0.15 330);
+-}
+diff --git a/demo/main.ts b/demo/main.ts
+index a74c37ace..33fb22395 100644
+--- a/demo/main.ts
++++ b/demo/main.ts
+@@ -4,7 +4,6 @@ import { createApp, nextTick, type App } from "vue";
+ import App_ from "./App.vue";
+ import { router } from "./router";
+ // The dock switches reach `<html>` before the first paint.
+-import "./stories/dock/_parts/arms";
+ 
+ declare global {
+     interface Window {
+diff --git a/demo/stories/dock/_parts/DockArms.vue b/demo/stories/dock/_parts/DockArms.vue
+index 373f75915..73957ec18 100644
+--- a/demo/stories/dock/_parts/DockArms.vue
++++ b/demo/stories/dock/_parts/DockArms.vue
+@@ -1,18 +1,16 @@
+ <script setup lang="ts">
+-// The three switches over every dock page (arms.ts). The glass runs from firm to soft.
++// The switch over every dock page: what stands behind the dock (arms.ts).
+ import { SegmentedTabs } from "@glass/components/tabs";
+-import { ARMS, arms, type Arm } from "./arms";
++import { ARMS, arms } from "./arms";
+ 
+-const LABELS: Record<Arm, string> = { glass: "Glass", tone: "Colour", behind: "Behind" };
+-const SHOWN = { ...ARMS, glass: ["firmer", "middle", "softer"] };
+-const options = (arm: Arm) => SHOWN[arm].map((value) => ({ value: value as string, label: value[0]!.toUpperCase() + value.slice(1) }));
++const options = ARMS.behind.map((value) => ({ value: value as string, label: value[0]!.toUpperCase() + value.slice(1) }));
+ </script>
+ 
+ <template>
+     <section class="dock-arms" aria-label="Dock switches">
+-        <div v-for="(label, arm) in LABELS" :key="arm" class="dock-arm">
+-            <span class="dock-arm-label">{{ label }}</span>
+-            <SegmentedTabs v-model="arms[arm]" :options="options(arm)" :aria-label="label" draggable />
++        <div class="dock-arm">
++            <span class="dock-arm-label">Behind</span>
++            <SegmentedTabs v-model="arms.behind" :options="options" aria-label="Behind" />
+         </div>
+     </section>
+ </template>
+diff --git a/demo/stories/dock/_parts/arms.ts b/demo/stories/dock/_parts/arms.ts
+index fe7a18a5c..8baca3a79 100644
+--- a/demo/stories/dock/_parts/arms.ts
++++ b/demo/stories/dock/_parts/arms.ts
+@@ -1,43 +1,33 @@
+-// The dock pages' switches: how firm the glass is, a colour for the chosen seat, and what stands
+-// behind the dock. The first two are attributes on `<html>` that demo.css reads; all three are
+-// kept in the browser across pages and visits, and `?glass=softer&tone=sea&behind=text` sets them.
++// The dock pages' one switch: what stands behind the dock. Kept in the browser across pages and
++// visits; `?behind=text` sets it.
+ import { reactive, watch } from "vue";
+ 
+ export const ARMS = {
+-    glass: ["middle", "firmer", "softer"],
+-    tone: ["none", "clay", "moss", "sea", "plum"],
+     behind: ["page", "text", "picture"],
+ } as const;
+ export type Arm = keyof typeof ARMS;
+ 
+-const KEY = "dock-liquid";
+-const from = new URLSearchParams(location.search);
+-let kept: Partial<Record<Arm, string>> = {};
++const KEY = "dock-behind";
++const from = new URLSearchParams(location.search).get("behind");
++let kept: string | null = null;
+ try {
+-    kept = JSON.parse(localStorage.getItem(KEY) ?? "{}");
++    kept = localStorage.getItem(KEY);
+ } catch {
+-    // No storage: the switches last as long as the page.
++    // No storage: the switch lasts as long as the page.
+ }
+-const pick = (arm: Arm): string => {
+-    const asked = from.get(arm) ?? kept[arm];
+-    return asked && (ARMS[arm] as readonly string[]).includes(asked) ? asked : ARMS[arm][0];
+-};
++const asked = from ?? kept ?? "";
+ 
+ export const arms = reactive<Record<Arm, string>>({
+-    glass: pick("glass"),
+-    tone: pick("tone"),
+-    behind: pick("behind"),
++    behind: (ARMS.behind as readonly string[]).includes(asked) ? asked : ARMS.behind[0],
+ });
+ 
+ watch(
+-    arms,
++    () => arms.behind,
+     (now) => {
+-        for (const arm of ["glass", "tone"] as const) document.documentElement.setAttribute(`data-dock-${arm}`, now[arm]);
+         try {
+-            localStorage.setItem(KEY, JSON.stringify(now));
++            localStorage.setItem(KEY, now);
+         } catch {
+             // As above.
+         }
+     },
+-    { immediate: true, flush: "sync" },
+ );
+diff --git a/tests/components/control-bit/binary-triad.test.ts b/tests/components/control-bit/binary-triad.test.ts
+index 32b58a055..e1938c279 100644
+--- a/tests/components/control-bit/binary-triad.test.ts
++++ b/tests/components/control-bit/binary-triad.test.ts
+@@ -200,7 +200,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
+      * (the switch re-listed `--glass-material-rim, --glass-shadow-wash` on three
+      * separate focus rules purely to survive its own delivery mechanism). The
+      * measured contrast cells are the π row's. */
+-    it("reads the perimeter rung and keeps the resting rim under focus", () => {
++    it("reads the perimeter rung and paints no rim, at rest or under focus", () => {
+         const register = code(REGISTER);
+ 
+         expect(register).toContain("var(--ink-perimeter)");
+@@ -215,9 +215,8 @@ describe("W-CONTROL-BIT — the binary triad", () => {
+             /^\s*--control-ring:/m,
+         );
+ 
+-        // the two rim legs are byte-identical at rest and under focus
+-        const rims = [...register.matchAll(/var\(--glass-rim-top\),\s*\n?\s*var\(--glass-rim-bottom\)/g)];
+-        expect(rims.length).toBe(2);
++        // no light is painted on it, at rest or under focus (owner, 2026-12-30)
++        expect(register).not.toMatch(/--glass-rim-(top|bottom)/);
+ 
+         // the ring lives on `outline`; no lane sheet delivers focus on box-shadow
+         expect(register).not.toContain("--focus-ring-shadow");
+diff --git a/tests/components/custom/dock/dock-lens.test.ts b/tests/components/custom/dock/dock-lens.test.ts
+new file mode 100644
+index 000000000..33bce3e02
+--- /dev/null
++++ b/tests/components/custom/dock/dock-lens.test.ts
+@@ -0,0 +1,114 @@
++// @vitest-environment happy-dom
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref, type Ref } from "vue";
++import { mount, type VueWrapper } from "@vue/test-utils";
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++
++// A dock's three places, 100 by 40, in a run with 8 px round them.
++const rect = (x: number, y: number, w: number, h: number) => ({ x, y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h, toJSON: () => ({}) }) as DOMRect;
++const later = (ms: number) => new Promise((r) => setTimeout(r, ms));
++const send = (el: EventTarget, type: string, x: number, y = 28) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, button: 0, pointerId: 1, pointerType: "touch", clientX: x, clientY: y }));
++const isPlace = (el: Element) => el.matches("button.place") && !el.closest(".glass-lens");
++const places = () => [...document.querySelectorAll<HTMLElement>("button.place")].filter(isPlace);
++
++let w: VueWrapper;
++let at: Ref<number>;
++let pressed: number[];
++async function open(props: Record<string, unknown> = {}, takes = true, active = false) {
++    at = ref(0);
++    pressed = [];
++    w = mount(
++        defineComponent(() => () =>
++            h(GlassDock, { collapse: "open", ...props } as never, {
++                default: () =>
++                    ["Home", "Reports", "People"].map((name, i) =>
++                        h(DockControl, { shape: "tab", key: i, class: "place", "aria-current": at.value === i ? "page" : undefined, active: active && at.value === i ? true : undefined, onClick: () => { pressed.push(i); if (takes) at.value = i; } } as never, () => name),
++                    ),
++            }),
++        ),
++        { attachTo: document.body },
++    );
++    await nextTick();
++    await later(40);
++}
++
++describe("the dock's lens", () => {
++    beforeEach(() => {
++        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
++            const i = places().indexOf(this);
++            if (i >= 0) return rect(8 + i * 100, 8, 100, 40);
++            return this.matches(".glass-lens, .glass-lens *") ? rect(0, 0, 0, 0) : rect(0, 0, 316, 56);
++        });
++        vi.spyOn(HTMLElement.prototype, "getClientRects").mockImplementation(function (this: HTMLElement) {
++            return [this.getBoundingClientRect()] as never;
++        });
++        vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
++    });
++    afterEach(() => {
++        w.unmount();
++        vi.restoreAllMocks();
++    });
++
++    it("presses the place it is let go over, once, and no place it passed", async () => {
++        await open();
++        send(places()[0]!, "pointerdown", 58);
++        for (let x = 64; x <= 258; x += 10) send(window, "pointermove", x);
++        await later(500);
++        send(window, "pointerup", 258);
++        await later(20);
++        expect(pressed).toEqual([2]);
++    });
++
++    it("adds no place, name or stop for assistive technology or the keyboard", async () => {
++        await open();
++        send(places()[0]!, "pointerdown", 58);
++        const lens = document.querySelector<HTMLElement>(".glass-lens")!;
++        expect(lens.getAttribute("aria-hidden")).toBe("true");
++        expect(lens.inert).toBe(true);
++        expect(lens.querySelectorAll("[id], [tabindex], [aria-current], [role]").length).toBe(0);
++        send(window, "pointerup", 58);
++    });
++
++    it("presses nothing for a wobble of 5 px or a cancelled slide", async () => {
++        await open();
++        send(places()[0]!, "pointerdown", 58);
++        send(window, "pointermove", 63);
++        send(window, "pointerup", 63);
++        send(places()[0]!, "pointerdown", 58);
++        send(window, "pointermove", 160);
++        await later(60);
++        send(window, "pointercancel", 160);
++        await later(40);
++        expect(pressed).toEqual([]);
++    });
++
++    it("goes back to the current place where the site does not take the press", async () => {
++        await open({}, false);
++        send(places()[0]!, "pointerdown", 58);
++        for (let x = 64; x <= 258; x += 10) send(window, "pointermove", x);
++        await later(500);
++        send(window, "pointerup", 258);
++        await later(2600);
++        expect(pressed).toEqual([2]);
++        expect(document.querySelector(".glass-lens[data-lifted], .glass-lens[data-slides], .glass-lens[data-lands]")).toBeNull();
++    });
++
++    it("comes to a row whose current seat the site also marks active", async () => {
++        await open({}, true, true);
++        expect(places()[0]!.getAttribute("aria-pressed")).toBe("true");
++        send(places()[0]!, "pointerdown", 58);
++        expect(document.querySelector(".glass-lens[data-lifted]")).not.toBeNull();
++        send(window, "pointermove", 58, 48);
++        expect(document.querySelector(".glass-lens[data-lifted]")).toBeNull();
++        send(window, "pointerup", 58, 48);
++        expect(pressed).toEqual([]);
++    });
++
++    it("is off where the site writes lens=false", async () => {
++        await open({ lens: false });
++        send(places()[0]!, "pointerdown", 58);
++        expect(document.querySelector(".glass-lens")).toBeNull();
++        send(window, "pointerup", 58);
++    });
++});
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 157cf5e99..587d41cd0 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -316,7 +316,8 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
+         expect(run).toMatch(/\.dock-run > :not\(\.dock-run-mark\)\s*\{[^{}]*scroll-snap-align:\s*center/);
+         // W-I.8 RU-224: start alignment only for an even whole-seat window, whose centred rest
+         // would cut two seats.
+-        expect(run.match(/scroll-snap-align:\s*start/g) ?? []).toHaveLength(1);
++        // Twice: a row's even window, and a side dock's window of whole seats.
++        expect(run.match(/scroll-snap-align:\s*start/g) ?? []).toHaveLength(2);
+         expect(run).toMatch(/\[data-run-window="even"\] > :not\(\.dock-run-mark\)\s*\{\s*scroll-snap-align:\s*start/);
+     });
+ 
+@@ -876,6 +877,8 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+                        box (the run is content-box), so the leading reserve stays in the padding
+                        and the trailing one is inside the cap: the ring keeps its room. */
+             `${STYLES}/run.css: .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] { inline-size: var(--_dock-run-window) }`,
++            /* WINDOW · a side dock's own, as many whole seats as its room holds */
++            `${STYLES}/run.css: .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] { block-size: var(--_dock-run-window) }`,
+             /* FLOOR · the same release, rotated */
+             `${STYLES}/run.css: .glass-dock.vertical :where(.dock-layers) > .dock-run { min-block-size: 0 }`,
+             /* FLOOR · vertical layer stack */
+diff --git a/tests/components/custom/dock/run-fit-ends.test.ts b/tests/components/custom/dock/run-fit-ends.test.ts
+new file mode 100644
+index 000000000..d08240f4b
+--- /dev/null
++++ b/tests/components/custom/dock/run-fit-ends.test.ts
+@@ -0,0 +1,32 @@
++// @vitest-environment happy-dom
++import { afterEach, describe, expect, it } from "vitest";
++import { readFit } from "@glass/components/dock/composables/useDockFit";
++
++// Seven seats of 40 px, 48 apart, in a side dock's run with an 8 px pad at each end: 344 px in all.
++describe("a side dock's fit", () => {
++    const set = (el: HTMLElement, props: Record<string, unknown>) => {
++        for (const [name, value] of Object.entries(props)) Object.defineProperty(el, name, { configurable: true, value });
++    };
++    const read = (port: number) => {
++        const root = document.createElement("div");
++        const run = document.createElement("div");
++        run.style.paddingInlineStart = "8px";
++        set(run, { clientHeight: port });
++        for (let i = 0; i < 7; i++) {
++            const seat = document.createElement("button");
++            set(seat, { offsetParent: run, offsetTop: 8 + i * 48, offsetHeight: 40 });
++            run.append(seat);
++        }
++        root.append(run);
++        document.body.append(root);
++        return { fits: readFit(root, run, true).fits, window: run.style.getPropertyValue("--_dock-run-window") };
++    };
++    afterEach(() => document.body.replaceChildren());
++
++    it("shows every seat while both end pads are whole", () => {
++        expect(read(344)).toEqual({ fits: true, window: "" });
++    });
++    it("shows a seat fewer and does not eat into the pads", () => {
++        expect(read(330)).toEqual({ fits: false, window: "280px" });
++    });
++});
+diff --git a/tests/components/custom/tabs/strip-lens.test.ts b/tests/components/custom/tabs/strip-lens.test.ts
+new file mode 100644
+index 000000000..035e2353c
+--- /dev/null
++++ b/tests/components/custom/tabs/strip-lens.test.ts
+@@ -0,0 +1,133 @@
++// @vitest-environment happy-dom
++import { readFileSync } from "node:fs";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { SegmentedTabs } from "@glass/components/tabs";
++
++// A row of four tabs, 100 by 40, in a strip with 4 px round them.
++const OPTIONS = ["a", "b", "c", "d"].map((value) => ({ value, label: value.toUpperCase(), disabled: value === "d" }));
++const rect = (x: number, y: number, w: number, h: number) => ({ x, y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h, toJSON: () => ({}) }) as DOMRect;
++const later = (ms: number) => new Promise((r) => setTimeout(r, ms));
++
++let w: VueWrapper;
++async function open(props: Record<string, unknown> = {}) {
++    w = mount(SegmentedTabs as never, { attachTo: document.body, props: { options: OPTIONS, modelValue: "a", ariaLabel: "Row", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }), ...props } });
++    await nextTick();
++    const strip = w.element as HTMLElement;
++    return { strip, tabs: [...strip.querySelectorAll<HTMLElement>(".segmented-tabs__port > .segmented-tab")] };
++}
++const send = (el: EventTarget, type: string, x: number, y = 24) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, button: 0, pointerId: 1, pointerType: "touch", clientX: x, clientY: y }));
++
++describe("the strip's lens", () => {
++    beforeEach(() => {
++        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
++            const tabs = [...document.querySelectorAll(".segmented-tabs__port > .segmented-tab")];
++            const i = tabs.indexOf(this);
++            if (i >= 0) return rect(4 + i * 100, 4, 100, 40);
++            return this.matches(".glass-lens, .glass-lens *") ? rect(0, 0, 0, 0) : rect(0, 0, 408, 48);
++        });
++        vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
++    });
++    afterEach(() => {
++        w.unmount();
++        vi.restoreAllMocks();
++    });
++
++    it("selects the tab it is let go over, and clicks none that it passed", async () => {
++        const { tabs } = await open();
++        const clicks = tabs.map((t) => vi.fn().mockName(t.textContent!));
++        tabs.forEach((t, i) => t.addEventListener("click", clicks[i]!));
++        send(tabs[0]!, "pointerdown", 54);
++        for (let x = 60; x <= 254; x += 10) send(window, "pointermove", x);
++        await later(500);
++        send(window, "pointerup", 254);
++        await later(20);
++        expect(w.emitted("update:modelValue")).toEqual([["c"]]);
++        clicks.forEach((c) => expect(c).not.toHaveBeenCalled());
++    });
++
++    it("never lands on a tab that is disabled", async () => {
++        const { tabs } = await open();
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 70);
++        send(window, "pointermove", 354);
++        await later(500);
++        send(window, "pointerup", 354);
++        expect(w.emitted("update:modelValue")).toEqual([["c"]]);
++    });
++
++    it("chooses nothing for a wobble of 5 px, a slide across the row, or a cancelled slide", async () => {
++        const { tabs } = await open();
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 59);
++        send(window, "pointerup", 59);
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 64, 80);
++        send(window, "pointerup", 64, 80);
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 154);
++        await later(60);
++        send(window, "pointercancel", 154);
++        await later(40);
++        expect(w.emitted("update:modelValue")).toBeUndefined();
++    });
++
++    it("hides its copy from assistive technology and from the keyboard", async () => {
++        const { strip, tabs } = await open({ semantics: "tabs" });
++        send(tabs[0]!, "pointerdown", 54);
++        const lens = strip.querySelector<HTMLElement>(".glass-lens")!;
++        expect(lens.getAttribute("aria-hidden")).toBe("true");
++        expect(lens.inert).toBe(true);
++        expect(lens.querySelectorAll("[role], [id], [tabindex], [aria-selected]").length).toBe(0);
++        send(window, "pointerup", 54);
++    });
++
++    it("masks each tab by the span of the lens over it, and gives it back whole", async () => {
++        const { tabs } = await open();
++        send(tabs[0]!, "pointerdown", 54);
++        for (let x = 60; x <= 104; x += 4) send(window, "pointermove", x);
++        await later(500);
++        // Held between the first two: what stands beside it is seen, and nothing under it.
++        const shown = tabs.map((t) => t.style.maskSize.match(/-?[\d.]+px(?= calc)/g)!.map(parseFloat));
++        expect(shown[0]![0]).toBeGreaterThan(24);
++        expect(shown[0]![1]).toBeLessThan(24);
++        expect(shown[1]![0]).toBeLessThan(24);
++        expect(shown[1]![1]).toBeGreaterThan(24);
++        send(window, "pointerup", 104);
++        await later(900);
++        expect(document.querySelectorAll("[data-lens-cut]").length).toBe(0);
++    });
++
++    it("is off where the site writes lens=false", async () => {
++        const { strip, tabs } = await open({ lens: false });
++        send(tabs[0]!, "pointerdown", 54);
++        expect(strip.querySelector(".glass-lens[data-lifted]")).toBeNull();
++        send(window, "pointerup", 54);
++    });
++
++    it("lends the scroll to the port while the lens of a strip that pans is up, and takes it back", async () => {
++        const { strip: root, tabs } = await open();
++        const strip = root.querySelector<HTMLElement>(".segmented-tabs")!;
++        strip.setAttribute("data-overflow", "");
++        const port = strip.querySelector<HTMLElement>(".segmented-tabs__port")!;
++        strip.scrollLeft = 30;
++        send(tabs[0]!, "pointerdown", 54);
++        expect(strip.hasAttribute("data-lent")).toBe(true);
++        expect(port.scrollLeft).toBe(30);
++        // Beside the port, so that the port does not cut it.
++        expect(strip.querySelector(".glass-lens")!.parentElement).toBe(strip);
++        send(window, "pointerup", 54);
++        await later(900);
++        expect(strip.hasAttribute("data-lent")).toBe(false);
++        expect(strip.scrollLeft).toBe(30);
++        expect(strip.querySelector(".glass-lens")?.parentElement ?? port).toBe(port);
++    });
++
++    it("colours a tab under a pointer only where the pointer hovers", () => {
++        const css = readFileSync("src/components/tabs/styles/segmented.css", "utf8");
++        const bare = css.replace(/@media \(hover: hover\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
++        expect(css).toContain("@media (hover: hover)");
++        expect(bare).not.toMatch(/\.segmented-tab[^{,]*:hover/);
++    });
++});
+diff --git a/tests/components/ui/surface/Surface.test.ts b/tests/components/ui/surface/Surface.test.ts
+index a206119cf..62681b4e5 100644
+--- a/tests/components/ui/surface/Surface.test.ts
++++ b/tests/components/ui/surface/Surface.test.ts
+@@ -114,7 +114,6 @@ describe("G-SM3 NAMESPACE-HONEST — the prefix promises a material", () => {
+             "styles/glass/ladder.css",
+             "styles/glass/rim.css",
+             "styles/glass/a11y-fallback.css",
+-            "styles/glass-specular-track.css",
+         ]) {
+             expect(stripComments(src(rel))).not.toMatch(/\.glass-material\b/);
+         }
+diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts
+index 45210929a..a95b06f7b 100644
+--- a/tests/styles/glass-subtlety.test.ts
++++ b/tests/styles/glass-subtlety.test.ts
+@@ -382,26 +382,10 @@ describe("glass material — the structural invariants", () => {
+         expect(declarations[0]).toContain("rim.css");
+     });
+ 
+-    it("carries ONE static white leg per plate, and dark sits at or below light", () => {
+-        // Five sources of white on one surface is not a catch-light, it is a wash. The
+-        // dark arm inverts the shipped doctrine deliberately: a 0.40 white ring over a
+-        // near-black page is the brightest thing on the screen, not a silhouette.
+-        // The alpha is `calc(<literal> * var(--glass-level))`: the level term is what
+-        // makes the a11y brackets reach the rim through the ONE clarity knob, so the
+-        // literal is read out of the calc rather than off a bare number.
+-        const alphaOf = (css: string): number[] =>
+-            Array.from(
+-                stripComments(css).matchAll(
+-                    /--glass-rim-top:[^;]*hsl\(0 0% 100% \/ calc\(([\d.]+) \* var\(--glass-level\)\)\)/g,
+-                ),
+-                (m) => Number.parseFloat(m[1]),
+-            );
+-        const lightLegs = alphaOf(read("src/styles/tokens/glass-fx.css"));
+-        const darkLegs = alphaOf(read("src/styles/tokens/dark-arm.css"));
+-        expect(lightLegs, "light rim declares exactly one level-scaled lit leg").toHaveLength(1);
+-        expect(darkLegs, "dark rim declares exactly one level-scaled lit leg").toHaveLength(1);
+-        expect(lightLegs[0]).toBeLessThanOrEqual(0.12);
+-        expect(darkLegs[0]).toBeLessThanOrEqual(lightLegs[0]);
++    it("carries no white leg on a plate, in light or dark", () => {
++        // The owner, 2026-12-30: no painted light. An edge is one even line.
++        for (const file of styleFiles())
++            expect(stripComments(readFileSync(file, "utf8")), `${file} paints a rim`).not.toMatch(/--glass-rim-(top|bottom)/);
+ 
+         // The struck legs stay struck. Each was a separate white source on the same box.
+         for (const dead of [
+diff --git a/tests/styles/typed-track-seam.test.ts b/tests/styles/typed-track-seam.test.ts
+index 5fa657e6f..c174e9902 100644
+--- a/tests/styles/typed-track-seam.test.ts
++++ b/tests/styles/typed-track-seam.test.ts
+@@ -60,17 +60,10 @@ describe("W4 typed-seam — generic `--track-bg` is absent (§3.1)", () => {
+         expect(src(rel)).not.toMatch(/--track-bg/);
+     });
+ 
+-    it("the well register declares SHAPE and RECESS INK, never a ground", () => {
++    it("the well register declares SHAPE alone, never a ground and never a shade", () => {
+         const body = stripComments(WELL);
+-        /* The groove's own paint is ONE top-only inset edge, composed off the ink
+-           register's EDGE rung rather than typed as a literal — and its zero-alpha
+-           arm is `oklch(0 0 0 / 0)`, never bare `transparent` (the WebKit
+-           black-premultiply hole). Mutation: spell the alpha as a literal, or open
+-           the inset to all four sides, and this reds. */
+-        expect(body).toMatch(/box-shadow:\s*inset 0 1px 0\b/);
+-        expect(body).toMatch(/var\(--ink-edge\)/);
+-        expect(body).toMatch(/oklch\(0 0 0 \/ 0\)/);
+-        expect(body).not.toMatch(/,\s*transparent\s*\)/);
++        expect(body).toMatch(/border-radius:/);
++        expect(body).not.toMatch(/box-shadow/);
+         // and NO background: the ground is the consuming surface's, read from the
+         // one host-relative derivation. A `background:` here re-mints the shared
+         // paint axis the typed split exists to prevent.

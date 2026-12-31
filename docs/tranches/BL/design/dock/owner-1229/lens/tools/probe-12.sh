@@ -1,0 +1,4 @@
+#!/bin/bash
+cd "$(dirname "$0")/.."; [ -z "$ENGINE" ] && export GPU=1; O=gates/handoff-${ENGINE:-chromium}.log; date; W=$PWD/trees/dist-d V=$PWD/trees/dist-1150b B=$PWD/trees/dist-before
+{ echo "before the cure:"; DIST=$B node tools/handoff.mjs rail ".glass-dock.vertical.expanded" 1 3; DIST=$B node tools/handoff.mjs nav "main .glass-dock" 0 2; echo "after:"; DIST=$W node tools/handoff.mjs rail ".glass-dock.vertical.expanded" 1 3; DIST=$W node tools/handoff.mjs nav "main .glass-dock" 0 2; DIST=$W node tools/handoff.mjs nav "main .glass-dock" 0 2 dark; DIST=$W node tools/handoff.mjs nav ".dock-arms .segmented-tabs" 0 2; DIST=$V node tools/handoff.mjs /navigation/tabs "main .segmented-tabs" 0 2; } > $O 2>&1
+DIST=$W node tools/look.mjs rail 1440 light ".glass-dock.vertical.expanded" 1 3 > gates/look-4.log 2>&1; date

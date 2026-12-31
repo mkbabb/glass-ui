@@ -1,0 +1,3 @@
+#!/bin/bash
+# Chromium: the patch for 11.5.0 over the warm lane's patches, as the release will have them.
+cd "$(dirname "$0")/.."; export GPU=1 DIST=$PWD/trees/mix/demo-dist; { node tools/look.mjs /navigation/tabs 1440 light "main .segmented-tabs" 2 0; node tools/look.mjs /navigation/tabs 390 dark "main .segmented-tabs" 0 2; node tools/handoff.mjs /navigation/tabs "main .segmented-tabs" 0 2; node tools/seam.mjs /navigation/tabs "main .segmented-tabs" light; PAGES=/navigation/tabs node tools/gaps.mjs 1440 light; PAGES=/navigation/tabs node tools/gaps.mjs 390 dark rtl; } > gates/1150-mix.log 2>&1

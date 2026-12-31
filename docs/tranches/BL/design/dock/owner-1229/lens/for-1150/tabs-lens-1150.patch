@@ -1,0 +1,1564 @@
+diff --git a/src/components/dock/composables/dockMorphMeasure.ts b/src/components/dock/composables/dockMorphMeasure.ts
+index afe9fe754..d763ca7cf 100644
+--- a/src/components/dock/composables/dockMorphMeasure.ts
++++ b/src/components/dock/composables/dockMorphMeasure.ts
+@@ -4,6 +4,16 @@ import { isOwnAnimation } from "../../../composables/motion/core/ownAnimation";
+ import { frameStep } from "../../../composables/motion/spring/exitClock";
+ import { isRunSeat } from "./useDockRunMark";
+ 
++/** The run's boxes, through any wrapper that has none of its own (a site's group of places in
++ *  `display: contents`): a run read by its children alone took such a group for no seats, and
++ *  called itself whole on what stood beside it. */
++function boxesOf(el: Element): HTMLElement[] {
++    return [...el.children].flatMap((c) => {
++        if (!(c instanceof HTMLElement) || !isRunSeat(c)) return [];
++        return getComputedStyle(c).display === "contents" ? boxesOf(c) : [c];
++    });
++}
++
+ type Axis = "horizontal" | "vertical";
+ 
+ function getSize(el: HTMLElement, axis: Axis): number {
+@@ -574,8 +584,8 @@ export function useDockExpandedSize(
+         let end = -Infinity;
+         // The open seat's length.
+         let open = -1;
+-        for (const seat of run.children) {
+-            if (!(seat instanceof HTMLElement) || !isRunSeat(seat) || seat.offsetParent !== run) continue;
++        for (const seat of boxesOf(run)) {
++            if (seat.offsetParent !== run) continue;
+             const offset = horizontal ? seat.offsetLeft : seat.offsetTop;
+             const length = horizontal ? seat.offsetWidth : seat.offsetHeight;
+             start = Math.min(start, offset);
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index fed32a7aa..34df79bd0 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -183,7 +183,8 @@ src/components/tabs/
+ │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
+ │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
+ │   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
+-│   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
++│   ├── useTabLens.ts          # the lens a hand lifts: `lens`, on by default
++│   └── useTabDragMorph.ts     # the indicator's own drag, where `lens` is false (useDragMorph)
+ ├── styles/
+ │   ├── segmented.css          # the material grammar, the glide and the rest paint
+ │   └── drag.css               # the liquid-tab drag affordance + travel occlusion
+@@ -220,6 +221,9 @@ edit. A consumer row that wants the same colour-only hover writes
+   colocation map.]
+ - `useTabResponsive` — the below-breakpoint collapse to a `<Select>` (the
+   `:responsive` axis). Do not re-fork the breakpoint/collapse logic in the SFC.
++- `useTabLens`: a press on the selected tab, or a slide of 6 px from any tab, lifts the pill's mark:
++  it stands 6 px past the strip, shows its words 1.15 times larger, follows the hand and lands on the
++  nearest tab. In a strip that pans, the selected tab alone gives it. `:lens="false"` turns it off.
+ - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
+   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
+   not hand-roll a second keyboard handler.
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 2629dd647..75ee2b0b3 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -28,6 +28,7 @@ import {
+ // construction.
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+ import { useTabDragMorph } from "./composables/useTabDragMorph";
++import { useTabLens } from "./composables/useTabLens";
+ import { useTabResponsive } from "./composables/useTabResponsive";
+ import { useStripReading } from "./composables/useStripOverflow";
+ import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
+@@ -40,6 +41,7 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
+     orientation: "horizontal",
+     activation: "automatic",
+     responsive: false,
++    lens: true,
+ });
+ 
+ // Resolved `full` motion arms drag enrichment; the other modes keep selection intact.
+@@ -111,6 +113,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
+     vertical: isVertical,
+     activation: computed(() => props.activation),
+     containerRef,
++    scroller: () => scroller(),
+     indicatorRef,
+     buttonRefs,
+ });
+@@ -149,12 +152,26 @@ const { dragEnabled, drag } = useTabDragMorph({
+     isVertical,
+     isUnderline,
+     // Drag arms only for resolved `full` motion.
+-    draggable: () => motionAxis.armed.value,
++    draggable: () => motionAxis.armed.value && !props.lens,
+     stripOptions,
+     buttonRefs,
+     model,
+ });
+ 
++// THE LENS. A hand on the strip lifts the pill's mark, which magnifies what it covers and follows;
++// `:lens="false"` keeps the indicator's own drag (above).
++const lensOn = computed(() => props.lens && !isUnderline.value && (props.motion ?? "full") === "full");
++const { scroller } = useTabLens({
++    strip: containerRef,
++    port: portRef,
++    indicator: indicatorRef,
++    tabs: buttonRefs,
++    selected: () => stripOptions.value.findIndex((option) => option.value === stripModel.value),
++    vertical: () => isVertical.value,
++    on: () => lensOn.value,
++    select: (idx) => select(stripOptions.value[idx]!.value, idx),
++});
++
+ // The mobile Select emits an untyped value; it resolves through the options, so
+ // the model only ever receives one of them.
+ function onMobileUpdate(value: unknown) {
+@@ -210,6 +227,7 @@ installPress();
+         :data-motion="motionAxis.dataMotion.value"
+         :data-shape="barShape"
+         :data-overflow="strip.overflow.value"
++        :data-draggable="lensOn || undefined"
+         :style="motionAxis.hostStyle.value"
+         :class="
+             cn(
+diff --git a/src/components/tabs/composables/stripStage.ts b/src/components/tabs/composables/stripStage.ts
+new file mode 100644
+index 000000000..141c9040a
+--- /dev/null
++++ b/src/components/tabs/composables/stripStage.ts
+@@ -0,0 +1,39 @@
++// The room a lens has on a strip that pans. A scroller cuts what stands past it on every side, so
++// a lens inside one could not stand out of its bar. While the lens is up, such a strip lends its
++// scroll to the port inside it (`data-lent`, segmented.css) and the lens stands beside the port:
++// the port still cuts the tabs at the strip's edge, and nothing cuts the lens. At rest the strip
++// is its own scroller, as a site finds it.
++import { revealInScroller } from "./useTabRovingFocus";
++
++export interface StripStage {
++    /** What scrolls the tabs now. */
++    scroller: () => HTMLElement | null;
++    /** Lend the scroll for a lens that lifts, or take it back; the selected tab comes into view. */
++    set: (up: boolean) => void;
++}
++
++export function createStripStage(
++    strip: () => HTMLElement | null,
++    port: () => HTMLElement | null,
++    lens: () => HTMLElement | null,
++    tab: () => HTMLElement | undefined,
++): StripStage {
++    let lent: { bar: HTMLElement; row: HTMLElement } | null = null;
++    const scroller = (): HTMLElement | null => lent?.row ?? strip();
++    return {
++        scroller,
++        set(up) {
++            // What was lent goes back to the strip it came from, whatever the row is now.
++            const [bar, row] = lent ? [lent.bar, lent.row] : [strip(), port()];
++            if (!bar || !row || up === !!lent || (up && !bar.hasAttribute("data-overflow"))) return;
++            const left = (lent ? row : bar).scrollLeft;
++            lent = up ? { bar, row } : null;
++            bar.toggleAttribute("data-lent", up);
++            const node = lens();
++            if (node) (up ? bar : row).append(node);
++            (up ? row : bar).scrollTo({ left, behavior: "instant" });
++            const at = tab();
++            if (at) revealInScroller(at);
++        },
++    };
++}
+diff --git a/src/components/tabs/composables/useTabLens.ts b/src/components/tabs/composables/useTabLens.ts
+new file mode 100644
+index 000000000..29aa4b436
+--- /dev/null
++++ b/src/components/tabs/composables/useTabLens.ts
+@@ -0,0 +1,83 @@
++// The lens on a segmented strip (composables/motion/morph/lens.ts). At rest the strip's mark is
++// its indicator; from a hand's arrival to its landing the lens stands in for it, with a copy of the
++// row's tabs made as the pointer comes to the strip. Let go, it selects the tab it lands on.
++import { onBeforeUnmount, watch, type Ref } from "vue";
++import { copyOf, createLens, lensNode } from "../../../composables/motion/morph/lens";
++import { createStripStage } from "./stripStage";
++
++export interface UseTabLensOptions {
++    strip: Ref<HTMLElement | null>;
++    port: Ref<HTMLElement | null>;
++    indicator: Ref<HTMLElement | null>;
++    tabs: Ref<HTMLElement[]>;
++    selected: () => number;
++    vertical: () => boolean;
++    on: () => boolean;
++    select: (index: number) => void;
++}
++
++export function useTabLens(o: UseTabLensOptions): { scroller: () => HTMLElement | null } {
++    let node: HTMLElement | null = null;
++    const stage = createStripStage(() => o.strip.value, () => o.port.value, () => node, () => o.tabs.value[o.selected()]);
++    let copies: HTMLElement[] = [];
++
++    /** Copy the row as a hand comes to it, in the fill the indicator has. */
++    function make(): void {
++        if (!o.port.value || !o.on() || !lens.idle() || o.tabs.value.length < 2) return;
++        node ??= lensNode("segmented-lens");
++        copies = o.tabs.value.map((tab) => {
++            const copy = copyOf(tab);
++            copy.setAttribute("data-active", "");
++            copy.classList.remove("is-disabled");
++            return copy;
++        });
++        node.querySelector(".glass-lens__row")!.replaceChildren(...copies);
++        if (o.indicator.value) {
++            const rest = getComputedStyle(o.indicator.value);
++            node.style.setProperty("--_mark-fill", rest.backgroundColor);
++            // An indicator that draws its edge at rest gives the lens the same one.
++            node.toggleAttribute("data-edged", !!rest.boxShadow && rest.boxShadow !== "none");
++        }
++        if (node.parentElement !== o.port.value) o.port.value.append(node);
++    }
++
++    const lens = createLens({
++        host: () => o.strip.value,
++        bar: () => o.strip.value,
++        lens: () => (node?.isConnected ? node : null),
++        places: () => o.tabs.value,
++        copies: () => copies,
++        chosen: o.selected,
++        vertical: o.vertical,
++        on: o.on,
++        rests: false,
++        pans: () => (o.strip.value?.hasAttribute("data-overflow") ? stage.scroller() : null),
++        choose: o.select,
++        stage: stage.set,
++        drawn: (now) => o.strip.value?.toggleAttribute("data-lensed", now),
++    });
++    const arrive = (e: PointerEvent): void => {
++        if (e.type === "pointerdown" ? e.pointerType !== "mouse" || !node?.isConnected : e.pointerType === "mouse") make();
++    };
++
++    watch(o.selected, () => void lens.follow(), { flush: "post" });
++    watch(
++        o.strip,
++        (strip, _, clean) => {
++            if (!strip) return;
++            strip.addEventListener("pointerenter", arrive);
++            strip.addEventListener("pointerdown", arrive);
++            const off = lens.attach(strip);
++            clean(() => {
++                strip.removeEventListener("pointerenter", arrive);
++                strip.removeEventListener("pointerdown", arrive);
++                off();
++                lens.stop();
++                node?.remove();
++            });
++        },
++        { flush: "post", immediate: true },
++    );
++    onBeforeUnmount(() => lens.stop());
++    return { scroller: stage.scroller };
++}
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 4ebd05965..ff302eee9 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -114,6 +114,31 @@
+         display: none;
+     }
+ 
++    /* WHILE ITS LENS IS UP a strip that pans lends its scroll to the port (stripStage.ts), so the
++       lens can stand out of the bar: the port takes the strip's padding box, cuts the tabs where
++       the strip cut them, and carries its feather as a mask that stands still. */
++    .segmented-tabs[data-lent] {
++        overflow: visible;
++    }
++    .segmented-tabs[data-lent] > .segmented-tabs__port {
++        min-inline-size: 0;
++        margin: calc(-1 * var(--_strip-pad));
++        padding: var(--_strip-pad);
++        border-radius: inherit;
++        overflow-x: auto;
++        overscroll-behavior-x: contain;
++        scroll-padding-inline: var(--bouncy-track-trim);
++        scrollbar-width: none;
++    }
++    .segmented-tabs__port::-webkit-scrollbar {
++        display: none;
++    }
++    .segmented-tabs[data-lent][data-overflow]:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
++        animation: none;
++        mask-size: 100% 100%;
++        mask-position: 0 0;
++    }
++
+     /* THE PORT. The indicator and the tabs sit in one inner box, laid out as the strip
+        laid them before it: a row of equal columns, a column on the vertical axis, a
+        spaced row for the underline. The strip keeps its own box and paint, sizes to the
+@@ -334,7 +359,8 @@
+         /* A strip that brings a tab into view glides to it: a scroll that names no
+            behaviour of its own (`useStripOverflow`'s, a press's `scrollIntoView`) takes
+            the strip's. */
+-        .segmented-tabs {
++        .segmented-tabs,
++        .segmented-tabs__port {
+             scroll-behavior: smooth;
+         }
+ 
+@@ -347,6 +373,50 @@
+         }
+     }
+ 
++    /* THE LENS (useTabLens, styles/glass/lens.css) stands in for the indicator while a hand has
++       it: the same fill and edge, the row once more in the full ink, and beneath it the row with
++       no tab chosen. */
++    .segmented-lens.segmented-lens {
++        --_mark-word: var(--foreground);
++        -webkit-text-stroke: 0;
++        &[data-edged] {
++            --_lens-edge: var(--_segmented-edge, var(--ink-perimeter));
++        }
++        &[data-edged] .glass-lens__edge {
++            opacity: var(--_lens-edge);
++        }
++        & .glass-lens__row > * {
++            position: absolute;
++            box-sizing: border-box;
++            margin: 0;
++            transition: none;
++        }
++    }
++    .segmented-tabs:not(.dark *) .segmented-lens {
++        --_segmented-edge: 0.72;
++    }
++    .segmented-tabs[data-lensed] {
++        cursor: grabbing;
++        & .segmented-indicator {
++            visibility: hidden;
++            transition: none;
++        }
++        & > .segmented-tabs__port > .segmented-tab[data-active] {
++            color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
++        }
++    }
++    /* A slide along a strip that shows every tab is the lens's, from any of them, and across it
++       the page's. In a strip that pans, the lens is taken by the selected tab alone. */
++    .segmented-tabs[data-draggable]:not([data-overflow]),
++    .segmented-tabs[data-draggable] .segmented-tab[data-active] {
++        touch-action: pan-y pinch-zoom;
++        -webkit-touch-callout: none;
++    }
++    .segmented-tabs--vertical[data-draggable],
++    .segmented-tabs--vertical[data-draggable] .segmented-tab[data-active] {
++        touch-action: pan-x pinch-zoom;
++    }
++
+     /* ── The tab buttons ── */
+     .segmented-tab {
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+@@ -427,9 +497,12 @@
+     }
+ 
+     /* Hover on an inactive pill tab is colour only: the label moves toward full ink
+-       by `--hover-ink-mix`. No scale, no lift, no catch-light. */
+-    .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
+-        color: color-mix(in oklab, var(--muted-foreground), var(--foreground) var(--hover-ink-mix));
++       by `--hover-ink-mix`. No scale, no lift, no catch-light. For a pointer that hovers: a
++       finger's tap leaves `:hover` on its tab, and a slide away does not take it off. */
++    @media (hover: hover) {
++        .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
++            color: color-mix(in oklab, var(--muted-foreground), var(--foreground) var(--hover-ink-mix));
++        }
+     }
+ 
+     .segmented-tab.is-disabled {
+@@ -550,7 +623,9 @@
+         color: var(--muted-foreground);
+     }
+ 
+-    .segmented-tabs--underline .segmented-tab:hover {
+-        color: color-mix(in oklab, var(--foreground) 70%, transparent);
++    @media (hover: hover) {
++        .segmented-tabs--underline .segmented-tab:hover {
++            color: color-mix(in oklab, var(--foreground) 70%, transparent);
++        }
+     }
+ }
+diff --git a/src/components/tabs/types.ts b/src/components/tabs/types.ts
+index 8e1272485..e172acabe 100644
+--- a/src/components/tabs/types.ts
++++ b/src/components/tabs/types.ts
+@@ -84,6 +84,12 @@ export interface SegmentedTabsProps<V extends string = string> {
+      * accessible name.
+      */
+     responsive?: boolean | SegmentedTabsResponsive<V>;
++    /**
++     * The pill's mark is a lens a hand can lift: pressed or slid along the strip it stands out,
++     * magnifies what it covers and follows; let go, it lands on the nearest tab. It adds to the
++     * press and the keys and replaces neither. On unless `false`, which keeps the plain drag.
++     */
++    lens?: boolean;
+     /**
+      * Motion weight. `full` (default) lets the pill indicator follow a pointer
+      * and settle to the nearest tab, at its own size. Drag supplements the
+diff --git a/src/composables/motion/morph/lens.ts b/src/composables/motion/morph/lens.ts
+new file mode 100644
+index 000000000..0368f6dda
+--- /dev/null
++++ b/src/composables/motion/morph/lens.ts
+@@ -0,0 +1,643 @@
++// The lens: the chosen mark of a row, lifted under a hand. It stands out past its bar, its words
++// and icons larger, follows the hand one to one, and lands on the nearest place.
++//
++// The page beneath cannot be bent in Safari, so the lens carries the row's second copy, scaled
++// about the lens's own centre. Two windows hold it: the near one's round end is the lens's near
++// end and it alone is scaled, so an end stays round at every height; the far one's is the other
++// end. The copy moves back by both. The frame round them is where the lens may stand.
++// The lens is clear, so each place under it is masked by the lens's own span along the row: no
++// word is read twice, and what is behind the row shows between the words.
++//
++// A lift, a flight and a landing are played by the browser (playTravel). In the hand one frame
++// loop writes the same parts from the last pointer event, and it stops when nothing moves.
++import { nextTick } from "vue";
++import { readReducedMotion } from "../core/useReducedMotion";
++import { motionTempo } from "../core/motionTempo";
++import { springPreset } from "../spring/springPresets";
++import { dropOf, playTravel, REDUCED, type Course, type Read, type Travel } from "./playTravel";
++
++/** Past the bar on every side, px; how much larger the row reads. */
++const OUT = 6;
++const LARGER = 0.15;
++/** How far a hand moves along the row before it takes the lens, px. */
++const SLOP = 6;
++/** The rear edge trails by its speed times this, ms, and by this much at most, px. */
++const LAG = 24;
++const LONGER = 19;
++/** The share of a second a thrown lens runs on, and how fast a row pans at its edge, px a frame. */
++const THROW = 0.12;
++const PAN = 9;
++/** How far past its place a mask reaches, px, so a ring or a badge outside the box shows. */
++const PAST = 24;
++const WHOLE = `calc(100% + ${2 * PAST}px)`;
++
++export interface LensOptions {
++    /** What takes the hand: the row's box. */
++    host: () => HTMLElement | null;
++    /** The bar the lens stands out of. */
++    bar: () => HTMLElement | null;
++    lens: () => HTMLElement | null;
++    places: () => HTMLElement[];
++    chosen: () => number;
++    /** The copies in the lens, one a place, in the same order. */
++    copies: () => HTMLElement[];
++    vertical: () => boolean;
++    on: () => boolean;
++    /** Whether the lens is drawn at rest, or only while it is up. */
++    rests: boolean;
++    /** The row's own scroller, while it hides something. */
++    pans: () => HTMLElement | null;
++    choose: (index: number) => void;
++    /** It is about to lift, or is at rest: a row that would cut it makes room, and takes it back. */
++    stage?: (up: boolean) => void;
++    /** How long a site may take to answer a choice, ms, before the lens goes back. */
++    patience?: number;
++    /** The hand has it, or has let go. */
++    held?: (held: boolean) => void;
++    /** The lens is drawn, or gone. */
++    drawn?: (drawn: boolean) => void;
++}
++export interface Lens {
++    /** Draw it where the chosen place is laid. */
++    rest(): void;
++    /** The choice moved: travel there. True where the lens carries it. */
++    follow(): boolean;
++    /** Neither held nor in flight. */
++    idle(): boolean;
++    attach(host: HTMLElement): () => void;
++    stop(): void;
++}
++
++/** What a copy of a place may not carry: a name, a role, a target, an id. */
++const DROPPED = /^(id|name|href|for|role|tabindex|title|aria-.*|data-testid|data-state|data-glass-dock-seat|autofocus)$/;
++export function copyOf(place: HTMLElement): HTMLElement {
++    const copy = place.cloneNode(true) as HTMLElement;
++    for (const el of [copy, ...copy.querySelectorAll("*")]) for (const { name } of [...el.attributes]) if (DROPPED.test(name)) el.removeAttribute(name);
++    return copy;
++}
++/** A lens for a row that has none in its markup. */
++export function lensNode(className = ""): HTMLElement {
++    const node = document.createElement("div");
++    node.className = `glass-lens ${className}`.trim();
++    node.setAttribute("aria-hidden", "true");
++    node.inert = true;
++    let into: HTMLElement = node;
++    for (const name of ["near", "far", "row", "edge", "line", "cap"]) {
++        const el = document.createElement("div");
++        el.className = `glass-lens__${name}`;
++        into.append(el);
++        if (name === "near" || name === "far" || name === "edge") into = el;
++    }
++    return node;
++}
++
++type Box = number[];
++/** How much an ancestor scales the page: a layout width is a whole number, so near 1 is 1. */
++const scaleOf = (el: HTMLElement, width: number): number => {
++    const z = width / el.offsetWidth || 1;
++    return Math.abs(z - 1) * el.offsetWidth < 1 ? 1 : z;
++};
++const px = (n: number): string => `${n.toFixed(3)}px`;
++const between = (lo: number, x: number, hi: number): number => Math.max(lo, Math.min(hi, x));
++
++export function createLens(o: LensOptions): Lens {
++    let boxes: Box[] = [];
++    /** Where it stands, its stretch apart: the box, the lift (0 to 1) and how far a rear edge trails. */
++    let box: Box | null = null;
++    let lift = 0;
++    let trail = 0;
++    let travel: Travel | null = null;
++    let index = -1;
++    /** What it is laid by: how far each edge grows, a window's length, the bar's room. */
++    let [grow, long, high] = [0, 0, 0];
++    let up = false;
++    let flight = 0;
++
++    const k = (): 0 | 1 => (o.vertical() ? 1 : 0);
++    const mid = (b: Box): number => (b[k()]! + b[k() + 2]!) / 2;
++    const size = (b: Box): number => b[k() + 2]! - b[k()]!;
++    const parts = (): HTMLElement[] => {
++        const near = o.lens()!.firstElementChild as HTMLElement;
++        const far = near.firstElementChild as HTMLElement;
++        const [row, edge] = far.children;
++        return [near, far, row as HTMLElement, edge!.firstElementChild as HTMLElement];
++    };
++    /** Every part, for a lens drawn at `b` and lifted by `l`. */
++    function stand(b: Box, l: number): Keyframe[] {
++        const i = k();
++        const at = (u: number, v: number): string => (i ? `${px(v)} ${px(u)}` : `${px(u)} ${px(v)}`);
++        const s = 1 + (2 * grow * l) / high;
++        const m = 1 + LARGER * l;
++        const [u, v] = [b[i]! - grow * l, b[1 - i]! - grow * l];
++        const length = (size(b) + 2 * grow * l) / s;
++        const [cu, cv] = [mid(b), (b[1 - i]! + b[3 - i]!) / 2];
++        const far = length - long;
++        return [
++            { translate: at(u, v), scale: `${s}` },
++            { translate: at(far, 0) },
++            { translate: at((cu * (1 - m) - u) / s - far, (cv * (1 - m) - v) / s), scale: `${m / s}` },
++            { translate: at(-far, 0) },
++        ];
++    }
++    /** The box as drawn: its rear edge trailing. */
++    const stretched = (b: Box, t: number): Box => b.map((x, i) => (i % 2 !== k() ? x : i < 2 ? x - Math.max(0, t) : x + Math.max(0, -t)));
++    /** What a place shows beside a lens at `b`, lifted by `l`: its two masks' sizes, before and after. */
++    function beside(place: Box, b: Box, l: number): string {
++        const i = k();
++        const [from, to] = [b[i]! - grow * l, b[i + 2]! + grow * l];
++        const length = size(place);
++        return [from - place[i]!, place[i + 2]! - to].map((x) => px(between(0, x + PAST, length + 2 * PAST))).map((x) => (i ? `${WHOLE} ${x}` : `${x} ${WHOLE}`)).join(", ");
++    }
++    let cut: HTMLElement[] = [];
++    /** Mask the places, or give them back whole. */
++    function mask(on: boolean): void {
++        const next = on ? o.places() : [];
++        for (const el of cut) if (!next.includes(el)) (el.removeAttribute("data-lens-cut"), (el.style.maskSize = ""));
++        for (const el of next) if (!cut.includes(el)) el.setAttribute("data-lens-cut", k() ? "y" : "x");
++        cut = next;
++    }
++    function draw(): void {
++        const b = stretched(box!, trail);
++        const at = stand(b, lift);
++        parts().forEach((el, i) => Object.assign(el.style, at[i]));
++        cut.forEach((el, n) => {
++            const to = boxes[n] && beside(boxes[n]!, b, lift);
++            if (to && el.style.maskSize !== to) el.style.maskSize = to;
++        });
++    }
++    /** A lens that stands outside the row's scroller, so that it is not cut by it, goes where the
++     *  scroller carries the row. */
++    let port: HTMLElement | null = null;
++    let origin = 0;
++    const scrollOf = (el: HTMLElement): number => (k() ? el.scrollTop : el.scrollLeft);
++    function carry(): void {
++        const lens = o.lens();
++        if (port && hand?.slides) hand.scrolled = scrollOf(port) - hand.from;
++        if (!port || !lens || port.contains(lens)) return;
++        const by = px(origin - scrollOf(port));
++        lens.style.translate = k() ? `0 ${by}` : `${by} 0`;
++    }
++    function follows(to: HTMLElement | null): void {
++        port?.removeEventListener("scroll", carry);
++        port = to;
++        port?.addEventListener("scroll", carry, { passive: true });
++        if (port) origin = scrollOf(port);
++    }
++    function show(on: boolean): void {
++        if (!on) follows(null);
++        o.lens()?.toggleAttribute("data-drawn", on);
++        o.drawn?.(on);
++    }
++
++    /** Read the row, and lay the frame over it with `room` px to spare on every side. */
++    function read(lifts: boolean): boolean {
++        const [lens, bar] = [o.lens(), o.bar()];
++        const places = o.places();
++        if (!lens || !bar || !places[0]?.offsetWidth) return false;
++        const i = k();
++        lens.style.translate = "";
++        follows(o.pans());
++        const rects = places.map((el) => el.getBoundingClientRect());
++        const was = lens.getBoundingClientRect();
++        const z = scaleOf(places[0]!, rects[0]!.width);
++        const all = [Math.min(...rects.map((r) => r.left)), Math.min(...rects.map((r) => r.top)), Math.max(...rects.map((r) => r.right)), Math.max(...rects.map((r) => r.bottom))];
++        const b = bar.getBoundingClientRect();
++        high = (i ? rects[0]!.width : rects[0]!.height) / z;
++        const gap = Math.max(0, Math.min(i ? all[0]! - b.left : all[1]! - b.top, i ? b.right - all[2]! : b.bottom - all[3]!) / z);
++        grow = lifts ? Math.min(gap + OUT, room(lens, all, z)) : 0;
++        const styles = getComputedStyle(lens);
++        const left = (Number.parseFloat(styles.left) || 0) + (all[0]! - was.left) / z - grow;
++        const top = (Number.parseFloat(styles.top) || 0) + (all[1]! - was.top) / z - grow;
++        const span = [(all[2]! - all[0]!) / z + 2 * grow, (all[3]! - all[1]!) / z + 2 * grow];
++        boxes = rects.map((r) => [(r.left - all[0]!) / z + grow, (r.top - all[1]!) / z + grow, (r.right - all[0]!) / z + grow, (r.bottom - all[1]!) / z + grow]);
++        const radius = Math.min(Number.parseFloat(getComputedStyle(places[0]!).borderTopLeftRadius) || 0, high / 2, ...boxes.map((x) => size(x) / 2));
++        // Longer than it can be drawn by an end, so an outline's other end is never in the window.
++        long = Math.ceil(Math.max(...boxes.map(size)) + 2 * grow + LONGER + high);
++        Object.assign(lens.style, { left: px(left), top: px(top), width: px(span[0]!), height: px(span[1]!) });
++        lens.toggleAttribute("data-y", !!i);
++        lens.style.setProperty("--_lens-r", px(radius));
++        lens.style.setProperty("--_lens-line", px(1 / (1 + (2 * grow) / high)));
++        for (const el of [parts()[0]!, parts()[1]!, parts()[3]!]) Object.assign(el.style, { width: px(i ? high : long), height: px(i ? long : high) });
++        o.copies().forEach((el, n) => {
++            const at = boxes[n];
++            if (at) Object.assign(el.style, { left: px(at[0]!), top: px(at[1]!), width: px(at[2]! - at[0]!), height: px(at[3]! - at[1]!) });
++        });
++        return true;
++    }
++    /** What a box that clips, or the window, leaves on every side of the row. */
++    function room(lens: HTMLElement, all: number[], z: number): number {
++        // A row that pans hides places past its ends, so only the room across it counts.
++        const pans = !!o.pans();
++        const gaps = (l: number, t: number, r: number, b: number): number =>
++            Math.min(...[all[0]! - l, all[1]! - t, r - all[2]!, b - all[3]!].filter((_, n) => !pans || n % 2 !== k()));
++        let least = gaps(0, 0, document.documentElement.clientWidth, window.innerHeight);
++        for (let el = lens.parentElement; el && el !== document.body; el = el.parentElement) {
++            const cs = getComputedStyle(el);
++            if (cs.overflowX === "visible" && cs.overflowY === "visible" && !/paint|strict|content/.test(cs.contain)) continue;
++            const r = el.getBoundingClientRect();
++            const [x, y] = [r.left + el.clientLeft * z, r.top + el.clientTop * z];
++            least = Math.min(least, gaps(x, y, x + el.clientWidth * z, y + el.clientHeight * z));
++        }
++        return Math.max(0, least / z);
++    }
++
++    /** Take it out of the air where it is drawn, and lay it again with `lifts` room. */
++    function take(lifts = true): Box | null {
++        const now = travel?.now("lens");
++        const drop = travel?.drop("lens");
++        const [i, was] = [k(), boxes[0]];
++        let [at, v] = [box, [0, 0, 0, 0]];
++        if (travel && now && drop) {
++            [at, v] = [now.at, now.v];
++            trail = travel.now("trail")!.at[0]! + (now.at[i]! - drop.at[i]! || now.at[i + 2]! - drop.at[i + 2]!);
++            lift = travel.now("lift")!.at[0]! / 100;
++        }
++        flight++;
++        travel?.cancel();
++        travel = null;
++        const lifted = lift * grow;
++        if (!read(lifts || lift > 0)) return null;
++        // The frame may have moved round the row, and the lift is of another height now.
++        if (at && was) at = at.map((x, n) => x + boxes[0]![n % 2]! - was[n % 2]!);
++        if (grow) lift = Math.min(1, lifted / grow);
++        box = at ? [...at] : [...boxes[o.chosen()]!];
++        return v;
++    }
++
++    function rest(): void {
++        if (travel || hand || waits) return;
++        o.stage?.(false);
++        index = o.chosen();
++        [lift, trail] = [0, 0];
++        up = false;
++        const there = index >= 0 && read(false) && !!boxes[index];
++        // One that is not drawn at rest is laid at the chosen place when it next lifts.
++        box = there && o.rests ? [...boxes[index]!] : null;
++        if (box) draw();
++        o.lens()?.removeAttribute("data-lifted");
++        o.lens()?.removeAttribute("data-lands");
++        mask(false);
++        show(there && o.rests);
++    }
++
++    /** Travel: to a box, at a lift, from where it is drawn. */
++    function play(to: Box, height: number, v: number[], then: () => void): void {
++        const mine = ++flight;
++        const courses = new Map<unknown, Course>([
++            ["lens", { from: box!, to, v }],
++            ["lift", { from: [lift * 100], to: [height * 100] }],
++            // The stretch it had in the hand goes as the flight's own comes.
++            ["trail", { from: [trail], to: [0] }],
++        ]);
++        const drawn = (r: Read): [Box, number] => [stretched(dropOf(r, "lens"), r("trail")[0]!), r("lift")[0]! / 100];
++        const run = (travel = playTravel(courses, [
++            ...parts().map((el, n) => ({ el, at: (r: Read) => stand(...drawn(r))[n]! })),
++            ...cut.flatMap((el, n) => (boxes[n] ? [{ el, at: (r: Read) => ({ maskSize: beside(boxes[n]!, ...drawn(r)) }) }] : [])),
++        ]));
++        [box, lift, trail] = [[...to], height, 0];
++        draw();
++        void Promise.all(run.animations.map((a) => a.finished)).then(
++            () => {
++                if (flight !== mine) return;
++                run.cancel();
++                travel = null;
++                then();
++            },
++            () => {},
++        );
++    }
++
++    let waits: ReturnType<typeof setTimeout> | 0 = 0;
++    /** Fly to a place and come to rest there; where the site has not taken it, go back. */
++    function land(to: number, v: number[]): void {
++        const lens = o.lens()!;
++        index = to;
++        lens.toggleAttribute("data-lands", lift > 0);
++        lens.removeAttribute("data-lifted");
++        const home = (): void => {
++            const settle = (): void => {
++                clearTimeout(waits);
++                waits = 0;
++                const now = o.chosen();
++                if (now === to || now < 0) {
++                    const mine = flight;
++                    const ending = lens.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
++                    void Promise.allSettled(ending.map((a) => a.finished)).then(() => flight === mine && rest());
++                }
++                else land(now, [0, 0, 0, 0]);
++            };
++            if (o.chosen() !== to && o.patience) waits = setTimeout(settle, o.patience);
++            else settle();
++        };
++        const end = boxes[to];
++        if (!end) {
++            up = false;
++            return rest();
++        }
++        if (readReducedMotion() || !document.timeline) return cross(end, home);
++        play(end, 0, v, home);
++    }
++    /** Reduce Motion: out where it was, in where it lands. */
++    function cross(to: Box, then: () => void): void {
++        const mine = ++flight;
++        const lens = o.lens()!;
++        const place = (): void => {
++            [box, lift, trail] = [[...to], 0, 0];
++            draw();
++        };
++        if (!document.timeline) return (place(), then());
++        const half = { duration: REDUCED.duration / 2, easing: REDUCED.easing };
++        void lens.animate({ opacity: [1, 0] }, half).finished.then(
++            () => {
++                if (flight !== mine) return;
++                place();
++                lens.animate({ opacity: [0, 1] }, half);
++                then();
++            },
++            () => {},
++        );
++    }
++
++    function follow(): boolean {
++        if (hand?.slides) return true;
++        if (waits) {
++            clearTimeout(waits);
++            waits = 0;
++            if (o.chosen() !== index) land(o.chosen(), [0, 0, 0, 0]);
++            else rest();
++            return true;
++        }
++        if (o.chosen() === index) return up || o.rests;
++        if (!o.rests && !up) {
++            index = o.chosen();
++            return false;
++        }
++        const lifted = lift > 0 || !!travel;
++        const v = box ? take(lifted) : null;
++        if (!v || o.chosen() < 0) {
++            rest();
++            return true;
++        }
++        land(o.chosen(), v);
++        return true;
++    }
++
++    // THE HAND.
++    interface Hand {
++        readonly id: number;
++        /** Where it pressed and where it is, along the row and across it, in the window. */
++        readonly down: readonly [number, number];
++        at: number;
++        /** The point of the lens it holds, from the lens's centre. */
++        grip: number;
++        readonly inside: boolean;
++        slides: boolean;
++        path: Array<[number, number]>;
++        /** What is left of the way to the hand, and its speed. */
++        off: number;
++        speed: number;
++        /** The row's zero in the window, how far the row has scrolled since, and from where. */
++        zero: number;
++        zoom: number;
++        scrolled: number;
++        from: number;
++        /** What a row that pans shows, from the same zero. */
++        seen: readonly [number, number] | null;
++    }
++    let hand: Hand | null = null;
++    let raf = 0;
++    let last = 0;
++
++    /** The lens's box about a centre: as long as the places it is between. */
++    function boxAt(c: number): Box {
++        const order = [...boxes].sort((a, b) => mid(a) - mid(b));
++        const n = Math.max(1, order.findIndex((b) => mid(b) >= c));
++        const [a, b] = [order[n - 1]!, order[n] ?? order[n - 1]!];
++        const p = mid(b) > mid(a) ? between(0, (c - mid(a)) / (mid(b) - mid(a)), 1) : 0;
++        const half = (size(a) * (1 - p) + size(b) * p) / 2;
++        const out = [...a];
++        [out[k()], out[k() + 2]] = [c - half, c + half];
++        return out;
++    }
++    const ends = (): [number, number] => [Math.min(...boxes.map(mid)), Math.max(...boxes.map(mid))];
++    const reach = (): number => {
++        const [lo, hi] = ends();
++        return between(lo, (hand!.at - hand!.zero) / hand!.zoom + hand!.scrolled - hand!.grip, hi);
++    };
++    /** A row that hides places pans under a lens held at its edge; how far past the edge the lens
++     *  would stand while it does. */
++    function pan(b: Box): number {
++        if (!port || !hand?.seen) return 0;
++        const i = k();
++        const over = Math.min(0, b[i]! - grow - hand.scrolled - hand.seen[0]) || Math.max(0, b[i + 2]! + grow - hand.scrolled - hand.seen[1]);
++        if (Math.abs(over) < 0.5) return 0;
++        const was = hand.scrolled;
++        port.scrollBy({ [i ? "top" : "left"]: between(-PAN, over, PAN), behavior: "instant" });
++        carry();
++        const left = over - (hand.scrolled - was);
++        return hand.scrolled === was ? 0 : Math.sign(over) * Math.max(0, Math.abs(left) - OUT);
++    }
++    function frame(now: number): void {
++        raf = 0;
++        if (!hand?.slides) return;
++        const calm = readReducedMotion();
++        let dt = between(1, now - last, 34);
++        last = now;
++        const was = mid(box!);
++        const spring = springPreset("dock");
++        const omega = (2 * Math.PI) / (spring.response * motionTempo());
++        const turn = (x: number, v: number, h: number): number => v - (omega * omega * x + 2 * spring.dampingFraction * omega * v) * h;
++        const before = was - trail;
++        const ms = dt;
++        for (; dt > 0; dt -= 2) {
++            const h = Math.min(2, dt) / 1000;
++            hand.speed = turn(hand.off, hand.speed, h);
++            hand.off += hand.speed * h;
++            rise = turn(lift - 1, rise, h);
++            lift += rise * h;
++        }
++        if (calm) [hand.off, hand.speed, lift, rise] = [0, 0, 0, 0];
++        if (Math.abs(hand.off) < 0.1 && Math.abs(hand.speed) < 4) [hand.off, hand.speed] = [0, 0];
++        if (!calm && Math.abs(lift - 1) < 0.002 && Math.abs(rise) < 0.05) [lift, rise] = [1, 0];
++        const [lo, hi] = ends();
++        let c = between(lo, reach() + hand.off, hi);
++        c -= pan(boxAt(c));
++        box = boxAt(c);
++        // The rear edge keeps a clock of its own behind the centre.
++        trail = calm ? 0 : between(-LONGER, c - (before + (c - before) * (1 - Math.exp(-ms / LAG))), LONGER);
++        if (Math.abs(trail) < 0.05) trail = 0;
++        draw();
++        const done = hand.off === 0 && trail === 0 && (calm || lift === 1) && Math.abs(reach() - mid(box)) < 0.05;
++        if (!done) raf = requestAnimationFrame(frame);
++    }
++    let rise = 0;
++    function wake(): void {
++        if (raf || !hand?.slides) return;
++        last = performance.now() - 8;
++        raf = requestAnimationFrame(frame);
++    }
++
++    const spot = (e: PointerEvent): number => (k() ? e.clientY : e.clientX);
++    function onDown(e: PointerEvent): void {
++        if (!o.on() || hand || e.button !== 0 || !e.isPrimary || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
++        const chosen = o.chosen();
++        const places = o.places();
++        if (chosen < 0 || places.length < 2 || !(e.target instanceof Element)) return;
++        const lens = o.lens();
++        if (!lens) return;
++        // On the lens where it is drawn, else on a place of a row that shows them all.
++        const live = up || o.rests ? travel?.drop("lens")?.at ?? box : null;
++        let inside: boolean;
++        if (live) {
++            const r = lens.getBoundingClientRect();
++            const u = spot(e) - (k() ? r.top : r.left);
++            const g = grow * (travel ? travel.now("lift")!.at[0]! / 100 : lift);
++            inside = u >= live[k()]! - g && u <= live[k() + 2]! + g;
++        } else inside = places[chosen]!.contains(e.target);
++        if (!inside && (o.pans() || !places.some((p) => p.contains(e.target as Element)))) return;
++        clearTimeout(waits);
++        waits = 0;
++        hand = { id: e.pointerId, down: [spot(e), k() ? e.clientX : e.clientY], at: spot(e), grip: 0, inside, slides: false, path: [[e.timeStamp, spot(e)]], off: 0, speed: 0, zero: 0, zoom: 1, scrolled: 0, from: 0, seen: null };
++        listen(true);
++        if (inside) lifts();
++    }
++    /** Up, where it is. */
++    function lifts(): void {
++        o.stage?.(true);
++        const v = take();
++        if (!v) return;
++        const lens = o.lens()!;
++        up = true;
++        mask(!readReducedMotion());
++        draw();
++        show(true);
++        lens.toggleAttribute("data-lifted", !readReducedMotion());
++        if (!readReducedMotion() && document.timeline) play([...box!], 1, [0, 0, 0, 0], () => {});
++    }
++    function onMove(e: PointerEvent): void {
++        if (!hand || e.pointerId !== hand.id) return;
++        const u = spot(e);
++        if (!hand.slides) {
++            const [along, across] = [Math.abs(u - hand.down[0]), Math.abs((k() ? e.clientX : e.clientY) - hand.down[1])];
++            // Across the row it is the page's.
++            if (across >= SLOP && across > along) return drop();
++            if (along < SLOP) return;
++            slide(e);
++            if (!hand) return;
++        }
++        hand.path = [...hand.path.filter(([t]) => e.timeStamp - t < 80), [e.timeStamp, u]];
++        hand.at = u;
++        wake();
++    }
++    function slide(e: PointerEvent): void {
++        const host = o.host();
++        o.stage?.(true);
++        const v = host && take();
++        if (!v || !hand) return drop();
++        const lens = o.lens()!;
++        const r = lens.getBoundingClientRect();
++        hand.zoom = scaleOf(lens, r.width);
++        hand.zero = k() ? r.top : r.left;
++        const at = (u: number): number => (u - hand!.zero) / hand!.zoom;
++        const seen = o.pans()?.getBoundingClientRect();
++        hand.seen = seen ? [at(k() ? seen.top : seen.left), at(k() ? seen.bottom : seen.right)] : null;
++        hand.grip = hand.inside ? at(hand.down[0]) - mid(box!) : 0;
++        hand.at = spot(e);
++        hand.off = mid(box!) - reach();
++        hand.slides = true;
++        hand.from = port ? scrollOf(port) : 0;
++        rise = 0;
++        up = true;
++        try {
++            host.setPointerCapture(e.pointerId);
++        } catch {
++            // A pointer that is already gone ends by its own event.
++        }
++        const calm = readReducedMotion();
++        if (calm && !hand.inside && document.timeline) lens.animate({ opacity: [0, 1] }, { duration: REDUCED.duration / 2, easing: REDUCED.easing });
++        show(true);
++        lens.toggleAttribute("data-lifted", !calm);
++        lens.setAttribute("data-slides", "");
++        mask(!calm);
++        o.held?.(true);
++        document.getSelection()?.removeAllRanges();
++    }
++    /** The hand is gone, and nothing was chosen by it. */
++    function drop(): void {
++        if (!hand) return;
++        const { slides, inside } = hand;
++        end();
++        if (!slides && !inside) return;
++        const v = take();
++        if (v && o.chosen() >= 0) land(o.chosen(), [0, 0, 0, 0]);
++        else rest();
++    }
++    function end(): void {
++        const was = hand;
++        cancelAnimationFrame(raf);
++        raf = 0;
++        hand = null;
++        listen(false);
++        o.lens()?.removeAttribute("data-slides");
++        if (was?.slides) o.held?.(false);
++    }
++    function onUp(e: PointerEvent): void {
++        if (!hand || e.pointerId !== hand.id) return;
++        if (!hand.slides) return drop();
++        const [first, latest] = [hand.path[0]!, hand.path.at(-1)!];
++        const v = latest[0] > first[0] && e.timeStamp - latest[0] < 80 ? ((latest[1] - first[1]) / (latest[0] - first[0])) * 1000 : 0;
++        const c = mid(box!);
++        const places = o.places();
++        const shut = (el: HTMLElement): boolean => (el as HTMLButtonElement).disabled === true || el.getAttribute("aria-disabled") === "true";
++        const [to] = boxes.map((b, i) => ({ i, off: Math.abs(mid(b) - c - v * THROW) })).filter(({ i }) => places[i] && !shut(places[i]!)).sort((a, b) => a.off - b.off);
++        end();
++        const goes = to ? to.i : o.chosen();
++        const speed = [0, 1, 2, 3].map((i) => (i % 2 === k() && Math.sign(mid(boxes[goes]!) - c) === Math.sign(v) ? v : 0));
++        land(goes, speed);
++        if (goes !== o.chosen()) o.choose(goes);
++        // The press ends as a slide: no place it began or ended on is clicked by it.
++        const mute = (c: Event): void => (c.stopImmediatePropagation(), c.preventDefault());
++        window.addEventListener("click", mute, { capture: true, once: true });
++        setTimeout(() => window.removeEventListener("click", mute, true), 40);
++    }
++    const onCancel = (e: Event): void => {
++        if (hand && (!("pointerId" in e) || (e as PointerEvent).pointerId === hand.id)) drop();
++    };
++    /** A link or a picture under the hand is not dragged away. */
++    const onDrag = (e: Event): void => {
++        if (hand) e.preventDefault();
++    };
++    function listen(on: boolean): void {
++        const turn = on ? "addEventListener" : "removeEventListener";
++        window[turn]("pointermove", onMove as EventListener);
++        window[turn]("pointerup", onUp as EventListener, true);
++        window[turn]("pointercancel", onCancel, true);
++        window[turn]("blur", onCancel);
++        window[turn]("contextmenu", onCancel, true);
++    }
++
++    return {
++        rest: () => void nextTick(rest),
++        follow,
++        idle: () => !hand && !travel && !waits,
++        attach(host) {
++            host.addEventListener("pointerdown", onDown);
++            host.addEventListener("dragstart", onDrag);
++            return () => {
++                host.removeEventListener("pointerdown", onDown);
++                host.removeEventListener("dragstart", onDrag);
++            };
++        },
++        stop() {
++            end();
++            clearTimeout(waits);
++            waits = 0;
++            flight++;
++            travel?.cancel();
++            travel = null;
++            mask(false);
++            follows(null);
++            o.stage?.(false);
++        },
++    };
++}
+diff --git a/src/composables/motion/morph/playTravel.ts b/src/composables/motion/morph/playTravel.ts
+new file mode 100644
+index 000000000..fbece4d36
+--- /dev/null
++++ b/src/composables/motion/morph/playTravel.ts
+@@ -0,0 +1,124 @@
++// One travel on the dock row's spring: every length that moves rides it, sampled once a
++// sixtieth of a second into keyframes that `element.animate()` plays. Each part's frame is a
++// function of those lengths, sampled at the same moments, so parts that must agree (an outline
++// and the seats on it, a window and the row standing still inside it) agree in every frame, and
++// no script runs between the first frame and the landing.
++import { springKeyframes } from "@mkbabb/keyframes.js";
++import { motionTempo } from "../core/motionTempo";
++import { springPreset } from "../spring/springPresets";
++
++const SPRING = springPreset("dock");
++
++/** A group of lengths that move together: a point is `[x, y]`, a box `[l, t, r, b]`. */
++export interface Course {
++    readonly from: readonly number[];
++    readonly to: readonly number[];
++    /** Its speed as it sets out, px per second. */
++    readonly v?: readonly number[];
++}
++export type Read = (key: unknown) => number[];
++export interface Part {
++    readonly el: Element;
++    readonly pseudo?: string;
++    /** What the part draws, given where every length is. */
++    readonly at: (read: Read) => Keyframe;
++}
++export interface Travel {
++    /** Where a length is drawn now, and its speed. */
++    now(key: unknown): { at: number[]; v: number[] } | undefined;
++    /** The same of a drop, its stretch with it. */
++    drop(key: unknown): { at: number[]; v: number[] } | undefined;
++    /** The first moment, in ms from the start, at which `test` holds. */
++    when(test: (read: Read) => boolean): number;
++    readonly animations: readonly Animation[];
++    cancel(): void;
++}
++
++/** Reduce Motion: the one clock and curve (`--exit-curve`) of what still eases. */
++export const REDUCED = { duration: 150, easing: "cubic-bezier(0.3, 0.2, 0.7, 0.8)" } as const;
++/** The share of that clock an outline's ends take. */
++export type Share = readonly [number, number];
++
++export const shift = (x: number, y: number): Keyframe => ({ translate: `${x.toFixed(3)}px ${y.toFixed(3)}px` });
++
++/** A box as a drop: its rear edge trails its front by the front's speed times 24 ms, 19 px at
++ *  most and never past where it set out, so it is longest where it is fastest and whole when it
++ *  lands. */
++export function dropOf(read: Read, key: unknown): number[] {
++    const [box, v, start] = ["", "v:", "f:"].map((q) => read(q ? q + String(key) : key)) as [number[], number[], number[]];
++    return box.map((x, i) => {
++        const lag = Math.min(19, Math.abs(x - start[i]!), Math.max(0, (i < 2 ? 1 : -1) * v[i]! * 0.024));
++        return i < 2 ? x - lag : x + lag;
++    });
++}
++
++export function playTravel(courses: ReadonlyMap<unknown, Course>, parts: readonly Part[], reduced?: Share): Travel {
++    const response = SPRING.response * motionTempo();
++    const omega = (2 * Math.PI) / response;
++    let size = 1;
++    for (const { from, to, v } of courses.values())
++        from.forEach((x, i) => (size = Math.max(size, Math.abs(x - to[i]!) + Math.abs(v?.[i] ?? 0) / omega)));
++    const spring = springKeyframes({
++        response,
++        dampingFraction: SPRING.dampingFraction,
++        initial: size,
++        target: 0,
++        tolerance: 0.25,
++        settleThreshold: 0.5,
++        velocitySettleThreshold: Number.POSITIVE_INFINITY,
++    });
++    const ms = reduced ? REDUCED.duration : spring.duration * 1000;
++    /** Where a course is at `t` ms. From rest the spring reads `a`; a speed adds `b` per unit.
++     *  No length passes its rest. */
++    const place = ({ from, to, v }: Course, t: number): number[] => {
++        let [a, b] = [0, 0];
++        if (reduced) {
++            const p = Math.min(1, Math.max(0, (t / ms - reduced[0]) / (reduced[1] - reduced[0])));
++            a = 1 - p * p * (3 - 2 * p);
++        } else if (t < ms) {
++            const s = spring.at(t / 1000);
++            [a, b] = [s.value / size, -s.velocity / size / omega ** 2];
++        }
++        return from.map((x, i) => {
++            const d = x - to[i]!;
++            const at = d * a + (reduced ? 0 : (v?.[i] ?? 0) * b);
++            return to[i]! + (d !== 0 && at * d < 0 ? 0 : at);
++        });
++    };
++    const speed = (course: Course, t: number): number[] => {
++        const [was, next] = [place(course, Math.max(0, t - 0.5)), place(course, t + 0.5)];
++        return next.map((x, i) => (x - was[i]!) / (t < 0.5 ? t + 0.5 : 1) * 1000);
++    };
++    const reader = (t: number): Read => (key) => {
++        const held = courses.get(key);
++        if (held) return place(held, t);
++        const moving = courses.get(String(key).slice(2))!;
++        if (String(key).startsWith("f:")) return [...moving.from];
++        return t >= ms ? moving.from.map(() => 0) : speed(moving, t);
++    };
++    const count = Math.max(2, Math.ceil(ms / (1000 / 60)));
++    const reads = Array.from({ length: count + 1 }, (_, i) => reader((i / count) * ms));
++    const start = document.timeline.currentTime;
++    const animations = parts.map(({ el, pseudo, at }) => {
++        const run = el.animate(reads.map(at), { duration: ms, fill: "both", pseudoElement: pseudo });
++        run.startTime = start;
++        return run;
++    });
++    const clock = (): number => Number(animations[0]?.currentTime ?? ms);
++    return {
++        now(key) {
++            const course = courses.get(key);
++            return course && { at: place(course, clock()), v: reduced ? course.from.map(() => 0) : speed(course, clock()) };
++        },
++        drop(key) {
++            const read = reader(clock());
++            return courses.has(key) ? { at: dropOf(read, key), v: read(`v:${String(key)}`) } : undefined;
++        },
++        when(test) {
++            for (let t = 0; t < ms; t += 4) if (test(reader(t))) return t;
++            return ms;
++        },
++        animations,
++        cancel: () => animations.forEach((a) => a.cancel()),
++    };
++}
+diff --git a/src/composables/motion/morph/useSelectionGroup.ts b/src/composables/motion/morph/useSelectionGroup.ts
+index 307efe6bb..0e0dedd05 100644
+--- a/src/composables/motion/morph/useSelectionGroup.ts
++++ b/src/composables/motion/morph/useSelectionGroup.ts
+@@ -87,6 +87,8 @@ export interface UseSelectionGroupParams<O extends SelectionOption> {
+     activation?: ComputedRef<TabActivation> | TabActivation;
+     /** The container scroller root (observed by the indicator's ResizeObserver). */
+     containerRef: Ref<HTMLElement | null>;
++    /** What scrolls the items, where for a time it is not the container. */
++    scroller?: () => HTMLElement | null;
+     /**
+      * The traveling-indicator element (the measured node). Omit (or leave null) for
+      * a group with no glide indicator at all (a plain toggle row). ~~The MEASURE does not no-op, and BK #84's rewording asserted
+@@ -184,6 +186,7 @@ export function useSelectionGroup<O extends SelectionOption>(
+ 
+     const { singleSliderStyle } = useSelectionIndicator<O>({
+         containerRef,
++        scroller: params.scroller,
+         indicatorRef: indicatorRef ?? { value: null } as Ref<HTMLElement | null>,
+         buttonRefs,
+         options,
+diff --git a/src/composables/motion/morph/useSelectionIndicator.ts b/src/composables/motion/morph/useSelectionIndicator.ts
+index 1ed208566..fbfccf595 100644
+--- a/src/composables/motion/morph/useSelectionIndicator.ts
++++ b/src/composables/motion/morph/useSelectionIndicator.ts
+@@ -68,6 +68,8 @@ export interface UseSelectionIndicatorParams<O extends SelectionOption> {
+     containerRef: Ref<HTMLElement | null>;
+     /** The active indicator element (the measured node). */
+     indicatorRef: Ref<HTMLElement | null>;
++    /** What scrolls the items, where for a time it is not the container. */
++    scroller?: () => HTMLElement | null;
+     /** Per-option item refs, index-aligned to `options`. */
+     buttonRefs: Ref<HTMLElement[]>;
+     /** The selectable options (re-measure on change). */
+@@ -86,7 +88,7 @@ export interface UseSelectionIndicatorReturn {
+ export function useSelectionIndicator<O extends SelectionOption>(
+     params: UseSelectionIndicatorParams<O>,
+ ): UseSelectionIndicatorReturn {
+-    const { containerRef, indicatorRef, buttonRefs, options, model, vertical } = params;
++    const { containerRef, scroller, indicatorRef, buttonRefs, options, model, vertical } = params;
+ 
+     // ── The single-select slider style (the ONE JS writer — no anchor branch) ──
+ 
+@@ -150,6 +152,7 @@ export function useSelectionIndicator<O extends SelectionOption>(
+             return;
+         }
+         const btn = buttonRefs.value[idx];
++        const scrolled = scroller?.() ?? container;
+         const containerRect = container.getBoundingClientRect();
+         const btnRect = btn.getBoundingClientRect();
+         // An unlaid-out strip (a closed drawer, `display: none`, a tab not yet in the
+@@ -174,11 +177,11 @@ export function useSelectionIndicator<O extends SelectionOption>(
+         const x =
+             (btnRect.left - containerRect.left) / kx -
+             container.clientLeft +
+-            container.scrollLeft;
++            scrolled.scrollLeft;
+         const y =
+             (btnRect.top - containerRect.top) / ky -
+             container.clientTop +
+-            container.scrollTop;
++            scrolled.scrollTop;
+         const w = btnRect.width / kx;
+         const h = btnRect.height / ky;
+         const next: Record<string, string> = {
+diff --git a/src/styles/glass/lens.css b/src/styles/glass/lens.css
+new file mode 100644
+index 000000000..d3f96dd52
+--- /dev/null
++++ b/src/styles/glass/lens.css
+@@ -0,0 +1,102 @@
++/* The lens (composables/motion/morph/lens.ts): the chosen mark of a segmented strip or of a
++ * dock's places, which a hand lifts. At rest it is the soft fill with the row's words again in
++ * the full ink. Lifted it is clear glass: the same ink, thinner, so what lies behind shows
++ * through it, and one even hairline round it. The row beneath is masked where the lens is, so
++ * each word stands once. From rest to lifted and back the tint only thins and thickens; it is
++ * never the bar's own colour. Flat: no light, no shade.
++ *
++ * The frame holds it to where it may stand. `near` is a window whose near end is round and
++ * `far`, inside it, one whose far end is; the row lies in both. Each is longer than the lens by
++ * an end, so its other end is never seen. The hairline is two whole outlines, `line` on the near
++ * window's box and `cap` on the far one's, each cut by the other window; both are solid ink in
++ * one group, `edge`, and the group is what is thin, so where they lie together they are one line. */
++@layer components {
++    .glass-lens {
++        --_lens-r: 9999px;
++        --_lens-fill: color-mix(in oklab, var(--_mark, var(--foreground)) 7%, transparent);
++        --_lens-edge: 14%;
++        position: absolute;
++        z-index: 2;
++        inset: 0 auto auto 0;
++        overflow: clip;
++        /* The line stands on the frame's own edge. */
++        overflow-clip-margin: 1px;
++        opacity: 0;
++        pointer-events: none;
++        color: var(--_mark-word, var(--foreground));
++        -webkit-text-stroke: 0.7px;
++    }
++    .dark .glass-lens {
++        --_lens-fill: color-mix(in oklab, var(--_mark, var(--foreground)) 6%, transparent);
++        --_lens-edge: 16%;
++    }
++    .glass-lens[data-drawn] {
++        opacity: 1;
++    }
++    .glass-lens :is(.glass-lens__near, .glass-lens__far, .glass-lens__row, .glass-lens__line) {
++        position: absolute;
++        inset: 0 auto auto 0;
++        transform-origin: 0 0;
++    }
++    .glass-lens :is(.glass-lens__edge, .glass-lens__cap) {
++        position: absolute;
++        inset: 0;
++    }
++    .glass-lens .glass-lens__seat {
++        box-sizing: border-box;
++    }
++    .glass-lens :is(.glass-lens__near, .glass-lens__far) {
++        overflow: clip;
++        border-radius: var(--_lens-r);
++    }
++    .glass-lens .glass-lens__far {
++        background-color: var(--_mark-fill);
++        transition: background-color 200ms var(--ease-standard);
++    }
++    .glass-lens .glass-lens__edge {
++        opacity: 0;
++        transition: opacity 200ms var(--ease-standard);
++    }
++    .glass-lens :is(.glass-lens__line, .glass-lens__cap) {
++        box-sizing: border-box;
++        border: var(--_lens-line, 1px) solid var(--foreground);
++        border-radius: var(--_lens-r);
++    }
++    .glass-lens[data-lifted] .glass-lens__far {
++        background-color: var(--_lens-fill);
++    }
++    .glass-lens[data-lifted] .glass-lens__edge {
++        opacity: var(--_lens-edge);
++    }
++    /* A place beside or under the lens: two masks, before it and after it, which lens.ts sizes.
++       They reach past the place's box, where a ring or a badge may stand. */
++    [data-lens-cut] {
++        mask: linear-gradient(#000 0 0) -24px -24px no-repeat border-box no-clip, linear-gradient(#000 0 0) right -24px bottom -24px no-repeat border-box no-clip;
++        mask-size: calc(100% + 48px) calc(100% + 48px);
++    }
++    .glass-lens[data-slides] .glass-lens__near,
++    .glass-lens[data-slides] :is(.glass-lens__far, .glass-lens__line) {
++        will-change: translate;
++    }
++    /* A hand near it raises what will travel, so the first frame makes no layer. */
++    :is(.segmented-tabs:hover .glass-lens, .dock-run:hover ~ .glass-lens):not([data-lifted]) :is(.glass-lens__near, .glass-lens__far, .glass-lens__row) {
++        will-change: translate;
++    }
++    @media (forced-colors: active) {
++        .glass-lens {
++            forced-color-adjust: none;
++        }
++        .glass-lens .glass-lens__far,
++        .glass-lens[data-lifted] .glass-lens__far {
++            background-color: Highlight;
++        }
++        .glass-lens[data-lifted] .glass-lens__edge {
++            opacity: 1;
++        }
++    }
++    @media (prefers-reduced-motion: reduce) {
++        .glass-lens :is(.glass-lens__far, .glass-lens__edge) {
++            transition: none;
++        }
++    }
++}
+diff --git a/src/styles/glass.css b/src/styles/glass.css
+index e8c5a3ee0..5e2adbfcf 100644
+--- a/src/styles/glass.css
++++ b/src/styles/glass.css
+@@ -131,6 +131,8 @@
+    in it is `:where()` (specificity 0), so a member's own sheet always wins its
+    own channel — the register states the floor, never the answer. */
+ @import "./glass/mark.css";
++/* The lens a hand lifts off a segmented strip. */
++@import "./glass/lens.css";
+ /* The ONE shared liquid-fill register (`.glass-liquid-fill`):
+    the warm glass-cylinder fill the Slider's `.slider-range` AND
+    `<Progress variant="liquid">` COMPOSE (fewer-sharper-primitives).
+diff --git a/tests/components/custom/dock/run-fit-wrapped.test.ts b/tests/components/custom/dock/run-fit-wrapped.test.ts
+new file mode 100644
+index 000000000..6156ddc8a
+--- /dev/null
++++ b/tests/components/custom/dock/run-fit-wrapped.test.ts
+@@ -0,0 +1,57 @@
++// @vitest-environment happy-dom
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++import GlassDock from "@glass/components/dock/GlassDock.vue";
++import DockControl from "@glass/components/dock/DockControl.vue";
++
++// Ten places of 40 px, 48 apart, in a group with no box of its own, and a run 200 px long.
++describe("the run's fit", () => {
++    // happy-dom has no layout, and some of these it does not declare: each is defined for the test alone.
++    const define = (name: string, get: (this: HTMLElement) => unknown) => Object.defineProperty(HTMLElement.prototype, name, { configurable: true, get });
++    const NAMES = ["offsetParent", "offsetTop", "offsetHeight", "clientHeight"];
++    const was = NAMES.map((n) => Object.getOwnPropertyDescriptor(HTMLElement.prototype, n));
++    afterEach(() => NAMES.forEach((n, i) => (was[i] ? Object.defineProperty(HTMLElement.prototype, n, was[i]!) : delete (HTMLElement.prototype as never)[n])));
++
++    /** An observer that reports each box once, as a browser does after the first layout. */
++    class Observer {
++        constructor(private readonly tell: ResizeObserverCallback) {}
++        observe(target: Element) {
++            setTimeout(() => this.tell([{ target, contentRect: new DOMRect(0, 0, 40, 200), borderBoxSize: [], contentBoxSize: [] } as never], this as never), 0);
++        }
++        unobserve() {}
++        disconnect() {}
++    }
++    afterEach(() => vi.unstubAllGlobals());
++
++    const read = async (seats: number, port: number) => {
++        const runOf = (el: HTMLElement) => el.closest<HTMLElement>(".dock-run");
++        const at = (el: HTMLElement) => [...(runOf(el)?.querySelectorAll("button") ?? [])].indexOf(el as HTMLButtonElement);
++        define("offsetParent", function (this: HTMLElement) {
++            return this.style.display === "contents" ? null : at(this) >= 0 ? runOf(this) : document.body;
++        });
++        define("offsetTop", function (this: HTMLElement) {
++            return Math.max(0, at(this)) * 48;
++        });
++        define("offsetHeight", function (this: HTMLElement) {
++            return at(this) >= 0 ? 40 : port;
++        });
++        define("clientHeight", () => port);
++        vi.stubGlobal("ResizeObserver", Observer);
++        const w = mount(GlassDock, {
++            attachTo: document.body,
++            props: { orientation: "vertical" as const, collapse: "open" as const },
++            slots: { default: () => h("div", { style: "display: contents", role: "group" }, Array.from({ length: seats }, (_, i) => h(DockControl, { shape: "icon", key: i }, () => i))) },
++        });
++        await nextTick();
++        await new Promise((r) => setTimeout(r, 80));
++        const fits = w.find(".glass-dock").element.hasAttribute("data-run-fits");
++        w.unmount();
++        return fits;
++    };
++
++    it("counts places inside a group that has no box", async () => {
++        expect(await read(4, 200)).toBe(true);
++        expect(await read(10, 200)).toBe(false);
++    });
++});
+diff --git a/tests/components/custom/tabs/tab-lens.test.ts b/tests/components/custom/tabs/tab-lens.test.ts
+new file mode 100644
+index 000000000..e49df81a8
+--- /dev/null
++++ b/tests/components/custom/tabs/tab-lens.test.ts
+@@ -0,0 +1,134 @@
++// @vitest-environment happy-dom
++import { readFileSync } from "node:fs";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { SegmentedTabs } from "@glass/components/tabs";
++
++// A row of four tabs, 100 by 40, in a strip with 4 px round them.
++const OPTIONS = ["a", "b", "c", "d"].map((value) => ({ value, label: value.toUpperCase(), disabled: value === "d" }));
++const rect = (x: number, y: number, w: number, h: number) => ({ x, y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h, toJSON: () => ({}) }) as DOMRect;
++const later = (ms: number) => new Promise((r) => setTimeout(r, ms));
++
++let w: VueWrapper;
++async function open(props: Record<string, unknown> = {}) {
++    w = mount(SegmentedTabs as never, { attachTo: document.body, props: { options: OPTIONS, modelValue: "a", ariaLabel: "Row", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }), ...props } });
++    await nextTick();
++    const strip = w.element as HTMLElement;
++    return { strip, tabs: [...strip.querySelectorAll<HTMLElement>(".segmented-tabs__port > .segmented-tab")] };
++}
++const send = (el: EventTarget, type: string, x: number, y = 24) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, button: 0, pointerId: 1, pointerType: "touch", clientX: x, clientY: y }));
++
++describe("the strip's lens", () => {
++    beforeEach(() => {
++        vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
++            const tabs = [...document.querySelectorAll(".segmented-tabs__port > .segmented-tab")];
++            const i = tabs.indexOf(this);
++            if (i >= 0) return rect(4 + i * 100, 4, 100, 40);
++            return this.matches(".glass-lens, .glass-lens *") ? rect(0, 0, 0, 0) : rect(0, 0, 408, 48);
++        });
++        vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
++    });
++    afterEach(() => {
++        w.unmount();
++        vi.restoreAllMocks();
++    });
++
++    it("selects the tab it is let go over, and clicks none that it passed", async () => {
++        const { tabs } = await open();
++        const clicks = tabs.map((t) => vi.fn().mockName(t.textContent!));
++        tabs.forEach((t, i) => t.addEventListener("click", clicks[i]!));
++        send(tabs[0]!, "pointerdown", 54);
++        for (let x = 60; x <= 254; x += 10) send(window, "pointermove", x);
++        await later(500);
++        send(window, "pointerup", 254);
++        await later(20);
++        expect(w.emitted("update:modelValue")).toEqual([["c"]]);
++        clicks.forEach((c) => expect(c).not.toHaveBeenCalled());
++    });
++
++    it("never lands on a tab that is disabled", async () => {
++        const { tabs } = await open();
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 70);
++        send(window, "pointermove", 354);
++        await later(500);
++        send(window, "pointerup", 354);
++        expect(w.emitted("update:modelValue")).toEqual([["c"]]);
++    });
++
++    it("chooses nothing for a wobble of 5 px, a slide across the row, or a cancelled slide", async () => {
++        const { tabs } = await open();
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 59);
++        send(window, "pointerup", 59);
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 64, 80);
++        send(window, "pointerup", 64, 80);
++        send(tabs[0]!, "pointerdown", 54);
++        send(window, "pointermove", 154);
++        await later(60);
++        send(window, "pointercancel", 154);
++        await later(40);
++        expect(w.emitted("update:modelValue")).toBeUndefined();
++    });
++
++    it("hides its copy from assistive technology and from the keyboard", async () => {
++        const { strip, tabs } = await open({ semantics: "tabs" });
++        send(tabs[0]!, "pointerdown", 54);
++        const lens = strip.querySelector<HTMLElement>(".glass-lens")!;
++        expect(lens.getAttribute("aria-hidden")).toBe("true");
++        expect(lens.inert).toBe(true);
++        expect(lens.querySelectorAll("[role], [id], [tabindex], [aria-selected]").length).toBe(0);
++        send(window, "pointerup", 54);
++    });
++
++    it("masks each tab by the span of the lens over it, and gives it back whole", async () => {
++        const { tabs } = await open();
++        send(tabs[0]!, "pointerdown", 54);
++        for (let x = 60; x <= 104; x += 4) send(window, "pointermove", x);
++        await later(500);
++        // Held between the first two: what stands beside it is seen, and nothing under it.
++        const shown = tabs.map((t) => t.style.maskSize.match(/-?[\d.]+px(?= calc)/g)!.map(parseFloat));
++        expect(shown[0]![0]).toBeGreaterThan(24);
++        expect(shown[0]![1]).toBeLessThan(24);
++        expect(shown[1]![0]).toBeLessThan(24);
++        expect(shown[1]![1]).toBeGreaterThan(24);
++        send(window, "pointerup", 104);
++        await later(900);
++        expect(document.querySelectorAll("[data-lens-cut]").length).toBe(0);
++    });
++
++    it("is off where the site writes lens=false", async () => {
++        const { strip, tabs } = await open({ lens: false });
++        send(tabs[0]!, "pointerdown", 54);
++        expect(strip.querySelector(".glass-lens")).toBeNull();
++        expect(strip.hasAttribute("data-draggable")).toBe(false);
++        send(window, "pointerup", 54);
++    });
++
++    it("lends the scroll to the port while the lens of a strip that pans is up, and takes it back", async () => {
++        const { strip: root, tabs } = await open();
++        const strip = root.querySelector<HTMLElement>(".segmented-tabs")!;
++        strip.setAttribute("data-overflow", "");
++        const port = strip.querySelector<HTMLElement>(".segmented-tabs__port")!;
++        strip.scrollLeft = 30;
++        send(tabs[0]!, "pointerdown", 54);
++        expect(strip.hasAttribute("data-lent")).toBe(true);
++        expect(port.scrollLeft).toBe(30);
++        // Beside the port, so that the port does not cut it.
++        expect(strip.querySelector(".glass-lens")!.parentElement).toBe(strip);
++        send(window, "pointerup", 54);
++        await later(900);
++        expect(strip.hasAttribute("data-lent")).toBe(false);
++        expect(strip.scrollLeft).toBe(30);
++        expect(strip.querySelector(".glass-lens")?.parentElement ?? port).toBe(port);
++    });
++
++    it("colours a tab under a pointer only where the pointer hovers", () => {
++        const css = readFileSync("src/components/tabs/styles/segmented.css", "utf8");
++        const bare = css.replace(/@media \(hover: hover\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
++        expect(css).toContain("@media (hover: hover)");
++        expect(bare).not.toMatch(/\.segmented-tab[^{,]*:hover/);
++    });
++});

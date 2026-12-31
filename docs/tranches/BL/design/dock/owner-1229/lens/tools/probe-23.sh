@@ -1,0 +1,6 @@
+#!/bin/bash
+# Chromium: the lens's shape and copy, the hand-back, the gaps, who owns a gesture, on the build; the shape on 11.5.0's.
+cd "$(dirname "$0")/.."; export GPU=1; W=$PWD/trees/dist-$1 V=$PWD/trees/dist-1150c; date
+{ DIST=$W node tools/shape.mjs 1440 light nav ".dock-arms .segmented-tabs" 0 2; DIST=$W node tools/shape.mjs 1440 dark nav "main .glass-dock" 0 3; DIST=$W node tools/shape.mjs 1440 light rail ".glass-dock.vertical.expanded" 1 3; DIST=$W node tools/shape.mjs 390 dark nav ".dock-arms .segmented-tabs" 0 2; DIST=$V node tools/shape.mjs 1440 light /navigation/tabs "main .segmented-tabs" 0 2; DIST=$V node tools/shape.mjs 390 dark /navigation/tabs "main .segmented-tabs" 0 2; } > gates/shape-4.log 2>&1 &
+{ for a in "rail .glass-dock.vertical.expanded 1 3" "nav main#.glass-dock 0 2" "nav main#.glass-dock 0 2 dark" "nav .dock-arms#.segmented-tabs 0 2"; do set -- $a; DIST=$W node tools/handoff.mjs "$1" "${2//#/ }" $3 $4 $5; done; DIST=$V node tools/handoff.mjs /navigation/tabs "main .segmented-tabs" 0 2; DIST=$W PAGES=nav,rail,/navigation/tabs node tools/gaps.mjs 1440 light; DIST=$W PAGES=nav,/navigation/tabs node tools/gaps.mjs 390 dark; DIST=$W PAGES=nav,/navigation/tabs node tools/gaps.mjs 1440 dark rtl; } > gates/hand-gaps-4.log 2>&1; wait
+DIST=$W PAGES=nav,rail node tools/own.mjs 1440 light > gates/own-3.log 2>&1; date
