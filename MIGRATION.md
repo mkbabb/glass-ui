@@ -158,6 +158,14 @@ the new ink unless it sets that too.
 - **A class that sets a whole family** (`p-4`, `border`, `flex-1`) replaces the part's own classes for its
   sides, and an important class gives way only to a later important one.
 
+### The lens and a framed Select
+
+- **A SegmentedTabs' mark lifts as a lens** under a press on the selected tab or a slide along the row. For
+  11.4's drag, `:lens="false"`.
+- **A Select's list in an iframe** carries `data-form="framed"` where it carried `data-form="sheet"`, so a rule
+  of yours for the sheet doesn't reach it there. A list of seven options or fewer that fits on neither side of
+  its trigger below 30rem carries `data-form="sheet"`, where it carried none.
+
 ### The dark toggle and the theme's crossfade
 
 | What moved | To keep 11.4's, or what to do |
@@ -166,6 +174,7 @@ the new ink unless it sets that too.
 | Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | In a dark dock it is paler, `oklch(0.93 0.082 88)`. `--toggle-tone` takes one ink for both, in a dock too. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
 | Its rest opacity goes from `0.8` to `1` | `.dark-mode-toggle-button { opacity: 0.8 }` |
 | Its hover fill goes from `--surface-tint-10` to `--dock-control-hover-bg`, on `::before` | Set `--dock-control-hover-bg` on the button |
+| `::before` on the button is that fill, clear and at four fifths of its size until a pointer, a press or the keyboard brings it up | A glyph of your own drawn there takes `position: static; z-index: auto; opacity: 1; scale: 1`, or moves to a child |
 | The classes `.toggle-sun` and `.toggle-circle` inside its `svg` are gone | A rule of yours on them does nothing now. Delete it |
 | The theme changes in one 200 ms crossfade | Remove a crossfade of your own round `toggleDark()`; if you keep it, glass's stays out of it and the theme lands inside yours |
 | `isDark`, the class on `<html>` and `color-scheme` change together, a frame after a write | Code that reads the class in the same task as the write now reads the old theme. Watch `isDark`, or use `onFlipSettled` |
