@@ -70,6 +70,8 @@ export interface WebGPUCanvasOptions {
     intersectionRootMargin?: string;
     /** Fire the one-shot cold-first-visible entrance bloom via `data-substrate-reveal`. Default `false`. */
     revealBloom?: boolean;
+    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
+    idleHz?: number | (() => number);
     /**
      * Build the WGSL pipeline + bind groups on the resolved device. Called on the
      * async arm AND on every device-restore. Returns the per-frame hooks.

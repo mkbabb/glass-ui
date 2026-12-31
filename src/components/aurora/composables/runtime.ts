@@ -444,6 +444,9 @@ export function createAurora(
         // cross-fade IS the entrance. A consumer opts the reveal's fade back in via the
         // door (pass a truthy `revealBloom`); it defaults OFF here.
         revealBloom: options.revealBloom ?? false,
+        // The metal folds' edges move up to 6.4 px between two draws at 30 a second, where
+        // the other mediums' seldom pass two, so metal rests at 60.
+        idleHz: () => (drawn.medium.startsWith("metal") ? 60 : 30),
         contextAttrs: {
             antialias: false,
             alpha: presentation.contextAlpha,

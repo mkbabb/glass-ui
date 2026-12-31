@@ -169,6 +169,7 @@ export function useMetaballRenderer(
             // Blob keeps the reveal enabled for its materialize entrance, an opacity
             // fade alone (viz-reveal.css). A consumer opts out via `revealBloom: false`.
             revealBloom: options.revealBloom ?? true,
+            idleHz: 60,
             contextAttrs: {
                 alpha: true,
                 premultipliedAlpha: true,

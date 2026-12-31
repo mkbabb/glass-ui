@@ -2,7 +2,7 @@
 
 ## 11.5.0 — the date is set at the tag
 
-A minor on 11.4.1. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
+A minor on 11.4.2. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
 MIGRATION.md's 11.5.0 section has each token that moved, with the line that keeps 11.4's.
 
 These defaults change how a page looks or answers without you doing anything, and each has its own
@@ -573,6 +573,135 @@ Fixed:
   awaited part in the same `<Suspense>`, they give it until that part is in.
 - `useGlobalDark` can be called on a server. It wrote to `document` there and threw.
 - A FourierField no longer calls `getPalette` on a server.
+
+## 11.4.2 — 2026-12-31
+
+A patch on 11.4.1. A table's focused row stays in view, a Slider is easier to press, a Select
+grows with enlarged text, a dock announces a press once, and a page at rest and a page that
+moves both cost less. Nothing is added, removed or renamed, and at the usual text sizes a page
+at rest looks as it did, but for a scrolling box fitted to a small or medium Slider, and a few
+Select triggers styled by your own CSS or classes. Both are described below.
+
+### DataTable
+
+- **The row a key moves to comes into view.** ArrowDown, ArrowUp, Home and End moved the
+  focus and scrolled nothing, so in a long table the focused row went out of sight. Now the
+  row is scrolled in by the least distance: first in the table's own box, clear of the header
+  that sticks there, then in each box around it, and last in the page. It holds in the table
+  and in the cards. A row already in view moves nothing, nothing moves sideways, and a held
+  key scrolls at once, whatever `scroll-behavior` you set. Your `scroll-padding` and the row's
+  `scroll-margin` count; a margin that already clears the header isn't added to it. If your
+  page has a bar fixed over it, `scroll-padding-top` on the root keeps rows out from under
+  that too.
+- A press on a row still scrolls nothing.
+- If you scrolled the row in yourself, from `focusin` say, you can drop that.
+
+### GlassDock
+
+- **A press is announced once, with the name the seat ends with.** A dock tells a screen
+  reader which seat was pressed. It did so on the press's focus and again on its click, both
+  before your handler ran, and a dock inside another dock's seat was announced by both docks:
+  a press on Play said Play up to four times while the seat became Pause. Now the dock that
+  holds the seat says it once, after your handler has run: Pause. A seat its press takes off
+  the page isn't named. A focus or an arrow key names its seat as before.
+
+### Slider
+
+- **A Slider's pointer target is at least 24px under a mouse**, on its band and on each
+  thumb. The small slider's was 12px and the medium's 20px. The box, the band and the thumb
+  keep their size. The target reaches 6px past the small slider's box above and below, so a
+  control set closer than that gives up a little of its near edge to it. The thumb's part is
+  its `::after`. If you draw a mark there, your rule wins and the mark stays where it was;
+  the thumb's own target is then the mark's.
+- **A box that scrolls counts that target.** Under a mouse, a box with `overflow: auto` or
+  `scroll` that ends at a Slider's own edge can now scroll by what reaches past it: 6px for a
+  small slider, 2px for a medium one, none for a large one. Where scrollbars take up room, one
+  appears and the slider gets narrower by its width. Give the box 6px of padding above and
+  below the slider, or beside a vertical one, and nothing scrolls or moves.
+- In a range whose ends are close, a press goes to the end it is nearer, as it does on touch.
+- On touch nothing changes: the target is the 44px it was.
+
+### Select
+
+- **A Select grows with its text.** Text a reader had enlarged was cut at the trigger's
+  height. Now that height is the least one: at twice the text size the value wraps and the
+  trigger gets taller. At the usual sizes a trigger keeps the height it had from the rung or
+  from its classes (`h-8`, `h-auto`, `text-prose`), with four exceptions, all from what your
+  page adds:
+  - **Type with a line over 30px, set in your own CSS, by an arbitrary class such as
+    `text-[24px]/8`, or by a class that gives a size its line, such as `text-lg/8` or
+    `text-base/9`.** In a window past 1,850px the limit rises, to 34px. Past it the type
+    reads as enlarged text, so a long value wraps and the trigger grows: 24px type on a 32px
+    line goes from 40px to 102px where the value takes three lines. For one line in type of
+    your own, set `-webkit-line-clamp: 1` on the trigger's `span`.
+  - **`height: auto` in your own CSS, or a percentage of a parent with no height.** Under a
+    mouse the trigger loses its block padding, so 42.6px becomes 26.6px. Use the class
+    `h-auto` or `h-full` and it keeps its height, or set the `min-height` you want. On touch,
+    one with a `min-height` under 44px goes from 42px to 44px.
+  - **Content taller than the trigger**, such as two lines of your own markup. It stood out
+    past the edge, and now the trigger holds it: 40px becomes 51.2px for two lines. So does a
+    value you let take two lines, with `[&>span]:line-clamp-2` or `[&>span]:line-clamp-none`,
+    and CSS of yours that sets the chevron under the value.
+  - **A height less than one line and the border.** `h-6` goes from 24px to 26.6px, and `h-lh`
+    from 24.6px to 26.6px.
+- Some triggers keep their one line when the text grows, and cut a long value as in 11.4.1:
+  - one whose height can't follow its text: a `min-height` of your own with no `height: auto`,
+    by a class such as `min-h-[44px]` or in your CSS; `h-full` or another share of the parent's
+    height; or a `max-height` on a trigger with `h-auto`. With a `min-height`, add `h-auto` and
+    the trigger grows. It is then as tall as its text and padding, and never under your
+    `min-height`, so look at it under a finger, where a trigger is 50px by default:
+    `min-h-[44px]` goes from 50px to 44px there, and
+    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights. The
+    browser is asked again when the window's size changes and when a `<KeepAlive>` tab is shown
+    again, so a height in a media query counts on both sides of it. A `min-height` that a class
+    on a parent or a container query brings later isn't read until the window next changes size,
+    and till then a value in enlarged text can stand past the trigger's edges. A trigger
+    mounted outside the page keeps its one line after you put it in, until the window next
+    changes size;
+  - one in small type, whose line is still under 30px when enlarged: `text-micro` at twice the
+    size, say;
+  - one in a larger type class: `text-prose`, `text-math-body`, `text-mono-prose`,
+    `text-subheading`, `text-heading`, `text-title`, `text-hero`, `text-display*`,
+    `text-proportional-*`, `text-2xl` and up, `leading-relaxed`, `leading-loose`,
+    `leading-prose` or `leading-8` and up;
+  - one whose class changes its layout: `block`, `grid`, `flex-col`, `flex-wrap`,
+    `box-content`, `items-start` and the like, or padding on one side (`pt-3`).
+- Under a mouse any other trigger with a set height takes no block padding from your CSS or
+  from `p-*` and `py-*`. Even padding painted nothing there, since the value is centred.
+  Uneven padding in your own CSS, to move the value up or down, no longer does.
+- A browser that can't divide `1lh` by `1px` in CSS, or has no `computedStyleMap`, keeps every
+  value on one line, as in 11.4.1.
+
+### Sheet
+
+- **One inline style write costs a page less.** Four rules for a bottom sheet's header tested
+  the `style` attribute, so each time a script wrote an inline style anywhere, the browser
+  looked back over the ancestors of the element it wrote to, with no sheet open. Springs,
+  sliders and docks write on every frame. In glass's demo, in Chromium at a phone's size with
+  the processor slowed four times, one write went from 2.7 ms to 0.04, and the work of
+  dragging a Slider from 1,039 ms to 834. A bottom sheet's leading header still shares the
+  close button's row only while it shows. In a server's markup, one that `v-show` hides now
+  leaves the grip its row before the page's script runs.
+
+### Aurora, Blob and MusicStaff
+
+- **A field nobody is touching draws less often.** An Aurora and a Blob drew on every refresh
+  of the screen for as long as the page was open. Two seconds after the last press, key, move
+  or scroll, an Aurora now draws 30 times a second, and a Blob or an Aurora in a metal medium
+  60. The next input, a new config, a pause or a play brings the full rate back in the next
+  frame, and it stays while a change is easing in. The motion runs at the speed it did, and
+  Reduce Motion, a pause, a hidden tab and a field off screen work as they did. On a 60 Hz
+  screen a Blob draws as often as before. FourierField, Constellation and a canvas of your own
+  don't change.
+- A MusicStaff's bead breathes in opacity alone. It also grew by 6%, a tenth of a pixel on a
+  bead 2px wide, and that laid the staff out again on every frame.
+
+### Motion
+
+- The motion README says that `v-latch` writes `data-latch` under Reduce Motion, in print and
+  in forced colours too, while glass hides nothing there, and gives the media query to put
+  round a rule of yours that leaves something undrawn while a unit is out:
+  `screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)`.
 
 ## 11.4.1 — 2026-12-29
 

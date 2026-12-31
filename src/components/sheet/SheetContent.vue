@@ -522,6 +522,33 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
     });
 });
 
+// THE HEADER THAT SHOWS. A bottom sheet's leading header shares the ✕'s row only while it shows
+// (`styles.css`). While a sheet with a grip is drawn, its exit included, a header hidden by an
+// inline `display: none` (`v-show`) carries `data-unshown`: read once as the sheet renders,
+// then as that header's style changes or the region gets another first child, each before the
+// frame is painted. Server markup has the mark from `DialogHeader`.
+const regionEl = ref<HTMLElement | null>(null);
+watch(
+    () =>
+        detented.value && props.side === "bottom" && (dialogRoot.open.value || held.value)
+            ? regionEl.value
+            : null,
+    (region, _, onCleanup) => {
+        if (!region) return;
+        const read = () => {
+            const lead = region.firstElementChild;
+            if (!(lead instanceof HTMLElement) || lead.dataset.slot !== "dialog-header") return;
+            seen.observe(lead, { attributeFilter: ["style"] });
+            lead.toggleAttribute("data-unshown", lead.style.display === "none");
+        };
+        const seen = new MutationObserver(read);
+        seen.observe(region, { childList: true });
+        read();
+        onCleanup(() => seen.disconnect());
+    },
+    { flush: "post", immediate: true },
+);
+
 // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
 // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
 // `--radius-inset`, so a nested card-class surface DERIVES its own corner concentric
@@ -662,7 +689,7 @@ installPress();
                 <!-- One stable inner region: it packs content at intrinsic height, and
                      `scroll` only changes that region's overflow. The plate and sampler
                      remain stationary siblings. -->
-                <div data-slot="sheet-content-region">
+                <div ref="regionEl" data-slot="sheet-content-region">
                     <slot />
                 </div>
             </RekaDialogContent>
