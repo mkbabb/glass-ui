@@ -54,3 +54,44 @@ Read at 88d748fe6. **Verdict: does not hold.** The joined source reads well and 
 ### Not read
 
 The demo as the owner would see it: light and dark, 390 and 1440, the lens under a drag, the toggle, a menu, a field in focus. My one hold (`critic/capture.sh`: the demo build, `hand.mjs`, then `critic/look.mjs`) queued for the `glass` lock at 08:40 and had not started when I stopped it at 09:02. Another lane's run has had the lock since 08:43 and nine more were waiting when I looked. Two seats have now lost their time to that line, so the next one needs the lock given to it, not a place at the end. `capture.sh` names its tree by commit; run `tools/mk-tree.sh` on the new head and change that line. `look.mjs` parses and has not been run.
+
+## Round 2 (critic, claude-opus-5-6, 2026-12-31 14:28)
+
+Read at 5b473187d, clean, sources the same as `trees/h-5b473187d`; the tarball's sha256 is the one `ASSEMBLY.md` gives. **Verdict: holds after fixes.** One finding, in two texts. No source changes, and `npm pack` leaves `CHANGELOG.md` out, so the tarball and every reading stand.
+
+### Blocks
+
+1. **The one-row rule moves a picture in a Button that a site stacks in its own CSS, and the CHANGELOG says it doesn't.** `button/styles.css:126` (and the same rule in `toggle-group/styles.css`) looks for `flex-col`, `py-` and the like among the classes. A column or a pad written in a stylesheet is not seen. `CHANGELOG.md:216` says "A control with a block pad or a `flex-col` of its own keeps the pad and the gaps you set."
+   Fourier meets it: the level tiles on the morph page (`HarmonicLevelGrid.vue:40`, `f62g`) are Buttons with `flex-direction: column` and `padding-block: var(--space-atom)` in the file's style block, an `svg` over a label. I drew that tile with those values on this head's CSS in Chromium (`critic/look2.txt`, `TILE`):
+
+   | | drawing to label, now | without the margin |
+   | --- | --- | --- |
+   | 390, touch | **-3.5px, the drawing lies over the label's box** | 4px |
+   | 1440 | 2px | 8px |
+
+   Its letter does not name it, and a build cannot show it. Cures:
+   - `CHANGELOG.md`, that sentence: "A control with a block pad or a `flex-col` among its classes keeps the pad and the gaps you set. A column or a pad written in your CSS isn't seen: give its picture `margin-block: 0`."
+   - fourier's letter, under "To change": "`HarmonicLevelGrid.vue`: add `margin-block: 0` to `.grid-svg`. A Button now draws a picture into its own padding, and your level tiles are a column, so on a phone the drawing would touch its label." The rule is outside every layer there, so it wins.
+
+   I read the static classes of every Button and ToggleGroupItem in value.js, keyframes.js, fourier, speedtest, gaggle, daraksha and slides against their stylesheets, and found no second one. A class bound with `:class` or a rule that names a parent was not followed.
+
+### Seen, not blocking
+
+- **On a dark dock over a coloured ground the chosen word is the faintest.** On `dock/nav` at 1440, "People" reads about 2.7:1 on its fill and "Home" beside it 4.0:1, from the picture's pixels. The dark fill is the same line in v11.4.2 (`dark-arm.css:301` there, 300 here), so it is not this release's. It wants a cure in the next one.
+- **In dark the Shadows page's three stamps can hardly be seen.** The stamps are held as they are; the page's line is true.
+
+### The look
+
+The built demo of this head, sixteen pages, light and dark, 390 and 1440, Chromium's GPU lane (`critic/look2.mjs`, `critic/shots2/`). Warm, flat, one edge. No bordered box with a square corner, no blurred shadow, no page wider than its window; the one cut text is the "One line" ToggleGroup, which is meant to end in an ellipsis. The lens stands past the strip with its word larger under a drag and lands on the tab it was over, at both widths. A press on the toggle turns the page and the glyph, star to crescent and back. The menu, the Select's list, the Dialog and the Sheet are whole. A focused field shows one line. No page error.
+
+### The joins and the texts
+
+- `exports`, `dependencies` and `peerDependencies` in `package.json` are v11.4.2's. The roster lost no name.
+- Since round 1: the exit clock's probe goes into the surface, and the dock's run hands over its parent, since its own observer would take the probe for a seat (`useDockRun.ts:438`); a surface with no style inside falls back to its tree. The side dock's face takes the seat's height. The Slider and `found.ts` ask their own elements.
+- Round 1's four findings are cured.
+- Five CHANGELOG lines against the code: the 6px pad and the 26px bound on a 40px Button (15% twice, less a 2px border); the side dock's width; the field's one line, seen; the list in a frame, 20rem; the theme's 150 ms under Reduce Motion (`view-transition.css:531`).
+- Seven branches (sci-report's first, value.js, keyframes.js, fourier's two, daraksha, gaggle's first) are still at the commits the letters name. Atlas's branch does not resolve in the checkout I asked, and the rest I did not ask.
+
+### The logs
+
+Read, not run again. The table in `LANDING.md` agrees with `readings/runs.log`, `readings/last/`, `readings/whole/` and `readings/sites/runs.log`. The two WebKit cells that timed out pass alone (`suite.webkit.dialog2.txt`). The pixel floor and the swipe were read on 5e6dfe3a9; the three commits after it touch neither a canvas nor a tab strip.
