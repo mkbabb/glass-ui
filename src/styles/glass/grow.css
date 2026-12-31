@@ -1,0 +1,229 @@
+/* ── A PLATE THAT GROWS FROM WHAT WAS PRESSED (`_shared/overlay/grow.ts`) ────────────────
+   The plate stands where it rests: its glass, a wash that takes the lender's glass to the
+   plate's own strength, what the site puts in it, and its edge. One cut travels over all. */
+@layer components {
+    /* The glass that is the plate's now. It keeps its focus, its name and its place. */
+    [data-lent] {
+        opacity: 0 !important;
+        transition: none !important;
+        /* What it holds is read as it will stand when it is back. */
+        & *,
+        & *::before,
+        & *::after {
+            transition: none !important;
+        }
+        /* Its glass says when the theme turns (`transitionrun`), and reads as the new one at once. */
+        & > :is(.dock-plate, .dock-glass) {
+            transition: background-color 1ms step-start, backdrop-filter 1ms step-start, border-color 1ms step-start !important;
+        }
+    }
+    .grow-surface {
+        outline: none;
+        &[data-state="closed"] {
+            /* Longer than any trip back, at the page's own speed; the trip's end finishes it.
+               The fade in place does not follow that speed, so a fast page keeps the 1.2s. */
+            animation: glass-reveal-hold calc(1.2s * max(1, var(--motion-tempo, 1))) linear both !important;
+            pointer-events: none !important;
+        }
+    }
+    [data-reka-popper-content-wrapper]:has(> .grow-surface[data-state="closed"]) {
+        pointer-events: none !important;
+    }
+    .grow-plate[data-waits] {
+        opacity: 0;
+    }
+    .grow-plate {
+        position: relative;
+    }
+    .grow-plate > :is(.grow-glass, .grow-wash),
+    .grow-edge {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--grow-corner);
+        pointer-events: none;
+    }
+    .grow-plate > .grow-glass {
+        padding: 0;
+        /* No width: the line is `.grow-edge`'s, which reads its colour here. */
+        border-width: 0;
+        box-shadow: none;
+        /* It takes the lender's colour in one frame: a rung's own ease would show the plate's first. */
+        transition: none;
+    }
+    /* The plate's own sheet, on nothing that is seen: it is read, and says when it changes. */
+    .grow-plate > .grow-tell {
+        position: absolute;
+        inline-size: 0;
+        block-size: 0;
+        padding: 0;
+        visibility: hidden;
+        pointer-events: none;
+        backdrop-filter: none;
+        box-shadow: none;
+        transition: background-color 1ms step-start, border-color 1ms step-start !important;
+    }
+    .grow-wash {
+        opacity: var(--grow-wash, 0);
+    }
+    .grow-edge {
+        box-sizing: border-box;
+        border: 1px solid currentColor;
+        opacity: var(--grow-edge, 1);
+        /* In flight the cut draws the line: a ground, seen 1px deep. */
+        &[data-cut] {
+            border: 0;
+            border-radius: 0;
+            background: currentColor;
+        }
+    }
+    /* What the site puts in the plate: a plate's own paddings, measures and inks, no glass. */
+    [data-grow-body].glass-floating.glass-overlay-plate {
+        --radius-ctx: var(--grow-corner);
+        min-inline-size: var(--grow-width);
+        min-block-size: var(--grow-height);
+        background: none;
+        backdrop-filter: none;
+        border-color: transparent;
+        box-shadow: none;
+    }
+    /* THE BUTTON'S PLACE IN A MENU. Every row of a menu is a command, so none lies where the hand
+       that opened it still is: the plate keeps a line as high as the button there, with its name
+       and a close where its glyph stood, and the rows scroll past it. */
+    .grow-held {
+        position: relative;
+    }
+    .grow-held[data-head] {
+        display: flex;
+        flex-direction: column;
+        & > [data-grow-body] {
+            flex: none;
+            min-block-size: 0;
+            max-block-size: calc(var(--reka-popper-available-height, 100dvh) - var(--grow-height));
+            padding-block-start: 0;
+        }
+    }
+    .grow-held[data-head="foot"] {
+        flex-direction: column-reverse;
+        & > [data-grow-body] {
+            padding-block: var(--overlay-pad) 0;
+        }
+    }
+    .grow-head {
+        flex: none;
+        display: flex;
+        align-items: center;
+        block-size: var(--grow-height);
+        color: var(--popover-foreground);
+        cursor: pointer;
+        user-select: none;
+        /* The close stands on the button's centre, at the corner the plate shares with it. */
+        &[data-close="end"] {
+            flex-direction: row-reverse;
+        }
+    }
+    .grow-head__close {
+        flex: none;
+        display: grid;
+        place-items: center;
+        inline-size: var(--grow-width);
+        block-size: 100%;
+        .grow-head[data-words] > & {
+            inline-size: var(--grow-height);
+        }
+        & > svg {
+            box-sizing: content-box;
+            inline-size: var(--grow-glyph);
+            block-size: var(--grow-glyph);
+            padding: min(10px, calc((var(--grow-height) - var(--grow-glyph)) / 2 - 2px));
+            border-radius: var(--radius-circle);
+            transition: background-color var(--duration-control) var(--ease-standard);
+        }
+        @media (hover: hover) {
+            .grow-head:hover > & > svg {
+                background-color: color-mix(in srgb, currentColor 10%, transparent);
+            }
+        }
+        .grow-head:active > & > svg {
+            background-color: color-mix(in srgb, currentColor 16%, transparent);
+        }
+    }
+    .grow-head__name {
+        flex: 1;
+        min-inline-size: 0;
+        overflow: hidden;
+        padding-inline: calc(var(--overlay-pad) + 0.5rem);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+        .grow-head[data-close="start"] > & {
+            padding-inline-start: 0;
+        }
+    }
+    /* A plate that rests away from what was pressed (`grow-away.ts`) is one box of its own:
+       in flight the cut draws its line, and at rest its border does. */
+    [data-growing] {
+        transition: none !important;
+        &:not([data-growing="clips"]) {
+            border-color: transparent !important;
+        }
+    }
+    /* A list over its field (`select/grow.ts`): the value's copy stands for the chosen option. */
+    .grow-surface[data-slot="select-content"] {
+        max-block-size: calc(100dvh - 2rem);
+        &[data-waits] {
+            opacity: 0;
+        }
+    }
+    /* It stands where the value did, so it does not lift under the hand as the others do. */
+    .grow-surface[data-slot="select-content"] [role="option"][data-state="checked"] {
+        translate: none !important;
+    }
+    [data-held] {
+        visibility: hidden;
+    }
+    .grow-value {
+        position: absolute;
+        z-index: calc(var(--z-popover) + 1);
+        transform-origin: 0 0;
+        overflow: hidden;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+    .grow-line {
+        position: absolute;
+        z-index: 3;
+        pointer-events: none;
+    }
+    .grow-ghost {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        & > span {
+            position: absolute;
+            isolation: isolate;
+            box-sizing: border-box;
+        }
+        /* The button's own answer to a hand, on its picture. */
+        & > span,
+        & > span * {
+            transition:
+                background-color var(--duration-instant) linear,
+                color var(--duration-instant) linear;
+        }
+    }
+    @media (forced-colors: active) {
+        .grow-plate > .grow-glass {
+            background: Canvas !important;
+            backdrop-filter: none !important;
+        }
+        .grow-wash {
+            display: none;
+        }
+        .grow-edge {
+            /* In flight the line is a ground, which forced colours would paint as the page's. */
+            forced-color-adjust: none;
+            color: CanvasText !important;
+            opacity: 1 !important;
+        }
+    }
+}

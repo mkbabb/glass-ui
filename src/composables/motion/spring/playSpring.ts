@@ -13,8 +13,9 @@ import { springKeyframes, type SpringKeyframes } from "@mkbabb/keyframes.js";
 import { motionTempo } from "../core/motionTempo";
 import { springPreset, type SpringPresetName } from "./springPresets";
 
-/** The properties a played settle moves: the ones every engine's compositor takes. */
-export type SpringPlayProperty = "translate" | "scale" | "opacity";
+/** The properties a played settle moves: the ones every engine's compositor takes, and
+ *  `clip-path`, which is a style and a clip a frame on the page's thread. */
+export type SpringPlayProperty = "translate" | "scale" | "opacity" | "clip-path";
 
 export interface PlaySpringOptions {
     /** The property the body moves on. */
@@ -31,6 +32,9 @@ export interface PlaySpringOptions {
     readonly velocity?: number;
     /** A control's settle: no frame passes the rest. */
     readonly clamp?: boolean;
+    /** How far the played curve may stand off the spring, in the property's units, when the
+     *  value written bends the position it is given. Half the rest by default. */
+    readonly tolerance?: number;
 }
 
 export interface SpringPlayback {
@@ -64,14 +68,14 @@ function sample(options: PlaySpringOptions): SpringKeyframes {
     // A length rests within half a pixel; a scale or an opacity within its row's band of
     // the motion's size (its travel, or the distance its speed alone would carry it).
     const size = Math.max(Math.abs(to - from), (Math.abs(velocity) * response) / (2 * Math.PI), 1e-3);
-    const settleThreshold = property === "translate" ? PIXEL_REST : preset.settleBand * size;
+    const settleThreshold = property === "translate" || property === "clip-path" ? PIXEL_REST : preset.settleBand * size;
     return springKeyframes({
         response,
         dampingFraction: preset.dampingFraction,
         initial: from,
         initialVelocity: velocity,
         target: to,
-        tolerance: settleThreshold / 2,
+        tolerance: options.tolerance ?? settleThreshold / 2,
         settleThreshold,
         velocitySettleThreshold: Number.POSITIVE_INFINITY,
     });
@@ -108,7 +112,7 @@ export function playSpring(el: HTMLElement, options: PlaySpringOptions): SpringP
         !clamp ? value : to >= from ? Math.min(value, to) : Math.max(value, to);
     const frames = kf.offsets.map((offset, i) => ({
         offset,
-        [property]: format(held(kf.values[i]!)),
+        [property === "clip-path" ? "clipPath" : property]: format(held(kf.values[i]!)),
     }));
     const animation = el.animate(frames, {
         duration: kf.duration * 1000,

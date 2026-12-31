@@ -6,6 +6,7 @@ import {
 } from "reka-ui";
 import type { Trigger } from "../_shared/axes";
 import { useDockParticipation } from "../_shared/overlay";
+import { provideGrow } from "../_shared/overlay/grow";
 import { providePopoverUnion } from "./popoverContext";
 
 export type PopoverTriggerMode = Extract<Trigger, "click" | "hover">;
@@ -48,6 +49,13 @@ export interface PopoverProps {
      * `$attrs` on the way past.
      */
     modal?: boolean;
+    /**
+     * Grow from what was pressed: the plate lies over the glass that holds its trigger, corner
+     * on corner, and that glass is the plate; closed, it goes back into it. `side` on the
+     * content is the way it grows and `align` the corner it shares; the two offsets are not
+     * read, and a dock around the trigger is held open. A hover preview does not grow.
+     */
+    grow?: boolean;
 }
 
 export interface PopoverEmits {
@@ -64,6 +72,7 @@ const props = withDefaults(defineProps<PopoverProps>(), {
     closeDelay: 150,
     keepDockOpen: false,
     modal: false,
+    grow: false,
 });
 const emit = defineEmits<PopoverEmits>();
 defineSlots<{ default?: () => unknown }>();
@@ -88,6 +97,7 @@ const isCoarsePointer =
     window.matchMedia("(pointer: coarse)").matches;
 const usesHoverRoot = computed(() => props.trigger === "hover" && !isCoarsePointer);
 
+provideGrow(() => props.grow && !usesHoverRoot.value);
 providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
 
 /* THE KEEP-OPEN TOKEN IS THE CONTRACT'S, not this component's. What stood here

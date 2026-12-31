@@ -2,6 +2,8 @@
 import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
 import { unrefElement } from "@vueuse/core";
 import { injectDropdownMenuRootContext } from "reka-ui";
+import GrowPlate from "../_shared/overlay/GrowPlate.vue";
+import { useGrowHost } from "../_shared/overlay/grow-host";
 import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
     FocusOutsideEvent,
@@ -113,12 +115,19 @@ const leave = useLeaveFinished({
 /* A leaving menu holds where it is, takes nothing and returns focus itself
    (`_shared/overlay/leaving-popper.ts`); a context menu stands at a point already. */
 const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRootContext(null);
+/* A menu that grows lies over the glass that holds its trigger, and is that glass. A context
+   menu has no trigger to grow from. */
+const grow = useGrowHost({
+    open: () => menuRoot?.open.value ?? false,
+    trigger: () => (attrs.reference ? undefined : dropdownRoot?.triggerElement.value),
+    side: () => props.side,
+});
 const contentRef = ref();
 const leaving = useLeavingPopper({
     open: () => menuRoot?.open.value ?? false,
     // Against the trigger at rest, so a press does not move the menu.
     anchor: () =>
-        (attrs.reference as Element | undefined) ?? restingAnchor(dropdownRoot?.triggerElement.value),
+        (attrs.reference as Element | undefined) ?? grow.anchor.value ?? restingAnchor(dropdownRoot?.triggerElement.value),
     trigger: () => dropdownRoot?.triggerElement.value,
     content: () => unrefElement(contentRef),
 });
@@ -148,10 +157,11 @@ const contentAttrs = computed(() =>
                 ...placementProps,
                 ...forwardedAttrs,
                 reference: leaving.reference.value,
-                ...contentAttrs,
+                ...(grow.on.value ? grow.host(contentAttrs) : contentAttrs),
+                ...grow.placement.value,
                 ...leave.attrs,
             }"
-            :data-plate="firm ? 'firm' : undefined"
+            :data-plate="firm && !grow.on.value ? 'firm' : undefined"
             :inert="leaving.inert.value"
             ref="contentRef"
             @escape-key-down="onEscapeKeyDown"
@@ -162,7 +172,21 @@ const contentAttrs = computed(() =>
             "
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >
-            <slot />
+            <GrowPlate
+                v-if="grow.on.value"
+                :open="menuRoot?.open.value ?? false"
+                :trigger="dropdownRoot?.triggerElement.value"
+                :lender="grow.lender.value"
+                :body="{
+                    ...grow.body(contentAttrs, forwardedAttrs.style),
+                    'data-plate': firm ? 'firm' : undefined,
+                }"
+                head
+                @shut="menuRoot?.onOpenChange(false)"
+            >
+                <slot />
+            </GrowPlate>
+            <slot v-else />
         </component>
     </component>
 </template>
