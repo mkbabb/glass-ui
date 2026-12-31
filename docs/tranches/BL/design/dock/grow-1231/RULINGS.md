@@ -19,3 +19,5 @@ The value.js session, on its own, wrote the same method (nested windows moved by
 Tell the orchestrator gate 1's result as soon as it is read, in GROW.md's first lines: the other session waits for it.
 
 Its scripts, in that folder's `work/` (2026-12-31 06:57): `m-check.mjs` (the turn-round, and the page's thread held for 1.2 s beside a `clip-path`), `m-shots.mjs` (frames with every animation paused), `look.mjs` (runs both). None has ever run, and they are written for its own page: read them, then copy what serves. If the plate stops in WebKit while the thread is held, the windows gain nothing there over `clip-path`: say so at once, and weigh the stand-in on its own merits. Theirs has four windows so that each corner keeps its own radius, for a site's uneven shapes; ours stays at three unless an even corner needs the fourth. Say in GROW.md what a site with uneven corners gets.
+
+**The owner has seen the first page: `OWNER-0740.md`.** The shape holds in every frame, nothing flashes, the panel is rounded off. It binds every part that grows, in this lane and in `design/grow-family/`.

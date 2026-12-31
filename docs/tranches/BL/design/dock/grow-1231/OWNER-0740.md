@@ -9,3 +9,10 @@ He had the first page (port 5622, the build of 07:23) and the still rail (5623, 
 3. **The panel at rest is rounded off** at all four corners, its rows, its scrolling list and its search inside the corner with it.
 
 These three come before every other gate, and before the patches.
+
+## Leads, read from the source by the orchestrator (nothing filmed yet)
+
+- Safari is this Mac's default browser, so he may well have looked in it, and there the piece takes another road than in Chrome (`WINDOWS`: nested windows that move, where Chrome gets one `clip-path`). A blur inside moving, rounded, clipping boxes may be cut square by WebKit, or drawn for a frame unclipped: gate 1 asks exactly this and has not been read there. Read it FIRST, with the page's own glass, from painted frames.
+- The hand-over hides the dock's glass (`data-lent`) in the same task that starts the plate's animations. If the plate's blur is ready a frame later, that frame has no glass: a flash. The way back has the same seam in `gone()`, and `land()` strips every animation at once and shows the plate's own edge. A cure to weigh: let both stand for the one frame, the dock's glass leaving only once the plate has been painted, so long as two glasses never read as darker.
+- The plate's content: a list that scrolls, a head and a field inside a 28 px corner must be cut by it at rest too, after `strip()`.
+- If the windows cannot hold a round, blurred corner in WebKit, take the one `clip-path` in both engines now. A right shape at 60 frames a second beats a broken one at 120.
