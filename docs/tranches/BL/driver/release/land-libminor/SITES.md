@@ -420,12 +420,12 @@ Three things change with it:
 - Left and Right choose the turn before or after. The bank is vertical, so today only Up and Down do.
 - The bank is disabled whenever its slide isn't the active one. Today it fades to half. As tiles its words stay at full contrast and its edges turn dashed, so you may see that as the slide leaves. `opacity: 0.5` on `.turnbank.is-inert` keeps the fade.
 - The chosen turn keeps its colour while its gloss is open, without the `is-on` class, and the focus ring keeps its whole outline in the scrolling column.
+- Your paper's two washes on `<body>` (`src/styles/deck.css`, 393) fade to clear, and on an iPhone the words would change theme a moment before the paper does. Keep `background: var(--background)` on `<body>` and draw the two gradients on `body::before` with `position: fixed; inset: 0; z-index: -1`, and the page turns as one.
 
 Thanks,
 Mike
 
 ---
-- Your paper's two washes on `<body>` (`src/styles/deck.css`, 393) fade to clear, and on an iPhone the words would change theme a moment before the paper does. Keep `background: var(--background)` on `<body>` and draw the two gradients on `body::before` with `position: fixed; inset: 0; z-index: -1`, and the page turns as one.
 
 ## the invitation
 
