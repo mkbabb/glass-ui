@@ -206,7 +206,7 @@ export function useAway(o: AwayOptions): Away {
         stood = edgesOf(read);
         // An element drawn anew is the one kept away from now on.
         if (el !== origin) {
-            const out = origin?.hasAttribute("data-lent");
+            const out = origin?.hasAttribute("data-grow-lent");
             lendGlass(origin, false);
             origin = el;
             if (out) lendGlass(origin, true);
@@ -405,7 +405,7 @@ export function useAway(o: AwayOptions): Away {
         const next = [to(plate, on ? 1 : 0, start)];
         for (const el of [...(o.mates?.() ?? []), ...(o.behind?.() ?? [])]) if (el) next.push(to(el, on ? 1 : 0, start));
         if (!on && origin?.isConnected) {
-            const from = origin.hasAttribute("data-lent") ? "0" : getComputedStyle(origin).opacity;
+            const from = origin.hasAttribute("data-grow-lent") ? "0" : getComputedStyle(origin).opacity;
             lendGlass(origin, false);
             next.push(to(origin, ownOpacity, from));
         }
@@ -618,7 +618,7 @@ export function useAway(o: AwayOptions): Away {
         if (!back) {
             // Its origin is gone: it leaves by its edge, and what was pressed comes back.
             slides = true;
-            if (origin?.isConnected && origin.hasAttribute("data-lent")) {
+            if (origin?.isConnected && origin.hasAttribute("data-grow-lent")) {
                 lendGlass(origin, false);
                 origin.animate([{ opacity: 0 }, { opacity: ownOpacity }], FADE);
             }

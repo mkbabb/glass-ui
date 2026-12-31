@@ -177,8 +177,8 @@ function picture(trigger: HTMLElement, rest: OriginBox, ground: boolean): Pictur
 
 /** Take what was pressed away while its plate is out, and put it back. */
 export function lendGlass(el: Element | null | undefined, on: boolean): void {
-    if (!(el instanceof HTMLElement || el instanceof SVGElement) || el.hasAttribute("data-lent") === on) return;
-    el.toggleAttribute("data-lent", on);
+    if (!(el instanceof HTMLElement || el instanceof SVGElement) || el.hasAttribute("data-grow-lent") === on) return;
+    el.toggleAttribute("data-grow-lent", on);
     if (on) return;
     // It is there again in one frame: its own fade on `opacity` would leave the page with no glass.
     const own = el.style.transition;

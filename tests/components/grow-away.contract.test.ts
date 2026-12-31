@@ -67,7 +67,7 @@ describe.each([["Dialog", DialogContent], ["Sheet", SheetContent]] as const)("a 
         open.value = false;
         await flushPromises();
         expect(content()).toBeNull();
-        expect(document.querySelector("[data-lent]")).toBeNull();
+        expect(document.querySelector("[data-grow-lent]")).toBeNull();
         expect(settled.at(-1)).toBe("closed");
         w.unmount();
     });
