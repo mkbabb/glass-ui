@@ -4,6 +4,7 @@ import { defineComponent, h, nextTick, ref, type Ref } from "vue";
 import { mount, type VueWrapper } from "@vue/test-utils";
 import GlassDock from "@glass/components/dock/GlassDock.vue";
 import DockControl from "@glass/components/dock/DockControl.vue";
+import { copyOf } from "@glass/composables/motion/morph/lens";
 
 // A dock's three places, 100 by 40, in a run with 8 px round them.
 const rect = (x: number, y: number, w: number, h: number) => ({ x, y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h, toJSON: () => ({}) }) as DOMRect;
@@ -32,6 +33,17 @@ async function open(props: Record<string, unknown> = {}, takes = true, active = 
     await nextTick();
     await later(40);
 }
+
+describe("a place's copy", () => {
+    it("keeps the drawing an icon refers to, and drops a link's target", () => {
+        const place = document.createElement("a");
+        place.href = "/reports";
+        place.innerHTML = '<svg><use href="/icons.svg#reports" /></svg>';
+        const copy = copyOf(place);
+        expect(copy.querySelector("use")!.getAttribute("href")).toBe("/icons.svg#reports");
+        expect(copy.hasAttribute("href")).toBe(false);
+    });
+});
 
 describe("the dock's lens", () => {
     beforeEach(() => {
