@@ -93,9 +93,11 @@ folded face is its persistent seats (an empty summary) opens on a hover anywhere
 
 A collapsible dock waits by what opened it before it folds. One a hover or a focus opened
 folds `DOCK_HOVER_LINGER_MS` (2400 ms) after the pointer and focus have left it. One a
-press opened, one mounted `"open"` and one `expand()` opened folds after the idle window,
-`DOCK_COLLAPSE_DELAY_MS` (6000 ms; `ControlsDock` 3000 ms), once the pointer and focus
-have left it: `--dock-linger` on the dock sets that window. Coming back within the wait cancels it. A
+finger's tap opened, one mounted `"open"` and one `expand()` opened folds after the idle
+window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms; `ControlsDock` 3000 ms), once the pointer and
+focus have left it: `--dock-linger` on the dock sets that window. One a mouse's click opened
+is pinned: it stays open until a press outside, Escape or `collapse()`. Coming back within
+the wait cancels it. A
 pointer resting on the dock holds it open, and so does keyboard focus in it or in a menu
 or popover of its own. A press in the dock counts as the pointer resting there. A leave
 the pointer did not make starts no wait: when a page lays a view transition's picture

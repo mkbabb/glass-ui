@@ -1,6 +1,7 @@
 // The linger: a dock a hover or a focus opened folds 2.4 s after the pointer and focus leave
-// it (question 32's default, VEHICLES question 4); a dock a press, a mount open or a host's
-// `expand()` opened keeps the six-second idle window (11.2.1's wait by dwell is out). A pointer resting
+// it (question 32's default, VEHICLES question 4); a dock a finger's tap, a mount open or a host's
+// `expand()` opened keeps the six-second idle window (11.2.1's wait by dwell is out), and one a
+// mouse's click opened is pinned. A pointer resting
 // on it, or the keyboard's focus resting in it or in a menu of its own, holds it open.
 // Focus is the keyboard's where the keyboard put it since the dock last folded: where
 // Tab, an arrow, Home or End moved it, where another key moved it on from focus the
@@ -21,7 +22,7 @@ import {
 import { DOCK_COLLAPSE_DELAY_MS, DOCK_HOVER_LINGER_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
 
 /* The wait by the open's cause: 2.4 s for a dock a hover or a focus opened, the six-second
-   idle window for one a press, a mount open or a host's `expand()` opened. 11.2.1's growing
+   idle window for one a tap, a mount open or a host's `expand()` opened. 11.2.1's growing
    wait and its own cases are out; its keyboard, portal and Escape cases stand. */
 const LINGER = DOCK_HOVER_LINGER_MS;
 
@@ -169,6 +170,18 @@ function bareDock(resting: { v: boolean }, attachTo: Element = document.body) {
     undo.push(() => w.unmount());
     return { handle, root };
 }
+
+it("coming back within the wait cancels it, and the next leave starts it whole", async () => {
+    const d = mountDock();
+    await d.hoverOpen();
+    d.leave();
+    await d.wait(LINGER - 100);
+    await d.enter();
+    await d.wait(10_000);
+    expect(d.expanded(), "the pointer came back; open 10 s later").toBe(true);
+    d.leave();
+    await foldsAt(d, LINGER);
+});
 
 it("focus resting in it holds it when the last hold lets go; its leaving starts the linger", async () => {
     const d = mountDock();

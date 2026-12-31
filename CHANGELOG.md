@@ -25,8 +25,9 @@ MIGRATION.md's section for this version lists each, and moves a dock from that p
   stroke, and the others stand at 70 %. It no longer opens to its name.
 - **`--seat-tone`**, on a seat, a strip or the dock, colours the chosen seat's icon alone. Its fill
   and its word stay in the ink, and a seat with no icon shows no tone.
-- **A dock a hover opened folds 2.4 s after the pointer leaves it**, and one a press opened after
-  6 s (`--dock-linger`).
+- **A dock a hover opened folds 2.4 s after the pointer leaves it.** One a finger's tap opened folds
+  after 6 s (`--dock-linger`), where a tap used to pin it open. One a mouse's click opened stays
+  open, as before, until a press outside, Escape or `collapse()`.
 - **A menu, select, popover, dialog or sheet opened from a dock holds it open** by itself.
 - **A press outside folds the dock even while `keepOpen()` holds it.** A hold now answers the wait
   after a leave, and nothing else.

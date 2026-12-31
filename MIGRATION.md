@@ -101,6 +101,7 @@ import { ControlsDock, DockControl } from "@mkbabb/glass-ui/dock";
 
 With two controls or more it folds to a 52 px circle, and `#collapsed` is the icon in it. Leave the
 slot out and the circle is empty. With one control it never folds and needs no icon.
+After a finger's tap it folds in 3 s, where a `GlassDock` takes 6.
 
 ### The parts
 
@@ -110,7 +111,8 @@ slot out and the circle is empty. With one control it never folds and needs no i
 | `GlassDock` `background-canvas` | still accepted, does nothing |
 | | `lens`, new, on by default |
 | `GlassDock` `hover-intent` unset | reads `--dock-intent`, 60 ms |
-| a dock a hover opened folds after half the time you spent in it, 0.4 to 6 s | after 2.4 s. One that a press, `collapse="open"` or `expand()` opened folds after 6 s; `--dock-linger` on the dock changes that one |
+| a dock a hover opened folds after half the time you spent in it, 0.4 to 6 s | a hover or keyboard focus opened it: 2.4 s after both have left. A finger's tap, `collapse="open"` or `expand()` opened it: 6 s, which `--dock-linger` on the dock changes |
+| a tap or a click opened a dock and pinned it | a click still does: it stays open until a press outside, Escape or `collapse()`. A tap no longer pins it, and it folds as above |
 | slots `default`, `collapsed`, `persistent`, `persistent-end`, `capsule` | the same. `capsule` stands 12 px off, was 8 (`--dock-capsule-gap`); set under 10 px, a neck of glass joins the two at rest |
 | slot `search` | gone, with `useDockSearch` |
 | | slot `rim`, new: drawn over the glass and under the places |
