@@ -2,7 +2,7 @@
 // it, or one in each type class the witness names, holding a value longer than its line.
 
 import "./enlarged-text.fixture.css";
-import { createApp, h } from "vue";
+import { createApp, h, KeepAlive, ref } from "vue";
 import { Select, SelectTrigger, SelectValue } from "@glass/components/select";
 
 /** `in` is the style of the box the trigger stands in. */
@@ -53,6 +53,9 @@ const TRIGGERS: Record<string, Props> = {
     "set by rule in a narrow window": { class: "own-narrow" },
 };
 
+/** Whether the triggers' tab is the one on the page. The other tab is empty, and both are kept. */
+export const shown = ref(true);
+
 export function mount(dark: boolean, types?: string[]): void {
     const triggers = types ? Object.fromEntries(types.map((name) => [name, { class: name }])) : TRIGGERS;
     document.documentElement.classList.toggle("dark", dark);
@@ -61,7 +64,8 @@ export function mount(dark: boolean, types?: string[]): void {
         .own-narrow { height: auto; min-height: 32px; padding-block: 0; }
         @media (max-width: 719px) { .own-narrow { height: 40px; min-height: 40px; } }`;
     const host = document.body.appendChild(document.createElement("main"));
-    createApp(() =>
+    const Other = { render: () => h("p", "Another tab") };
+    const Triggers = { render: () =>
         h(
             "div",
             { style: "display: grid; grid-template-columns: 100%; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
@@ -71,5 +75,6 @@ export function mount(dark: boolean, types?: string[]): void {
                 ]),
             ),
         ),
-    ).mount(host);
+    };
+    createApp(() => h(KeepAlive, null, () => h(shown.value ? Triggers : Other))).mount(host);
 }

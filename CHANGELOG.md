@@ -76,11 +76,12 @@ Select triggers styled by your own CSS or classes. Both are described below.
     `min-height`, so look at it under a finger, where a trigger is 50px by default:
     `min-h-[44px]` goes from 50px to 44px there, and
     `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights. The
-    browser is asked again when the window's size changes, so a height in a media query counts
-    on both sides of it. A `min-height` that a class on a parent brings later isn't read until
-    the window next changes size, and till then a value in enlarged text can stand past the
-    trigger's edges. A trigger mounted outside the page keeps its one line after you put it in,
-    until the window next changes size;
+    browser is asked again when the window's size changes and when a `<KeepAlive>` tab is shown
+    again, so a height in a media query counts on both sides of it. A `min-height` that a class
+    on a parent or a container query brings later isn't read until the window next changes size,
+    and till then a value in enlarged text can stand past the trigger's edges. A trigger
+    mounted outside the page keeps its one line after you put it in, until the window next
+    changes size;
   - one in small type, whose line is still under 30px when enlarged: `text-micro` at twice the
     size, say;
   - one in a larger type class: `text-prose`, `text-math-body`, `text-mono-prose`,

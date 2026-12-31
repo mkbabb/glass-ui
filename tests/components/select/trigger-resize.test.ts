@@ -1,9 +1,10 @@
 // A trigger asks the browser whether it can grow, since a media query of the site's can change
 // that as the window's size does. Each trigger asks once a resize, and none asks after it has
-// left the page. happy-dom has no `computedStyleMap`, so the test stands one in and counts it.
+// left the page. One on a kept tab that isn't shown keeps its last answer, and asks when it is
+// shown again. happy-dom has no `computedStyleMap`, so the test stands one in and counts it.
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, expect, it } from "vitest";
-import { defineComponent, nextTick } from "vue";
+import { defineComponent, KeepAlive, nextTick } from "vue";
 
 import Select from "@glass/components/select/Select.vue";
 import SelectTrigger from "@glass/components/select/SelectTrigger.vue";
@@ -18,7 +19,7 @@ beforeEach(() => {
         configurable: true,
         value(this: Element) {
             asked.push(this);
-            return new Map([["min-height", least], ["height", "40px"], ["max-height", "none"]]);
+            return new Map(!this.isConnected ? [] : [["min-height", least], ["height", "40px"], ["max-height", "none"]]);
         },
     });
 });
@@ -49,4 +50,33 @@ it("asks once a resize for each trigger, and stops when the triggers leave", asy
     asked = [];
     window.dispatchEvent(new Event("resize"));
     expect(asked).toHaveLength(0);
+});
+
+it("keeps its last answer while its tab is off the page, and asks when the tab is shown", async () => {
+    const Tab = defineComponent({
+        components: { Select, SelectTrigger, SelectValue },
+        template: `<Select><SelectTrigger><SelectValue placeholder="Pick" /></SelectTrigger></Select>`,
+    });
+    const Host = defineComponent({
+        components: { KeepAlive, Tab },
+        props: { shown: Boolean },
+        template: `<KeepAlive><Tab v-if="shown" /></KeepAlive>`,
+    });
+    const wrapper = mount(Host, { attachTo: document.body, props: { shown: true } });
+    const trigger = wrapper.find('[data-slot="select-trigger"]').element;
+    const oneLine = () => trigger.classList.contains("[&>span]:line-clamp-1");
+    expect(oneLine()).toBe(false);
+
+    await wrapper.setProps({ shown: false });
+    expect(trigger.isConnected).toBe(false);
+    window.dispatchEvent(new Event("resize"));
+    await nextTick();
+    expect(oneLine(), "off the page").toBe(false);
+
+    least = "44px";
+    await wrapper.setProps({ shown: true });
+    await nextTick();
+    expect(document.querySelector('[data-slot="select-trigger"]')).toBe(trigger);
+    expect(oneLine(), "shown again").toBe(true);
+    wrapper.unmount();
 });

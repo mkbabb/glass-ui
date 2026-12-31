@@ -9,7 +9,7 @@ export interface SelectTriggerProps {
 
 <script setup lang="ts">
 import { useEventListener } from "@vueuse/core";
-import { computed, onMounted, ref, useAttrs, watch } from "vue";
+import { computed, onActivated, onMounted, ref, useAttrs, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
@@ -58,7 +58,9 @@ const grows = computed(() =>
 /* A value takes a second line only in a trigger that can hold it: one whose least height
  * follows its content, or whose height does with no `max-height`. A class or a rule of the
  * site's own can change either, and so can a media query in one, so the browser is asked again
- * when the window's size changes. An engine that can't say keeps the one line. */
+ * when the window's size changes. An engine that can't say keeps the one line. A trigger off
+ * the page (`<KeepAlive>`) has no styles to read: it keeps its last answer, and asks when it
+ * comes back. */
 const trigger = ref<{ $el: HTMLElement } | null>(null);
 const canGrow = ref(true);
 function readGrowth(): void {
@@ -67,9 +69,13 @@ function readGrowth(): void {
     canGrow.value =
         /content$/.test(says("min-height")) || (/^auto$|content$/.test(says("height")) && says("max-height") === "none");
 }
+function readAgain(): void {
+    if (trigger.value?.$el.isConnected) readGrowth();
+}
 onMounted(readGrowth);
-useEventListener("resize", readGrowth, { passive: true });
-watch(siteClass, readGrowth, { flush: "post" });
+onActivated(readAgain);
+useEventListener("resize", readAgain, { passive: true });
+watch(siteClass, readAgain, { flush: "post" });
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
     return forwarded;

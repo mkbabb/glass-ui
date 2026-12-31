@@ -4,8 +4,9 @@
 // keep the one line 11.4.1 draws and let it stand no further out. The text alone is enlarged,
 // as a browser's text size does it: rem lengths stay. A trigger in any type class glass
 // publishes, or Tailwind's own, is the rung's height too, on one line. A window turned from 844
-// to 390, or back, leaves every trigger as a fresh page at the new width draws it. Light and dark, at 1440
-// and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
+// to 390, or back, leaves every trigger as a fresh page at the new width draws it, and so does
+// one turned while the triggers' kept tab is off the page. Light and dark, at 1440 and at 390 under
+// a mouse and a finger, in the engine `GLASS_BROWSER` names.
 
 import { readFileSync } from "node:fs";
 import type { Browser } from "playwright";
@@ -199,10 +200,11 @@ describe("a Select trigger grows with its text", () => {
             }
         }, 60_000);
 
-    for (const touch of [false, true])
-        it(`${engineName} turned${touch ? " touch" : ""}`, async () => {
-            /** Every trigger at twice the size at `to`, in a page that mounted at `from`. */
-            const turned = async (from: number, to: number) => {
+    for (const [away, touch] of [[false, false], [false, true], [true, false], [true, true]] as const)
+        it(`${engineName} turned${away ? " on another tab" : ""}${touch ? " touch" : ""}`, async () => {
+            /** Every trigger at twice the size at `to`, in a page that mounted at `from`; `left`
+             *  when their tab is left before the turn and shown again after it. */
+            const turned = async (from: number, to: number, left = false) => {
                 const context = await browser.newContext({ viewport: { width: from, height: 900 }, hasTouch: touch, isMobile: touch });
                 try {
                     const page = await context.newPage();
@@ -210,9 +212,20 @@ describe("a Select trigger grows with its text", () => {
                     await page.addScriptTag({ content: built.bundle });
                     await page.evaluate(() => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(false));
                     await page.waitForTimeout(150);
+                    const show = (on: boolean) =>
+                        page.evaluate((value) => void ((window as unknown as { fixture: { shown: { value: boolean } } }).fixture.shown.value = value), on);
+                    if (left) {
+                        await show(false);
+                        await page.waitForFunction(() => !document.querySelector('[data-slot="select-trigger"]'));
+                    }
                     await page.setViewportSize({ width: to, height: 900 });
                     await page.waitForFunction((width) => innerWidth === width, to);
                     await page.waitForTimeout(150);
+                    if (left) {
+                        await show(true);
+                        await page.waitForSelector('[data-slot="select-trigger"]');
+                        await page.waitForTimeout(150);
+                    }
                     await page.evaluate(enlarge);
                     return await page.evaluate(read);
                 } finally {
@@ -221,7 +234,7 @@ describe("a Select trigger grows with its text", () => {
             };
             for (const [from, to] of [[844, 390], [390, 844]] as const) {
                 const fresh = await turned(to, to);
-                const after = await turned(from, to);
+                const after = await turned(from, to, away);
                 for (const name of ["a least height in a narrow window", "set by rule in a narrow window"])
                     expect(fresh[name]!.lines > 1, `${name}: a second line in a fresh page at ${to}`).toBe(to === 844);
                 expect(after, `from ${from} to ${to}`).toEqual(fresh);
