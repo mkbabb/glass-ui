@@ -1,5 +1,7 @@
 # BM — the close
 
+**Looking for the approved design?** This form is filled when 12.0.0 is out. The design is in [study/DESIGN.md](study/DESIGN.md), and what the owner chose is in [study/choices/RULING-2026-11-23.md](study/choices/RULING-2026-11-23.md). Shipped so far (2026-12-31 06:57): BM-3, BM-5 and BM-6 in 11.4.0; BM-4 follows 12.0.0. Two of the choices, a menu as a plate of its own (10 C) and a close that fades where it stands (11 B), are being changed by the owner's words of 31 December: `../BL/design/dock/grow-1231/DESIGN.md`.
+
 A skeleton, written at formation (2026-11-24) and amended by BM part 3's two folds (2026-11-27). The close seat fills every cell from a reading it takes at the close, never from a status word. A cell that has no reading says so and names what is owed.
 
 | field | value |
