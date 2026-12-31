@@ -1,0 +1,3 @@
+# One more for the new dock (2026-12-31 06:14, from the orchestrator)
+
+Another site found that a selector ending in a bare tag after `:has()` restyled every drawing on the page at each change of the tree. A search by pattern finds none in release/11.5.0 and one in the arm: `src/components/dock/styles/run.css:610`, `.glass-dock .dock-run:has(~ .glass-lens[data-slides]) ... svg`. Read what it costs on a page with 100 SVGs, before and after it ends in a class or an attribute the dock writes; cure it in row 1's patch if the figure moves, and say so either way. No script in `src/` writes an inherited property on the page's root during a scroll, by the same kind of search; row 3's map confirms it.
