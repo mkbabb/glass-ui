@@ -73,6 +73,22 @@ slot puts a mark in a dot's seat and its `word` slot a word under it:
 </Slider>
 ```
 
+A page can lie on ruled paper, on a Constellation, or on both. `v-ground-clear` keeps the nodes and links
+out of bare words, and `useGrounds().paused` holds every ground still:
+
+```vue
+<script setup lang="ts">
+import { GridPaper, vGroundClear } from "@mkbabb/glass-ui/grounds";
+</script>
+
+<template>
+    <main class="relative">
+        <GridPaper class="absolute inset-0" />
+        <h1 v-ground-clear class="relative">A page on ruled paper</h1>
+    </main>
+</template>
+```
+
 The fonts come in two optional entries. `styles/font-files` declares Plus
 Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
 file, so your bundler copies the files and the browser downloads a face only
@@ -178,6 +194,7 @@ import { Textarea } from "@mkbabb/glass-ui/textarea";
 import { GlassDock, DockLayerGroup, DockLayer } from "@mkbabb/glass-ui/dock";
 import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
 import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
+import { GridPaper, useGrounds, vGroundClear } from "@mkbabb/glass-ui/grounds";
 import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
 import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
 import { useSidebarState } from "@mkbabb/glass-ui/sidebar";

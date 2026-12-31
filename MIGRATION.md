@@ -19,6 +19,20 @@ A minor: nothing is removed or renamed, and no step below is needed to build.
 - **The frost behind a Sheet** copies the corners you give the sheet. If you drew over it, or set its
   corners by its slot (`glass-graded-halo`), yours still win.
 
+- **A live Constellation is another picture.** With no `count` it draws a node each 96px where it drew 64
+  in any size, and with no `link` its links follow that spacing: `:count="64"` and `:link="132"` set the old
+  numbers. A `seed` lays a different field and there is no setting for the old one, so take any picture of it
+  again.
+- **A Constellation in your own colours** is drawn paler, at the strength the page's words allow. Set
+  `--constellation-node` and `--constellation-line` for the hue and `--constellation-alpha`, 0 to 1, to
+  quiet it. The alphas glass had for its links, `--constellation-edge-alpha`, `-edge-focus-alpha` and
+  `-edge-floor`, and `--constellation-node-dim` no longer change what is drawn. `readPalette` still reads them.
+- **A `StillConstellation`** that sets no `--constellation-node` turns from grey to a warm brown, or cream in dark.
+  Set the token to keep your colour.
+- **Quiet words on a ground**, with no plate behind them, take `v-ground-clear` from
+  `@mkbabb/glass-ui/grounds`. A link is stronger than it was, and `--muted-foreground` over one can read under
+  4.5:1.
+
 ## 11.5.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build. Each line is a
