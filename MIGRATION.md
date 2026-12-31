@@ -158,6 +158,20 @@ the new ink unless it sets that too.
 - **A class that sets a whole family** (`p-4`, `border`, `flex-1`) replaces the part's own classes for its
   sides, and an important class gives way only to a later important one.
 
+### The dark toggle and the theme's crossfade
+
+| What moved | To keep 11.4's, or what to do |
+| --- | --- |
+| `DarkModeToggle` draws a gold star and a gold crescent in place of a black sun | For your text colour, set `--toggle-tone: var(--foreground)` at the root or on an ancestor. For the old drawing, use a button of your own that calls `toggleDark()` |
+| Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | In a dark dock it is paler, `oklch(0.93 0.082 88)`. `--toggle-tone` takes one ink for both, in a dock too. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
+| Its rest opacity goes from `0.8` to `1` | `.dark-mode-toggle-button { opacity: 0.8 }` |
+| Its hover fill goes from `--surface-tint-10` to `--dock-control-hover-bg`, on `::before` | Set `--dock-control-hover-bg` on the button |
+| The classes `.toggle-sun` and `.toggle-circle` inside its `svg` are gone | A rule of yours on them does nothing now. Delete it |
+| The theme changes in one 200 ms crossfade | Remove a crossfade of your own round `toggleDark()`; if you keep it, glass's stays out of it and the theme lands inside yours |
+| `isDark`, the class on `<html>` and `color-scheme` change together, a frame after a write | Code that reads the class in the same task as the write now reads the old theme. Watch `isDark`, or use `onFlipSettled` |
+| On an iPhone the ground behind Safari's bars turns with the page | Paint the page's ground on `<body>`, not on a wrapper inside it, and leave `<html>` without a background of its own. Draw a picture behind the page as an element at a negative `z-index`, not as a `background-image` on `<body>`, if it is partly clear |
+| A toggle of your own whose icon shows its state | Put `data-glyph-mark` on it, so it takes no second edge under More Contrast and forced colours. Put `data-allow-motion` on each part that moves, so `disableTransitions` leaves it running |
+
 ## 11.4.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build. Each line is

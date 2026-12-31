@@ -29,6 +29,9 @@ entry below:
 - a good, waiting or active StatusDot is quiet, a held NumberField grows by 6% on its height, and
   EasingPicker draws one curve;
 - the words of a quiet Button and of a ToggleGroup item that is off are darker in light;
+- `DarkModeToggle` draws a gold star in light and a gold crescent in dark, where it drew a black sun;
+- the theme turns in one 200 ms crossfade of the whole page, 150 ms under Reduce Motion, and
+  `isDark` turns with it, a frame after you write it;
 - a chosen Chip in light is a deeper cream, a Chip answers a pointer and a press, and a Card has a warm
   colour in dark;
 - in a right-to-left page glass's parts read right to left;
@@ -506,6 +509,97 @@ Fixed:
   the new order**, also when the list sits in a component of yours or a TransitionGroup. They
   kept walking the old one.
 
+### Dark mode
+
+- **`DarkModeToggle` has a new face.** A gold eight-point star in light and a gold crescent in
+  dark, flat shapes with no outline and no shadow, where it drew a black sun that spun half a
+  turn. The star turns an eighth and draws its points into a disc as the night slides across and
+  carves the crescent. The gold is glass's own, `oklch(0.55 0.11 82)` in light and
+  `oklch(0.8 0.13 88)` in dark, and reads 3:1 or more on a page, a card and light glass. A dark
+  dock lets a bright picture through, so in one the gold is paler, `oklch(0.93 0.082 88)`, and
+  read 3.1:1 or more over the three pictures it was tried on, at rest and hovered. Over a picture
+  brighter than those, check it. To draw both faces in one ink, in a dock too, set `--toggle-tone`
+  on an ancestor, `--toggle-tone: var(--foreground)` say. The page crosses in 200 ms and the glyph comes to rest at 450 ms. A
+  second press turns it round from where it is, and Enter held down turns it once. Under Reduce
+  Motion nothing turns or slides: the
+  two faces crossfade in place over 150 ms. A hover, a press or keyboard focus brings up a round
+  fill behind the glyph, which grows from four fifths as it fades in, and a press dips the glyph to
+  0.96. The button takes no fill when dark is on, and its 80 % rest opacity is gone. The name
+  stays "Dark mode" with `aria-pressed`. Under forced colours the glyph takes the button's system
+  ink. The props and the exports are as they were. If two Vue apps on one page each mount the
+  toggle, give each its own `app.config.idPrefix`, so their masks do not share ids.
+- **The theme turns in one crossfade.** Every change of the theme after the page's first
+  frame crosses: a toggle, a write to `isDark`, the system scheme while the mode is `auto`,
+  and another tab's stored change. A picture of the page as it was fades over the page as it
+  is, in 200 ms on `--ease-standard` (150 ms under Reduce Motion), through a view transition of
+  type `theme`, so the ground, the words and every glass surface change together. Only the old
+  page is a picture; the page under it is live, so a hover holds, a press reaches the control
+  under it, and a second press on the toggle turns the theme back from where it stands. The
+  toggle's glyph moves on that live page, and turns back with it. `disableTransitions` still
+  keeps the page's own transitions still while the picture fades.
+- **A press as the turn starts.** For the frame or so in which the browser takes the picture
+  (longer on a slow device, or while your own code in the same task runs), Chromium sends
+  every press to `<html>`. Glass holds such a press and gives it on as the page goes live, a
+  frame or so late, where the browser would have sent it: its `pointerdown` and `mousedown` to
+  the element under it, inside an open shadow root too, with the focus a press moves (with the
+  caret under the pointer in a text field, and a focus ring only where a press shows one); its
+  `pointerup` and `mouseup` where it lifts; its `click` to the nearest element that holds both,
+  so a press dragged off a control clicks neither it nor what it was dragged onto; and a right
+  press with its `contextmenu`, so a page's own menu opens. So a menu or tab that opens on its
+  down opens, and a field takes focus and typing. These events are dispatched by script, so
+  `isTrusted` is false on them, and the browser's own action on a down does not run for them:
+  a native `<select>` does not open its list, a native range input does not follow the
+  pointer, and a drag does not select text. A control inside an iframe gets nothing, since a
+  page cannot send a press into a frame. A click's action does run: a link, a checkbox, a
+  button. Where a browser sends the press to its control itself, as WebKit did in every test,
+  nothing is held.
+- **Where the turn lands at once, or as a colour turn.** A write made inside a view
+  transition of your own, as a site that wraps `toggleDark()` in `startViewTransition` does,
+  lands in that transition at once, as before. If your transition has already taken its
+  pictures, the page under them cuts to the new theme, as before. A view transition of yours
+  that starts during a turn (a link pressed in its 200 ms, say) ends glass's: the rest of the
+  fade cuts, and the theme last asked for lands. A write before the page's first frame lands
+  at once. On a page that does not load glass's stylesheet, the theme lands at once, as before.
+  Where the browser has no view transitions, or cannot say whether one is running
+  (`:active-view-transition`), `<html>` and `<body>` turn their ground and text colour over the
+  same clock instead; there `disableTransitions` does not hold the page still, since the
+  page's colour is what turns, and a part that sets its own colour from a token changes at
+  once.
+- **`isDark` turns with the page.** The flag, the class on `<html>` and its `color-scheme`
+  change together, the flag last, however the theme changed. So a watcher on `isDark` that
+  reads a token, `installDarkModeSync`'s callback and a part such as `FourierField` read the
+  new theme's colours. Where the theme turns in a view transition, this happens in the
+  transition, a frame after a write to `isDark`, a call to `toggleDark()` or a change of the
+  system scheme; in the colour turn, inside a view transition of your own and before the
+  page's first frame, it happens at once. `onFlipSettled` still drains once per flip, a frame
+  after the class lands, so after a view-transition turn it runs a frame later than it did.
+- **On an iPhone the page turns up to its edges.** Safari's picture of the old page stops at the
+  status bar and the toolbar, and the live page shows behind them. There the background
+  of `<html>` and `<body>` turns on the same 200 ms, under one `<div data-glass-theme-ground>` that
+  stands after `<body>` for the turn, so the ground behind the bars goes with the page. That sheet
+  has the lowest `z-index` there is, so a picture or a canvas you draw behind the page, at `-1` or
+  `-10` say, lies over it and crosses with the page. A page with a `background-image` on `<html>` or
+  `<body>` gets no sheet. If that image is partly clear, the ground under it can start late: filmed on
+  the iOS 26.5 simulator, the words had gone two thirds of the way or more before the ground moved,
+  so for a frame or two they were hard to read. Draw such an image on an element at a negative
+  `z-index` instead. Read a token, not `<body>`'s computed background, if you need the new theme's
+  colour during the turn. What shows behind the bars other than the ground changes at once: your words
+  and parts, as they did, and an image on `<body>`, behind the toolbar. If your page paints its ground on
+  an element inside `<body>`, the ground behind the bars does too; put the colour on `<body>`, and
+  on `<body>` alone.
+- **Two things on an iPhone that do not cross.** A dock over a picture, or any other glass over one,
+  loses its blur for the turn, so the picture shows sharp through it for about 200 ms, more in dark
+  than in light, and the blur comes back as the turn ends. WebKit leaves the blur out of the picture
+  it takes of the old page, in any view transition; over a plain ground there is nothing to see. And
+  with a bar of yours flush at the top of the page, Safari paints its status bar in that bar's
+  colour and follows late: it starts to change about 0.2 s after the page does and is done at about
+  0.3 s, so for a moment the old colour stands over the new page.
+- **Your own view-transition names and rules stay out of it.** During the turn no element keeps
+  its `view-transition-name`, so a dock, a header or a hero you name crosses with the page and
+  comes back to its name when the turn ends, and an animation you set on
+  `::view-transition-old(root)` for your own transitions does not replace the fade. An
+  `opacity` or a `display: none` you set there does not hide it either.
+
 ### Right to left
 
 - **Parts take the page's direction where they are mounted.** RadioGroup, Select, the menus,
@@ -713,6 +807,11 @@ Fixed:
 - Left as they were: a size alone after a line height (`leading-6 text-lg`) keeps both, since Tailwind's own
   sheet lets `leading-6` win in either order. `border-spacing-*`, `touch-*`, `@container` and the
   `tabular-nums` family aren't merged, nor are colours by name (`border-primary`).
+
+- **A control whose glyph shows its state takes no second mark.** Under More Contrast and forced
+  colours glass draws a 2px edge on every pressed, current, selected or checked control. A control
+  with `data-glyph-mark` now takes none, so the toggle in dark keeps its size and shows its state by
+  its crescent alone. Put `data-glyph-mark` on a toggle of your own whose icon shows its state.
 
 ### A page rendered on a server
 

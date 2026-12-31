@@ -3,7 +3,8 @@
  * variables after a dark-mode toggle.
  *
  * The contract:
- * 1. nextTick() waits for Vue to apply or remove the `.dark` class.
+ * 1. `isDark` turns once the `.dark` class and `color-scheme` are written, and nextTick()
+ *    waits for Vue to render what reads it.
  * 2. requestAnimationFrame() waits for the browser to repaint with updated
  *    computed CSS variable values.
  *
