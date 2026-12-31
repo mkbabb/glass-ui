@@ -14,12 +14,6 @@ const STYLES = readFileSync(
 const fillVar = (style: string) =>
     style.match(/--scroll-progress-rim-fill:\s*([^;]+)/)?.[1]?.trim() ?? "";
 
-const reduced = vi.hoisted(() => vi.fn(() => false));
-vi.mock("@glass/composables/motion/core/useReducedMotion", async (load) => ({
-    ...(await load<object>()),
-    readReducedMotion: reduced,
-}));
-
 describe("ScrollProgressRim — law-12 fill-pill + dots geometry", () => {
     // Gate (a): no progress indicator renders a partial-arc stroke. The angular
     // conic paint + the border-box mask-xor perimeter trick are the born-RED at
@@ -241,7 +235,7 @@ describe("ScrollProgressRim edge=\"border\"", () => {
             glides.length = 0;
             window.dispatchEvent(new Event("touchmove"));
             await at(0, value - 0.04);
-            reduced.mockReturnValue(true);
+            const reduced = vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
             await at(30, 0.576, true);
             expect(glides).toHaveLength(0);
             // A stream the page writes itself, with no wheel or touch, 3 % a frame. Its first
@@ -310,8 +304,7 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         } finally {
             HTMLElement.prototype.animate = had;
             vi.unstubAllGlobals();
-            style.mockRestore();
-            clock.mockRestore();
+            vi.restoreAllMocks();
         }
     });
 

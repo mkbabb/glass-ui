@@ -37,7 +37,6 @@ function frameNow(): number {
 <script setup lang="ts">
 import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
 import { ownAnimation } from "../../composables/motion/core/ownAnimation";
-import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import type { ScrollProgressRimProps } from "./types";
 
 defineOptions({ name: "ScrollProgressRim" });
@@ -149,7 +148,9 @@ function glide(by: number, notch: boolean): Animation | null {
     const clock = style.getPropertyValue("--_scroll-progress-rim-glide").trim();
     const duration =
         Number.parseFloat(clock) * (clock.endsWith("ms") ? 1 : 1000) * (notch ? 0.6 : 1);
-    if (!(duration > 0) || (notch && readReducedMotion())) return null;
+    // Asked here and not through `useReducedMotion`, which would add its module to this entry.
+    const still = notch && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!(duration > 0) || still) return null;
     const curve = notch ? "" : style.getPropertyValue("--_scroll-progress-rim-ease").trim();
     for (const easing of [curve || "ease-out", "ease-out"]) {
         try {
