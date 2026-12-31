@@ -441,6 +441,19 @@ Changed:
   yourself, from `focusin` say, you can drop that.
 - In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
   could stand a pixel or two off.
+- **A long Select in an embedded figure opens at its button.** Below 30rem a Select of more than seven
+  options is a sheet at the foot of the window. In an iframe as tall as its figure that foot can be a
+  screen below the reader, who saw none of the list. In a frame, of this site or another, the list now
+  opens beside its trigger on the same firm plate, up to 20rem tall, with the chosen option in sight, and
+  it scrolls inside itself. Any Select in a frame, long or short, at any width, opens above or below its
+  trigger by the room on the reader's screen. On the page itself nothing changes. A rule of yours for
+  `[data-slot="select-content"][data-form="sheet"]` doesn't match the list in a frame; it carries
+  `data-form="framed"`.
+- **A short Select shows every option on a phone.** Below 30rem a Select of seven options or fewer opens
+  at its button. Where its words wrapped to two and three lines, and neither side of the button had room,
+  the last options were cut off. That list now opens as the sheet at the foot of the screen, over its
+  button if it needs the room, with the field's name at its top. A list that fits above or below its
+  button opens there, as before.
 
 - **A Chip answers the hand.** An interactive Chip deepens under a pointer and deepens again under a
   press, chosen or not, each eased in and out; it showed nothing. A ToggleGroup item takes a second
