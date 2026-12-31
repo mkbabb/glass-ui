@@ -1,8 +1,10 @@
 # Changelog
 
-## 11.4.2 — 2026-12-29
+## 11.4.2 — 2026-12-31
 
-A patch on 11.4.1. Nothing is added, removed or renamed, and at the usual text sizes a page
+A patch on 11.4.1. A table's focused row stays in view, a Slider is easier to press, a Select
+grows with enlarged text, a dock announces a press once, and a page at rest and a page that
+moves both cost less. Nothing is added, removed or renamed, and at the usual text sizes a page
 at rest looks as it did, but for a scrolling box fitted to a small or medium Slider, and a few
 Select triggers styled by your own CSS or classes. Both are described below.
 
@@ -19,19 +21,6 @@ Select triggers styled by your own CSS or classes. Both are described below.
   that too.
 - A press on a row still scrolls nothing.
 - If you scrolled the row in yourself, from `focusin` say, you can drop that.
-
-### Aurora, Blob and MusicStaff
-
-- **A field nobody is touching draws less often.** An Aurora and a Blob drew on every refresh
-  of the screen for as long as the page was open. Two seconds after the last press, key, move
-  or scroll, an Aurora now draws 30 times a second, and a Blob or an Aurora in a metal medium
-  60. The next input, a new config, a pause or a play brings the full rate back in the next
-  frame, and it stays while a change is easing in. The motion runs at the speed it did, and
-  Reduce Motion, a pause, a hidden tab and a field off screen work as they did. On a 60 Hz
-  screen a Blob draws as often as before. FourierField, Constellation and a canvas of your own
-  don't change.
-- A MusicStaff's bead breathes in opacity alone. It also grew by 6%, a tenth of a pixel on a
-  bead 2px wide, and that laid the staff out again on every frame.
 
 ### GlassDock
 
@@ -114,11 +103,24 @@ Select triggers styled by your own CSS or classes. Both are described below.
 - **One inline style write costs a page less.** Four rules for a bottom sheet's header
   tested the `style` attribute, so each time a script wrote an inline style anywhere, the
   browser looked back over the ancestors of the element it wrote to, with no sheet open.
-  Springs, sliders and docks write on every frame. In glass's demo, on a phone slowed four
-  times, one write went from 2.7 ms to 0.04, and the work of dragging a Slider from 1,039 ms
-  to 834. A bottom sheet's leading header still shares the close button's row only while it
+  Springs, sliders and docks write on every frame. In glass's demo, in Chromium at a
+  phone's size with the processor slowed four times, one write went from 2.7 ms to 0.04, and
+  the work of dragging a Slider from 1,039 ms to 834. A bottom sheet's leading header still shares the close button's row only while it
   shows. In a server's markup, one that `v-show` hides now leaves the grip its row before the
   page's script runs.
+
+### Aurora, Blob and MusicStaff
+
+- **A field nobody is touching draws less often.** An Aurora and a Blob drew on every refresh
+  of the screen for as long as the page was open. Two seconds after the last press, key, move
+  or scroll, an Aurora now draws 30 times a second, and a Blob or an Aurora in a metal medium
+  60. The next input, a new config, a pause or a play brings the full rate back in the next
+  frame, and it stays while a change is easing in. The motion runs at the speed it did, and
+  Reduce Motion, a pause, a hidden tab and a field off screen work as they did. On a 60 Hz
+  screen a Blob draws as often as before. FourierField, Constellation and a canvas of your own
+  don't change.
+- A MusicStaff's bead breathes in opacity alone. It also grew by 6%, a tenth of a pixel on a
+  bead 2px wide, and that laid the staff out again on every frame.
 
 ### Motion
 
