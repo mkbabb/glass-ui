@@ -2,7 +2,7 @@
 // it, holding a value longer than its line.
 
 import "./enlarged-text.fixture.css";
-import { createApp, h } from "vue";
+import { createApp, h, KeepAlive, ref } from "vue";
 import { Select, SelectTrigger, SelectValue } from "@glass/components/select";
 
 /** `in` is the style of the box the trigger stands in. */
@@ -49,16 +49,24 @@ const TRIGGERS: Record<string, Props> = {
     "all of a set height": { class: "h-full", in: "height: 40px" },
     "laid out as a block": { class: "block" },
     "value at the top": { class: "items-start" },
+    "a least height in a narrow window": { class: "max-md:min-h-[44px]" },
+    "set by rule in a narrow window": { class: "own-narrow" },
 };
+
+/** Whether the triggers' tab is the one on the page. The other tab is empty, and both are kept. */
+export const shown = ref(true);
 
 export function mount(dark: boolean, types?: string[]): void {
     const triggers: Record<string, Props> = types ? Object.fromEntries(types.map((name) => [name, { class: name }])) : TRIGGERS;
     document.documentElement.classList.toggle("dark", dark);
     const sheet = document.head.appendChild(document.createElement("style"));
-    // The site's own rule.
-    sheet.textContent = ".own-padding { padding: 0.75rem; }";
+    // The site's own rules.
+    sheet.textContent = `.own-padding { padding: 0.75rem; }
+        .own-narrow { height: auto; min-height: 32px; padding-block: 0; }
+        @media (max-width: 719px) { .own-narrow { height: 40px; min-height: 40px; } }`;
     const host = document.body.appendChild(document.createElement("main"));
-    createApp(() =>
+    const Other = { render: () => h("p", "Another tab") };
+    const Triggers = { render: () =>
         h(
             "div",
             { style: "display: grid; grid-template-columns: 100%; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
@@ -68,5 +76,6 @@ export function mount(dark: boolean, types?: string[]): void {
                 ]),
             ),
         ),
-    ).mount(host);
+    };
+    createApp(() => h(KeepAlive, null, () => h(shown.value ? Triggers : Other))).mount(host);
 }

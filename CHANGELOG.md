@@ -467,7 +467,11 @@ Fixed:
     `h-full` or another share of the parent's height; and one with `h-auto` and a `max-height`. With a
     `min-height`, add `h-auto` and the trigger grows. It is then as tall as its text and padding, and never
     under your `min-height`: under a finger `min-h-[44px]` goes from 50px to 44px, and
-    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights.
+    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights. The browser is asked again when the
+    window's size changes and when a `<KeepAlive>` tab is shown again, so a height in a media query counts on
+    both sides of it. A `min-height` that a class on a parent or a container query brings later isn't read until
+    the window next changes size, and till then a value in enlarged text can stand past the trigger's edges. A trigger mounted outside the page keeps its one line after you put
+    it in, until the window next changes size.
   - **So does small type** whose line is still under 30px when enlarged: `text-micro` at twice the size, say.
   - **Large type by a class keeps its height and its one line**: `text-prose`, `text-math-body`,
     `text-mono-prose`, `text-subheading`, `text-heading`, `text-title`, `text-hero`, `text-display*`,
