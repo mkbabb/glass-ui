@@ -456,9 +456,21 @@ function leaveToPage(pointerId: number): void {
     intent = null;
 }
 
+function heldByThumb(id: number): boolean {
+    const thumbs = getRootEl()?.querySelectorAll(".slider-thumb") ?? [];
+    return [...thumbs].some((thumb) => thumb.hasPointerCapture(id));
+}
+
 function onHeldPointer(event: PointerEvent): void {
     if (replaying) return;
     const id = event.pointerId;
+    // A thumb that takes a finger from the element it landed on (the root, where the body
+    // floats, or the other end of a range) costs that element the capture. The slider
+    // still holds the finger, so this is no release.
+    if (event.type === "lostpointercapture" && heldByThumb(id)) {
+        event.stopImmediatePropagation();
+        return;
+    }
     const g = glide;
     if (g && id === g.pointerId) {
         if (event.type !== "pointermove") {
@@ -1512,21 +1524,25 @@ function onKeyDownCapture(event: KeyboardEvent): void {
    measured). This handler runs after reka's own `pointerdown` (the merged `onX` chain
    lands last, above), once the thumb holds the pointer capture, and hands reka one
    `pointermove` at the press point: the offset is then the true grab, the value does
-   not move, and every later move tracks the pointer 1:1 on the same frame. */
+   not move, and every later move tracks the pointer 1:1 on the same frame. A press on the
+   track is read once the value it set has rendered. */
 function onPointerDown(event: PointerEvent): void {
     quietPressFocus(deepActive());
     const target = event.target as Element | null;
     const thumb = target?.closest?.(".slider-thumb");
     if (thumb) takeOffset(thumb, event);
-    else if (target && stopList.value.length) void nextTick(() => takeOffset(target, event, true));
+    else if (target) void nextTick(() => takeOffset(target, event, true));
 }
 
+let readingOffset = false;
 /** Hands reka a move at the press point, which it reads the grab's offset from. After a
- *  press on a stepped band the thumb is still travelling there, so its travel is read at
- *  its end and put back: an offset read on the way is off by whole stops for the drag. */
+ *  press on the track the thumb is still travelling there, so its travel is read at its end
+ *  and put back: an offset read on the way sends a quick drag back toward the old value. */
 function takeOffset(target: Element, event: PointerEvent, arrived = false): void {
     if (!target.hasPointerCapture(event.pointerId)) return;
     const thumbs = arrived ? [...(getRootEl()?.querySelectorAll(".slider-thumb") ?? [])] : [];
+    // A slider gone since the press, or one with no layout (a site's unit test), has no thumb to read.
+    if (arrived && !thumbs[0]?.getBoundingClientRect().width) return;
     const travels = thumbs.flatMap((thumb) =>
         (thumb.getAnimations?.() ?? []).map((a) => ({ a, at: a.currentTime })),
     );
@@ -1535,6 +1551,7 @@ function takeOffset(target: Element, event: PointerEvent, arrived = false): void
         const end = a.effect?.getComputedTiming().endTime;
         if (typeof end === "number") a.currentTime = end - 0.01;
     }
+    readingOffset = true;
     target.dispatchEvent(
         new PointerEvent("pointermove", {
             bubbles: true,
@@ -1545,6 +1562,7 @@ function takeOffset(target: Element, event: PointerEvent, arrived = false): void
             isPrimary: event.isPrimary,
         }),
     );
+    readingOffset = false;
     for (const { a, at } of travels) if (at !== null) a.currentTime = at;
 }
 
@@ -1748,8 +1766,9 @@ function onTravelPress(event: PointerEvent): void {
 }
 
 function onTravelMove(): void {
-    // Each stop a drag crosses is a travel of its own, which ends itself.
-    if (stopList.value.length) return;
+    // Each stop a drag crosses is a travel of its own, which ends itself, and the move that
+    // reads a press's offset is no drag.
+    if (stopList.value.length || readingOffset) return;
     if (travelPressed && travelOwed === 0) dropTravel();
 }
 
