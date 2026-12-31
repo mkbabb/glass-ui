@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.5.0 — the date is set at the tag
+## 11.5.0 — 2026-12-31
 
 A minor on 11.4.2, with everything that patch has. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
 MIGRATION.md's 11.5.0 section has each token that moved, with the line that keeps 11.4's.
@@ -214,7 +214,8 @@ about large shapes drawn as full ellipses, and it was read too widely.
   height is as it was, with a word, an Avatar, an icon or a picture in it. Anything else you put
   there, a swatch drawn as a `span` say, grows the control once it is taller than 70% of the size less
   its border: 26px on a 40px Button. Give such a part `margin-block: -6px`, or the control `py-0`. A
-  control with a block pad or a `flex-col` of its own keeps the pad and the gaps you set.
+  control with a block pad or a `flex-col` among its classes keeps the pad and the gaps you set. A
+  column or a pad written in your CSS isn't seen: give its picture `margin-block: 0`.
 - **What you type in or open is a rounded rectangle, 16px at every height**: an Input, a Textarea, a
   Select trigger, an Accordion's and a Collapsible's heading, a ToggleGroup tile, a Chip with
   `shape="cell"` and `.glass-well`. The vertical SegmentedTabs strip, `--radius-strip`, goes to 16px
