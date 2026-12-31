@@ -49,13 +49,17 @@ const TRIGGERS: Record<string, Props> = {
     "all of a set height": { class: "h-full", in: "height: 40px" },
     "its content's in a wide window": { class: "h-8 sm:h-auto" },
     "a least height in a wide window": { class: "sm:min-h-[44px]" },
+    "a least height in a narrow window": { class: "max-md:min-h-[44px]" },
+    "set by rule in a narrow window": { class: "own-narrow" },
 };
 
 export function mount(dark: boolean, types?: string[]): void {
     const triggers = types ? Object.fromEntries(types.map((name) => [name, { class: name }])) : TRIGGERS;
     document.documentElement.classList.toggle("dark", dark);
     const sheet = document.head.appendChild(document.createElement("style"));
-    sheet.textContent = ".own-padding { padding: 0.75rem; }";
+    sheet.textContent = `.own-padding { padding: 0.75rem; }
+        .own-narrow { height: auto; min-height: 32px; padding-block: 0; }
+        @media (max-width: 719px) { .own-narrow { height: 40px; min-height: 40px; } }`;
     const host = document.body.appendChild(document.createElement("main"));
     createApp(() =>
         h(

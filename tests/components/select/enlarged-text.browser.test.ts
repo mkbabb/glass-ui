@@ -3,7 +3,8 @@
 // twice the text size the value wraps and all of it shows, but for the triggers in HELD, which
 // keep the one line 11.4.1 draws and let it stand no further out. The text alone is enlarged,
 // as a browser's text size does it: rem lengths stay. A trigger in any type class glass
-// publishes, or Tailwind's own, is the rung's height too, on one line. Light and dark, at 1440
+// publishes, or Tailwind's own, is the rung's height too, on one line. A window turned from 844
+// to 390, or back, leaves every trigger as a fresh page at the new width draws it. Light and dark, at 1440
 // and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
 
 import { readFileSync } from "node:fs";
@@ -93,6 +94,8 @@ const HEIGHTS: Record<string, readonly [number, number, number]> = {
     "all of a set height": [40, 40, 44],
     "its content's in a wide window": [42.6, 32, 44],
     "a least height in a wide window": [44, 40, 50],
+    "a least height in a narrow window": [40, 44, 50],
+    "set by rule in a narrow window": [32, 40, 40],
 };
 
 /** The triggers that can't follow their text, or whose class names large type: how far 11.4.1's
@@ -120,6 +123,8 @@ const HELD: Record<string, readonly [number | null, number | null, number | null
     "all of a set height": [4.6, 1, 2],
     "its content's in a wide window": [null, 5, 2],
     "a least height in a wide window": [2.6, null, null],
+    "a least height in a narrow window": [null, 0, 0],
+    "set by rule in a narrow window": [null, 1, 4],
 };
 
 /** Every type class: glass's, from the roster it publishes, and Tailwind's own. Glass clears
@@ -191,6 +196,35 @@ describe("a Select trigger grows with its text", () => {
                 expect(TYPES.filter((name) => !built.sheet.includes(`.${name} {`) && !built.sheet.includes(`.${name}{`))).toEqual([]);
             } finally {
                 await context.close();
+            }
+        }, 60_000);
+
+    for (const touch of [false, true])
+        it(`${engineName} turned${touch ? " touch" : ""}`, async () => {
+            /** Every trigger at twice the size at `to`, in a page that mounted at `from`. */
+            const turned = async (from: number, to: number) => {
+                const context = await browser.newContext({ viewport: { width: from, height: 900 }, hasTouch: touch, isMobile: touch });
+                try {
+                    const page = await context.newPage();
+                    await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>${built.sheet}</style></head><body></body></html>`);
+                    await page.addScriptTag({ content: built.bundle });
+                    await page.evaluate(() => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(false));
+                    await page.waitForTimeout(150);
+                    await page.setViewportSize({ width: to, height: 900 });
+                    await page.waitForFunction((width) => innerWidth === width, to);
+                    await page.waitForTimeout(150);
+                    await page.evaluate(enlarge);
+                    return await page.evaluate(read);
+                } finally {
+                    await context.close();
+                }
+            };
+            for (const [from, to] of [[844, 390], [390, 844]] as const) {
+                const fresh = await turned(to, to);
+                const after = await turned(from, to);
+                for (const name of ["a least height in a narrow window", "set by rule in a narrow window"])
+                    expect(fresh[name]!.lines > 1, `${name}: a second line in a fresh page at ${to}`).toBe(to === 844);
+                expect(after, `from ${from} to ${to}`).toEqual(fresh);
             }
         }, 60_000);
 });

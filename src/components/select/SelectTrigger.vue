@@ -8,6 +8,7 @@ export interface SelectTriggerProps {
 </script>
 
 <script setup lang="ts">
+import { useEventListener } from "@vueuse/core";
 import { computed, onMounted, ref, useAttrs, watch } from "vue";
 import {
     injectSelectRootContext,
@@ -56,8 +57,8 @@ const grows = computed(() =>
 );
 /* A value takes a second line only in a trigger that can hold it: one whose least height
  * follows its content, or whose height does with no `max-height`. A class or a rule of the
- * site's own can change either, so the browser is asked. An engine that can't say keeps the
- * one line. */
+ * site's own can change either, and so can a media query in one, so the browser is asked again
+ * when the window's size changes. An engine that can't say keeps the one line. */
 const trigger = ref<{ $el: HTMLElement } | null>(null);
 const canGrow = ref(true);
 function readGrowth(): void {
@@ -67,6 +68,7 @@ function readGrowth(): void {
         /content$/.test(says("min-height")) || (/^auto$|content$/.test(says("height")) && says("max-height") === "none");
 }
 onMounted(readGrowth);
+useEventListener("resize", readGrowth, { passive: true });
 watch(siteClass, readGrowth, { flush: "post" });
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
