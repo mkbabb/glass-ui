@@ -1,0 +1,514 @@
+// The dock's travel: a fold, an open, a piece parting, a change of the seats.
+//
+// The glass is one layer for the whole group, cut to one path (outline.ts): the dock's own
+// capsule and, beside it, a capsule for each region that stands apart. While the group moves,
+// every end rides one spring (playTravel) and the path is drawn from where the ends are, so two
+// pieces part and join as one shape with a neck, and one blur lies under them all. A piece that
+// is joined at rest is the round end of the piece beside it.
+//
+// The seats stand where they are laid. The run is cut by its piece's own capsule, so the
+// glass's edge passes over each seat as it comes in, and what stands beside the run rides with
+// its piece by `translate`.
+//
+// The dock is laid out where it lands on the first frame. What is read is read there, and the
+// browser plays the rest; at the landing every style written here comes off.
+import { onBeforeUnmount, onMounted, type Ref } from "vue";
+import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Share, type Travel } from "../../../composables/motion/morph/playTravel";
+import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
+import { outline, type Box } from "./outline";
+import { readFit, readRoom } from "./useDockFit";
+import { isMarkRecord, isRunSeat } from "./useDockRunMark";
+
+type Point = [number, number];
+type Region = "start" | "end" | "capsule";
+type Piece = Region | "glass";
+const FADE = "cubic-bezier(0.4, 0, 0.6, 1)";
+/** The layer's room past the outline, px: the blur near an end reads what lies past it. */
+const ROOM = 32;
+/** Chromium cuts a blur by `clip-path` everywhere but inside a rounded parent that clips, where it
+ *  shows as far as the path's box; there and in Firefox a mask of the same path cuts it. Safari
+ *  cuts it by `clip-path` alone, and does not animate `d`. */
+const MASKED = typeof CSS !== "undefined" && !!CSS.supports?.("d", 'path("M0 0")');
+/** A radius no dock reaches: the end of a dock of one line. */
+const ROUND = 9999;
+
+export interface UseDockGlassOptions {
+    root: Ref<HTMLElement | null>;
+    glass: Ref<HTMLElement | null>;
+    /** The path of the layer's mask, where the engine needs one. */
+    mask: Ref<SVGPathElement | null>;
+    /** The run's frame, and the two faces in it. */
+    frame: Ref<HTMLElement | null>;
+    run: Ref<HTMLElement | null>;
+    summary: Ref<HTMLElement | null>;
+    start: Ref<HTMLElement | null>;
+    end: Ref<HTMLElement | null>;
+    capsule: Ref<HTMLElement | null>;
+    expanded: () => boolean;
+    vertical: () => boolean;
+    reduced: () => boolean;
+    moving: Ref<boolean>;
+}
+export interface DockGlass {
+    /** Before the posture's patch: where everything is drawn now. */
+    arm(): void;
+    /** After it: travel there. */
+    go(): void;
+    onSettle(cb: () => void): void;
+    /** Land now: the reader asked for less motion while it travelled. */
+    finish(): void;
+}
+
+/** The scene: where the glass and what it holds are laid, in the dock's own frame. */
+interface Scene {
+    /** The dock's own piece ("glass") and each region's that stands apart, along the dock. */
+    pieces: Map<Piece, Box>;
+    /** The radius of an end: one row's, where the dock is open to more than one line. */
+    corner: number;
+    boxes: Map<HTMLElement, Box>;
+    seats: Set<HTMLElement>;
+}
+
+export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+    let rest: Scene | null = null;
+    let travel: Travel | null = null;
+    let fades: Animation[] = [];
+    /** Undo for each inline style written for the travel. */
+    let undo: Array<() => void> = [];
+    let ghosts: HTMLElement[] = [];
+    let armed: Map<HTMLElement, number> | null = null;
+    let posture = o.expanded();
+    let settled: Array<() => void> = [];
+
+    /** A box in the frame the dock is placed in, so neither a scroll nor a zoom reads as a move. */
+    function boxOf(el: Element): Box {
+        const root = o.root.value!;
+        const z = (root as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+        const r = el.getBoundingClientRect();
+        const host = root.offsetParent;
+        const at = host?.getBoundingClientRect();
+        const [x, y] = at && host ? [at.left - host.scrollLeft * z, at.top - host.scrollTop * z] : [0, 0];
+        return [(r.left - x) / z, (r.top - y) / z, (r.right - x) / z, (r.bottom - y) / z];
+    }
+    /** The run's seats, through any wrapper that has no box of its own. */
+    function seatsOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
+        for (const c of el.children) {
+            if (!(c instanceof HTMLElement) || !isRunSeat(c) || ghosts.includes(c)) continue;
+            if (getComputedStyle(c).display === "contents") seatsOf(c, out);
+            else if (c.getClientRects().length > 0) out.push(c);
+        }
+        return out;
+    }
+    const axis = (): 0 | 1 => (o.vertical() ? 1 : 0);
+    /** The pieces of the scenes, in order along the page. */
+    function order(...scenes: Scene[]): Piece[] {
+        const all: Piece[] = ["start", "glass", "end", "capsule"];
+        if (!o.vertical() && getComputedStyle(o.root.value!).direction === "rtl") all.reverse();
+        return all.filter((key) => scenes.some((s) => s.pieces.has(key)));
+    }
+    /** The round end of a piece, as deep as the dock: where a piece beside it is joined. */
+    function endOf(b: Box, k: 0 | 1, first: boolean): Box {
+        const deep = Math.min(b[3 - k]! - b[1 - k]!, b[k + 2]! - b[k]!);
+        const end: Box = [...b];
+        if (first) end[k + 2] = b[k]! + deep;
+        else end[k] = b[k + 2]! - deep;
+        return end;
+    }
+    function measure(): Scene {
+        const root = o.root.value!;
+        const k = axis();
+        const glass = boxOf(root);
+        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set() };
+        for (const el of [o.start.value, o.end.value, o.capsule.value, o.run.value, o.summary.value])
+            if (el && el.getClientRects().length > 0) scene.boxes.set(el, boxOf(el));
+        const shed = !posture ? 0 : Number.parseFloat(root.style.getPropertyValue("--_dock-shed")) || 0;
+        glass[k] += shed;
+        glass[k + 2]! -= shed;
+        const joined: Region[] = [];
+        for (const key of ["start", "end", "capsule"] as const) {
+            const el = o[key].value;
+            const b = el && scene.boxes.get(el);
+            if (!b || !el.matches(DOCK_PIECE_SELECTOR)) continue;
+            if (key === "capsule" && !posture) {
+                joined.push(key);
+                continue;
+            }
+            const piece: Box = [...glass];
+            [piece[k], piece[k + 2]] = [b[k]!, b[k + 2]!];
+            scene.pieces.set(key, piece);
+        }
+        // The dock's own piece ends one gap before a piece beside it.
+        const all = order(scene);
+        const at = all.indexOf("glass");
+        const gap = Number.parseFloat(getComputedStyle(o.glass.value!).scrollMarginTop) || 0;
+        if (at > 0) glass[k] = scene.pieces.get(all[at - 1]!)![k + 2]! + gap;
+        if (at < all.length - 1) glass[k + 2] = scene.pieces.get(all[at + 1]!)![k]! - gap;
+        for (const key of joined) {
+            scene.pieces.set(key, glass);
+            scene.pieces.set(key, beside(scene, order(scene), key)!);
+        }
+        if (posture && o.run.value)
+            for (const s of seatsOf(o.run.value)) {
+                scene.boxes.set(s, boxOf(s));
+                scene.seats.add(s);
+            }
+        if (posture) readRow(scene);
+        return scene;
+    }
+    /** Where a piece is while it is joined: the end of its neighbour on the dock's side. */
+    function beside(scene: Scene, all: Piece[], key: Piece): Box {
+        const [i, at] = [all.indexOf(key), all.indexOf("glass")];
+        const near = all.slice(Math.min(i, at), Math.max(i, at) + 1).filter((x) => x !== key && scene.pieces.has(x));
+        return endOf(scene.pieces.get(i < at ? near[0]! : near.at(-1)!)!, axis(), i < at);
+    }
+    function put(name: string, value: string): void {
+        const { style } = o.root.value!;
+        if (style.getPropertyValue(name) !== value) style.setProperty(name, value);
+    }
+    /** The open row: more than one line keeps one row's end, and the folded face takes its size. */
+    function readRow(scene: Scene): void {
+        const root = o.root.value!;
+        const [near, far] = o.vertical() ? [0, 2] : [1, 3];
+        const leaves = [...root.querySelectorAll(`[${DOCK_SEAT_ATTR}], button, a[href]`)].filter((el) => el.getClientRects().length > 0 && !el.closest("[inert]")).map(boxOf);
+        if (leaves.length === 0) return;
+        const pad = Number.parseFloat(getComputedStyle(root)[o.vertical() ? "paddingLeft" : "paddingTop"]) || 0;
+        const glass = scene.pieces.get("glass")!;
+        if (Math.max(...leaves.map((b) => b[near]!)) >= Math.min(...leaves.map((b) => b[far]!)))
+            scene.corner = Math.max(...leaves.map((b) => b[far]! - b[near]!)) / 2 + pad;
+        else if (root.offsetParent) put("--_dock-row", `${glass[far]! - glass[near]! - 2 * pad}px`);
+    }
+    const sizeOf = (el: HTMLElement): string => `${el.offsetWidth} ${el.offsetHeight}`;
+    let rootSize = "";
+    /** The layer's cut, and its lit edge's: the same line and one 1 px inside it. */
+    function cut(pieces: Box[], corner: number, x: number, y: number): [string, string] {
+        const at = (inset: number) => outline(pieces, corner, o.vertical(), inset, x, y);
+        const outer = at(0);
+        return [`path("${outer}")`, `path(evenodd, "${outer}${at(1)}")`];
+    }
+    /** Read the dock as it is laid, and draw its glass there. */
+    function read(): Scene {
+        const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
+        if (o.vertical()) readRoom(root, run);
+        if (posture && run && run.offsetParent !== null) readFit(root, run, o.vertical());
+        rootSize = sizeOf(root);
+        const scene = measure();
+        put("--_dock-corner", scene.corner === ROUND ? "" : `${scene.corner}px`);
+        const [x, y] = boxOf(root);
+        const [layer, line] = cut(order(scene).map((key) => scene.pieces.get(key)!), scene.corner, x - ROOM, y - ROOM);
+        glass.style.clipPath = layer;
+        if (MASKED && o.mask.value) {
+            o.mask.value.style.setProperty("d", layer);
+            glass.style.mask = `url(#${o.mask.value.parentElement!.id})`;
+        }
+        glass.style.setProperty("--_dock-line", line);
+        glass.setAttribute("data-drawn", "");
+        return scene;
+    }
+
+    function write(el: HTMLElement, styles: Record<string, string>): void {
+        for (const [name, value] of Object.entries(styles)) {
+            const was = el.style.getPropertyValue(name);
+            el.style.setProperty(name, value);
+            undo.push(() => (was ? el.style.setProperty(name, was) : el.style.removeProperty(name)));
+        }
+    }
+    function release(): void {
+        travel?.cancel();
+        travel = null;
+        for (const f of fades) f.cancel();
+        fades = [];
+        for (const u of undo.reverse()) u();
+        undo = [];
+    }
+    function fade(el: HTMLElement, from: number, to: number, delay: number, duration: number, pseudoElement?: string): void {
+        fades.push(el.animate([{ opacity: from }, { opacity: to }], { delay, duration, easing: o.reduced() ? REDUCED.easing : FADE, fill: "both", pseudoElement }));
+    }
+    /** Reduce Motion: what would travel goes out where it was and comes in where it lands. */
+    function dip(el: HTMLElement, dx: number, dy: number, offset: number): void {
+        const was = `${dx}px ${dy}px`;
+        fades.push(
+            el.animate(
+                [
+                    { opacity: 1, translate: was, easing: REDUCED.easing },
+                    { opacity: 0, translate: was, offset },
+                    { opacity: 0, translate: "0px 0px", offset, easing: REDUCED.easing },
+                    { opacity: 1, translate: "0px 0px" },
+                ],
+                { duration: REDUCED.duration, fill: "both" },
+            ),
+        );
+    }
+
+    /** Where a box is drawn now, in a travel or at rest. */
+    function where(key: unknown, still: Box | null | undefined): { at: Box; v?: number[] } | null {
+        const now = travel?.now(key);
+        if (now) return { at: now.at as Box, v: now.v };
+        return still ? { at: still } : null;
+    }
+
+    function arm(): void {
+        const root = o.root.value;
+        if (!root || !rest) return;
+        if (!travel) rest = measure();
+        armed = new Map();
+        for (const el of [o.run.value, o.summary.value, o.capsule.value])
+            if (el) {
+                const { opacity, visibility } = getComputedStyle(el);
+                armed.set(el, el.getClientRects().length > 0 && visibility !== "hidden" ? Number(opacity) : 0);
+            }
+    }
+
+    function go(): void {
+        const root = o.root.value;
+        const layer = o.glass.value;
+        // Before the first read, and in a document that plays no animations (a test's), the
+        // posture is where it lands.
+        if (!root || !layer || !rest || !document.timeline) {
+            posture = o.expanded();
+            if (root && layer && rest) rest = read();
+            return;
+        }
+        const open = o.expanded();
+        const swaps = open !== posture;
+        posture = open;
+        const reduced = o.reduced();
+        // A dock grows first and shrinks last, so no seat stands off the glass while it fades.
+        const share: Share | undefined = reduced ? (open ? [0, 0.6] : [0.4, 1]) : undefined;
+        const was = rest;
+        const piecesWas = new Map([...was.pieces].map(([key, b]) => [key, where(key, b)!]));
+        const boxWas = new Map([...was.boxes].map(([el, b]) => [el, where(el, b)!]));
+        const deepOf = (s: Scene) => (s.pieces.get("glass")![3 - axis()]! - s.pieces.get("glass")![1 - axis()]!) / 2;
+        const cornerWas = travel?.now("corner")?.at ?? [was.corner === ROUND ? deepOf(was) : was.corner];
+        const shown = armed;
+        armed = null;
+        release();
+        const to = (rest = read());
+        const k = axis();
+        const courses = new Map<unknown, Course>();
+        const parts: Part[] = [];
+        const course = (key: unknown, from: { at: readonly number[]; v?: readonly number[] }, end: readonly number[]): void => void courses.set(key, { from: from.at, to: end, v: from.v });
+
+        // THE GLASS: every end on the spring, and one outline round where they are.
+        const all = order(was, to);
+        const at = all.indexOf("glass");
+        for (const key of all) course(key, piecesWas.get(key) ?? { at: beside(was, all, key) }, to.pieces.get(key) ?? beside(to, all, key));
+        course("corner", { at: cornerWas }, [to.corner === ROUND ? deepOf(to) : to.corner]);
+        const lined = was.corner !== ROUND || to.corner !== ROUND;
+        const reach = (i: number, pick: (...x: number[]) => number) => pick(...all.flatMap((key) => [courses.get(key)!.from[i]!, courses.get(key)!.to[i]!]));
+        const [l, t] = [reach(0, Math.min) - ROOM, reach(1, Math.min) - ROOM];
+        const base = boxOf(root);
+        write(layer, { inset: "auto", left: `${l - base[0]}px`, top: `${t - base[1]}px`, width: `${reach(2, Math.max) + ROOM - l}px`, height: `${reach(3, Math.max) + ROOM - t}px` });
+        const cuts = new WeakMap<Read, [string, string]>();
+        const cutAt = (r: Read) => {
+            if (!cuts.has(r)) cuts.set(r, cut(all.map((key) => r(key) as Box), lined ? r("corner")[0]! : ROUND, l, t));
+            return cuts.get(r)!;
+        };
+        parts.push({ el: layer, at: (r) => ({ clipPath: cutAt(r)[0] }) }, { el: layer, pseudo: "::before", at: (r) => ({ clipPath: cutAt(r)[1] }) });
+        if (MASKED && o.mask.value) parts.push({ el: o.mask.value, at: (r) => ({ d: cutAt(r)[0] }) });
+        /** A part's cut by a piece's own capsule, the part standing at `own`. */
+        const inside = (b: readonly number[], own: readonly number[], r: Read): Keyframe => ({
+            clipPath: `inset(${[b[1]! - own[1]!, own[2]! - b[2]!, own[3]! - b[3]!, b[0]! - own[0]!].map((n) => `${n.toFixed(2)}px`).join(" ")} round ${lined ? r("corner")[0] : ROUND}px)`,
+        });
+
+        // WHAT STANDS BESIDE THE RUN rides with its piece, or its own end. Under Reduce Motion it
+        // does not travel, and the capsule's seats fade where they are shown, open.
+        for (const key of ["start", "end", "capsule"] as const) {
+            const el = o[key].value;
+            const end = el && to.boxes.get(el);
+            if (!el || !end) continue;
+            const from = boxWas.get(el);
+            const off: Point = from ? [from.at[0] - end[0], from.at[1] - end[1]] : [0, 0];
+            const seen = key === "capsule" && swaps;
+            if (reduced) {
+                courses.set(el, { from: end, to: end });
+                if (seen) parts.push({ el, at: () => (open ? shift(0, 0) : shift(...off)) });
+                else if (!from) fade(el, 0, 1, 0, 150);
+                else if (Math.hypot(...off) > 0.5) dip(el, ...off, open ? share![1] : share![0]);
+            } else if (to.pieces.has(key)) {
+                const side = all.indexOf(key) < at ? k + 2 : k;
+                const own = (r: Read): number[] => {
+                    const d = [0, 0];
+                    d[k] = r(key)[side]! - end[side]!;
+                    d[1 - k] = r(key)[1 - k]! - to.pieces.get(key)![1 - k]!;
+                    return end.map((x, i) => x + d[i % 2]!);
+                };
+                parts.push({ el, at: (r) => ({ ...shift(own(r)[0]! - end[0], own(r)[1]! - end[1]), ...(seen ? inside(r(key), own(r), r) : {}) }) });
+                if (!from) fade(el, 0, 1, 70, 110);
+            } else {
+                course(el, from ?? { at: end }, end);
+                parts.push({ el, at: (r) => shift(r(el)[0]! - end[0], r(el)[1]! - end[1]) });
+                if (!from) fade(el, 0, 1, 0, 120);
+            }
+        }
+
+        // THE RUN'S FRAME is cut by the dock's own piece, narrowed to the regions inside it.
+        const frame = o.frame.value!;
+        const laid = boxOf(frame);
+        const bound = reduced ? [] : (["start", "end"] as const).flatMap((key) => (o[key].value && to.boxes.has(o[key].value) && !to.pieces.has(key) ? [o[key].value] : []));
+        const lane = (r: Read): number[] => {
+            const b = [...r("glass")];
+            for (const el of bound) {
+                const own = r(el);
+                if (own[k]! + own[k + 2]! < laid[k]! + laid[k + 2]!) b[k] = own[k + 2]!;
+                else b[k + 2] = own[k]!;
+            }
+            return b;
+        };
+        parts.push({ el: frame, at: (r) => inside(lane(r), laid, r) });
+        // The face that leaves stands where it was drawn; the other is laid where it lands.
+        for (const el of [o.run.value, o.summary.value]) {
+            if (!el) continue;
+            const from = boxWas.get(el);
+            const end = to.boxes.get(el);
+            const active = el === (open ? o.run.value : o.summary.value);
+            if (!active && from) {
+                const host = boxOf(el.parentElement!);
+                write(el, { position: "absolute", inset: "auto", left: `${from.at[0] - host[0]}px`, top: `${from.at[1] - host[1]}px`, width: `${from.at[2] - from.at[0]}px`, height: `${from.at[3] - from.at[1]}px`, "box-sizing": "border-box", margin: "0", display: "flex" });
+                courses.set(el, { from: from.at, to: from.at });
+            } else if (active && end) {
+                course(el, !swaps && !reduced && from ? from : { at: end }, end);
+                if (!swaps) parts.push({ el, at: (r) => shift(r(el)[0]! - end[0], r(el)[1]! - end[1]) });
+            }
+        }
+        // The seats of an open run: what stays glides, what joins or leaves fades where it stands.
+        if (open && !swaps) changeSeats(was, to, boxWas, course, parts, reduced);
+
+        root.toggleAttribute("data-morphing", swaps || root.hasAttribute("data-morphing"));
+        root.setAttribute("data-carried", "");
+        o.moving.value = true;
+        travel = playTravel(courses, parts, share);
+
+        if (swaps) {
+            // The trade: at once as the dock opens, and when the fold is half done.
+            const [first, last] = [piecesWas.get("glass")!.at, to.pieces.get("glass")!];
+            const half = open || reduced ? 0 : travel.when((r) => last.every((x, i) => Math.abs(r("glass")[i]! - x) <= Math.abs(first[i]! - x) / 2));
+            const [enter, leave] = open ? [o.run.value, o.summary.value] : [o.summary.value, o.run.value];
+            const op = (el: HTMLElement | null) => (el && shown?.get(el)) || 0;
+            if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90);
+            if (enter) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120);
+            const region = o.capsule.value;
+            if (region) fade(region, op(region), open ? 1 : 0, open ? (reduced ? 60 : 70) : 0, open && !reduced ? 110 : 90);
+        }
+        land();
+    }
+
+    function changeSeats(
+        was: Scene,
+        to: Scene,
+        boxWas: Map<HTMLElement, { at: Box }>,
+        course: (key: unknown, from: { at: readonly number[] }, end: readonly number[]) => void,
+        parts: Part[],
+        reduced: boolean,
+    ): void {
+        const run = o.run.value!;
+        const [runFrom, runTo] = [boxWas.get(run)?.at ?? to.boxes.get(run)!, to.boxes.get(run)!];
+        const near = (a: Box, b: Box) => Math.abs(a[0] - runFrom[0] - b[0] + runTo[0]) < 1 && Math.abs(a[1] - runFrom[1] - b[1] + runTo[1]) < 1;
+        const left = [...was.seats].filter((s) => !s.isConnected);
+        const joined = [...to.seats].filter((s) => !was.seats.has(s));
+        for (const s of to.seats) {
+            const from = boxWas.get(s);
+            const end = to.boxes.get(s)!;
+            if (!from || joined.includes(s)) continue;
+            const at: Point = [from.at[0] - runFrom[0], from.at[1] - runFrom[1]];
+            const rel: Point = [end[0] - runTo[0], end[1] - runTo[1]];
+            if (Math.hypot(at[0] - rel[0], at[1] - rel[1]) < 0.5) continue;
+            if (reduced) {
+                dip(s, at[0] - rel[0], at[1] - rel[1], 0.5);
+                continue;
+            }
+            course(s, { at }, rel);
+            parts.push({ el: s, at: (r) => shift(r(s)[0]! - rel[0], r(s)[1]! - rel[1]) });
+        }
+        // What takes the place of what left changes in place.
+        for (const s of joined) if (!left.some((l) => near(was.boxes.get(l)!, to.boxes.get(s)!))) fade(s, 0, 1, 0, 120);
+        for (const s of left) {
+            const b = was.boxes.get(s)!;
+            if (joined.some((j) => near(b, to.boxes.get(j)!))) continue;
+            s.setAttribute("data-dock-leaving", "");
+            s.setAttribute("aria-hidden", "true");
+            s.inert = true;
+            Object.assign(s.style, { position: "absolute", margin: "0", left: `${b[0] - runFrom[0] + run.scrollLeft}px`, top: `${b[1] - runFrom[1] + run.scrollTop}px` });
+            ghosts.push(s);
+            run.appendChild(s);
+            fade(s, 1, 0, 0, 120);
+        }
+    }
+
+    /** The landing: every style comes off, and the glass is drawn where the dock is laid. */
+    function land(): void {
+        const mine = travel!;
+        void Promise.all([...mine.animations, ...fades].map((a) => a.finished)).then(
+            () => {
+                if (travel !== mine) return;
+                release();
+                for (const g of ghosts.splice(0)) g.remove();
+                o.root.value?.removeAttribute("data-morphing");
+                o.root.value?.removeAttribute("data-carried");
+                o.moving.value = false;
+                if (o.root.value?.isConnected) rest = read();
+                for (const cb of settled.splice(0)) cb();
+            },
+            () => {},
+        );
+    }
+
+    /* A change the posture did not make: the seats, a word, the folded face. A room the host
+       changes, with the dock's own content as it was, is followed where it is laid. */
+    const lengths = (s: Scene, el: HTMLElement): string => {
+        const b = s.boxes.get(el);
+        return b ? `${Math.round(b[2] - b[0])} ${Math.round(b[3] - b[1])}` : "";
+    };
+    const signature = (s: Scene): string =>
+        [o.start.value, o.end.value, o.capsule.value, o.expanded() ? null : o.summary.value, ...s.seats].map((el) => (el ? lengths(s, el) : "")).join("|") + s.seats.size;
+    function change(): void {
+        const root = o.root.value;
+        if (!rest || !root?.isConnected || o.expanded() !== posture) return;
+        if (travel) {
+            if (root.hasAttribute("data-morphing")) settled.push(change);
+            else go();
+            return;
+        }
+        const was = rest;
+        const now = read();
+        const [a, , b] = was.pieces.get("glass")!.slice(axis());
+        rest = a === b || (signature(now) === signature(was) && [...now.seats].every((s) => was.seats.has(s))) ? now : was;
+        if (rest === was) go();
+    }
+
+    let ro: ResizeObserver | null = null;
+    let mo: MutationObserver | null = null;
+    let first = 0;
+    const onWindowResize = (): void => {
+        if (rest && !travel) rest = read();
+    };
+    onMounted(() => {
+        if (o.root.value) rest = read();
+        first = requestAnimationFrame(() => {
+            if (!o.root.value) return;
+            rest = read();
+            if (typeof ResizeObserver === "undefined") return;
+            ro = new ResizeObserver(() => {
+                // A travel leaves the root its size, so only a size no read has seen is news.
+                if (o.root.value && sizeOf(o.root.value) !== rootSize) change();
+            });
+            ro.observe(o.root.value);
+            mo = new MutationObserver((records) => {
+                if (records.some((r) => !isMarkRecord(r) && ![...r.addedNodes, ...r.removedNodes].some((n) => ghosts.includes(n as HTMLElement)))) change();
+            });
+            if (o.run.value) mo.observe(o.run.value, { childList: true, subtree: true });
+        });
+        window.addEventListener("resize", onWindowResize);
+    });
+    onBeforeUnmount(() => {
+        cancelAnimationFrame(first);
+        window.removeEventListener("resize", onWindowResize);
+        ro?.disconnect();
+        mo?.disconnect();
+        travel?.cancel();
+        travel = null;
+    });
+
+    const finish = (): void => [...(travel?.animations ?? []), ...fades].forEach((a) => a.finish());
+
+    return { arm, go, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
+}

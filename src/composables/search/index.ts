@@ -3,8 +3,8 @@
 // [2026-08-25 · BK #42 W-SEARCH] This barrel is INTERNAL, and the classification is
 // mechanical rather than editorial: `COMPOSABLE_CLASS.search = "INTERNAL"`
 // (`scripts/lib/subpath-policy.mjs`), so the fail-closed generator emits NO `./search`
-// export key for it. Its callers are the components that own a field and want ranked
-// rows: the dock (`useDockSearch`) and `Command`. The one piece published on its own is
+// export key for it. Its caller is the component that owns a field and wants ranked
+// rows, `Command`; the dock's search is deleted with its slot. The one piece published on its own is
 // `fuzzyMatch`, from `/command` and the root, the matcher a `Command` ranks its rows with.
 //
 // It reached here from `src/components/search/composables/` in the same act that

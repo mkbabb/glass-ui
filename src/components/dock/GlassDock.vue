@@ -1,81 +1,43 @@
 <script setup lang="ts">
-// The shell-prop derivation (variant/shape/orientation/density/collapse surface +
-// the container-query style + the discriminated-union prop types) lives in
-// ./composables/useDockShellProps; the `isTransitioning` flag resolves from the
-// morph orchestrator's OWN spring settle (`morphing`) —
-// excised the CSS-transition-era wrong-clock settle timer +
-// dead `@transitionend` resolver (useDockMorphWindow).
-//
-// [2026-08-24 · BK #47 W3 LATTICE] ~~The collapsed-pill touch-gate lives in
-// ./composables/useDockTouchGate~~ — DELETED, and with it the four `@touchstart/move/
-// end` bindings and the `deactivate()` call on the collapse flip. A JS touch gate
-// beside a native snap scroller is a SECOND OWNER of one gesture: under
-// `touch-action: pan-x` (run.css) the inline gesture belongs to the scroller, and
-// `touchmove` is non-cancelable once native scroll begins, so the gate could only ever
-// have discriminated tap-from-scroll by guessing at a stream it no longer controls.
-// Tap-to-expand is unaffected — it is the `@click="onClickCollapsed"` on the summary
-// face, which is what actually fired it. This SFC composes the dual-layer grid, the
-// axis-aware expand/collapse transition, and the pointer/focus hold machinery.
-// The retired fission facility (its goo bridge and its `#split` slot) stays absent, with
-// no alias. The `#capsule` slot (THE CAPSULE, below) is no part of it: its seats part from
-// the dock's trailing end into a plate of their own on the dock's own scalar, and are
-// hidden in the dock while it is folded.
+// The shell-prop derivation (orientation, collapse, the prop types) lives in
+// ./composables/useDockShellProps. One travel (./composables/useDockGlass) moves the glass and
+// what it holds, and `isTransitioning` is that travel. This SFC composes the regions, the run
+// and the pointer and focus holds; a tap on the folded face opens it (`onClickCollapsed`).
 import {
+    inject,
     computed,
     nextTick,
     onBeforeUnmount,
     onMounted,
     ref,
+    useAttrs,
     useId,
     useSlots,
     useTemplateRef,
     watch,
+    watchEffect,
 } from "vue";
-// The sampled-luminance observer is wired ON for every
-// `backdropMode: "live"` dock (the surface the user reported unreadable over light, and the
-// one most often over a live/bright backdrop). It REFINES the declarative bucket +
-// the Arm-1 self-engage (both stay the floor); a dark-substrate consumer opts out via
-// `--glass-level: 0` on the dock or `backdropMode: "static"`. Imported
-// directly (NOT via the glass barrel) — the composable is demo-private (path B): the
-// dock is the binary consumer #1, the public barrel seat awaits a 2nd binary consumer
-// (docs/consumer-evidence/use-glass-backdrop-luminance.md names the booked trigger).
+import { useMediaQuery } from "@vueuse/core";
 import { FOCUSABLE_SELECTOR, deepActive } from "../_shared/focus";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
-import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
-import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
-import { DockFace, provideDockContext } from "./composables/dockContext";
+import { OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
+import { DOCK_CONTROL_COUNT_KEY, DockFace, provideDockContext } from "./composables/dockContext";
 import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
-import { useDockMorphOrchestrator } from "./composables/useDockMorph";
-import { useDockExpandedSize } from "./composables/dockMorphMeasure";
+import { useDockGlass } from "./composables/useDockGlass";
+import { useDockScroll } from "./composables/useDockScroll";
+import { dockRegistry, regionWanted } from "./composables/dockRegistry";
 import { useDockShellProps, type DockProps } from "./composables/useDockShellProps";
 import { useDockClickIntegrity } from "./composables/useDockClickIntegrity";
-// [2026-08-24 · BK #47 W3 LATTICE + W6] The run: reach to the seat's snap position via
-// subtree capture, roving tabindex, and the live-region announcement.
-// ~~useDockOverflowFit — an RO measuring the full layer's inline overflow to toggle
-// `[data-dock-overflow]`, so overflow.css's scroll track + FadingScroll mask engaged
-// only when the row exceeded the cap~~ — DELETED with `overflow.css`. A capped axis IS
-// a scroll axis: the run is `overflow: auto` unconditionally and the engine scrolls it
-// exactly when there is something to scroll, so the observer, the attribute and the
-// two CSS branches were three moving parts expressing one fact the platform already
-// had.
+// The run: reach to the seat's snap position via subtree capture, roving tabindex, and
+// the live-region announcement.
 import { useDockRun } from "./composables/useDockRun";
+import { useDockLens } from "./composables/useDockLens";
 import { useDockRunMark } from "./composables/useDockRunMark";
 
 /* The attrs contract. Fall-through attrs (class, data-testid, aria-*, the container
    styles every gate + consumer targets via `.glass-dock[...]`) belong on the
    `.glass-dock` root: `inheritAttrs: false` + an explicit `v-bind="$attrs"` on the dock
-   div is what puts them there.
-
-   ~~the `.glass-dock-frame` shell is STRUCTURAL chrome (the switcher's non-clipping
-   positioning context), never the consumer's surface … keep the frame byte-transparent
-   to every existing selector contract~~ — [2026-08-10 · BK #47 W1] the frame this
-   paragraph is about NO LONGER EXISTS. `styles/dock.css:206` retired the
-   `.glass-dock-frame` `display:contents` frame-escape when the fan/menu/search surfaces
-   became top-layer popovers, and the detector agrees: `grep -rn "glass-dock-frame" src
-   demo tests` → 2 hits this seat, BOTH prose (this comment and the dock.css line that
-   retired it), zero CSS rules and zero rendered elements. `inheritAttrs: false` is
-   therefore load-bearing on its own terms — the single `.glass-dock` root — and not,
-   as written here, a device for keeping a wrapper transparent. */
+   div is what puts them there. */
 defineOptions({ inheritAttrs: false });
 
 /* The prop contract is ONE shape (DockProps, in useDockShellProps): SIX members, no
@@ -101,24 +63,37 @@ const props = withDefaults(defineProps<DockProps>(), {
     run: "scroll",
     anchor: "center",
     collapsedLabel: "Expand dock",
+    lens: true,
 });
+const attrs = useAttrs();
+const siteId = computed(() => (typeof attrs.id === "string" ? attrs.id : undefined));
 
 /* The resolved shell-prop computeds — shape/orientation, the collapse surface
    (`alwaysExpanded`/`startCollapsed`, both derived from the one `collapse` member),
-   and `fitContent`.
-
-   [2026-08-24 · BK #47 W3 LATTICE] ~~`scrollClass`~~ is struck with the two-mode port
-   it selected. The class existed to tell `overflow.css` which axis to open a scroll
-   track on; under the lattice BOTH axes open one on the same element (`.dock-run`) and
-   the orientation that picks between them is already on the root. */
-const { startCollapsed, shape, orientation, alwaysExpanded, fitContent } =
+   and `fitContent`. */
+const { startCollapsed, orientation, alwaysExpanded, fitContent } =
     useDockShellProps(props);
 
+/* A dock with no folded face does not fold for a pointer that cannot hover.
+   Nothing could open it by touch: a tap on its persistent seat fires that seat, and in
+   WebKit a tap does not focus a button, so the dock would never open (keyframes's
+   transport). It rests open there, with its own writers quiet; a host that wants it folded
+   on a phone gives it a `#collapsed` face, and a host's `expand()` and `collapse()` still
+   drive it (atlas's vertical dock on a touch tablet). */
+const slots = useSlots();
+const noHover = useMediaQuery("(hover: none)");
+const restsOpen = computed(() => noHover.value && !slots.collapsed);
+
 const dockEl = useTemplateRef<HTMLElement>("dockEl");
-const layersEl = useTemplateRef<HTMLElement>("layersEl");
+const outerEl = useTemplateRef<HTMLElement>("outerEl");
+const markEl = useTemplateRef<HTMLElement>("markEl");
 const fullEl = useTemplateRef<HTMLElement>("fullEl");
 const summaryEl = useTemplateRef<HTMLElement>("summaryEl");
 const statusEl = useTemplateRef<HTMLElement>("statusEl");
+const glassEl = useTemplateRef<HTMLElement>("glassEl");
+const maskEl = useTemplateRef<SVGPathElement>("maskEl");
+const persistentEl = useTemplateRef<HTMLElement>("persistentEl");
+const persistentEndEl = useTemplateRef<HTMLElement>("persistentEndEl");
 const capsuleEl = useTemplateRef<HTMLElement>("capsuleEl");
 
 /* THE FOLDED FACE'S CONTENT IS THE DOCK'S TO STATE. The dock renders the summary, so it
@@ -284,37 +259,19 @@ onBeforeUnmount(() => {
    the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
    roving tabindex and the announcement all read the SAME seat list, so they live in
    one composable rather than three that must agree. */
-const { toolbar, syncRoving } = useDockRun({ runEl: fullEl, statusEl, orientation, capsuleEl });
-/* One selected plate for a navigation run, gliding between `aria-current` seats: the
-   run renders its inert `.dock-run-mark` while `marked` (run.css, THE ACTIVE MARK). */
-const { marked: runMarked } = useDockRunMark({ runEl: fullEl });
-
-/* Wire the sampled-luminance observer ON for
-   the dock by default. It writes `--glass-backdrop-luma` + derives the
-   `--glass-backdrop: light|dark` bucket on the dock root, DYNAMICALLY tracking the
-   painted backdrop (a live aurora bleed) the static bucket is too coarse for. The
-   Arm-1 self-engage + the declarative bucket stay the FLOOR — this REFINES.
-   Wired ON for every `backdropMode: "live"` dock; a `"static"` dock uses the
-   solid plate with no observer. */
-if (props.backdropMode === "live") {
-    // Hand the field canvas as a REACTIVE GETTER, not
-    // a by-value snapshot. `props.backgroundCanvas` is the DockStage aurora canvas,
-    // which resolves POST-MOUNT (the scoped-slot `canvasRef` is null during this
-    // setup). Passing the raw value captured null forever → the observer never entered
-    // the live `sampleAnimated` path → the whole dock band was a DEAD observer (0 of 12
-    // docks stamped the writer-fired witness). The getter re-resolves each sample, so
-    // the observer picks up the field the moment it paints + writes real luma/ambient-hue.
-    useGlassBackdropLuminance(dockEl, {
-        backgroundCanvas: (): HTMLCanvasElement | null => {
-            const bc = props.backgroundCanvas;
-            return typeof bc === "function"
-                ? bc()
-                : bc instanceof HTMLCanvasElement
-                  ? bc
-                  : null;
-        },
-    });
-}
+const {
+    toolbar,
+    controls: controlCount,
+    syncRoving,
+} = useDockRun({
+    runEl: fullEl,
+    statusEl,
+    orientation,
+    capsuleEl,
+    carry: useDockScroll(fullEl, () => orientation.value === "vertical"),
+});
+/* What crosses a navigation run as its `aria-current` moves (run.css). */
+const choosing = useDockRunMark(fullEl, markEl, () => lens.follow());
 
 const isTransitioning = ref(false);
 const dockId = `glass-dock-${useId()}`;
@@ -336,8 +293,9 @@ const {
 } = useDockState({
     rootEl: dockEl,
     alwaysExpanded,
+    restsOpen,
     expandOn: computed(() => props.expandOn),
-    hoverIntent: computed(() => props.hoverIntent ?? HOVER_INTENT_MS),
+    hoverIntent: computed(() => props.hoverIntent),
     initialExpanded: !startCollapsed.value,
     isTransitioning,
     dockId,
@@ -355,77 +313,86 @@ const {
    published as a flag — nothing should paint off "a popover is open". */
 const visualExpanded = computed(() => alwaysExpanded.value || expanded.value);
 
-provideDockContext({
+const dockContext = {
     id: dockId,
     orientation,
     keepOpen,
     release,
     held: graspHeld,
     expanded: visualExpanded,
+};
+provideDockContext(dockContext);
+
+/* A hand on the current place lifts its mark and slides it along the row. */
+const lens = useDockLens({
+    run: fullEl,
+    root: dockEl,
+    vertical: () => orientation.value === "vertical",
+    on: () => props.lens && visualExpanded.value,
+    held: (now) => (now ? keepOpen() : release()),
+});
+
+/* A dock whose root has an id registers under it. */
+watchEffect(() => {
+    const id = siteId.value;
+    if (!id || !dockEl.value) return;
+    dockRegistry.set(id, {
+        id: dockId,
+        context: dockContext,
+        regions: {
+            run: fullEl.value,
+            persistent: persistentEl.value,
+            "persistent-end": persistentEndEl.value,
+        },
+    });
+}, { flush: "post" });
+onBeforeUnmount(() => {
+    if (siteId.value && dockRegistry.get(siteId.value)?.id === dockId) dockRegistry.delete(siteId.value);
 });
 
 /* The SPINE plate owns clipping. Portaled menu and search surfaces remain outside the
    dock's layout, while `.glass-dock` uses layout containment without paint clipping. */
 
-/* (the width-seizure cure) — measure the two convex-blend endpoints
-   ONCE per content change (`--dock-expanded-px`/`--dock-collapsed-px`); the visible
-   size is a ratio-FREE blend off `--dock-morph-t` (shape.css), so the unbounded
-   per-swap ratio is gone by construction. See dockMorphMeasure for the floors.
-
-   [2026-08-24 · BK #47 W7 MORPH] The endpoint-poisoning cure lives inside
-   `dockMorphMeasure` — a posture flip no longer writes an endpoint from a root that has
-   not laid out in that posture. Nothing is needed HERE: see the composable for why the
-   spec's proposed one-frame hold is the wrong mechanism for the right defect.
-
-   [2026-10-21 · 10.1.2 · O-101] `measure` goes to the morph orchestrator below, which
-   calls it when it arms (post-flush, before `[data-morphing]`), so an expand reserves
-   the box of the pane it opens onto, not a span latched before the pane changed.
-
-   [2026-10-28 · 10.1.3 · O-110] The orchestrator also has it read the boxes painted
-   before the posture patch and pin the morph's origins to them when it arms, so an
-   edge-anchored dock grows from its anchored edge from the first frame. */
-const geometry = useDockExpandedSize({
-    rootEl: dockEl,
-    contentEl: layersEl,
-    expandedEl: fullEl,
-    collapsedEl: summaryEl,
-    axis: orientation,
+/* One travel moves the glass and what it holds. */
+const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+const glass = useDockGlass({
+    root: dockEl,
+    glass: glassEl,
+    mask: maskEl,
+    frame: outerEl,
+    run: fullEl,
+    summary: summaryEl,
+    start: persistentEl,
+    end: persistentEndEl,
+    capsule: capsuleEl,
+    expanded: () => visualExpanded.value,
+    vertical: () => orientation.value === "vertical",
+    reduced: () => reducedMotion.value,
+    moving: isTransitioning,
 });
-
-/* The dock morph orchestrator owns the built-in collapsed↔expanded pair and writes
-   one root scalar. Nested face swaps are independently owned by DockCrossfade. */
-const outerActiveLayer = computed<string>(() =>
-    visualExpanded.value ? "full" : "summary",
+watch(reducedMotion, (reduced) => reduced && glass.finish());
+const outerCurrentLayer = ref<string>(visualExpanded.value ? "full" : "summary");
+const outerLeavingLayer = ref<string | null>(null);
+/* The faces swap pre-flush, after the travel has read where everything is drawn; it sets out
+   once the patch has laid the dock where it lands. */
+watch(
+    visualExpanded,
+    (open) => {
+        readSummaryAtArm();
+        glass.arm();
+        outerLeavingLayer.value = outerCurrentLayer.value;
+        outerCurrentLayer.value = open ? "full" : "summary";
+    },
+    { flush: "pre" },
 );
-/* [2026-08-24 · BK #47 W3 LATTICE] ~~`const outerLayerAxis = computed(() =>
-   orientation.value)`~~ — DELETED. `useDockExpandedSize` above now takes `axis:
-   orientation` directly, and this alias' only remaining reader was a comment. It was
-   never a derivation: an identity `computed` over one ref is a second name for that
-   ref, and a second name is exactly how "which axis does the morph run on" acquires
-   two answers that can drift. The orchestrator reads `orientation`. */
-const {
-    outerCurrentLayer,
-    outerLeavingLayer,
-} = useDockMorphOrchestrator({
-    rootEl: dockEl,
-    outerActiveLayer,
-    // `isTransitioning` resolves from the morph's OWN
-    // spring settle: the orchestrator notifies arm→true / settle→false (alongside the
-    // single `[data-morphing]` busy signal). The CSS-transition-era wrong-clock settle
-    // timer + dead `@transitionend` resolver (useDockMorphWindow) are excised — no
-    // legacy timer, no plausibly-settled fallback.
-    onMorphActiveChange: (active) => {
-        isTransitioning.value = active;
+watch(
+    visualExpanded,
+    () => {
+        glass.go();
+        glass.onSettle(() => (outerLeavingLayer.value = null));
     },
-    geometry: {
-        ...geometry,
-        measure: () => {
-            readSummaryAtArm();
-            geometry.measure();
-        },
-    },
-});
-
+    { flush: "post" },
+);
 /* THE PERSISTENT FACE. With no `#collapsed` slot authored and a seat in `#persistent`
    or `#persistent-end`, those seats ARE the collapsed face: the summary pane is empty
    (morph.css shrinks it to nothing, so the plate shrink-wraps the seats on the one
@@ -436,25 +403,23 @@ const {
    Both reads are functions, decided on every render and every event: `useSlots()` is not
    reactive, so a computed over it would keep the slots as they were at mount, and a
    `#collapsed` that arrives later would sit in a summary with no role, tab stop or name. */
-const slots = useSlots();
 const persistentFace = (): boolean =>
     !slots.collapsed && (!!slots.persistent || !!slots["persistent-end"]);
 
-/* THE CAPSULE. Seats written in `#capsule` stand in a plate of their own
-   (`.dock-capsule-plate`) while the dock is open: a trailing region
-   (`.dock-persistent.dock-capsule`) that keeps its own pad. Folded, they are no part of
-   the dock: the folded face is the dock's own, and the region is hidden and inert, so
-   its seats leave the tab order and the accessibility tree. On an expand the capsule
-   buds from the folded plate's trailing cap, the seam rounds on the first part of the
-   dock spring's scalar and the gap opens and the seats come in on the last part; a fold
-   runs the same frames back and merges it into the dock (capsule.css). The region is
-   rendered once and never moved in the tree, so a pressed seat, a tooltip and a popover
-   anchor survive the split, and a focused seat's focus moves to the folded face as it
-   merges (the collapse's hand-off, below). A press on a capsule seat is a press inside
-   the dock (`useDockState`), and the pair is one toolbar under the name the host gives
-   the dock: the root claims the role, with one roving stop across the run's seats and
-   the capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps no
-   attribute, and the root keeps the attributes it had. */
+/* THE CAPSULE. Seats written in `#capsule` stand in glass of their own while the dock is open: a
+   trailing region (`.dock-persistent.dock-capsule`) that keeps its own pad. Folded, they are no
+   part of the dock: the folded face is the dock's own, and the region is hidden and inert, so
+   its seats leave the tab order and the accessibility tree. As the dock opens the capsule draws
+   out of the dock's end by a neck that thins and lets go, and a fold joins it again
+   (useDockGlass, capsule.css). The region is rendered once and never moved in the tree, so a
+   pressed seat, a tooltip and a popover anchor survive the split, and a focused seat's focus
+   moves to the folded face as it joins (the collapse's hand-off, below). A press on a capsule
+   seat is a press inside the dock (`useDockState`), and the pair is one toolbar under the name
+   the host gives the dock: the root claims the role, with one roving stop across the run's
+   seats and the capsule's (`useDockRun`). Unauthored, the slot renders no element and stamps
+   no attribute, and the root keeps the attributes it had.
+   A `#persistent` or `#persistent-end` region with a `<DockSeparator>` at its inner edge stands
+   in glass of its own too, folded and open (DOCK_PIECE_SELECTOR). */
 function rootBindings(attrs: Record<string, unknown>): Record<string, unknown> {
     if (!slots.capsule) return attrs;
     return {
@@ -577,6 +542,10 @@ function onFullKeydown(event: KeyboardEvent): void {
         OPEN_DISMISSABLE_LAYER_SELECTOR,
     );
     if (layer && (event.currentTarget as Element).contains(layer)) return;
+    // An overlay opened from the dock holds it, and while one is open
+    // Escape is that overlay's (it closes and focus returns to its trigger). Only with
+    // nothing open does Escape fold the dock.
+    if (isHeld.value) return;
     collapse();
 }
 
@@ -660,29 +629,15 @@ watch(visualExpanded, (isExpanded) => {
     if (isExpanded) markExpandFlip();
 });
 
-// ── The GRASP mount (glass/grasp.css) ────────────────────────────────────────────
-// Keyed on `graspHeld` — an actual POINTER hold on a descendant control — never on
-// the posture count: the optic is the material's answer to a hand, and an armed
-// search field or an open popover is not one.
-// The carriers exist exactly as long as the gesture's optic does: mounted the frame
-// the hold begins, unmounted on the release fade's OWN `transitionend` — never a
-// timer, which drifts against the paint. The register reads their presence, so
-// "releasing" needs no flag: carriers mounted + `data-held` gone IS the release. The
-// `graspHeld` guard on the end handler keeps a re-grab mid-release from unmounting
-// under the finger (that fade reverses, and its `transitionend` still fires).
-const grasping = ref(false);
-watch(graspHeld, (held) => {
-    if (held) grasping.value = true;
-});
-function onGraspReleaseEnd(event: TransitionEvent): void {
-    if (event.propertyName === "opacity" && !graspHeld.value) grasping.value = false;
-}
+/* How many controls the run holds (R-12; `useDockRun`'s `controls`), written
+   to the controls preset that wraps this dock through an internal channel, never exposed. */
+const controlCountOut = inject(DOCK_CONTROL_COUNT_KEY, null);
+if (controlCountOut) watch(controlCount, (n) => (controlCountOut.value = n), { immediate: true });
 
 defineExpose({
     expanded,
     isPinned,
     isHeld,
-    graspHeld,
     isTransitioning,
     expand,
     collapse,
@@ -698,14 +653,14 @@ defineExpose({
         class="glass-dock"
         :class="[
             orientation,
-            `shape-${shape}`,
-            { expanded: visualExpanded, collapsed: !visualExpanded, pinned: isPinned, 'fit-content': fitContent, 'always-expanded': alwaysExpanded },
+            { expanded: visualExpanded, collapsed: !visualExpanded, pinned: isPinned, 'fit-content': fitContent, 'always-expanded': alwaysExpanded},
         ]"
         :data-backdrop-mode="props.backdropMode"
-        :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
         :data-run="props.run === 'plain' ? 'plain' : undefined"
+        :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
+:data-lens="props.lens || undefined"
         :data-held="graspHeld || undefined"
-        :data-persistent="$slots.persistent || $slots['persistent-end'] ? '' : undefined"
+        :data-persistent="$slots.persistent || $slots['persistent-end'] || regionWanted(siteId, 'persistent') || regionWanted(siteId, 'persistent-end') ? '' : undefined"
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
@@ -715,72 +670,15 @@ defineExpose({
         @pointercancel.capture="onPointerCancelCapture"
         @click.capture="onClickCapture"
     >
-        <!--
-            `.glass-dock` is the single root (kept a lone root element so `$el` resolves to it
-            for ref-passing consumers). Portaled menus and search surfaces do not contribute to
-            its layout, and the SPINE plate owns the visual clip.
-        -->
-        <!--
-            L0 THE PLATE (the lens). One absolute, non-interactive
-            (aria-hidden, decoration) element that owns backdrop-filter + the visual clip,
-            pointer absorption, grain, and whose VISIBLE EXTENT morphs via clip-path off
-            the ONE plate-scoped `--dock-t` (dock/dock.css). Its ONE surface layer lerps
-            between the collapsed/expanded rungs. It seats at z-index:-1 within the box's stacking context
-            (below the in-flow control run, above the box's drop-shadow), a SIBLING of the
-            controls — never their ancestor — so a control hover plate overhangs the plate
-            edge UN-CLIPPED. The box (`.glass-dock`) is structural (layout + elevation).
-        -->
-        <!--
-            The plate is the GRASP register's host (glass/grasp.css): `data-held` rides
-            the PLATE, not the box, because the plate is the surface that carries the
-            veil and the lens. The two filter-only carriers mount only while the gesture
-            is live and unmount on the release's own `transitionend` — the register
-            reads their presence, so nothing here needs a releasing flag. The edge is
-            `graspHeld` (a pointer down on a descendant), never the posture count.
-        -->
-        <div class="dock-plate" aria-hidden="true" :data-held="graspHeld || undefined">
-            <template v-if="grasping">
-                <span class="glass-grasp-carrier" data-grasp="rest"></span>
-                <span
-                    class="glass-grasp-carrier"
-                    data-grasp="grasp"
-                    @transitionend="onGraspReleaseEnd"
-                ></span>
-            </template>
+        <!-- The glass: one layer, cut to the outline of every piece (dock.css, useDockGlass). -->
+        <div ref="glassEl" class="dock-glass" aria-hidden="true">
+            <svg width="0" height="0"><mask :id="`${dockId}-cut`" maskUnits="userSpaceOnUse" x="0" y="0" width="9999" height="9999"><path ref="maskEl" fill="#fff" /></mask></svg>
         </div>
-
-        <!--
-            L1 THE CONTROLS. The normal-flow control run OVER the plate.
-            `display: contents` (dock/dock.css) so it GROUPS the controls the SFC places
-            WITHOUT interposing a flex context — the controls stay direct flex children of
-            `.glass-dock` (the flex layout is unchanged). At rest no ancestor clips them
-            (`overflow: visible` both axes); while `[data-morphing]` is set the box clips
-            on the morph axis only (dock/styles/shell.css, the morph clip).
-        -->
-        <div class="dock-controls">
-        <!--
-            The PERSISTENT region. The `#persistent` slot is a root
-            flex SIBLING of the morph-region, in-flow in BOTH collapsed AND expanded,
-            NEVER `:inert`, NEVER a crossfade pane. It is the iOS Now-Playing /
-            Stage-Manager idiom done STRUCTURALLY: a stable always-present region beside
-            the expand-on-demand content region, so a consumer keeps a control visible
-            while collapsed WITHOUT hand-duplicating it into both the `#default` and
-            `#collapsed` slots. It rides the root padding/radius morph (it inherits the
-            `--dock-morph-t` chrome) but is not part of a face crossfade — it
-            holds steady (no crossfade, no jitter) while the morph-region's aperture
-            animates on the ONE spring. Rendered only when authored ($slots.persistent),
-            so a dock with no persistent controls is byte-identical to before.
-        -->
-        <!--
-            The dock has no kinetic
-            `.cartoon-cast` offset-shadow child (it drove a self-defeating
-            maroon-halo). The dock's elevation is
-            carried by `--shadow-dock` + `--glass-key` (shape.css).
-            No cartoon box-punch; the morph carries ONE
-            deformation-free `--dock-size-scale` box morph on the `scale:` channel.
-        -->
+        <slot name="rim" />
+        <!-- A region that stays, folded and open; it is no face and never fades. -->
         <div
-            v-if="$slots.persistent"
+            v-if="$slots.persistent || regionWanted(siteId, 'persistent')"
+            ref="persistentEl"
             class="dock-persistent dock-persistent-start"
             @keydown="onFullKeydown"
         >
@@ -788,19 +686,14 @@ defineExpose({
         </div>
 
         <!--
-            The built-in two-layer morph pattern (full +
-            collapsed summary) is ORIENTATION-AGNOSTIC. Both orientations stack
-            the full/summary panes on a 1/1 CSS grid and crossfade with the
-            FLIP-driven aperture morph: a horizontal dock morphs `width`, a vertical
-            dock morphs `height` (the morph orchestrator keys its axis off the
-            resolved `orientation` directly — [2026-08-24 · BK #47 W3 LATTICE] the
-            ~~`outerLayerAxis`~~ alias it used to route through is deleted). The unified structure gives
-            a collapsible vertical dock the same collapse/shrink machinery — the height
-            morph the mandate names. An `always-expanded` dock renders the `full` pane
-            in-flow and the `summary` pane out-of-flow (no morph fires), so a vertical nav
-            column that opts out of collapse reads as a plain static column.
+            The two layers (full and the collapsed summary) stack on a 1/1 grid in both
+            orientations; the carrier moves the size on the dock's axis. An
+            `always-expanded` dock renders the `full` pane in-flow and the `summary` pane
+            out-of-flow, so a vertical nav column that opts out of collapse reads as a
+            plain static column.
         -->
-        <div ref="layersEl" class="dock-layers">
+        <div ref="outerEl" class="dock-controls">
+        <div class="dock-layers">
             <!-- `inert` and `is-active` read the SAME
                  orchestrator layer identity (NOT the raw `expanded`). The bug:
                  an `alwaysExpanded`/mid-flip vertical dock has `visualExpanded` true
@@ -809,8 +702,8 @@ defineExpose({
                  column (glass-dock-codebase.md §2.3). GU-4's sole exception is the
                  witnessed full-pane press retained until its click/cancel. -->
             <!--
-                THE RUN. `dock-run` rides the SAME element as `dock-layer--full` —
-                [2026-08-24 · BK #47 W3 LATTICE] zero new DOM, deliberately. This box is
+                THE RUN. `dock-run` rides the SAME element as `dock-layer--full`: zero
+                new DOM, deliberately. This box is
                 already the one whose children are the seats, already the one the
                 pre-lattice port scrolled, and already the common ancestor the W5
                 cut-cap timeline scopes to. Interposing a wrapper would make every
@@ -831,18 +724,18 @@ defineExpose({
                 :id="`${dockId}-full`"
                 :role="toolbar && !$slots.capsule ? 'toolbar' : undefined"
                 :aria-orientation="toolbar && !$slots.capsule ? orientation : undefined"
+                :aria-label="toolbar && !$slots.capsule && typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined"
                 :class="['dock-layer dock-layer--full dock-run', {
                     'is-active': outerCurrentLayer === 'full',
                     'is-leaving': outerLeavingLayer === 'full' || (pressKeepaliveLayer === 'full' && outerCurrentLayer !== 'full'),
                     'is-press-keepalive': pressKeepaliveLayer === 'full',
                 }]"
                 :inert="(outerCurrentLayer !== 'full' && pressKeepaliveLayer !== 'full') || undefined"
-                :data-marked="runMarked || undefined"
                 tabindex="-1"
                 @keydown="onFullKeydown"
             >
                 <DockFace><slot /></DockFace>
-                <span v-if="runMarked" class="dock-run-mark" aria-hidden="true"></span>
+                <span v-if="choosing" ref="markEl" class="dock-run-mark" aria-hidden="true"></span>
             </div>
             <div
                 ref="summaryEl"
@@ -863,24 +756,7 @@ defineExpose({
             >
                 <DockFace collapsed><slot name="collapsed" /></DockFace>
             </div>
-
-            <!--
-                The dock-as-native-dynamic-search-bar field region.
-                [2026-08-12 · BK #47 W1 SURFACE] Rendered when the `#search` slot is
-                AUTHORED — the slot IS the opt-in. ~~Rendered ONLY when `search` is
-                set~~: a boolean prop gating a named slot was a second switch for one
-                fact, and no dock could ever set one without the other.
-                It seats INSIDE the `.dock-layers` morph aperture so the pill→field
-                reveal rides the dock's OWN `--dock-morph-t` glide (the box
-                shrink-wraps; no second engine). The consumer composes `useDockSearch`
-                and slots its search field + the fuzzy dropdown here; the
-                `.dock-search-field` surface reads the tint seam (dock/search.css) so
-                the active field reads ≥4.5:1 over the backdrop (the no-pale-fade
-                legibility floor).
-            -->
-            <div v-if="$slots.search" class="dock-search-field">
-                <slot name="search" />
-            </div>
+        </div>
         </div>
 
         <!--
@@ -894,7 +770,8 @@ defineExpose({
             to before. The greenfield dock ships BOTH persistent slots natively.
         -->
         <div
-            v-if="$slots['persistent-end'] && !$slots.capsule"
+            v-if="($slots['persistent-end'] || regionWanted(siteId, 'persistent-end')) && !$slots.capsule"
+            ref="persistentEndEl"
             class="dock-persistent dock-persistent-end"
             @keydown="onFullKeydown"
         >
@@ -902,11 +779,7 @@ defineExpose({
         </div>
         <!--
             THE CAPSULE (script, THE CAPSULE). One branch of the trailing region's own
-            condition, so a dock without `#capsule` keeps the one anchor it had. The
-            capsule's plate is a second `.dock-plate`, so every material rule of the plate
-            reaches it; it sits in `.dock-controls` (no box of its own), so its containing
-            block is the root's, as the plate's is, and no region's opacity is above its
-            lens. It carries the held register as the plate does: one hold, both bodies.
+            condition, so a dock without `#capsule` keeps the one anchor it had.
             The region is inert while the run is: folded, and from the first frame of a
             fold, except that a press the fold lands under keeps it live for that press's
             click, as it keeps the run's pane (`useDockClickIntegrity`). Its seats are of
@@ -916,6 +789,7 @@ defineExpose({
         <template v-else-if="$slots.capsule">
             <div
                 v-if="$slots['persistent-end']"
+                ref="persistentEndEl"
                 class="dock-persistent dock-persistent-end"
                 @keydown="onFullKeydown"
             >
@@ -929,19 +803,7 @@ defineExpose({
             >
                 <DockFace><slot name="capsule" /></DockFace>
             </div>
-            <div class="dock-plate dock-capsule-plate" aria-hidden="true" :data-held="graspHeld || undefined">
-                <template v-if="grasping">
-                    <span class="glass-grasp-carrier" data-grasp="rest"></span>
-                    <span
-                        class="glass-grasp-carrier"
-                        data-grasp="grasp"
-                        @transitionend="onGraspReleaseEnd"
-                    ></span>
-                </template>
-            </div>
         </template>
-        </div>
-        <!-- /L1 .dock-controls -->
         <!--
             THE LIVE REGION. Reach announces the seat it glided to
             ([2026-08-24 · BK #47 W6]). It sits OUTSIDE `.dock-run` on purpose: every

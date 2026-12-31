@@ -1,0 +1,49 @@
+/* THE MARK: what tells a current, on or selected seat. It is a soft fill in the seat's own
+ * capsule, the seat's colour at part strength, and the seat's word and icon in the full colour
+ * and drawn heavier, the icon filled where the site marks it `data-fill`. The seats beside it
+ * that could be chosen stand in a quieter ink. No line and no blur of its own.
+ *
+ * `--seat-tone`, on a seat, a strip or the dock, is its colour, else the dock's ink. Glass sets
+ * the lightness and caps the chroma, so its word reads 4.5:1 in any hue; the hue is the site's.
+ * The seat reads these by its own rule, so a new colour or a new theme arrives by itself. */
+@layer components {
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+        --_mark: var(--dock-ink, var(--foreground));
+        --_mark-word: var(--_mark);
+        --_mark-fill: color-mix(in oklab, var(--_mark) 17%, transparent);
+        --_mark-hover: color-mix(in oklab, var(--_mark) 22%, transparent);
+        --_mark-press: color-mix(in oklab, var(--_mark) 27%, transparent);
+        --_quiet: color-mix(in srgb, var(--dock-ink, var(--foreground)) 70%, transparent);
+    }
+    .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+        --_mark-fill: color-mix(in oklab, var(--_mark) 13%, transparent);
+        --_mark-hover: color-mix(in oklab, var(--_mark) 14%, transparent);
+        --_mark-press: color-mix(in oklab, var(--_mark) 14%, transparent);
+    }
+    @supports (color: oklch(from red 0.5 min(c, 0.2) h)) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+            --_mark: var(--_mark-toned, var(--dock-ink, var(--foreground)));
+            --_mark-toned: oklch(from var(--seat-tone) 0.44 min(c, 0.2) h);
+            --_mark-word: var(--_mark-toned-word, var(--dock-ink, var(--foreground)));
+            --_mark-toned-word: oklch(from var(--seat-tone) 0.27 min(c, 0.16) h);
+        }
+        .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+            --_mark-toned: oklch(from var(--seat-tone) 0.78 min(c, 0.2) h);
+            --_mark-toned-word: oklch(from var(--seat-tone) 0.92 min(c, 0.09) h);
+        }
+    }
+    @media (forced-colors: active) {
+        /* As strong as the dark scheme's own rule above. */
+        :is(.dark, *) :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
+            --_mark: Highlight;
+            --_mark-fill: Highlight;
+            --_mark-hover: Highlight;
+            --_mark-press: Highlight;
+            --_mark-word: HighlightText;
+            --_quiet: ButtonText;
+        }
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) {
+            forced-color-adjust: none;
+        }
+    }
+}

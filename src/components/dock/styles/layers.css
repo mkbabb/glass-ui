@@ -1,41 +1,15 @@
-/* Dock layer crossfade, hit-test, and reveal styles.
- * contract (carve).
+/* Dock layer crossfade and hit-test styles.
  *
- * This partial owns the dock's
- * layer model: the `.dock-layers` grid container + the ratio-FREE convex-blend
- * box-size morph (`scale: var(--dock-size-scale)` from a
- * `--dock-live` blend of two measure-ONCE endpoints `--dock-expanded-px`/
- * `--dock-collapsed-px`, BOUNDED by construction off the ONE `--dock-morph-t`
- * scalar; NO per-swap `from/to` ratio, NO per-frame layout-axis lerp), the unified
- * `.is-active` / `.is-leaving` 3-state crossfade + hit-test contract (the
- * a11y-006 anchor), and the two faces' fade (`--dock-fade-window`).
- * The `.dock-layer-group` / switcher / stack live in dock/layer-group.css.
+ * This partial owns the dock's layer model: the `.dock-layers` grid container and the
+ * unified `.is-active` / `.is-leaving` 3-state crossfade + hit-test contract (the
+ * a11y-006 anchor). Every size and its travel are the carrier's (useDockBody). The
+ * `.dock-layer-group` / switcher / stack live in dock/layer-group.css.
  *
- * ~~and the `layout="grid"` 2D tile-grid arrangement~~ — [2026-08-12 · BK #47 W1
- * SURFACE] the `layout` prop is struck; no `.layout-grid` root can exist, so the
- * arrangement this line advertised has no way to be selected.
- *
- * ~~the overflow strategies in dock/overflow.css~~ — [2026-08-24 · BK #47 W3 LATTICE]
- * that file is DELETED (253 lines) along with its observer and its two branches. There
- * are no overflow strategies now, in the plural or the singular: the run is a native
- * snap scroller (`styles/run.css`) and a capped axis simply IS a scroll axis. A route
- * to a deleted file is worse than no route — it sends a reader looking for a strategy
- * whose absence is the design.
- *
- * @import-ed by dock.css in cascade order, in the SAME `@layer components` — the
- * carve is isomorphic (same layer, same source order → ZERO visual delta). */
+ * @import-ed by dock.css in cascade order, in the SAME `@layer components`. */
 
 @layer components {
-    /* ~~When the active layer's natural width exceeds `--dock-max-inline-size`, the
-       dock root clips and the layer scrolls horizontally with a mask-fade.~~ —
-       [2026-08-24 · BK #47 W3 LATTICE] every noun in that sentence is now false: the
-       consumer cap is deleted (shell.css), the root does not clip, and no mask-fade
-       exists on either axis. What survives is the `min-*: 0` half, and it survives for
-       a BETTER reason than the cap: releasing the grid/flex `min-content` floor is what
-       lets the run's port shrink below its own content at all. Without it an
-       `overflow: auto` box is held open by its children and silently never scrolls —
-       the floor, not the cap, was always the load-bearing half. It is restated on the
-       run itself in run.css, where the budget law can see it. */
+    /* `min-*: 0` releases the grid/flex `min-content` floor, so the run's port can shrink
+       below its own content and scroll; it is restated on the run itself in run.css. */
     /* The internal-part rules carry a dock-root ANCESTRY
        anchor at ZERO specificity cost (`:where(.glass-dock, .dock-layer-group)`), so a
        consumer element carrying a coincidental `.dock-layers`/`.dock-layer`-family class
@@ -46,96 +20,14 @@
         min-width: 0;
     }
 
-    /* ── The ratio-FREE convex-blend SIZE (the width-seizure cure) ──
-       THE HAZARD THIS AVOIDS: driving the visible size by an UNBOUNDED
-       per-swap `from/to` ratio — `--dock-root-scale = max(ratio + (1−ratio)·t, 0.06)`,
-       a FLOOR with NO CEILING — lets a degenerate `to` (the FLIP measure racing the
-       content layout) run `ratio = from/max(to,1px)` to ~56 → `scaleX(56)` ≈ 2451px on
-       collapse, or an inversion at the spring's >1 overshoot peak. `transform-origin:
-       center` kept the centroid clean (cxRange 0), which is exactly why every prior
-       judge measuring the centroid PASSED while the WIDTH detonated. The whole
-       per-swap measure-and-arm pipeline + the `--dock-root-*`/`--dock-morph-ratio/scale`
-       rules are DELETED (clean break, no legacy).
-
-       THE CURE — a convex blend of two POSITIVE measure-ONCE endpoints. The dock
-       measures its expanded content span + its collapsed box ONCE per content change
-       (`useDockExpandedSize` writes `--dock-expanded-px`/`--dock-collapsed-px`, NOT a
-       per-swap rAF race) and the visible size is `--dock-live = collapsed +
-       (expanded − collapsed)·clamp(0, --dock-morph-t, 1)` → BOUNDED by construction:
-       a convex blend can NEVER exceed the larger endpoint nor invert below the smaller,
-       regardless of spring overshoot (the `clamp(0,t,1)` caps the size term). No ratio,
-       no `from>to` degeneracy, no floor guard (the two endpoints ARE the floors). The box
-       RESERVES `--dock-expanded-px` (ONE layout solve, CDP-Layout-flat) and the visible
-       size rides `scale: var(--dock-size-scale)` from `transform-origin: center` —
-       container-justify-agnostic, center-out by construction (left-anchored / centred /
-       auto-margin docks ALL grow center-out, no justify detection, no translate). The
-       endpoints default to a no-op (`expanded == collapsed → scale 1`) so an unmeasured
-       dock paints neutral. The actual `scale:` property is
-       composed in shape.css as a PURE size morph off `--dock-size-scale` ALONE (the
-       `--stretch` squish × `--dock-punch-stretch` cartoon-punch deformation zoo is
-       DEFINITION-ABSENT — one compositor channel, no reciprocal squish). KEEP
-       `--dock-morph-t` (the shipped token — NO rename).
-
-       The size blend reads the DIRECTIONAL `--dock-expand-t`
-       (the expanded-ness 0=collapsed/1=expanded `morph.css` derives: expand `t`, collapse
-       `1−t`), NOT the raw morph PROGRESS `--dock-morph-t` (always 0→1). The raw progress is
-       direction-AGNOSTIC, so reading it made the convex blend `collapsed + Δ·t` play
-       collapsed→expanded for BOTH directions — correct on expand, but on COLLAPSE it
-       ballooned the box UP to the full expanded footprint, held there as the spring settled
-       at t=1, then SNAPPED to the resting collapsed size when `[data-morphing]` cleared (a
-       reproducible ~440px width reversal, the live "morph hover flicker"). The chrome
-       (bg/border/blur — `morph.css`) and the child stagger (`--dock-expand-t` reads below)
-       were ALREADY on the directional scalar; this aligns the SIZE with them. Expand is
-       byte-identical (`.expanded[data-morphing]` derives `--dock-expand-t: --dock-morph-t`);
-       only `.collapsed[data-morphing]` (`1−t`) is corrected, so the box now shrinks
-       monotonically expanded→collapsed with NO snap. */
-    .glass-dock[data-morphing] {
-        --dock-live: calc(
-            var(--dock-collapsed-px, var(--dock-expanded-px, 0px)) +
-                (
-                    var(--dock-expanded-px, 0px) -
-                        var(--dock-collapsed-px, var(--dock-expanded-px, 0px))
-                ) *
-                clamp(0, var(--dock-expand-t), 1)
-        );
-        --dock-size-scale: clamp(
-            0.06,
-            calc(var(--dock-live) / max(var(--dock-expanded-px, 1px), 1px)),
-            1
-        );
-        will-change: transform;
-    }
-
-    /* [2026-10-28 · 10.1.3 · O-110] ~~`transform-origin: center center`~~ — the scale
-       grows from the morph's measured origin (`--dock-morph-origin`, the fixed point of
-       the painted box and the reserved one, `useDockExpandedSize`'s `anchor`): the
-       anchored edge of an edge-anchored dock, the centre of a centred one. A fixed
-       centre painted an edge-anchored dock's first frame centred in its reserved box. */
-    .glass-dock[data-morphing]:not(.vertical) {
-        transform-origin: var(--dock-morph-origin) center;
-    }
-    .glass-dock[data-morphing].vertical {
-        transform-origin: center var(--dock-morph-origin);
-    }
-
-    /* The box RESERVES its expanded footprint (ONE layout solve — the page reflows
-       ONCE to the final size, CDP-Layout stays FLAT) while the visible size scales
-       toward it. Horizontal reserves `inline-size`, vertical reserves `block-size`,
-       matching the morph axis. The `.dock-layers` content lays out at its natural
-       size behind the clip (shell.css) — that natural span is the `--dock-expanded-px`
-       the ResizeObserver reads. */
-    .glass-dock[data-morphing]:not(.vertical) {
-        inline-size: var(--dock-expanded-px);
-    }
-    .glass-dock[data-morphing].vertical {
-        block-size: var(--dock-expanded-px);
+    /* The layers region is the containing block of a leaving face, which the carrier
+       places where it painted. */
+    :where(.glass-dock) .dock-layers {
+        position: relative;
     }
 
     /* Horizontal dock content grows visibly when the active layer's natural
-       width exceeds the content area (grow-to-fit). ~~consumers needing wrap opt
-       into `overflow="wrap"`~~ — [2026-08-12 · BK #47 W1 SURFACE] there is no wrap
-       register to except, so the `:not(.dock-overflow-wrap)` qualifier goes with it.
-       No edge-fade mask — content never clips or scrolls, so a feather has nothing to
+       width exceeds the content area (grow-to-fit). No edge-fade mask — content never clips or scrolls, so a feather has nothing to
        feather and only bleeds a stray ramp onto the edge controls. */
     .glass-dock.expanded > .dock-controls > .dock-layers {
         overflow-x: visible;
@@ -148,34 +40,15 @@
         transition: visibility 0s linear var(--duration-normal);
     }
 
-    /* Under reduced motion a posture or face change cross-fades in place. The box lands
-       at once and nothing travels; the leaving pane fades out over `--dock-fade-reduced`
-       (shell.css) on `--exit-curve`, at the box it painted, and then hides, and the
-       entering pane fades in on the same clock and shows at once. The plate cross-fades
-       between its two boxes on the same clock (dockMorphMeasure's `fade`). `!important`,
-       as the reduced-motion fallback is a later layer.
-       [2026-11-28 · 11.1.2] ~~over `--duration-fast`~~ (200 ms): a reduced-motion fade
-       keeps a clock of 150 ms or less. */
+    /* Under reduced motion the carrier lands the box in one frame and fades the faces
+       over its own short clock, so no CSS transition runs on a face: a
+       transition would run a second fade over the carrier's writes.
+       [11.2.0's `--dock-fade-reduced` transition here, with the plate's cross-fade in
+       dockMorphMeasure.ts, is replaced by R-11's fade.] */
     @media (prefers-reduced-motion: reduce) {
         :where(.glass-dock, .dock-layer-group) .dock-layer {
-            transition:
-                opacity var(--dock-fade-reduced, 0.14s) var(--exit-curve),
-                visibility 0s linear var(--dock-fade-reduced, 0.14s) !important;
+            transition: none;
         }
-
-        :where(.glass-dock, .dock-layer-group) .dock-layer.is-active {
-            transition:
-                opacity var(--dock-fade-reduced, 0.14s) var(--exit-curve),
-                visibility 0s !important;
-        }
-    }
-
-    /* While the reduced-motion fade runs, its copies carry the dock's shadow and the dock's
-       own stands down: by a rule, so a `box-shadow` in the dock's own style is never written
-       and wins again when the fade ends. One given there with `!important` outranks the
-       rule and paints through the fade. */
-    .glass-dock[data-fading] {
-        box-shadow: none !important;
     }
 
     :where(.glass-dock, .dock-layer-group) .dock-layer:not(.is-active):not(.is-leaving) {
@@ -188,14 +61,10 @@
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        /* At rest the active pane is opaque. While the dock morphs it is the
-           entering face and fades in on the morph's scalar (THE TWO FACES, below).
-           ~~The active pane is STATICALLY opacity:1, REVEALED by the clip aperture,
-           never faded. There is ZERO opacity authority on the active pane~~
-           [2026-11-23 · 11.1.2] the pane is the one box every entering seat is
-           in, so it carries the entering fade. Only `visibility 0s` survives here: the
-           active layer paints at once, and its opacity is the scalar's, never a
-           transition's. */
+        /* At rest the active pane is opaque. While the dock travels it is the entering
+           face, the one box every entering seat is in, and the carrier writes its
+           opacity. Only `visibility 0s` survives here: the active layer
+           paints at once, and its opacity is never a transition's. */
         transition: visibility 0s;
     }
 
@@ -209,37 +78,7 @@
         pointer-events: none;
     }
 
-    /* THE TWO FACES, OUT THEN IN, on the ONE `--dock-morph-t` scalar `p` (0 → 1 in
-       both directions) and one window `w = --dock-fade-window`: the leaving face reads
-       `clamp(0, 1 − p / w, 1)` and the entering face `clamp(0, 1 − (1 − p) / w, 1)`.
-       With w 0.55 the leaving face is gone by 55 % of the travel and the entering face
-       starts at 45 %, so the two are never at strength together (each 0.09 at the
-       middle), and on the dock spring each fade lasts about 80 ms or more with no 60 Hz
-       step above 0.25. The entering face is the pane, the one box every seat it brings
-       is in, whatever the host authored inside it. At rest neither rule applies, so a
-       settle changes no opacity. Under reduced motion no morph runs: the dock lands at
-       once and the panes' own fade (above) carries the change.
-       [2026-11-23 · 11.1.2] ~~`opacity: calc(1 - var(--dock-morph-t))` on the
-       leaving pane~~ and ~~the per-child reveal~~ (below): the leaving face held 0.7
-       while the entering face reached 0.6 in the same frame, and the entering seats went
-       from 0 to 1 in about 55 ms. */
-    .glass-dock[data-morphing] .dock-layer.is-leaving {
-        opacity: clamp(0, calc(1 - var(--dock-morph-t) / var(--dock-fade-window)), 1);
-    }
-
-    .glass-dock[data-morphing] > .dock-controls > .dock-layers > .dock-layer.is-active {
-        opacity: clamp(0, calc(1 - (1 - var(--dock-morph-t)) / var(--dock-fade-window)), 1);
-    }
-
-    /* Each pane paints the box it holds (O-110): `anchor` writes the shift from where
-       the reserved layout puts it to that box. The leaving pane holds the box it painted
-       and fades there; a collapse's entering pane holds its rest. */
-    .glass-dock[data-morphing]:not(.vertical) > .dock-controls > .dock-layers > .dock-layer {
-        translate: var(--dock-pane-shift) 0;
-    }
-    .glass-dock[data-morphing].vertical > .dock-controls > .dock-layers > .dock-layer {
-        translate: 0 var(--dock-pane-shift);
-    }
+    /* The faces' opacity is written by the carrier on the travel's f. */
 
     /* GU-4 — retain only the witnessed press control through a collapse-triggered
        layer swap. The pane stays a non-target; the marked origin alone remains above
@@ -301,6 +140,16 @@
         inset: 0;
     }
 
+    /* At rest the posture face that is not showing has no box, so a
+       folded dock's hidden seats report no rectangle and add no overflow. It is laid out
+       only while the window is open: the carrier sets `[data-morphing]` before the class
+       changes and reads the new layout after it. */
+    .glass-dock:not([data-carried]) > .dock-controls > .dock-layers > .dock-layer:not(.is-active):not(.is-press-keepalive) {
+        display: none;
+    }
+
+    /* The per-control stagger and its 0.82 pop are deleted. */
+
     /* The folded face out of flow sits where it sat in flow, centred on the cross axis.
        Its block size is fixed, so with `inset: 0` alone it took the block start of its
        containing block: the layers while a morph scales them, which is its own row, but
@@ -310,18 +159,6 @@
     .glass-dock:not(.vertical) > .dock-controls > .dock-layers > .dock-layer--summary:not(.is-active) {
         margin-block: auto;
     }
-
-    /* [2026-11-23 · 11.1.2] ~~The spring-keyed child stagger: each direct child
-       of the active pane revealed on its own onset, edge-in, with a 0.82 → 1 scale pop
-       about its centre~~ DELETED, with its knobs `--dock-stagger-window-size` and
-       `--dock-stagger-step`. A pane's direct child is whatever the host authored. A
-       `display: contents` group (fourier's account seat, glass's bottom dock) has no box,
-       so its opacity and scale paint nothing: its seats stood at full strength from the
-       first frame of an open while every other seat was at 0. A group with a box was one
-       rung, and the pop scaled it about its own centre, sliding its end seats along the
-       dock (31.6 px on color's dock, 49.6 px on glass's bottom dock, 8 px on fourier's
-       page seats). The entering face now fades as the pane (THE TWO FACES, above), and
-       the seats stand where they rest while the plate's edge uncovers them. */
 
     /* The at-rest clip-lift moved to `.expanded:not([data-morphing])` /
        `.always-expanded:not([data-morphing])` (the clip-shell block at the top).
@@ -336,7 +173,7 @@
        reserved footprint. The gate hands the box to the transform for the morph and
        back to 100% on settle (the transform/reserve vanish when `[data-morphing]`
        clears). */
-    .glass-dock.expanded:not(.fit-content):not([data-morphing]) .dock-layers {
+    .glass-dock.expanded:not(.fit-content) .dock-layers {
         width: 100%;
     }
 
@@ -347,14 +184,4 @@
     .glass-dock.always-expanded {
         cursor: default;
     }
-
-    /* ~~`layout="grid"` — the 2D auto-grid big dock: the `.layout-grid` white-space
-       release, the `auto-fill`/`--dock-tile-min` tile track on `.dock-layer--full`,
-       the full-width `.dock-layers` panel body, and the concentric
-       `.layout-grid.shape-card` inner-radius step~~ —
-       [2026-08-12 · BK #47 W1 SURFACE] STRUCK with the `layout` prop. Every rule here
-       was gated on a class only that prop emitted, and the panel it built was
-       `alwaysExpanded` by contract — a tile grid that cannot collapse is not a dock.
-       `shape="card"` keeps the big-dock shell it was paired with; `--dock-tile-min`
-       and `--dock-tile-pad` die with their one consumer. */
 }

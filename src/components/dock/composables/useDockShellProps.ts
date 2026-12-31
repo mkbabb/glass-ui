@@ -9,10 +9,9 @@
 // name. What each strike costs, and why:
 //   `overflow`   — the over-cap strategy is closed-form under the lattice (W3); the
 //                  `wrap` reflow register and its `.dock-overflow-wrap` recipe go.
-//   `collapseDelay` — the dock's own wait (`dockLinger`, by dwell); a per-dock
-//                  delay is a knob no dock in this tree ever moved off the constant.
-//   `search`     — the `#search` slot IS the opt-in; a boolean gating a named slot is
-//                  a second switch for one fact. `useDockSearch` stays exported.
+//   `collapseDelay` — one idle window for every dock (`DOCK_COLLAPSE_DELAY_MS`);
+//                  a per-dock delay is a knob no dock in this tree ever moved off the constant.
+//   `search`     — the dock has no search slot (it went with `useDockSearch`).
 //   `position`   — zero call sites; `.dock-inline`'s centring folds onto `.glass-dock`.
 //   `size`       — one density (the shipped `md` rung) is now the base; `[data-preset]`
 //                  remains the geometry override for a consumer that needs another.
@@ -55,27 +54,6 @@ export interface DockProps {
      */
     backdropMode?: BackdropMode;
     /**
-     * Corner treatment.
-     *   `"pill"`    — the stadium silhouette (default).
-     *   `"rounded"` — the finite CARD-role corner (`--radius-card`): a plate
-     *                 silhouette, distinct from both the stadium and the big-dock
-     *                 shell. Bound to the role, never to a literal rung.
-     *   `"card"`    — a finite concentric big-dock shell
-     *                 radius (`--dock-card-radius`, default `--radius-3xl`)
-     *                 ABOVE 2xl, below pill — does NOT collapse to a stadium.
-     *                 Collapsed it returns to a pill; the pill↔card swap
-     *                 morphs on the `--dock-motion-resize` spring. The
-     *                 squircle policy applies `corner-shape:
-     *                 var(--corner-shape-bigdock)` here under `@supports
-     *                 (corner-shape: superellipse(2))` — the big-dock is the ONE
-     *                 surface where the superellipse reads (cards/pills stay
-     *                 round); the border-radius arc is the cross-engine contract.
-     *
-     * Paints on both orientations: a vertical dock reads `shape="rounded"` for the
-     * tool-palette look, a horizontal dock reads `shape="card"` for the big-dock shell.
-     */
-    shape?: "pill" | "rounded" | "card";
-    /**
      * Layout axis of the dock. `"horizontal"` (default) lays items out
      * left-to-right and animates `width`; `"vertical"` lays items out
      * top-to-bottom and animates `height`. This is the SINGLE layout axis — there
@@ -94,9 +72,8 @@ export interface DockProps {
     collapse?: DockCollapse;
     /**
      * What opens a collapsible dock.
-     *   `"hover"` (default) — a hover dwell or focus inside expands it. Once the
-     *                         pointer and focus leave, it collapses after half the time
-     *                         they spent inside, at least 400 ms and at most 6 s.
+     *   `"hover"` (default) — a hover dwell or focus inside expands it, and it collapses
+     *                         after the idle window once the pointer leaves.
      *   `"press"`           — only a press, or Enter/Space on the collapsed summary,
      *                         opens it, pinned. Hover and focus are inert; Escape, a
      *                         press outside, or focus leaving the dock and its portals
@@ -135,11 +112,13 @@ export interface DockProps {
      * dock, e.g. `"Tools for Fund balance by year"`.
      */
     collapsedLabel?: string;
+    /** The current place's mark is a lens a hand can lift and slide along the row of places; let
+     *  go, it presses the one it lands on. On unless `false`. */
+    lens?: boolean;
     /**
      * The hover intent: how long, in ms, a pointer stays on a collapsed dock's face before
-     * the hover opens it (default `HOVER_INTENT_MS`, 60), counted from the move that puts
-     * it there: into the dock, inside it when the dock came under a still pointer, or off
-     * the persistent seats. A pointer that leaves sooner opens nothing. Focus and a press
+     * the hover opens it, counted from the first real move on the face, a move off the
+     * persistent seats included. Unset, the dock reads its `--dock-intent` token (60 ms). A pointer that leaves sooner opens nothing. Focus and a press
      * open the dock at once, whatever this says.
      */
     hoverIntent?: number;
@@ -160,7 +139,6 @@ export interface DockProps {
 /** The resolved shell-prop computeds the GlassDock SFC binds. */
 export interface DockShellProps {
     startCollapsed: ComputedRef<boolean>;
-    shape: ComputedRef<"pill" | "rounded" | "card">;
     orientation: ComputedRef<"horizontal" | "vertical">;
     alwaysExpanded: ComputedRef<boolean>;
     fitContent: ComputedRef<boolean>;
@@ -172,19 +150,8 @@ export interface DockShellProps {
  * resolution point — the one-path precept).
  */
 export function useDockShellProps(props: DockProps): DockShellProps {
-    const shape = computed(() => props.shape ?? "pill");
     /* The single layout axis. */
     const orientation = computed(() => props.orientation ?? "horizontal");
-    /* ~~`scrollClass` — `dock-scroll-x` on a horizontal dock, `null` on a vertical one
-       (whose block-axis port lived in shell.css)~~ — [2026-08-24 · BK #47 W3 LATTICE]
-       STRUCK. The class was an AXIS SELECTOR for a scroll port that lived in two homes:
-       `overflow.css` opened the inline track under `.dock-scroll-x`, `shell.css` opened
-       the block one on the dock root, and the class told the cascade which. Under the
-       lattice there is ONE port on ONE element (`.dock-run`, run.css) and it opens on
-       both axes from the orientation already on the root — so the class selected
-       between two things that no longer differ. Its whole reach was self-contained
-       (overflow.css, this computed, the GlassDock binding, one test row); nothing
-       outside the dock ever read it. */
     /* `collapse: false` is the ONE force-pinned pole. */
     const alwaysExpanded = computed(() => props.collapse === false);
     /* Mount pole for a collapsible dock — inert on the pinned pole, so the SFC
@@ -196,7 +163,6 @@ export function useDockShellProps(props: DockProps): DockShellProps {
 
     return {
         startCollapsed,
-        shape,
         orientation,
         alwaysExpanded,
         fitContent,

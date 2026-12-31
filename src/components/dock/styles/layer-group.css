@@ -11,12 +11,8 @@
  * THE THREE NOUNS, one thing each (the E29 correction — a vertical dock is a
  * `.glass-dock.vertical`, and the noun it was wrongly given is gone from the band):
  *   · `.dock-layer-switcher` — the in-dock tab strip that picks a `<DockLayer>` face.
- *   · `.dock-separator`      — the short group divider between item groups.
- *   · `.dock-hairline`       — the SPANNING rule, the anchored separator's register:
- *                              one line across the dock's cross extent, inside a
- *                              horizontal OR vertical dock.
- * Both painted rules read the ONE `--dock-hairline` colour; there is no second
- * hairline name in the band.
+ *   · `.dock-separator`      — the short group divider between item groups, painted in
+ *                              the ONE `--dock-hairline` colour.
  *
  * @import-ed by dock.css in cascade order, in the SAME `@layer components` — the
  * carve is isomorphic (same layer, same source order → ZERO visual delta). */
@@ -29,13 +25,10 @@
        paint is PERPENDICULAR to the layout axis:
          - row dock (horizontal, the default)   → a VERTICAL 1px rule
          - column dock (vertical)               → a HORIZONTAL 1px rule
-       …each `--dock-separator-height` long. `anchor` promotes the same element to
-       `.dock-hairline`, which spans the dock's cross extent instead (below).
+       …each `--dock-separator-height` long.
        The component sets `data-orientation` from `useOptionalDockContext`; the
        dock-root ancestor class (`.glass-dock.vertical`) drives the perpendicular
-       paint so the same primitive reads correctly on either axis.
-       [2026-08-12 · BK #47 W1 SURFACE] ~~- grid dock (`layout="grid"`) → a full-row
-       SECTION BREAK~~ — struck with the `layout` prop. */
+       paint so the same primitive reads correctly on either axis. */
     .dock-separator {
         @apply flex-shrink-0;
         width: 1px;
@@ -48,8 +41,7 @@
 
     /* Column (vertical) dock — a HORIZONTAL rule (a 1px-WIDE vertical sliver does
        not divide a stack). [BK #72] It is `--dock-separator-height` LONG; the comment
-       here used to call it "cross-extent", which it has never been — `.dock-hairline`
-       below is the form that actually spans. */
+       here used to call it "cross-extent", which it has never been. */
     .glass-dock.vertical .dock-separator,
     .dock-layer-group.vertical .dock-separator,
     .dock-separator[data-orientation="vertical"] {
@@ -59,76 +51,8 @@
         margin: 0.375rem 0;
     }
 
-    /* ~~Grid (big-dock) — a full-row SECTION BREAK spanning every column~~ —
-       [2026-08-12 · BK #47 W1 SURFACE] STRUCK: no `.layout-grid` root exists to
-       select, so no separator can be in one. */
-
-    /* ── THE HAIRLINE INSIDE THE DOCK. A hairline that sits INSIDE the horizontal
-       or vertical dock — the construct ARCHAEOLOGY E29 records the owner asking for
-       ≥2× (his sentence is quoted in BK #72's RECORD, not repeated here: this file is
-       where a reader learned the REJECTED meaning, and quoting it back would re-teach
-       it). BUILT at this cut. Before it, `<DockSeparator anchor>` stamped a marker
-       attribute and a modifier class for a slot that existed in no file, and BOTH
-       were read by exactly zero selectors and zero code — a prop with no effect,
-       which is the five-builds-zero-components history this row closes.
-
-       The hairline is a REGISTER of the separator, never a second component: same
-       1px rule, same one `--dock-hairline` colour, but it SPANS the dock's cross
-       extent instead of floating at `--dock-separator-height` (half the dock, in a
-       row dock) with a gap either side. That span is the whole difference between "a
-       divider between two items" and "a line across the dock", and it is the thing
-       the owner named. `align-self: stretch` is stated with the size on each arm because
-       the flex parents that CENTRE — `.glass-dock` (shell.css) and `.dock-layer`
-       (layers.css) — would otherwise resolve `100%` against a centred, content-sized
-       box. `.dock-layer-group` already stretches its children, so there the keyword is
-       a no-op belt and the size declaration is what carries the span.
-
-       No motion is introduced: the hairline is static chrome that inherits the dock's
-       own padding/radius morph through its parent — it never animates on its own
-       clock (the ONE-clock discipline).
-
-       BOTH ARMS ARE NOW (0,3,0) AND BOTH WIN ON SOURCE ORDER.
-       ~~The row arm is (0,4,0) — two `:not()` classes on top of the root and the
-       target — and beats every `.dock-separator` layout rule on SPECIFICITY, unlike
-       the column arm which TIES and wins only because it is declared after~~ —
-       [2026-08-12 · BK #47 W1 SURFACE] the second `:not()` was `:not(.layout-grid)`
-       and it went with the `layout` prop, so the row arm drops to the column arm's
-       (0,3,0). Nothing moves: the only `.dock-separator` rules at (0,3,0) are
-       `.vertical`-gated and therefore MUTUALLY EXCLUSIVE with a `:not(.vertical)` row
-       arm; the rules that can co-apply are (0,1,0)/(0,2,0) and still lose; and both
-       arms are declared AFTER every separator rule, so a tie resolves the same way it
-       already did for the column arm. Declared BEFORE (the first draft) either arm
-       would silently lose — the order is the load-bearing part, and now it is the
-       only part.
-       ~~The grid dock is excluded from the row arm: its section break already spans
-       (`grid-column: 1 / -1`), and `height: 100%` there would stretch a full-row rule
-       to the row's height~~ — no grid dock exists to exclude.
-
-       THE ROOT IS EITHER BOX. `<DockLayerGroup>` is a layout root in its own right —
-       every internal rule in this partial anchors at `:where(.glass-dock,
-       .dock-layer-group)`, the separator's own column arm already names
-       `.dock-layer-group.vertical`, and the component always stamps its axis class — so a
-       group used OUTSIDE a dock spans its hairline exactly as one inside a dock does.
-       `:is()` and not `:where()`: the arms must keep the (0,3,0) above, and a
-       zero-specificity anchor loses to the very separator rules they exist to override.
-       When a group's axis disagrees with its dock's the row arm's (0,3,0) is what
-       resolves; the library ships no cross-axis group.
-       [2026-08-12 · BK #47 W1 SURFACE] the `:not(.layout-grid)` arm goes with the
-       `layout` prop — one less negation, and the arm drops (0,4,0) → (0,3,0) against
-       a `.vertical` sibling that was already (0,3,0), so the axis split is decided by
-       the same `:not(.vertical)` it always was. */
-    :is(.glass-dock, .dock-layer-group):not(.vertical) .dock-hairline {
-        align-self: stretch;
-        height: 100%;
-        margin-block: 0;
-    }
-
-    :is(.glass-dock, .dock-layer-group).vertical .dock-hairline {
-        align-self: stretch;
-        width: 100%;
-        margin-inline: 0;
-    }
-
+    /* The spanning hairline (`<DockSeparator anchor>`) is deleted with
+       its prop: no app passed it. */
     .dock-spacer {
         @apply flex-1;
     }
@@ -145,17 +69,9 @@
         align-items: stretch;
     }
 
-    .dock-layer-group.horizontal.switcher-end {
-        flex-direction: row-reverse;
-    }
-
     .dock-layer-group.vertical {
         flex-direction: column;
         align-items: stretch;
-    }
-
-    .dock-layer-group.vertical.switcher-end {
-        flex-direction: column-reverse;
     }
 
     /* The switcher edge is a HAIRLINE register, not a fused plate. The
@@ -205,16 +121,6 @@
         border-bottom: 1px solid var(--dock-hairline);
     }
 
-    .dock-layer-group.horizontal.switcher-end .dock-layer-switcher {
-        border-right: none;
-        border-left: 1px solid var(--dock-hairline);
-    }
-
-    .dock-layer-group.vertical.switcher-end .dock-layer-switcher {
-        border-bottom: none;
-        border-top: 1px solid var(--dock-hairline);
-    }
-
     /* The switcher is a reka-ui Tabs contract. The travelling
        `.dock-layer-tab-indicator` (the reka TabsIndicator) now carries the
        active affordance; the switcher is `position: relative` so the indicator's
@@ -237,19 +143,19 @@
         width: var(--dock-layer-tab-size, var(--dock-control-size, 1.75rem));
         height: var(--dock-layer-tab-size, var(--dock-control-size, 1.75rem));
         border: 0;
-        border-radius: var(--dock-layer-tab-radius, var(--radius-sm));
+        border-radius: var(--radius-stadium);
         background: transparent;
         /* The rest glyph lifts OFF the low-contrast
            `--muted-foreground` (which read sub-AA over the now-hairline transparent
            backdrop) to the nav-glyph contrast register: a strong warm-ink tint of
-           the dock foreground (`--dock-fg-on-aurora` → `--foreground`), tempered to
+           the dock's ink, tempered to
            ~78% for the unselected read while staying ≥4.5:1 over the dock substrate.
            The selected tab flips to the full register below. */
         color: var(
             --dock-layer-switcher-glyph,
             color-mix(
                 in srgb,
-                var(--dock-fg-on-aurora, var(--foreground)) 78%,
+                var(--dock-ink, var(--foreground)) 78%,
                 transparent
             )
         );
@@ -276,51 +182,24 @@
 
     @media (hover: hover) {
         :where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab:hover {
-            background: var(
-                --dock-layer-switcher-hover,
-                color-mix(in srgb, var(--accent) 30%, transparent)
-            );
-            color: var(--dock-fg-on-aurora, var(--foreground));
+            background: color-mix(in srgb, var(--dock-ink, var(--foreground)) var(--dock-hover-step), transparent);
+            color: var(--dock-ink, var(--foreground));
         }
     }
 
-    /* KEEP the active glyph tint on the selected tab (reka emits
-       `data-state="active"` + `aria-selected="true"`); the per-button active
-       BACKGROUND is RETIRED — the travelling indicator carries that affordance.
-       The selected glyph reads the full warm-ink register (the
-       nav-glyph contrast canon), deferring the exact accent to the
-       root via `--dock-layer-switcher-glyph-active` (defaults to the dock foreground, NOT
-       a saturated brand `--primary`). */
+    /* The selected tab's glyph, on the mark that travels to it, is the card's colour. */
     :where(.glass-dock, .dock-layer-group)
         .dock-layer-switcher
         .dock-layer-tab[aria-selected="true"] {
-        color: var(
-            --dock-layer-switcher-glyph-active,
-            var(--dock-fg-on-aurora, var(--foreground))
-        );
+        color: var(--card);
     }
 
     /* The dock control focus-ring contract does not cover
        `.dock-layer-tab` (the switcher tab is not in the `.dock-icon-button` family).
        The roving tabindex means only the active tab is in the tab order; a
-       focus-visible tab paints the shared dock ring.
-
-       [2026-08-24 · BK #47 W8 MATERIAL] Re-pointed onto `outline` with the rest of the
-       ring register. ~~`box-shadow: var(--focus-ring-shadow); outline: none;`~~ — this
-       rule was the SECOND site of the one-property collision, and ~~the worse of the
-       two~~ — [2026-08-28 · BK π-CURE · R3] the worse of the FIRST TWO. The figure is
-       struck because it was a count of the sites W8 FOUND, stated as if it were the
-       count of sites that existed: the π band measured a THIRD on
-       `.dock-dropdown-trigger.menu__trigger`, where `glass/overlay-plate.css:120` paired
-       the same shadow ring with the same `outline: none` and painted three concentric
-       rings at one focus. It is cured there now, in this rule's image. The worse-of-two
-       claim below stands on its own merits and is not re-ranked against the third:
-       the switcher tab carries an active-state background and elevation of its own, so a
-       `box-shadow` ring here was competing with the very paint that says which tab is
-       selected. Reading the same `--dock-ring-*` trio the control families read is also
-       what makes "the shared dock ring" in the sentence above true — it was reaching
-       past the dock's own register to the house token, so a consumer retuning
-       `--dock-ring-color` moved every dock control EXCEPT this one. */
+       focus-visible tab paints the shared dock ring: the same `--dock-ring-*` trio the
+       control families read, on `outline`, so a consumer retuning `--dock-ring-color`
+       moves this tab with every other dock control. */
     :where(.glass-dock, .dock-layer-group) .dock-layer-switcher [role="tab"]:focus-visible {
         outline: var(--dock-ring-width) solid var(--dock-ring-color);
         outline-offset: var(--dock-ring-offset);
@@ -340,25 +219,20 @@
 
        (D5 one-clock) — a switcher tab switch is a DISCRETE selection (the user
        picks a pane), NOT the box collapse↔expand morph, so the indicator glides on the
-       `--spring-dock` register (the SAME curve `SegmentedTabs`' indicator rides),
-       never a fixed-linear `--dock-motion-resize` timer. */
+       `--spring-dock` register (the SAME curve `SegmentedTabs`' indicator rides), not a timer of its own. */
     :where(.glass-dock, .dock-layer-group) .dock-layer-switcher .dock-layer-tab-indicator {
         position: absolute;
         left: 0;
         top: 0;
         width: var(--dock-layer-tab-size, var(--dock-control-size, 1.75rem));
         opacity: 0;
-        border-radius: var(--dock-layer-tab-radius, var(--radius-sm));
-        /* The travelling indicator paints the glass-register
-           `--dock-layer-switcher-active` (defaults to `--glass-plate-floating`, the
-           "selected reads as glass" register). The inline fallback is the SAME
-           glass tier — NOT the saturated `--primary 15%` warm-red mix. This token
-           rule is the sole paint (no baked plate utility to inherit). */
-        background: var(--dock-layer-switcher-active, var(--glass-plate-floating));
-        transition:
-            width var(--spring-dock-duration) var(--spring-dock),
-            height var(--spring-dock-duration) var(--spring-dock),
-            translate var(--spring-dock-duration) var(--spring-dock);
+        border-radius: var(--radius-stadium);
+        /* The mark: the ink, at full strength, as on every dock seat. */
+        background: var(--dock-ink, var(--foreground));
+        /* No size property in a dock transition. Every tab is one size
+           (`--dock-layer-tab-size` on both axes, below), so the indicator's width and
+           height never change from tab to tab; it travels by `translate` alone. */
+        transition: translate var(--spring-dock-duration) var(--spring-dock);
         pointer-events: none;
     }
 

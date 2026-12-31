@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import {
     computed,
+    useAttrs,
     type ButtonHTMLAttributes,
-    type Component,
-    type CSSProperties,
     type HTMLAttributes,
 } from "vue";
 import { Primitive } from "reka-ui";
 import { cn } from "../_shared/class-names";
-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { DOCK_SEAT_ATTR } from "./constants";
 
 /**
@@ -60,10 +58,9 @@ const props = withDefaults(
          * suppressed — so the row geometry holds and AT can still discover it.
          */
         disabled?: boolean;
-        /** Host tag/component (reka-ui Primitive `as`; default "button"). */
-        as?: string | Component;
-        /** Merge props onto a slotted child instead of rendering a host tag. */
-        asChild?: boolean;
+        // `as` and `asChild` are no props. The host is a button, and a host tag passed
+        // through the attributes (`as="a"` with an `href`) still reaches it. `type` stays:
+        // value.js passes `type="submit"` (SlugEditLayer.vue).
         class?: HTMLAttributes["class"];
     }>(),
     {
@@ -75,23 +72,19 @@ const props = withDefaults(
         active: undefined,
         type: "button",
         disabled: false,
-        as: "button",
-        asChild: false,
     },
 );
 
 const isTab = computed(() => props.shape === "tab");
 
-// The icon shape composes the full glass-capsule register (hover-lift + press +
-// the selected `.glass-capsule` seat); the tab shape reads its own de-red'd glass
-// hover register (`.dock-tab-button`, dock-controls/tab-button.css). No light follows
-// the pointer on either.
+// The icon shape's selected seat composes `.glass-capsule`; the tab shape reads its own
+// hover register (`.dock-tab-button`, controls/tab-button.css). No dock control carries a
+// catch-light: the hover is one fill.
 const classes = computed(() =>
     isTab.value
         ? cn("dock-tab-button", props.class)
         : cn(
-              "dock-icon-button glass-capsule-hover",
-              { "glass-capsule": props.active },
+              "dock-icon-button",
               { "dock-icon-button--compact": props.compact },
               props.class,
           ),
@@ -118,29 +111,10 @@ const stateAttrs = computed(() => ({
     ...(props.disabled ? { "aria-disabled": "true" } : {}),
 }));
 
-// `type` is a <button>-only attribute; emit it only when the host is a button.
-const hostAttrs = computed(() =>
-    !props.asChild && props.as === "button" ? { type: props.type } : {},
-);
-
-// The ONE interruptible spring-press (the icon shape). `useLiquidPress` composes
-// its private spring driver reaches kf `SpringProgress`, so a rapid re-press
-// re-seats the LIVE (position, velocity) — the iOS velocity-continuous contract.
-// It rides the `press` SPRING_PRESETS row (its default) on the squishy register (its
-// default) and writes `--dock-press-t` the dock-controls CSS reads to couple the
-// darken to the spring physics. The CSS `:active` register stays the no-JS floor;
-// `useLiquidPress` is compositor-only, and under reduced motion writes no scale. The
-// tab shape reads its own CSS press register.
-const press = useLiquidPress({
-    disabled: () => props.disabled || isTab.value,
-    pressVar: "--dock-press-t",
-    shrinkDepth: 0.04,
-    maxStretch: 1.03,
-});
-
-const hostStyle = computed<CSSProperties>(() =>
-    isTab.value ? {} : press.pressStyle.value,
-);
+// `type` is a <button>-only attribute: a seat whose host tag comes through its attributes
+// (`as="a"` with an `href`) keeps its anchor and takes none.
+const attrs = useAttrs();
+const hostAttrs = computed(() => (attrs.as === undefined || attrs.as === "button" ? { type: props.type } : {}));
 
 function blockDisabledActivation(event: MouseEvent): void {
     if (!props.disabled) return;
@@ -155,20 +129,9 @@ function blockDisabledActivation(event: MouseEvent): void {
 
 <template>
     <Primitive
-        :as="as"
-        :as-child="asChild"
+        as="button"
         v-bind="{ ...hostAttrs, ...stateAttrs }"
         :class="classes"
-        :style="hostStyle"
-        :data-press-armed="!isTab && press.armed ? '' : undefined"
-        @pointerdown="press.handlers.onPointerdown"
-        @pointerup="press.handlers.onPointerup"
-        @pointercancel="press.handlers.onPointercancel"
-        @pointerleave="press.handlers.onPointerleave"
-        @pointerenter="press.handlers.onPointerenter"
-        @keydown="press.handlers.onKeydown"
-        @keyup="press.handlers.onKeyup"
-        @blur="press.handlers.onBlur"
         @click.capture="blockDisabledActivation"
     >
         <slot />

@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { useMediaQuery } from "@vueuse/core";
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import { deepActive } from "../_shared/focus";
-import { useDockSpring } from "./composables/useDockSpring";
-import { DOCK_SPRING } from "./constants";
+import { useOptionalDockContext } from "./composables/dockContext";
 import {
     provideDockCrossfadeContext,
     type DockFaceDescriptor,
@@ -14,13 +12,8 @@ import {
 /**
  * <DockCrossfade:active> is the thin controlled face-swap core.
  *
- * The content layer hosts ONE active face; a switch is a two-child OPACITY OVERLAP on
- * the per-face `--dock-t` scalar — driven by the ONE dock spring (`useDockSpring`,
- * velocity-continuous + interruptible), not a UA-eased View Transition. The reserved
- * box is sized to the peak face as a
- * MEASURE-ONCE `min-block-size` (a running max — NOT a per-swap FLIP). A dissolving
- * focus-holding face transfers focus to its successor, else the body
- * (un-inert-before-focus is load-bearing).
+ * One face shows; a switch trades two by opacity (crossfade.css). Outside a dock the box is
+ * held at the tallest face it has shown.
  *
  * Faces register through the crossfade context (`<DockLayer>` children). Where a switcher
  * exists, `useSelectionGroup` (the switcher run) drives `:active` — the composing
@@ -83,12 +76,15 @@ provideDockCrossfadeContext({ register, unregister, activeId, leavingId, faces }
 //    registered host's `scrollHeight`/`scrollWidth` (the intrinsic content extent —
 //    robust for the inactive absolute-stretched panes a `getBoundingClientRect` would
 //    read circularly). Only WIDENS (never shrinks below the tallest face seen). ──
+/* Inside a dock the dock's own travel follows the faces' sizes, so nothing is reserved. */
+const inDock = !!useOptionalDockContext();
 const peak = ref(0);
 const reserveProp = computed(() =>
     props.reserve === "inline" ? "min-inline-size" : "min-block-size",
 );
 
 function measurePeak(): void {
+    if (inDock) return;
     let max = 0;
     for (const { el } of registry.value.values()) {
         const size = props.reserve === "inline" ? el.scrollWidth : el.scrollHeight;
@@ -106,145 +102,24 @@ const reserveStyle = computed<Record<string, string> | undefined>(() =>
         : undefined,
 );
 
-useResizeObserver(rootEl, () => measurePeak());
-
-// ── The interruptible crossfade spring. Composes the ONE `useDockSpring` factory (the
-//    band's sole `new SpringProgress` site — NO second engine, the dock-single-engine
-//    fence). A re-toggle mid-flight re-bases the fresh episode onto the live velocity
-//    (the iOS interruptible-physics continuity), preserving each face's current painted
-//    opacity so ping-pong and distinct-third switches never hard-cut. ──
-const spring = useDockSpring({
-    response: DOCK_SPRING.response,
-    dampingFraction: DOCK_SPRING.dampingFraction,
-});
+if (!inDock) useResizeObserver(rootEl, () => measurePeak());
 
 function faceEl(id: string | null): HTMLElement | undefined {
     return id ? registry.value.get(id)?.el : undefined;
 }
 
-function writeT(id: string | null, t: number): void {
-    faceEl(id)?.style.setProperty("--dock-t", `${t}`);
-}
-
-function clearT(id: string | null): void {
-    faceEl(id)?.style.removeProperty("--dock-t");
-}
-
-function clamp01(v: number): number {
-    return v < 0 ? 0 : v > 1 ? 1 : v;
-}
-
-const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-let settleCrossfade: (() => void) | null = null;
-let activeSlope = 1;
-
-watch(prefersReducedMotion, (reduced) => {
-    if (!reduced) return;
-    spring.dispose();
-    settleCrossfade?.();
-});
-
-/**
- * X4 — a dissolving focus-holding face transfers focus to its SUCCESSOR (the entering
- * face host, a `tabindex="-1"` landing pad), else the body. Runs AFTER the entering face
- * is un-inert (a `nextTick` past the reactive `is-active` flip) so the routed focus lands
- * on a reachable node — the un-inert-before-focus ordering is load-bearing (focusing an
- * `[inert]` host is a no-op). Only fires when the leaving face actually holds focus (a
- * mouse-driven swap leaves focus where it is). The face host is the landing pad, not the
- * first control inside it, so a keyboard/AT user lands at the top of the revealed pane.
- */
-async function transferFocusOnDissolve(fromId: string, toId: string): Promise<void> {
-    if (typeof document === "undefined") return;
-    const fromHost = faceEl(fromId);
+// The swap: the two faces trade by opacity on the sheet's own transitions (crossfade.css). The
+// leaving face keeps its place until its fade has run. A leaving face that holds focus hands
+// it to the entering one once that face is live.
+watch(activeId, async (next, prev) => {
+    measurePeak();
+    leavingId.value = prev;
+    const from = faceEl(prev);
     const held = deepActive();
-    if (!fromHost || !held || !fromHost.contains(held)) return;
     await nextTick();
-    (faceEl(toId) ?? document.body).focus?.();
-}
-
-watch(
-    activeId,
-    (next, prev) => {
-        if (next === prev) return;
-        measurePeak();
-
-        const enterHost = faceEl(next);
-        const leaveHost = faceEl(prev);
-
-        // No overlap partner (a face not yet mounted, or a first controlled paint):
-        // land the new active flush, no crossfade.
-        if (!enterHost || !leaveHost) {
-            leavingId.value = null;
-            clearT(next);
-            activeSlope = 1;
-            return;
-        }
-
-        // Snap any STALE leaving face (a rapid third swap) to idle so at most two faces
-        // ever animate — the two-child invariant.
-        const stale = leavingId.value;
-        const enterT = Number.parseFloat(enterHost.style.getPropertyValue("--dock-t"));
-        const leaveT = Number.parseFloat(leaveHost.style.getPropertyValue("--dock-t"));
-        const enterStart =
-            stale === next && Number.isFinite(enterT) ? 1 - clamp01(enterT) : 0;
-        const leaveStart = Number.isFinite(leaveT) ? clamp01(leaveT) : 1;
-        if (stale && stale !== next && stale !== prev) clearT(stale);
-
-        leavingId.value = prev;
-
-        // Preserve each face's own painted opacity. A ping-pong face enters from its
-        // live leaving opacity; on a distinct third switch, the partially-entered face
-        // leaves from that partial value instead of jumping back to fully opaque.
-        writeT(next, enterStart);
-        writeT(prev, 1 - leaveStart);
-
-        void transferFocusOnDissolve(prev, next);
-
-        // Arm the two-child opacity overlap ([data-crossfading] gates the `--dock-t`
-        // opacity rules; at rest the active face is a plain `opacity: 1`).
-        rootEl.value?.setAttribute("data-crossfading", "");
-
-        const settle = (): void => {
-            clearT(next);
-            clearT(prev);
-            rootEl.value?.removeAttribute("data-crossfading");
-            leavingId.value = null;
-            activeSlope = 1;
-            if (settleCrossfade === settle) settleCrossfade = null;
-        };
-        settleCrossfade = settle;
-
-        // PRM — snap: entering full, leaving gone, zero in-between frames (fade-keeps/
-        // transform-drops; there is no transform here, so PRM is an instant swap).
-        if (prefersReducedMotion.value) {
-            settle();
-            return;
-        }
-
-        const inheritedVelocityScale =
-            leaveStart > 0.001 ? -activeSlope / leaveStart : 0;
-        activeSlope = 1 - enterStart;
-        spring.playTo(0, 1, {
-            inheritVelocityScale: inheritedVelocityScale,
-            onFrame: (progress: number) => {
-                // Clamp the opacity drive to [0,1]: the spring's ζ<1 overshoot is a box-
-                // morph affordance, meaningless for a cross-dissolve (opacity must reach 1
-                // and hold — an overshoot would flicker the leaving face back at
-                // `1 - 1.03 → 0` clamp boundaries during the ring-down).
-                writeT(
-                    next,
-                    clamp01(enterStart + (1 - enterStart) * progress),
-                );
-                writeT(prev, clamp01(1 - leaveStart * (1 - progress)));
-            },
-            onSettle: settle,
-        });
-    },
-);
-
-onBeforeUnmount(() => {
-    spring.dispose();
-    settleCrossfade = null;
+    if (from && held && from.contains(held)) (faceEl(next) ?? document.body).focus?.();
+    await Promise.allSettled((from?.getAnimations() ?? []).map((a) => a.finished));
+    if (leavingId.value === prev) leavingId.value = null;
 });
 
 // The switcher (a composing `<DockLayerGroup>`) reads the registered face

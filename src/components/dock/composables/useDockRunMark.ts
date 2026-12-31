@@ -1,305 +1,146 @@
-// The run's ACTIVE MARK — one selected plate per navigation run, gliding between seats.
+// A choice in a navigation run. Each seat paints its own mark by its `aria-current` (RouterLink
+// sets it); this draws what crosses between them. The leaving seat hands its fill to a drop of
+// the same box and colour, which slides under the icons to the chosen seat, longer while it is
+// fast, and hands the fill back when it lands. The chosen seat's word turns as the drop's front
+// reaches its centre.
 //
-// A run used as navigation marks its destination with `aria-current` (RouterLink sets it
-// natively) on one of its seats (`DESTINATION`, below).
-// Each seat used to paint its own selected plate, so a change of destination cut: one
-// plate vanished and another appeared. This composable paints ONE plate for the run (the
-// inert `.dock-run-mark` element the run renders while `marked`, run.css) and moves it
-// from the seat it leaves to the seat it reaches on the dock spring.
-//
-// THE MARK IS NOT A SEAT. It is a child of the run, so every enumeration of the run's
-// children reads `isRunSeat` (below), the one place script says so.
-//
-// THE MARK RIDES THE RUN'S OWN COORDINATES. Its box is the run's scrolled content box, so
-// a run that scrolls carries the mark with it natively: no scroll listener, no per-scroll
-// write. Script writes only when the destination changes, a seat resizes, or the run's
-// reading on the root changes: the reserves' yield (run.css, THE RESERVE YIELDS) moves
-// every seat along the run and resizes none.
-//
-// THE MARK READS LAYOUT BOXES, NEVER RECTS. Its lengths are laid out in the run's own
-// coordinates and then carried by every transform and zoom above the run, so they are
-// measured in those coordinates too (`layoutBoxOf`). A viewport rect would carry the
-// scale twice: under a zoom or a scaled stage, a pressed seat, or a dialog still
-// blooming in when the mark first lands.
-//
-// WHY IT TRACKS THE ARRIVING SEAT LIVE. The open seat widens as it is reached (run.css,
-// the volume transfer on `--spring-dock`), so the arriving seat's final box does not exist
-// yet when the change lands. Each frame the mark reads the arriving seat's live box L(t)
-// and draws `start + (L(t) − start) · p(t)`, where p is the dock spring from 0 to 1. At
-// p = 1 it is exactly on the seat, whatever the seat's own transition did meanwhile.
-//
-// THE MARK'S INLINE OFFSET IS LOGICAL. It is written from the run's inline-start edge
-// and painted at `inset-inline-start`, so a run whose direction flips on a live page
-// mirrors its mark with its seats, with no measure: a direction change resizes nothing.
-// The edge is the RUN's inline start, read from the run's own direction: the element the
-// offset is applied on. A seat with a `dir` of its own (a language switch) lies in the
-// run's coordinates like any other.
-//
-// THE FIRST MEASURE WAITS ONE FRAME. Reading a seat's box in the mount task would force
-// the new dock's layout there; the first animation frame runs before the first paint, so
-// the mark is still on its seat in the first frame anyone sees.
-//
-// A seat inside its own scroller (a tab strip in a fading scroll region) is not on the
-// run's coordinates, so it keeps its own plate and the run draws no mark.
-
-import { onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
-
-import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, DOCK_SPRING, dockRunReadingOf } from "../constants";
-import { useDockSpring } from "./useDockSpring";
-
-export interface UseDockRunMarkOptions {
-    /** The run, `.dock-run`: the mark's containing block and scroll port. */
-    runEl: Ref<HTMLElement | null>;
-}
-
-/** The class of the run's mark element (run.css, THE ACTIVE MARK). */
-const DOCK_RUN_MARK_CLASS = "dock-run-mark";
+// The drop is one inert element (`.dock-run-mark`) in the run's scrolled content, so it scrolls
+// with the seats, and it is in the page only while it travels. It moves by `translate`, played
+// by the browser (playTravel): a capsule seen through a capsule, so its ends stay round at any
+// length. Both seats hold their own fill clear until it lands.
+import { nextTick, onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
+import { DOCK_SEAT_ATTR } from "../constants";
+import { dropOf, playTravel, shift, type Travel } from "../../../composables/motion/morph/playTravel";
+import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
 
 /** False for the run's mark, the one child of the run that is not a seat. */
-export function isRunSeat(el: Element): boolean {
-    return !el.classList.contains(DOCK_RUN_MARK_CLASS);
-}
+export const isRunSeat = (el: Element): boolean => !el.classList.contains("dock-run-mark");
+/** A record of the mark alone, added or removed with the comment `v-if` leaves: no seat change. */
+export const isMarkRecord = (r: MutationRecord): boolean =>
+    r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every((n) => n instanceof Comment || (n instanceof Element && !isRunSeat(n)));
 
 const CURRENT = '[aria-current]:not([aria-current="false"])';
-
-/** Where the run's destination stands: a current child of the run, or a declared seat
- * anywhere in the run (a `DockControl` in a site's group or a layer) that is current or holds
- * the current element. A composite the seat rule leaves undeclared (a pager, a step list) is
- * no seat and keeps its own marker; one a site declares is a seat like any other. */
 const SEAT = `[${DOCK_SEAT_ATTR}]`;
 const DESTINATION = `:scope > ${CURRENT}, ${SEAT}${CURRENT}, :scope ${SEAT} ${CURRENT}`;
 
-interface Box {
-    x: number;
-    y: number;
-    w: number;
-    h: number;
-    r: number;
-}
-
-/** True when an element between `el` and `run` clips or scrolls its content. */
-function insideOwnScroller(el: HTMLElement, run: HTMLElement): boolean {
-    for (let node = el.parentElement; node && node !== run; node = node.parentElement) {
-        const style = getComputedStyle(node);
-        if (style.overflowX !== "visible" || style.overflowY !== "visible") return true;
-    }
-    return false;
-}
-
-/** The run's destination: the first rendered `DESTINATION` on its coordinates. */
+const shows = (el: HTMLElement | null): boolean => !!el && el.getClientRects().length > 0;
+/** The run's destination, one that shows before one a folded dock hides, unless it sits in a
+ *  scroller of its own, off the run's coordinates. */
 function destinationOf(run: HTMLElement): HTMLElement | null {
+    let hidden: HTMLElement | null = null;
     for (const el of run.querySelectorAll<HTMLElement>(DESTINATION)) {
-        if (el.getClientRects().length === 0) continue;
-        return insideOwnScroller(el, run) ? null : el;
+        // A dock set inside this one glides its own mark.
+        if (el.closest(".glass-dock") !== run.closest(".glass-dock")) continue;
+        if (!shows(el)) {
+            hidden ??= el;
+            continue;
+        }
+        for (let node = el.parentElement; node && node !== run; node = node.parentElement)
+            if (getComputedStyle(node).overflowX !== "visible") return null;
+        return el;
     }
-    return null;
+    return hidden;
+}
+/** A seat's box in the run's scrolled content: left, top, right, bottom. */
+function boxIn(run: HTMLElement, seat: HTMLElement): number[] {
+    const [r, b] = [run.getBoundingClientRect(), seat.getBoundingClientRect()];
+    const k = run.offsetWidth > 0 ? r.width / run.offsetWidth : 1;
+    const x = (b.left - r.left) / k - run.clientLeft + run.scrollLeft;
+    const y = (b.top - r.top) / k - run.clientTop + run.scrollTop;
+    return [x, y, x + b.width / k, y + b.height / k];
 }
 
-const px = (value: string): number => {
-    const n = Number.parseFloat(value);
-    return Number.isFinite(n) ? n : 0;
+/** What a seat's fill is, or will be once its transition ends. */
+const fillOf = (seat: HTMLElement): string => {
+    const cs = getComputedStyle(seat);
+    const name = seat.matches(":active") ? "press" : matchMedia("(hover: hover)").matches && seat.matches(":hover") ? "hover" : "fill";
+    return cs.getPropertyValue(`--_mark-${name}`);
 };
 
-/**
- * The seat's border box in the run's scrolled content coordinates, in the run's own
- * layout px: offsets summed up the offset-parent chain to the run (the run is always
- * positioned, layers.css, so the chain reaches it). A layout box carries no transform
- * and no zoom of any ancestor or of the seat itself, so the plate written from it is
- * scaled once, by whatever scales the run, and a box read mid-entrance (a dialog that
- * blooms in) is already the box at rest.
- */
-function layoutBoxOf(run: HTMLElement, seat: HTMLElement) {
-    let left = 0;
-    let top = 0;
-    for (let node: HTMLElement = seat; node !== run; ) {
-        left += node.offsetLeft;
-        top += node.offsetTop;
-        const parent = node.offsetParent as HTMLElement | null;
-        if (!parent) break;
-        if (parent !== run) {
-            left += parent.clientLeft;
-            top += parent.clientTop;
-        }
-        node = parent;
-    }
-    return { left, top, width: seat.offsetWidth, height: seat.offsetHeight };
-}
-
-/**
- * The seat's PAINTED plate in the run's scrolled content coordinates: the box its own
- * selected background would fill (its `background-clip` box), at the corner that box
- * takes from the seat's radius. `x` is the offset from the run's inline-start edge.
- */
-function plateOf(run: HTMLElement, seat: HTMLElement, rtl: boolean): Box {
-    const rect = layoutBoxOf(run, seat);
-    const style = getComputedStyle(seat);
-    const clip = style.backgroundClip;
-    const border = clip === "border-box" ? 0 : 1;
-    const padding = clip === "content-box" ? 1 : 0;
-    const left = border * px(style.borderLeftWidth) + padding * px(style.paddingLeft);
-    const right = border * px(style.borderRightWidth) + padding * px(style.paddingRight);
-    const top = border * px(style.borderTopWidth) + padding * px(style.paddingTop);
-    const bottom = border * px(style.borderBottomWidth) + padding * px(style.paddingBottom);
-    const radius = style.borderTopLeftRadius.endsWith("%")
-        ? (px(style.borderTopLeftRadius) / 100) * rect.width
-        : px(style.borderTopLeftRadius);
-    // Offsets ignore scrolling and run from the padding box's left edge at the scroll
-    // origin. Right to left, the inline-start edge is that box's right edge.
-    const x = rtl
-        ? run.clientWidth - (rect.left + rect.width) + right
-        : rect.left + left;
-    return {
-        x,
-        y: rect.top + top,
-        w: Math.max(0, rect.width - left - right),
-        h: Math.max(0, rect.height - top - bottom),
-        r: Math.max(0, radius - Math.max(left, top)),
-    };
-}
-
-const mix = (a: Box, b: Box, t: number): Box => ({
-    x: a.x + (b.x - a.x) * t,
-    y: a.y + (b.y - a.y) * t,
-    w: a.w + (b.w - a.w) * t,
-    h: a.h + (b.h - a.h) * t,
-    r: a.r + (b.r - a.r) * t,
-});
-
-export interface UseDockRunMarkReturn {
-    /** True while the run draws a mark: the run renders its `.dock-run-mark` element. */
-    marked: Readonly<Ref<boolean>>;
-}
-
-export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMarkReturn {
-    const spring = useDockSpring(DOCK_SPRING);
-    const marked = ref(false);
+/** `carried` is true where the lens takes the choice (useDockLens). */
+export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLElement | null>, carried: () => boolean): Readonly<Ref<boolean>> {
+    const travels = ref(false);
     let seat: HTMLElement | null = null;
-    let mark: Box | null = null;
-    let from: Box | null = null;
+    let travel: Travel | null = null;
+    let holds: Animation[] = [];
 
-    function paint(run: HTMLElement, box: Box): void {
-        mark = box;
-        run.style.setProperty("--dock-run-mark-x", `${box.x}px`);
-        run.style.setProperty("--dock-run-mark-y", `${box.y}px`);
-        run.style.setProperty("--dock-run-mark-w", `${box.w}px`);
-        run.style.setProperty("--dock-run-mark-h", `${box.h}px`);
-        run.style.setProperty("--dock-run-mark-r", `${box.r}px`);
-        marked.value = true;
+    function stop(): void {
+        travel?.cancel();
+        travel = null;
+        for (const h of holds) h.cancel();
+        holds = [];
+        travels.value = false;
     }
-
-    function clear(run: HTMLElement): void {
-        spring.dispose();
-        seat = null;
-        mark = null;
-        marked.value = false;
+    /** A seat's own fill stays clear while the drop carries it. */
+    function hold(el: HTMLElement): void {
+        holds.push(el.animate({ backgroundColor: ["transparent", "transparent"] }, { duration: 1, fill: "both" }));
     }
-
-    /** The seat's plate, measured from the run's own inline-start edge. */
-    const plate = (run: HTMLElement, at: HTMLElement): Box =>
-        plateOf(run, at, getComputedStyle(run).direction === "rtl");
-
-    /** Re-read the destination; glide to a new one, re-seat on the same one. */
-    function sync(): void {
+    async function choose(): Promise<void> {
         const run = runEl.value;
         if (!run) return;
-        const next = destinationOf(run);
-        if (!next) {
-            clear(run);
-            return;
+        const [last, next] = [seat, destinationOf(run)];
+        if (next === last) return;
+        if (carried()) {
+            seat = next;
+            return stop();
         }
-        if (next === seat) {
-            if (!spring.live) paint(run, plate(run, next));
-            return;
-        }
-        const start = mark;
+        const now = travel?.drop("mark");
         seat = next;
-        observe(run);
-        if (!start) {
-            paint(run, plate(run, next));
-            return;
-        }
-        from = start;
-        spring.playTo(0, 1, {
-            inheritVelocityScale: 0,
-            onFrame: (p) => {
-                if (seat && from) paint(run, mix(from, plate(run, seat), p));
+        if (!next || !shows(next) || (!now && !shows(last)) || readReducedMotion() || !document.timeline) return stop();
+        const from = now?.at ?? boxIn(run, last!);
+        const was = travel && markEl.value ? getComputedStyle(markEl.value, "::before").backgroundColor : fillOf(last!);
+        // The chosen seat's word holds its rest until the drop's front is over it.
+        const waiting = next.getAnimations({ subtree: true }).filter((a) => a instanceof CSSTransition);
+        hold(next);
+        if (last?.isConnected) hold(last);
+        travels.value = true;
+        await nextTick();
+        const mark = markEl.value;
+        if (seat !== next || !mark) return;
+        const to = boxIn(run, next);
+        // Longer along its way for the stretch and a turned spring's spare, never across it.
+        const [w, h] = [0, 1].map((k) => Math.max(from[k + 2]! - from[k]!, to[k + 2]! - to[k]!) + (Math.abs(to[k]! - from[k]!) > 1 ? 44 : 0)) as [number, number];
+        Object.assign(mark.style, { left: `${to[0]}px`, top: `${to[1]}px`, width: `${w}px`, height: `${h}px` });
+        travel?.cancel();
+        const mine = (travel = playTravel(new Map([["mark", { from, to, v: now?.v }]]), [
+            { el: mark, at: (r) => shift(dropOf(r, "mark")[0]! - to[0]!, dropOf(r, "mark")[1]! - to[1]!) },
+            {
+                el: mark,
+                pseudo: "::before",
+                at: (r) => {
+                    const d = dropOf(r, "mark");
+                    return shift(d[2]! - d[0]! - w, d[3]! - d[1]! - h);
+                },
             },
-            onSettle: () => {
-                if (seat) paint(run, plate(run, seat));
+        ]));
+        const tint = mark.animate({ backgroundColor: [was, fillOf(next)] }, { duration: 200, fill: "both", pseudoElement: "::before" });
+        holds.push(tint);
+        const centre = [(to[0]! + to[2]!) / 2, (to[1]! + to[3]!) / 2];
+        const delay = mine.when((r) => [0, 1].every((k) => r("mark")[k]! <= centre[k]! && centre[k]! <= r("mark")[k + 2]!));
+        for (const a of waiting) a.effect?.updateTiming({ delay });
+        void Promise.all([...mine.animations, tint].map((a) => a.finished)).then(
+            () => {
+                if (travel === mine) stop();
             },
-        });
+            () => {},
+        );
     }
 
     let mutations: MutationObserver | null = null;
-    let geometry: MutationObserver | null = null;
-    let resizes: ResizeObserver | null = null;
-    let firstFrame = 0;
-
-    /**
-     * Watch every box whose size moves the plate: the run, each of its seats (a seat
-     * before the destination that widens or narrows shifts it along the run, though the
-     * destination's own size and the run's do not change) and the destination itself.
-     */
-    function observe(run: HTMLElement): void {
-        if (!resizes) return;
-        resizes.disconnect();
-        resizes.observe(run);
-        for (const child of run.children) if (isRunSeat(child)) resizes.observe(child);
-        if (seat) resizes.observe(seat);
-    }
-
+    let first = 0;
     onMounted(() => {
         const run = runEl.value;
         if (!run) return;
-        // The destination moves when a seat's `aria-current` changes or a seat is added
-        // or removed. A change inside a seat (a label whose text ticks) is neither; its
-        // size, if it changes, reaches the mark through that seat's resize, whichever
-        // seat it is.
         mutations = new MutationObserver((records) => {
-            const seats = records.some((r) => r.type === "childList" && r.target === run);
-            if (seats) observe(run);
-            if (seats || records.some((r) => r.type === "attributes")) sync();
+            if (records.some((r) => !isMarkRecord(r))) void choose();
         });
-        mutations.observe(run, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ["aria-current"],
-        });
-        // The measure writes the run's reading on the dock's root inside its own observer's
-        // delivery; a change of it is read in that delivery's microtask, before the paint.
-        const root = run.closest<HTMLElement>(".glass-dock");
-        if (root) {
-            let reading = dockRunReadingOf(root);
-            geometry = new MutationObserver(() => {
-                const now = dockRunReadingOf(root);
-                if (now === reading) return;
-                reading = now;
-                if (!spring.live) sync();
-            });
-            geometry.observe(root, { attributes: true, attributeFilter: DOCK_RUN_READING_ATTRS });
-        }
-        // Without a ResizeObserver (an embedded or older host) the mark still lands on
-        // each destination change; only a seat's own resize goes unread, as the dock's
-        // endpoints do there (dockMorphMeasure.ts).
-        if (typeof ResizeObserver !== "undefined") {
-            resizes = new ResizeObserver(() => {
-                if (!spring.live) sync();
-            });
-        }
-        firstFrame = requestAnimationFrame(() => {
-            firstFrame = 0;
-            sync();
-        });
+        mutations.observe(run, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+        first = requestAnimationFrame(() => (seat = destinationOf(run)));
     });
-
     onUnmounted(() => {
-        cancelAnimationFrame(firstFrame);
+        cancelAnimationFrame(first);
         mutations?.disconnect();
-        geometry?.disconnect();
-        resizes?.disconnect();
-        spring.dispose();
+        travel?.cancel();
     });
-
-    return { marked: readonly(marked) };
+    return readonly(travels);
 }

@@ -4,6 +4,7 @@ import {
     provide,
     type ComputedRef,
     type InjectionKey,
+    type Ref,
 } from "vue";
 import { createStrictContext } from "../../../composables/context";
 import { DOCK_CONTEXT_LABEL } from "../constants";
@@ -42,11 +43,6 @@ export type DockHoldKind = "morph" | "grasp";
 export interface DockContext {
     id: string;
     orientation: ComputedRef<DockOrientation>;
-    /* ~~`layout`: in-cap arrangement (`linear` row/column vs `grid` tile panel),
-       read by `<DockSeparator>` for the grid section break~~ —
-       [2026-08-12 · BK #47 W1 SURFACE] STRUCK with the `layout` dock prop. The
-       member was WRITE-ONLY on every tree that shipped (`grep` for a reader:
-       zero), and the grid panel it described is gone. */
     /**
      * Acquire a hold token; suppresses timer-based collapse. `kind` defaults to
      * `"morph"` (posture only). Pass `"grasp"` for a live pointer hold — it takes
@@ -83,6 +79,13 @@ const ctx = createStrictContext<DockContext>(
 
 export const { KEY: DOCK_CONTEXT_KEY } = ctx;
 
+/**
+ * The run's control count, handed to the controls preset that wraps a dock
+ * (`<ControlsDock>` provides the ref, `<GlassDock>` writes it). An internal channel: not
+ * exported from the package, and no part of GlassDock's exposed surface.
+ */
+export const DOCK_CONTROL_COUNT_KEY: InjectionKey<Ref<number>> = Symbol("glass-dock-control-count");
+
 export function provideDockContext(context: DockContext): void {
     ctx.provide(context);
 }
@@ -98,8 +101,8 @@ export const useOptionalDockContext = ctx.useOptional;
  * default slot and in `#capsule`, which hides as the dock folds: `<GlassDock>` renders
  * those two slots, and only those, inside `<DockFace>`, which adds no DOM. So what a
  * capsule seat opened closes on the collapse, as what a run seat opened does.
- * `#persistent`, `#persistent-end`, `#collapsed` and
- * `#search` stay painted and live in the collapsed posture, so an overlay opened
+ * `#persistent`, `#persistent-end` and `#collapsed` stay painted and live in the
+ * collapsed posture, so an overlay opened
  * from them is not the collapse's to close (O-102 (3) names the expanded UI's
  * dropdowns). Where a control was authored is a fact of the component tree, so it is
  * read by injection, the way the dock context itself is, and never off the DOM.

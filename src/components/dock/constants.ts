@@ -1,18 +1,6 @@
 // Shared Dock constants. Composables and DI contexts import their motion values
 // and labels from this single owner.
 
-import { springPreset } from "../../composables/motion/spring/springPresets";
-
-/**
- * The ONE dock-morph spring authority — the iOS-26 interruptible-physics tuning the
- * dock morph orchestrator and controlled face crossfade both read. Co-located here so
- * the `response`/`damping` pair is defined once.
- */
-export const DOCK_SPRING = {
-    response: springPreset("dock").response,
-    dampingFraction: springPreset("dock").dampingFraction,
-} as const;
-
 /**
  * The OPEN-DISMISSABLE-LAYER probe for the dock's Escape guard (`GlassDock.vue`).
  *
@@ -53,22 +41,16 @@ export const DOCK_LONG_PRESS_MS = 500;
 export const DOCK_LONG_PRESS_SLOP_PX = 10;
 
 /**
- * The idle window: six seconds after mount for a dock mounted open, and after the last
- * hold lets go for a dock that opens on a press or that no pointer or focus has reached
- * since it opened. It is also the longest a dock lingers (`dockLinger`). `useDockState`
- * is its one reader.
+ * The one idle window before an unheld, unhovered dock auto-collapses: six seconds
+ * after the pointer and focus leave it, or after mount for a dock mounted open. Long
+ * enough that a reader who steps away to the page and comes back finds the dock still
+ * open. `useDockState` is its one reader.
  */
 export const DOCK_COLLAPSE_DELAY_MS = 6000;
 
-/**
- * How long an unheld dock that a hover or a focus opened waits before it folds, for a
- * dwell of `dwellMs`, the time the pointer or focus spent inside it since it opened:
- * half the dwell, at least 400 ms and at most `DOCK_COLLAPSE_DELAY_MS`. A sweep past
- * folds soon after; a reader who worked in the dock finds it waiting.
- */
-export function dockLinger(dwellMs: number): number {
-    return Math.min(DOCK_COLLAPSE_DELAY_MS, Math.max(400, dwellMs / 2));
-}
+/** The wait of a dock a hover or a focus opened: 2.4 s after both leave it. A press, a mount
+ *  open and a host's `expand()` keep the one idle window above (the `--dock-linger` token). */
+export const DOCK_HOVER_LINGER_MS = 2400;
 
 /* Morph-settle window for the click-integrity guard
  * (`useDockClickIntegrity`). After the dock flips collapsed→expanded (a tap or a
@@ -94,22 +76,23 @@ export const MORPH_SETTLE_MS = 840;
 export const DOCK_SEAT_ATTR = "data-glass-dock-seat";
 
 /**
- * THE RUN'S READING, as the measure last wrote it on the dock's root (dockMorphMeasure.ts,
- * `publishYield`): the fit flag, the plain flag and the lengths that set a vertical run's
- * yielded padding and the open seat's bound, as one string. A change in it can move every
- * seat along the run without resizing one (the yield of the reserves), so the run's hold
- * (useDockRun.ts) and its mark (useDockRunMark.ts) re-read the run when it changes,
- * observing these attributes.
+ * THE RUN'S READING, as the carrier last wrote it on the dock's root (useDockBody.ts, the
+ * fit law): the fit flag, the plain flag and a vertical run's yielded padding, as one
+ * string. A change in it can move every seat along the run without resizing one (the
+ * yield of the reserves), so the run's hold (useDockRun.ts) and its mark
+ * (useDockRunMark.ts) re-read the run when it changes, observing these attributes.
  */
 export const DOCK_RUN_READING_ATTRS = ["style", "data-run-fits", "data-run"];
 
 export function dockRunReadingOf(root: HTMLElement): string {
-    const style = root.style;
     return [
         root.hasAttribute("data-run-fits"),
         root.getAttribute("data-run"),
-        ...["--dock-run-room-block", "--_dock-run-port", "--_dock-run-beside"].map(
-            (name) => style.getPropertyValue(name),
-        ),
+        root.style.getPropertyValue("--dock-run-room-block"),
     ].join(" ");
 }
+
+/** A region that stands in glass of its own beside the dock: the capsule, and a persistent
+ *  region with a `<DockSeparator>` at its inner edge, which then draws nothing. */
+export const DOCK_PIECE_SELECTOR =
+    ".dock-capsule, .dock-persistent-end:has(.dock-separator:first-child), .dock-persistent-start:has(.dock-separator:last-child)";

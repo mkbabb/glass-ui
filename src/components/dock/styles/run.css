@@ -20,7 +20,7 @@
  *
  * THE LATTICE. Every seat occupies an integer number of ONE pitch
  *
- *     P = --dock-seat + --dock-run-gap
+ *     P = --dock-control-size + --dock-run-gap
  *
  * so detents, reach anchors and the exchange are modular arithmetic rather than a
  * measured census. Seat i rests at `(i−1)·P + [openIdx<i]·(m−1)·P` — a multiple of P
@@ -41,9 +41,8 @@
  * it moves (useDockRun.ts), wherever the run can scroll to centre it. A run takes no room
  * at its ends: a seat near an end whose centre the run cannot reach rests with the run
  * flush at that end, the end seat whole beside the reserve, as the engine clamps a snap
- * position to the scroll range. Its open seat leaves a pitch of the port to the seats
- * either side (THE OPEN SEAT GIVES WAY, below). The scroll padding is the reserve on both
- * sides, so it moves no centre.
+ * position to the scroll range. The scroll padding is the reserve on both sides, so it
+ * moves no centre.
  *
  * THE PEEK IS GENERIC ON BOTH EDGES. Around a centred seat of width s each edge is cut at
  * `(V/2 − s/2) mod P` from the next seat out, and on the gap-width residue of port widths
@@ -72,28 +71,9 @@
        All series-derived, all `calc()` — never a literal px pitch, which breaks at a
        non-16px root the moment a consumer sets one.
 
-       `--dock-seat` and `--dock-run-gap` BIND to the density-painted box rather than
-       restating its numbers. This is deliberate and it is the difference between a
-       lattice that is exact and a lattice that merely agrees with today's paint: bind
-       the pitch to the seat and P is correct on EVERY register the density cascade can
-       reach (fine, coarse, `[data-preset="cockpit"]`, a consumer `--dock-mobile-scale`)
-       without a single re-derivation. Restate 44 and 8 as literals and the lattice is
-       right on one register and silently wrong on the other four.
-
-       GF-DOCK's stated literals — seat 44, gap 8→4 ≤768, P 52/48 — are the PROPORTION
-       target, and they are W9's to land under paint acceptance: the fine-pointer
-       control is 2.5rem today, and growing every dock in the library from 40px to 44px
-       is a photometered act, not a token rename. W2 already landed the half of that
-       pair which the lattice cannot do without: post-W2 the COARSE seat computes
-       `max(40px × 1, 44px) = 44px`, exactly `--dock-touch-target`, so P is exact on the
-       one viewport class GF-DOCK measured it false on (46.8 vs 44 under the struck
-       ×1.17). See density.css's coarse register. */
+       The pitch is the seat's own size (`--dock-control-size`, density.css) and this gap. */
     .glass-dock {
-        --dock-seat: var(--dock-control-size);
-        /* [2026-08-24 · BK #47 W9 PROPORTION] The RUN's gap takes the proportion target
-           — 0.5rem (8px), from ~~`var(--dock-layer-gap, 0.375rem)`~~ (6px) — and it
-           takes it HERE, on the run's own token, which is the whole reason W3 declared
-           a second name for a number that was identical at the time.
+        /* The RUN's gap is 0.5rem (8px), on the run's own token.
 
            `--dock-layer-gap` is the DOCK FAMILY's gap: it spaces the persistent
            regions, the layer group, the switcher, the stack. Retuning it to hit the
@@ -114,18 +94,6 @@
            unit captured none. It is enqueued as π-PROPORTION. The lattice does not need
            it — P is exact at whatever `--dock-control-size` resolves to. */
         --dock-run-gap: 0.5rem;
-        --dock-pitch: calc(var(--dock-seat) + var(--dock-run-gap));
-        /* The open seat's width in PITCHES — authored, never measured. This integer is
-           the specific mechanism that keeps a seat census from re-entering by the back
-           door: the open seat is `m·P − gap` wide BY DECLARATION, so its extent is
-           known before layout and every downstream seat's offset stays a multiple of P.
-           Per-orientation: 3 inline. A vertical dock takes 2 (below) — at m=3 a block-axis
-           open seat is 148px tall around a 24px glyph and an 11.5px label, which is a
-           proportion violation with no affordance bought. */
-        --dock-open-pitches: 3;
-        --dock-open-seat: calc(
-            var(--dock-open-pitches) * var(--dock-pitch) - var(--dock-run-gap)
-        );
         /* THE RUN'S RESERVE, per axis: the ring a keyboard-focused seat paints past its
            layout box (the run rule below says why a scroll port needs it). No seat
            scales on hover, so the ring is the whole of that ink, on every seat. Declared
@@ -138,9 +106,11 @@
         --dock-run-reserve-inline: round(up, var(--dock-ring-reserve), 1px);
         --dock-run-reserve-block: round(up, var(--dock-ring-reserve), 1px);
     }
-
-    .glass-dock.vertical {
-        --dock-open-pitches: 2;
+    /* A side dock's run shows whole seats, so its clip may stand as far out as the next seat is:
+       the arc at its ends then clears a badge on a seat's corner. */
+    .glass-dock.expanded.vertical {
+        --dock-run-reserve-inline: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
+        --dock-run-reserve-block: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
     }
 
     /* ── THE BUDGET LAW ──────────────────────────────────────────────────────────
@@ -150,6 +120,7 @@
        grid `min-content` floors that would otherwise stop the port from ever shrinking
        below its content — the floor that makes an `overflow: auto` box silently refuse
        to scroll. */
+    .glass-dock > .dock-controls,
     .glass-dock > .dock-controls > .dock-layers {
         flex: 1 1 auto;
         min-inline-size: 0;
@@ -169,32 +140,31 @@
        beside a persistent region holds in both postures. These rules are the
        one owner of the layers' scroll-axis margins (`morph.css`'s empty-summary
        collapse zeroes them). */
-    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-layers {
+    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls {
         margin-inline: max(
             0px,
             var(--dock-run-reserve-inline) - var(--dock-padding-inline, 0.5rem)
         );
     }
 
-    .glass-dock:not(.vertical) > .dock-controls > .dock-persistent + .dock-layers {
+    .glass-dock:not(.vertical) > .dock-persistent + .dock-controls {
         margin-inline-start: var(--dock-layer-gap, 0.375rem);
     }
 
-    .glass-dock:not(.vertical):not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+    .glass-dock:not(.vertical):not(.collapsed) > .dock-persistent + .dock-controls {
         margin-inline-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
     }
 
-    .glass-dock:not(.vertical) > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+    .glass-dock:not(.vertical) > .dock-controls:has(+ .dock-persistent-end) {
         margin-inline-end: var(--dock-layer-gap, 0.375rem);
     }
 
     .glass-dock:not(.vertical):not(.collapsed)
-        > .dock-controls
-        > .dock-layers:has(+ .dock-persistent-end) {
+        > .dock-controls:has(+ .dock-persistent-end) {
         margin-inline-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
     }
 
-    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-layers {
+    .glass-dock.vertical:not(.collapsed) > .dock-controls {
         /* A vertical dock's end pad is its side pad (morph.css, THE ENDS MATCH THE
            SIDES). */
         margin-block: max(
@@ -203,39 +173,27 @@
         );
     }
 
-    .glass-dock.vertical > .dock-controls > .dock-persistent + .dock-layers {
+    .glass-dock.vertical > .dock-persistent + .dock-controls {
         margin-block-start: var(--dock-layer-gap, 0.375rem);
     }
 
-    .glass-dock.vertical:not(.collapsed) > .dock-controls > .dock-persistent + .dock-layers {
+    .glass-dock.vertical:not(.collapsed) > .dock-persistent + .dock-controls {
         margin-block-start: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
     }
 
-    .glass-dock.vertical > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
+    .glass-dock.vertical > .dock-controls:has(+ .dock-persistent-end) {
         margin-block-end: var(--dock-layer-gap, 0.375rem);
     }
 
     .glass-dock.vertical:not(.collapsed)
-        > .dock-controls
-        > .dock-layers:has(+ .dock-persistent-end) {
+        > .dock-controls:has(+ .dock-persistent-end) {
         margin-block-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-block));
-    }
-
-    /* Which of the run's scroll-axis edges is the plate's own edge (1) and which lies
-       past a persistent region (0). THE RUN'S CLIP, under W5 below, rounds only the
-       former. */
-    .glass-dock > .dock-controls > .dock-persistent + .dock-layers {
-        --dock-run-edge-start: 0;
-    }
-
-    .glass-dock > .dock-controls > .dock-layers:has(+ .dock-persistent-end) {
-        --dock-run-edge-end: 0;
     }
 
     /* Counted chrome. The persistent regions are the leading aperture and the trailing
        utility group: in-flow in both postures, never seats, never flexible. Stating it
        is what makes the law falsifiable — a second `flex: 1` member REDs G-DOCK-BUDGET. */
-    .glass-dock > .dock-controls > .dock-persistent {
+    .glass-dock > .dock-persistent {
         flex: 0 0 auto;
     }
 
@@ -301,12 +259,8 @@
            reads by exactly the ring's extent, and the equal negative `margin-block` hands
            the growth straight back to the parent, so the run's OUTER box, the seats' own
            positions and the whole lattice are byte-unchanged — only the clip rectangle
-           moves. ~~That paragraph holds on EVERY run.~~ — [2026-08-29 · BK π-RERUN-R2] It
-           holds only on a run whose cross size is AUTO, and the re-capture measured the
-           two that are not (see `box-sizing` directly below): a padding reserve on a
-           border box someone else has already fixed eats the CONTENT box instead of
-           growing the padding box, and the negative margin then only shifts the box. The
-           declaration below is what makes the paragraph true as written.
+           moves. On a run whose cross size is fixed elsewhere, a padding reserve would eat
+           the content box instead; the `box-sizing` declaration below covers that case.
            Nothing above clips it back: `.glass-dock` is `overflow: visible`
            (shell.css) with its aperture deleted, which the census corroborates by finding
            persistent-region seats unclipped. The 4px lands inside the dock's own
@@ -367,6 +321,11 @@
         gap: var(--dock-run-gap);
     }
 
+    /* A seat that scrolls out is cut by the glass's own arc: the scroller's corners are
+       concentric with the dock's, at both ends, beside a seat that stays too. */
+    .glass-dock .dock-layers > .dock-run {
+        border-radius: calc(var(--_dock-corner, 9999px) - var(--dock-padding-inline) + var(--dock-run-reserve-inline));
+    }
     .glass-dock :where(.dock-layers) > .dock-run::-webkit-scrollbar {
         display: none;
     }
@@ -389,19 +348,24 @@
        seats at the settle, and a bottom-anchored dock's leaving summary misses its rest
        on the first frame of the expand under an ancestor `zoom` in WebKit.
 
-       THE RESERVE YIELDS TO THE ROOM LEFT WHEN EVERY SEAT SHOWS, down to the ring.
-       `--dock-run-yield` is the boxes' flex shrink: 1 under `data-run-fits` (the seats'
-       span is no longer than the port, `useDockExpandedSize`, dockMorphMeasure.ts), 0
-       otherwise, so a run whose seats overflow keeps both reserves whole and scrolls
-       them. The leading reserve is a box for this too: `::before` takes back the leading
-       padding by its own margin, so at full size it is the padding's twin and moves
-       nothing, and the two boxes shrink as one flex pair, equally. A yielded box never
-       falls under the ring's reach (`--dock-ring-reserve`), so a run whose seats show
-       but leave less than a ring's room at each end scrolls at most twice the ring's
-       reach, and reach (`useDockRun`) brings a focused end seat's whole ring into view.
-       Its cap animations are off (`data-run-fits`, THE CAP RUNS ONLY ON A RUN THAT HIDES
-       SOMETHING), so it rests round. The boxes' declared size is the reserve in either
-       state, so the dock's own content size never reads the yield. */
+       THE RESERVE YIELDS TO THE ROOM LEFT WHEN EVERY SEAT SHOWS, and a run whose seats
+       all show is not a scroll port. `--dock-run-yield` is the boxes' flex
+       shrink: 1 under `data-run-fits` (the seats' span is no longer than the run's client
+       box, read by the carrier, useDockBody), 0 otherwise, so a run whose seats overflow
+       keeps both reserves whole and scrolls them. The leading reserve is a box for this
+       too: `::before` takes back the leading padding by its own margin, so at full size it
+       is the padding's twin and moves nothing, and the two boxes shrink as one flex pair,
+       equally, so the run still narrows with its room. Under the flag the run's overflow is
+       visible on both axes (the rule after the vertical run's): it hides nothing, so it has
+       nothing to scroll, and a focused end seat's ring paints whole over the reserve at
+       offset 0. The promise this replaces, that a fitting run keeps up to two rings of
+       scroll and `reach` spends them on focus, moved every seat 4 px when the end seat was
+       pressed; `reach` (useDockRun) now returns at once on a run that fits. The lanes still
+       cut at the plate, and the fit read (`span <= clientWidth`) does not read the overflow
+       value, so the flag never reads its own consequence. Its cap animations are off
+       (`data-run-fits`, THE CAP RUNS ONLY ON A RUN THAT HIDES SOMETHING), so it rests
+       round. The boxes' declared size is the reserve in either state, so the dock's own
+       content size never reads the yield. */
     .glass-dock {
         --dock-run-yield: 0;
     }
@@ -427,13 +391,11 @@
        port a morph moves). The run's border box is fixed by its margins, not its
        padding, so shrinking the padding leaves the port where it is. Under
        `data-run-fits` each end's reserve is the smaller of the reserve and half the room
-       the seats leave, `--dock-run-room-block` (dockMorphMeasure.ts, from the same
+       the seats leave, `--dock-run-room-block` (the carrier, useDockBody.ts, from the same
        reading that sets the flag), so the flag and `scrollHeight = clientHeight` are one
-       fact. The flag and the room are the expanded run's reading at rest, held through
-       every morph (`publishYield`), so the yield the run rests in is the yield it morphs
-       in: no seat moves when a morph starts or settles, and the panes the morph moves
-       never see the run's padding change under them. With less than a ring's room at
-       each end, a focused end seat's ring is cut by up to the ring's reach. */
+       fact. With less than a ring's room at
+       each end a focused end seat's ring paints past the padding, since the run is not a
+       scroll port. */
     .glass-dock.vertical[data-run-fits] :where(.dock-layers) > .dock-run {
         padding-block: min(var(--dock-run-reserve-block), var(--dock-run-room-block, 0px));
     }
@@ -452,6 +414,59 @@
 
     .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run:has(> :not(.dock-run-mark))::after {
         margin-inline: calc(-1 * var(--dock-run-gap)) calc(-1 * var(--dock-run-reserve-inline));
+    }
+
+    /* THE WINDOW IS WHOLE SEATS, AND THE GLASS SHEDS THE LEFTOVER.
+       When the seats do not fit, the run's window is a whole number of seats (an open,
+       scrolling, horizontal run of seats of one size whose fit law fails: `data-run-whole`).
+       The carrier reads the room uncapped on the deciding frame and writes the window's length,
+       `--_dock-run-window`: the run is content-box, so it holds k seats, k − 1 gaps and the one
+       reserve its client box holds, k odd from three (two where three do not fit, one where two
+       do not). The run and its region take that length and no more. The root keeps the room it
+       has with every seat in the run, as in 11.2.2, so a host's room and cap reach its own box:
+       two ghosts at its ends, each an empty grid whose one track is `minmax(0, --_dock-ghost)`,
+       give it 11.2.2's max-content and add nothing to its min-content. They alone shrink, each
+       to half the leftover at its outer end, and the glass sheds them (`--_dock-shed`, the plates'
+       inline insets at rest; the carrier's travel writes the same insets), so no empty glass lies beside an end seat. The leftover
+       takes no pointer: the root passes pointers and its children take them. Only the open run
+       is held: a run leaving on a fold is placed out of flow at its painted width. */
+    .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] {
+        flex: 0 0 auto;
+        inline-size: var(--_dock-run-window);
+        justify-self: center;
+        scroll-padding-inline: var(--dock-run-reserve-inline);
+    }
+    .glass-dock.expanded:not(.vertical) > .dock-controls:has(> .dock-layers > [data-run-whole]),
+    .glass-dock.expanded:not(.vertical) > .dock-controls > .dock-layers:has(> [data-run-whole]) {
+        flex: 0 0 auto;
+        /* The window's length, not a dock's full width (layers.css): beside persistent seats a
+           full-width region would push them out of the room. */
+        inline-size: auto;
+    }
+    .glass-dock.expanded:not(.vertical):has(> .dock-controls > .dock-layers > [data-run-whole])::before,
+    .glass-dock.expanded:not(.vertical):has(> .dock-controls > .dock-layers > [data-run-whole])::after {
+        content: "";
+        display: grid;
+        grid-template-columns: minmax(0, var(--_dock-ghost, 0px));
+        flex: 0 1 auto;
+        min-inline-size: 0;
+    }
+
+    /* A side dock's window is as many whole seats as its room holds, at their starts, and the
+       dock is no longer than that, so each end stands one pad from a whole seat. */
+    .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] {
+        flex: 0 0 auto;
+        block-size: var(--_dock-run-window);
+        & > :not(.dock-run-mark, [role="group"]),
+        & > [role="group"] > * {
+            scroll-snap-align: start;
+        }
+    }
+
+    /* An even window (two seats where three do not fit) has no centred rest that cuts no seat: its seats rest at their starts, whole, and the
+       current seat in the nearer middle slot (useDockRun's `centreFor`). */
+    .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole][data-run-window="even"] > :not(.dock-run-mark) {
+        scroll-snap-align: start;
     }
 
     /* THE SEATS. Every direct child of the run is a snap target and none of them flex —
@@ -485,6 +500,18 @@
     .glass-dock :where(.dock-layers) > .dock-run > .dock-separator {
         scroll-snap-align: none;
     }
+
+    /* The group as a frame: a direct child of the run with role="group" is a frame
+       too, and its seats are the snap targets (gregg's PageDock: as one snap area wider than the
+       port, its group pinned WebKit's run at 0). */
+    .glass-dock :where(.dock-layers) > .dock-run > [role="group"] {
+        scroll-snap-align: none;
+    }
+
+    .glass-dock :where(.dock-layers) > .dock-run > [role="group"] > * {
+        scroll-snap-align: center;
+    }
+    /* group frame end */
 
     /* ── THE VERTICAL DOCK — the same lattice, rotated ───────────────────────────
        [2026-08-24 · BK #47 W3 · G-ONE-NAME] The struck noun does not reappear here —
@@ -520,538 +547,109 @@
            zero, and the whole 8px overflow the re-capture measured was here. */
     }
 
+    /* A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT (THE RESERVE YIELDS,
+       above). After the vertical run's rule, at its specificity, so it wins on both axes.
+       The base rules' `min-inline-size: 0` and `min-block-size: 0` stay as they are, so a
+       visible run still narrows with its room. */
+    .glass-dock[data-run-fits] :where(.dock-layers) > .dock-run {
+        overflow: visible;
+    }
+
     /* A RUN WHOSE SEATS ALL SHOW PASSES THE OTHER AXIS ON. `pan-<axis>` gives the run's
        own axis to the scroller and refuses the other, which holds a long run to its
-       axis. A run whose seats all show (`data-run-fits`) keeps at most the reserves'
-       range: a horizontal run in a host a few pixels narrower than it asks scrolls by
-       up to twice the ring's reach (above), so a focused end seat's ring comes into
-       view. On such a run the refusal only kept a vertical swipe begun on an in-flow
-       dock from scrolling the page. There both pans pass: a sideways swipe still pans
-       the range the run has, and a vertical one goes to whatever holds the dock. A long
-       run keeps its one axis. The rule follows the vertical run's, which it overrides
-       on a vertical run whose seats fit. */
+       axis. On a run whose seats all show (`data-run-fits`), or a plain run, the refusal
+       only kept a vertical swipe begun on an in-flow dock from scrolling the page. There
+       both pans pass: a sideways swipe still pans what range the run has, and a vertical
+       one goes to whatever holds the dock. A long run keeps its one axis. The rule follows
+       the vertical run's, which it overrides on a vertical run whose seats fit. */
     .glass-dock:is([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run {
         touch-action: pan-x pan-y;
     }
 
-    /* THE PLAIN RUN (`run="plain"`). A dock that changes form instead of scrolling lays
-       its run out as a plain row: `overflow: clip` on both axes, which makes no scroll
-       box, so no layer of the dock is a scroll container in any posture and the engine
-       has no scroller to flash a bar on. The clip edge is the run's padding box, the same
-       edge a scroll port clips at, so the ring reserve still holds an end seat's ring.
-       Snap and the scroll timeline have nothing to act on; the cap's animations are off
-       (THE CAP RUNS ONLY ON A RUN THAT HIDES SOMETHING, below), so the plate rests at its
-       corner, and both pans pass to the page (above). Seats wider than the dock are cut
-       at its edge. It follows the vertical run's rule, which it overrides. */
-    .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run {
-        overflow: clip;
-    }
-
-    /* ══ W4 · THE OPEN SEAT ══════════════════════════════════════════════════════
-       [2026-08-24 · BK #47 W4 SEAT]
-
-       The open seat is `m·P − gap` wide, so every seat after it sits `(m−1)·P` further
-       along the run, still a multiple of P.
-
-       WHICH CHILD IS THE OPEN SEAT — the SAME predicate `useDockRun.openIndexOf` reads,
-       expressed in the selector language, because two owners of "which seat is open"
-       that can disagree is the class of defect this whole rewrite exists to delete.
-       `aria-current` is the one expression of selection every arm of this tree agrees
-       on (GF-DOCK ratifies it over `role="tab"` for a dock whose seats are routes), and
-       it is read as a NEGATION of the false pole so any truthy token — `page`, `true`,
-       `step` — counts. The `:has()` arm catches the common shape where the seat is a
-       wrapper and `RouterLink` stamps the attribute on the anchor inside it, and like
-       `openIndexOf` it reads only a DECLARED seat (`data-glass-dock-seat`,
-       `DOCK_SEAT_ATTR`): a consumer's group of seats that holds the current one (a nested
-       `.dock-run` of tabs) is plain markup, sized by its own content, never one
-       open seat whose tabs then paint over the seats beside it.
-
-       WHY `m·P − gap` AND NOT A MEASURED WIDTH. `--dock-open-pitches` is AUTHORED, so
-       the open seat's extent is known before layout: it is the specific mechanism that
-       keeps a seat census from re-entering by the back door. Every seat then sits at
-       `(i−1)·P + [openIdx<i]·(m−1)·P` — a multiple of P in every case, the open seat
-       included — which is what lets the detent table, the bias filter, the flick
-       projector and the rubber band all stay unwritten. The rejected alternative (the
-       label sizes the seat) measured labels at 36.7–213.6px, i.e. a "fixed" pitch of
-       92.7–213.6px: no lattice, no detents, no closed-form reach.
-
-       THE EXCHANGE IS A VOLUME TRANSFER, and it needs no JavaScript. The departing seat
-       runs `m·P → P` while the arriving one runs `P → m·P` on the SAME clock and the
-       SAME curve, so the two deltas are equal and opposite at every instant and the
-       run's total width is invariant by construction — the seats strictly between the
-       pair translate exactly `(m−1)·P` and nothing else moves. That IS the liquid
-       weight, stated as motion rather than asserted: constant Σwidth carrying one fill
-       rung is constant lit mass. `--spring-dock` / `--spring-dock-duration` are the
-       DOCK spring's own emitted `linear()` and clock (tokens/scheme-spring.css) — the
-       token is read, never a remembered literal, so a re-tune of the preset re-tunes
-       the exchange with it. The "free bulge" is struck: a total width that grows
-       mid-exchange is a lattice that stops being one for the duration of the motion. */
-    .glass-dock :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"])) {
-        inline-size: min(var(--dock-open-seat), var(--_dock-run-open, var(--dock-open-seat)));
-        max-inline-size: var(--_dock-run-open, none);
-        /* The cross axis is untouched: the open seat is WIDER, never taller. */
-    }
-
-    /* Rotated for a vertical dock: m=2 there, so the open seat is 2·P − gap of BLOCK
-       extent (96px at the default rungs) rather than the 148px a block-axis m=3 would
-       impose around a 24px glyph — a proportion violation with no affordance bought. */
-    .glass-dock.vertical :where(.dock-layers) > .dock-run > [aria-current]:not([aria-current="false"]),
-    .glass-dock.vertical :where(.dock-layers) > .dock-run > [data-glass-dock-seat]:has([aria-current]:not([aria-current="false"])) {
-        inline-size: auto;
-        max-inline-size: none;
-        block-size: min(var(--dock-open-seat), var(--_dock-run-open, var(--dock-open-seat)));
-        max-block-size: var(--_dock-run-open, none);
-    }
-
-    /* THE OPEN SEAT GIVES WAY. A centred open seat shows the seats either side of it only
-       when the port is longer than the seat: on a 390 px phone the run's port is 167 px
-       and three pitches are 148, so each neighbour showed 1.5 px, and under 375 px the
-       seat was longer than the snapport and a swipe rested anywhere across it. So the
-       open seat is at most the port less a pitch (`--_dock-run-port`, the measure's
-       reading): centred, it leaves half a pitch at each side, and each neighbour shows
-       half a pitch less the gap, never under `--dock-seat`.
-
-       A run with less than a pitch of seats beside its open seat (`--_dock-run-beside`)
-       leaves the seat whole: there, holding it to the port less a pitch would let the run
-       fit, and fitting would give the seat back its length. Where the seats beside it make
-       up a pitch or more, the cut seat still overflows, so the run's fitting or scrolling
-       never turns on the bound, and a run whose seats fit never meets it: its open seat
-       and the seats beside it are no longer than the port.
-
-       `max-*-size` holds the seat at once; the extent itself eases on the exchange's clock
-       toward the same bound, so a seat that leaves the open state shrinks from the length
-       it showed. A plain run scrolls nothing, so its open seat keeps its length. */
-    .glass-dock:not([data-run="plain"]) {
-        --_dock-run-open: max(
-            var(--dock-seat),
-            var(--_dock-run-port) - var(--dock-pitch) + 1000 * max(0px, var(--dock-pitch) - var(--_dock-run-beside))
-        );
-    }
-
-    /* THE EXCHANGE'S CLOCK IS EVERY SEAT'S DEFAULT, NOT AN OVERRIDE. Every seat, open or
-       not, tweens its extent on the dock spring, so the departing and the arriving seat
-       run one exchange. The rule has no specificity (`:where()`), so a control that
-       declares its own `transition` keeps it: a slotted button's hover tween runs inside
-       the run as it does outside. Such a control adds the extent to its own list to take
-       part in the exchange, as the dock's icon and tab controls do
-       (controls/icon-button.css, controls/tab-button.css). The run's mark is no seat
-       and takes none of it. */
-    :where(.glass-dock:not(.vertical) .dock-layers > .dock-run > :not(.dock-run-mark)) {
-        transition: inline-size var(--spring-dock-duration) var(--spring-dock);
-    }
-    :where(.glass-dock.vertical .dock-layers > .dock-run > :not(.dock-run-mark)) {
-        transition: block-size var(--spring-dock-duration) var(--spring-dock);
-    }
-
-    /* ══ THE ACTIVE MARK — one selected plate per navigation run ════════════════
-       A run whose destination carries `aria-current` paints ONE selected plate, on the
-       run itself, and `useDockRunMark` moves it between seats on the dock spring (under
-       reduced motion it is not drawn, and the two seats' own plates cross-fade, below).
-       The plate is one inert element the run renders while it is marked,
-       `.dock-run-mark` (GlassDock.vue): absolute, so its
-       containing block is the run's scrolled padding box and it scrolls with the seats
-       natively, and out of flow, so the horizontal run's `::before` and `::after` stay
-       its reserve boxes. It is no seat (`:not(.dock-run-mark)` above, `isRunSeat` in
-       script): no snap target, no roving stop, not counted in `data-run-fits`. The
-       script writes the plate's box on the run as five lengths, its inline offset from
-       the run's inline-start edge, so a live change of direction mirrors the mark with
-       the seats; the stylesheet owns the paint.
-
-       z-index −1 seats it in the dock's stacking context after the glass plate (which
-       comes first in the tree) and under every seat's content. The seat it marks paints
-       no selected plate of its own (no fill, no rim or lift, no backdrop), so the run
-       shows one shape however the seat became current, `active` included. The run
-       carries `data-marked` while it renders the mark (GlassDock.vue), and the rules
-       below read that, on the seats the mark can reach (`DESTINATION`, useDockRunMark.ts):
-       a composite left undeclared in the run keeps its own marker.
-       [2026-11-28 · 11.1.2] ~~`.dock-run:has(> .dock-run-mark) > *`~~: the mark's
-       arrival or departure restyled every seat and everything inside them. */
+    /* A CHOICE. Each seat paints its own mark (controls/seat.css). While a choice moves, the
+       leaving seat's fill is a drop that slides to the chosen one, under their icons
+       (useDockRunMark): a window and the fill in it, both moved by translate. */
     .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
         position: absolute;
-        inset-block-start: var(--dock-run-mark-y);
-        inset-inline-start: var(--dock-run-mark-x);
         z-index: -1;
-        width: var(--dock-run-mark-w);
-        height: var(--dock-run-mark-h);
-        border-radius: var(--dock-run-mark-r);
-        background: var(--dock-control-active-bg);
+        overflow: clip;
+        border-radius: 9999px;
         pointer-events: none;
     }
-
-    .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
-    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
-    .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
-        background-color: transparent;
-        box-shadow: none;
-        backdrop-filter: none;
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
     }
 
-    /* Under reduced motion the mark does not travel: it is not drawn, and the selected
-       seat paints the same plate itself. A change of destination cross-fades the two
-       seats' plates in place (the reduced-motion layer, at the end of this file). */
-    @media (prefers-reduced-motion: reduce) {
-        .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
-            display: none;
-        }
-
-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] > [aria-current]:not([aria-current="false"]),
-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
-        .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
-            background-color: var(--dock-control-active-bg);
+    /* THE LENS (useDockLens, styles/glass/lens.css) is that mark in a hand. While it is drawn no
+       seat shows a mark or an answer to a pointer, and the run takes no snap. */
+    .glass-dock .dock-layers > .glass-lens {
+        z-index: 2;
+    }
+    /* A lens that lands under the pointer lands in the tone the seat will answer with. */
+    @media (hover: hover) {
+        .glass-dock .dock-run:has([aria-current]:not([aria-current="false"]):hover) ~ .glass-lens {
+            --_mark-fill: var(--_mark-hover);
         }
     }
-
-    /* THE LABEL BUDGET — and why it is a CLIP, not a token.
-       The open seat is the only labelled one, and its label budget is what the pitch
-       leaves over: `open − 2·pad − glyph − gap` = 148 − 24 − 24 − 8 = 92px, about
-       twelve characters at the label rung. That number is the design's sharpest
-       self-inflicted wound and it is named here rather than hidden — a consumer with
-       long destination names raises `--dock-open-pitches` to 4 and pays one
-       destination of capacity for it.
-
-       The budget is ENFORCED by the seat box itself rather than published as a
-       `--dock-open-label-budget` token with a `.dock-seat-label` consumer, because
-       neither would have a producer: the library authors no label element (the seat's
-       content is the consumer's markup), so both would ship as a rule and a token
-       nobody writes — the dead-by-construction class W1 spent its whole wave striking.
-       The seat is already exactly `m·P − gap`; clipping its own overflow makes the
-       budget bite on whatever the consumer actually put inside it, including a plain
-       text node, with no naming contract to honour. A CLOSED seat inherits the same
-       clip at one pitch, which is what stops a label on a closed seat from voiding the
-       lattice — the unquantised-open-seat defect wearing a different hat.
-
-       AND THE CLIP ITSELF IS REFUSED HERE, with its ground measured rather than
-       asserted. The obvious authoring — `overflow: hidden; text-overflow: ellipsis` on
-       `.dock-run > *` — buys the ellipsis by breaking a contract the seat already
-       carries: `<DockControl>`'s face is a painted plate INSET inside the full hit
-       cell (`--dock-control-safe-inset`), and its own docblock states `overflow:
-       visible` is what keeps that inset paint, its hover lift and its specular gleam
-       unclipped. Clipping every seat to buy an ellipsis for a label the library does
-       not author would trade a real, shipped, photometered surface for a hypothetical
-       one. The seat's WIDTH is the enforcement — it is exactly `m·P − gap` and cannot
-       grow — and the ellipsis is the consumer's, on the consumer's own label element,
-       against the budget stated above. */
-
-    /* ══ W5 · THE CUT CAP ════════════════════════════════════════════════════════
-       [2026-08-24 · BK #47 W5 CUT]
-
-       WHAT IT REPLACES, and why the replacement is not like-for-like. W3 deleted BOTH
-       edge fades — the inline one with `overflow.css` and the block one from
-       `shell.css` — on their measurements: 0/255 over 40px (not received as a cue)
-       while erasing an active item at the edge to visFrac 0.24 (a real legibility
-       cost). Between W3 and here the dock therefore shipped NO truncation cue on
-       either axis, which is exactly the half-state `shell.css`'s own strike forbids.
-       This closes it.
-
-       WHY A CAP AND NOT A BETTER FADE. A seat rests centred, so each edge's peek is
-       GENERIC: it is cut at `(V/2 − s/2) mod P` from the next seat out, and on the
-       gap-width residue of port widths (~gap/P ≈ 15% of all V) that cut lands inside a
-       gap and shows nothing at all despite hidden content. So the content-level peek is
-       available on either edge only conditionally, and the cap is the V-INDEPENDENT cue
-       that covers both. It is neither a redundant third channel nor the sole cue; it is
-       the silhouette-level half of a two-scale report. [2026-12-07 · 11.2.2] ~~The
-       leading peek is EXACT~~: it was, at `P/2 − gap`, while a seat rested at the start.
-
-       THE MECHANISM — a NAMED, SCOPED timeline, and the name is load-bearing.
-       `timeline-scope: --dock-run` on `.glass-dock` (already the common ancestor of
-       plate and port — ZERO new DOM), `scroll-timeline: --dock-run` on the port, and
-       `animation-timeline: --dock-run` on the plate. The anonymous form the obvious
-       draft reaches for — `animation-timeline: scroll(self inline)` on the plate —
-       measured INERT in both engines, because the plate is a
-       `position: absolute` overlay SIBLING of the port and scroll timelines resolve
-       DOWN, never up. `styles/scroll-driven.css` documents that trap already.
-
-       `from` IS A LENGTH: half the plate's cross extent, `--dock-cross / 2`, which
-       `useDockExpandedSize` (dockMorphMeasure.ts) publishes as `--dock-plate-cross-px`
-       from the plate's own ResizeObserver border box. Never a percentage: a percentage radius resolves
-       per axis, so on a 188x60 plate `50%` is a 94x30 px ellipse inside the ring. Never
-       a length larger than the half extent either: `from: 9999px` is pinned by the
-       half-box clamp until t≈0.999 (t=0.999 still reads 25.98px), an animation that
-       does nothing until it snaps, and the clamp scales all four corners by one
-       factor, so an oversized rest also shrinks the cut on the other edge. Only the
-       true half extent is exact. The finite shapes keyframe from their literal rests,
-       where no clamp is in play.
-
-       TWO RUNGS DOWN, ON THE SERIES — never a hand-picked number. The corner series is
-       4 · 10 · 16 · 24 · stadium, and every value below is that series by name:
-       stadium → 16 (`--radius-card`), card 24 → 10 (`--radius-lg`), rounded 16 → 4
-       (`--radius-xs`). Plain `border-radius` only: `corner-shape: squircle` measured
-       FALSE on real Safari 26.4, and this is a contract mark, not an enhancement.
-
-       MAGNITUDE, honestly: ~226.6px² of silhouette per edge (28·56 − 2(16² − π16²/4)
-       against π·28²/2), never the ~700 an earlier draft claimed. */
-    .glass-dock {
-        timeline-scope: --dock-run;
-        /* THE CROSS EXTENT, `--dock-cross`: the plate's measured cross extent, and
-           before the script has measured it (a server-rendered dock before hydration)
-           the same extent from the density tokens it is laid out by: the layer height
-           and the block padding either side. So the first paint is already the stadium
-           and the measure, when it lands, changes nothing on a dock of plain seats. */
-        --dock-cross: var(
-            --dock-plate-cross-px,
-            calc(var(--dock-layer-height) + 2 * var(--dock-padding-block))
-        );
-        /* The rest corner and its two-rung drop, per shape. The stadium's rest is half
-           the plate's cross extent (see above), bounded by `--radius-dock`: the token is
-           the stadium (theme/radius.css), so the bound is inert by default, and a host
-           that sets `--radius-dock: 1rem` gets the bar corner in every posture and
-           through the morph, from this one length. The finite shapes name their own
-           rest so the keyframe never has to guess at a box height. */
-        --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-cross) / 2));
-        --dock-cap-cut: var(--radius-card);
+    .glass-dock .dock-run[data-lensed] {
+        scroll-snap-type: none;
+        cursor: grabbing;
+    }
+    .glass-dock .dock-run[data-lensed] :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) {
+        background-color: transparent !important;
+        color: var(--_quiet) !important;
+        -webkit-text-stroke-color: transparent !important;
+        transition: none;
+        &::before {
+            opacity: 0 !important;
+            transition: none;
+        }
+    }
+    /* Nor is the icon of the place it left filled or heavier, while it is in the hand. */
+    .glass-dock .dock-run:has(~ .glass-lens[data-slides]) :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) svg {
+        stroke-width: revert-layer;
+        &:is([data-fill], [data-fill] > *) {
+            fill: revert-layer;
+        }
+    }
+    .glass-dock .glass-lens .glass-lens__seat.glass-lens__seat {
+        position: absolute;
+        margin: 0;
+        background: none;
+        transition: none;
+    }
+    /* Along a run that shows every seat a slide is the lens's, across it the page's; in one that
+       pans, the current seat alone gives the lens. */
+    .glass-dock:not(.vertical)[data-lens]:is([data-run-fits], [data-run="plain"]) .dock-run:has([aria-current]:not([aria-current="false"])),
+    .glass-dock:not(.vertical)[data-lens] .dock-run [aria-current]:not([aria-current="false"]) {
+        touch-action: pan-y pinch-zoom;
+        -webkit-touch-callout: none;
+    }
+    .glass-dock.vertical[data-lens]:is([data-run-fits], [data-run="plain"]) .dock-run:has([aria-current]:not([aria-current="false"])),
+    .glass-dock.vertical[data-lens] .dock-run [aria-current]:not([aria-current="false"]) {
+        touch-action: pan-x pinch-zoom;
+        -webkit-touch-callout: none;
     }
 
-    /* A vertical dock's cross extent is its width: a control and the inline padding
-       either side. */
-    .glass-dock.vertical {
-        --dock-cross: var(
-            --dock-plate-cross-px,
-            calc(var(--dock-control-size) + 2 * var(--dock-padding-inline))
-        );
-    }
-
-    .glass-dock.shape-rounded {
-        --dock-cap-rest: var(--radius-card);
-        --dock-cap-cut: var(--radius-xs);
-    }
-
-    .glass-dock.shape-card {
-        --dock-cap-rest: var(--dock-card-radius, var(--radius-dock-card));
-        --dock-cap-cut: var(--radius-lg);
-    }
-
-    /* THE TIMELINE IS NAMED ONLY ON THE RUN THAT PAINTS. A collapsed dock's full pane
-       stays laid out (absolute, inset 0, layers.css) inside the collapsed box, so a
-       timeline on every `.dock-run` would cut the collapsed plate's trailing corners to
-       `--dock-cap-cut` on its circle. The timeline is gated on the pane's own
-       `is-active` (the DOM posture the morph and the measure both read). That alone does
-       not round the collapsed plate: an inactive timeline holds what it last resolved
-       (Chromium keeps the cut of a run collapsed while scrolled), so the collapsed dock
-       also takes the cap's animations off (THE CAP RUNS ONLY ON A RUN THAT HIDES
-       SOMETHING, below) and paints its rest corner: a circle.
-
-       AN IDLE RUN IS NO SCROLL CONTAINER. The full pane at rest collapsed (not
-       active, not leaving) is squeezed into the collapsed box and its seats overrun it,
-       so as a scroller it scrolled 180-700 px nobody can see. `overflow: clip` makes it
-       none: it has no scroll range and no timeline to hold. The leaving pane keeps its
-       scroll offset, so a collapse fades the seats where they were. */
+    /* An idle run is no scroll container; a leaving one keeps its offset. */
     .glass-dock :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
         overflow: clip;
     }
 
-    /* THE RUN'S CLIP FOLLOWS THE PLATE'S CORNER, on the same timeline. The reserve's
-       hand-back lays the run's scroll clip `--dock-run-inset` inside the plate's edge
-       (0 to 1 px at the house and cockpit geometries), so while the cap is cut, a seat
-       the clip crosses there would keep the square ends of its fill past the plate's
-       arc. Each scroll-axis edge of the run that is the plate's own edge
-       (`--dock-run-edge-*`) rounds its clip to the plate's corner less that inset on
-       the scroll axis and the run's half cross extent (`--dock-run-cross-half`, a
-       length) on the cross axis: the clip meets the plate's arc no further out than the
-       plate does wherever a seat's fill reaches, and the cross axis keeps its ring room.
-       An edge beside a persistent region lies a whole seat inside the plate and stays
-       square.
-
-       AN EDGE THE RUN IS FLUSH AGAINST CLIPS SQUARE, as a run with nothing to scroll
-       does (its animations are off and it clips to its padding box). The clip's
-       keyframes start square and reach the plate's rest corner at 1% of the pitch,
-       under one pixel of travel, so at 0 the leading arm, and at the end the trailing
-       arm, paints the run's square corner. A seat resting at a flush edge is a seat at
-       rest, and it paints, ring and fill, as it does on a run that fits, wider than the
-       plate's rest arc or not. From the first pixel of travel the clip follows the
-       plate's corner on its way to the cut. The square is a keyframe, not a gap in the
-       range: WebKit holds a scroll-driven animation's end value past its range end
-       whatever its fill. */
-    .glass-dock {
-        --dock-run-edge-start: 1;
-        --dock-run-edge-end: 1;
-        --dock-run-inset: max(
-            0px,
-            var(--dock-padding-inline, 0.5rem) - var(--dock-run-reserve-inline)
-        );
+    /* The plain run. It clips on both axes and has no scroll, no snap and no
+       scroll timeline in any posture. Seats that do not fit are the host's to move. */
+    .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run,
+    .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run.is-active {
+        overflow: clip;
+        scroll-snap-type: none;
     }
 
-    .glass-dock.vertical {
-        --dock-run-inset: max(
-            0px,
-            var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem)) +
-                max(0px, var(--dock-run-reserve-block) - var(--dock-padding-block, 0.375rem)) -
-                var(--dock-run-reserve-block)
-        );
-    }
-
-    /* The run's half cross extent, as a length: the plate's half cross extent plus the
-       reserve the run hands back past the dock's padding on that axis. It is the clip's
-       cross radius, so the clip rounds the run's whole cross side as `50%` did, with no
-       percentage. */
-    .glass-dock {
-        --dock-run-cross-half: calc(
-            var(--dock-cross) / 2 + var(--dock-run-reserve-block) -
-                var(--dock-padding-block, 0.375rem)
-        );
-    }
-
-    .glass-dock.vertical {
-        --dock-run-cross-half: calc(
-            var(--dock-cross) / 2 + var(--dock-run-reserve-inline) -
-                var(--dock-vertical-padding, var(--dock-padding-inline, 0.5rem))
-        );
-    }
-
-    .glass-dock :where(.dock-layers) > .dock-run.is-active {
-        scroll-timeline: --dock-run inline;
-        --dock-run-corner-rest: max(0px, var(--dock-cap-rest) - var(--dock-run-inset));
-        --dock-run-corner-cut: max(0px, var(--dock-cap-cut) - var(--dock-run-inset));
-    }
-
-    .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
-        scroll-timeline: --dock-run block;
-    }
-
-    /* ONLY WHERE A SCROLL TIMELINE EXISTS. An engine without `animation-timeline`
-       (Firefox today) drops that declaration and runs the two arms on the document
-       clock at zero duration, filled both ways: the leading arm holds its CUT and the
-       trailing one its rest, whatever the scroll position. Gated on the very
-       declaration the arms make, the clip (and the plate's cap, below) is absent there,
-       and the run takes the still rest corner the reduced-motion arm gives it. */
-    @supports (animation-timeline: --dock-run) {
-        .glass-dock :where(.dock-layers) > .dock-run.is-active {
-            animation:
-                gl-dock-clip-inline-start linear both,
-                gl-dock-clip-inline-end linear both;
-            animation-timeline: --dock-run, --dock-run;
-            animation-range:
-                0 var(--dock-pitch),
-                calc(100% - var(--dock-pitch)) 100%;
-            animation-direction: normal, reverse;
-        }
-
-        .glass-dock.vertical :where(.dock-layers) > .dock-run.is-active {
-            animation-name: gl-dock-clip-block-start, gl-dock-clip-block-end;
-        }
-    }
-
-    /* The stadium's resting corner is the same length the cap keyframes rest at, on
-       the box and so on the plate, which inherits it: a run with nothing to scroll, a
-       run flush at both ends, a collapsed dock (a circle when it is one cell, a capsule
-       when a persistent seat sits beside the summary) and every frame of a morph paint
-       one corner, half the cross extent, and the box's inset rim follows the plate's
-       arc. The finite shapes keep the corner the shell gives them. */
-    .glass-dock.shape-pill {
-        border-radius: var(--dock-cap-rest);
-    }
-
-    /* MID-MORPH THE CORNER IS COUNTER-SCALED ON THE MORPH AXIS. The morph scales the
-       whole box on that axis by `--dock-size-scale` (shape.css), and a corner scales
-       with it: 28px under a scale of 0.47 paints 13x28, a flat-ended barrel. The
-       corner's morph-axis radius is the rest corner divided by the same factor (the
-       floor the layers' counter-scale uses), so the scale paints it back to a circle of
-       the rest corner on every frame, and the settle, which drops the scale and this
-       rule together, changes nothing in paint. */
-    .glass-dock.shape-pill[data-morphing]:not(.vertical) {
-        border-radius: calc(var(--dock-cap-rest) / max(var(--dock-size-scale, 1), 0.06)) /
-            var(--dock-cap-rest);
-    }
-    .glass-dock.shape-pill[data-morphing].vertical {
-        border-radius: var(--dock-cap-rest) /
-            calc(var(--dock-cap-rest) / max(var(--dock-size-scale, 1), 0.06));
-    }
-
-    /* Each edge's whole transition is confined to ONE PITCH of travel via
-       `animation-range`, so the cap reports "there is more that way" at the granularity
-       the lattice moves in, rather than easing across the entire scroll length where it
-       would read as a slow deformation instead of a state.
-
-       The LEADING arm starts at the terminal: a run resting flush at its start, its first
-       seat whole, holds that end round, and the cap cuts over the first pitch past it, as
-       a seat comes to lie beyond. The TRAILING arm runs the same keyframes in REVERSE over the last pitch: at
-       `100%` (flush against the end) it holds the `from` rest corner, and anywhere
-       before it holds the cut. That is the whole "flush = completeness" grammar in one
-       declaration pair, and it means one keyframe set serves both edges per axis.
-
-       Outside its range each arm holds its own end value (`fill: both`), which is what
-       makes a deeply-scrolled run keep its leading cut instead of springing back. When
-       there is NOTHING to scroll the animations are off (`data-run-fits`, below) and the
-       plate paints its base corner.
-
-       Under reduced motion the plate's corner holds still: the library's scroll-driven
-       register is motion, and the run's peek of its next seat still reports the
-       overflow. The run's clip follows the plate, which now rests: it holds the
-       plate's rest corner, still, with no scroll-driven animation either. */
-    @media (prefers-reduced-motion: no-preference) {
-        @supports (animation-timeline: --dock-run) {
-            .glass-dock .dock-plate {
-                animation:
-                    gl-dock-cap-inline-start linear both,
-                    gl-dock-cap-inline-end linear both;
-                animation-timeline: --dock-run, --dock-run;
-                animation-range:
-                    0 var(--dock-pitch),
-                    calc(100% - var(--dock-pitch)) 100%;
-                animation-direction: normal, reverse;
-            }
-
-            .glass-dock.vertical .dock-plate {
-                animation:
-                    gl-dock-cap-block-start linear both,
-                    gl-dock-cap-block-end linear both;
-                animation-timeline: --dock-run, --dock-run;
-                animation-range:
-                    0 var(--dock-pitch),
-                    calc(100% - var(--dock-pitch)) 100%;
-                animation-direction: normal, reverse;
-            }
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .glass-dock:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
-            animation: none;
-            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-        }
-
-        .glass-dock.vertical:not([data-run-fits], [data-run="plain"]) :where(.dock-layers) > .dock-run.is-active {
-            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
-            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
-            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
-            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
-        }
-    }
-
-    /* The same still corner where there is no scroll timeline to drive the clip (the
-       gate above): the run's clip follows the plate, which rests there too. */
-    @supports not (animation-timeline: --dock-run) {
-        .glass-dock:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
-            border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-            border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-            border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-            border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-        }
-
-        .glass-dock.vertical:not([data-run-fits]) :where(.dock-layers) > .dock-run.is-active {
-            border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
-            border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
-            border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
-            border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
-        }
-    }
-
-    /* THE CAP RUNS ONLY ON A RUN THAT HIDES SOMETHING. An inactive scroll timeline
-       does not release what it last resolved: when a scrolled run's overflow vanishes
-       (a rotation, a resize, a lifted cap, seats leaving), Chromium keeps the leading
-       arm at progress 1 and WebKit keeps whichever arm last resolved, so the plate
-       rests cut with nothing to scroll. `data-run-fits` (dockMorphMeasure.ts, the one
-       reading of "the seats fit the port") takes both the plate's and the run's
-       scroll-driven animations off, so a run that hides nothing paints its rest corner
-       and clips square. When the seats overflow again the animations re-apply and bind
-       to the timeline afresh. A collapsed dock's run is not the visible run, so it
-       hides nothing either, and its plate is the circle. */
-    .glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) .dock-plate,
-    .glass-dock:is([data-run-fits], [data-run="plain"], .collapsed) :where(.dock-layers) > .dock-run {
-        animation: none;
+    /* A run that is travelling with its dock takes no snap. */
+    .glass-dock[data-carried] :where(.dock-layers) > .dock-run {
+        scroll-snap-type: none;
     }
 
     /* ── THE LIVE REGION ─────────────────────────────────────────────────────────
@@ -1069,197 +667,5 @@
         clip-path: inset(50%);
         white-space: nowrap;
         border: 0;
-    }
-}
-
-/* ── THE CUT-CAP KEYFRAMES ───────────────────────────────────────────────────────
-   [2026-08-24 · BK #47 W5 CUT] Authored OUTSIDE `@layer components` for the same
-   reason `gl-fade-start-in` is (utilities/base-misc.css): `@keyframes` names live in
-   one global namespace and take no part in the cascade, so putting them in a layer
-   buys nothing and only makes the layer's boundary read as if it governed them.
-
-   One set per AXIS, not per edge: the trailing arm reads the same keyframes with
-   `animation-direction: reverse`, which is what makes "flush = completeness" a single
-   grammar rather than two mirrored authorings that can drift. `from` is the rest
-   corner — half the plate's cross extent on the stadium, the literal rung on the
-   finite shapes — and `to` is two rungs down the 4·10·16·24·stadium series. Both endpoints arrive through
-   `--dock-cap-rest`/`--dock-cap-cut`, so retargeting a shape is a token line and never
-   a keyframe edit. A capsule dock's plate (capsule.css) sets three private values: its
-   leading arm leaves from the dock's own corner (a card's grows with the morph), its
-   trailing end is the seam, so those radii take the seam's, and mid-morph every radius
-   on the morph axis is counter-scaled by the plate's own scale. On any other plate they
-   are the rest corner, 1 and 1. */
-@keyframes gl-dock-cap-inline-start {
-    from {
-        border-start-start-radius: calc(
-                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
-            )
-            var(--_dock-cap-lead, var(--dock-cap-rest));
-        border-end-start-radius: calc(
-                var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1)
-            )
-            var(--_dock-cap-lead, var(--dock-cap-rest));
-    }
-    to {
-        border-start-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
-            var(--dock-cap-cut);
-        border-end-start-radius: calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1))
-            var(--dock-cap-cut);
-    }
-}
-
-@keyframes gl-dock-cap-inline-end {
-    from {
-        border-start-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
-            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
-        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
-            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1));
-    }
-    to {
-        border-start-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
-            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
-        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1))
-            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1));
-    }
-}
-
-@keyframes gl-dock-cap-block-start {
-    from {
-        border-start-start-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
-            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
-        border-start-end-radius: var(--_dock-cap-lead, var(--dock-cap-rest))
-            calc(var(--_dock-cap-lead, var(--dock-cap-rest)) / var(--_dock-cap-m, 1));
-    }
-    to {
-        border-start-start-radius: var(--dock-cap-cut)
-            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
-        border-start-end-radius: var(--dock-cap-cut)
-            calc(var(--dock-cap-cut) / var(--_dock-cap-m, 1));
-    }
-}
-
-@keyframes gl-dock-cap-block-end {
-    from {
-        border-end-start-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
-            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
-        border-end-end-radius: calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1))
-            calc(var(--dock-cap-rest) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
-    }
-    to {
-        border-end-start-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
-            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
-        border-end-end-radius: calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1))
-            calc(var(--dock-cap-cut) * var(--_dock-cap-seam, 1) / var(--_dock-cap-m, 1));
-    }
-}
-
-/* The run's clip, on the plate's timeline (THE RUN'S CLIP, above): square where the run
-   is flush, then the plate's corner less the run's inset on the scroll axis and the run's
-   half cross extent on the cross axis, and square on an edge that is not the plate's.
-   Every radius is a length (`--dock-run-cross-half`, not `50%`): a percentage radius
-   resolves per axis against a box the keyframe does not know. */
-@keyframes gl-dock-clip-inline-start {
-    from {
-        border-start-start-radius: 0;
-        border-end-start-radius: 0;
-    }
-    1% {
-        border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-        border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-    }
-    to {
-        border-start-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
-        border-end-start-radius: calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
-    }
-}
-
-@keyframes gl-dock-clip-inline-end {
-    from {
-        border-start-end-radius: 0;
-        border-end-end-radius: 0;
-    }
-    1% {
-        border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-        border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest)) var(--dock-run-cross-half);
-    }
-    to {
-        border-start-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
-        border-end-end-radius: calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut)) var(--dock-run-cross-half);
-    }
-}
-
-@keyframes gl-dock-clip-block-start {
-    from {
-        border-start-start-radius: 0;
-        border-start-end-radius: 0;
-    }
-    1% {
-        border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
-        border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-rest));
-    }
-    to {
-        border-start-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut));
-        border-start-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-start) * var(--dock-run-corner-cut));
-    }
-}
-
-@keyframes gl-dock-clip-block-end {
-    from {
-        border-end-start-radius: 0;
-        border-end-end-radius: 0;
-    }
-    1% {
-        border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
-        border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-rest));
-    }
-    to {
-        border-end-start-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
-        border-end-end-radius: var(--dock-run-cross-half) calc(var(--dock-run-edge-end) * var(--dock-run-corner-cut));
-    }
-}
-
-/* A RUN UNDER REDUCED MOTION, in the reduced-motion layer: normal declarations more
-   specific than its zero clock, so a site's own transition on a seat, in its own
-   stylesheet, still wins, as the layer promises (utilities/a11y-overrides.css).
-   - The seats' plates cross-fade over `--dock-fade-reduced` on `--exit-curve`, a seat's
-     ink with its plate: the seat the destination leaves and the one it reaches, wherever
-     each sits in the run, and what a seat holds (its plate only, so an icon that takes
-     its ink from the seat follows it and never chases it). What it holds takes the fade at the weight of one attribute, so a
-     component's own rule in this layer keeps its fade there (the disclosure chevron's
-     cross-fade, utilities/a11y-overrides.css).
-   - The open seat's exchange eases on the same clock, as a table column's width does
-     under reduced motion: the seat that opens grows as the one that closes shrinks, and
-     the seats between move over a fade's length. A run that gains its first destination
-     or loses its last eases the same way, and the dock's box with it. So the rule reaches
-     every seat of the run, as the exchange's own clock does (above): which seat opens
-     next is not known before it does.
-   [2026-12-03 · 11.2.0] ~~`background-color` over `--duration-fast`, `!important`, on
-   every child of a marked run~~: it took a site's own transition off the seat, and the
-   exchange landed in one frame. ~~What a seat holds at the weight of three classes~~: it
-   took the chevron's cross-fade off every dock Select. */
-@layer reduced-motion {
-    @media (prefers-reduced-motion: reduce) {
-        .glass-dock :where(.dock-layers) > .dock-run [data-glass-dock-seat] {
-            transition:
-                background-color var(--dock-fade-reduced) var(--exit-curve),
-                color var(--dock-fade-reduced) var(--exit-curve);
-        }
-        :where(.glass-dock .dock-layers > .dock-run) [data-glass-dock-seat] * {
-            transition: background-color var(--dock-fade-reduced) var(--exit-curve);
-        }
-
-        .glass-dock:not(.vertical) :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
-            transition:
-                inline-size var(--dock-fade-reduced) var(--exit-curve),
-                background-color var(--dock-fade-reduced) var(--exit-curve),
-                color var(--dock-fade-reduced) var(--exit-curve);
-        }
-
-        .glass-dock.vertical :where(.dock-layers) > .dock-run > :not(.dock-run-mark) {
-            transition:
-                block-size var(--dock-fade-reduced) var(--exit-curve),
-                background-color var(--dock-fade-reduced) var(--exit-curve),
-                color var(--dock-fade-reduced) var(--exit-curve);
-        }
     }
 }
