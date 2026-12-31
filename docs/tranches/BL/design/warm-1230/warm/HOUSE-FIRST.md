@@ -1,3 +1,8 @@
-# The house goes first today (2026-12-31 06:53, from the orchestrator)
+# The order on this Mac today (2026-12-31 06:56, from the orchestrator; it replaces the note of 06:53)
 
-The owner has put the house session's work first on this Mac today. Until this file is gone: write code, read and reason as usual; start no full test suite, no long film, no measuring under load, and no WebKit run that can wait. A build of the page or one short Chromium check is fine, one at a time. Kill nothing halfway. If that leaves a gate unread, say so in your record and return.
+The owner's order: the house, then SCI (atlas), then gaggle, then the rest; and glass, "which everyone uses". So glass goes on, ONE heavy run at a time across all of its lanes:
+
+- Every heavy or browser run of yours goes through `guarded --exclusive glass ...`, so that glass's lanes wait for each other. A WebKit run keeps `--exclusive webkit`, and only one your verdict turns on.
+- No full test suite, no long film and no measuring under load before tonight. Short builds one at a time.
+- From 09:00 a house install runs. If `~/Programming/glass-ui/docs/tranches/BL/driver/HOLD` exists, start no heavy or browser run until it is gone; read and write code meanwhile. Kill nothing halfway.
+- A gate you could not read is named in your record; do not wait hours for it.
