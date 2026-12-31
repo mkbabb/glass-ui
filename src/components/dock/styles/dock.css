@@ -8,7 +8,7 @@
  * draws round every piece (outline.ts). So one blur serves them all, and two pieces that join
  * are one shape. The layer reaches past the outline, so the blur near an end reads what lies
  * past it. Its colour narrows the page's lightness (light: a quarter of white under the card;
- * dark: three fifths of black), so the page's hue comes through and the words keep their
+ * dark: two fifths of black), so the page's hue comes through and the words keep their
  * contrast. `::before` is its edge, 1 px inside the same path: one even line of the ink. A cut layer casts no shadow, so the dock has none.
  *
  * Nothing that holds the layer has an opacity, a filter or a name for a view transition: each
@@ -31,7 +31,7 @@
     }
     :is(.dark .glass-dock, .glass-dock.dark) {
         --dock-strength: 0.78;
-        --_dock-under: rgb(0 0 0) calc(60% * var(--_dock-clear));
+        --_dock-under: rgb(0 0 0) calc(40% * var(--_dock-clear));
     }
     .glass-dock > * {
         pointer-events: auto;
