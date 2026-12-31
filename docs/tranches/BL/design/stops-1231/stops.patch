@@ -1,0 +1,1411 @@
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 666969c5d..6e28b0f5e 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -32,6 +32,11 @@ const emit = defineEmits<{
+ }>();
+ 
+ const attrs = useAttrs();
++/* reka's Toggle holds a boolean and writes `aria-pressed` from it, so some is off to it, a
++   press on some emits `true`, and the two attributes are written over its own. */
++const some = computed(() => props.modelValue === "indeterminate");
++const pressed = computed(() => (props.modelValue === "indeterminate" ? false : props.modelValue));
++const mixedAttrs = { "aria-pressed": "mixed", "data-state": "indeterminate" } as const;
+ const mode = computed<ChipMode>(() => props.mode ?? "static");
+ const shape = computed(() => props.shape ?? "rounded");
+ const size = computed(() => props.size ?? "md");
+@@ -98,8 +103,8 @@ installPress();
+     <Toggle
+         data-engagement="chosen"
+         v-if="mode === 'selectable'"
+-        v-bind="controlAttrs"
+-        :model-value="modelValue"
++        v-bind="some ? { ...controlAttrs, ...mixedAttrs } : controlAttrs"
++        :model-value="pressed"
+         :default-value="defaultValue"
+         :disabled="disabled"
+         :class="chipClass"
+@@ -109,6 +114,11 @@ installPress();
+         :data-surface="surface"
+         @update:model-value="emit('update:modelValue', $event)"
+     >
++        <svg v-if="sign" class="glass-chip__sign" viewBox="0 0 16 16" aria-hidden="true">
++            <path data-sign="none" d="M8 3v10M3 8h10" />
++            <path data-sign="some" d="M3 8h10" />
++            <path data-sign="all" d="M2.5 8.5 6 12l7.5-8" />
++        </svg>
+         <slot />
+     </Toggle>
+     <button
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 01f2dd091..e0c151a72 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -6,6 +6,7 @@ independent from geometry:
+ ```vue
+ <Chip>Static label</Chip>
+ <Chip v-model="selected" mode="selectable">Filter</Chip>
++<Chip :model-value="schools" mode="selectable" sign @update:model-value="setAll">Schools</Chip>
+ <Chip mode="action" @click="run">Run</Chip>
+ <Chip mode="removable" remove-label="Remove Fourier" @remove="remove">Fourier</Chip>
+ <Chip shape="icon"><Sparkles aria-hidden="true" /></Chip>
+@@ -21,6 +22,10 @@ independent from geometry:
+   (`--radius-control`); `pill` keeps `--radius-pill`, 16 px, round ends up to 32 px
+   tall; `icon` is a square box sized to its glyph, on the control corner; `cell` is a
+   column chip on the card corner (`--radius-card`).
++- `sign` — a selectable Chip that stands for a group: a plus for none of it, a minus for
++  some, a tick for all, in a leading seat that is never empty. Its `modelValue` takes
++  `"indeterminate"` for some, said as `aria-pressed="mixed"`. Only the owner of the group
++  sets it, and a press on it emits `true`.
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
+   default. On a coarse pointer an INTERACTIVE chip still takes the 44px touch floor
+diff --git a/src/components/chip/types.ts b/src/components/chip/types.ts
+index e8f6bf63e..aa5ac40c4 100644
+--- a/src/components/chip/types.ts
++++ b/src/components/chip/types.ts
+@@ -1,5 +1,6 @@
+ import type { HTMLAttributes } from "vue";
+ import type { Surface } from "../_shared/axes";
++import type { CheckedState } from "../_shared/selection";
+ import type { ChipVariants } from "./chipVariants";
+ 
+ export type ChipMode = "static" | "selectable" | "action" | "removable";
+@@ -19,6 +20,7 @@ export interface StaticChipProps extends ChipVisualProps {
+     modelValue?: never;
+     defaultValue?: never;
+     disabled?: never;
++    sign?: never;
+     name?: never;
+     required?: never;
+     removeLabel?: never;
+@@ -29,6 +31,24 @@ export interface SelectableChipProps extends ChipVisualProps {
+     modelValue?: boolean | null;
+     defaultValue?: boolean;
+     disabled?: boolean;
++    sign?: false;
++    name?: never;
++    required?: never;
++    removeLabel?: never;
++}
++
++/** A Chip that stands for a group: none, some or all of it. */
++export interface SignedChipProps extends ChipVisualProps {
++    mode: "selectable";
++    /**
++     * A leading seat that is never empty: a plus for none, a minus for some, a tick for
++     * all, so neither the word nor the Chip's width moves.
++     */
++    sign: true;
++    /** `"indeterminate"` is some, said as pressed "mixed". Only the site sets it; a press on it emits `true`. */
++    modelValue?: CheckedState | null;
++    defaultValue?: boolean;
++    disabled?: boolean;
+     name?: never;
+     required?: never;
+     removeLabel?: never;
+@@ -37,6 +57,7 @@ export interface SelectableChipProps extends ChipVisualProps {
+ export interface ActionChipProps extends ChipVisualProps {
+     mode: "action";
+     disabled?: boolean;
++    sign?: never;
+     modelValue?: never;
+     defaultValue?: never;
+     name?: never;
+@@ -49,6 +70,7 @@ export interface RemovableChipProps extends ChipVisualProps {
+     disabled?: boolean;
+     /** Accessible name for the sole remove button in removable mode. */
+     removeLabel: string;
++    sign?: never;
+     modelValue?: never;
+     defaultValue?: never;
+     name?: never;
+@@ -59,5 +81,6 @@ export interface RemovableChipProps extends ChipVisualProps {
+ export type ChipProps =
+     | StaticChipProps
+     | SelectableChipProps
++    | SignedChipProps
+     | ActionChipProps
+     | RemovableChipProps;
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 842be5274..4ea46c6e4 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -53,6 +53,7 @@ import { resolveValueMarks } from "../_shared/field/valueDomain";
+ import { deepActive } from "../_shared/focus";
+ import { useHoldToken } from "../_shared/overlay";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
++import { fitWords, resolveStops, wordPitch, type SliderStop } from "./stops";
+ import type { SliderProps, SliderSize, SliderVariant } from "./types";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -64,6 +65,7 @@ const props = withDefaults(defineProps<SliderProps>(), {
+     loupe: false,
+     knob: undefined,
+     expand: true,
++    stops: false,
+ });
+ const emits = defineEmits<{
+     "update:modelValue": [value: number[] | undefined];
+@@ -74,6 +76,13 @@ const emits = defineEmits<{
+     release: [value: number[]];
+ }>();
+ 
++const slots = defineSlots<{
++    /** A mark in a stop's seat, in place of its dot. Drawn in `currentColor`, it turns as a dot does. */
++    stop?(props: { value: number; index: number; passed: boolean; current: boolean }): unknown;
++    /** The word under a stop. */
++    word?(props: { value: number; index: number; current: boolean }): unknown;
++}>();
++
+ const attrs = useAttrs();
+ 
+ const v = computed<SliderVariant>(() => props.variant);
+@@ -96,6 +105,7 @@ const delegatedProps = computed(() => {
+         loupe: __________,
+         knob: ___________,
+         expand: ____________,
++        stops: _____________,
+         ...delegated
+     } = props;
+     // The containment law: reka's `contain` alignment clamps the thumb's value-follow
+@@ -168,6 +178,8 @@ function followModel(): void {
+ 
+ function onRekaUpdate(next: number[] | undefined): void {
+     if (!next) return;
++    // A dragged value lands on its frame; between two stops that frame is a whole stop.
++    if (grabbed.value && stopList.value.length) markTravel();
+     own.value = next;
+     if (grabbed.value) {
+         stream.push(next);
+@@ -263,7 +275,9 @@ function getRootEl(): HTMLElement | null {
+    - 10 px across it first is the page's: the browser's pan cancels the pointer, and the
+      slider takes nothing;
+    - a release before either is a tap: reka is handed the press at the release point,
+-     which sets the value once, and the release then ends the slide and commits it.
++     which sets the value once, and the release then ends the slide and commits it. With
++     stops a tap is always the track's, since a thumb's 44px target lies over the dots
++     beside it and a thumb takes no value from a tap.
+    A second finger makes the touch the page's (a pinch, a two-finger scroll), not a
+    choice of value. It is left to the page, and so is a press still held when it lands,
+    so neither finger sets a value. A slide already under way keeps its own finger.
+@@ -341,10 +355,11 @@ function onPress(event: PointerEvent): void {
+         // end's. Either is handed to its thumb, which is grabbed where it is.
+         const pressed = (event.target as Element).closest(".slider-thumb");
+         const thumb = replaying || isDisabled.value ? null : nearestThumb(event, pressed);
+-        if (thumb && thumb !== pressed) {
++        const taker = (thumb && stopTrack(event, thumb)) ?? thumb;
++        if (taker && taker !== pressed) {
+             event.stopImmediatePropagation();
+             event.preventDefault();
+-            replayPress(thumb, event, event);
++            replayPress(taker, event, event);
+             return;
+         }
+         onGrab(event);
+@@ -414,6 +429,21 @@ function nearestThumb(event: PointerEvent, pressed: Element | null = null): Elem
+     return nearest;
+ }
+ 
++/** With stops, the track: a press past the cap's own edge is on another stop's side, though
++ *  the thumb's target reaches it. A tap, which gives no `thumb`, is the track's anywhere. */
++function stopTrack(event: PointerEvent, thumb?: Element): Element | null {
++    if (!stopList.value.length) return null;
++    if (thumb) {
++        const box = thumb.getBoundingClientRect();
++        const on =
++            props.orientation === "vertical"
++                ? event.clientY >= box.top && event.clientY <= box.bottom
++                : event.clientX >= box.left && event.clientX <= box.right;
++        if (on) return null;
++    }
++    return getRootEl()?.querySelector(".slider-track") ?? null;
++}
++
+ /** A second finger: it goes to the page, with the press it found still held. The two
+  *  rest on the dock, and the window hears each one's end (`onIntentEnd`). */
+ function leaveToPage(pointerId: number): void {
+@@ -563,16 +593,18 @@ function listenForIntent(on: boolean): void {
+     window.addEventListener("pointercancel", onIntentEnd, true);
+ }
+ 
+-/** Hands reka, the hold and the grab the held press, at `at`'s point. */
+-function takeHeldPress(at: PointerEvent): Element | null {
++/** Hands reka, the hold and the grab the held press, at `at`'s point; `to` takes it in
++ *  place of the element it landed on. */
++function takeHeldPress(at: PointerEvent, to?: Element | null): Element | null {
+     const held = intent;
+     intent = null;
+     listenForIntent(false);
+     if (!held) return null;
+-    replayPress(held.target, held.press, at);
++    const target = to ?? held.target;
++    replayPress(target, held.press, at);
+     // After the hand's hold has taken the dock, so the dock is never left unheld.
+     pressHold.release();
+-    return held.target;
++    return target;
+ }
+ 
+ /** Hands `press` on to `target` at `at`'s point. */
+@@ -637,14 +669,20 @@ function onIntentEnd(event: PointerEvent): void {
+     if (event.type !== "pointerup" || held.moved) fingerDown.value = false;
+     if (event.type === "pointerup" && !held.moved) {
+         const before = own.value.join();
+-        const target = takeHeldPress(event);
++        const track = stopTrack(event);
++        const target = takeHeldPress(event, track);
+         // reka ends a slide only on a release whose own target holds the pointer. Where it
+         // does not, the release may never pass the root (an element above the slider that
+         // took the pointer at the press is its target), or it is the root's (WebKit sends a
+         // finger's release to what lies under it, and the floating body takes no pointer).
+         // So the tap commits and lets go here.
+         const ends = event.target instanceof Element && event.target.hasPointerCapture(event.pointerId);
+-        if (target && (!target.hasPointerCapture(event.pointerId) || !ends)) {
++        // The stops' track is handed the press at the release, too late to hold the pointer: the
++        // thumb the finger landed on holds it still, and its release ends the slide for both.
++        const heard = track
++            ? !!pressHost?.contains(event.target as Node | null)
++            : target?.hasPointerCapture(event.pointerId);
++        if (target && (!heard || !ends)) {
+             if (own.value.join() !== before) onRekaCommit([...own.value]);
+             onLetGo(event);
+         }
+@@ -761,7 +799,7 @@ const pressMotions = computed(
+         (expandOn.value ? 1 : 0) +
+         1 +
+         (expandOn.value && knobbed.value ? 1 : 0) +
+-        (expandOn.value && props.valueText ? 1 : 0),
++        (readoutOn.value ? 1 : 0),
+ );
+ 
+ /** A rounded box's outline as path commands, its corner `r` (at most half its short side). */
+@@ -1355,6 +1393,10 @@ const readoutText = computed(() => {
+     const value = values[index];
+     return value === undefined ? "" : (props.valueText?.(value, index) ?? "");
+ });
++/** The value is said over the slider while it is held, but not where every word is drawn. */
++const readoutOn = computed(
++    () => expandOn.value && !!props.valueText && (!worded.value || unfit.value.size > 0),
++);
+ const readoutCh = ref(0);
+ watch(
+     [readoutText, () => props.min, () => props.max, () => props.valueText],
+@@ -1473,9 +1515,27 @@ function onKeyDownCapture(event: KeyboardEvent): void {
+    not move, and every later move tracks the pointer 1:1 on the same frame. */
+ function onPointerDown(event: PointerEvent): void {
+     quietPressFocus(deepActive());
+-    const thumb = (event.target as Element | null)?.closest?.<HTMLElement>(".slider-thumb");
+-    if (!thumb || !thumb.hasPointerCapture(event.pointerId)) return;
+-    thumb.dispatchEvent(
++    const target = event.target as Element | null;
++    const thumb = target?.closest?.(".slider-thumb");
++    if (thumb) takeOffset(thumb, event);
++    else if (target && stopList.value.length) void nextTick(() => takeOffset(target, event, true));
++}
++
++/** Hands reka a move at the press point, which it reads the grab's offset from. After a
++ *  press on a stepped band the thumb is still travelling there, so its travel is read at
++ *  its end and put back: an offset read on the way is off by whole stops for the drag. */
++function takeOffset(target: Element, event: PointerEvent, arrived = false): void {
++    if (!target.hasPointerCapture(event.pointerId)) return;
++    const thumbs = arrived ? [...(getRootEl()?.querySelectorAll(".slider-thumb") ?? [])] : [];
++    const travels = thumbs.flatMap((thumb) =>
++        (thumb.getAnimations?.() ?? []).map((a) => ({ a, at: a.currentTime })),
++    );
++    for (const { a } of travels) {
++        // Short of the end, so the travel is not finished by the read.
++        const end = a.effect?.getComputedTiming().endTime;
++        if (typeof end === "number") a.currentTime = end - 0.01;
++    }
++    target.dispatchEvent(
+         new PointerEvent("pointermove", {
+             bubbles: true,
+             clientX: event.clientX,
+@@ -1485,6 +1545,7 @@ function onPointerDown(event: PointerEvent): void {
+             isPrimary: event.isPrimary,
+         }),
+     );
++    for (const { a, at } of travels) if (at !== null) a.currentTime = at;
+ }
+ 
+ const motionAxis = useMotionAxis(() => props.motion);
+@@ -1503,12 +1564,126 @@ const hostStyle = computed<Record<string, string>>(() => {
+         ...(motionAxis.hostStyle.value ?? {}),
+         "--slider-p": String(fractionOf(values[values.length - 1] ?? props.min ?? 0)),
+         "--slider-p0": String(values.length > 1 ? fractionOf(values[0] ?? 0) : 0),
++        ...(stopList.value.length ? { "--slider-cuts": String(stopList.value.length - 1) } : {}),
++        ...(wordRoom.value ? { "--slider-word-pitch": `${wordRoom.value}px` } : {}),
++        ...(recut.value === null ? {} : { "--slider-recut-from": `${recut.value}px` }),
+         ...(pace.value
+             ? { "--slider-step-duration": `${pace.value.ms}ms`, "--slider-step-curve": pace.value.curve }
+             : {}),
+     };
+ });
+ 
++/* THE STOPS (styles.css). A dot, or the site's mark, at each value the Slider can rest on,
++   over the fill. A stop is passed where the fill lies under it, its cap's own included. */
++const stopList = computed<SliderStop[]>(() =>
++    v.value === "spectrum"
++        ? []
++        : resolveStops(props.stops, props.min ?? 0, props.max ?? 100, props.step ?? 1),
++);
++const worded = computed(
++    () => stopList.value.length > 0 && !!slots.word && props.orientation !== "vertical",
++);
++/** The end of the band a word stands flush with: the first and the last word's. */
++function edgeOf(stop: SliderStop): "start" | "end" | undefined {
++    if (stop.position > 0 && stop.position < 1) return undefined;
++    return stop.position === 0 === !props.inverted ? "start" : "end";
++}
++const NEAR = 1e-6;
++const isCurrent = (stop: SliderStop): boolean =>
++    own.value.some((value) => Math.abs(fractionOf(value) - stop.position) < NEAR);
++function isPassed(stop: SliderStop): boolean {
++    const ends = own.value.map(fractionOf);
++    const from = isRange.value ? Math.min(...ends) : 0;
++    return stop.position > from - NEAR && stop.position < Math.max(...ends) + NEAR;
++}
++
++/* NO TWO WORDS MEET. The stops stand as far apart as the words need (`wordPitch`), and
++   where the row is too narrow for that the words that would meet are left out
++   (`fitWords`), evenly, the two ends' kept. Both are read from the words' own boxes: once
++   as the Slider mounts, before anything is drawn, and again whenever the row or a word
++   changes size, before that frame is drawn. */
++/** What the stops are spaced for, wide enough that two words do not read as one phrase, and
++ *  the least a narrower row may close it to before a word is left out. */
++const WORD_GAP = 12;
++const LEAST_GAP = 8;
++const wordsRef = useTemplateRef<HTMLElement>("wordsRef");
++const wordRoom = ref(0);
++const unfit = ref<ReadonlySet<number>>(new Set());
++const fitted = ref(false);
++let wordSizes: ResizeObserver | null = null;
++let roomFrame = 0;
++
++function layWords(): void {
++    const root = getRootEl();
++    const track = root?.querySelector<HTMLElement>(".slider-track");
++    const row = wordsRef.value;
++    // Hidden, it has no boxes to read, and is read when it shows.
++    if (!root || !track || !row?.offsetWidth) return;
++    const words = [...row.children].flatMap((word, index) => {
++        const box = word.firstElementChild!.getBoundingClientRect();
++        const stop = stopList.value[index];
++        return stop && box.width > 0 ? [{ index, at: stop.position, start: box.left, end: box.right }] : [];
++    });
++    const scale = row.getBoundingClientRect().width / row.offsetWidth || 1;
++    const out = fitWords(words, LEAST_GAP * scale);
++    if ([...out].join() !== [...unfit.value].join()) unfit.value = out;
++    const room = wordPitch(
++        words.map(({ at, start, end }) => ({ at, width: (end - start) / scale })),
++        stopList.value.length - 1,
++        track.offsetHeight,
++        WORD_GAP,
++    );
++    if (room !== wordRoom.value) {
++        // Not in the observer's own frame, whose loop a changed root would run again.
++        if (fitted.value) {
++            cancelAnimationFrame(roomFrame);
++            roomFrame = requestAnimationFrame(() => (wordRoom.value = room));
++        } else wordRoom.value = room;
++    }
++    fitted.value = true;
++}
++
++function watchWords(): void {
++    wordSizes?.disconnect();
++    const root = getRootEl();
++    const row = wordsRef.value;
++    if (!root || !row) return;
++    layWords();
++    if (typeof ResizeObserver === "undefined") return;
++    wordSizes = new ResizeObserver(layWords);
++    wordSizes.observe(root);
++    for (const word of row.children) wordSizes.observe(word.firstElementChild!);
++}
++onMounted(watchWords);
++watch([stopList, worded], watchWords, { flush: "post" });
++onBeforeUnmount(() => {
++    wordSizes?.disconnect();
++    cancelAnimationFrame(roomFrame);
++});
++
++/* When the site changes the count the box takes its new length at once, and the painted
++   band rides from the length it had. The stops that go fade meanwhile. */
++const recut = ref<number | null>(null);
++const leaving = ref<SliderStop[]>([]);
++let recutTimer: ReturnType<typeof setTimeout> | undefined;
++watch(stopList, (next, last) => {
++    const root = getRootEl();
++    const track = root?.querySelector<HTMLElement>(".slider-track");
++    if (!root || !track?.offsetWidth || !next.length || !last.length || next.length === last.length) return;
++    if (props.stops === "fill" || props.orientation === "vertical") return;
++    recut.value = track.offsetWidth;
++    // Past the new end by the same pitch, so each fades where it stood.
++    leaving.value = last
++        .slice(next.length)
++        .map((stop) => ({ ...stop, position: stop.index / (next.length - 1) }));
++    clearTimeout(recutTimer);
++    recutTimer = setTimeout(() => {
++        recut.value = null;
++        leaving.value = [];
++    }, msOf(getComputedStyle(root).getPropertyValue("--duration-fast")) || 0);
++});
++onBeforeUnmount(() => clearTimeout(recutTimer));
++
+ /* A STEP TRAVELS (styles.css). A key step, and a press on the track away from a thumb,
+    mark the root before the value they make reaches the DOM; the mark belongs to that one
+    value change and is dropped before any later value is written, when the travel ends,
+@@ -1573,6 +1748,8 @@ function onTravelPress(event: PointerEvent): void {
+ }
+ 
+ function onTravelMove(): void {
++    // Each stop a drag crosses is a travel of its own, which ends itself.
++    if (stopList.value.length) return;
+     if (travelPressed && travelOwed === 0) dropTravel();
+ }
+ 
+@@ -1764,8 +1941,21 @@ const warnNameless = () => {
+         );
+     }
+ };
++/** Words are the eye's alone: the thumb says `valueText`, or else the number. */
++const warnWords = () => {
++    if (!worded.value) return;
++    if (!props.valueText) {
++        console.warn(
++            "[Slider] `#word` without `valueText`: a screen reader hears the number, not the " +
++                "word under the stop. Pass the same words to `valueText`.",
++        );
++    }
++};
+ try {
+-    if (process.env.NODE_ENV !== "production") onMounted(warnNameless);
++    if (process.env.NODE_ENV !== "production") {
++        onMounted(warnNameless);
++        onMounted(warnWords);
++    }
+ } catch {
+     // No replacement: no warning.
+ }
+@@ -1788,6 +1978,10 @@ try {
+         :data-pressed="(expandOn && fingerDown) || undefined"
+         :data-motion-count="pressMotions > 2 ? pressMotions : undefined"
+         :data-size="s"
++        :data-stops="stopList.length ? (props.stops === 'fill' ? 'fill' : '') : undefined"
++        :data-marked="(stopList.length && $slots.stop) ? '' : undefined"
++        :data-worded="worded ? '' : undefined"
++        :data-recut="recut !== null ? '' : undefined"
+         :data-invalid="props.invalid || undefined"
+         :data-held="heldMark(isHeld)"
+         :data-inverted="props.inverted || undefined"
+@@ -1835,7 +2029,7 @@ try {
+         />
+         <SliderTrack class="slider-track track-well">
+             <span
+-                v-if="marks.length"
++                v-if="marks.length && !stopList.length"
+                 class="glass-value-marks"
+                 aria-hidden="true"
+                 :data-orientation="props.orientation === 'vertical' ? 'vertical' : undefined"
+@@ -1857,6 +2051,32 @@ try {
+             <span class="slider-lane">
+                 <span class="slider-range" />
+             </span>
++            <span
++                v-if="stopList.length"
++                class="glass-value-marks slider-stops"
++                aria-hidden="true"
++                :data-orientation="props.orientation === 'vertical' ? 'vertical' : undefined"
++                :data-inverted="props.inverted || undefined"
++            >
++                <span
++                    v-for="stop in [...stopList, ...leaving]"
++                    :key="stop.index"
++                    class="glass-value-mark slider-stop"
++                    :data-passed="isPassed(stop) || undefined"
++                    :data-gone="stop.index >= stopList.length || undefined"
++                    :style="{ '--value-mark-position': `${stop.position * 100}%` }"
++                >
++                    <span v-if="$slots.stop" class="slider-seat">
++                        <slot
++                            name="stop"
++                            :value="stop.value"
++                            :index="stop.index"
++                            :passed="isPassed(stop)"
++                            :current="isCurrent(stop)"
++                        />
++                    </span>
++                </span>
++            </span>
+         </SliderTrack>
+         <!--
+             `aria-valuetext` is the ONE humane readout — reka mints none, so a screen
+@@ -1879,12 +2099,31 @@ try {
+             <span v-if="knobbed" class="slider-knob" aria-hidden="true" />
+         </SliderThumb>
+         <span
+-            v-if="expandOn && props.valueText"
++            v-if="readoutOn"
+             class="slider-readout"
+             aria-hidden="true"
+             :style="readoutStyle"
+             >{{ readoutText }}</span
+         >
+         </span>
++        <!-- The words keep the page's place: the root holds their row under the band. -->
++        <span
++            v-if="worded"
++            ref="wordsRef"
++            class="slider-words"
++            aria-hidden="true"
++            :data-fitted="fitted || undefined"
++        >
++            <span
++                v-for="stop in stopList"
++                :key="stop.index"
++                class="slider-word"
++                :data-current="isCurrent(stop) || undefined"
++                :data-edge="edgeOf(stop)"
++                :data-unfit="unfit.has(stop.index) || undefined"
++                :style="{ '--slider-at': props.inverted ? 1 - stop.position : stop.position }"
++                ><span><slot name="word" :value="stop.value" :index="stop.index" :current="isCurrent(stop)" /></span
++            ></span>
++        </span>
+     </SliderRoot>
+ </template>
+diff --git a/src/components/slider/stops.ts b/src/components/slider/stops.ts
+new file mode 100644
+index 000000000..455e8bc86
+--- /dev/null
++++ b/src/components/slider/stops.ts
+@@ -0,0 +1,74 @@
++/** One value a stepped Slider can rest on. */
++export interface SliderStop {
++    value: number;
++    /** From 0, at `min`. */
++    index: number;
++    /** Its place between `min` and `max`, from 0 to 1. */
++    position: number;
++}
++
++/** The most stops `"auto"` takes: 16 at the medium size are 328px, a phone's card. */
++const AUTO_MOST = 16;
++
++const decimals = (n: number): number => (String(n).split(".")[1] ?? "").length;
++
++/** The values a Slider can rest on, as reka rounds them; none where the Slider draws no
++ *  stops. `"auto"` takes a range its step cuts into whole steps, 16 stops or fewer. */
++export function resolveStops(
++    asked: boolean | "auto" | "fill",
++    min: number,
++    max: number,
++    step: number,
++): SliderStop[] {
++    const steps = (max - min) / step;
++    if (!asked || !Number.isFinite(steps) || !(step > 0) || !(steps > 0)) return [];
++    // 0 to 1.5 by 0.1 is 15.000000000000002 steps.
++    const whole = Math.abs(steps - Math.round(steps)) < 1e-6;
++    const last = whole ? Math.round(steps) : Math.ceil(steps);
++    if (last < 1 || (asked === "auto" && (!whole || last >= AUTO_MOST))) return [];
++    return Array.from({ length: last + 1 }, (_, index) => {
++        const at = Number((min + index * step).toFixed(decimals(step)));
++        const value = Math.min(max, Math.max(min, at));
++        return { value, index, position: (value - min) / (max - min) };
++    });
++}
++
++/** The pitch at which no two words come within `gap` of each other, or 0 for no words. The
++ *  first and the last stand flush with the band's ends, any other is centred on its stop,
++ *  and an end's stop is half the band (`band` thick) in from that end. */
++export function wordPitch(
++    words: readonly { at: number; width: number }[],
++    cuts: number,
++    band: number,
++    gap: number,
++): number {
++    const reach = (word: { at: number; width: number }, inward: boolean): number =>
++        inward ? word.width - band / 2 : word.width / 2;
++    let pitch = 0;
++    for (let i = 1; i < words.length; i++) {
++        const [a, b] = [words[i - 1], words[i]];
++        const need = reach(a, a.at === 0) + reach(b, b.at === 1) + gap;
++        pitch = Math.max(pitch, need / ((b.at - a.at) * cuts));
++    }
++    return Math.ceil(pitch);
++}
++
++/** The words to leave out so that no two left come within `gap`: every second is kept,
++ *  or every third, and so on, with the last always, until those kept stand clear. */
++export function fitWords(
++    words: readonly { index: number; start: number; end: number }[],
++    gap: number,
++): Set<number> {
++    // Half a pixel for a pitch rounded to the device's.
++    const clear = (a: { start: number; end: number }, b: { start: number; end: number }): boolean =>
++        Math.max(a.start, b.start) - Math.min(a.end, b.end) >= gap - 0.5;
++    const last = words.length - 1;
++    for (let every = 1; every <= last; every++) {
++        const kept = words.filter((_, i) => i < last && i % every === 0);
++        if (kept.length > 1 && !clear(kept[kept.length - 1], words[last])) kept.pop();
++        kept.push(words[last]);
++        if (kept.every((word, i) => i === 0 || clear(kept[i - 1], word)))
++            return new Set(words.filter((word) => !kept.includes(word)).map((word) => word.index));
++    }
++    return new Set(words.slice(0, -1).map((word) => word.index));
++}
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index a83580b83..61bdd1cb9 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -596,6 +596,224 @@
+     height: auto;
+ }
+ 
++/* ════════════════════════════════════════════════════════════════════════
++   THE STOPS (`stops`, off by default). A Slider with few values draws each as a dot over
++   the fill, on a thicker band whose length its stops set. All else is the Slider's own.
++   · The band is the size's own plus the grow's step (`--slider-expand-outset`): 20, 28
++     and 36px.
++   · A stop comes every half band and one dot (`--slider-stop-pitch` sets another), so the
++     next dot stands half a dot off the fill's cap. A stop and the cap share a centre at
++     every value, since a mark's place is the thumb's (THE MARKS, above).
++   · In a narrower row the stops close up, and closer than a dot's clearance none is drawn.
++   · A dot is the text's ink ahead of the value and the page's colour at 64% on the fill
++     (`--slider-stop-passed`, for a pale fill), one colour tween both ways.
++   · A dragged value travels to each stop it crosses, as a key step does (Slider.vue).
++   · `#stop` puts a mark in the dot's seat, 12, 16 or 20px, and `#word` a word under it, in
++     a row the root holds. The stops stand 72px apart then, or as far as the words need,
++     and in a narrower row the words that would meet are left out.
++   ════════════════════════════════════════════════════════════════════════ */
++.glass-slider[data-stops] {
++    --slider-dot: var(--value-mark-size, 0.375rem);
++    --slider-seat: 1rem;
++    --slider-track-height: calc(var(--slider-track-height-md) + var(--slider-expand-outset, 0.5rem));
++    --slider-pitch: var(--slider-stop-pitch, calc(var(--slider-half) + var(--slider-dot)));
++    /* 1 where the stops stand clear of the cap, and 0 closer than that. */
++    --slider-dot-room: calc(
++        (var(--slider-travel) - var(--slider-cuts) * (var(--slider-half) + var(--slider-dot) / 2) + 0.5px) * 999
++    );
++    --slider-stops-length: calc(var(--slider-track-height) + var(--slider-cuts) * var(--slider-pitch));
++    inline-size: var(--slider-stops-length);
++    max-inline-size: 100%;
++}
++
++.glass-slider[data-stops][data-size="sm"] {
++    --slider-dot: var(--value-mark-size, 0.25rem);
++    --slider-seat: 0.75rem;
++    --slider-track-height: calc(var(--slider-track-height-sm) + var(--slider-expand-outset, 0.5rem));
++}
++
++.glass-slider[data-stops][data-size="lg"] {
++    --slider-dot: var(--value-mark-size, 0.5rem);
++    --slider-seat: 1.25rem;
++    --slider-track-height: calc(var(--slider-track-height-lg) + var(--slider-expand-outset, 0.5rem));
++}
++
++.glass-slider[data-stops][data-marked] {
++    --slider-pitch: var(--slider-stop-pitch, calc(var(--slider-half) + var(--slider-seat)));
++}
++
++.glass-slider[data-stops][data-worded] {
++    --slider-pitch: var(--slider-stop-pitch, max(4.5rem, var(--slider-word-pitch, 0px)));
++}
++
++.glass-slider[data-stops="fill"] {
++    inline-size: 100%;
++}
++
++.glass-slider[data-stops][data-orientation="vertical"] {
++    inline-size: var(--slider-track-height);
++    max-block-size: 100%;
++}
++
++.glass-slider[data-stops][data-orientation="vertical"]:not([data-stops="fill"]) {
++    block-size: var(--slider-stops-length);
++}
++
++.slider-stop {
++    color: var(--value-mark-color, var(--foreground));
++    transition:
++        color var(--slider-fade) var(--ease-standard),
++        opacity var(--slider-fade) var(--ease-standard);
++}
++
++.slider-stop[data-passed] {
++    color: var(--slider-stop-passed, color-mix(in srgb, var(--background) 64%, transparent));
++}
++
++.slider-stop::before {
++    inline-size: clamp(0px, var(--slider-dot-room), var(--slider-dot));
++    block-size: clamp(0px, var(--slider-dot-room), var(--slider-dot));
++    background: currentColor;
++}
++
++/* A mark in the seat takes the dot's place; a slot that draws nothing leaves the dot. */
++.slider-stop:has(> .slider-seat:not(:empty))::before {
++    content: none;
++}
++
++.slider-seat {
++    position: absolute;
++    left: 50%;
++    top: 50%;
++    display: grid;
++    place-items: center;
++    inline-size: clamp(0px, var(--slider-dot-room), var(--slider-seat));
++    block-size: clamp(0px, var(--slider-dot-room), var(--slider-seat));
++    overflow: clip;
++    translate: -50% -50%;
++}
++
++.glass-slider[data-disabled] :is(.slider-stops, .slider-words) {
++    opacity: var(--opacity-disabled);
++}
++
++/* THE WORDS stand 14px under the band, 6 clear of the grown ground, in the root's own
++   padding: the floating body lies on the content box, so they never move. */
++.glass-slider[data-stops][data-worded] {
++    --slider-word-line: 1.25rem;
++    padding-block-end: calc(0.875rem + var(--slider-word-line));
++    min-block-size: calc(var(--slider-track-height) + 0.875rem + var(--slider-word-line));
++}
++
++.slider-words {
++    position: absolute;
++    inset-inline: 0;
++    inset-block-end: 0;
++    block-size: var(--slider-word-line);
++    font-size: var(--type-caption);
++    line-height: var(--slider-word-line);
++    white-space: nowrap;
++    color: var(--muted-foreground);
++}
++
++/* Each word is centred on a line of no width at its stop; the first and the last stand
++   flush with the band's ends. The value's own is the full ink, a stroke heavier. */
++.slider-word {
++    position: absolute;
++    inset-inline-start: calc(var(--slider-half) + var(--slider-at) * var(--slider-travel));
++    display: flex;
++    justify-content: center;
++    inline-size: 0;
++    -webkit-text-stroke: 0.35px transparent;
++    transition:
++        color var(--slider-fade) var(--ease-standard),
++        -webkit-text-stroke-color var(--slider-fade) var(--ease-standard);
++}
++
++.slider-word[data-edge="start"] {
++    inset-inline-start: 0;
++    justify-content: flex-start;
++}
++
++.slider-word[data-edge="end"] {
++    inset-inline-start: 100%;
++    justify-content: flex-end;
++}
++
++/* No word is drawn before the row is read, nor one that would meet another (Slider.vue). One
++   comes in on the fade and leaves at once, since the word beside it is by then too near. */
++.slider-word > span {
++    transition: opacity var(--slider-fade) var(--ease-standard);
++}
++
++.slider-words:not([data-fitted]) .slider-word > span,
++.slider-word[data-unfit] > span {
++    opacity: 0;
++    transition: none;
++}
++
++.slider-word[data-current] {
++    color: var(--foreground);
++    -webkit-text-stroke-color: var(--foreground);
++}
++
++/* A CHANGED COUNT. The box takes its new length in one frame, and holds the old one as a
++   margin while it shrinks, so its neighbours never lie under the paint. The band's end
++   rides from the old length (`--slider-recut-from`, Slider.vue) to the new. */
++.glass-slider[data-recut] {
++    margin-inline-end: max(0px, var(--slider-recut-from) - var(--slider-stops-length));
++}
++
++.glass-slider[data-recut] .slider-body:not(:popover-open) > .slider-track {
++    overflow: visible;
++    background: none;
++}
++
++.glass-slider[data-recut] .slider-body:not(:popover-open) > .slider-track::before {
++    --slider-ridden: max(var(--slider-recut-from), 100cqi);
++    --slider-ride-from: calc(var(--slider-ridden) - var(--slider-recut-from));
++    --slider-ride-to: calc(var(--slider-ridden) - 100cqi);
++    content: "";
++    position: absolute;
++    inset-block: 0;
++    inset-inline-start: 0;
++    inline-size: var(--slider-ridden);
++    background: var(--slider-ground);
++    animation: slider-recut var(--duration-fast) var(--ease-out) both;
++}
++
++.glass-slider[data-recut]:dir(rtl) .slider-body:not(:popover-open) > .slider-track::before {
++    animation-name: slider-recut-rtl;
++}
++
++@keyframes slider-recut {
++    from {
++        clip-path: inset(0 var(--slider-ride-from) 0 0 round var(--slider-radius));
++    }
++    to {
++        clip-path: inset(0 var(--slider-ride-to) 0 0 round var(--slider-radius));
++    }
++}
++
++@keyframes slider-recut-rtl {
++    from {
++        clip-path: inset(0 0 0 var(--slider-ride-from) round var(--slider-radius));
++    }
++    to {
++        clip-path: inset(0 0 0 var(--slider-ride-to) round var(--slider-radius));
++    }
++}
++
++.slider-stop[data-gone] {
++    opacity: 0;
++}
++
++@starting-style {
++    .glass-slider[data-recut] .slider-stop:not([data-gone]) {
++        opacity: 0;
++    }
++}
++
+ /* ════════════════════════════════════════════════════════════════════════
+    THE EXPANDED VIEW (`expand`, on by default). While a slider is in use (a press, Tab,
+    or a resting mouse after 120 ms), its body, the track and the thumbs, floats above the
+@@ -1032,6 +1250,13 @@
+     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
+         outline: var(--focus-ring-width) solid Highlight;
+     }
++    .slider-stop {
++        forced-color-adjust: none;
++        color: CanvasText;
++    }
++    .slider-stop[data-passed] {
++        color: HighlightText;
++    }
+     .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
+         background: Canvas;
+         border: 1px solid CanvasText;
+diff --git a/src/components/slider/types.ts b/src/components/slider/types.ts
+index df5bb990a..333708371 100644
+--- a/src/components/slider/types.ts
++++ b/src/components/slider/types.ts
+@@ -26,6 +26,15 @@ export interface SliderProps extends FormFieldProps {
+     size?: SliderSize;
+     /** Decorative checkpoints in the numeric domain; they never snap the value. */
+     marks?: readonly number[];
++    /**
++     * Draw each value the Slider can rest on as a dot, on a thicker band whose length its
++     * stops set. `"auto"` does so where `step` cuts the range into 16 stops or fewer, `true`
++     * whatever the count, and `"fill"` spreads the stops over the row. A spectrum draws none,
++     * and `marks` draws nothing beside them. The `stop` slot puts a mark in a dot's seat,
++     * and `word` a word under it (a horizontal Slider's). Off by default; `"auto"` is
++     * 12.0.0's default.
++     */
++    stops?: boolean | "auto" | "fill";
+     invalid?: boolean;
+     motion?: Motion;
+     /**
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index 8071fb26e..2c1c46c02 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -57,6 +57,7 @@
+             [aria-current]:not([aria-current="false"]),
+             [aria-selected="true"],
+             [aria-pressed="true"],
++            [aria-pressed="mixed"],
+             [aria-checked="true"],
+             :is([data-state="checked"], [data-state="on"]):not(
+                 :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) *
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index c53615b29..233256860 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -56,7 +56,7 @@
+     /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
+        selection, so a full-width Chip never runs wider than its box. The capsule draws
+        no border, so the border colour here and in the contrast arm paints nothing. */
+-    .glass-chip[data-mode="selectable"][data-state="on"] {
++    .glass-chip[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
+         --chip-flood-t: 1;
+         background-color: var(--accent-band);
+         border-color: var(--accent-edge);
+@@ -134,6 +134,48 @@
+         block-size: var(--ui-glyph);
+     }
+ 
++    /* THE SIGN (`sign`), for a Chip that stands for a group: a plus for none of it, a minus
++       for some, a tick for all, in the word's ink. Some and all share the chosen look, so
++       the shape alone tells them apart. The three lie in one seat, 16px at the medium size:
++       the old one fades where it is as the new one fades in and grows. */
++    .glass-chip__sign {
++        flex: none;
++        inline-size: 1.15em;
++        block-size: 1.15em;
++        fill: none;
++        stroke: currentColor;
++        stroke-width: 2.25;
++        stroke-linecap: round;
++        stroke-linejoin: round;
++    }
++
++    .glass-chip__sign > path {
++        --_sign-clock: var(--engage-control-engage-release) var(--ease-standard);
++        opacity: 0;
++        scale: 0.6;
++        transform-origin: 8px 8px;
++        transition:
++            opacity var(--_sign-clock),
++            scale 0s linear var(--engage-control-engage-release);
++    }
++
++    .glass-chip[data-state="off"] [data-sign="none"],
++    .glass-chip[data-state="indeterminate"] [data-sign="some"],
++    .glass-chip[data-state="on"] [data-sign="all"] {
++        opacity: 1;
++        scale: 1;
++        transition:
++            opacity var(--_sign-clock),
++            scale var(--_sign-clock);
++    }
++
++    @media (prefers-reduced-motion: reduce) {
++        .glass-chip__sign > path {
++            scale: 1;
++            transition: opacity var(--_sign-clock);
++        }
++    }
++
+     .glass-chip__content {
+         min-inline-size: 0;
+     }
+@@ -170,10 +212,10 @@
+     .dark .glass-chip--interactive {
+         --_chip-step: 8%;
+     }
+-    .glass-chip--interactive[data-mode="selectable"][data-state="on"] {
++    .glass-chip--interactive[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
+         --_chip-face: var(--accent-band);
+     }
+-    .dark .glass-chip--interactive[data-mode="selectable"][data-state="on"] {
++    .dark .glass-chip--interactive[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
+         --_chip-step: 10%;
+         --_chip-toward: var(--background);
+     }
+@@ -181,7 +223,7 @@
+         .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled]) {
+             background-color: color-mix(in oklab, var(--_chip-face), var(--_chip-toward) var(--_chip-step));
+         }
+-        .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled], [data-state="on"]) {
++        .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled], [data-state="on"], [data-state="indeterminate"]) {
+             color: var(--muted-foreground-strong);
+         }
+     }
+@@ -192,7 +234,7 @@
+             var(--_chip-toward) calc(2 * var(--_chip-step))
+         );
+     }
+-    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled], [data-state="on"]) {
++    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled], [data-state="on"], [data-state="indeterminate"]) {
+         color: var(--foreground);
+     }
+ 
+@@ -244,7 +286,7 @@
+     }
+ 
+     @media (prefers-contrast: more) {
+-        .glass-chip[data-mode="selectable"][data-state="on"] {
++        .glass-chip[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
+             border-color: color-mix(
+                 in srgb,
+                 var(--foreground) 28%,
+diff --git a/demo/stories/forms/chip.vue b/demo/stories/forms/chip.vue
+index 5cfd262bd..5ffd76494 100644
+--- a/demo/stories/forms/chip.vue
++++ b/demo/stories/forms/chip.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { ref } from "vue";
++import { computed, ref } from "vue";
+ import { Circle, Sparkles } from "@lucide/vue";
+ import { Chip } from "@glass/components/chip";
+ import StoryPage from "../../chassis/page/StoryPage.vue";
+@@ -19,6 +19,17 @@ function remove(): void {
+     timer = window.setTimeout(() => (removed.value = false), 1600);
+ }
+ 
++const schools = ref({ Elementary: true, Middle: true, High: false });
++const allSchools = computed<boolean | "indeterminate">({
++    get: () => {
++        const on = Object.values(schools.value);
++        return on.every(Boolean) ? true : on.some(Boolean) ? "indeterminate" : false;
++    },
++    set: (on) => {
++        schools.value = { Elementary: on === true, Middle: on === true, High: on === true };
++    },
++});
++
+ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fourier)">
+     Fourier
+ </Chip>
+@@ -47,6 +58,12 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
+                         </Chip>
+                     </span>
+                 </StoryVariantRow>
++                <StoryVariantRow label="A group">
++                    <Chip v-model="allSchools" mode="selectable" sign>Schools</Chip>
++                    <Chip v-for="(_, name) in schools" :key="name" v-model="schools[name]" mode="selectable">
++                        {{ name }}
++                    </Chip>
++                </StoryVariantRow>
+                 <StoryVariantRow label="Shapes">
+                     <Chip shape="pill">Pill</Chip>
+                     <Chip shape="cell">
+diff --git a/demo/stories/forms/slider.vue b/demo/stories/forms/slider.vue
+index bbc3b3350..79e1fafed 100644
+--- a/demo/stories/forms/slider.vue
++++ b/demo/stories/forms/slider.vue
+@@ -10,6 +10,9 @@ import SliderStage from "./slider.stage.vue";
+ 
+ const range = ref([20, 70]);
+ const hue = ref([55]);
++const colors = ref([5]);
++const detail = ref([1]);
++const LEVELS = ["Low", "Medium", "High"];
+ const spectrumTrack = {
+     "--glass-slider-track-background":
+         "linear-gradient(to right, var(--viz-fourier), var(--viz-legendre), var(--viz-chebyshev))",
+@@ -48,6 +51,18 @@ const volume = ref([42]);
+                         aria-label="Spectrum"
+                     />
+                 </StoryVariantRow>
++                <StoryVariantRow label="Stops">
++                    <Slider v-model="colors" stops :min="1" :max="12" aria-label="Colors" />
++                    <Slider
++                        v-model="detail"
++                        stops
++                        :max="2"
++                        :value-text="(value) => LEVELS[value]"
++                        aria-label="Detail"
++                    >
++                        <template #word="{ value }">{{ LEVELS[value] }}</template>
++                    </Slider>
++                </StoryVariantRow>
+             </StoryVariants>
+         </template>
+ 
+diff --git a/tests/components/chip.contract.test.ts b/tests/components/chip.contract.test.ts
+index 0d8bdaf3e..7ed5ed585 100644
+--- a/tests/components/chip.contract.test.ts
++++ b/tests/components/chip.contract.test.ts
+@@ -102,6 +102,27 @@ describe("Chip semantic modes", () => {
+         expect(wrapper.find("input").exists()).toBe(false);
+     });
+ 
++    it("says some of its group as pressed mixed, and a press on it asks for all", async () => {
++        const wrapper = mount(Chip, {
++            props: { mode: "selectable", sign: true, modelValue: "indeterminate" },
++            slots: { default: "Schools" },
++        });
++        const button = wrapper.get("button");
++        expect(button.attributes("aria-pressed")).toBe("mixed");
++        expect(button.attributes("data-state")).toBe("indeterminate");
++        expect(button.get(".glass-chip__sign").attributes("aria-hidden")).toBe("true");
++        await button.trigger("click");
++        expect(wrapper.emitted("update:modelValue")).toEqual([[true]]);
++        // The site has not answered, so it still says some.
++        expect(button.attributes("aria-pressed")).toBe("mixed");
++        await wrapper.setProps({ modelValue: true });
++        expect(button.attributes("aria-pressed")).toBe("true");
++        await wrapper.setProps({ modelValue: false });
++        expect(button.attributes("data-state")).toBe("off");
++        await wrapper.setProps({ sign: false });
++        expect(button.find(".glass-chip__sign").exists()).toBe(false);
++    });
++
+     it("renders action mode as an ordinary button without pressed state", async () => {
+         const click = vi.fn();
+         const wrapper = mount(Chip, {
+diff --git a/tests/components/chip.public-contracts.test-d.ts b/tests/components/chip.public-contracts.test-d.ts
+index f76ad9754..d0d704957 100644
+--- a/tests/components/chip.public-contracts.test-d.ts
++++ b/tests/components/chip.public-contracts.test-d.ts
+@@ -13,6 +13,10 @@ const removableChip = {
+     removeLabel: "Remove filter",
+ } satisfies ChipProps;
+ 
++const groupChip = { mode: "selectable", sign: true, modelValue: "indeterminate" } satisfies ChipProps;
++
++// @ts-expect-error some is told by the sign's shape, so it needs one
++const unsignedSome = { mode: "selectable", modelValue: "indeterminate" } satisfies ChipProps;
+ // @ts-expect-error static chips do not own selection state
+ const statefulStaticChip = { modelValue: true } satisfies ChipProps;
+ // @ts-expect-error action chips are not form selection controls
+@@ -27,6 +31,8 @@ const removableSelectionChip = { mode: "selectable", removeLabel: "Remove filter
+ export type ChipContractFixtures = [
+     typeof staticChip,
+     typeof selectableChip,
++    typeof groupChip,
++    typeof unsignedSome,
+     typeof actionChip,
+     typeof removableChip,
+     typeof statefulStaticChip,
+diff --git a/tests/components/ui/slider/stops.test.ts b/tests/components/ui/slider/stops.test.ts
+new file mode 100644
+index 000000000..cdc1ae7a5
+--- /dev/null
++++ b/tests/components/ui/slider/stops.test.ts
+@@ -0,0 +1,146 @@
++// A Slider with stops: which values it rests on, and what it draws for each. Without the
++// prop it draws none of it.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++import { Slider } from "@glass/components/slider";
++import { fitWords, resolveStops, wordPitch } from "@glass/components/slider/stops";
++
++const at = (props: Record<string, unknown>, slots = {}) =>
++    mount(Slider, { props: { "aria-label": "Level", ...props }, slots });
++
++describe("the values a Slider can rest on", () => {
++    const values = (...args: Parameters<typeof resolveStops>) => resolveStops(...args).map((s) => s.value);
++
++    it("counts whole steps through floating point, and rounds each as the Slider does", () => {
++        expect(values(true, 0, 1.5, 0.1)).toHaveLength(16);
++        expect(values("auto", 0, 0.3, 0.1)).toEqual([0, 0.1, 0.2, 0.3]);
++        expect(resolveStops(true, 1, 5, 1).map((s) => s.position)).toEqual([0, 0.25, 0.5, 0.75, 1]);
++    });
++
++    it("takes 16 stops or fewer, cut evenly, under auto", () => {
++        expect(values("auto", 1, 16, 1)).toHaveLength(16);
++        expect(values("auto", 1, 17, 1)).toEqual([]);
++        expect(values("auto", 0, 10, 3)).toEqual([]);
++        expect(values(true, 0, 10, 3)).toEqual([0, 3, 6, 9, 10]);
++        expect(values(true, 1, 17, 1)).toHaveLength(17);
++        expect(values(true, 1, 1, 1)).toEqual([]);
++        expect(values(false, 1, 5, 1)).toEqual([]);
++    });
++});
++
++describe("words that never meet", () => {
++    it("asks for the pitch its widest pair needs", () => {
++        const words = [{ at: 0, width: 74 }, { at: 0.5, width: 86 }, { at: 1, width: 29 }];
++        // 74 from the band's start, 8 clear, 43 to the middle word's centre, less half the band.
++        expect(wordPitch(words, 2, 28, 8)).toBe(111);
++        // A pair two stops apart shares the need between them.
++        expect(wordPitch([words[0], { at: 1, width: 74 }], 2, 28, 8)).toBe(64);
++        expect(wordPitch([], 2, 28, 8)).toBe(0);
++    });
++
++    it("leaves out the fewest, evenly, and keeps the last", () => {
++        const at = (...boxes: [number, number][]) => boxes.map(([start, end], index) => ({ index, start, end }));
++        expect([...fitWords(at([0, 40], [50, 90], [100, 140]), 8)]).toEqual([]);
++        expect([...fitWords(at([0, 40], [45, 85], [90, 130]), 8)]).toEqual([1]);
++        // Right to left, the same boxes the other way.
++        expect([...fitWords(at([90, 130], [45, 85], [0, 40]), 8)]).toEqual([1]);
++        expect([...fitWords(at([0, 40], [30, 70], [60, 100], [90, 130]), 8)]).toEqual([1, 2]);
++        expect([...fitWords(at([0, 40], [30, 70]), 8)]).toEqual([0]);
++    });
++});
++
++describe("a press beside the value", () => {
++    const box = (left: number, width: number) =>
++        ({ x: left, y: 0, left, top: 0, right: left + width, bottom: 28, width, height: 28 }) as DOMRect;
++    let id = 900;
++
++    /** Presses at `x` and lets go, 5 of 12 at rest: a 248px band, a stop every 20px, the cap at 80 to 108. */
++    async function press(x: number, pointerType: string, stops: boolean) {
++        id++;
++        vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
++            return this.matches(".slider-thumb") ? box(80, 28) : box(0, 248);
++        });
++        const wrapper = mount(Slider, {
++            props: { "aria-label": "Colors", modelValue: [5], min: 1, max: 12, step: 1, stops },
++            attachTo: document.body,
++        });
++        const thumb = wrapper.get(".slider-thumb").element;
++        Object.defineProperty(thumb, "clientWidth", { value: 28 });
++        for (let i = 0; i < 2; i++) await new Promise((r) => requestAnimationFrame(r));
++        for (const type of ["pointerdown", "pointerup"]) {
++            const event = new PointerEvent(type, {
++                bubbles: true, cancelable: true, pointerId: id, pointerType, clientX: x, clientY: 14, button: 0,
++                buttons: type === "pointerup" ? 0 : 1,
++            });
++            Object.defineProperty(event, "isTrusted", { value: true });
++            // A touch's release goes to the thumb it landed on; a mouse's, to what took the press.
++            const track = wrapper.get(".slider-track").element;
++            (pointerType === "mouse" && track.hasPointerCapture(id) ? track : thumb).dispatchEvent(event);
++            if (pointerType === "mouse") await nextTick();
++        }
++        await nextTick();
++        const said = { commit: wrapper.emitted("valueCommit"), releases: wrapper.emitted("release")?.length };
++        wrapper.unmount();
++        return said;
++    }
++    afterEach(() => void vi.restoreAllMocks());
++
++    it("takes the next stop, once, though the thumb's target lies over it", async () => {
++        expect(await press(114, "touch", true)).toEqual({ commit: [[[6]]], releases: 1 });
++        expect(await press(74, "touch", true)).toEqual({ commit: [[[4]]], releases: 1 });
++        expect(await press(94, "touch", true)).toEqual({ commit: undefined, releases: 1 });
++        // A mouse on a touch screen.
++        expect((await press(114, "mouse", true)).commit).toEqual([[[6]]]);
++        // Without stops the thumb keeps the tap, as today.
++        expect((await press(114, "touch", false)).commit).toBeUndefined();
++    });
++});
++
++describe("a Slider with stops", () => {
++    afterEach(() => void vi.restoreAllMocks());
++
++    it("draws nothing new, and marks nothing on its root, unless it is asked", () => {
++        const wrapper = at({ modelValue: [2], min: 1, max: 5, step: 1, marks: [2, 3] });
++        expect(wrapper.find(".slider-stop").exists()).toBe(false);
++        expect(wrapper.findAll(".glass-value-mark")).toHaveLength(2);
++        expect(wrapper.html()).not.toMatch(/data-(stops|marked|worded|recut)|--slider-cuts/);
++    });
++
++    it("draws a dot at each, passed up to the value, and no mark beside them", () => {
++        const wrapper = at({ modelValue: [3], min: 1, max: 5, step: 1, stops: true, marks: [2] });
++        expect(wrapper.attributes("data-stops")).toBe("");
++        expect(wrapper.findAll(".glass-value-mark")).toHaveLength(5);
++        expect(wrapper.findAll(".slider-stop[data-passed]")).toHaveLength(3);
++        const range = at({ modelValue: [2, 4], min: 1, max: 5, step: 1, stops: "fill" });
++        expect(range.attributes("data-stops")).toBe("fill");
++        expect(range.findAll(".slider-stop").map((s) => s.attributes("data-passed"))).toEqual([
++            undefined, "true", "true", "true", undefined,
++        ]);
++        expect(at({ variant: "spectrum", max: 5, stops: true }).find(".slider-stop").exists()).toBe(false);
++    });
++
++    it("hands a slot each stop, keeps words flush at the ends and drops the readout", () => {
++        const words = ["Low", "Medium", "High"];
++        const wrapper = at(
++            { modelValue: [1], max: 2, step: 1, stops: true, valueText: (v: number) => words[v] },
++            {
++                stop: (p: { index: number; passed: boolean; current: boolean }) => h("i", `${p.index}${p.passed}${p.current}`),
++                word: (p: { value: number }) => words[p.value],
++            },
++        );
++        expect(wrapper.findAll(".slider-seat").map((s) => s.text())).toEqual(["0truefalse", "1truetrue", "2falsefalse"]);
++        const row = wrapper.findAll(".slider-word");
++        expect(row.map((w) => w.text())).toEqual(words);
++        expect(row.map((w) => w.attributes("data-edge"))).toEqual(["start", undefined, "end"]);
++        expect(row[1].attributes("data-current")).toBe("true");
++        expect(wrapper.find(".slider-readout").exists()).toBe(false);
++        expect(wrapper.get('[role="slider"]').attributes("aria-valuetext")).toBe("Medium");
++    });
++
++    it("warns where a word reaches the eye alone", () => {
++        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++        at({ max: 2, stops: true }, { word: () => "x" });
++        expect(warn.mock.calls.flat().join()).toContain("`#word` without `valueText`");
++    });
++});
+diff --git a/tests/components/ui/slider/travel.test.ts b/tests/components/ui/slider/travel.test.ts
+index abf7f0007..49821908e 100644
+--- a/tests/components/ui/slider/travel.test.ts
++++ b/tests/components/ui/slider/travel.test.ts
+@@ -42,7 +42,7 @@ describe("a step's travel", () => {
+ 
+     it("fades every colour it changes on one clock the reduced form shortens", () => {
+         expect(css).toContain("--slider-fade: var(--duration-fast);");
+-        expect(css.split("var(--slider-fade) var(--ease-standard)").length - 1).toBe(4);
++        expect(css.split("var(--slider-fade) var(--ease-standard)").length - 1).toBe(9);
+         expect(css).not.toMatch(/(?:color|box-shadow) var\(--duration-fast\)/);
+     });
+ 
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c5f050416..0c179cbd8 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -461,6 +461,34 @@ Changed:
+   press, chosen or not, each eased in and out; it showed nothing. A ToggleGroup item takes a second
+   step under a press.
+ 
++### Stops, and a Chip for a group
++
++Both are off until you ask.
++
++- **A Slider draws its stops: `stops` is new.** Each value the Slider can rest on is a dot, on a band
++  8px thicker, as long as its stops need: 28px by 108 for five at the medium size, 28 by 248 for twelve.
++  A dot turns from the text's ink to the page's colour as the fill reaches it, and a drag travels from
++  stop to stop. `stops="auto"` does it where `step` cuts the range into 16 stops or fewer, `stops`
++  whatever the count, and `stops="fill"` spreads the stops over the row. In a row too narrow for the dots
++  the Slider draws none and still snaps. `marks` draws nothing beside them, and a spectrum takes no stops.
++  12.0.0 makes `"auto"` the default; `:stops="false"` will keep a Slider as it is.
++- **A stop can carry a mark or a word.** The `stop` slot (`value`, `index`, `passed`, `current`) puts a
++  mark of up to 12, 16 or 20px in the dot's seat, and `currentColor` in it turns as a dot does. The `word`
++  slot (`value`, `index`, `current`) sets a word under the stop of a horizontal Slider. Give `valueText`
++  the same words: they are what a screen reader hears. The stops stand 72px apart then, or as far as the
++  words need, and where the row or a pitch of your own is too narrow for that, words are left out so that
++  no two meet; the value is then said over the Slider while it is held.
++- **A tap on any dot takes it.** A thumb's 44px touch target lies over the dots beside it, so with stops a
++  tap goes to the band where the finger is. A slide that starts there still takes the thumb by where it was
++  touched.
++- **`--slider-stop-pitch`** sets how far apart the stops stand, and **`--slider-stop-passed`** a passed
++  dot's colour, for a pale fill. A Slider with stops sets its own length and never outgrows its row, over
++  any width class on it; put a narrower cap on the element round it.
++- **A Chip can stand for a group: `sign` is new.** A selectable Chip with `sign` leads with a plus for
++  none of its group, a minus for some and a tick for all, in one seat, so its word and its width never
++  move. Its `modelValue` takes `"indeterminate"` for some, which it says as `aria-pressed="mixed"`, and a
++  press on it emits `true`.
++
+ ### ToggleGroup
+ 
+ The tile and the held line change no page that doesn't ask for them, apart from the three fixes below. A
+diff --git a/README.md b/README.md
+index 6b0c92774..b8fa34360 100644
+--- a/README.md
++++ b/README.md
+@@ -64,6 +64,15 @@ A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill
+ `--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
+ single value draws only with `knob`. Set either on the Slider or on any ancestor.
+ 
++A Slider with few values can draw each as a dot: `stops`, or `stops="auto"` for 16 or fewer. Its `stop`
++slot puts a mark in a dot's seat and its `word` slot a word under it:
++
++```vue
++<Slider v-model="detail" :max="2" stops :value-text="(v) => LEVELS[v]" aria-label="Detail">
++    <template #word="{ value }">{{ LEVELS[value] }}</template>
++</Slider>
++```
++
+ The fonts come in two optional entries. `styles/font-files` declares Plus
+ Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
+ file, so your bundler copies the files and the browser downloads a face only
+diff --git a/DESIGN.md b/DESIGN.md
+index 2f51b72d1..ab903a2c7 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -1311,6 +1311,17 @@ token on a wrapper or on the slider in any layer, or on an unlayered `:root`; a
+ override inside `@theme` or `@layer glass-overrides` loses. The table above is the
+ default paint.
+ 
++**A Slider with stops** (`stops`, off by default) draws each value it can rest on. Its band is
++the rung's plus `--slider-expand-outset`, so 20, 28 and 36 px, and its length is
++`band + (stops − 1) × pitch`, where the pitch is half the band plus a dot of 4, 6 or 8 px: 14, 20
++and 26 px. A mark in the seat makes the pitch 22, 30 and 38 px, and words make it 72, or
++what the widest pair needs to stand 12 px clear; `--slider-stop-pitch` sets another. Words that
++would come within 8 px, in a narrow row or at a set pitch, are left out: every second is kept, or every
++third, and so on, with the last always. Closer than half the band plus half a dot, where a dot
++would touch the fill's cap, no dot is drawn. A dot is `--foreground` ahead of the value and
++`--background` at 64% on the fill, 3:1 or more in both themes; a site with a pale fill sets
++`--slider-stop-passed`.
++
+ ### Slider keep-dock-open contract
+ 
+ A `<Slider>` inside a `<GlassDock>` always holds its dock; it has no prop to turn that off. The contract is pointer-anchored:
