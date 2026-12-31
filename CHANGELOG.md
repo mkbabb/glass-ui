@@ -1,5 +1,71 @@
 # Changelog
 
+## 11.6.0 — 2026-12-31
+
+A minor on 11.5.0. A Slider can draw its stops and a Chip can stand for a group, both when you ask.
+Nothing is removed or renamed, and it needs no newer dependency.
+
+Two things look or move differently without you doing anything: in a dock, the words you haven't
+chosen are a little quieter, and the scroll line eases each notch of a wheel. Both are below.
+
+### Stops, and a Chip for a group
+Both are off until you ask.
+- **A Slider draws its stops: `stops` is new.** Each value the Slider can rest on is a dot, on a band
+  8px thicker, as long as its stops need: 28px by 108 for five at the medium size, 28 by 248 for twelve.
+  A dot turns from the text's ink to the page's colour as the fill reaches it, and a drag travels from
+  stop to stop. `stops="auto"` does it where `step` cuts the range into 16 stops or fewer, `stops`
+  whatever the count, and `stops="fill"` spreads the stops over the row. In a row too narrow for the dots
+  the Slider draws none and still snaps. `marks` draws nothing beside them, and a spectrum takes no stops.
+  12.0.0 makes `"auto"` the default; `:stops="false"` will keep a Slider as it is.
+- **A stop can carry a mark or a word.** The `stop` slot (`value`, `index`, `passed`, `current`) puts a
+  mark of up to 12, 16 or 20px in the dot's seat, and `currentColor` in it turns as a dot does. The `word`
+  slot (`value`, `index`, `current`) sets a word under the stop of a horizontal Slider. Give `valueText`
+  the same words: they are what a screen reader hears. The stops stand 72px apart then, or as far as the
+  words need, and where the row or a pitch of your own is too narrow for that, words are left out so that
+  no two meet; the value is then said over the Slider while it is held. The word left out can be the
+  value's own, so in a row that narrow print the value beside the Slider.
+- **A tap on any dot takes it.** A thumb's 44px touch target lies over the dots beside it, so with stops a
+  tap goes to the band where the finger is. A slide that starts there still takes the thumb by where it was
+  touched.
+- **`--slider-stop-pitch`** sets how far apart the stops stand, and **`--slider-stop-passed`** a passed
+  dot's colour, for a pale fill. A Slider with stops sets its own length and never outgrows its row, over
+  any width class on it; put a narrower cap on the element round it.
+- **A Chip can stand for a group: `sign` is new.** A selectable Chip with `sign` leads with a plus for
+  none of its group, a minus for some and a tick for all, in one seat, so its word and its width never
+  move. Its `modelValue` takes `"indeterminate"` for some, which it says as `aria-pressed="mixed"`, and a
+  press on it emits `true`.
+
+### Slider
+
+- **A quick drag holds.** A press on the track followed at once by a move showed the new value and then
+  fell back toward the old one: from 20, a press at 80 and 3px more gave 20. The drag now carries on
+  from the press.
+- **A finger keeps its grab while a mouse rests on the Slider.** `release` came right after `grab`, so
+  a value your page wrote during the slide moved the thumb under the finger. `release` now comes when
+  the finger lifts.
+
+### GlassDock
+
+- **The chosen word is never the faintest in its row.** Its fill brings its ground nearer to its ink,
+  and the words beside it were in the dock's full ink: on a dark dock over blue it read 2.8:1 and they
+  read 4.1:1. The words now stand at the weight a dock's icons have, 80% of the ink, and the chosen
+  one takes the full ink: 3.4:1 and 3.2:1 there, 11.7:1 and 11.2:1 over a dark page. An icon with
+  `aria-current` takes the full ink too, in a row and in a side dock. It holds in light as well.
+
+### Sheet
+
+- **A sheet set in from its edge has one blur, in its own shape.** A glass Sheet that you set clear of
+  the window's edge drew a second, square blur beside it: with detents it reached the edge, and its two
+  outer corners were square. The frost behind the sheet now takes the sheet's box and its corners,
+  those you give it by a class too, on a sheet flush with its edge as well. A flush sheet with
+  glass's own corners looks as it did.
+
+### ScrollProgressRim
+
+- **A notch of a wheel glides.** The line drew each notch whole in one frame. It now eases there in
+  about 130 ms, and quick notches add up. A trackpad, a finger and a smooth scroll are drawn in their
+  own frames as before, and under Reduce Motion a notch is too.
+
 ## 11.5.0 — 2026-12-31
 
 A minor on 11.4.2, with everything that patch has. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.

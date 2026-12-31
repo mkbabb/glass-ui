@@ -5,6 +5,20 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
+## 11.6.0
+
+A minor: nothing is removed or renamed, and no step below is needed to build.
+
+- **Words in a dock.** A tab that isn't chosen is drawn at `--opacity-icon-muted` (80%) of the dock's
+  `--muted-foreground`, and the chosen one in `--dock-fg-on-aurora`, where it was in `--foreground`. A
+  dock that set `--foreground` to colour its chosen word sets `--dock-fg-on-aurora` on the dock now.
+  To keep the other words as they were, give them a colour of their own by a class.
+- **Stops on a Slider** (`stops`, off by default). A Slider with stops sets its own length and never
+  outgrows its row, over a `width` or `max-width` class on it: put a narrower cap on the element round
+  it. 12.0.0 makes `"auto"` the default, and `:stops="false"` will keep a Slider as it is.
+- **The frost behind a Sheet** copies the corners you give the sheet. If you drew over it, or set its
+  corners by its slot (`glass-graded-halo`), yours still win.
+
 ## 11.5.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build. Each line is a
