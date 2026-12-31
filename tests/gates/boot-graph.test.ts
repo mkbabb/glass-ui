@@ -309,7 +309,11 @@ const MAX_MODULEPRELOADS = 68;
 //    584,299 B in the same 66 files, on a fresh demo build of 95b645d84. Two files grew: the
 //    index by 736 B, which holds the sheet and its copied corners, and the Dialog's by 127.
 //    SO: the byte ceiling is rebound to 572 KiB = 585,728 B, 1,429 B over the graph.
-const MAX_EAGER_JS_BYTES = 572 * 1024;
+// ── [2026-12-31 · 11.6.0, the growing] 572 -> 608 KiB.
+//    620,316 B in the same 66 files, on a fresh demo build of 515febfe9; 584,602 B before the
+//    growing went in. The shell's own menu, Select and Dialog load what they grow with.
+//    SO: the byte ceiling is rebound to 608 KiB = 622,592 B, 2,276 B over the graph.
+const MAX_EAGER_JS_BYTES = 608 * 1024;
 
 export interface BootGraphViolation {
     file: string;

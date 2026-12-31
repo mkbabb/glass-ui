@@ -85,6 +85,9 @@ Added, all off until you ask:
 - A surface that grows and changes its size while it's open travels to the new size.
 - `playSpring` can move `clip-path`, and takes a `tolerance`.
 
+A page that has a Popover, a menu, a Select, a Dialog, a Sheet or an ExpandableContainer loads 7.5 to 12 KB
+more of script, gzipped, whether it asks for `grow` or not.
+
 ### GlassDock
 
 - **The chosen word is never the faintest in its row.** Its fill brings its ground nearer to its ink,
