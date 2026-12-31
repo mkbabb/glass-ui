@@ -4,7 +4,7 @@
 // (`docs/precepts/affordance-map.md` — the closed five-primitive
 // set: hover-lift · gleam-track · press-squish · drag-morph · focus-ring). It feeds the
 // host `--mouse-x/y` write; the armed class's `::before` recipe (glass/material.css) maps
-// it onto the typed `--specular-x/y` channel and reads the `--glass-specular-intensity-{rest,hover,active}`
+// it onto the typed `--specular-x/y` channel
 // rungs — so the gleam WAKES on hover (intensity rest 0 → hover) and ILLUMINATES under
 // the touch-point on press (→ active), the iOS-27 touch-illumination coupled to the
 // PRESS-SQUISH leg. The position-tracked write rides `--ease-standard` (motion-canon §6
