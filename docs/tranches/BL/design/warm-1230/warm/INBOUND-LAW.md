@@ -12,3 +12,7 @@ Read `~/.dev-logs/glass-studies-1230/SURFACES.md` and `GLASS-CHANGES.md` beside 
 
 - **A menu's edge in light is ink 20%** (menu, Select, popover, notice), ruled now. On a white card atlas measures its line 15.6 L* off, against 10.7 at 14%, and there is no shadow to help it. The dock keeps 14%.
 - **The pager pill, a bare Table and the default Badge have no border of their own.** Your patch 14 gives each `--glass-hairline`: show all three in dark on a bare page, since on 11.4.1's sheet with the rims cleared the table is 1.4 L* from the page and the pill 1.9.
+
+## The owner's own report (2026-12-31 01:47, relayed by atlas): "clips on the sides"
+
+The "Find a district" field in "A studio's panel" on 5619, dark, at 01:34: its outline is sliced where the sides meet the corners. Picture: `/Users/mkbabb/Programming/sci-report/atlas/docs/tranches/U/design/owner-1230/shots/1231-013447.png` (open it). **This blocks.** Patch 24 gives the wrapper the field's corner but still clips, so check that nothing is cut in the drawn picture, the 2 px focus ring outside the field included. The better cure, if it holds: a bare Command paints no plate, so it neither clips nor has a corner; the clip stays on `glass-floating`, `glass-overlay` and the dialog, and the list clips itself. Read at rest and focused, list open and closed, light and dark, both engines, and look for the same pattern elsewhere: a clipping wrapper round a flush control. Show the owner's own case, before and after.
