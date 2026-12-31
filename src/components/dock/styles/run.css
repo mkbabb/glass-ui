@@ -600,7 +600,7 @@
         scroll-snap-type: none;
         cursor: grabbing;
     }
-    .glass-dock .dock-run[data-lensed] :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) {
+    .glass-dock .dock-run[data-lensed=""] :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) {
         background-color: transparent !important;
         color: var(--_quiet) !important;
         -webkit-text-stroke-color: transparent !important;
@@ -611,7 +611,7 @@
         }
     }
     /* Where it goes, the current seat has its mark in that same frame. */
-    .glass-dock .dock-run[data-unlensed] [aria-current]:not([aria-current="false"]) {
+    .glass-dock .dock-run[data-lensed="goes"] [aria-current]:not([aria-current="false"]) {
         &,
         &::before,
         svg {

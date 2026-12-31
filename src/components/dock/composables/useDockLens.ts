@@ -96,14 +96,12 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
         held: o.held,
         drawn(now) {
             const run = o.run.value;
-            if (!run) return;
-            // The seat takes its mark back in the frame the lens goes: its style is worked out here
-            // once with no transition, so none is left to start.
-            const goes = !now && run.hasAttribute("data-lensed");
-            run.toggleAttribute("data-unlensed", goes);
-            run.toggleAttribute("data-lensed", now);
-            if (goes) for (const seat of run.querySelectorAll(CURRENT)) void getComputedStyle(seat).backgroundColor;
-            run.removeAttribute("data-unlensed");
+            run?.setAttribute("data-lensed", now ? "" : "goes");
+            if (now) return;
+            // The seat has its mark back in the frame the lens goes: its style is worked out here
+            // with no transition, so none is left to start.
+            if (current) void getComputedStyle(current).color;
+            run?.removeAttribute("data-lensed");
         },
     });
 
