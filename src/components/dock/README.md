@@ -80,7 +80,7 @@ folds to a box of its own, as a row does.
 `ControlsDock` is the corner preset for a few action seats: with one control it is that
 control and never folds; with two or more it folds at every width, to a circle that
 holds its `collapsed` slot: give it an icon there
-(`<template #collapsed><SlidersHorizontal /></template>`), or the circle is empty. A row of controls
+(`<template #collapsed><SlidersHorizontal /></template>`), or it shows three dots. A row of controls
 that must never fold stays a `GlassDock` with `:collapse="false"`. Its `corner` names the
 corner it sits in, and `within` what that corner belongs to: `"viewport"` (the default)
 is fixed to the window and never moves with a scroll, which is what a page's top-right
@@ -206,7 +206,7 @@ concentric with its corners.
   corner (a circle on a pill); a glyph with a short reading ("⌁ 12") collapses to a box
   sized to fit it. With no `collapsed`
   slot, the persistent seats are the whole collapsed face (leading, then trailing), with
-  no summary disclosure beside them.
+  no summary disclosure beside them. With neither, the folded dock shows three dots.
 - `persistent`: leading controls present in collapsed and expanded states.
 - `persistent-end`: trailing controls present in both states.
 - `capsule`: trailing seats, any number of them, that stand in a capsule of their own,

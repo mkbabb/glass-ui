@@ -89,6 +89,13 @@ describe("the persistent face", () => {
         expect(summary.attributes("aria-label")).toBe("Expand dock");
     });
 
+    it("draws three dots where a folded dock would show nothing", () => {
+        const dots = (slots: Record<string, () => unknown>) => mountDock(slots).root.querySelectorAll(".dock-layer--summary > .dock-more").length;
+        expect(dots({})).toBe(1);
+        expect(dots({ persistent: () => h("button", "Home") })).toBe(0);
+        expect(dots({ collapsed: () => h("i") })).toBe(0);
+    });
+
     it("follows a #collapsed slot that comes or goes after mount", async () => {
         // A collapsed reading that exists only sometimes (`<template v-if #collapsed>`):
         // the summary is the disclosure exactly while the slot is there.

@@ -43,6 +43,36 @@
         padding-block-start: calc(var(--dock-padding-block) * var(--_across));
         padding-inline-start: calc(var(--dock-padding-inline) * var(--_down));
     }
+    /* Folded with nothing between them or beside them, the pieces that stay are the whole dock: no
+       room is kept for a piece of its own, which is drawn as the round end of the first. */
+    .glass-dock.glass-dock.glass-dock.collapsed[data-summary="empty"] {
+        &:not(:has(> .dock-persistent-start)):has(> .dock-persistent-end > .dock-separator:first-child) {
+            padding-block-start: calc(var(--dock-padding-block) * var(--_across));
+            padding-inline-start: calc(var(--dock-padding-inline) * var(--_down));
+            & > .dock-persistent-end.dock-persistent {
+                margin: 0;
+            }
+        }
+        &:not(:has(> .dock-persistent-end)):has(> .dock-persistent-start .dock-separator:last-child) {
+            padding-block-end: calc(var(--dock-padding-block) * var(--_across));
+            padding-inline-end: calc(var(--dock-padding-inline) * var(--_down));
+            & > .dock-persistent-start.dock-persistent {
+                margin: 0;
+            }
+        }
+        &:has(> .dock-persistent-start .dock-separator:last-child):has(> .dock-persistent-end > .dock-separator:first-child) {
+            & > .dock-persistent-start.dock-persistent {
+                margin: 0;
+            }
+            & > .dock-persistent-end.dock-persistent {
+                margin-block: calc(var(--_dock-gap) * var(--_down)) 0;
+                margin-inline: calc(var(--_dock-gap) * var(--_across)) 0;
+            }
+        }
+        &:has(> .dock-persistent-end > .dock-separator:first-child, > .dock-persistent-start .dock-separator:last-child) > .dock-controls {
+            margin: 0;
+        }
+    }
     /* Beside a piece the run keeps the room its rings need, as at a bare end (run.css). */
     .glass-dock.glass-dock > .dock-controls:has(+ .dock-persistent-end > .dock-separator:first-child) {
         margin-block-end: calc(max(0px, var(--dock-run-reserve-block) - var(--_dock-pad)) * var(--_down));

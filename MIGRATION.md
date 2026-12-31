@@ -100,7 +100,7 @@ import { ControlsDock, DockControl } from "@mkbabb/glass-ui/dock";
 ```
 
 With two controls or more it folds to a 52 px circle, and `#collapsed` is the icon in it. Leave the
-slot out and the circle is empty. With one control it never folds and needs no icon.
+slot out and it shows three dots. With one control it never folds and needs no icon.
 After a finger's tap it folds in 3 s, where a `GlassDock` takes 6.
 
 ### The parts

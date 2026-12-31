@@ -765,7 +765,10 @@ defineExpose({
                 @keydown="onSummaryKeydown"
                 @click="onClickCollapsed"
             >
-                <DockFace collapsed><slot name="collapsed" /></DockFace>
+                <DockFace collapsed><slot name="collapsed">
+                    <!-- With no face of its own and no region that stays, a folded dock shows three dots. -->
+                    <svg v-if="!alwaysExpanded && !persistentFace()" class="dock-more" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.75" /><circle cx="12" cy="12" r="1.75" /><circle cx="19" cy="12" r="1.75" /></svg>
+                </slot></DockFace>
             </div>
         </div>
         </div>

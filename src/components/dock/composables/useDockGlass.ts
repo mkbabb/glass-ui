@@ -148,14 +148,20 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const gap = Number.parseFloat(getComputedStyle(o.glass.value!).scrollMarginTop) || 0;
         if (at > 0) glass[k] = scene.pieces.get(all[at - 1]!)![k + 2]! + gap;
         if (at < all.length - 1) glass[k + 2] = scene.pieces.get(all[at + 1]!)![k]! - gap;
-        // A side dock's glass closes round its face, which stands at the chosen seat.
+        // Folded with nothing in it, the dock's own piece is the round end of the piece beside it.
         const face = o.summary.value && scene.boxes.get(o.summary.value);
+        const held = [face, ...(["start", "end"] as const).map((key) => !scene.pieces.has(key) && o[key].value && scene.boxes.get(o[key].value))];
+        if (!posture && all.length > 1 && held.every((b) => !b || b[k + 2]! - b[k]! < 1)) {
+            const near = at > 0 ? all[at - 1]! : all[at + 1]!;
+            scene.pieces.set("glass", endOf(scene.pieces.get(near)!, k, at === 0));
+        }
+        // A side dock's glass closes round its face, which stands at the chosen seat.
         if (standing() && face) {
             const pad = face[1 - k]! - glass[1 - k]!;
             [glass[k], glass[k + 2]] = [face[k]! - pad, face[k + 2]! + pad];
         }
         for (const key of joined) {
-            scene.pieces.set(key, glass);
+            scene.pieces.set(key, scene.pieces.get("glass")!);
             scene.pieces.set(key, beside(scene, order(scene), key)!);
         }
         if (posture && o.run.value)
