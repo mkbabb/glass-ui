@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch, type HTMLAttributes, type StyleValue } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch, type HTMLAttributes, type StyleValue } from "vue";
 import { X } from "@lucide/vue";
 import { useGrowth, type GrowParts, type Lender } from "./grow";
 
@@ -48,8 +48,13 @@ function go(open: boolean): void {
     }
     if (!waits.value) return growth.open();
     // The popper places the plate in the tasks after the mount; it is read once it stands.
-    frame = requestAnimationFrame(() => {
-        if (props.head) seat();
+    frame = requestAnimationFrame(async () => {
+        if (props.head) {
+            seat();
+            // The close at the other side makes the plate narrower: drawn before the trip is measured.
+            await nextTick();
+            if (!props.open || !plate.value) return;
+        }
         growth.open();
         plate!.value!.removeAttribute("data-waits");
         waits.value = false;

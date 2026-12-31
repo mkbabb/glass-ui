@@ -11,7 +11,7 @@ section for this version moves a site from 11.4.2.
 These change how a page looks without you doing anything:
 
 - a `Dialog` with an `origin` opens as the thing that was pressed, at its own text size, and goes back into it when it
-  closes. It scaled out of it and faded where it stood. Its title comes first and the rest opens under it. What was
+  closes. It scaled out of it and faded where it stood. It opens from its title down. What was
   pressed is out of sight while the Dialog is open, and its place is kept. With `:origin="null"` the Dialog fades in
   place, where it swelled from 95%;
 - an `ExpandableContainer` with an `origin` comes up on a plate with the card's own ground and corner and grows to the

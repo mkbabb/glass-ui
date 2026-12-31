@@ -99,6 +99,36 @@ describe("a plate that grows from what was pressed", () => {
         panel.unmount();
     });
 
+    it("draws the head as it stands before the trip is measured", async () => {
+        const box = Element.prototype.getBoundingClientRect;
+        const show = Element.prototype.removeAttribute;
+        // The button at the plate's start: the close goes there, and the plate is narrower for it.
+        Element.prototype.getBoundingClientRect = function () {
+            return new DOMRect(0, 0, this.matches(".grow-plate") ? 150 : 40, this.matches(".grow-plate") ? 200 : 40);
+        };
+        let first: string | undefined;
+        Element.prototype.removeAttribute = function (name) {
+            if (name === "data-waits") first ??= this.querySelector<HTMLElement>(".grow-head")!.dataset.close;
+            show.call(this, name);
+        };
+        const isOpen = ref(false);
+        const grown = defineComponent(() => () => h(DropdownMenu, { open: isOpen.value, grow: true }, () => [
+            h(DockTrigger, { for: "dropdown", "aria-label": "Tools" }, () => h("svg")),
+            h(DropdownMenuContent, () => h(DropdownMenuItem, () => "Print")),
+        ]));
+        try {
+            const w = mount(grown, { attachTo: document.body, global: { stubs: { teleport: false } } });
+            await nextTick();
+            isOpen.value = true;
+            await flushPromises();
+            await new Promise((r) => setTimeout(r, 60));
+            expect(first).toBe("start");
+            w.unmount();
+        } finally {
+            Object.assign(Element.prototype, { getBoundingClientRect: box, removeAttribute: show });
+        }
+    });
+
     it("writes no `grow` attribute", async () => {
         const w = await open(true, "popover");
         expect(document.querySelector("[grow]")).toBeNull();
