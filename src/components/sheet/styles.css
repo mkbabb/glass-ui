@@ -416,8 +416,11 @@
      * region; either way the rows would pass under the ✕, so that sheet keeps the grip's
      * row, as a sheet with no header does. A selector cannot see whether a box renders, so
      * "shows" is read from the markup: not the class `sr-only` or `hidden` (Tailwind's), not
-     * the `hidden` attribute, and not an inline `display: none` (`v-show`). A header a site
-     * hides with a class of its own still takes the row.
+     * the `hidden` attribute, and not `data-unshown`, the mark on a header that an inline
+     * `display: none` (`v-show`) hides (`SheetContent.vue`). No rule may test the `style`
+     * attribute itself: in a `:has()` it makes every inline style write on the page look back
+     * over its ancestors, sheet or no sheet. A header a site hides with a class of its own
+     * still takes the row.
      *
      * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
      * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
@@ -429,7 +432,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
     ) {
@@ -443,7 +446,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
             > [data-slot="sheet-detent-handle"]
@@ -463,7 +466,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
             > [data-slot="sheet-content-region"]
@@ -480,7 +483,7 @@
                         .sr-only,
                         .hidden,
                         [hidden],
-                        [style*="display: none"]
+                        [data-unshown]
                     )
         )
             > [data-slot="sheet-content-region"]
