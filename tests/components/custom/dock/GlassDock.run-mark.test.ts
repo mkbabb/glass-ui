@@ -14,6 +14,7 @@ import { h, nextTick, ref, type VNode } from "vue";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
 import DockControl from "@glass/components/dock/DockControl.vue";
+import PagerDots from "@glass/components/pager-dots/PagerDots.vue";
 import { isRunSeat } from "@glass/components/dock/composables/useDockRunMark";
 import { playsAnimations, type Played } from "./travel.fixture";
 
@@ -156,6 +157,15 @@ describe("the run's mark", () => {
         ]);
         await move(() => (step.value = 1));
         expect(markOf(run)).toBeNull();
+        wrapper.unmount();
+    });
+
+    it("crosses between real destinations with a pager's current dot before them", async () => {
+        const current = ref<number | null>(0);
+        const { wrapper, run, move } = await dock(() => [h(PagerDots, { count: 4 }), ...[0, 1].map((i) => tab(i, current.value))]);
+        expect(run.querySelector('[data-slot="pager-dots"] [aria-current="true"]')).not.toBeNull();
+        await move(() => (current.value = 1));
+        expect(markOf(run)?.style.left).toBe("68px");
         wrapper.unmount();
     });
 
