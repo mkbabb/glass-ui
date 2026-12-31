@@ -315,8 +315,18 @@ const EAGER_SHELL_MODULES = [
 //
 //    The same day, 561 -> 562 KiB = 575,488 B: the chosen seat that has its mark in the frame the
 //    lens goes is 85 B more, and the graph 574,478 B, 14 B past.
+//
+// ── [2026-12-31 · 12.0.0-dock.3, what is pressed grows] 562 -> 588 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` build at e38212cad: 601,175 B, 56 + 1 files, against 574,478 B
+//    before it. Of the 26,697 B, 11,949 are the chunk of a plate that rests away from
+//    what was pressed (`grow-away`), which the shell's Dialog and Sheet bring in; the plate over its
+//    trigger (`grow`) is eager with its menus. The Select's and the expanded card's stay lazy.
+//
+//    SO: the byte ceiling is rebound to 588 KiB = 602,112 B, 937 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 562 * 1024;
+const MAX_EAGER_JS_BYTES = 588 * 1024;
 
 export interface BootGraphViolation {
     file: string;
