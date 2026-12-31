@@ -405,6 +405,11 @@ Changed:
   longer pass where they land, however hard the throw. At 40 times its travel a second a body
   used to go 20 % past. One let go on its rest, or past it and still going, moves no further
   out: a Sheet at its top stop stays there, and a tabs plate turns back from the hand.
+- **A Dialog, a Sheet and a popover leave without a long frame in Safari.** Each close read one duration
+  from the stylesheet with an empty element put beside the surface, and Safari restyled everything there.
+  On a page of about 3,000 elements in a shadow root the longest frame of a close was 184 to 195 ms, and
+  is 41 to 53 ms with the element inside the surface. An observer of a surface's own children sees that
+  element come and go.
 - **A ScrollProgressRim draws your scroll in its frame however long the page's frames are.** It told a
   scroll from a jump by a wheel or touch in the last 100ms, so on a page with a 100ms frame it glided
   some steps of one scroll. It counts two frames instead. Each step is still drawn in one frame, so on

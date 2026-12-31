@@ -148,6 +148,25 @@ function setCurrent(page: Page, to: number) {
 }
 
 describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
+    // The run's own observer takes a node put in it for a new seat and centres the current one again.
+    it("a change of place puts nothing in the run, and the new place comes to the middle", async () => {
+        await onRun(motion, async (page) => {
+            await page.evaluate(() => {
+                const w = window as unknown as { put: number };
+                w.put = 0;
+                new MutationObserver((records) => (w.put += records.length)).observe(
+                    document.querySelector(".dock-run")!,
+                    { childList: true },
+                );
+            });
+            await setCurrent(page, OPEN + 1);
+            await page.waitForTimeout(1300);
+            expect(await page.evaluate(() => (window as unknown as { put: number }).put)).toBe(0);
+            const r = await read(page);
+            expect(Math.abs(r.centres[OPEN + 1]!)).toBeLessThanOrEqual(1);
+        });
+    });
+
     it(`a press held ${HOLD_MS} ms on a seat the run cuts chooses it, and the run brings it to the middle after`, async () => {
         await onRun(motion, async (page) => {
             const r0 = await read(page);

@@ -431,9 +431,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), never one frame.
         // The clock is read in the run's own tree, as its exchange's is: a dock mounted in a
         // shadow root resolves the dock's tokens there and nowhere else.
+        // It is read beside the run, never in it: the run's own observer takes a node put
+        // there for a new seat, and would bring the current one to the centre again.
         if (readReducedMotion()) {
             glide.dispose();
-            const clock = readExitClock("dock", true, 1, run);
+            const clock = readExitClock("dock", true, 1, run.parentElement ?? run);
             if (!clock) {
                 // No stylesheet in the run's tree resolves the clock. The seat still comes
                 // into view, in one frame, and the dock says why, once.
