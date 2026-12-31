@@ -48,7 +48,7 @@ The substrate values live in `tokens.css §11..§14` and `glass.css`; the consum
 | **Resting**  | `.glass-resting`      | Canonical translucent + frosted plate; the default a primitive reaches for                             | Cards, sheets, the `<Surface>` default tier                                      | Sheet / Card           |
 | **Floating** | `.glass-floating`     | Elevated transient surface                                                                             | Popovers, tooltips, dropdowns, context menus                                     | Popover / ContextMenu  |
 | **Overlay**  | `.glass-overlay`      | Modal-over-modal; takeover surface                                                                     | Dialogs, command palette, action sheets                                          | Dialog / Action Sheet  |
-| **Dock**     | `.glass-dock`         | Translucent plate over backdrop motion; `blur(0)` floor by design so the backdrop's blur reads through | DynamicIsland / Dock / floating action bar                                       | DynamicIsland / Dock   |
+| **Dock**     | `.glass-dock`         | One layer of the card colour at `--dock-strength` (80 % light, 78 % dark) over a 10 px blur, under every piece of the dock | DynamicIsland / Dock / floating action bar                                       | DynamicIsland / Dock   |
 | **Chassis**  | `<InstrumentChassis>` | Physical sleeve for one stage, optional inspector, and optional action region                          | An application-level instrument workbench                                        | Instrument housing     |
 
 The table above is the **vocabulary**. When I describe a primitive's surface I name the tier ("popover content is `floating`"; "dock is `dock`"; "modal is `overlay`"), and the reader knows the entire substrate cascade those words invoke.
@@ -364,33 +364,41 @@ this table must agree). Five classes: **primitive** (the numeric ladder), **sema
 Every corner reads one of three role tokens. A theme sets these three and reaches every
 corner except a value named for the round shape.
 
-| Role    | Token              | Reads          | Pixel | On                                                         |
-| ------- | ------------------ | -------------- | ----- | ---------------------------------------------------------- |
-| mark    | `--radius-mark`    | var(--radius-sm) | 4 px | A badge, the keycap, the checkbox's box, the Metric's loading bar, the Slider's readout, the relay's floor |
-| control | `--radius-control` | var(--radius-md) | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
-| surface | `--radius-surface` | var(--radius)  | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
+| Role    | Token              | Value | On                                                         |
+| ------- | ------------------ | ----- | ---------------------------------------------------------- |
+| mark    | `--radius-mark`    | 8 px  | The small corner inside a plate: the relay's floor, a menu row, a nested card, the Metric's loading bar, the Slider's readout. The Checkbox's box and the keycap bound it at 4 |
+| control | `--radius-control` | round | What you press: Button, ToggleGroup item, a SegmentedTabs tab and indicator, the Chip, the Badge, the Dialog's close button |
+| surface | `--radius-surface` | 20 px | What holds: Card, Popover, menu, Select listbox, Toast, a table's card, panel, a media tile |
 
-A site that wants 11.3's round ends back sets `--radius-control: var(--radius-stadium)` at its
-root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
-height, and every field (Input, Textarea, NumberField, SelectTrigger, the Command field,
-`.input-pill`, `.input-bar`) reads `min(var(--radius-control), var(--radius-pill))` at its
-element, so it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
-(`--radius-strip`) read `min(var(--radius-control), var(--radius-xl))`, so they keep 11.3's
-12 px rather than turning into capsules. A menu row and a Select option stay within their plate.
-`--radius-control: var(--radius-pill)` instead rounds every control to 16 px, a full pill up to
-32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
-`--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
-pager dots, the status dot, scrollbars, a sheet's grip, avatars with `shape="circle"`, the
-Chip's `shape="pill"`, the dock's `shape="pill"`).
+**One row is a capsule.** A Button, a ToggleGroup item and a Chip never round past half of one row
+of their size (`--_row-end`): 20 px on a 40 px Button. A label of three lines stands in a rounded
+rectangle with the same 20 px, so no large shape is an ellipse, and a box that changes height does
+not change its corner.
+
+**What you type in or open is 16 px at every height**: `min(var(--radius-control),
+var(--radius-pill))` at the element of a field (Input, Textarea, NumberField, SelectTrigger, the
+Command field, `.input-pill`, `.input-bar`), a disclosure's heading, a tile (`shape="cell"`) and the
+vertical strip.
+
+**A plate's corner is its pad and the mark**: 16 on a hint and a small card (pad 8), 20 on a card, a
+menu and a popover (pad 12), 28 on a Dialog, a Sheet and a room card (pad 20). What sits against the
+pad rounds at 8, on the same centre.
+
+11.4's corners are five lines at a root: `--radius-control: 6px; --radius-surface: 10px;
+--radius-mark: 4px; --radius-dialog: 10px; --radius-badge: 4px`. Round stays round where the shape is
+the meaning: `--radius-pill`, `--radius-circle` and `--radius-stadium` keep their values for true
+capsules (the Slider's band, pager dots, the status dot, scrollbars, a sheet's grip, avatars with
+`shape="circle"`, the Chip's `shape="pill"`). A dock has no name here: its end is half of one
+row, in every posture.
 
 ### Primitives — the numeric ladder
 
 | Token           | Value    | Pixel (16px base) | Note                          |
 | --------------- | -------- | ----------------- | ----------------------------- |
-| `--radius`      | 0.625rem | 10 px             | Base; the surface role reads it |
+| `--radius`      | 0.625rem | 10 px             | Base, no role          |
 | `--radius-xs`   | 4px      | 4 px              | Floor rung                    |
-| `--radius-sm`   | 4px      | 4 px              | The mark role reads it        |
-| `--radius-md`   | 6px      | 6 px              | The control role reads it     |
+| `--radius-sm`   | 4px      | 4 px              | Ladder rung; bounds the Checkbox |
+| `--radius-md`   | 6px      | 6 px              | Ladder rung, no role          |
 | `--radius-lg`   | var(--radius)   | 10 px      | Alias of base                 |
 | `--radius-xl`   | 12px     | 12 px             | Ladder rung, no role          |
 | `--radius-2xl`  | 1rem     | 16 px             | Ladder rung, no role          |
@@ -403,20 +411,18 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
 
 | Token               | Resolves to        | Pixel | Role                                                        |
 | ------------------- | ------------------ | ----- | ---------------------------------------------------------- |
-| `--radius-mark`     | var(--radius-sm)   | 4 px  | The mark role                                              |
-| `--radius-control`  | var(--radius-md)   | 6 px  | The control role                                           |
-| `--radius-surface`  | var(--radius)      | 10 px | The surface role                                           |
-| `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
-| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields read the same bound at their element |
-| `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
-| `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
-| `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
-| `--radius-bar`      | min(var(--radius-control), var(--radius-xl)) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`); never past 12 px |
-| `--radius-strip`    | min(var(--radius-control), var(--radius-xl)) | 6 px | The vertical segmented track; never past 12 px             |
-| `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
-| `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
-| `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |
-| `--radius-dock-card`| var(--radius-3xl)  | 24 px | Big-dock card shell (density-scaled)                       |
+| `--radius-mark`     | 0.5rem             | 8 px  | The mark role                                              |
+| `--radius-control`  | var(--radius-stadium) | half a row | The control role                                           |
+| `--radius-surface`  | 1.25rem            | 20 px | The surface role                                           |
+| `--radius-media`    | var(--radius-surface) | 20 px | Media tile — a Skeleton alone; the most a square Avatar takes, a quarter of its side |
+| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 16 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
+| `--radius-card`     | var(--radius-surface) | 20 px | Content card, menu, popover, toast                       |
+| `--radius-dialog`   | calc(var(--radius-surface) + var(--radius-mark)) | 28 px | The room: Dialog, Sheet, a room card |
+| `--radius-panel`    | var(--radius-surface) | 20 px | Panel, configurator, Command panel; the hint, bounded at 16 |
+| `--radius-bar`      | min(var(--radius-control), var(--radius-xl)) | 12 px | A bar of a site's own; no part of glass reads it |
+| `--radius-strip`    | min(var(--radius-control), var(--radius-pill)) | 16 px | The vertical segmented track                              |
+| `--radius-tab`      | var(--radius-control) | half a row | Segmented control (horizontal)                           |
+| `--radius-badge`    | min(var(--radius-control), var(--radius-pill)) | 16 px at most | Badge: a capsule on one line |
 
 ### Context relay — the concentric-nesting channel (law 1)
 
@@ -424,7 +430,7 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
 | ---------------- | ------------------ | -------------------------------------------------------- |
 | `--radius-ctx`   | var(--radius-card) | A container publishes its resolved outer corner here     |
 | `--radius-inset` | 0px                | …and its inner pad here                                  |
-| `--radius-floor` | var(--radius-mark) | Minimum a nested corner never rounds below (4px)         |
+| `--radius-floor` | var(--radius-mark) | Minimum a nested corner never rounds below (8px)         |
 
 A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − --radius-inset))`.
 
@@ -433,18 +439,17 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
 | Token                    | Value                              | Note                                    |
 | ------------------------ | ---------------------------------- | --------------------------------------- |
 | `--corner-k-squircle`    | 2                                  | The lone squircle exponent (superellipse(2), n=4) |
-| `--corner-shape-bigdock` | superellipse(var(--corner-k-squircle)) | Large glass overlay                 |
 | `--corner-shape-sheet`   | superellipse(var(--corner-k-squircle)) | Coarse-pointer side slide           |
-| `--corner-shape-panel`   | superellipse(var(--corner-k-squircle)) | Group box                           |
+| `--corner-shape-panel`   | round                              | The Configurator                        |
 | `--corner-shape-thumb`   | superellipse(var(--corner-k-squircle)) | Spectrum slider knob                |
 
 ### Public-only override seam
 
 | Token             | Value         | Pixel | Note                                                          |
 | ----------------- | ------------- | ----- | ------------------------------------------------------------ |
-| `--radius-button` | var(--radius-control) | 6 px | The explicit utility-button corner override seam. Consumers retune it. **Documented public exception; never silently repointed or retired.** |
+| `--radius-button` | min(var(--radius-control), half of `--touch-target`) | 22 px at most | The explicit utility-button corner override seam. Consumers retune it. **Documented public exception; never silently repointed or retired.** |
 
-**φ-derivation + the concentric rule.** The primitive ladder is the √φ family, not arbitrary px: read `sm` (4px) as the base, `md` ≈ base·√φ (6px, the control role), `--radius`/`lg` ≈ base·φ (10px, the surface role), `xl` ≈ base·φ·√φ (12px), `2xl` ≈ base·φ² (16px). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
+**φ-derivation + the concentric rule.** The primitive ladder is the √φ family, not arbitrary px: read `sm` (4px) as the base, `md` ≈ base·√φ (6px), `--radius`/`lg` ≈ base·φ (10px), `xl` ≈ base·φ·√φ (12px), `2xl` ≈ base·φ² (16px). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
 
 ### 8.0 CSS-token ledger — the radius delta (clean break, no alias)
 
@@ -464,6 +469,8 @@ The value.js consumer migration (three `--radius-input`/`rounded-input` readers 
 
 ### Elevation scale
 
+Glass sets every soft shadow to `0 0 #0000`. The values below are what the names stood for, for a site that wants one back; a site sets the token at its root.
+
 ```
 --shadow-xs:   0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
 --shadow-sm:   0 2px 8px rgba(0,0,0,0.06);
@@ -479,7 +486,7 @@ The value.js consumer migration (three `--radius-input`/`rounded-input` readers 
 --shadow-uniform: 0 0 12px color-mix(in srgb, var(--shadow-color) 8%, transparent);
 ```
 
-Offset-0 elevation token, no directional Y bias. Use case: dock-hosted icons (rightmost child of a horizontal dock pill, where the dock's `--shadow-dock` `0 4px 20px` downward cast reads as a per-icon right-edge halo). Consumers compose via `--shadow-dock-override: var(--shadow-uniform)` per-instance, or attach to per-icon-button shadow stacks where directional cast is wrong-shape. Same color-mix recipe family as the sized rungs above; reads as a peer elevation. Added Z.W2.T3a per A2 §B7.
+Offset-0 elevation token, no directional Y bias. A dock casts no shadow and reads none.
 
 ### Cartoon shadows (offset, layered) — the Cartoon register
 
@@ -512,10 +519,7 @@ The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon
 
 ### Dock shadows
 
-```
---shadow-dock:           0 4px 20px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.15);
---shadow-dock-collapsed: 0 2px 12px rgba(0,0,0,0.20), 0 0 0 1px rgba(0,0,0,0.15);
-```
+None. A dock is one cut layer of glass with an even line inside its edge, and a cut layer casts no shadow.
 
 ### Glass-tier shadows
 
@@ -544,7 +548,7 @@ Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dar
 
 `@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), clamps it upward by the measured backdrop luminance into `--glass-veil-rest` → `--glass-veil-rung`, mixes that into `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
 
-It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining.
+It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. The surface places it, because only the surface knows which box it is lining.
 
 That omission is the stacking contract. A plate sharing a box with an `absolute inset-0` decorative layer — a canvas, an aurora, an atmosphere — takes its own positioning **plus** a `--z-content` rung, or the positioned sibling paints over it: a positioned `z-auto` element paints at CSS 2.1 Appendix E step 8, static in-flow content at step 7. The rungs are `--z-behind` / `--z-background` / `--z-content` in `tokens/scheme-motion.css`; see [Z-Index Stack](#z-index-stack).
 
@@ -555,7 +559,7 @@ For each tier, `--glass-bg-{tier}` (rgba), `--glass-blur-{tier}` (full filter st
 - Light mode: 3.5% opacity, blend `overlay`
 - Dark mode: 6% opacity, blend `soft-light`
 
-**Dock-specific blur**—`--glass-blur-dock` is its own token so floating and rail docks read as feather-light overlays rather than heavy blurred slabs. As of J.W3.C the radius is `0px` (compositor floor) + the `saturate()` channel is omitted; the dock's translucent register is carried by `--glass-bg-dock` (32 % card opacity) bleeding the backdrop through. `GlassDock` references `var(--glass-blur-dock, var(--glass-blur-wash))`; consumers can override the dock token at `:root` without touching the five tier blurs.
+**A dock's glass** is its own: one `.dock-glass` layer cut to the outline of every piece, `--dock-strength` of the card's colour (0.8 light, 0.78 dark, solid under reduced transparency) over `blur(10px) saturate(1.5)`. It reads none of the five tiers' tokens (`src/components/dock/styles/dock.css`).
 
 ### N7 dock-blur perceptual audit (N.W2 Lane B—NO-OP)
 

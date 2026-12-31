@@ -1,5 +1,76 @@
 # Changelog
 
+## 12.0.0-dock.1 — 2026-12-31
+
+A prerelease, on npm under the tag `next`; `latest` stays 11.4.2. It is 11.4.2 with the new dock
+and its drag lens, and with rounder controls and no soft shadows beside them. Names are removed:
+MIGRATION.md's section for this version lists each, and moves a dock from that page alone.
+
+### GlassDock
+
+- **One layer of glass.** A dock's plate, its capsule's plate and the seam between them are one
+  `.dock-glass`, cut to one outline drawn round every piece, so one blur serves the group. It is
+  the card's colour at 80 % in light and 78 % in dark over a 10 px blur, with one even line inside
+  its edge, and no shadow, rim or highlight.
+- **A dock of one line is a capsule** in every state. `shape` is gone.
+- **It opens and folds as one shape.** The glass travels from the outline it has to the outline it
+  gets, on the browser's own animation clock; the dock's box takes its new size once. Turned round
+  part way, it goes on from where it is drawn. The capsule parts from the dock through a neck and
+  joins it the same way.
+- **The lens.** Press the chosen place, or press any place and slide: the mark lifts 6 px past the
+  bar, shows what it covers 1.15 times larger, follows the hand and presses the place it lands on,
+  once. It is on by default; `:lens="false"` turns it off. It needs `aria-current` on the seat of
+  the page you are on.
+- **The chosen seat** is a soft fill of the ink. Its word and icon take the full ink and a heavier
+  stroke, and the others stand at 70 %. It no longer opens to its name.
+- **A dock a hover opened folds 2.4 s after the pointer leaves it**, and one a press opened after
+  6 s (`--dock-linger`).
+- **A menu, select, popover, dialog or sheet opened from a dock holds it open** by itself.
+- **`ControlsDock`**, new: a corner dock for up to six controls. **`DockOutlet`**, new: it puts a
+  page's controls in a dock elsewhere in the tree, with the dock's context.
+- **A run is announced once**, as in 11.4.2, and a nested dock leaves it to the dock that holds
+  the seat.
+
+### SegmentedTabs
+
+- **The pill strip has the same lens**, on by default; `:lens="false"` turns it off. Keys, roles and
+  focus are as they were. The underline strip is unchanged.
+
+### Corners
+
+- **Round controls, softer surfaces.** A Button, a toggle and a Chip are capsules, bounded at half
+  of one row so that a label of three lines is never an ellipse. A field, a disclosure's heading and
+  a tile are 16 px, a card, a menu and a popover 20 px, a Dialog, a Sheet and a room card 28 px, and
+  the small corner inside a plate 8 px.
+- Five lines at your root keep 11.4's: `--radius-control: 6px; --radius-surface: 10px;
+  --radius-mark: 4px; --radius-dialog: 10px; --radius-badge: 4px`.
+- A plate's pad follows its corner: 8, 12 and 20 px (`--pad-plate-sm`, `--pad-plate`, `--pad-room`),
+  the same at every width. On a phone a card's was 8 px and a Dialog's and a Sheet's 12.
+
+### Light and shadow
+
+- **No soft shadows.** `--shadow-sm` to `--shadow-2xl`, `--shadow-soft`, `--shadow-elevated` and the
+  glass tiers' shadows are clear until you set them. The cartoon stamps still draw.
+- No painted rim or highlight on any surface (`--glass-rim-*` and `--glass-specular-*` are gone).
+  A card's and a field's edge is one line of the ink, 12 % on a card in light and 14 % in dark.
+- A Card in dark is the card's colour, without the lighter wash it had.
+
+### Dark mode
+
+- **The theme turns in one crossfade** of 200 ms (150 ms under Reduce Motion), where the browser has
+  view transitions, so the ground, the words and the glass change together. `isDark` turns with the
+  class, a frame after the write.
+- `DarkModeToggle` draws an amber sun and an indigo crescent. `--toggle-tone` on an ancestor draws
+  both in one ink.
+
+### Known faults
+
+- A side dock's icons shift a little as it is hovered, opened and folded.
+- A drag of the lens works out styles in every frame: 3.5 ms a frame on a dock.
+- A side dock in a 440 px box shows one place at a time, so the lens lifts from that place alone.
+- A letter that crosses the lens's rim is cut there.
+- The dock's parting from its capsule has not been read in Safari on a phone.
+
 ## 11.4.2 — 2026-12-31
 
 A patch on 11.4.1. A table's focused row stays in view, a Slider is easier to press, a Select
