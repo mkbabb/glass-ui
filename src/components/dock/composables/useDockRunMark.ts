@@ -80,7 +80,8 @@ export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLE
         if (!run) return;
         const [last, next] = [seat, destinationOf(run)];
         if (next === last) return;
-        if (carried()) {
+        // Folded, the run is out of sight, and there is no glide to see.
+        if (carried() || run.hasAttribute("inert")) {
             seat = next;
             return stop();
         }

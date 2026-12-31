@@ -1,13 +1,13 @@
 // The page GlassDock.lens-leaves.browser.test.ts drives: a dock whose places are one face of a
 // layer group, as on a site that shows each page's own tools once it is chosen. A choice shows
 // the tools (`layer`), folds the dock (`fold`), takes the chosen seat out (`seat`), or takes the
-// whole dock out, faded by the site (`dock`).
+// whole dock out, faded by the site (`dock`). `side` folds a side dock, which keeps its chosen icon.
 
 import "./dock-host.fixture.css";
 import { createApp, h, nextTick, ref, Transition, type ComponentPublicInstance } from "vue";
 import { DockControl, DockLayer, DockLayerGroup, GlassDock } from "@glass/components/dock";
 
-export type Leaving = "layer" | "fold" | "seat" | "dock";
+export type Leaving = "layer" | "fold" | "seat" | "dock" | "side";
 const DRAWN = ["M4 4h16", "M4 8h16", "M4 12h16", "M4 16h16", "M4 20h16"];
 const icon = (d: string) => h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, stroke: "currentColor" }, [h("path", { d })]);
 
@@ -35,10 +35,10 @@ export function mount(leaving: Leaving): void {
     document.body.append(host);
     createApp({
         render: () =>
-            h("div", { style: "position:fixed;inset:auto 0 40px 0;display:flex;justify-content:center" }, [
+            h("div", { style: leaving === "side" ? "position:fixed;inset:20px auto auto 20px" : "position:fixed;inset:auto 0 40px 0;display:flex;justify-content:center" }, [
                 h(Transition, { css: false, onLeave: (el, done) => void (el.animate({ opacity: [1, 0] }, 200).onfinish = done) }, () => !shown.value ? null : h(
                     GlassDock,
-                    { ref: (el: unknown) => void (dock = el as typeof dock), collapse: "open", backdropMode: "static", "aria-label": "Places" },
+                    { ref: (el: unknown) => void (dock = el as typeof dock), orientation: leaving === "side" ? "vertical" : "horizontal", collapse: "open", backdropMode: "static", "aria-label": "Places" },
                     {
                         default: () =>
                             leaving !== "layer"

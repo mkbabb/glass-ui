@@ -17,7 +17,7 @@
         --_across: 0;
         --_down: 1;
     }
-    .glass-dock.collapsed {
+    .glass-dock.collapsed:not([data-stands]) {
         --_dock-pad: var(--dock-pad-collapsed);
     }
     .dock-persistent-end > .dock-separator:first-child,
@@ -35,7 +35,7 @@
         margin-block-end: calc(var(--_dock-part) * var(--_down));
         margin-inline-end: calc(var(--_dock-part) * var(--_across));
     }
-    .glass-dock.glass-dock:is(:not(.collapsed):has(> .dock-capsule), :has(> .dock-persistent-end > .dock-separator:first-child)) {
+    .glass-dock.glass-dock:is(:is(.expanded, [data-stands]):has(> .dock-capsule), :has(> .dock-persistent-end > .dock-separator:first-child)) {
         padding-block-end: calc(var(--dock-padding-block) * var(--_across));
         padding-inline-end: calc(var(--dock-padding-inline) * var(--_down));
     }
@@ -53,15 +53,17 @@
         margin-inline-start: calc(max(0px, var(--dock-run-reserve-inline) - var(--_dock-pad)) * var(--_across));
     }
 
-    .glass-dock.collapsed > .dock-capsule.dock-persistent {
+    .glass-dock.collapsed:not([data-stands]) > .dock-capsule.dock-persistent {
         position: absolute;
         display: flex;
         inset-inline-end: 0;
     }
-    .glass-dock.collapsed.vertical > .dock-capsule.dock-persistent {
+    .glass-dock.collapsed.vertical:not([data-stands]) > .dock-capsule.dock-persistent {
         inset: auto var(--dock-padding-inline) 0;
     }
-    .glass-dock.collapsed:not([data-carried]) > .dock-capsule {
+    /* Folded, it is seen only while the dock folds. A dock that travels folded, to another chosen
+       seat or a longer face, is `[data-carried]` and not `[data-morphing]`. */
+    .glass-dock.collapsed:not([data-morphing]) > .dock-capsule {
         visibility: hidden;
     }
     /* A hand on the dock raises what will travel, so the first frame makes no layer. */

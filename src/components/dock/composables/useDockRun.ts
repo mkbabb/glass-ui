@@ -702,6 +702,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     let declared: HTMLElement | null = null;
     let open = false;
     let painted = false;
+    /** Whether the posture has been read once: a dock is placed as it mounts. */
+    let placed = false;
 
     /** The run's first seat it rests on, in document order. */
     function firstSeatOf(run: HTMLElement): HTMLElement | null {
@@ -811,6 +813,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const active = run.classList.contains("is-active");
         const shown = painted;
         painted = active || run.classList.contains("is-leaving");
+        const stands = placed && !!run.closest("[data-stands]");
+        placed = true;
         if (active === open) return;
         open = active;
         if (!active) {
@@ -823,6 +827,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             return;
         }
         holdSnap(run, false);
+        // A side dock opens from its chosen seat, which does not move: its run stays where the
+        // fold left it, unless that hides the seat.
+        const seat = stands ? currentSeatOf(run) : null;
+        if (stands && !(seat && occluded(run, seat, false))) {
+            declared = declaredSeatOf(run);
+            strayed = false;
+            restSoon();
+            return;
+        }
         centreCurrent(shown, true);
     }
 

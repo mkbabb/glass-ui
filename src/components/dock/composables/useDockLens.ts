@@ -32,7 +32,7 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
     /** Not one of a layer the dock has put away. */
     const isOut = (el: Element): boolean => {
         const shut = el.closest("[inert]");
-        return !!shut && !!o.run.value?.contains(shut);
+        return !!shut && shut !== o.run.value && !!o.run.value?.contains(shut);
     };
     /** The current seat's row: the seats beside it, up to a separator, of its own kind. A dock set inside this one lifts its own. */
     function places(): HTMLElement[] {

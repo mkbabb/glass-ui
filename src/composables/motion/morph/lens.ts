@@ -207,7 +207,7 @@ export function createLens(o: LensOptions): Lens {
             mo?.disconnect();
             mo = null;
         } else if (host && !mo && !o.rests && typeof MutationObserver !== "undefined") {
-            mo = new MutationObserver(() => void (gone() && leave()));
+            mo = new MutationObserver(() => void (gone() && leave(false)));
             mo.observe(host, { subtree: true, childList: true, attributeFilter: ["inert", "class", "hidden"] });
         }
         o.lens()?.toggleAttribute("data-drawn", on);
@@ -298,17 +298,28 @@ export function createLens(o: LensOptions): Lens {
         return stood.getClientRects().length === 0 || (!!shut && !shut.contains(o.lens()));
     }
     /** Out with the row, while a landing it was in plays on. The row is read in this same frame,
-     *  once what moves it has set out: an observer made now is told after those already there. */
-    function leave(): void {
+     *  once what moves it has set out: an observer made now is told after those already there.
+     *  A place that is put away and still drawn (a side dock folds round it) keeps its lens. */
+    function leave(sure = true): void {
         const lens = o.lens();
-        if (leaves || !lens?.hasAttribute("data-drawn")) return leaves ? undefined : rest();
+        if (leaves) return;
+        if (!lens?.hasAttribute("data-drawn")) return rest();
         leaves = true;
-        clearTimeout(waits);
-        waits = 0;
-        end();
-        const mine = ++flight;
+        const set = flight;
         const go = (): void => {
-            if (flight !== mine) return;
+            if (left || !leaves) return;
+            if (!sure && flight === set && stays(lens)) {
+                leaves = false;
+                if (hand) return drop();
+                if (!waits || o.chosen() !== index) return;
+                clearTimeout(waits);
+                waits = 0;
+                return rest();
+            }
+            const mine = ++flight;
+            clearTimeout(waits);
+            waits = 0;
+            end();
             const [fades, all] = document.timeline ? withRow(lens) : [[], []];
             void Promise.allSettled(fades.map((a) => a.finished)).then(() => {
                 if (flight !== mine) return;
@@ -323,25 +334,40 @@ export function createLens(o: LensOptions): Lens {
         const ro = new ResizeObserver(() => (ro.disconnect(), go()));
         ro.observe(document.documentElement);
     }
+    /** From its place up to what holds the lens too. */
+    function line(lens: HTMLElement): HTMLElement[] {
+        const all: HTMLElement[] = [];
+        for (let el = stood?.isConnected ? stood : null; el && el !== lens.parentElement; el = el.parentElement) all.push(el);
+        return all;
+    }
+    const fadesOut = (a: Animation): boolean => a.effect instanceof KeyframeEffect && Number(a.effect.getKeyframes().at(-1)?.opacity ?? 1) === 0;
+    /** The place is still drawn, and nothing takes it out. */
+    function stays(lens: HTMLElement): boolean {
+        const all = line(lens);
+        return (
+            all.length > 0 &&
+            stood!.getClientRects().length > 0 &&
+            getComputedStyle(stood!).visibility === "visible" &&
+            all.every((el) => Number(getComputedStyle(el).opacity) > 0 && !el.getAnimations().some(fadesOut))
+        );
+    }
     /** Lay the lens on its place, where that is drawn now, and play on it what the row plays: its
      *  fades, and those with its shifts. */
     function withRow(lens: HTMLElement): [Animation[], Animation[]] {
-        const line: HTMLElement[] = [];
-        for (let el = stood?.isConnected ? stood : null; el && el !== lens.parentElement; el = el.parentElement) line.push(el);
+        const row = line(lens);
         const place = boxes[on];
-        if (place && line.length > 0 && stood!.getClientRects().length > 0) {
+        if (place && row.length > 0 && stood!.getClientRects().length > 0) {
             const [now, was] = [stood!.getBoundingClientRect(), lens.getBoundingClientRect()];
             const z = scaleOf(stood!, now.width);
             // Its shift is played below, so it is laid where the row is without one.
             const by = [0, 0];
-            for (const el of line) getComputedStyle(el).translate.split(" ").forEach((x, i) => (by[i]! += Number.parseFloat(x) || 0));
+            for (const el of row) getComputedStyle(el).translate.split(" ").forEach((x, i) => (by[i]! += Number.parseFloat(x) || 0));
             lens.style.left = px((Number.parseFloat(lens.style.left) || 0) + (now.left - was.left) / z - place[0]! - by[0]!);
             lens.style.top = px((Number.parseFloat(lens.style.top) || 0) + (now.top - was.top) / z - place[1]! - by[1]!);
         }
         const fades: Animation[] = [];
         const shifts: Animation[] = [];
-        let out = false;
-        for (const a of line.flatMap((el) => el.getAnimations())) {
+        for (const a of row.flatMap((el) => el.getAnimations())) {
             if (!(a.effect instanceof KeyframeEffect)) continue;
             const frames = a.effect.getKeyframes();
             for (const name of ["opacity", "translate"] as const) {
@@ -352,10 +378,9 @@ export function createLens(o: LensOptions): Lens {
                 );
                 if (a.startTime !== null) mine.startTime = a.startTime;
                 (name === "opacity" ? fades : shifts).push(mine);
-                out ||= name === "opacity" && Number(frames.at(-1)!.opacity) === 0;
             }
         }
-        if (!out) fades.push(lens.animate({ opacity: [1, 0] }, GONE));
+        if (!fades.some(fadesOut)) fades.push(lens.animate({ opacity: [1, 0] }, GONE));
         return [fades, [...fades, ...shifts]];
     }
 
@@ -455,7 +480,7 @@ export function createLens(o: LensOptions): Lens {
     function follow(): boolean {
         if (leaves) return true;
         if (gone()) {
-            leave();
+            leave(false);
             return true;
         }
         if (hand?.slides) return true;

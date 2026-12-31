@@ -699,7 +699,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
             /* PIN   · a horizontal run's cross (block) axis */
             `${STYLES}/layers.css: .glass-dock:not(.vertical) .dock-layer { min-height: var(--dock-layer-height, 2.5rem) }`,
             /* PIN   · the vertical run's cross (inline) axis */
-            `${STYLES}/layers.css: .glass-dock.expanded:not(.fit-content) .dock-layer--full { width: 100% }`,
+            `${STYLES}/layers.css: .glass-dock:is(.expanded, [data-stands]):not(.fit-content) .dock-layer--full { width: 100% }`,
             /* FLOOR · releases the flex/grid min-content floor on the scroll axis */
             `${STYLES}/run.css: .glass-dock :where(.dock-layers) > .dock-run { min-inline-size: 0 }`,
             /* CAP   · W-I.8 RU-27's whole-seat window, on the scroll axis. It caps the CONTENT
@@ -707,7 +707,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
                        and the trailing one is inside the cap: the ring keeps its room. */
             `${STYLES}/run.css: .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] { inline-size: var(--_dock-run-window) }`,
             /* WINDOW · a side dock's own, as many whole seats as its room holds */
-            `${STYLES}/run.css: .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] { block-size: var(--_dock-run-window) }`,
+            `${STYLES}/run.css: .glass-dock.vertical:is(.expanded, [data-stands]) :where(.dock-layers) > .dock-run[data-run-whole] { block-size: var(--_dock-run-window) }`,
             /* FLOOR · the same release, rotated */
             `${STYLES}/run.css: .glass-dock.vertical :where(.dock-layers) > .dock-run { min-block-size: 0 }`,
             /* FLOOR · vertical layer stack */

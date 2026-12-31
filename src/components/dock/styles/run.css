@@ -107,8 +107,10 @@
         --dock-run-reserve-block: round(up, var(--dock-ring-reserve), 1px);
     }
     /* A side dock's run shows whole seats, so its clip may stand as far out as the next seat is:
-       the arc at its ends then clears a badge on a seat's corner. */
-    .glass-dock.expanded.vertical {
+       the arc at its ends then clears a badge on a seat's corner. A run that leaves keeps that
+       room, or its seats would step by the difference as the dock folds. */
+    .glass-dock.vertical:is(.expanded, [data-stands]),
+    .glass-dock.vertical > .dock-controls > .dock-layers > .dock-run.is-leaving {
         --dock-run-reserve-inline: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
         --dock-run-reserve-block: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
     }
@@ -164,7 +166,7 @@
         margin-inline-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
     }
 
-    .glass-dock.vertical:not(.collapsed) > .dock-controls {
+    .glass-dock.vertical:is(.expanded, [data-stands]) > .dock-controls {
         /* A vertical dock's end pad is its side pad (morph.css, THE ENDS MATCH THE
            SIDES). */
         margin-block: max(
@@ -454,7 +456,7 @@
 
     /* A side dock's window is as many whole seats as its room holds, at their starts, and the
        dock is no longer than that, so each end stands one pad from a whole seat. */
-    .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] {
+    .glass-dock.vertical:is(.expanded, [data-stands]) :where(.dock-layers) > .dock-run[data-run-whole] {
         flex: 0 0 auto;
         block-size: var(--_dock-run-window);
         & > :not(.dock-run-mark, [role="group"]),
@@ -636,7 +638,7 @@
     }
 
     /* An idle run is no scroll container; a leaving one keeps its offset. */
-    .glass-dock :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
+    .glass-dock:not([data-stands]) :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
         overflow: clip;
     }
 

@@ -54,7 +54,7 @@ interface Frame {
     t: number;
     lens: number;
     row: number;
-    off: number;
+    off: number | null;
 }
 
 describe("the lens goes with its row", () => {
@@ -63,6 +63,7 @@ describe("the lens goes with its row", () => {
         ["a fold", "fold"],
         ["a seat taken out", "seat"],
         ["a dock taken out", "dock"],
+        ["a side dock's fold, where the place stays", "side"],
     ])("%s", async (_name, leaving) => {
         const context = await browser.newContext({ viewport: { width: 900, height: 400 } });
         try {
@@ -72,12 +73,12 @@ describe("the lens goes with its row", () => {
             await page.evaluate((leaving) => (window as unknown as { fixture: Fixture }).fixture.mount(leaving), leaving);
             await page.waitForTimeout(600);
             const [from, to] = [await page.locator(".place-0").first().boundingBox(), await page.locator(".place-3").first().boundingBox()];
-            const y = from!.y + from!.height / 2;
-            const [a, b] = [from!.x + from!.width / 2, to!.x + to!.width / 2];
-            await page.mouse.move(a, y);
+            const middle = (b: typeof from) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const;
+            const [a, b] = [middle(from), middle(to)];
+            await page.mouse.move(...a);
             await page.waitForTimeout(100);
             await page.mouse.down();
-            for (let i = 1; i <= 12; i++) await page.mouse.move(a + ((b - a) * i) / 12, y);
+            for (let i = 1; i <= 12; i++) await page.mouse.move(a[0] + ((b[0] - a[0]) * i) / 12, a[1] + ((b[1] - a[1]) * i) / 12);
             await page.waitForTimeout(500);
             await page.evaluate(() => {
                 const seat = document.querySelector(".dock-run .place-3")!;
@@ -102,11 +103,15 @@ describe("the lens goes with its row", () => {
             await page.mouse.up();
             await page.waitForTimeout(1100);
             const frames = await page.evaluate(() => (window as unknown as { frames: Frame[] }).frames);
-            // As strong as its row on every frame, and never in another place than its row.
+            expect(frames.at(-1)!.lens).toBe(0);
+            for (const f of frames) if (f.lens > 0 && f.off !== null) expect(Math.abs(f.off)).toBeLessThan(1);
+            if (leaving === "side") {
+                expect(frames.every((f) => f.row === 1 && (f.lens === 0 || f.lens === 1))).toBe(true);
+                return;
+            }
+            // As strong as its row on every frame.
             expect(Math.max(...frames.map((f) => f.lens - f.row))).toBeLessThan(0.15);
             expect(frames.some((f) => f.lens > 0.1 && f.lens < 0.9)).toBe(true);
-            for (const f of frames) if (f.lens > 0 && f.off !== null) expect(Math.abs(f.off)).toBeLessThan(1);
-            expect(frames.at(-1)!.lens).toBe(0);
         } finally {
             await context.close();
         }

@@ -69,6 +69,14 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
 - `false` never collapses: hover, focus, the idle window and outside clicks leave it
   open.
 
+A vertical dock with a `#collapsed` face folds round its chosen seat, the one with
+`aria-current` (or `aria-pressed`), where that seat stands: the glass closes and nothing else
+moves. Opened by a key, it gives the focus to that seat. Give it that seat's own icon as the
+face and the seat's icon is the one that stays. The folded dock keeps its open length in the
+layout, so what is laid under it does not move either, and the page beside its glass takes the
+pointer. With a `#persistent` or `#persistent-end` region, or a face wider than the dock, it
+folds to a box of its own, as a row does.
+
 `ControlsDock` is the corner preset for a few action seats: with one control it is that
 control and never folds; with two or more it folds at every width, to a circle that
 holds its `collapsed` slot: give it an icon there

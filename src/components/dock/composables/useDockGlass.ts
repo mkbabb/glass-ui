@@ -16,6 +16,7 @@ import { onBeforeUnmount, onMounted, type Ref } from "vue";
 import { OUT } from "../../../composables/motion/morph/lens";
 import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Share, type Travel } from "../../../composables/motion/morph/playTravel";
 import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
+import { createDockStill } from "./dockStill";
 import { outline, type Box } from "./outline";
 import { readFit, readRoom } from "./useDockFit";
 import { isMarkRecord, isRunSeat } from "./useDockRunMark";
@@ -80,6 +81,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     let armed: Map<HTMLElement, number> | null = null;
     let posture = o.expanded();
     let settled: Array<() => void> = [];
+    const still = createDockStill(() => o.root.value, () => o.run.value, () => o.summary.value);
+    /** A side dock folded where its chosen seat stands. */
+    const standing = (): boolean => !posture && still.on();
 
     /** A box in the frame the dock is placed in, so neither a scroll nor a zoom reads as a move. */
     function boxOf(el: Element): Box {
@@ -144,6 +148,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const gap = Number.parseFloat(getComputedStyle(o.glass.value!).scrollMarginTop) || 0;
         if (at > 0) glass[k] = scene.pieces.get(all[at - 1]!)![k + 2]! + gap;
         if (at < all.length - 1) glass[k + 2] = scene.pieces.get(all[at + 1]!)![k]! - gap;
+        // A side dock's glass closes round its face, which stands at the chosen seat.
+        const face = o.summary.value && scene.boxes.get(o.summary.value);
+        if (standing() && face) {
+            const pad = face[1 - k]! - glass[1 - k]!;
+            [glass[k], glass[k + 2]] = [face[k]! - pad, face[k + 2]! + pad];
+        }
         for (const key of joined) {
             scene.pieces.set(key, glass);
             scene.pieces.set(key, beside(scene, order(scene), key)!);
@@ -186,11 +196,27 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const outer = at(0);
         return [`path("${outer}")`, `path(evenodd, "${outer}${at(1)}")`];
     }
+    /** Lay the folded face at the seat it stands at. A face wider than the dock cannot stand in it,
+     *  and that dock folds as a row does. */
+    function stand(): void {
+        const [root, face, seat] = [o.root.value!, o.summary.value!, still.place()];
+        if (!seat) return;
+        if (face.scrollWidth > face.clientWidth + 1) {
+            root.removeAttribute("data-stands");
+            return;
+        }
+        const [at, frame, own] = [boxOf(seat), boxOf(face.parentElement!), boxOf(face)];
+        put("--_dock-at", `${((at[1] + at[3] - own[3] + own[1]) / 2 - frame[1]).toFixed(3)}px`);
+    }
     /** Read the dock as it is laid, and draw its glass there. */
     function read(): Scene {
         const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
+        // The readings lay the run at its full length, which would lose where it was scrolled to.
+        const scrolled = still.on() ? run?.scrollTop : undefined;
         if (o.vertical()) readRoom(root, run);
-        if (posture && run && run.offsetParent !== null) readFit(root, run, o.vertical());
+        if ((posture || still.on()) && run && run.offsetParent !== null) readFit(root, run, o.vertical());
+        if (scrolled !== undefined && run!.scrollTop !== scrolled) run!.scrollTop = scrolled;
+        if (standing()) stand();
         rootSize = sizeOf(root);
         const scene = measure();
         put("--_dock-corner", scene.corner === ROUND ? "" : `${scene.corner}px`);
@@ -247,6 +273,16 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         return still ? { at: still } : null;
     }
 
+    /** How strongly a seat is drawn now. */
+    const seen = (el: HTMLElement): number => {
+        const { opacity, visibility } = getComputedStyle(el);
+        return visibility === "hidden" ? 0 : Number(opacity);
+    };
+    /** The run's seats but one, which a group may hold. */
+    function leavesOf(el: Element, but: HTMLElement | null): HTMLElement[] {
+        return seatsOf(el).flatMap((s) => (s === but ? [] : but && s.contains(but) ? leavesOf(s, but) : [s]));
+    }
+
     function arm(): void {
         const root = o.root.value;
         if (!root || !rest) return;
@@ -257,6 +293,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 const { opacity, visibility } = getComputedStyle(el);
                 armed.set(el, el.getClientRects().length > 0 && visibility !== "hidden" ? Number(opacity) : 0);
             }
+        if (still.on() && o.run.value) for (const s of leavesOf(o.run.value, null)) armed.set(s, seen(s));
     }
 
     function go(): void {
@@ -276,6 +313,15 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         // A dock grows first and shrinks last, so no seat stands off the glass while it fades.
         const share: Share | undefined = reduced ? (open ? [0, 0.6] : [0.4, 1]) : undefined;
         const was = rest;
+        // The seat a folded side dock showed, and the one it shows now.
+        const [keptWas, keptOp] = [still.kept(), still.kept() ? seen(still.kept()!) : 0];
+        const port = o.run.value;
+        const scrolled = port?.scrollTop;
+        const chosen = standing() && still.choose();
+        if (chosen && !swaps) {
+            still.bringIn();
+            still.choose();
+        }
         const piecesWas = new Map([...was.pieces].map(([key, b]) => [key, where(key, b)!]));
         const boxWas = new Map([...was.boxes].map(([el, b]) => [el, where(el, b)!]));
         const deepOf = (s: Scene) => (s.pieces.get("glass")![3 - axis()]! - s.pieces.get("glass")![1 - axis()]!) / 2;
@@ -312,18 +358,25 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         });
 
         // WHAT STANDS BESIDE THE RUN rides with its piece, or its own end. Under Reduce Motion it
-        // does not travel, and the capsule's seats fade where they are shown, open.
+        // does not travel. The capsule's seats come and go where they stand, open: its glass parts
+        // from the dock and joins it, and passes over them.
         for (const key of ["start", "end", "capsule"] as const) {
             const el = o[key].value;
             const end = el && to.boxes.get(el);
             if (!el || !end) continue;
+            // Folded, the capsule is the dock's round end and holds nothing: it is drawn only on its
+            // way in and out, not in a travel from one chosen seat to another.
+            if (key === "capsule" && !open && !swaps) continue;
             const from = boxWas.get(el);
             const off: Point = from ? [from.at[0] - end[0], from.at[1] - end[1]] : [0, 0];
-            const seen = key === "capsule" && swaps;
-            if (reduced) {
+            if (key === "capsule" && swaps) {
+                const [dx, dy] = open ? [0, 0] : off;
+                const own = [end[0] + dx, end[1] + dy, end[2] + dx, end[3] + dy];
                 courses.set(el, { from: end, to: end });
-                if (seen) parts.push({ el, at: () => (open ? shift(0, 0) : shift(...off)) });
-                else if (!from) fade(el, 0, 1, 0, 150);
+                parts.push({ el, at: (r) => ({ ...shift(dx, dy), ...(reduced ? {} : inside(r(key), own, r)) }) });
+            } else if (reduced) {
+                courses.set(el, { from: end, to: end });
+                if (!from) fade(el, 0, 1, 0, 150);
                 else if (Math.hypot(...off) > 0.5) dip(el, ...off, open ? share![1] : share![0]);
             } else if (to.pieces.has(key)) {
                 const side = all.indexOf(key) < at ? k + 2 : k;
@@ -333,7 +386,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                     d[1 - k] = r(key)[1 - k]! - to.pieces.get(key)![1 - k]!;
                     return end.map((x, i) => x + d[i % 2]!);
                 };
-                parts.push({ el, at: (r) => ({ ...shift(own(r)[0]! - end[0], own(r)[1]! - end[1]), ...(seen ? inside(r(key), own(r), r) : {}) }) });
+                parts.push({ el, at: (r) => shift(own(r)[0]! - end[0], own(r)[1]! - end[1]) });
                 if (!from) fade(el, 0, 1, 70, 110);
             } else {
                 course(el, from ?? { at: end }, end);
@@ -358,8 +411,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         // A lens in the air stands out past the bar, and lands as the glass does.
         course("over", { at: [frame.querySelector(".glass-lens[data-drawn]") ? OUT : 0] }, [0]);
         parts.push({ el: frame, at: (r) => inside(lane(r).map((x, i) => x + (i < 2 ? -1 : 1) * r("over")[0]!), laid, r) });
-        // The face that leaves stands where it was drawn; the other is laid where it lands.
-        for (const el of [o.run.value, o.summary.value]) {
+        // The face that leaves stands where it was drawn; the other is laid where it lands. A side
+        // dock's faces both stand where they are laid.
+        for (const el of still.on() ? [] : [o.run.value, o.summary.value]) {
             if (!el) continue;
             const from = boxWas.get(el);
             const end = to.boxes.get(el);
@@ -387,12 +441,42 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             const half = open || reduced ? 0 : travel.when((r) => last.every((x, i) => Math.abs(r("glass")[i]! - x) <= Math.abs(first[i]! - x) / 2));
             const [enter, leave] = open ? [o.run.value, o.summary.value] : [o.summary.value, o.run.value];
             const op = (el: HTMLElement | null) => (el && shown?.get(el)) || 0;
-            if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90);
-            if (enter) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120);
+            if (still.on()) tradeSeats(open, reduced, travel, half, shown);
+            else if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90);
+            // The seat's own icon is the folded face, and is there throughout.
+            if (still.on() && open && !still.kept()) fade(leave!, op(leave), 0, 0, 90);
+            if (enter && !(still.on() && (open || still.kept()))) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120);
             const region = o.capsule.value;
             if (region) fade(region, op(region), open ? 1 : 0, open ? (reduced ? 60 : 70) : 0, open && !reduced ? 110 : 90);
         }
+        // Folded, another place was chosen: its icon comes in where it stands, and the last goes out.
+        if (chosen && !swaps) {
+            if (keptWas?.isConnected && keptWas !== still.kept() && port?.scrollTop === scrolled) {
+                write(keptWas, { visibility: "visible" });
+                fade(keptWas, keptOp, 0, 0, 90);
+            }
+            const face = still.kept() ?? o.summary.value;
+            if (face) fade(face, 0, 1, 45, 120);
+        }
         land();
+    }
+
+    /** A side dock's seats, each where it stands: one comes in as the glass has passed it and goes
+     *  out as the glass reaches it. The one the folded dock shows stays as it is; one under a face
+     *  that is not its icon goes as the face comes. */
+    function tradeSeats(open: boolean, reduced: boolean, move: Travel, half: number, shown: Map<HTMLElement, number> | null): void {
+        const k = axis();
+        for (const s of leavesOf(o.run.value!, still.kept())) {
+            if (s.matches("[data-dock-press-origin]")) continue;
+            const b = boxOf(s);
+            const under = (r: Read): boolean => r("glass")[k]! <= b[k]! && b[k + 2]! <= r("glass")[k + 2]!;
+            const at = reduced ? 0 : move.when((r) => under(r) === open);
+            const from = shown?.get(s) ?? (open ? 0 : 1);
+            const covered = !open && rest!.pieces.get("glass")![k]! <= b[k]! && b[k + 2]! <= rest!.pieces.get("glass")![k + 2]!;
+            const [delay, duration] = open ? [at, 120] : [covered ? half : Math.max(0, at - 90), 90];
+            // Open, it comes to the strength it rests at.
+            fades.push(s.animate(open ? [{ opacity: from, offset: 0 }] : [{ opacity: from }, { opacity: 0 }], { delay, duration, easing: reduced ? REDUCED.easing : FADE, fill: "both" }));
+        }
     }
 
     function changeSeats(
@@ -448,6 +532,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 o.root.value?.removeAttribute("data-morphing");
                 o.root.value?.removeAttribute("data-carried");
                 o.moving.value = false;
+                if (standing()) still.bringIn();
                 if (o.root.value?.isConnected) rest = read();
                 for (const cb of settled.splice(0)) cb();
             },
@@ -472,6 +557,14 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             return;
         }
         const was = rest;
+        if (standing()) {
+            // Folded, only its chosen seat and what its face shows are news.
+            const [l, , r] = was.pieces.get("glass")!;
+            if (l === r) place();
+            else if (still.stale()) go();
+            else rest = read();
+            return;
+        }
         const now = read();
         const [a, , b] = was.pieces.get("glass")!.slice(axis());
         rest = a === b || (signature(now) === signature(was) && [...now.seats].every((s) => was.seats.has(s))) ? now : was;
@@ -480,15 +573,26 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
 
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
+    let choices: MutationObserver | null = null;
     let first = 0;
+    /** The dock as it mounts, a folded side dock at its chosen seat. */
+    function place(): void {
+        if (standing()) {
+            read();
+            still.choose();
+            still.bringIn();
+            still.choose();
+        }
+        rest = read();
+    }
     const onWindowResize = (): void => {
-        if (rest && !travel) rest = read();
+        if (rest && !travel) place();
     };
     onMounted(() => {
-        if (o.root.value) rest = read();
+        if (o.root.value) place();
         first = requestAnimationFrame(() => {
             if (!o.root.value) return;
-            rest = read();
+            place();
             if (typeof ResizeObserver === "undefined") return;
             ro = new ResizeObserver(() => {
                 // A travel leaves the root its size, so only a size no read has seen is news.
@@ -499,6 +603,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 if (records.some((r) => !isMarkRecord(r) && ![...r.addedNodes, ...r.removedNodes].some((n) => ghosts.includes(n as HTMLElement)))) change();
             });
             if (o.run.value) mo.observe(o.run.value, { childList: true, subtree: true });
+            // Folded, a side dock follows its chosen seat and what its face shows.
+            if (still.on()) {
+                choices = new MutationObserver(() => standing() && change());
+                choices.observe(o.run.value!, { attributes: true, attributeFilter: ["aria-current", "aria-pressed"], subtree: true });
+                choices.observe(o.summary.value!, { childList: true, characterData: true, subtree: true });
+            }
         });
         window.addEventListener("resize", onWindowResize);
     });
@@ -507,6 +617,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         window.removeEventListener("resize", onWindowResize);
         ro?.disconnect();
         mo?.disconnect();
+        choices?.disconnect();
         travel?.cancel();
         travel = null;
     });

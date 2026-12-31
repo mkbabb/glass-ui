@@ -144,7 +144,7 @@
        folded dock's hidden seats report no rectangle and add no overflow. It is laid out
        only while the window is open: the carrier sets `[data-morphing]` before the class
        changes and reads the new layout after it. */
-    .glass-dock:not([data-carried]) > .dock-controls > .dock-layers > .dock-layer:not(.is-active):not(.is-press-keepalive) {
+    .glass-dock:not([data-carried], [data-stands]) > .dock-controls > .dock-layers > .dock-layer:not(.is-active):not(.is-press-keepalive) {
         display: none;
     }
 
@@ -173,12 +173,52 @@
        reserved footprint. The gate hands the box to the transform for the morph and
        back to 100% on settle (the transform/reserve vanish when `[data-morphing]`
        clears). */
-    .glass-dock.expanded:not(.fit-content) .dock-layers {
+    .glass-dock:is(.expanded, [data-stands]):not(.fit-content) .dock-layers {
         width: 100%;
     }
 
-    .glass-dock.expanded:not(.fit-content) .dock-layer--full {
+    .glass-dock:is(.expanded, [data-stands]):not(.fit-content) .dock-layer--full {
         width: 100%;
+    }
+
+    /* A SIDE DOCK STANDS STILL (dockStill.ts). Folded, it keeps its open length and its seats
+       stay laid where they are, unseen; the glass closes round the chosen one, and the folded
+       face lies over that seat (`--_dock-at`). Only the face and the glass take a pointer. */
+    .glass-dock[data-stands] > .dock-controls > .dock-layers {
+        & > .dock-run {
+            position: relative;
+            opacity: 1;
+            transition: none;
+        }
+        & > .dock-layer--summary {
+            position: absolute;
+            inset: var(--_dock-at, 0px) 0 auto;
+            inline-size: auto;
+        }
+        /* The seat's own icon is the folded face: its copy is not drawn. */
+        & > .dock-run[data-keeps] ~ .dock-layer--summary > * {
+            visibility: hidden;
+        }
+    }
+    .glass-dock.collapsed[data-stands] {
+        justify-content: flex-start;
+        & > .dock-controls {
+            pointer-events: none;
+        }
+        & .dock-run:not(.is-leaving) [data-dock-kept] {
+            visibility: visible;
+        }
+        /* Folded, the glass is the mark. */
+        & .dock-run [data-dock-kept][data-dock-kept] {
+            background-color: transparent;
+            &::before {
+                opacity: 0;
+            }
+        }
+        & > .dock-glass:not([data-drawn]) {
+            inset-block-end: auto;
+            block-size: calc(var(--dock-control-size) + 2 * var(--dock-padding-inline));
+        }
     }
 
     .glass-dock.always-expanded {

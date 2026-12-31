@@ -438,6 +438,12 @@ watch(
     },
     { flush: "post" },
 );
+/* A SIDE DOCK STANDS STILL. A vertical dock that folds to a face of its own keeps its open
+   length, and its glass closes round the chosen seat (dockStill.ts). One with a region that stays
+   folds round that region, and a rim is drawn round the dock's whole box. */
+const stands = (): boolean =>
+    orientation.value === "vertical" && !!slots.collapsed && !slots.persistent && !slots["persistent-end"] && !slots.rim &&
+    !regionWanted(siteId.value, "persistent") && !regionWanted(siteId.value, "persistent-end");
 const summaryIsDisclosure = (): boolean =>
     outerCurrentLayer.value === "summary" && !persistentFace();
 /** Once the expand has patched the full face live, focus its first seat. The full face
@@ -446,9 +452,13 @@ const summaryIsDisclosure = (): boolean =>
     inert on expand — a keyboard trap. */
 async function focusFirstSeat(): Promise<void> {
     await nextTick();
-    (
-        fullEl.value?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? fullEl.value
-    )?.focus({
+    const seats = [...(fullEl.value?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [])];
+    // A side dock opens from its chosen seat, so the keyboard starts there: the first may be
+    // scrolled away, and bringing it in would move the rest.
+    const chosen = dockEl.value?.hasAttribute("data-stands")
+        ? seats.find((el) => el.matches('[aria-current]:not([aria-current="false"]), [aria-pressed="true"]'))
+        : undefined;
+    (chosen ?? seats[0] ?? fullEl.value)?.focus({
         preventScroll: true,
     });
 }
@@ -658,7 +668,8 @@ defineExpose({
         :data-backdrop-mode="props.backdropMode"
         :data-run="props.run === 'plain' ? 'plain' : undefined"
         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
-:data-lens="props.lens || undefined"
+        :data-lens="props.lens || undefined"
+        :data-stands="stands() ? '' : undefined"
         :data-held="graspHeld || undefined"
         :data-persistent="$slots.persistent || $slots['persistent-end'] || regionWanted(siteId, 'persistent') || regionWanted(siteId, 'persistent-end') ? '' : undefined"
         @mouseenter="onMouseEnter"
