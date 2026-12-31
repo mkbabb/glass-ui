@@ -406,7 +406,7 @@ export function useConstellation(
                   });
         paletteObserver?.observe(document.documentElement, {
             attributes: true,
-            attributeFilter: ["class"],
+            attributeFilter: ["class", "data-theme"],
         });
 
         handle = useCanvas2D({

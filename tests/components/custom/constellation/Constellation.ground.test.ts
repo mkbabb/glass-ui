@@ -64,3 +64,11 @@ it.each([[390, 844], [1440, 900], [2560, 1440]])("with no link given, joins all 
     const joined = new Set(lines.flatMap(([a, b, c, d]) => [`${a},${b}`, `${c},${d}`]));
     expect(f.nodes.filter((n) => !joined.has(`${n.x},${n.y}`)).length).toBeLessThanOrEqual(3);
 });
+
+it("hears a theme that is only a data-theme", async () => {
+    field();
+    substrate.wake.mockClear();
+    document.documentElement.dataset.theme = "white";
+    await vi.waitFor(() => expect(substrate.wake).toHaveBeenCalled());
+    delete document.documentElement.dataset.theme;
+});
