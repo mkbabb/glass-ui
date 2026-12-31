@@ -48,7 +48,10 @@ export function readPalette(canvas: HTMLCanvasElement): ConstellationPalette {
     };
 }
 
-/** Paint the edge rows produced by the field's single `buildEdges` scan. */
+/** Weights a link's ink is drawn in. Steps this small (about 1 % of the ink) do not show. */
+const EDGE_STEPS = 16;
+
+/** Paint the edge rows produced by the field's single `buildEdges` scan, one stroke a weight. */
 export function drawEdges(
     ctx: CanvasRenderingContext2D,
     field: ConstellationField,
@@ -58,25 +61,27 @@ export function drawEdges(
 ): void {
     const scale = kVisOf(field);
     const dim = palette.alpha * opacity;
-    for (const edge of edges) {
-        if (edge.focus) {
-            ctx.strokeStyle = palette.line;
-            ctx.lineWidth = scale;
-            ctx.globalAlpha = edge.alpha * palette.edgeFocusAlpha * dim;
-        } else if (edge.accent) {
-            ctx.strokeStyle = palette.accent;
-            ctx.lineWidth = 1.1 * scale;
-            ctx.globalAlpha = edge.alpha * palette.edgeAccentAlpha * dim;
-        } else {
-            ctx.strokeStyle = palette.line;
-            ctx.lineWidth = scale;
-            ctx.globalAlpha = (edge.alpha * palette.edgeAlpha + palette.edgeFloor) * dim;
+    const pass = (kind: 0 | 1 | 2, width: number, stroke: string, weight: number, floor: number) => {
+        const steps: ConstellationEdge[][] = [];
+        for (const edge of edges) {
+            if ((edge.focus ? 2 : edge.accent) !== kind) continue;
+            (steps[Math.min(EDGE_STEPS - 1, Math.floor(edge.alpha * EDGE_STEPS))] ??= []).push(edge);
         }
-        ctx.beginPath();
-        ctx.moveTo(edge.ax, edge.ay);
-        ctx.lineTo(edge.bx, edge.by);
-        ctx.stroke();
-    }
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width * scale;
+        steps.forEach((step, i) => {
+            ctx.globalAlpha = (((i + 0.5) / EDGE_STEPS) * weight + floor) * dim;
+            ctx.beginPath();
+            for (const { ax, ay, bx, by } of step) {
+                ctx.moveTo(ax, ay);
+                ctx.lineTo(bx, by);
+            }
+            ctx.stroke();
+        });
+    };
+    pass(0, 1, palette.line, palette.edgeAlpha, palette.edgeFloor);
+    pass(1, 1.1, palette.accent, palette.edgeAccentAlpha, 0);
+    pass(2, 1, palette.line, palette.edgeFocusAlpha, 0);
     ctx.globalAlpha = 1;
 }
 

@@ -111,3 +111,49 @@ it("backgroundInteractive turns on and off while the field runs", async () => {
     expect(moved(w.field, 6, x, y)).toBeGreaterThan(1);
     vi.unstubAllGlobals();
 });
+
+it("a frame reads no style and no box, but once when a pointer arrives, and strokes once a weight", () => {
+    vi.stubGlobal("innerWidth", 1440);
+    vi.stubGlobal("innerHeight", 900);
+    field({ backgroundInteractive: true, count: 256 });
+    const style = vi.spyOn(window, "getComputedStyle");
+    const box = vi.mocked(HTMLCanvasElement.prototype.getBoundingClientRect);
+    box.mockClear();
+    frames(30);
+    expect(style).not.toHaveBeenCalled();
+    expect(box).not.toHaveBeenCalled();
+    for (let i = 0; i < 30; i++) {
+        send("pointermove", 700 + i, 450, "mouse");
+        frames();
+    }
+    expect(box).toHaveBeenCalledTimes(1);
+    expect(style).not.toHaveBeenCalled();
+    expect(lines.length).toBeGreaterThan(300);
+    expect(strokes).toBeLessThanOrEqual(16);
+    vi.unstubAllGlobals();
+});
+
+it("a hand that comes back is met where the page now stands, though nothing scrolled", () => {
+    vi.stubGlobal("innerWidth", 1440);
+    vi.stubGlobal("innerHeight", 900);
+    field({ backgroundInteractive: true });
+    /** Whether a line leaves the place `y` px down the field. */
+    const from = (y: number) => lines.some(([a, b]) => Math.hypot(a - 700, b - y) < 3);
+    const hold = () => {
+        for (let i = 0; i < 30; i++) {
+            send("pointermove", 700 + (i % 2) * 0.2, 450, "mouse");
+            frames();
+        }
+    };
+    hold();
+    expect(from(450)).toBe(true);
+    frames(90); // let go
+    expect(from(450)).toBe(false);
+    vi.mocked(HTMLCanvasElement.prototype.getBoundingClientRect).mockImplementation(() => new DOMRect(0, 100, 1440, 900));
+    send("pointermove", 710, 450, "mouse");
+    frames();
+    hold();
+    expect(from(350)).toBe(true);
+    expect(from(450)).toBe(false);
+    vi.unstubAllGlobals();
+});

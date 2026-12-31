@@ -322,6 +322,21 @@ export function useConstellation(
         // Listeners attach once and read the live props, so a change of `freeze`,
         // `warpOnClick` or `gravityWell` needs no remount.
         const still = (): boolean => isFrozen.value || paused.value;
+        // What a scroll, or a new size of the window, the field or the page's body, does to the
+        // field's box on the screen.
+        let box: DOMRect | null = null;
+        let boxAt = -Infinity;
+        let boxMoved = false;
+        let routeAt: readonly [number, number] = [-1, -1];
+        let handOn = false;
+        const moved = (): void => {
+            boxMoved = true;
+        };
+        const passive = { capture: true, passive: true };
+        window.addEventListener("scroll", moved, passive);
+        window.addEventListener("resize", moved, passive);
+        const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(moved);
+        for (const el of [canvas, document.body]) sizes?.observe(el);
         const background = (): boolean => !!routePointer?.();
         {
             listen("pointerenter", (() => {
@@ -422,13 +437,6 @@ export function useConstellation(
                     const k = w / BASE_WIDTH;
                     field.canvas = canvas;
                     field.dpr = dpr;
-                    const kFloor = Number.parseFloat(
-                        getComputedStyle(canvas).getPropertyValue(
-                            "--constellation-k-floor",
-                        ),
-                    );
-                    field.kFloor = Number.isFinite(kFloor) ? kFloor : undefined;
-
                     if (field.w !== w || field.h !== h) {
                         const previousWidth = field.w;
                         const previousHeight = field.h;
@@ -452,6 +460,10 @@ export function useConstellation(
                     field.k = k;
                     if (paletteDirty) {
                         palette = readPalette(canvas);
+                        const kFloor = Number.parseFloat(
+                            getComputedStyle(canvas).getPropertyValue("--constellation-k-floor"),
+                        );
+                        field.kFloor = Number.isFinite(kFloor) ? kFloor : undefined;
                         paletteDirty = false;
                     }
 
@@ -512,7 +524,14 @@ export function useConstellation(
 
                     const route = staticFrame ? null : (routePointer?.() ?? null);
                     if (route) {
-                        const rect = route.active ? canvas.getBoundingClientRect() : null;
+                        // The box is read when a pointer arrives, never in a frame while it stays. A page
+                        // can move under a pointer with no scroll, so each arrival is a new reading.
+                        const went = route.x !== routeAt[0] || route.y !== routeAt[1];
+                        routeAt = [route.x, route.y];
+                        if (!route.active || boxMoved || (went && !handOn && now - boxAt > 250)) box = null;
+                        boxMoved = false;
+                        if (!box) boxAt = now;
+                        const rect = route.active ? (box ??= canvas.getBoundingClientRect()) : null;
                         const at = (v: number, view: number, from: number, size: number) =>
                             size ? (v * view - from) / size : -1;
                         const x = rect ? at(route.x, window.innerWidth, rect.left, rect.width) : -1;
@@ -525,6 +544,7 @@ export function useConstellation(
                     const reactive = !!route || props.pointerReactive !== false;
                     const place = reactive && !staticFrame && pointer.x >= 0 ? pointer : null;
                     const hand = watchHand(place, now, presses);
+                    handOn = hand.on;
                     if (place) pointerField.setPointer(place.x / w, place.y / h);
                     // A hand that arrives is met where it is, not chased from where the last one left.
                     if (hand.arrived) pointerField.reset();
@@ -586,6 +606,9 @@ export function useConstellation(
         cleanup = () => {
             if (holdTimer !== undefined) clearTimeout(holdTimer);
             paletteObserver?.disconnect();
+            sizes?.disconnect();
+            window.removeEventListener("scroll", moved, { capture: true });
+            window.removeEventListener("resize", moved, { capture: true });
             window.removeEventListener("pointerdown", onPress, { capture: true });
             for (const [type, listener] of listeners)
                 target.removeEventListener(type, listener);
