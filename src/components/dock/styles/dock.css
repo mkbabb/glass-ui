@@ -120,7 +120,7 @@
 
     /* Another part set in a dock is a seat: a capsule, with no glass of its own. */
     .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs, .segmented-tab, .dark-mode-toggle-button, .button, .dock-layer-tab, .dock-layer-tab-indicator, .dock-layer--summary) {
-        border-radius: 9999px;
+        border-radius: var(--radius-stadium);
     }
     .glass-dock :is(.dark-mode-toggle-button, .segmented-tab, .button, .dock-layer-tab):focus-visible {
         outline-offset: 0;
