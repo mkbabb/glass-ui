@@ -103,7 +103,7 @@
      const root = document.documentElement;
      root.setAttribute("data-glass-scheme-flip", "");
      cancelAnimationFrame(schemeFlipFrame);
-@@ -113,70 +129,405 @@
+@@ -113,70 +129,410 @@
      });
  }
  
@@ -150,7 +150,7 @@
 +    a instanceof CSSTransition &&
 +    !!(a.effect as KeyframeEffect | null)?.target?.closest("[data-allow-motion]");
 +
-+/** What an iPhone needs under the picture: the grounds turning, and the sheet that hides them. */
++/** What an iPhone needs under the picture: the grounds turning, and the sheet over them. */
 +interface Ground {
 +    turning: Animation[];
 +    end: () => void;
@@ -160,10 +160,12 @@
 + *  the live page shows, and Safari washes the page's two ends in the live ground's colour. So
 + *  there the ground of `<html>` and `<body>` turns on the picture's clock. Between the bars a
 + *  ground turning under a fading picture would lag the page's words and glass, so a plain sheet
-+ *  of the new ground lies over it, under the page's content. It is placed in the page: Safari
-+ *  can take a sheet fixed to the view for a bar, and tint its own to match. Where `<html>` and
-+ *  `<body>` both paint, `<body>` covers the sheet and its ground lags. `-webkit-touch-callout`
-+ *  is known to WebKit on iOS alone.
++ *  of the new ground lies over it. It takes the lowest z-index there is, under any backdrop a
++ *  page draws behind itself. An image on `<html>` or `<body>` is painted with the ground, which
++ *  no z-index goes under, so a page with one gets no sheet. The sheet is placed in the page:
++ *  Safari can take one fixed to the view for a bar, and tint its own to match. Where `<html>`
++ *  and `<body>` both paint, `<body>` covers the sheet and its ground lags.
++ *  `-webkit-touch-callout` is known to WebKit on iOS alone.
 + *
 + *  Called with the old theme; what it returns is called with the new, and holds the grounds at
 + *  the old until the picture's clock starts. */
@@ -174,20 +176,23 @@
 +        .map((el) => ({ el, from: getComputedStyle(el).backgroundColor }))
 +        .filter(({ from }) => !/^rgba\(.*, 0\)$|^transparent$|\/ 0\)$/.test(from));
 +    return () => {
++        const imaged = [document.body, root].some(
++            (el) => getComputedStyle(el).backgroundImage !== "none",
++        );
 +        const sheet = document.createElement("div");
 +        sheet.setAttribute("data-glass-theme-ground", "");
 +        const turning = seen.map(({ el, from }, i) => {
 +            const to = getComputedStyle(el).backgroundColor;
 +            if (i === 0)
 +                sheet.style.cssText =
-+                    "all:initial;position:absolute;z-index:-1;pointer-events:none;" +
++                    "all:initial;position:absolute;z-index:-2147483648;pointer-events:none;" +
 +                    `left:${scrollX}px;top:${scrollY}px;` +
 +                    `width:${root.clientWidth}px;height:${innerHeight}px;background:${to}`;
 +            const a = el.animate({ backgroundColor: [from, to] }, { duration: 1, fill: "both" });
 +            a.pause();
 +            return a;
 +        });
-+        if (turning.length) root.append(sheet);
++        if (turning.length && !imaged) root.append(sheet);
 +        return {
 +            turning,
 +            end: () => {
@@ -555,7 +560,7 @@
      const flipSettledCallbacks = new Set<DarkFlipSettledCallback>();
      let settleScheduled = false;
      let pendingSettleValue = false;
-@@ -200,9 +551,9 @@
+@@ -200,9 +556,9 @@
              }
          };
  
@@ -568,7 +573,7 @@
          if (typeof requestAnimationFrame === "function") {
              requestAnimationFrame(drain);
          } else {
-@@ -218,27 +569,6 @@
+@@ -218,27 +574,6 @@
          };
      }
  
@@ -735,7 +740,7 @@
  
 --- a/src/components/dark-mode-toggle/README.md
 +++ b/src/components/dark-mode-toggle/README.md
-@@ -7,5 +7,28 @@
+@@ -7,5 +7,29 @@
  <DarkModeToggle />
  ```
  
@@ -749,8 +754,9 @@
 +crescent, in 450 ms; the gold turns with the page, in 200 ms. A second press turns every part
 +round from where it is. Under Reduce Motion the two faces crossfade in place. The glyph is the
 +toggle's on-mark, so the button shows no on fill; its plate answers hover, focus and a press,
-+growing from four fifths, and a press dips the glyph to 0.96. Set `--toggle-tone` on an
-+ancestor to draw both faces in one ink.
++growing from four fifths, and a press dips the glyph to 0.96. In a dark
++dock the gold is paler, since a dark dock lets a bright picture through. Set `--toggle-tone` on
++an ancestor to draw both faces in one ink, in a dock too.
 +
 +The night carves the crescent through a mask whose id comes from Vue's `useId()`, which
 +counts within one app. Where two Vue apps on one page each mount the toggle, give each app
@@ -934,15 +940,15 @@
      }
  
      .dark-mode-toggle-button > svg {
-@@ -45,6 +63,137 @@
+@@ -45,6 +63,141 @@
          fill: currentColor;
      }
  
 +    /* The glyph's gold, on glass's own glyph (`data-glyph-mark`), so a site's own icon in a
 +       button of this class keeps its ink: a deep gold by day and a bright one by night, each
-+       3:1 or more on a page, a card and light glass (a dark dock over a bright picture can
-+       fall under it). `--toggle-tone` on an ancestor draws
-+       both faces in one ink. The gold turns on the page's crossfade clock. */
++       3:1 or more on a page, a card and light glass. A dark dock lets a bright picture
++       through, so there the gold is paler, in the same hue. `--toggle-tone` on an ancestor
++       draws both faces in one ink, in a dock too. The gold turns on the page's crossfade clock. */
 +    .dark-mode-toggle-button[data-glyph-mark] > svg {
 +        color: var(--toggle-tone, oklch(0.55 0.11 82));
 +        transition:
@@ -952,6 +958,10 @@
 +
 +    :where(.dark) .dark-mode-toggle-button[data-glyph-mark] > svg {
 +        color: var(--toggle-tone, oklch(0.8 0.13 88));
++    }
++
++    :where(.dark .glass-dock) .dark-mode-toggle-button[data-glyph-mark] > svg {
++        color: var(--toggle-tone, oklch(0.93 0.082 88));
 +    }
 +
 +    /* Under forced colours the glyph takes the button's system ink. The mask keeps its own
@@ -1072,7 +1082,7 @@
      .dark-mode-toggle-button[data-size="sm"] {
          --dark-mode-toggle-size: 1.75rem;
          --dark-mode-toggle-padding: 0.25rem;
-@@ -90,19 +239,23 @@
+@@ -90,19 +243,23 @@
          }
      }
  
@@ -1714,7 +1724,7 @@
 +}
 --- /dev/null
 +++ b/tests/components/dark-mode-toggle/theme-turn.browser.test.ts
-@@ -0,0 +1,1830 @@
+@@ -0,0 +1,1895 @@
 +// The dark-mode toggle's face and the theme's one turn, in a real engine
 +// (`GLASS_BROWSER=webkit` runs Playwright's WebKit). The page is built by Vite in memory with
 +// glass's sheet (theme-turn.fixture.ts).
@@ -2427,6 +2437,55 @@
 +        });
 +    });
 +
++    // A page's own picture behind it, drawn as sites draw one, must cross and not be covered.
++    const stripes = (day: string, night: string, on: string) =>
++        `${on}{${day}} .dark ${on}{${night}}`;
++    const PICTURES = {
++        "a backdrop at -1": stripes("background:#e07a5f", "background:#6d2f20", "body::before") +
++            "body::before{content:'';position:fixed;inset:0;z-index:-1}",
++        "a backdrop at -10": stripes("background:#e07a5f", "background:#6d2f20", "body::before") +
++            "body::before{content:'';position:fixed;inset:0;z-index:-10}",
++        "an image on <body>": stripes(
++            "background-image:linear-gradient(#e07a5f,#e07a5f)",
++            "background-image:linear-gradient(#6d2f20,#6d2f20)",
++            "body",
++        ),
++    };
++    it.each(Object.keys(PICTURES) as (keyof typeof PICTURES)[])("on an iPhone %s crosses with the page", async (kind) => {
++        await onPage({ scheme, css: PICTURES[kind] }, async (page) => {
++            await page.evaluate(() => {
++                const supports = CSS.supports.bind(CSS) as (...a: string[]) => boolean;
++                CSS.supports = (...a: string[]) =>
++                    a[0] === "-webkit-touch-callout" || supports(...a);
++            });
++            const at = await places(page);
++            const before = await shoot(page, at);
++            await click(page);
++            await page.evaluate(`window.__w.catchFlip(${scheme === "dark"})`);
++            const seen: Record<number, RGB> = {};
++            for (const t of [1, 100, 199]) {
++                await page.evaluate(`window.__w.seek(${t})`);
++                seen[t] = (await shoot(page, at)).ground;
++            }
++            const cleared = await page.evaluate(async () => {
++                const w = (window as unknown as { __w: { seek: (t: number) => Promise<void> } }).__w;
++                await w.seek(100);
++                return 1 - Number(getComputedStyle(document.documentElement, "::view-transition-old(root)").opacity);
++            });
++            expect(await page.locator("[data-glass-theme-ground]").count()).toBe(kind === "an image on <body>" ? 0 : 1);
++            await page.evaluate("window.__w.release()");
++            await page.waitForTimeout(700);
++            const after = (await shoot(page, at)).ground;
++            const r = { before: before.ground, seen, after, cleared };
++            readings[`picture ${kind} ${scheme}`] = r;
++            const why = JSON.stringify(r);
++            expect(dist(before.ground, after), why).toBeGreaterThan(60);
++            expect(dist(seen[1]!, before.ground), why).toBeLessThan(6);
++            expect(Math.abs(progress(seen[100]!, before.ground, after) - cleared), why).toBeLessThan(0.03);
++            expect(dist(seen[199]!, after), `nothing jumps as the turn ends: ${why}`).toBeLessThan(6);
++        });
++    });
++
 +    it("a second tap 100 ms in turns the turn back from where it stands", async () => {
 +        await onPage({ scheme }, async (page) => {
 +            const at = await places(page);
@@ -2691,6 +2750,22 @@
 +            });
 +        },
 +    );
++
++    it.each([false, true])("in a dark dock the gold is paler, unless the page sets the tone (tone %s)", async (tone) => {
++        const css = tone ? ":root{--toggle-tone:rgb(1, 2, 3)}" : "";
++        await onPage({ scheme, dock: true, css }, async (page) => {
++            const [onPaper, inDock] = await page.evaluate(() =>
++                ["#big svg", ".glass-dock .dark-mode-toggle-button svg"].map(
++                    (s) => getComputedStyle(document.querySelector(s)!).color,
++                ),
++            );
++            if (tone || scheme === "light") return expect(inDock).toBe(onPaper);
++            const [page$, dock] = [oklab(onPaper!), oklab(inDock!)];
++            const hue = ([, a, b]: number[]) => (Math.atan2(b!, a!) * 180) / Math.PI;
++            expect(dock[0] - page$[0]).toBeGreaterThan(0.1);
++            expect(Math.abs(hue(dock) - hue(page$))).toBeLessThan(1);
++        });
++    });
 +
 +    describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
 +        it.each(["a", "b"] as const)("a tap's legs start together and land on their clock, change %s", async (change) => {
@@ -3754,22 +3829,21 @@
  - in a right-to-left page glass's parts read right to left;
  - under forced colours a selected part keeps its size.
  
-@@ -351,6 +354,84 @@
- - **After a keyed list of ToggleGroup items is reordered, the arrow keys, Home and End follow
+@@ -352,6 +355,97 @@
    the new order**, also when the list sits in a component of yours or a TransitionGroup. They
    kept walking the old one.
-+
+ 
 +### Dark mode
 +
 +- **`DarkModeToggle` has a new face.** A gold eight-point star in light and a gold crescent in
 +  dark, flat shapes with no outline and no shadow, where it drew a black sun that spun half a
 +  turn. The star turns an eighth and draws its points into a disc as the night slides across and
 +  carves the crescent. The gold is glass's own, `oklch(0.55 0.11 82)` in light and
-+  `oklch(0.8 0.13 88)` in dark, and reads 3:1 or more on a page, a card and light glass. In
-+  dark, a dock's glass over a bright picture lets the picture through and the gold can read under
-+  3:1 there; set `--toggle-tone` to a lighter ink on such a dock. To
-+  draw both faces in one ink, set `--toggle-tone` on an ancestor, `--toggle-tone:
-+  var(--foreground)` say. The page crosses in 200 ms and the glyph comes to rest at 450 ms. A
++  `oklch(0.8 0.13 88)` in dark, and reads 3:1 or more on a page, a card and light glass. A dark
++  dock lets a bright picture through, so in one the gold is paler, `oklch(0.93 0.082 88)`, and
++  read 3.1:1 or more over the three pictures it was tried on, at rest and hovered. Over a picture
++  brighter than those, check it. To draw both faces in one ink, in a dock too, set `--toggle-tone`
++  on an ancestor, `--toggle-tone: var(--foreground)` say. The page crosses in 200 ms and the glyph comes to rest at 450 ms. A
 +  second press turns it round from where it is, and Enter held down turns it once. Under Reduce
 +  Motion nothing turns or slides: the
 +  two faces crossfade in place over 150 ms. A hover, a press or keyboard focus brings up a round
@@ -3825,21 +3899,35 @@
 +  after the class lands, so after a view-transition turn it runs a frame later than it did.
 +- **On an iPhone the page turns up to its edges.** Safari's picture of the old page stops at the
 +  status bar and the toolbar, and the live page shows behind them. There the background
-+  of `<html>` and `<body>` turns on the same 200 ms, over one `<div data-glass-theme-ground>` that
-+  stands after `<body>` for the turn, so the ground behind the bars goes with the page. Read a token,
-+  not `<body>`'s computed background, if you need the new theme's colour in that time. Words and parts
-+  of yours that show behind the bars change at once, as they did. If your page paints its ground on
++  of `<html>` and `<body>` turns on the same 200 ms, under one `<div data-glass-theme-ground>` that
++  stands after `<body>` for the turn, so the ground behind the bars goes with the page. That sheet
++  has the lowest `z-index` there is, so a picture or a canvas you draw behind the page, at `-1` or
++  `-10` say, lies over it and crosses with the page. A page with a `background-image` on `<html>` or
++  `<body>` gets no sheet. If that image is partly clear, the ground under it can start late: filmed on
++  the iOS 26.5 simulator, the words had gone two thirds of the way or more before the ground moved,
++  so for a frame or two they were hard to read. Draw such an image on an element at a negative
++  `z-index` instead. Read a token, not `<body>`'s computed background, if you need the new theme's
++  colour during the turn. What shows behind the bars other than the ground changes at once: your words
++  and parts, as they did, and an image on `<body>`, behind the toolbar. If your page paints its ground on
 +  an element inside `<body>`, the ground behind the bars does too; put the colour on `<body>`, and
 +  on `<body>` alone.
++- **Two things on an iPhone that do not cross.** A dock over a picture, or any other glass over one,
++  loses its blur for the turn, so the picture shows sharp through it for about 200 ms, more in dark
++  than in light, and the blur comes back as the turn ends. WebKit leaves the blur out of the picture
++  it takes of the old page, in any view transition; over a plain ground there is nothing to see. And
++  with a bar of yours flush at the top of the page, Safari paints its status bar in that bar's
++  colour and follows late: it starts to change about 0.2 s after the page does and is done at about
++  0.3 s, so for a moment the old colour stands over the new page.
 +- **Your own view-transition names and rules stay out of it.** During the turn no element keeps
 +  its `view-transition-name`, so a dock, a header or a hero you name crosses with the page and
 +  comes back to its name when the turn ends, and an animation you set on
 +  `::view-transition-old(root)` for your own transitions does not replace the fade. An
 +  `opacity` or a `display: none` you set there does not hide it either.
- 
++
  ### Right to left
  
-@@ -556,6 +637,11 @@
+ - **Parts take the page's direction where they are mounted.** RadioGroup, Select, the menus,
+@@ -556,6 +650,11 @@
    sheet lets `leading-6` win in either order. `border-spacing-*`, `touch-*`, `@container` and the
    `tabular-nums` family aren't merged, nor are colours by name (`border-primary`).
  
@@ -3863,13 +3951,13 @@
 +| What moved | To keep 11.4's, or what to do |
 +| --- | --- |
 +| `DarkModeToggle` draws a gold star and a gold crescent in place of a black sun | For your text colour, set `--toggle-tone: var(--foreground)` at the root or on an ancestor. For the old drawing, use a button of your own that calls `toggleDark()` |
-+| Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | `--toggle-tone` takes one ink for both. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
++| Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | In a dark dock it is paler, `oklch(0.93 0.082 88)`. `--toggle-tone` takes one ink for both, in a dock too. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
 +| Its rest opacity goes from `0.8` to `1` | `.dark-mode-toggle-button { opacity: 0.8 }` |
 +| Its hover fill goes from `--surface-tint-10` to `--dock-control-hover-bg`, on `::before` | Set `--dock-control-hover-bg` on the button |
 +| The classes `.toggle-sun` and `.toggle-circle` inside its `svg` are gone | A rule of yours on them does nothing now. Delete it |
 +| The theme changes in one 200 ms crossfade | Remove a crossfade of your own round `toggleDark()`; if you keep it, glass's stays out of it and the theme lands inside yours |
 +| `isDark`, the class on `<html>` and `color-scheme` change together, a frame after a write | Code that reads the class in the same task as the write now reads the old theme. Watch `isDark`, or use `onFlipSettled` |
-+| On an iPhone the ground behind Safari's bars turns with the page | Paint the page's ground on `<body>`, not on a wrapper inside it, and leave `<html>` without a background of its own |
++| On an iPhone the ground behind Safari's bars turns with the page | Paint the page's ground on `<body>`, not on a wrapper inside it, and leave `<html>` without a background of its own. Draw a picture behind the page as an element at a negative `z-index`, not as a `background-image` on `<body>`, if it is partly clear |
 +| A toggle of your own whose icon shows its state | Put `data-glyph-mark` on it, so it takes no second edge under More Contrast and forced colours. Put `data-allow-motion` on each part that moves, so `disableTransitions` leaves it running |
  
  ## 11.4.0

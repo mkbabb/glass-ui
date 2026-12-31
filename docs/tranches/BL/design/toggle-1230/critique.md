@@ -90,3 +90,56 @@ Verdict: holds after fixes. Read on `ready/` (built 02:35) with `crit/probe-r3.m
 - The patch applies to `release/11.5.0` (4da7093f5) with no reject; `src` and `tests` then equal `tree/`. The props are `size` and `disableTransitions` as before, and the exports of `composables/dark` are unchanged. `DESIGN.md` now gives the gold as built.
 
 Left on disk by this round: `crit/out3/`, 1.8 MB. The films were read and deleted; the check copy of the release was removed.
+
+## The close, round 4 (31 December 2026, 04:21, critic, claude-opus-5-6)
+
+Verdict: holds after fixes; one sentence to correct, no code. Read on `ready/` (built 03:21) with `crit/back-r4.mjs sim run` in Safari on the iOS 26.5 simulator, held and running, and `crit/look-r4.mjs` in Chromium's GPU lane; readings in `crit/out4/`.
+
+### Blocking
+
+1. **The CHANGELOG gives too small a figure for a page with a partly clear image on `<body>`.** It says the ground "trails the words by up to a quarter of the way in the middle of the turn", and `TOGGLE.md` says the same, by arithmetic. Held, that is right: 0.14 against 0.38 at 60 ms (`back-sim.log`, "veil"). In a running press it is not. I put grey dots on `<body>` and filmed one press each way: the title had come 0.67 of the way to dark, and 0.83 to light, while the ground had not moved at all; it caught up over the next 0.02 to 0.07 s. In those frames the words are pale on the old pale ground, or dark on the old dark one, and hard to read (`veil-run-light.png`, `veil-run-dark.png`, second picture). The simulator is not a phone, so its times are not a phone's.
+   Cure: in `CHANGELOG.md` ("On an iPhone the page turns up to its edges") and `TOGGLE.md` say that in a running press the ground can start late, with the words most of the way across, so that they are hard to read for a frame or two; and that such an image also changes at once behind Safari's toolbar, which only `TOGGLE.md` says now. `MIGRATION.md` already gives the way out, an element at a negative `z-index`. `TOGGLE.md` gives the same quarter for a page that paints both `<html>` and `<body>`; the ground there turns the same way, and I did not film it. I found no such image on `<html>` or `<body>` in the sheets of value.js, slides, fourier-analysis, words, speedtest, keyframes.js, daraksha or gaggle-site at `origin/HEAD`, so no code is asked for.
+
+### The four items
+
+1. **The picture behind the page: cured.** Three pages the build did not try: `body::before` at -1 with the page scrolled 600 px, an image on `<html>`, and the dots above. The first two cross with the title both ways, 0.38 at 60 ms, 0.78 at 100, 1 at 199, and the stripes stay (27 to 110 in dark, 60 to 225 in light). On film the `body::before` stripes are there in every frame and do not jump back (`film.log`). The bottom dock and the title cross with the page. The build's own four kinds read the same in `gates/back-sim.log` and `gates/back-run.log`.
+2. **The paler gold: done.** Both dark docks take `oklch(0.93 0.082 88)` and the toggles outside them `oklch(0.8 0.13 88)`; a `--toggle-tone` on `:root` still wins in all of them; a dark part of a light page takes it too (`look.log`). The build reads 3.49 and 3.10 over the sunset, 4.82 and 4.18 over the warm field (`gates-docks.log`); I did not measure these again. In `shots/gold-dark.png` it is a cream gold, yellow beside the white icons. Keeping it out of the dock's own declaration is right, for the reason the build gives.
+3. **The two iPhone notes are in the CHANGELOG and in `TOGGLE.md`,** and say what round 3's films showed.
+4. **The long frame has a cause:** one restyle of 525 elements, 13 to 14 ms, inside a 20 to 22 ms transition update (`gates/trace-read.log`). Hiding the canvas does not shorten it, and an empty transition does not have it. The record says what a cure would take.
+
+### A and B, as the owner would see them
+
+Pressed at full speed and at a fifth, both ways, at 1440 and 390: no page error, no gap between frames over 33 ms, and each rests on the theme asked for (`look.log`). Held at eleven moments (`look-1440-*.png`, `look-390-*.png`): A turns and is carved in one piece; B sinks small and the other springs up past full size, and settles. For a moment near 240 ms to dark, and 160 to 200 ms to light, B's two pieces overlap in one ragged shape, as earlier rounds noted.
+
+The patch, laid on `base/`, gives `tree/`'s `src`, `tests` and CHANGELOG with no reject, and `base/`'s CHANGELOG is `release/11.5.0`'s (4da7093f5).
+
+Left on disk by this round: `crit/out4/`, 2.0M. The films and single screenshots were read and deleted.
+
+## The close, round 5 (31 December 2026, 06:51, critic, claude-opus-5-6)
+
+Verdict: holds after fixes; one false sentence in `TOGGLE.md` and a site to name, no code. Read on `ready/` (built 04:27) with `crit/back-r5.mjs sim run` and `crit/twice-r5.mjs sim run` in Safari on the iOS 26.5 simulator and `crit/look-r5.mjs` in Chromium's GPU lane; readings in `crit/out5/`.
+
+### Blocking
+
+1. **One of our sites does have a partly clear image on `<body>`: slides.** `TOGGLE.md:43` says no such image was found in eight sites' sheets, "so no code changed for it". That came from my round 4 and is wrong. `slides` at `origin/HEAD` (a171266), `src/styles/deck.css:393-399`, paints `<body>` with two radial gradients that fade to clear over `var(--background)`. Its home page puts `DarkModeToggle` over that ground (`src/views/HomeView.vue:27`), and the wash drawn there, `.home__bg`, is itself partly clear. So on an iPhone, once slides takes 11.5.0, it should be the case the CHANGELOG describes: the words cross first, the ground starts late, and for a frame or two the words are hard to read. I filmed that with dots on `<body>` in round 4, not with slides itself. Slides is on glass 3.13.0 today, so nothing is broken yet.
+   Cure: correct the sentence in `TOGGLE.md`, name `deck.css:393`, and carry a line for slides to its move to 11.5.0: keep `background: var(--background)` on `<body>` and draw the two gradients on `body::before`, `position: fixed; inset: 0; z-index: -1`. Round 4 read a `body::before` like that crossing with the page. The CHANGELOG and MIGRATION already say this in general and need no change.
+
+### The four items
+
+1. **The picture behind the page holds.** An image that `<body>` has in dark alone crosses both ways with the title and the dock: 0.38 at 60 ms, 0.78 at 100, 1 at 199 (`back-sim.log`, "darkpic"). Two presses 150 and 220 ms apart over a box at -10 turn it back smoothly, stripes there throughout, no sheet left behind (`twice.log`, `twice-film.log`).
+   With both `<html>` and `<body>` painted the ground starts late in a running press too: the title had come 0.79 of the way to light, and 0.5 to dark, before it moved (`film.log`, "run-both"). `TOGGLE.md:108` guessed so and says it was not filmed; it now is. The CHANGELOG tells sites to paint `<body>` alone. I found no site that paints both.
+2. **The paler gold holds.** Read again off `shots/gold-dark.png`, against the brightest twentieth of the glass round it: 3.56 and 3.18 hovered over the sunset, 4.53 and 3.94 over the warm field (`gold.log`). It is a cream gold, yellow beside the white icons. A `--toggle-tone` on `:root` still wins in a dock.
+3. **The CHANGELOG and `TOGGLE.md` say both iPhone things,** and round 4's correction is in both: the late start, and the image that changes at once behind the toolbar.
+4. **The long frame's cause stands** as traced: one restyle of 525 elements, 13 to 14 ms (`gates/trace-read.log`). Not run again.
+
+### Note, not blocking
+
+- **Two presses 90 ms apart cut back in one step on the simulator.** The page on screen had crossed nearly or wholly to the new theme, then the old one was back in the next frame or two (`film.log` "run-z10-light", `twice-film.log` "none-90" and "z10-90"). It happens with no picture behind the page too, so it is not the sheet. The simulator gave the page's script no frame for about 55 ms, so the fade's clock still read 0 at the second press, and turning back from 0 ends at once (`twice.log`). It rests on the right theme. Of five such presses one, from dark, went back smoothly; a sixth page did not load. The CHANGELOG says a second press turns back "from where it stands"; whether a phone does this was not read.
+
+### A and B, as the owner would see them
+
+Pressed at full speed and at a fifth, both ways, at 1440 and 390: no page error, no gap over 33 ms, each at rest on the theme asked for (`look.log`). Held at eleven moments (`look-*.png`) they are round 4's. A turns and is carved in one piece. B sinks small and the other springs up; near 240 ms to dark, and 160 to 200 ms to light, its two pieces make one ragged shape.
+
+The patch applies to `release/11.5.0` (4da7093f5) with no reject, and `src`, `tests`, CHANGELOG and MIGRATION then equal `tree/`.
+
+Left on disk by this round: `crit/out5/`, 856K. The films and single screenshots were read and deleted.

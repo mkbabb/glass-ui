@@ -1,0 +1,3 @@
+2026-12-30 16:26, from the orchestrator: this lane's waiting WebKit run was withdrawn so that another session's release, which the owner is waiting for, can go. Queue it once more after 18:00, or when your build is final, whichever is later; go on in Chromium meanwhile.
+2026-12-30 22:03, from the orchestrator: WebKit is open to this lane again. Before you queue, look at the line: if a script with "notes-1230" or "land-1142" in its path is waiting, let it go first.
+2026-12-30 22:13, from the orchestrator: your waiting WebKit run was withdrawn for the reception site's, one place behind it. Queue it again now; the lock serves by arrival.

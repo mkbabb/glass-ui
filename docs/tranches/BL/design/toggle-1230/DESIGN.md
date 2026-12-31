@@ -22,7 +22,7 @@ The star's upright sides and the disc's rim land on whole pixels at 20 and 40 px
 | Gold, as built | lowest contrast read on 11.5.0 | where it falls short |
 |---|---|---|
 | light, `oklch(0.55 0.11 82)`, daraksha's own | 4.06 at rest, 3.19 hovered: paper, card, glass and docks over three pictures | nowhere read |
-| dark, `oklch(0.8 0.13 88)`, her hue a step brighter | paper 10.5, card dock 7.6, a round of glass over the pictures 4.28 | a dark dock over a bright picture: 2.27 at rest, 2.02 hovered |
+| dark, `oklch(0.8 0.13 88)`, her hue a step brighter | paper 10.5, a round of glass over the pictures 4.28. In a dark dock, `oklch(0.93 0.082 88)`: 3.49 at rest and 3.10 hovered over the drawn sunset | a dark dock over a picture brighter than the three read |
 
 The readings are `TOGGLE.md`'s gate 2. The first design had `oklch(0.46 0.093 75)` and `oklch(0.80 0.14 80)`, set for the lowest ground under the dock branch's darker docks (`docs/tranches/BL/design/dock/wi8/MEASURE-14.md:182-184`); beside daraksha's the light one read as brown. Read gate 2 again when that dock lands. Straight on a picture no ink holds 3:1: there the toggle sits in a dock seat or on `.glass-resting`.
 

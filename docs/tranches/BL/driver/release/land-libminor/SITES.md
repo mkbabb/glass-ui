@@ -425,6 +425,7 @@ Thanks,
 Mike
 
 ---
+- Your paper's two washes on `<body>` (`src/styles/deck.css`, 393) fade to clear, and on an iPhone the words would change theme a moment before the paper does. Keep `background: var(--background)` on `<body>` and draw the two gradients on `body::before` with `position: fixed; inset: 0; z-index: -1`, and the page turns as one.
 
 ## the invitation
 
