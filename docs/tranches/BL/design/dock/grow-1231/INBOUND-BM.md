@@ -1,0 +1,8 @@
+# What the approved motion study already settled (2026-12-31 06:09, from the orchestrator)
+
+Every seat of this lane reads this before DESIGN.md, and the design says how it stands to each line. The study is `docs/tranches/BM/` (BM.md, `waves/BM-6.md`, `study/`), approved by the owner on 23 November. Do not study its article again.
+
+- **Shipped in 11.4.0** (CHANGELOG on release/11.5.0, about lines 915 to 960 and 1127 to 1135): springs as single `cubic-bezier()` curves Safari's compositor takes, and `playSpring`; a menu or Select that shows its first row on its first frame and grows from there by a clip; a Dialog with `origin` that grows from its opener. Shipped in 11.2.0: ExpandableContainer's `origin`, out and back. `_shared/overlay/origin.ts` is the rule both read. Start from these; add no second mechanism beside them.
+- **One choice is reversed.** 11.4.0 took away a Dialog's travel back to its opener (it fades where it stands, by the study's choice). The owner's words of 31 December ask for the return. The later words win: a Dialog that grew from a press goes back into it. Say so in the changelog line.
+- **One rule stands in the way.** `originFrame` scales the surface, words and all. The new law is that words are never stretched. Say how each part meets it, and what it costs in Safari, where `clip-path` runs on the page's thread.
+- What is new in his words: the pressed glass itself becomes the panel, in every part, and goes back.
