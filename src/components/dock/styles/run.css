@@ -610,6 +610,14 @@
             transition: none;
         }
     }
+    /* Where it goes, the current seat has its mark in that same frame. */
+    .glass-dock .dock-run[data-unlensed] [aria-current]:not([aria-current="false"]) {
+        &,
+        &::before,
+        svg {
+            transition: none;
+        }
+    }
     /* Nor is the icon of the place it left filled or heavier, while it is in the hand. */
     .glass-dock .dock-run:has(~ .glass-lens[data-slides]) :is(.dock-icon-button, .dock-tab-button, .dock-trigger):not(.glass-lens__seat) svg {
         color: inherit;

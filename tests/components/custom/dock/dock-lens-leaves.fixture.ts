@@ -2,12 +2,13 @@
 // layer group, as on a site that shows each page's own tools once it is chosen. A choice shows
 // the tools (`layer`), folds the dock (`fold`), takes the chosen seat out (`seat`), or takes the
 // whole dock out, faded by the site (`dock`). `side` folds a side dock, which keeps its chosen icon.
+// `none` leaves the row as it is.
 
 import "./dock-host.fixture.css";
 import { createApp, h, nextTick, ref, Transition, type ComponentPublicInstance } from "vue";
 import { DockControl, DockLayer, DockLayerGroup, GlassDock } from "@glass/components/dock";
 
-export type Leaving = "layer" | "fold" | "seat" | "dock" | "side";
+export type Leaving = "layer" | "fold" | "seat" | "dock" | "side" | "none";
 const DRAWN = ["M4 4h16", "M4 8h16", "M4 12h16", "M4 16h16", "M4 20h16"];
 const icon = (d: string) => h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, stroke: "currentColor" }, [h("path", { d })]);
 
@@ -20,6 +21,7 @@ export function mount(leaving: Leaving): void {
     const choose = async (i: number) => {
         if (leaving === "seat") return void (gone.value = i);
         chosen.value = i;
+        if (leaving === "none") return;
         if (leaving === "dock") shown.value = false;
         else if (leaving === "layer") face.value = "tools";
         else {

@@ -7,7 +7,7 @@
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
-import { chromium, webkit, type Browser } from "playwright";
+import { chromium, webkit, type Browser, type Page } from "playwright";
 import { build } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Leaving } from "./dock-lens-leaves.fixture";
@@ -57,6 +57,53 @@ interface Frame {
     off: number | null;
 }
 
+/** The lens is dragged from the first place to the fourth, and still held there. */
+async function held(page: Page, leaving: Leaving): Promise<void> {
+    await page.setContent(`<style>${sheet}</style>`);
+    await page.addScriptTag({ content: bundle });
+    await page.evaluate((leaving) => (window as unknown as { fixture: Fixture }).fixture.mount(leaving), leaving);
+    await page.waitForTimeout(600);
+    const [from, to] = [await page.locator(".place-0").first().boundingBox(), await page.locator(".place-3").first().boundingBox()];
+    const middle = (b: typeof from) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const;
+    const [a, b] = [middle(from), middle(to)];
+    await page.mouse.move(...a);
+    await page.waitForTimeout(100);
+    await page.mouse.down();
+    for (let i = 1; i <= 12; i++) await page.mouse.move(a[0] + ((b[0] - a[0]) * i) / 12, a[1] + ((b[1] - a[1]) * i) / 12);
+    await page.waitForTimeout(500);
+}
+
+describe("the lens lands on a place that stays", () => {
+    // The seat's mark came back by the seat's own transition: gone in one frame, then a fade in.
+    it("and that seat has its whole mark in the first frame after", async () => {
+        const context = await browser.newContext({ viewport: { width: 900, height: 400 } });
+        try {
+            const page = await context.newPage();
+            await held(page, "none");
+            await page.evaluate(() => {
+                const seat = document.querySelector(".dock-run .place-3")!;
+                const marks: string[] = ((window as unknown as { marks: string[] }).marks = []);
+                const start = performance.now();
+                const read = () => {
+                    const { backgroundColor, color, webkitTextStrokeColor } = getComputedStyle(seat);
+                    if (!document.querySelector(".glass-lens[data-drawn]")) marks.push([backgroundColor, color, webkitTextStrokeColor].join(" "));
+                    if (performance.now() - start < 1000) next();
+                };
+                const next = () => requestAnimationFrame(() => setTimeout(read));
+                next();
+            });
+            await page.mouse.up();
+            await page.waitForTimeout(1200);
+            const marks = await page.evaluate(() => (window as unknown as { marks: string[] }).marks);
+            expect(marks.length).toBeGreaterThan(5);
+            expect(marks.at(-1)).not.toMatch(/^(rgba\(0, 0, 0, 0\)|transparent)/);
+            expect([...new Set(marks)]).toEqual([marks.at(-1)]);
+        } finally {
+            await context.close();
+        }
+    });
+});
+
 describe("the lens goes with its row", () => {
     it.each<[string, Leaving]>([
         ["a layer swap", "layer"],
@@ -68,18 +115,7 @@ describe("the lens goes with its row", () => {
         const context = await browser.newContext({ viewport: { width: 900, height: 400 } });
         try {
             const page = await context.newPage();
-            await page.setContent(`<style>${sheet}</style>`);
-            await page.addScriptTag({ content: bundle });
-            await page.evaluate((leaving) => (window as unknown as { fixture: Fixture }).fixture.mount(leaving), leaving);
-            await page.waitForTimeout(600);
-            const [from, to] = [await page.locator(".place-0").first().boundingBox(), await page.locator(".place-3").first().boundingBox()];
-            const middle = (b: typeof from) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const;
-            const [a, b] = [middle(from), middle(to)];
-            await page.mouse.move(...a);
-            await page.waitForTimeout(100);
-            await page.mouse.down();
-            for (let i = 1; i <= 12; i++) await page.mouse.move(a[0] + ((b[0] - a[0]) * i) / 12, a[1] + ((b[1] - a[1]) * i) / 12);
-            await page.waitForTimeout(500);
+            await held(page, leaving);
             await page.evaluate(() => {
                 const seat = document.querySelector(".dock-run .place-3")!;
                 const frames: Frame[] = ((window as unknown as { frames: Frame[] }).frames = []);
