@@ -24,9 +24,9 @@ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
        _shared/menu/menu.css) rather than spelling its own percentage — the select
        band and the command palette used to disagree by 4 points on the same line
        inside the same plate. The negative inline margin bleeds it to the plate's
-       inner edge past the 4px viewport inset. -->
+       inner edge past the viewport's inset. -->
     <RekaSelectSeparator
         v-bind="forwardedAttrs"
-        :class="cn('glass-menu-divider -mx-1 my-1', props.class)"
+        :class="cn('glass-menu-divider -mx-(--overlay-viewport-inset) my-1', props.class)"
     />
 </template>

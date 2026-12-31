@@ -234,6 +234,8 @@ const leaving = useLeavingPopper({
 });
 
 const dock = useDockParticipation({
+    // An open listbox holds the dock it was opened from.
+    hold: () => selectRoot?.open.value ?? false,
     close: () => {
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
     },

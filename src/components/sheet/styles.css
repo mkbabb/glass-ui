@@ -169,7 +169,7 @@
     :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
         min-block-size: 0;
         max-block-size: calc(
-            100dvh - var(--space-family) - var(--_sheet-pad-end)
+            100dvh - var(--pad-room) - var(--_sheet-pad-end)
         );
         overflow-y: auto;
         /* A wheel or a swipe that reaches the end of the scrolled region stops there and
@@ -455,7 +455,7 @@
         inset-block-start: 0;
         inset-inline: 0;
         min-block-size: 0;
-        block-size: var(--space-family);
+        block-size: var(--pad-room);
     }
 
     /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
@@ -591,23 +591,23 @@
      * a second set that could diverge from it under `direction: rtl`. */
     :where([data-slot="glass-graded-halo"][data-side="top"]) {
         --sheet-edge-direction: to top;
-        border-end-start-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
         --sheet-edge-direction: to bottom;
-        border-start-start-radius: var(--radius-surface);
-        border-start-end-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-start-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="left"]) {
         --sheet-edge-direction: to left;
-        border-start-end-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="right"]) {
         --sheet-edge-direction: to right;
-        border-start-start-radius: var(--radius-surface);
-        border-end-start-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-end-start-radius: var(--radius-dialog);
     }
 
     /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
@@ -710,8 +710,8 @@
         overflow-x: hidden;
         overflow-y: auto;
         overscroll-behavior: contain;
-        margin: calc(-1 * var(--space-family));
-        padding: var(--space-family);
+        margin: calc(-1 * var(--pad-room));
+        padding: var(--pad-room);
     }
 
     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
@@ -793,7 +793,7 @@
         --_sheet-floor: calc(
             /* the plate: its own padding (a flush bottom plate's foot holds the home
                bar's too), and the one inner edge it draws */
-                var(--space-family) + var(--_sheet-pad-end) +
+                var(--pad-room) + var(--_sheet-pad-end) +
                 var(--sheet-seam-width) +
                 /* the grip's operable row, or the ✕'s row a header shares */
                 var(--touch-target) +
@@ -836,26 +836,26 @@
      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
      * name; the anchored edges are flush with the viewport and take no corner). */
     :where([data-slot="sheet-content"]) {
-        --_sheet-pad-end: var(--space-family);
-        padding-inline: var(--space-family);
-        padding-block: var(--space-family) var(--_sheet-pad-end);
+        --_sheet-pad-end: var(--pad-room);
+        padding-inline: var(--pad-room);
+        padding-block: var(--pad-room) var(--_sheet-pad-end);
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--radius-surface);
-        border-start-end-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-start-end-radius: var(--radius-dialog);
     }
     :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--radius-surface);
-        border-end-end-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-dialog);
+        border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--radius-surface);
-        border-end-start-radius: var(--radius-surface);
+        border-start-start-radius: var(--radius-dialog);
+        border-end-start-radius: var(--radius-dialog);
     }
 
     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens
@@ -872,7 +872,7 @@
         /* The home bar: the last row clears the bottom safe-area inset (0 where there is
            none). A sheet set in above the edge already clears it. The detented floor and
            the scrolled region's bound read the same foot, so a low rung keeps its head. */
-        --_sheet-pad-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
+        --_sheet-pad-end: calc(var(--pad-room) + env(safe-area-inset-bottom, 0px));
     }
     [data-slot="sheet-content"][data-flush][data-side="left"] {
         border-start-start-radius: 0;

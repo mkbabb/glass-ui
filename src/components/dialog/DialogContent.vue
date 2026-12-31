@@ -32,6 +32,7 @@ import {
     holdsFocus,
     keepTriggerPress,
     returnFocusQuietly,
+    useDockParticipation,
     useExitPress,
     useModalShortcutBarrier,
     useOverlayOutside,
@@ -119,6 +120,15 @@ useOverlayOutside(
     () => dialogRoot.open.value,
     () => dialogRoot.modal.value,
 );
+
+// A dialog opened from a dock seat is part of that dock. While open it
+// holds the dock and its content carries the dock's mark, so focus moving into it and a
+// press inside it are not leaving the dock, however the dock was opened, and on close
+// focus returns to a live seat. It closes with the dock's fold, by its own exit (R-9).
+const dock = useDockParticipation({
+    hold: () => dialogRoot.open.value,
+    close: () => dialogRoot.onOpenChange(false),
+});
 
 // THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
 // plate's centre and size between that rect and its own resting box on the mount position.
@@ -446,8 +456,8 @@ const exitPress = useExitPress(
 // concentric with it, down to the relay's floor.
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-surface)",
-    "--radius-inset": "var(--space-family)",
+    "--radius-ctx": "var(--radius-dialog)",
+    "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
@@ -477,6 +487,7 @@ const contentClass = computed(() =>
              veil's frost is centred and sized on the plate, wherever it is seated.
              `sheet/SheetContent.vue` composes the same scrim and passes none. -->
         <ModalOverlay
+            v-bind="dock.portalAttrs.value"
             veil
             :veil-box="rest"
             :weight="props.scrim"
@@ -488,6 +499,7 @@ const contentClass = computed(() =>
             v-bind="{
                 ...forwardedToContent,
                 ...$attrs,
+                ...dock.portalAttrs.value,
                 inert: closingInert,
                 disableOutsidePointerEvents: exitPress.blockOutside.value,
                 ...leave.attrs,

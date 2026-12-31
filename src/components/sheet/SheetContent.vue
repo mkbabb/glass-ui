@@ -20,6 +20,7 @@ import {
     holdsFocus,
     keepTriggerPress,
     returnFocusQuietly,
+    useDockParticipation,
     useExitPress,
     useModalShortcutBarrier,
     useOverlayOutside,
@@ -152,6 +153,15 @@ useOverlayOutside(
     () => dialogRoot.open.value,
     () => dialogRoot.modal.value,
 );
+
+// A sheet opened from a dock seat is part of that dock. While open it
+// holds the dock and its content carries the dock's mark, so focus moving into it and a
+// press inside it are not leaving the dock, however the dock was opened, and on close
+// focus returns to a live seat. It closes with the dock's fold, by its own exit (R-9).
+const dock = useDockParticipation({
+    hold: () => dialogRoot.open.value,
+    close: () => dialogRoot.onOpenChange(false),
+});
 
 // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
 // spring is seated only on the SLIDING arm: a detented sheet is driven end to end
@@ -561,8 +571,8 @@ const CONGEAL_TIER =
 
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-surface)",
-    "--radius-inset": "var(--space-family)",
+    "--radius-ctx": "var(--radius-dialog)",
+    "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
@@ -575,6 +585,7 @@ const contentStyle = computed<CSSProperties>(() => ({
              the viewport centre, and a sheet is anchored at an edge: the pool would
              frost the middle of the page with nothing engaged inside it. -->
         <ModalOverlay
+            v-bind="dock.portalAttrs.value"
             :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
@@ -587,6 +598,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 v-bind="{
                     ...forwardedToContent,
                     ...$attrs,
+                    ...dock.portalAttrs.value,
                     inert: closingInert,
                     disableOutsidePointerEvents: exitPress.blockOutside.value,
                     ...leave.attrs,
