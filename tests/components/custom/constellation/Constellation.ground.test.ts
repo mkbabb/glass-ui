@@ -72,3 +72,42 @@ it("hears a theme that is only a data-theme", async () => {
     await vi.waitFor(() => expect(substrate.wake).toHaveBeenCalled());
     delete document.documentElement.dataset.theme;
 });
+
+const send = (type: string, x: number, y: number, pointerType = "touch") =>
+    window.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerType }));
+/** The farthest a node within reach of the hand has moved over `n` frames, less its own turn. */
+function moved(f: ConstellationField, n: number, x: number, y: number) {
+    const at = f.nodes.map((p) => [p.x, p.y] as const);
+    frames(n);
+    return Math.max(0, ...f.nodes.flatMap((p, i) => (Math.hypot(at[i]![0] - x, at[i]![1] - y) < 260 ? [Math.hypot(p.x - at[i]![0], p.y - at[i]![1])] : [])));
+}
+it.each(["pointerup", "pointercancel"])("behind the page, answers a tap that never moves, and %s ends it", (end) => {
+    vi.stubGlobal("innerWidth", 1440);
+    vi.stubGlobal("innerHeight", 900);
+    const { field: f } = field({ backgroundInteractive: true });
+    frames(600); // on their turns
+    const p = f.nodes.reduce((a, b) => (Math.hypot(a.x - 720, a.y - 450) + -3 * a.z! < Math.hypot(b.x - 720, b.y - 450) - 3 * b.z! ? a : b));
+    const [x, y] = [Math.round(p.x) + 54, Math.round(p.y)];
+    expect(moved(f, 10, x, y)).toBeLessThan(1);
+    send("pointerdown", x, y);
+    expect(moved(f, 5, x, y)).toBeGreaterThan(1);
+    send(end, x, y);
+    frames(80);
+    expect(moved(f, 10, x, y)).toBeLessThan(1);
+    vi.unstubAllGlobals();
+});
+
+it("backgroundInteractive turns on and off while the field runs", async () => {
+    vi.stubGlobal("innerWidth", 1440);
+    vi.stubGlobal("innerHeight", 900);
+    const w = field();
+    const p = w.field.nodes[30]!;
+    const [x, y] = [Math.round(p.x) + 54, Math.round(p.y)];
+    frames(60);
+    send("pointermove", x, y);
+    expect(moved(w.field, 6, x, y)).toBeLessThan(1);
+    await w.setProps({ backgroundInteractive: true });
+    send("pointermove", x + 1, y);
+    expect(moved(w.field, 6, x, y)).toBeGreaterThan(1);
+    vi.unstubAllGlobals();
+});

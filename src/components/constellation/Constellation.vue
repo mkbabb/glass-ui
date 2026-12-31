@@ -63,17 +63,17 @@ const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 // pattern). A full-bleed `pointer-events:none` background cannot listen for its own
 // pointer, so it reads the route chassis's ONE window broadcaster (provided by the route
 // chassis — `StoryHero`) and leans to it. The broadcaster is
-// reused when an ancestor already provided one (one listener per route). The route read is
-// built ONLY for a background (`backgroundInteractive`); a foreground demo owns its own host
-// listeners, so it stays undefined there and the field is host-driven as before.
+// reused when an ancestor already provided one (one listener per route). A foreground field
+// is host-driven, so the read is null there; `backgroundInteractive` is live either way.
 const route = useRoutePointer();
-const routePointer = props.backgroundInteractive
-    ? () => ({
-          x: route.pointer.value.x,
-          y: route.pointer.value.y,
-          active: route.active.value,
-      })
-    : undefined;
+const routePointer = () =>
+    props.backgroundInteractive
+        ? {
+              x: route.pointer.value.x,
+              y: route.pointer.value.y,
+              active: route.active.value,
+          }
+        : null;
 
 const interactive = computed(
     () => !props.backgroundInteractive && (props.warpOnClick || !!props.gravityWell),

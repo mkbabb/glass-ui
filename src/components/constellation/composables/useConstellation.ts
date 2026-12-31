@@ -322,13 +322,14 @@ export function useConstellation(
         // Listeners attach once and read the live props, so a change of `freeze`,
         // `warpOnClick` or `gravityWell` needs no remount.
         const still = (): boolean => isFrozen.value || paused.value;
-        if (!routePointer) {
+        const background = (): boolean => !!routePointer?.();
+        {
             listen("pointerenter", (() => {
                 if (still()) return;
                 handle?.wake();
             }) as EventListener);
             listen("pointermove", ((event: PointerEvent) => {
-                if (reducedMotionNow() || still()) return;
+                if (background() || reducedMotionNow() || still()) return;
                 const local = toLocal(event);
                 if (local) {
                     pointer.x = local.x;
@@ -349,7 +350,7 @@ export function useConstellation(
                 releaseWell();
             }) as EventListener);
             listen("pointerdown", ((event: PointerEvent) => {
-                if (reducedMotionNow() || still()) return;
+                if (background() || reducedMotionNow() || still()) return;
                 const local = toLocal(event);
                 if (!local) return;
                 pointer.x = local.x;
@@ -509,19 +510,19 @@ export function useConstellation(
                         field.well.y = -1;
                     }
 
-                    if (routePointer && !staticFrame) {
-                        const route = routePointer();
-                        const rect = route?.active ? canvas.getBoundingClientRect() : null;
+                    const route = staticFrame ? null : (routePointer?.() ?? null);
+                    if (route) {
+                        const rect = route.active ? canvas.getBoundingClientRect() : null;
                         const at = (v: number, view: number, from: number, size: number) =>
                             size ? (v * view - from) / size : -1;
-                        const x = rect ? at(route!.x, window.innerWidth, rect.left, rect.width) : -1;
-                        const y = rect ? at(route!.y, window.innerHeight, rect.top, rect.height) : -1;
+                        const x = rect ? at(route.x, window.innerWidth, rect.left, rect.width) : -1;
+                        const y = rect ? at(route.y, window.innerHeight, rect.top, rect.height) : -1;
                         const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
                         pointer.x = inside ? x * w : -1;
                         pointer.y = inside ? y * h : -1;
                     }
 
-                    const reactive = !!routePointer || props.pointerReactive !== false;
+                    const reactive = !!route || props.pointerReactive !== false;
                     const place = reactive && !staticFrame && pointer.x >= 0 ? pointer : null;
                     const hand = watchHand(place, now, presses);
                     if (place) pointerField.setPointer(place.x / w, place.y / h);
