@@ -1,5 +1,13 @@
 # Changelog
 
+## 12.0.0-dock.4 — 2026-12-31
+
+12.0.0-dock.3 with one fault cured. Move to it if you took dock.3.
+
+- **A Slider or a NumberField stays in sight while a hand holds it.** In dock.3 it went out of sight for as
+  long as it was held, and in a dock the glass went with it. The growing Select hid what it copies by a
+  mark that a held control carries too.
+
 ## 12.0.0-dock.3 — 2026-12-31
 
 The third prerelease of the new dock, on npm under the tag `next`. It is 12.0.0-dock.2 with one thing
