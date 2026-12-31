@@ -23,6 +23,8 @@ MIGRATION.md's section for this version lists each, and moves a dock from that p
   the page you are on.
 - **The chosen seat** is a soft fill of the ink. Its word and icon take the full ink and a heavier
   stroke, and the others stand at 70 %. It no longer opens to its name.
+- **`--seat-tone`**, on a seat, a strip or the dock, colours the chosen seat's icon alone. Its fill
+  and its word stay in the ink, and a seat with no icon shows no tone.
 - **A dock a hover opened folds 2.4 s after the pointer leaves it**, and one a press opened after
   6 s (`--dock-linger`).
 - **A menu, select, popover, dialog or sheet opened from a dock holds it open** by itself.

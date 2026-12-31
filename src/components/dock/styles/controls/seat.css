@@ -98,7 +98,18 @@
             fill var(--duration-control) var(--ease-standard);
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) svg {
+        color: var(--_mark-icon, inherit);
         stroke-width: 2.6;
+    }
+    /* The icon's colour turns with its seat's. Only where there is a tone: an icon in the seat's
+       ink follows the seat, and a transition of its own would trail it. */
+    @container style(--seat-tone) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger) svg {
+            transition:
+                color var(--duration-control) var(--ease-standard),
+                stroke-width var(--duration-control) var(--ease-standard),
+                fill var(--duration-control) var(--ease-standard);
+        }
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) svg:is([data-fill], [data-fill] > *) {
         fill: color-mix(in srgb, currentColor 60%, transparent);

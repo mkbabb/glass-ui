@@ -96,7 +96,7 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 | `--shadow-dock`, `--shadow-dock-override`, `--shadow-dock-collapsed` | gone: a dock has no shadow |
 | `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone |
 | `--dock-plate-*` (border, width, inset, tier) | gone: one even line, `--glass-border-floating` |
-| `--dock-active-*`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat or the dock, is the chosen seat's hue; glass sets how light it is |
+| `--dock-active-*`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat, a strip or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
 | `--dock-control-hover-bg`, `--dock-control-press-bg`, `--dock-icon-hover-bg` | gone. `--dock-hover-step`, a share of the ink, 6.5 %, 5 % in dark |
 | `--dock-fg-on-aurora` | `--dock-ink` |
 | `--dock-control-radius` | gone: a seat's corner is half its height |

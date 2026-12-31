@@ -45,6 +45,10 @@
     .glass-lens .glass-lens__seat {
         box-sizing: border-box;
     }
+    /* A toned icon keeps its colour in the hand (dock/styles/controls/mark.css). */
+    .glass-lens svg {
+        color: var(--_mark-icon, inherit);
+    }
     .glass-lens :is(.glass-lens__near, .glass-lens__far) {
         overflow: clip;
         border-radius: var(--_lens-r);

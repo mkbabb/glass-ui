@@ -180,7 +180,8 @@ shadow, so a dock has none.
 
 The chosen seat has a soft fill and no line, ring or second edge. Its own word and icon say
 it: full ink against neighbours at 70 % of it, a heavier stroke in the same box, and a filled
-shape where the icon takes one. It answers a hover and a press with a deeper fill.
+shape where the icon takes one. It answers a hover and a press with a deeper fill. Set
+`--seat-tone` on a seat, a strip or the dock to colour the chosen seat's icon, and that alone.
 
 A horizontal dock's end pad follows `--dock-density-comfortable-padding-inline` where a
 site sets it, and the block pad otherwise, so a dock with only a block pad keeps its ends

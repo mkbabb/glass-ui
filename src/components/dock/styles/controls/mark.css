@@ -1,11 +1,12 @@
-/* THE MARK: what tells a current, on or selected seat. It is a soft fill in the seat's own
- * capsule, the seat's colour at part strength, and the seat's word and icon in the full colour
- * and drawn heavier, the icon filled where the site marks it `data-fill`. The seats beside it
- * that could be chosen stand in a quieter ink. No line and no blur of its own.
+/* THE MARK: what tells a current, on or selected seat. It is a soft fill of the ink in the seat's
+ * own capsule, and the seat's word and icon in the full ink and drawn heavier, the icon filled
+ * where the site marks it `data-fill`. The seats beside it that could be chosen stand in a
+ * quieter ink. No line and no blur of its own.
  *
- * `--seat-tone`, on a seat, a strip or the dock, is its colour, else the dock's ink. Glass sets
- * the lightness and caps the chroma, so its word reads 4.5:1 in any hue; the hue is the site's.
- * The seat reads these by its own rule, so a new colour or a new theme arrives by itself. */
+ * `--seat-tone`, on a seat, a strip or the dock, colours the chosen seat's icon and nothing else.
+ * Glass sets the lightness and caps the chroma, so the icon reads 3:1 on the fill in any hue; the
+ * hue is the site's. The seat reads these by its own rule, so a new colour or a new theme arrives
+ * by itself. */
 @layer components {
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
         --_mark: var(--dock-ink, var(--foreground));
@@ -20,16 +21,13 @@
         --_mark-hover: color-mix(in oklab, var(--_mark) 14%, transparent);
         --_mark-press: color-mix(in oklab, var(--_mark) 14%, transparent);
     }
+    /* With no tone this is invalid, and the icon takes the seat's own ink. */
     @supports (color: oklch(from red 0.5 min(c, 0.2) h)) {
-        :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
-            --_mark: var(--_mark-toned, var(--dock-ink, var(--foreground)));
-            --_mark-toned: oklch(from var(--seat-tone) 0.44 min(c, 0.2) h);
-            --_mark-word: var(--_mark-toned-word, var(--dock-ink, var(--foreground)));
-            --_mark-toned-word: oklch(from var(--seat-tone) 0.27 min(c, 0.16) h);
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
+            --_mark-icon: oklch(from var(--seat-tone) 0.42 min(c, 0.2) h);
         }
-        .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs, .dock-run-mark) {
-            --_mark-toned: oklch(from var(--seat-tone) 0.78 min(c, 0.2) h);
-            --_mark-toned-word: oklch(from var(--seat-tone) 0.92 min(c, 0.09) h);
+        .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .segmented-tabs) {
+            --_mark-icon: oklch(from var(--seat-tone) 0.78 min(c, 0.2) h);
         }
     }
     @media (forced-colors: active) {
@@ -40,6 +38,7 @@
             --_mark-hover: Highlight;
             --_mark-press: Highlight;
             --_mark-word: HighlightText;
+            --_mark-icon: HighlightText;
             --_quiet: ButtonText;
         }
         :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) {
