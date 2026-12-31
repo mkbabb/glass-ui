@@ -1,5 +1,50 @@
 # Changelog
 
+## 12.0.0-dock.2 — 2026-12-31
+
+The second prerelease of the new dock, on npm under the tag `next`; `latest` is an 11.4 release. It
+is 12.0.0-dock.1 with the faults cured that its first trials found. No name is added or removed
+between the two. MIGRATION.md's section for this version moves a site from 11.4.2.
+
+### GlassDock
+
+- **The lens leaves with its row.** Let go over a place that takes the row away (the page has tools of
+  its own, the dock folds, the place is taken out), the lens stayed over what came next at full
+  strength for up to 0.4 s and then went in one frame. It now fades and moves as the row does. The
+  same holds for a dock that is unmounted with the lens in the air.
+- **A side dock's icons stand still.** It folds round the chosen place, where that place is, and opens
+  from it; the other icons fade where they stand. Give `#collapsed` the chosen place's own icon and
+  that icon never changes. The folded dock keeps its open length in your layout. One with
+  `#persistent` or `#persistent-end` folds to its own box, as before.
+- **A dock's capsule parts without carrying its icons.** They fade where they stand, and a folded dock
+  that goes to another place draws nothing of them.
+- **Opened by a key, a side dock gives the focus to the chosen place.**
+- **A folded dock with no face of its own is round at both ends** where a `DockSeparator` parts a
+  region that stays. It drew an empty sliver with small corners beside the region.
+- **A folded dock with nothing to show shows three dots**, a `ControlsDock` too. It was an empty
+  circle.
+- **A select's or a menu's arrow has room:** 4 px after its word and the seat's own 12 px pad after
+  it, as in 11.4.2. The seat is 16 px longer.
+
+### SegmentedTabs
+
+- A strip that is unmounted, or loses its value, while the lens is in the air keeps drawing it, and
+  the lens fades out. It went in one frame.
+
+### Motion
+
+- **The time a closing surface takes is read inside that surface.** Reading it beside the surface had
+  WebKit restyle everything there, one long frame at each close on a large page.
+
+### Known faults
+
+- A side dock with a `#persistent` or `#persistent-end` folds round that part, so its buttons travel
+  with the glass and come back. In a 440 px window, with a divider as well, its last icon is cut.
+- A drag of the lens works out styles in every frame: 3.5 ms a frame on a dock.
+- A side dock in a 440 px box shows one place at a time, so the lens lifts from that place alone.
+- A letter that crosses the lens's rim is cut there.
+- In light, menus, hints and sheets keep 11.4.2's grey beside a dock of the card's colour.
+
 ## 12.0.0-dock.1 — 2026-12-31
 
 A prerelease, on npm under the tag `next`; `latest` stays 11.4.2. It is 11.4.2 with the new dock
