@@ -1,0 +1,474 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d308996b1..15f0f0e4a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -520,6 +520,14 @@ Changed:
+   list out for a page with its own gallery.
+ - In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
+   could stand a pixel or two off.
++- **A long Select in an embedded figure opens at its button.** Below 30rem a Select of more than seven
++  options is a sheet at the foot of the window. In an iframe as tall as its figure that foot can be a
++  screen below the reader, who saw none of the list. In a frame, of this site or another, the list now
++  opens beside its trigger on the same firm plate, up to 20rem tall, with the chosen option in sight, and
++  it scrolls inside itself. Any Select in a frame, long or short, at any width, opens above or below its
++  trigger by the room on the reader's screen. On the page itself nothing changes. A rule of yours for
++  `[data-slot="select-content"][data-form="sheet"]` doesn't match the list in a frame; it carries
++  `data-form="framed"`.
+ 
+ ### ToggleGroup
+ 
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 66b04f94f..7650aac32 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -38,6 +38,7 @@ import {
+     useOverlayOutside,
+ } from "../_shared/overlay";
+ import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
++import { useFramedRoom } from "./framedRoom";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+ defineOptions({
+@@ -96,7 +97,25 @@ watch(
+     },
+     { flush: "sync", immediate: true },
+ );
+-const sheet = computed(() => narrow.value && long.value);
++
++/* IN A FRAME THERE IS NO SHEET. The foot of an embedded figure's window is the foot of the
++ * figure, and the reader's screen can end far above it. A long list opens at its trigger
++ * there, as a short one does, on the same firm plate, no taller than 20rem
++ * (`data-form="framed"`), and scrolls inside itself. Every list in a frame opens toward the
++ * side with room on the reader's screen (`framedRoom.ts`). */
++const room = useFramedRoom({
++    open: () => selectRoot?.open.value ?? false,
++    trigger: () => selectRoot?.triggerElement.value,
++    list: content,
++});
++const form = computed(() => {
++    if (!narrow.value || !long.value) return undefined;
++    return room.framed.value ? "framed" : "sheet";
++});
++const sheet = computed(() => form.value === "sheet");
++/* A phone's list in a frame has the reader's room and no more, three rows of it at the foot
++ * of the screen, so it opens without the scroll buttons, as the sheet does. */
++const scrollButtons = computed(() => !sheet.value && !(narrow.value && room.framed.value));
+ 
+ /* THE SHEET OPENS CLEAR OF ITS TRIGGER. Its seat is read once as it opens and held while
+  * it is open and through its exit, as the form is: a trigger in the upper half of the
+@@ -176,7 +195,17 @@ const rootAttrs = computed(() => ({
+               avoidCollisions: false,
+               collisionPadding: { top: seat.value?.padTop ?? OVERLAY_EDGE, right: 0, bottom: 0, left: 0 },
+           }
+-        : placementOf(props, layer.gap.value)),
++        : {
++              ...placementOf(props, layer.gap.value),
++              ...(room.framed.value && {
++                  collisionPadding: {
++                      top: OVERLAY_EDGE + room.hidden.value.top,
++                      right: OVERLAY_EDGE,
++                      bottom: OVERLAY_EDGE + room.hidden.value.bottom,
++                      left: OVERLAY_EDGE,
++                  },
++              }),
++          }),
+     reference: leaving.reference.value,
+     inert: leaving.inert.value,
+ }));
+@@ -283,7 +312,8 @@ const layer = useOverlayLayer({
+                     props.class,
+                 )
+             "
+-            :data-form="sheet ? 'sheet' : undefined"
++            :data-form="form"
++            :data-seating="room.waiting.value ? '' : undefined"
+             :data-seated="sheet && seat?.seated ? '' : undefined"
+             :data-plate="narrow ? 'firm' : undefined"
+             :data-open-input="openInput?.input.value"
+@@ -307,7 +337,7 @@ const layer = useOverlayLayer({
+                  sheet scrolls by touch and wheel, and a row its edge cuts shows there is more, so it
+                  opens without them: on an overflowing sheet they were a mount in its first
+                  frame and a row of its room. -->
+-            <SelectScrollButton v-if="!sheet" direction="up" />
++            <SelectScrollButton v-if="scrollButtons" direction="up" />
+             <!-- The viewport is the scroll port and the fade port, one element: the
+                  feather lies over its own inset. That inset, the feather's width and
+                  the option corner derived from it are precompiled together in
+@@ -323,7 +353,7 @@ const layer = useOverlayLayer({
+             >
+                 <slot />
+             </RekaSelectViewport>
+-            <SelectScrollButton v-if="!sheet" direction="down" />
++            <SelectScrollButton v-if="scrollButtons" direction="down" />
+         </RekaSelectContent>
+     </RekaSelectPortal>
+ </template>
+diff --git a/src/components/select/framedRoom.ts b/src/components/select/framedRoom.ts
+new file mode 100644
+index 000000000..0b1d47bb4
+--- /dev/null
++++ b/src/components/select/framedRoom.ts
+@@ -0,0 +1,124 @@
++import { computed, nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
++
++/* The part of a frame its reader sees.
++ *
++ * A figure embedded in an article sits in a frame as tall as the figure, so the frame's own
++ * window says nothing about the reader's screen: `innerHeight` is the figure's height, and
++ * its foot can be a screen away. An IntersectionObserver with no root is clipped by every
++ * frame above it and by the screen, in a page of another origin too, so one report on a box
++ * the size of the frame's window gives the strip the reader sees. The report comes after the
++ * frame that asked for it; `waiting` is true until then, and the list stays hidden.
++ *
++ * The strip is held as a place in the frame. A frame that grows or shrinks at its foot while
++ * the list is open leaves the strip where it was, so the list stays where the reader sees it.
++ *
++ * A hidden row takes no focus, so reka's own `focus()` on the chosen row, made while the list
++ * still waits below its trigger, does nothing: in a frame of the same site WebKit scrolled the
++ * article to it. The row is focused here once the list is in its place. */
++
++/** The room a list always has below its trigger: a row and a half, which shows the chosen
++ * option and that there is more. A trigger at 85% of an 844px screen has 97px below it. */
++const LEAST = 96;
++
++/** Until a report comes, or where none can, the whole of the frame. */
++const WHOLE = { top: 0, foot: Infinity };
++
++export interface FramedRoom {
++    /** The page is in a frame. Read as the list opens and held until it opens again. */
++    readonly framed: Readonly<Ref<boolean>>;
++    /** What the frame's window has above and below the reader's screen, in px. */
++    readonly hidden: Readonly<Ref<{ top: number; bottom: number }>>;
++    readonly waiting: Readonly<Ref<boolean>>;
++}
++
++export function useFramedRoom(o: {
++    open: () => boolean;
++    trigger: () => HTMLElement | null | undefined;
++    list: () => HTMLElement | null;
++}): FramedRoom {
++    const framed = shallowRef(false);
++    const strip = shallowRef(WHOLE);
++    const height = shallowRef(0);
++    const hidden = computed(() => ({
++        top: strip.value.top,
++        bottom: Math.max(0, height.value - strip.value.foot),
++    }));
++    const waiting = shallowRef(false);
++    let stop = () => {};
++    const measure = () => (height.value = window.innerHeight);
++
++    function ask(): void {
++        const probe = document.createElement("div");
++        probe.style.cssText = "position:fixed;inset:0;visibility:hidden;pointer-events:none";
++        let frame = 0;
++        const observer = new IntersectionObserver(([entry]) => {
++            observer.disconnect();
++            probe.remove();
++            if (entry?.isIntersecting) strip.value = seen(entry.intersectionRect, o.trigger());
++            // The list is placed again before the next frame is drawn. Its scroll buttons come
++            // and go with that frame's scroll and change its room, so it shows a frame later.
++            frame = requestAnimationFrame(() => {
++                showChosen(o.list());
++                frame = requestAnimationFrame(async () => {
++                    const row = showChosen(o.list());
++                    waiting.value = false;
++                    await nextTick();
++                    row?.focus({ preventScroll: true });
++                });
++            });
++        });
++        stop = () => {
++            observer.disconnect();
++            probe.remove();
++            cancelAnimationFrame(frame);
++            waiting.value = false;
++        };
++        document.body.append(probe);
++        observer.observe(probe);
++        waiting.value = true;
++    }
++
++    watch(
++        o.open,
++        (open, was) => {
++            stop();
++            if (typeof window === "undefined") return;
++            window.removeEventListener("resize", measure);
++            if (!open) return;
++            // A list opened again on its way out is still in its place.
++            const inPlace = was === false && strip.value !== WHOLE && !!o.list();
++            if (!inPlace) framed.value = window.self !== window.top;
++            if (!framed.value) return;
++            measure();
++            window.addEventListener("resize", measure);
++            if (inPlace) return;
++            strip.value = WHOLE;
++            if (typeof IntersectionObserver === "function") ask();
++        },
++        { flush: "sync", immediate: true },
++    );
++    onBeforeUnmount(() => {
++        stop();
++        window.removeEventListener("resize", measure);
++    });
++    return { framed, hidden, waiting };
++}
++
++function seen(rect: DOMRectReadOnly, trigger: HTMLElement | null | undefined) {
++    const least = (trigger?.getBoundingClientRect().bottom ?? 0) + LEAST;
++    return { top: rect.top, foot: Math.max(rect.bottom, least) };
++}
++
++/** The list took its height after its chosen row was scrolled to, so the row is seated again,
++ * at the middle. The list's own scroller moves and the article does not. Gives what takes the
++ * focus, as reka chooses it: the chosen row, else the first that can be, else the list. */
++function showChosen(list: HTMLElement | null): HTMLElement | null {
++    const port = list?.querySelector<HTMLElement>('[data-slot="select-viewport"]');
++    const row = port?.querySelector<HTMLElement>('[role="option"][data-state="checked"]');
++    if (port && row) {
++        const [box, at] = [port.getBoundingClientRect(), row.getBoundingClientRect()];
++        port.scrollTop += at.top + at.height / 2 - (box.top + box.height / 2);
++    }
++    if (row) return row.hasAttribute("data-disabled") ? list : row;
++    return port?.querySelector<HTMLElement>('[role="option"]:not([data-disabled])') ?? list;
++}
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 5afc5ac6f..38c1a5f82 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -352,6 +352,21 @@
+     [data-slot="select-content"][data-form="sheet"][data-seated] {
+         inline-size: var(--reka-popper-anchor-width);
+     }
++    /* A LONG LIST IN A FRAME opens at its trigger (SelectContent.vue). The reader's room
++       bounds it, and so does 20rem: seven 44px rows, under half of an 844px screen, so the
++       side with room holds it whole for a trigger near the middle and the figure stays in
++       sight round it. Where the reader's room is not known, 20rem is the one bound. */
++    [data-slot="select-content"][data-form="framed"] {
++        max-block-size: min(20rem, var(--reka-select-content-available-height, 100dvh));
++    }
++    /* The frame or two before the reader's room is known: the list is hidden, so it takes no
++       focus either (framedRoom.ts), and the grow starts from the side the list then takes. */
++    .glass-reveal[data-slot="select-content"][data-seating][data-state="open"] {
++        visibility: hidden;
++        opacity: 0;
++        clip-path: var(--menu-clip-strip);
++        transition: none;
++    }
+     /* The sheet's line naming its field sits over the rows' text. */
+     [data-slot="select-name"] {
+         padding-block: 0.5rem 0.125rem;
+diff --git a/tests/components/select/framed-list.test.ts b/tests/components/select/framed-list.test.ts
+new file mode 100644
+index 000000000..37a136ebe
+--- /dev/null
++++ b/tests/components/select/framed-list.test.ts
+@@ -0,0 +1,207 @@
++// In a frame a long list opens at its trigger, below 30rem as above it, and toward the side
++// with room on the reader's screen, which one IntersectionObserver report gives. On the page
++// itself a long list below 30rem is the sheet at the foot, and nothing is observed.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++
++import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@glass/components/select";
++import { useFramedRoom } from "@glass/components/select/framedRoom";
++
++type Report = (entries: Partial<IntersectionObserverEntry>[]) => void;
++const mounted: { unmount(): void }[] = [];
++let reports: { report: Report; target?: Element; gone: boolean }[] = [];
++
++afterEach(() => {
++    for (const w of mounted.splice(0)) w.unmount();
++    reports = [];
++    vi.unstubAllGlobals();
++    vi.restoreAllMocks();
++});
++
++function stage({ framed, narrow = true }: { framed: boolean; narrow?: boolean }) {
++    vi.spyOn(window, "matchMedia").mockImplementation(
++        (query: string) =>
++            ({
++                matches: query === "(width < 30rem)" && narrow,
++                media: query,
++                addEventListener: () => {},
++                removeEventListener: () => {},
++            }) as unknown as MediaQueryList,
++    );
++    if (framed) vi.spyOn(window, "top", "get").mockReturnValue({} as Window);
++    vi.stubGlobal(
++        "IntersectionObserver",
++        class {
++            row: (typeof reports)[number];
++            constructor(report: Report) {
++                reports.push((this.row = { report, gone: false }));
++            }
++            observe(target: Element) {
++                this.row.target = target;
++            }
++            unobserve() {}
++            disconnect() {
++                this.row.gone = true;
++            }
++        },
++    );
++}
++
++async function openSelect(n: number) {
++    const open = ref(false);
++    const Host = defineComponent(() => () =>
++        h(Select, { modelValue: "o1", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++            h(SelectTrigger, { "aria-label": "Year" }, () => h(SelectValue)),
++            h(SelectContent, {}, () =>
++                Array.from({ length: n }, (_, i) => h(SelectItem, { value: `o${i}` }, () => `Option ${i}`)),
++            ),
++        ]),
++    );
++    mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
++    for (let i = 0; i < 4; i++) await nextTick();
++    reports = [];
++    open.value = true;
++    const plate = () => document.querySelector<HTMLElement>("[data-slot='select-content']");
++    await vi.waitFor(() => expect(plate()).not.toBeNull());
++    return { open, plate: plate()! };
++}
++
++describe("a long Select in a frame", () => {
++    it("opens at its trigger on the firm plate, unpainted until the reader's room is known", async () => {
++        stage({ framed: true });
++        const { plate } = await openSelect(8);
++        expect(plate.getAttribute("data-form")).toBe("framed");
++        expect(plate.getAttribute("data-plate")).toBe("firm");
++        expect(plate.querySelector("[data-slot='select-name']")).toBeNull();
++        expect(plate.hasAttribute("data-seating")).toBe(true);
++        expect(reports).toHaveLength(1);
++        const probe = reports[0]!.target!;
++        expect(probe.isConnected).toBe(true);
++        reports[0]!.report([{ isIntersecting: true, intersectionRect: new DOMRect(0, 100, 390, 400) }]);
++        expect(probe.isConnected).toBe(false);
++        expect(reports[0]!.gone).toBe(true);
++        await vi.waitFor(() => expect(plate.hasAttribute("data-seating")).toBe(false));
++    });
++
++    it("focuses the chosen row without a scroll once the list is in its place", async () => {
++        stage({ framed: true });
++        const { plate } = await openSelect(8);
++        const row = plate.querySelector<HTMLElement>('[role="option"][data-state="checked"]')!;
++        row.blur();
++        const focus = vi.spyOn(row, "focus");
++        reports[0]!.report([{ isIntersecting: true, intersectionRect: new DOMRect(0, 100, 390, 400) }]);
++        await vi.waitFor(() => expect(document.activeElement).toBe(row));
++        expect(focus).toHaveBeenCalledWith({ preventScroll: true });
++        expect(plate.hasAttribute("data-seating")).toBe(false);
++    });
++
++    it("asks again when it opens after a close that came before the report", async () => {
++        stage({ framed: true });
++        const { open } = await openSelect(8);
++        open.value = false;
++        await nextTick();
++        open.value = true;
++        await nextTick();
++        expect(reports).toHaveLength(2);
++        expect(reports[1]!.gone).toBe(false);
++    });
++
++    it("leaves nothing behind when it closes before the report", async () => {
++        stage({ framed: true });
++        const { open } = await openSelect(8);
++        const probe = reports[0]!.target!;
++        open.value = false;
++        await nextTick();
++        expect(probe.isConnected).toBe(false);
++        expect(reports[0]!.gone).toBe(true);
++    });
++
++    it("keeps a short list's form", async () => {
++        stage({ framed: true });
++        const { plate } = await openSelect(7);
++        expect(plate.hasAttribute("data-form")).toBe(false);
++        expect(plate.getAttribute("data-plate")).toBe("firm");
++    });
++
++    it("opens at once where the browser has no IntersectionObserver", async () => {
++        stage({ framed: true });
++        vi.stubGlobal("IntersectionObserver", undefined);
++        const { plate } = await openSelect(8);
++        expect(plate.getAttribute("data-form")).toBe("framed");
++        expect(plate.hasAttribute("data-seating")).toBe(false);
++    });
++});
++
++describe("a long Select on the page itself", () => {
++    it("is the sheet below 30rem, and nothing is observed", async () => {
++        stage({ framed: false });
++        const { plate } = await openSelect(8);
++        expect(plate.getAttribute("data-form")).toBe("sheet");
++        expect(plate.hasAttribute("data-seating")).toBe(false);
++        expect(reports).toHaveLength(0);
++    });
++
++    it("has no form above 30rem", async () => {
++        stage({ framed: false, narrow: false });
++        const { plate } = await openSelect(8);
++        expect(plate.hasAttribute("data-form")).toBe(false);
++        expect(reports).toHaveLength(0);
++    });
++});
++
++describe("useFramedRoom", () => {
++    function read(trigger: DOMRect) {
++        const open = ref(false);
++        const button = document.createElement("button");
++        button.getBoundingClientRect = () => trigger;
++        let room!: ReturnType<typeof useFramedRoom>;
++        mounted.push(
++            mount(
++                defineComponent(() => {
++                    room = useFramedRoom({ open: () => open.value, trigger: () => button, list: () => null });
++                    return () => null;
++                }),
++            ),
++        );
++        open.value = true;
++        return room;
++    }
++
++    it("gives what the frame has beyond the reader's screen", () => {
++        stage({ framed: true });
++        vi.stubGlobal("innerHeight", 1200);
++        const room = read(new DOMRect(0, 200, 100, 40));
++        reports[0]!.report([{ isIntersecting: true, intersectionRect: new DOMRect(0, 50, 390, 844) }]);
++        expect(room.hidden.value).toEqual({ top: 50, bottom: 306 });
++    });
++
++    it("keeps the strip's place when the frame's foot moves", () => {
++        stage({ framed: true });
++        vi.stubGlobal("innerHeight", 700);
++        const room = read(new DOMRect(0, 500, 100, 40));
++        reports[0]!.report([{ isIntersecting: true, intersectionRect: new DOMRect(0, 0, 390, 647) }]);
++        expect(room.hidden.value).toEqual({ top: 0, bottom: 53 });
++        vi.stubGlobal("innerHeight", 1200);
++        window.dispatchEvent(new Event("resize"));
++        expect(room.hidden.value).toEqual({ top: 0, bottom: 553 });
++        vi.stubGlobal("innerHeight", 600);
++        window.dispatchEvent(new Event("resize"));
++        expect(room.hidden.value).toEqual({ top: 0, bottom: 0 });
++    });
++
++    it("keeps 96px below a trigger at the screen's foot", () => {
++        stage({ framed: true });
++        vi.stubGlobal("innerHeight", 1200);
++        const room = read(new DOMRect(0, 200, 100, 40));
++        reports[0]!.report([{ isIntersecting: true, intersectionRect: new DOMRect(0, 0, 390, 250) }]);
++        expect(room.hidden.value).toEqual({ top: 0, bottom: 1200 - 336 });
++    });
++
++    it("counts the whole frame when none of it is reported in sight", () => {
++        stage({ framed: true });
++        const room = read(new DOMRect(0, 200, 100, 40));
++        reports[0]!.report([{ isIntersecting: false, intersectionRect: new DOMRect() }]);
++        expect(room.hidden.value).toEqual({ top: 0, bottom: 0 });
++    });
++});

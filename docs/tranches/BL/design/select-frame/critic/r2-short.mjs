@@ -1,0 +1,16 @@
+// node r2-short.mjs <build> <build> ...: a short list whose words wrap, on the page itself, at nine places and three screens, the last option chosen.
+import { createServer } from "node:http"; import { createRequire } from "node:module"; import { readFileSync, writeFileSync } from "node:fs"; import { fileURLToPath } from "node:url";
+const here = fileURLToPath(new URL(".", import.meta.url)), pw = createRequire(`${here}../trees/base-1150/package.json`)("playwright"), eng = process.argv.includes("webkit") ? "webkit" : "chromium", P = eng === "webkit" ? 5686 : 5684;
+let build, b; const rows = [], file = (f) => readFileSync(`${here}../trees/out/${build}/${f}`);
+const s = createServer((q, r) => { const [t, o] = q.url === "/w.js" ? ["text/javascript", file("w.js")] : q.url === "/w.css" ? ["text/css", file("w.css")] : ["text/html", '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/w.css"><body style="margin:0;height:2000px"><div id="app"></div><script src="/w.js"></script>']; r.writeHead(200, { "content-type": `${t}; charset=utf-8` }); r.end(o); });
+try { await new Promise((ok, no) => s.once("error", no).listen(P, ok)); b = await pw[eng].launch();
+  for (build of process.argv.slice(2).filter((x) => x !== "webkit")) for (const [w, h] of [[390, 844], [390, 667], [320, 568]]) for (const n of [4, 7]) for (const p of [0.1, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: eng === "chromium", deviceScaleFactor: 2 }), row = { build, w, h, n, p };
+    try { const g = await c.newPage(); g.setDefaultTimeout(8000); const errs = []; g.on("pageerror", (e) => errs.push(String(e)));
+      await g.goto(`http://localhost:${P}/?words=1&n=${n}&at=${n - 1}&y=${Math.round(p * h - 25)}`); await g.waitForSelector("#t"); await g.waitForTimeout(100); await g.tap("#t"); await g.waitForTimeout(650);
+      Object.assign(row, await g.evaluate(() => { const r = window.w.read(), v = document.querySelector('[data-slot="select-viewport"]').getBoundingClientRect(), k = (o) => { const x = o.getBoundingClientRect(); return x.top >= v.top - 1 && x.bottom <= v.bottom + 1 && x.top >= 0 && x.bottom <= innerHeight; };
+        return { side: r.side, form: r.form || "trigger", list: [r.list.t, r.list.b, r.list.l, r.list.r].map(Math.round), trig: [r.trigger.t, r.trigger.b].map(Math.round), seen: [...document.querySelectorAll('[role="option"]')].filter(k).length, chosen: k(document.querySelector('[role="option"][data-state="checked"]')), forms: [...new Set(window.w.frames.map((x) => x.form))], sides: [...new Set(window.w.frames.map((x) => x.side))], focus: document.activeElement?.getAttribute("data-state") }; }));
+      if (n === 7 && (p === 0.5 || w === 320 && p === 0.3)) await g.screenshot({ path: `${here}shots/r2-short-${w}-${p * 100}-${build}-${eng}.png` });
+      await g.touchscreen.tap(w / 2, 5); await g.waitForTimeout(500); row.closed = await g.evaluate(() => !window.w.read()); row.back = await g.evaluate(() => document.activeElement?.id); if (errs.length) row.errs = errs;
+    } catch (e) { row.error = String(e).split("\n")[0]; } finally { await c.close(); } rows.push(row); console.log(JSON.stringify(row)); }
+} finally { await b?.close(); s.closeAllConnections(); s.close(); }

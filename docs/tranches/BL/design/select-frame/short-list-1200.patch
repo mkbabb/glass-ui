@@ -1,0 +1,188 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 15f0f0e4a..0c9ab39fa 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -528,6 +528,11 @@ Changed:
+   trigger by the room on the reader's screen. On the page itself nothing changes. A rule of yours for
+   `[data-slot="select-content"][data-form="sheet"]` doesn't match the list in a frame; it carries
+   `data-form="framed"`.
++- **A short Select shows every option on a phone.** Below 30rem a Select of seven options or fewer opens
++  at its button. Where its words wrapped to two and three lines, and neither side of the button had room,
++  the last options were cut off. That list now opens as the sheet at the foot of the screen, over its
++  button if it needs the room, with the field's name at its top. A list that fits above or below its
++  button opens there, as before.
+ 
+ ### ToggleGroup
+ 
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 7650aac32..70bd38d5e 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -88,10 +88,13 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+  * a release that renames it throws here as the list opens. */
+ const SHORT_LIST = 7;
+ const long = shallowRef(true);
++const tall = shallowRef(false);
+ watch(
+     () => selectRoot?.open.value ?? false,
+-    (open) => {
+-        if (!open) return;
++    (open, was) => {
++        // A list opened again on its way out keeps the form it wears.
++        if (!open || (was === false && content())) return;
++        tall.value = false;
+         const count = selectRoot?.optionsSet.value.size ?? 0;
+         long.value = count === 0 || count > SHORT_LIST;
+     },
+@@ -109,9 +112,29 @@ const room = useFramedRoom({
+     list: content,
+ });
+ const form = computed(() => {
+-    if (!narrow.value || !long.value) return undefined;
++    if (!narrow.value) return undefined;
++    if (!long.value) return tall.value ? "sheet" : undefined;
+     return room.framed.value ? "framed" : "sheet";
+ });
++
++/* A SHORT LIST THAT FITS ON NEITHER SIDE TAKES THE SHEET. Seven options whose words wrap can
++ * be taller than the room above the trigger and the room below it, and a list there hid its
++ * last rows. The list is measured as it is put in the page, before a frame is drawn, and the
++ * answer is held as the form is. In a frame there is no sheet, so it stays at its trigger and
++ * scrolls. */
++watch(
++    () => selectRoot?.open.value ?? false,
++    (open, was) => {
++        if (!open || was !== false || !narrow.value) return;
++        if (long.value || tall.value || room.framed.value) return;
++        const anchor = (attrs.reference as Element | undefined) ?? restingTrigger();
++        const at = anchor?.getBoundingClientRect();
++        if (!at) return;
++        const most = Math.max(at.top, window.innerHeight - at.bottom) - placementOf(props, layer.gap.value).sideOffset - OVERLAY_EDGE;
++        tall.value = (content()?.offsetHeight ?? 0) > most;
++    },
++    { flush: "post" },
++);
+ const sheet = computed(() => form.value === "sheet");
+ /* A phone's list in a frame has the reader's room and no more, three rows of it at the foot
+  * of the screen, so it opens without the scroll buttons, as the sheet does. */
+@@ -139,10 +162,12 @@ watch(
+         const trigger = restingTrigger()?.getBoundingClientRect();
+         const height = window.innerHeight;
+         const shown = !!trigger && trigger.bottom > 0 && trigger.top < height;
+-        const seated = shown && Math.min(trigger.bottom, height) > height / 2;
++        // A short list is here because no place clear of the trigger holds it.
++        const clear = shown && !tall.value;
++        const seated = clear && Math.min(trigger.bottom, height) > height / 2;
+         seat.value = {
+             seated,
+-            padTop: shown && !seated ? Math.max(OVERLAY_EDGE, trigger.bottom + SHEET_GAP) : OVERLAY_EDGE,
++            padTop: clear && !seated ? Math.max(OVERLAY_EDGE, trigger.bottom + SHEET_GAP) : OVERLAY_EDGE,
+             foot: seated ? Math.max(OVERLAY_EDGE, trigger.top - SHEET_GAP) : height,
+             name: fieldName(selectRoot?.triggerElement.value),
+         };
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 38c1a5f82..8b8cb6e80 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -127,6 +127,17 @@
+             var(--reka-popper-available-width)
+         );
+     }
++    /* A phone's list has this bound before reka measures it too. Without it the list was laid
++       out on one line to a row, and the side it took, or the sheet (SelectContent.vue), was
++       chosen by a height it did not keep. */
++    @media (width < 30rem) {
++        [data-slot="select-content"] {
++            --overlay-inline-cap: min(
++                max(22rem, var(--reka-popper-anchor-width, 0px)),
++                var(--reka-popper-available-width, calc(100vw - 2rem))
++            );
++        }
++    }
+ 
+     /* THE SIZING LAW (U/B7 D-1..D-3), one statement for DropdownMenu, Select and
+        Popover. The plate's inline size answers to the inline bound above. Its height is the room reka measured on the side it opened, which
+diff --git a/tests/components/select/short-list-fit.test.ts b/tests/components/select/short-list-fit.test.ts
+new file mode 100644
+index 000000000..089f1f003
+--- /dev/null
++++ b/tests/components/select/short-list-fit.test.ts
+@@ -0,0 +1,78 @@
++// Below 30rem a short list opens at its trigger where one side of the screen holds the whole of
++// it, and in the sheet where neither does. In a frame it stays at its trigger.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++
++import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@glass/components/select";
++
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const w of mounted.splice(0)) w.unmount();
++    vi.unstubAllGlobals();
++    vi.restoreAllMocks();
++});
++
++/** An 844px screen, the trigger's top at `at`, and a list `tall` px tall. */
++async function openAt(at: number, tall: number, { narrow = true, framed = false, n = 4 } = {}) {
++    vi.spyOn(window, "matchMedia").mockImplementation(
++        (query: string) =>
++            ({
++                matches: query === "(width < 30rem)" && narrow,
++                media: query,
++                addEventListener: () => {},
++                removeEventListener: () => {},
++            }) as unknown as MediaQueryList,
++    );
++    if (framed) vi.spyOn(window, "top", "get").mockReturnValue({} as Window);
++    vi.stubGlobal("innerHeight", 844);
++    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(tall);
++    const open = ref(false);
++    const Host = defineComponent(() => () =>
++        h(Select, { modelValue: "o0", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
++            h(SelectTrigger, { "aria-label": "Show" }, () => h(SelectValue)),
++            h(SelectContent, {}, () =>
++                Array.from({ length: n }, (_, i) => h(SelectItem, { value: `o${i}` }, () => `Option ${i}`)),
++            ),
++        ]),
++    );
++    const host = mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    mounted.push(host);
++    for (let i = 0; i < 4; i++) await nextTick();
++    host.get("button").element.getBoundingClientRect = () => new DOMRect(16, at, 200, 50);
++    open.value = true;
++    await nextTick();
++    const plate = document.querySelector<HTMLElement>("[data-slot='select-content']")!;
++    await nextTick();
++    return plate;
++}
++
++describe("a short Select below 30rem", () => {
++    // A trigger from 400 to 450 has 374 px below it and 380 above, once the edge and the gap are off.
++    it.each([
++        ["fits above and not below", 376, undefined],
++        ["fits on neither side", 400, "sheet"],
++    ])("%s", async (_, tall, form) => {
++        const plate = await openAt(400, tall as number);
++        expect(plate.dataset.form).toBe(form);
++    });
++
++    it("stands at the foot of the screen in the sheet, whichever half its trigger is in", async () => {
++        const plate = await openAt(500, 600);
++        expect(plate.dataset.form).toBe("sheet");
++        expect(plate.hasAttribute("data-seated")).toBe(false);
++        expect(plate.querySelector("[data-slot='select-name']")?.textContent?.trim()).toBe("Show");
++    });
++
++    it("leaves a long list's sheet clear of its trigger", async () => {
++        const plate = await openAt(500, 600, { n: 8 });
++        expect(plate.hasAttribute("data-seated")).toBe(true);
++    });
++
++    it("stays at its trigger in a frame, and above 30rem", async () => {
++        expect((await openAt(400, 600, { framed: true })).dataset.form).toBeUndefined();
++        for (const w of mounted.splice(0)) w.unmount();
++        vi.restoreAllMocks();
++        expect((await openAt(400, 600, { narrow: false })).dataset.form).toBeUndefined();
++    });
++});
