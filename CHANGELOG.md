@@ -4,7 +4,7 @@
 
 A patch on 11.4.1. Nothing is added, removed or renamed, and at the usual text sizes a page
 at rest looks as it did, but for a scrolling box fitted to a small or medium Slider, and a few
-Select triggers your own CSS styles. Both are described below.
+Select triggers styled by your own CSS or classes. Both are described below.
 
 ### DataTable
 
@@ -75,7 +75,12 @@ Select triggers your own CSS styles. Both are described below.
     the trigger grows. It is then as tall as its text and padding, and never under your
     `min-height`, so look at it under a finger, where a trigger is 50px by default:
     `min-h-[44px]` goes from 50px to 44px there, and
-    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights;
+    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights. The
+    browser is asked again when the window's size changes, so a height in a media query counts
+    on both sides of it. A `min-height` that a class on a parent brings later isn't read until
+    the window next changes size, and till then a value in enlarged text can stand past the
+    trigger's edges. A trigger mounted outside the page keeps its one line after you put it in,
+    until the window next changes size;
   - one in small type, whose line is still under 30px when enlarged: `text-micro` at twice the
     size, say;
   - one in a larger type class: `text-prose`, `text-math-body`, `text-mono-prose`,
