@@ -5,7 +5,7 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
-## 12.0.0-dock.4
+## 12.0.0-dock.5
 
 A prerelease under the npm tag `next`, over 11.4.2. Everything below is a clean break: a name
 marked gone has no alias, and nothing warns about one left behind. Coming from 12.0.0-dock.2,
@@ -29,7 +29,7 @@ dock" as well.
 ### Install
 
 ```sh
-npm install --save-exact @mkbabb/glass-ui@12.0.0-dock.4   # add -D if glass is a dev dependency
+npm install --save-exact @mkbabb/glass-ui@12.0.0-dock.5   # add -D if glass is a dev dependency
 rm -rf node_modules/.vite                                 # or the dev server serves the old one
 ```
 
@@ -55,7 +55,7 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
   <template #capsule><DarkModeToggle /></template>
 </GlassDock>
 
-<!-- 12.0.0-dock.4 -->
+<!-- 12.0.0-dock.5 -->
 <GlassDock class="site-dock" data-route-chrome="site-dock">
   <template #persistent><DockControl aria-label="Home" /></template>
   <RouterLink v-for="p in pages" :key="p.to" :to="p.to" v-slot="{ href, navigate, isExactActive }" custom>

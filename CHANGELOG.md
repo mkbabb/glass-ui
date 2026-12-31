@@ -1,5 +1,16 @@
 # Changelog
 
+## 12.0.0-dock.5 — 2026-12-31
+
+12.0.0-dock.4 with one fault cured and a dark dock that lets more through. Move to it from dock.3 or dock.4.
+
+- **A row of tabs with more than it shows stays in sight while its lens is held.** In dock.3 and dock.4 the
+  whole row went out of sight until you let go. The growing hid what it stands for by a mark that such a row
+  carries too. Its marks are its own now.
+- **More of the page comes through a dark dock.** 13% of what lies behind it, where 9% did. Every word still
+  reads 4.6:1 or better over white, the brightest ground there is, at rest and under the lens. Light is as
+  it was, and a dock with its own `--dock-strength` keeps it.
+
 ## 12.0.0-dock.4 — 2026-12-31
 
 12.0.0-dock.3 with one fault cured. Move to it if you took dock.3.
@@ -22,6 +33,8 @@ These change how a page looks without you doing anything:
   closes. It scaled out of it and faded where it stood. It opens from its title down. What was
   pressed is out of sight while the Dialog is open, and its place is kept. With `:origin="null"` the Dialog fades in
   place, where it swelled from 95%;
+- a `SheetContent` in a Dialog with an `origin` does the same, where it slid from its edge. If what was pressed is gone
+  at the close, it slides to its edge. One with `detents` keeps its own opening;
 - an `ExpandableContainer` with an `origin` comes up on a plate with the card's own ground and corner and grows to the
   window; the content moves into it once the card is covered, 50ms in, and is never scaled. The place it left is kept, so
   a site that held it open itself can stop. A panel with a ground of its own, or set in from the window, still stands on
@@ -40,8 +53,6 @@ Added, all off until you ask:
 - **`grow` on `Select`.** The list lies over its field with the chosen option where the value stood, and the option you
   press comes home to the field. The four placement props aren't read. The phone's sheet doesn't grow.
 - **`grow` on `Dialog`.** It, or the Sheet in it, grows from its trigger and goes back into it.
-- A `SheetContent` reads its Dialog's `origin`. With that gone at the close it slides to its edge. One with `detents`
-  keeps its own opening.
 - `origin` also takes a function that returns an element or a rect, for a row your page draws again while its record is
   open.
 - `settle` on `DialogContent` and `SheetContent`, `"open"` or `"closed"`, when a surface that grows has landed or is back.
