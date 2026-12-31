@@ -21,7 +21,7 @@
 
 **Real browsers:** the changed guard ran one page in WebKit (20:24) and Chromium (20:30), closed properly, abandoned by a killed script, and cut off by the time limit. In all six runs nothing of the browser was alive when the guard returned (`work/real-webkit.txt`, `work/real-chromium.txt`).
 
-**Two cures after the second critic** (`crit2/cure.patch`, in `guarded.next` since 21:16): cleanup looks again, so a browser that starts just as its script dies is ended too; and the zone and disk gates are read again after a wait in line. **Do not install until** `work/real-chromium-r3.txt`, `work/real-webkit-r3.txt`, `work/early-chromium.txt` and `work/early-webkit.txt` all pass on this file.
+**Two cures after the second critic** (`crit2/cure.patch`, in `guarded.next` since 21:16): cleanup looks again, so a browser that starts just as its script dies is ended too; and the zone and disk gates are read again after a wait in line. **The four real-browser trials passed on this file** (`work/real-webkit-r3.txt` and `work/early-webkit.txt`, 21:36; `work/real-chromium-r3.txt` and `work/early-chromium.txt`, 21:54): 20 of 20, nothing of an engine alive at the return or 3 s later. The engine was seen running in 7 of the 14 early kills; the other 7 came before it started. What is left is the owner's yes.
 
 **To install,** in this folder:
 `cmp ~/.claude/guard/guarded cost/guarded.now && for f in guarded reap-orphans; do cp ~/.claude/guard/$f ~/.claude/guard/$f.bak-2026-12-30b; cp $f.next ~/.claude/guard/$f.new; mv ~/.claude/guard/$f.new ~/.claude/guard/$f; done`
