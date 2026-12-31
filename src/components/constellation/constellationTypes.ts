@@ -321,7 +321,7 @@ export interface ConstellationField {
 export interface ConstellationProps {
     /** Node count. Default 64. */
     count?: number;
-    /** Link distance in px (the falloff reach). Default 132. */
+    /** Link distance in px at a 1280 px wide field (the falloff reach). Default: one and a half spacings. */
     link?: number;
     /**
      * Per-instance outer-envelope recession (the Aurora

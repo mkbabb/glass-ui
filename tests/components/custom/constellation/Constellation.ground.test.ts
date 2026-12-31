@@ -1,0 +1,66 @@
+// The live field as a ground: its links at any size, the theme it hears, the page's pointer,
+// and what a frame asks of the page. The Canvas2D substrate is mocked, one render a frame.
+import { readFileSync } from "node:fs";
+import { mount } from "@vue/test-utils";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { ConstellationField } from "@glass/components/constellation";
+
+const substrate = vi.hoisted(() => ({
+    render: undefined as ((ctx: CanvasRenderingContext2D, now: number) => void) | undefined,
+    wake: vi.fn(),
+}));
+vi.mock("@glass/composables/glass/canvas2d", () => ({
+    useCanvas2D: (o: { setup: (c: unknown) => { render: typeof substrate.render } }) => {
+        substrate.render = o.setup({}).render;
+        return { reducedMotion: false, dispose() {}, wake: substrate.wake, suspend() {}, resume() {} };
+    },
+}));
+import Constellation from "@glass/components/constellation/Constellation.vue";
+import { DEFAULT_PALETTE } from "@glass/components/constellation";
+
+let wall = 0;
+let lines: [number, number, number, number][] = [];
+let strokes = 0;
+let fills: number[] = [];
+let from: [number, number] = [0, 0];
+const ctx = {
+    clearRect() {}, beginPath() {}, arc() {}, save() {}, restore() {},
+    fill: () => fills.push(ctx.globalAlpha),
+    moveTo: (x: number, y: number) => (from = [x, y]),
+    lineTo: (x: number, y: number) => lines.push([...from, x, y]),
+    stroke: () => strokes++,
+    globalAlpha: 1,
+};
+function frames(n = 1, ms = 16) {
+    for (; n > 0; n--) {
+        wall += ms;
+        [lines, strokes, fills] = [[], 0, []];
+        substrate.render?.(ctx as unknown as CanvasRenderingContext2D, wall);
+    }
+}
+const wrappers: { unmount(): void }[] = [];
+function field(props: Record<string, unknown> = {}, w = 1440, h = 900) {
+    vi.spyOn(HTMLCanvasElement.prototype, "width", "get").mockReturnValue(w);
+    vi.spyOn(HTMLCanvasElement.prototype, "height", "get").mockReturnValue(h);
+    vi.spyOn(HTMLCanvasElement.prototype, "getBoundingClientRect").mockImplementation(
+        () => new DOMRect(0, 0, w, h),
+    );
+    const mounted = mount(Constellation, { props: { seed: "ground", ...props }, attachTo: document.body });
+    wrappers.push(mounted);
+    frames();
+    return Object.assign(mounted, { field: (mounted.vm as unknown as { field: ConstellationField }).field });
+}
+beforeEach(() => {
+    wall = 1000;
+    vi.spyOn(performance, "now").mockImplementation(() => wall);
+});
+afterEach(() => {
+    wrappers.splice(0).forEach((w) => w.unmount());
+    vi.restoreAllMocks();
+});
+
+it.each([[390, 844], [1440, 900], [2560, 1440]])("with no link given, joins all but a few nodes at %i by %i", (w, h) => {
+    const { field: f } = field({}, w, h);
+    const joined = new Set(lines.flatMap(([a, b, c, d]) => [`${a},${b}`, `${c},${d}`]));
+    expect(f.nodes.filter((n) => !joined.has(`${n.x},${n.y}`)).length).toBeLessThanOrEqual(3);
+});

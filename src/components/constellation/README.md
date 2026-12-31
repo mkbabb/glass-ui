@@ -139,7 +139,7 @@ function drawFocal(ctx: CanvasRenderingContext2D, field: ConstellationField, now
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `count` | `number` | `64` | node count |
-| `link` | `number` | `132` | edge-join radius (px at the 1280 base width; scaled by `k`) |
+| `link` | `number` | — | edge-join radius (px at the 1280 base width; scaled by `k`). Omit it and a link reaches one and a half spacings at any size |
 | `speed` | `number` | `0.16` | node drift speed |
 | `seed` | `number \| string` | — | omit → fresh `Math.random` field; supply → reproducible `mulberry32` field (string hashed via `hashString`) |
 | `pointerReactive` | `boolean` | `true` | nodes near the pointer lean up to 6 px toward it, and three lines join it to the nearest; both go when it stops or leaves (disabled under reduced-motion) |

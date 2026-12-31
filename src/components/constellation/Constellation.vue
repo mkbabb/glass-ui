@@ -43,7 +43,6 @@ const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
  */
 const props = withDefaults(defineProps<ConstellationProps>(), {
     count: 64,
-    link: 132,
     pointerReactive: true,
     warpOnClick: false,
     wander: false,

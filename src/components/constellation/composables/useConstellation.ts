@@ -29,7 +29,7 @@ import {
     warpTo as warpFieldTo,
 } from "../constellationInteraction";
 import { drawEdges, drawNodes, readPalette } from "../constellationRender";
-import { createHandWatch } from "../evenField";
+import { createHandWatch, LINK_SPACINGS, spacingOf } from "../evenField";
 import {
     BASE_WIDTH,
     DEFAULT_PALETTE,
@@ -100,7 +100,10 @@ export function useConstellation(
     const routePointer = options.routePointer;
     // Every prop is read where it is used, so a change reaches the running field.
     const count = (): number => Math.min(props.count ?? 64, MAX_NODES);
-    const link = (): number => props.link ?? 132;
+    // With none given, a link reaches one and a half spacings, whatever the box, so a phone's
+    // field is joined as a wide one is. In the field's own unit, which `k` scales.
+    const link = (): number =>
+        props.link ?? (LINK_SPACINGS * spacingOf(count(), field.w, field.h)) / field.k;
     const ceiling = (): number => props.opacityCeiling ?? 1;
     // `speed`/`parallax` retired as public props (zero setters) → the opinionated
     // defaults resolve here (parallax off; the flat-lattice drift at 0.16).
@@ -256,7 +259,7 @@ export function useConstellation(
     let presence = 1;
     let presenceTarget = 1;
     let replaceQueued = false;
-    let linkDrawn = link();
+    let linkDrawn = props.link ?? 0;
     let ceilingDrawn = ceiling();
     let lastEaseMs = -1;
     const settling = (): boolean =>
@@ -431,6 +434,8 @@ export function useConstellation(
                         field.w = w;
                         field.h = h;
                         field.k = k;
+                        // A new box is a new spacing, and its links are drawn at once.
+                        if (props.link === undefined) linkDrawn = link();
                         if (field.nodes.length) {
                             refitField(field, previousWidth, previousHeight);
                         } else {
