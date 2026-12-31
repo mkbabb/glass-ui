@@ -19,6 +19,11 @@ A minor: nothing is removed or renamed, and no step below is needed to build.
 - **The frost behind a Sheet** copies the corners you give the sheet. If you drew over it, or set its
   corners by its slot (`glass-graded-halo`), yours still win.
 
+- **A `Dialog` or an `ExpandableContainer` with an `origin`** opens as the thing that was pressed and goes back
+  into it, with nothing to write. What was pressed is out of sight meanwhile and its place is kept, so take
+  out code of your own that hid it or held its place. An `ExpandableContainer`'s scrim is an element of its own
+  (`.expandable-container__scrim`): move a `background-color` you set on the container there. Its `data-state` turns to
+  `expanded` about 50ms after `open` does. `:origin="null"` on a Dialog fades it in place.
 - **A live Constellation is another picture.** With no `count` it draws a node each 96px where it drew 64
   in any size, and with no `link` its links follow that spacing: `:count="64"` and `:link="132"` set the old
   numbers. A `seed` lays a different field and there is no setting for the old one, so take any picture of it
