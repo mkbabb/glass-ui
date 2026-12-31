@@ -1,0 +1,10 @@
+# The warm look's last review: two cures for the branch before the tag (2026-12-31 08:35, from the orchestrator)
+
+The warm lane's third and last critic read the rows as they landed (326358655). Its two findings block the tag; both are small. Its record is `design/warm-1230/warm/critique-build.md`, Round 3; its readings `design/warm-1230/warm/critic/r3/read4.log`.
+
+1. **A one-row ToggleGroup item or Button grows with what it holds**, against the CHANGELOG's "On one row its height is as it was". Read at 1440: an item with an Avatar 42 to 54 px (md), 42 to 52.8 (sm); an item or a Button with a 32 px swatch 40 to 46; a sm item with a 24 px icon 36 to 36.8. The block pad does it: `src/components/toggle-group/styles.css:74` and the Button's. Cure: a direct child that is an Avatar, svg or img stands in the block pad, by one rule in the same words in both files (the Button has it for an Avatar alone, `button/styles.css:125`). A label that wraps keeps its pad. The CHANGELOG names what still grows, if anything does (a swatch a site draws as a span). One unit or browser test, both parts.
+2. **The demo's Shadows page is untrue**: "The three elevations a surface can sit at" (`demo/stories/foundations/routes.ts:13`) over three cards that now look the same. Show what the library draws now, the hard stamps and the one edge, under a line that says so. No new shadow. While there, the Radii page lists 4, 6, 10, 12, 16, 24 and full; glass draws 8, 16, 20, 28 and full.
+3. A line for the CHANGELOG: a Command that a site plates with its own classes (`border bg-card`) no longer clips, so its field covers the plate's line at both top corners; use `glass-floating` or a pad.
+
+RULED, not to be done in 11.5.0: status words on a light Card (3.3 to 3.45:1, the head's own colours), a chosen black Chip in dark, the Slider's colour (held/), wrapped Buttons' 1 px in the reader.
+STILL OPEN, and the assembled head answers it: gate 16, a site built on the tarball. WebKit has not read a table row's focus ring nor the Configurator controls' corner.
