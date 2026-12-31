@@ -73,6 +73,17 @@ describe("the strip's lens", () => {
         expect(w.emitted("update:modelValue")).toBeUndefined();
     });
 
+    // A strip a site fades out as it unmounts keeps what it draws until it is gone.
+    it("stays in a strip that is unmounted under it", async () => {
+        const { strip, tabs } = await open();
+        send(tabs[0]!, "pointerdown", 54);
+        for (let x = 60; x <= 154; x += 10) send(window, "pointermove", x);
+        const row = strip.querySelector(".segmented-tabs")!;
+        w.unmount();
+        expect(row.querySelector(".glass-lens[data-drawn]")).not.toBeNull();
+        await open();
+    });
+
     it("hides its copy from assistive technology and from the keyboard", async () => {
         const { strip, tabs } = await open({ semantics: "tabs" });
         send(tabs[0]!, "pointerdown", 54);

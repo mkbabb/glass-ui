@@ -56,6 +56,7 @@ export function useTabLens(o: UseTabLensOptions): { scroller: () => HTMLElement 
         stage: stage.set,
         drawn: (now) => o.strip.value?.toggleAttribute("data-lensed", now),
     });
+    let gone = false;
     const arrive = (e: PointerEvent): void => {
         if (e.type === "pointerdown" ? e.pointerType !== "mouse" || !node?.isConnected : e.pointerType === "mouse") make();
     };
@@ -73,11 +74,16 @@ export function useTabLens(o: UseTabLensOptions): { scroller: () => HTMLElement 
                 strip.removeEventListener("pointerdown", arrive);
                 off();
                 lens.stop();
-                node?.remove();
+                if (!gone) node?.remove();
             });
         },
         { flush: "post", immediate: true },
     );
-    onBeforeUnmount(() => lens.stop());
+    // One in the air is drawn on, and goes with the strip.
+    onBeforeUnmount(() => {
+        gone = !lens.idle();
+        lens.unmount();
+        lens.stop();
+    });
     return { scroller: stage.scroller };
 }
