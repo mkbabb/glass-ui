@@ -210,7 +210,11 @@ about large shapes drawn as full ellipses, and it was read too widely.
 - **`--chip-size` is new: one row of a Chip, as `--button-size` is one row of a Button.** Set it and the
   Chip is that tall and still a capsule. Unset, nothing changes.
 - **A Button or a ToggleGroup item whose words wrap keeps a space above its first line and below its
-  last**, 15% of its size: 6px on a 40px Button, where the first line touched the edge. On one row its height is as it was.
+  last**, 15% of its size: 6px on a 40px Button, where the first line touched the edge. On one row its
+  height is as it was, with a word, an Avatar, an icon or a picture in it. Anything else you put
+  there, a swatch drawn as a `span` say, grows the control once it is taller than 70% of the size less
+  its border: 26px on a 40px Button. Give such a part `margin-block: -6px`, or the control `py-0`. A
+  control with a block pad or a `flex-col` of its own keeps the pad and the gaps you set.
 - **What you type in or open is a rounded rectangle, 16px at every height**: an Input, a Textarea, a
   Select trigger, an Accordion's and a Collapsible's heading, a ToggleGroup tile, a Chip with
   `shape="cell"` and `.glass-well`. The vertical SegmentedTabs strip, `--radius-strip`, goes to 16px
@@ -248,7 +252,9 @@ about large shapes drawn as full ellipses, and it was read too widely.
   dark, where it was a colour of its own. A Select's trigger and the Command's field take it too.
 - **Glass has no grain by default.** `--glass-grain-opacity` goes from 0.025 to 0; paper keeps its own.
 - **A Command with no plate of its own no longer clips**, so its field's line and focus ring are whole.
-  One that wears `glass-floating` or `glass-overlay`, and the one in a CommandDialog, clip as before.
+  One that wears `glass-floating` or `glass-overlay`, and the one in a CommandDialog, clip as before. One
+  that you plate with classes of your own, `border bg-card` say, no longer clips either, and its field covers
+  the plate's line at both top corners: give it `glass-floating`, or a pad.
 - **Two more focus rings are whole**: a selectable table's row, whose ring the scrolling box cut at both sides, and the
   Configurator's controls, whose ring the panel cut at its lower corners.
 - **A focused field shows one line, not two.** An Input, a Textarea, a NumberField, a Select's trigger, a
