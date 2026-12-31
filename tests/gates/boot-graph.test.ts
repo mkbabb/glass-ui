@@ -302,8 +302,18 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 554 KiB = 567,296 B, 439 B over the graph; the
 //    count is unchanged.
+//
+// ── [2026-12-31 · 12.0.0-dock.2, a side dock that stands still] 554 -> 561 KiB.
+//
+//    MEASURED on a fresh `dist-demo/` build of the branch: 574,393 B in 56 + 1 files, 7,536 B
+//    over 12.0.0-dock.1. By each changed script's own length about six tenths are the side dock
+//    that folds round its chosen place, and a third the lens that leaves with its row. The shell
+//    is a dock with a lens, so both run from the first press.
+//
+//    SO: the byte ceiling is rebound to 561 KiB = 574,464 B, 71 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 554 * 1024;
+const MAX_EAGER_JS_BYTES = 561 * 1024;
 
 export interface BootGraphViolation {
     file: string;
