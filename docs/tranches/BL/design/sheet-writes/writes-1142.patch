@@ -1,0 +1,363 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index fdc327424..4cbc07f13 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -90,6 +90,17 @@ Select triggers your own CSS styles. Both are described below.
+ - A browser that can't divide `1lh` by `1px` in CSS, or has no `computedStyleMap`, keeps every
+   value on one line, as in 11.4.1.
+ 
++### Sheet
++
++- **One inline style write costs a page less.** Four rules for a bottom sheet's header
++  tested the `style` attribute, so each time a script wrote an inline style anywhere, the
++  browser looked back over the ancestors of the element it wrote to, with no sheet open.
++  Springs, sliders and docks write on every frame. In glass's demo, on a phone slowed four
++  times, one write went from 2.7 ms to 0.04, and the work of dragging a Slider from 1,039 ms
++  to 834. A bottom sheet's leading header still shares the close button's row only while it
++  shows. In a server's markup, one that `v-show` hides now leaves the grip its row before the
++  page's script runs.
++
+ ### Motion
+ 
+ - The motion README says that `v-latch` writes `data-latch` under Reduce Motion, in print and
+diff --git a/src/components/dialog/DialogHeader.vue b/src/components/dialog/DialogHeader.vue
+index 93086c318..d0d3166d0 100644
+--- a/src/components/dialog/DialogHeader.vue
++++ b/src/components/dialog/DialogHeader.vue
+@@ -1,15 +1,27 @@
+ <script setup lang="ts">
+-import type { HTMLAttributes } from "vue";
++import { type HTMLAttributes, getCurrentInstance, vShow } from "vue";
+ import { cn } from "../_shared/class-names";
+ 
+ const props = defineProps<{ class?: HTMLAttributes["class"] }>();
++
++// Markup from a server says that `v-show` or an inline `display: none` hides the header, so a
++// bottom sheet's first frame keeps the grip's row. In a browser the sheet says it
++// (`SheetContent.vue`).
++const self = typeof document === "undefined" ? getCurrentInstance() : null;
++const unshown =
++    self?.vnode.dirs?.some(({ dir, value }) => dir === vShow && !value) ||
++    /\bdisplay"?:\s*"?none/.test(JSON.stringify(self?.attrs.style ?? ""));
+ </script>
+ 
+ <template>
+     <!-- Layout is authored in `dialog/styles.css` off the named space rungs; the
+          `sm:`-gated alignment flip is gone (a per-viewport alignment flip is on no
+          series) and so is the `gap-y-1.5` literal. -->
+-    <div data-slot="dialog-header" :class="cn(props.class)">
++    <div
++        data-slot="dialog-header"
++        :data-unshown="unshown ? '' : undefined"
++        :class="cn(props.class)"
++    >
+         <slot />
+     </div>
+ </template>
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index d68368c4a..7fc87072c 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -518,6 +518,33 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
+     });
+ });
+ 
++// THE HEADER THAT SHOWS. A bottom sheet's leading header shares the ✕'s row only while it shows
++// (`styles.css`). While a sheet with a grip is drawn, its exit included, a header hidden by an
++// inline `display: none` (`v-show`) carries `data-unshown`: read once as the sheet renders,
++// then as that header's style changes or the region gets another first child, each before the
++// frame is painted. Server markup has the mark from `DialogHeader`.
++const regionEl = ref<HTMLElement | null>(null);
++watch(
++    () =>
++        detented.value && props.side === "bottom" && (dialogRoot.open.value || held.value)
++            ? regionEl.value
++            : null,
++    (region, _, onCleanup) => {
++        if (!region) return;
++        const read = () => {
++            const lead = region.firstElementChild;
++            if (!(lead instanceof HTMLElement) || lead.dataset.slot !== "dialog-header") return;
++            seen.observe(lead, { attributeFilter: ["style"] });
++            lead.toggleAttribute("data-unshown", lead.style.display === "none");
++        };
++        const seen = new MutationObserver(read);
++        seen.observe(region, { childList: true });
++        read();
++        onCleanup(() => seen.disconnect());
++    },
++    { flush: "post", immediate: true },
++);
++
+ // The sheet relays its concentric-radius context (for the gear-sheet Configurator's
+ // nested cards): it PUBLISHES its resolved corner as `--radius-ctx` + its content pad as
+ // `--radius-inset`, so a nested card-class surface DERIVES its own corner concentric
+@@ -653,7 +680,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 <!-- One stable inner region: it packs content at intrinsic height, and
+                      `scroll` only changes that region's overflow. The plate and sampler
+                      remain stationary siblings. -->
+-                <div data-slot="sheet-content-region">
++                <div ref="regionEl" data-slot="sheet-content-region">
+                     <slot />
+                 </div>
+             </RekaDialogContent>
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 8974b3137..c07cfab88 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -416,8 +416,11 @@
+      * region; either way the rows would pass under the ✕, so that sheet keeps the grip's
+      * row, as a sheet with no header does. A selector cannot see whether a box renders, so
+      * "shows" is read from the markup: not the class `sr-only` or `hidden` (Tailwind's), not
+-     * the `hidden` attribute, and not an inline `display: none` (`v-show`). A header a site
+-     * hides with a class of its own still takes the row.
++     * the `hidden` attribute, and not `data-unshown`, the mark on a header that an inline
++     * `display: none` (`v-show`) hides (`SheetContent.vue`). No rule may test the `style`
++     * attribute itself: in a `:has()` it makes every inline style write on the page look back
++     * over its ancestors, sheet or no sheet. A header a site hides with a class of its own
++     * still takes the row.
+      *
+      * The four rules key on the one `:has()` below, so an engine without `:has()` drops all
+      * four and the sheet keeps the grip's row whole. The floor (below) still counts the 44px
+@@ -429,7 +432,7 @@
+                         .sr-only,
+                         .hidden,
+                         [hidden],
+-                        [style*="display: none"]
++                        [data-unshown]
+                     )
+         )
+     ) {
+@@ -443,7 +446,7 @@
+                         .sr-only,
+                         .hidden,
+                         [hidden],
+-                        [style*="display: none"]
++                        [data-unshown]
+                     )
+         )
+             > [data-slot="sheet-detent-handle"]
+@@ -463,7 +466,7 @@
+                         .sr-only,
+                         .hidden,
+                         [hidden],
+-                        [style*="display: none"]
++                        [data-unshown]
+                     )
+         )
+             > [data-slot="sheet-content-region"]
+@@ -480,7 +483,7 @@
+                         .sr-only,
+                         .hidden,
+                         [hidden],
+-                        [style*="display: none"]
++                        [data-unshown]
+                     )
+         )
+             > [data-slot="sheet-content-region"]
+diff --git a/tests/components/sheet/sheet-header-shows.test.ts b/tests/components/sheet/sheet-header-shows.test.ts
+new file mode 100644
+index 000000000..4f5ad6c0f
+--- /dev/null
++++ b/tests/components/sheet/sheet-header-shows.test.ts
+@@ -0,0 +1,145 @@
++// A bottom sheet's leading header shares the ✕'s row only while it shows. The stylesheet
++// reads that from `data-unshown`: a rule that tests the `style` attribute in a `:has()` makes
++// every inline style write on the page look back over its ancestors. The sheet marks its
++// leading header while it is drawn, and a server marks one its markup hides.
++import { mount, type VueWrapper } from "@vue/test-utils";
++import postcss from "postcss";
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { createSSRApp, defineComponent, h, nextTick, reactive, vShow, withDirectives, type VNode } from "vue";
++import { renderToString } from "vue/server-renderer";
++import { Dialog, DialogHeader, DialogTitle } from "@glass/components/dialog";
++import { SheetContent } from "@glass/components/sheet";
++
++const live = new Set<MutationObserver>();
++let drawn: VueWrapper | null = null;
++beforeEach(() => {
++    const { observe, disconnect } = MutationObserver.prototype;
++    vi.spyOn(MutationObserver.prototype, "observe").mockImplementation(function (this: MutationObserver, node, init) {
++        if ((node as Element).matches?.('[data-slot="sheet-content-region"], [data-slot="dialog-header"]')) live.add(this);
++        observe.call(this, node, init);
++    });
++    vi.spyOn(MutationObserver.prototype, "disconnect").mockImplementation(function (this: MutationObserver) {
++        live.delete(this);
++        disconnect.call(this);
++    });
++});
++afterEach(() => {
++    drawn?.unmount();
++    drawn = null;
++    vi.restoreAllMocks();
++    vi.unstubAllGlobals();
++    live.clear();
++});
++
++const title = () => h(DialogTitle, null, () => "Filters");
++const shown = (node: VNode, value: boolean) => withDirectives(node, [[vShow, value]]);
++const settle = async () => {
++    for (let i = 0; i < 4; i++) await nextTick();
++    await new Promise((done) => setTimeout(done));
++};
++const header = () => document.querySelector<HTMLElement>('[data-slot="dialog-header"]')!;
++const marked = () => header().hasAttribute("data-unshown");
++
++type State = { open: boolean; shows: boolean; second: boolean; late: boolean };
++async function sheet(props: Record<string, unknown> = {}, from: Partial<State> = {}) {
++    const s = reactive<State>({ open: true, shows: true, second: false, late: false, ...from });
++    const Harness = defineComponent({
++        setup: () => () =>
++            h(Dialog, { open: s.open, "onUpdate:open": (v: boolean) => (s.open = v) }, () =>
++                h(SheetContent, { side: "bottom", detents: [0.5, 1], motion: "off", ...props }, () => [
++                    s.late ? null : s.second
++                        ? shown(h(DialogHeader, { key: "b" }, title), false)
++                        : shown(h(DialogHeader, { key: "a" }, title), s.shows),
++                ]),
++            ),
++    });
++    drawn?.unmount();
++    drawn = mount(Harness, { attachTo: document.body, global: { stubs: { teleport: false } } });
++    await settle();
++    return s;
++}
++
++describe("a bottom sheet's leading header, shown or hidden", () => {
++    it("is marked when it opens hidden, and unmarked when it opens shown", async () => {
++        await sheet({}, { shows: false });
++        expect(marked()).toBe(true);
++        await sheet();
++        expect(marked()).toBe(false);
++    });
++
++    it("follows v-show, a style written by hand, a header put in its place and a late one", async () => {
++        const s = await sheet({}, { late: true });
++        s.late = false;
++        await settle();
++        expect(marked(), "late, shown").toBe(false);
++        s.shows = false;
++        await settle();
++        expect(marked(), "v-show off").toBe(true);
++        s.shows = true;
++        await settle();
++        expect(marked(), "v-show on").toBe(false);
++        header().style.display = "none";
++        await settle();
++        expect(marked(), "by hand").toBe(true);
++        header().style.display = "";
++        await settle();
++        s.second = true;
++        await settle();
++        expect(marked(), "replaced by a hidden one").toBe(true);
++    });
++
++    it("is watched only while a bottom sheet with a grip is open", async () => {
++        const s = await sheet({}, { open: false });
++        expect(live.size, "closed").toBe(0);
++        s.open = true;
++        await settle();
++        expect(live.size, "open").toBe(1);
++        s.open = false;
++        await settle();
++        expect(live.size, "closed again").toBe(0);
++        for (const props of [{ detents: undefined }, { side: "right" }]) {
++            await sheet(props);
++            expect(live.size, JSON.stringify(props)).toBe(0);
++        }
++    });
++});
++
++describe("a header's server markup", () => {
++    const render = async (node: () => VNode) => {
++        for (const name of ["window", "document", "HTMLElement", "Element", "Node"]) vi.stubGlobal(name, undefined);
++        try {
++            return await renderToString(createSSRApp({ render: node }));
++        } finally {
++            vi.unstubAllGlobals();
++        }
++    };
++    const Own = defineComponent({ setup: () => () => h(DialogHeader, null, title) });
++    const bare = (attrs: Record<string, unknown> = {}) => h(DialogHeader, attrs);
++    for (const [name, node, want] of [
++        ["v-show off", () => shown(bare(), false), true],
++        ["v-show off on a site's own header", () => shown(h(Own), false), true],
++        ["an inline display: none", () => bare({ style: { display: "none" } }), true],
++        ["the same as text", () => bare({ style: "color:red;display:none" }), true],
++        ["v-show on", () => shown(bare(), true), false],
++        ["a style of another kind", () => bare({ style: "display:grid" }), false],
++        ["no style", () => bare(), false],
++    ] as const)
++        it(`${want ? "marks" : "leaves"} ${name}`, async () => {
++            const wrapped = () => h(Dialog, null, () => node());
++            expect((await render(wrapped)).includes("data-unshown")).toBe(want);
++        });
++});
++
++describe("the sheet's stylesheet", () => {
++    it("shares the row for a header that is first and not marked, in all four rules", () => {
++        const css = postcss.parse(readFileSync(join(process.cwd(), "src/components/sheet/styles.css"), "utf8"));
++        const rules: string[] = [];
++        css.walkRules((rule) => {
++            if (/:has\(\s*>\s*\[data-slot="sheet-content-region"\]/.test(rule.selector)) rules.push(rule.selector);
++        });
++        expect(rules).toHaveLength(4);
++        for (const selector of rules) expect(selector).toContain("[data-unshown]");
++    });
++});
+diff --git a/tests/styles/no-style-attribute-selector.test.ts b/tests/styles/no-style-attribute-selector.test.ts
+new file mode 100644
+index 000000000..a12b6fc8f
+--- /dev/null
++++ b/tests/styles/no-style-attribute-selector.test.ts
+@@ -0,0 +1,49 @@
++// No selector in the source reads the `style` attribute. One in a stylesheet makes the
++// browser check it on every inline style write anywhere on the page, and in a `:has()` it
++// goes back over the written element's ancestors too. Springs, sliders and docks write
++// inline styles on every frame.
++import postcss from "postcss";
++import { readdirSync, readFileSync } from "node:fs";
++import { join, relative } from "node:path";
++import { describe, expect, it } from "vitest";
++
++const SRC = join(process.cwd(), "src");
++// A query is run once, when it is called, and leaves nothing for a later write to check.
++const QUERIES = { "composables/motion/route/useRouteTransition.ts": 1 };
++
++const CSS_STYLE = /\[\s*(?:\*?\|)?style\s*(?:[~|^$*]?=|\])/i;
++/** In script and markup `list[style]` is an index, so only a compared or quoted one counts. */
++const TEXT_STYLE = /\[\s*style\s*[~|^$*]?=|["'`][^"'`\n]*(?<![\w)\]])\[\s*style\s*\]/gi;
++
++function inSheet(css: string): string[] {
++    const hits: string[] = [];
++    postcss.parse(css).walk((node) => {
++        const text = node.type === "rule" ? node.selector : node.type === "atrule" ? node.params : "";
++        if (CSS_STYLE.test(text)) hits.push(text.replace(/\s+/g, " "));
++    });
++    return hits;
++}
++const COMMENT = /\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|(?<!:)\/\/.*$/gm;
++const inText = (text: string) => text.replace(COMMENT, "").match(TEXT_STYLE) ?? [];
++
++describe("selectors that read the style attribute", () => {
++    it("are found in every form a source file can hold", () => {
++        for (const css of ['a:has(> b:not([style*="display: none"])) {}', "a[ style ] {}", '@custom-variant x (&[style^="a"]);'])
++            expect(inSheet(css), css).toHaveLength(1);
++        expect(inSheet("/* a[style] */ a { color: red }")).toHaveLength(0);
++        for (const text of ['<p class="[&[style*=none]]:p-0" />', 'el.matches("[style]")'])
++            expect(inText(text), text).toHaveLength(1);
++        expect(inText("const a = MAP[style]; // [style=x]")).toHaveLength(0);
++    });
++
++    it("are in no file of src but the one query", () => {
++        const found: Record<string, number> = {};
++        for (const name of readdirSync(SRC, { recursive: true, encoding: "utf8" })) {
++            if (!/\.(?:css|vue|ts)$/.test(name)) continue;
++            const text = readFileSync(join(SRC, name), "utf8");
++            const hits = name.endsWith(".css") ? inSheet(text) : inText(text);
++            if (hits.length) found[relative(SRC, join(SRC, name))] = hits.length;
++        }
++        expect(found).toEqual(QUERIES);
++    });
++});
