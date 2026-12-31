@@ -42,7 +42,9 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 <!-- 12.0.0-dock.1 -->
 <GlassDock class="site-dock" data-route-chrome="site-dock">
   <template #persistent><DockControl aria-label="Home" /></template>
-  <RouterLink v-for="p in pages" :key="p.to" :to="p.to">…</RouterLink>
+  <RouterLink v-for="p in pages" :key="p.to" :to="p.to" v-slot="{ href, navigate, isExactActive }" custom>
+    <DockControl as="a" shape="tab" :href="href" :aria-current="isExactActive ? 'page' : undefined" @click="navigate">…</DockControl>
+  </RouterLink>
   <template #capsule><DarkModeToggle /></template>
 </GlassDock>
 ```
@@ -55,7 +57,9 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 .dark .site-dock { --dock-strength: 0.8; }
 ```
 
-`RouterLink` writes `aria-current="page"` on the page you are on; a link of your own has to.
+Each page is a `DockControl`, since the chosen seat's fill, its heavier word and the quieter ink of
+the others are the control's. A bare link in the run took a mark from the dock in 11.4.2; now it
+takes none at rest. A `RouterLink` with `custom` writes no `aria-current`, so the control does.
 
 ### The parts
 
