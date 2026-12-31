@@ -4,12 +4,14 @@
    the page's life), and the frame the reader last moved in. Frames and not milliseconds:
    a page whose frames are long is still the reader's to scroll. */
 let readerFrame = Number.NEGATIVE_INFINITY;
+let byWheel = false;
 let listening = false;
 function listenForTheReader(): void {
     if (listening) return;
     listening = true;
-    const mark = () => {
+    const mark = (event: Event) => {
         readerFrame = frameNow();
+        byWheel = event.type === "wheel";
     };
     for (const type of ["wheel", "touchmove"]) {
         addEventListener(type, mark, { capture: true, passive: true });
@@ -35,6 +37,7 @@ function frameNow(): number {
 <script setup lang="ts">
 import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
 import { ownAnimation } from "../../composables/motion/core/ownAnimation";
+import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import type { ScrollProgressRimProps } from "./types";
 
 defineOptions({ name: "ScrollProgressRim" });
@@ -115,11 +118,15 @@ const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
    adds to the ring a lag (`--_scroll-progress-rim-lag`, in % of the sweep) that runs from
    where the ring stood to 0 on the clock the stylesheet names. Glides add up, so a change
    that comes while one runs moves the ring by its own size and the glide runs on: the ring
-   never cuts, and no rule a host sets on the rim stops it. A stream's first step is not
-   known from a jump until the frame after it: when that frame brings the stream's next
-   step, at least a quarter of the first, the first step's glide is dropped and the stream
-   is drawn from there. */
+   never cuts, and no rule a host sets on the rim stops it. A notch of a wheel is a scroll
+   and still one step: unless a change came within the last two frames, as a trackpad's or
+   a smooth scroll's does, it glides, in about 130 ms, but not under Reduce Motion. A
+   stream's first step is not known from a jump until the frame after it: when that frame
+   brings the stream's next step, at least a quarter of the first, the first step's glide is
+   dropped and the stream is drawn from there. */
 const STEP = 0.02;
+/** Under this much of the sweep, a pixel or two, a wheel's step is drawn in its frame. */
+const NOTCH = 0.002;
 const READER_FRAMES = 2;
 const rim = ref<HTMLElement | null>(null);
 let last: { frame: number; step: number; glide: Animation | null } = {
@@ -135,14 +142,15 @@ onMounted(listenForTheReader);
  *  fills backwards: an engine can draw the change's first frame at a time before the
  *  glide's start (WebKit does), and that frame then draws where the ring stood. The glide
  *  is marked as glass's own, so a dock's reduced-motion fade may take it up. */
-function glide(by: number): Animation | null {
+function glide(by: number, notch: boolean): Animation | null {
     const el = rim.value;
     if (!el || typeof el.animate !== "function") return null;
     const style = getComputedStyle(el);
     const clock = style.getPropertyValue("--_scroll-progress-rim-glide").trim();
-    const duration = Number.parseFloat(clock) * (clock.endsWith("ms") ? 1 : 1000);
-    if (!(duration > 0)) return null;
-    const curve = style.getPropertyValue("--_scroll-progress-rim-ease").trim();
+    const duration =
+        Number.parseFloat(clock) * (clock.endsWith("ms") ? 1 : 1000) * (notch ? 0.6 : 1);
+    if (!(duration > 0) || (notch && readReducedMotion())) return null;
+    const curve = notch ? "" : style.getPropertyValue("--_scroll-progress-rim-ease").trim();
     for (const easing of [curve || "ease-out", "ease-out"]) {
         try {
             return ownAnimation(
@@ -163,13 +171,19 @@ watch(
     (next, prev) => {
         const step = next - prev;
         const at = frameNow();
-        const stream = at - last.frame === 1 && step * last.step > 0;
+        const reader = at - readerFrame <= READER_FRAMES;
+        const notch = reader && byWheel;
+        const since = at - last.frame;
+        const stream =
+            since > 0 && since <= (notch ? READER_FRAMES : 1) && step * last.step > 0;
         if (stream && last.glide && 4 * Math.abs(step) >= Math.abs(last.step)) {
             last.glide.cancel();
         }
         const drawn =
-            stream || at - readerFrame <= READER_FRAMES || Math.abs(step) <= STEP;
-        last = { frame: at, step, glide: drawn ? null : glide(prev - next) };
+            stream ||
+            (reader && !byWheel) ||
+            Math.abs(step) <= (notch ? NOTCH : STEP);
+        last = { frame: at, step, glide: drawn ? null : glide(prev - next, notch) };
     },
     { flush: "sync" },
 );
