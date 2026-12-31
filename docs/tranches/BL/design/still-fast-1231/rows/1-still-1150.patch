@@ -1,0 +1,35 @@
+diff --git a/src/components/dock/styles/morph.css b/src/components/dock/styles/morph.css
+index f721c3ab9..3804bae10 100644
+--- a/src/components/dock/styles/morph.css
++++ b/src/components/dock/styles/morph.css
+@@ -241,6 +241,16 @@
+         border-radius: var(--dock-cap-rest);
+     }
+ 
++    /* A side dock is as wide folded as it is open: its face is laid across the seats' own
++       column, and is as tall as a seat, so one glyph folds to a circle. The square face was
++       34 px where a seat is 40, so the dock narrowed by 6 px as it folded and every icon
++       stepped 3 px aside. */
++    .glass-dock.vertical .dock-layer--summary {
++        aspect-ratio: auto;
++        min-inline-size: 0;
++        min-block-size: var(--dock-control-size);
++    }
++
+     /* The folded face's keyboard ring is the dock seats' ring (index.css), on the
+        pill's corner, never the UA's square one. */
+     .glass-dock .dock-layer--summary:focus-visible {
+diff --git a/demo/shell/SidebarDock.vue b/demo/shell/SidebarDock.vue
+index d93f31df7..22b71a316 100644
+--- a/demo/shell/SidebarDock.vue
++++ b/demo/shell/SidebarDock.vue
+@@ -124,7 +124,7 @@ function openConfigurator(): void {
+ .demo-sidebar-face {
+     display: grid;
+     place-items: center;
+-    inline-size: 2.75rem;
+-    block-size: 2.75rem;
++    inline-size: var(--dock-control-size);
++    block-size: var(--dock-control-size);
+ }
+ </style>

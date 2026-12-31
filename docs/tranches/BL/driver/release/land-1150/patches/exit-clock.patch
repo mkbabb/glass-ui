@@ -1,0 +1,151 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index b93495d16..336b393f0 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -431,9 +431,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         // (`--spring-dock-exit-duration` held to 150 ms, on `--exit-curve`), never one frame.
+         // The clock is read in the run's own tree, as its exchange's is: a dock mounted in a
+         // shadow root resolves the dock's tokens there and nowhere else.
++        // It is read beside the run, never in it: the run's own observer takes a node put
++        // there for a new seat, and would bring the current one to the centre again.
+         if (readReducedMotion()) {
+             glide.dispose();
+-            const clock = readExitClock("dock", true, 1, run);
++            const clock = readExitClock("dock", true, 1, run.parentElement ?? run);
+             if (!clock) {
+                 // No stylesheet in the run's tree resolves the clock. The seat still comes
+                 // into view, in one frame, and the dock says why, once.
+diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
+index a31cf2eee..a31da32c0 100644
+--- a/src/composables/motion/spring/exitClock.ts
++++ b/src/composables/motion/spring/exitClock.ts
+@@ -73,10 +73,13 @@ export function readReducedClock(host?: Element | null): ExitClock | null {
+ 
+ /** The row's exit clock, `stretch` times its duration, and the exit curve, read from the
+  *  stylesheet. Under reduced motion the clock is held to at most 150 ms. Null
+- *  where no stylesheet resolves them. With `within`, the probe is read in that node's
+- *  tree: in the shadow root that holds it, where a host that adopts glass's sheet in its
+- *  shadow roots (its `:root` rules also naming `:host`) resolves the tokens and its
+- *  document does not; otherwise in the document's body. */
++ *  where no stylesheet resolves them. With `within`, the probe is read inside that element,
++ *  so only its own subtree takes the probe's style: WebKit restyles everything beside a node
++ *  put in a shadow root or a body, one long frame at each close on a page of thousands of
++ *  elements. Where nothing is read there (an element that shows no children of its own, or
++ *  none at all), it is read in the shadow root that holds `within`, where a host that adopts
++ *  glass's sheet in its shadow roots (its `:root` rules also naming `:host`) resolves the
++ *  tokens and its document does not; otherwise in the document's body. */
+ export function readExitClock(
+     row: SpringPresetName,
+     reduced: boolean,
+@@ -85,17 +88,20 @@ export function readExitClock(
+ ): ExitClock | null {
+     if (typeof document === "undefined") return null;
+     const root = within?.getRootNode();
+-    const parent = typeof ShadowRoot !== "undefined" && root instanceof ShadowRoot ? root : document.body;
+-    if (!parent) return null;
++    const tree = typeof ShadowRoot !== "undefined" && root instanceof ShadowRoot ? root : document.body;
+     const probe = document.createElement("div");
+     probe.style.cssText = `position:absolute;visibility:hidden;transition-duration:var(--spring-${row}-exit-duration);transition-timing-function:var(--exit-curve)`;
+-    parent.appendChild(probe);
+-    const cs = getComputedStyle(probe);
+-    const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
+-    const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
+-    const ease = bezierOf(cs.transitionTimingFunction);
+-    probe.remove();
+-    return ms > 0 && ease ? { ms, ease } : null;
++    for (const parent of [within instanceof Element ? within : null, tree]) {
++        if (!parent) continue;
++        parent.appendChild(probe);
++        const cs = getComputedStyle(probe);
++        const exitMs = msOf(cs.transitionDuration.trim()) * stretch;
++        const ms = reduced ? Math.min(exitMs, REDUCED_FADE_MS) : exitMs;
++        const ease = bezierOf(cs.transitionTimingFunction);
++        probe.remove();
++        if (ms > 0 && ease) return { ms, ease };
++    }
++    return null;
+ }
+ 
+ /** Runs the clock, calling `frame` with its eased progress on every animation frame and
+diff --git a/tests/components/custom/dock/run-press.browser.test.ts b/tests/components/custom/dock/run-press.browser.test.ts
+index 4f23c33b1..0ccafa9fd 100644
+--- a/tests/components/custom/dock/run-press.browser.test.ts
++++ b/tests/components/custom/dock/run-press.browser.test.ts
+@@ -148,6 +148,25 @@ function setCurrent(page: Page, to: number) {
+ }
+ 
+ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
++    // The run's own observer takes a node put in it for a new seat and centres the current one again.
++    it("a change of place puts nothing in the run, and the new place comes to the middle", async () => {
++        await onRun(motion, async (page) => {
++            await page.evaluate(() => {
++                const w = window as unknown as { put: number };
++                w.put = 0;
++                new MutationObserver((records) => (w.put += records.length)).observe(
++                    document.querySelector(".dock-run")!,
++                    { childList: true },
++                );
++            });
++            await setCurrent(page, OPEN + 1);
++            await page.waitForTimeout(1300);
++            expect(await page.evaluate(() => (window as unknown as { put: number }).put)).toBe(0);
++            const r = await read(page);
++            expect(Math.abs(r.centres[OPEN + 1]!)).toBeLessThanOrEqual(1);
++        });
++    });
++
+     it(`a press held ${HOLD_MS} ms on a seat the run cuts chooses it, and the run brings it to the middle after`, async () => {
+         await onRun(motion, async (page) => {
+             const r0 = await read(page);
+diff --git a/tests/composables/motion/exit-clock.browser.test.ts b/tests/composables/motion/exit-clock.browser.test.ts
+index 28658234c..8a86f2c4d 100644
+--- a/tests/composables/motion/exit-clock.browser.test.ts
++++ b/tests/composables/motion/exit-clock.browser.test.ts
+@@ -1,5 +1,5 @@
+-// The exit clock is read where the surface is styled: in the shadow root that holds it, or
+-// the document's body.
++// The exit clock is read where the surface is styled: inside the surface itself, and where
++// nothing is read there, in the shadow root that holds it or the document's body.
+ //
+ // A host that adopts glass's sheet only in its shadow roots, with every bare `:root` also
+ // naming `:host`, resolves the motion tokens on the shadow host and nowhere in its
+@@ -77,6 +77,39 @@ function read(where: "shadow" | "plain" | "none", reduced: boolean): Promise<Rea
+ }
+ 
+ describe("readExitClock reads the clock in the tree that holds the surface", () => {
++    // A node put beside a surface has WebKit restyle the surface's whole tree at each close.
++    it("the probe stands inside the surface, and nothing is put beside it", async () => {
++        const [beside, inside, clock] = await page.evaluate(() => {
++            const { readExitClock } = (window as unknown as { clock: typeof import("@glass/composables/motion/spring/exitClock") }).clock;
++            const root = document.getElementById("host")!.shadowRoot!;
++            const surface = root.getElementById("inner")!;
++            const outer = new MutationObserver(() => {});
++            const inner = new MutationObserver(() => {});
++            outer.observe(root, { childList: true });
++            inner.observe(surface, { childList: true });
++            const clock = readExitClock("dock", false, 1, surface);
++            return [outer.takeRecords().length, inner.takeRecords().length, clock?.ms];
++        });
++        expect([beside, inside, clock]).toEqual([0, 2, 200]);
++    });
++
++    it("a surface whose children no one sees reads its tree's clock", async () => {
++        const ms = await page.evaluate(() => {
++            const { readExitClock } = (window as unknown as { clock: typeof import("@glass/composables/motion/spring/exitClock") }).clock;
++            const root = document.getElementById("host")!.shadowRoot!;
++            const still = root.appendChild(document.createElement("div"));
++            still.innerHTML = "<style>.still > * { transition: none !important }</style>";
++            still.className = "still";
++            const host = root.appendChild(document.createElement("div"));
++            host.attachShadow({ mode: "open" });
++            const read = [still, host].map((el) => readExitClock("dock", false, 1, el)?.ms);
++            still.remove();
++            host.remove();
++            return read;
++        });
++        expect(ms).toEqual([200, 200]);
++    });
++
+     it("a node in a shadow root reads the root's own sheet, held to 150 ms under reduced motion", async () => {
+         expect(await read("shadow", false)).toEqual({ ms: 200, half: 0.5 });
+         expect(await read("shadow", true)).toEqual({ ms: 150, half: 0.5 });
