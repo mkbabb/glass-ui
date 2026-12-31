@@ -44,6 +44,7 @@ between the two. MIGRATION.md's section for this version moves a site from 11.4.
 - A side dock in a 440 px box shows one place at a time, so the lens lifts from that place alone.
 - A letter that crosses the lens's rim is cut there.
 - In light, menus, hints and sheets keep 11.4.2's grey beside a dock of the card's colour.
+- The dock's parting from its capsule has not been read in Safari on a phone.
 
 ## 12.0.0-dock.1 — 2026-12-31
 
