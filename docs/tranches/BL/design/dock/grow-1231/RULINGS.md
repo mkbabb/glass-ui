@@ -14,6 +14,6 @@ The value.js session, on its own, wrote the same method (nested windows moved by
 
 - **Its test of the claim everything rests on:** hold the page's thread for 1.2 s in the middle of the move and see whether the plate goes on, against a `clip-path` that should stop. Make it part of gate 1, in Chromium and in WebKit (the one WebKit run your verdict turns on). It does not ask what a blur does inside the windows; gate 1's lab page does.
 - **The limits it names:** a large plate on a phone, a size that changes mid-move, an origin that is itself moving. Say what ours does in each.
-- **The owner sees what he is overturning.** Two of his choices of 23 November change: a menu as a plate of its own (10 C), and a close that fades where it stands (11 B). The first page shows today's way beside the new one for both, named in everyday words, so that he confirms by looking.
+- **The owner sees what he is overturning.** Two of his choices of 23 November change: a menu as a plate of its own (10 C), and a close that fades where it stands (11 B). The first page shows today's way beside the new one for both, so that he confirms by looking.
 
 Tell the orchestrator gate 1's result as soon as it is read, in GROW.md's first lines: the other session waits for it.
