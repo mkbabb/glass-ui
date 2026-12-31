@@ -156,5 +156,45 @@ const off = computed(() => props.disabled || fieldsetDisabled.value);
         flex-grow: 0.382;
         min-inline-size: 8rem;
     }
+
+    /* A Switch or a Checkbox that is all the control holds is one mark, and needs no line to
+       itself; with a second mark, an Input or a line of the site's own beside it the control is a
+       column as any other. The error is glass's own, and the hidden input a form's. The name takes
+       the line and wraps beside the mark, which stands at the line's end; from 36rem up the mark
+       stands where the other fields' controls do. An error has the line under both, so the
+       mark a person has just pressed stays where it is. */
+    .labeled-field[data-layout="horizontal"]:has(
+            > .labeled-field-control > :is([data-slot="switch"], [data-slot="checkbox"])
+        ):not(
+            :has(
+                > .labeled-field-control
+                    > :not([data-slot="switch"], [data-slot="checkbox"], .labeled-field-error, input[aria-hidden="true"])
+            ),
+            :has(
+                > .labeled-field-control
+                    > :is([data-slot="switch"], [data-slot="checkbox"])
+                    ~ :is([data-slot="switch"], [data-slot="checkbox"])
+            )
+        ) {
+        --_copy: calc((100% - var(--space-body)) * 0.382 / 1.382);
+        row-gap: var(--space-residue);
+        align-items: center;
+
+        > .labeled-field-copy {
+            flex: 1 1 0;
+            min-inline-size: 0;
+            max-inline-size: max(var(--_copy), (36rem - 100%) * 999);
+        }
+
+        > .labeled-field-control {
+            display: contents;
+        }
+
+        > .labeled-field-control > .labeled-field-error {
+            --_under: clamp(0px, (100% - 36rem) * 999, var(--_copy) + var(--space-body));
+            flex: 0 0 calc(100% - var(--_under));
+            margin-inline-start: var(--_under);
+        }
+    }
 }
 </style>
