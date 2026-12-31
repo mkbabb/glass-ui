@@ -3,16 +3,16 @@
 import { Card, CardHeader, CardTitle } from "@glass/components/card";
 
 const CASTS = [
-    { cls: undefined, title: "Edge" },
-    { cls: "shadow-cartoon-sm", title: "Small stamp" },
-    { cls: "shadow-cartoon-md", title: "Medium stamp" },
-    { cls: "shadow-cartoon-lg", title: "Large stamp" },
+    { cast: undefined, title: "Edge" },
+    { cast: "var(--shadow-cartoon-sm)", title: "Small stamp" },
+    { cast: "var(--shadow-cartoon-md)", title: "Medium stamp" },
+    { cast: "var(--shadow-cartoon-lg)", title: "Large stamp" },
 ] as const;
 </script>
 
 <template>
     <div class="shadows-stage">
-        <Card v-for="c in CASTS" :key="c.title" size="sm" :class="['shadows-card', c.cls]">
+        <Card v-for="c in CASTS" :key="c.title" size="sm" class="shadows-card" :style="{ '--shadow-card': c.cast }">
             <CardHeader>
                 <CardTitle as="h2">{{ c.title }}</CardTitle>
             </CardHeader>
