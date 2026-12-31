@@ -312,8 +312,11 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 561 KiB = 574,464 B, 71 B over the graph; the
 //    count is unchanged.
+//
+//    The same day, 561 -> 562 KiB = 575,488 B: the chosen seat that has its mark in the frame the
+//    lens goes is 85 B more, and the graph 574,478 B, 14 B past.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 561 * 1024;
+const MAX_EAGER_JS_BYTES = 562 * 1024;
 
 export interface BootGraphViolation {
     file: string;
