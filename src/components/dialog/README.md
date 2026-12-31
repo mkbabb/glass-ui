@@ -30,6 +30,37 @@ A weight changed while the modal is open cross-fades to the new dim, and a plate
 fades to its new level and ink on the same clock, under Reduce Motion too, since the fade
 moves nothing.
 
+## Growing from what was pressed
+
+A Dialog or a Sheet can open as the thing that was pressed and go back into it. Give the root what
+was pressed, or `grow` to use its own `DialogTrigger`:
+
+```vue
+<tr @click="(row = $event.currentTarget, open = true)">…</tr>
+<Dialog v-model:open="open" :origin="row">
+    <DialogContent>…the row's record…</DialogContent>
+</Dialog>
+
+<Dialog grow>
+    <DialogTrigger>Filters</DialogTrigger>
+    <SheetContent side="right">…</SheetContent>
+</Dialog>
+```
+
+`origin` is an element (a row, a card, a mark on a map), a rect in viewport coordinates, or a
+function that returns either. It is read at the open and again at the close, so pass a function
+when the page may draw its rows again meanwhile. The plate is laid out once, at its own size, and
+no word is scaled; a row wider than its record gives it as much as the record can cover, the part
+nearest to it. The plate leaves what was pressed only once that is out of sight. What was pressed is kept out of sight while the plate is out, its place is kept, and nothing of it is
+copied. A record whose text arrives late, or that changes its size while it is open, travels to
+the new size.
+
+At the close, an origin that is gone or out of view leaves a Dialog to fade where it stands and a
+Sheet to slide to its edge. `:origin="null"` says nothing on the page opened it: a Dialog fades in
+place, a Sheet comes from its edge. Under Reduce Motion both fade in place. A Sheet with `detents`
+keeps its own opening. `DialogContent` and `SheetContent` emit `settle`, with `"open"` or
+`"closed"`, when the travel ends.
+
 ## When the exit has finished
 
 Each surface emits `leave-finished` once its exit has painted its last frame, once per

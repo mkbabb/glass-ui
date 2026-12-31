@@ -1,4 +1,16 @@
 <template>
+    <Teleport v-if="grown" to="body">
+        <div ref="scrimEl" class="expandable-container__scrim" aria-hidden="true" :style="under" />
+        <div ref="plateEl" class="expandable-container__plate" aria-hidden="true" :style="under" />
+    </Teleport>
+    <div
+        v-if="grown && placed"
+        ref="placeEl"
+        class="expandable-container__place"
+        aria-hidden="true"
+        :class="$attrs.class"
+        :style="[$attrs.style as StyleValue, place]"
+    />
     <Teleport to="body" :disabled="!placed">
         <FocusScope
             ref="scope"
@@ -19,7 +31,7 @@
                 :role="open ? 'dialog' : undefined"
                 :aria-label="open ? expandLabel : undefined"
                 :aria-modal="open || undefined"
-                :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
+                :style="stacked"
                 v-bind="$attrs"
                 @keydown="open && loopTab($event)"
             >
@@ -76,7 +88,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
+import { computed, nextTick, onUnmounted, ref, watch, type StyleValue } from "vue";
 import { HitArea } from "../_shared/hit/HitArea";
 import { Maximize2, Minimize2 } from "@lucide/vue";
 import { FocusScope } from "reka-ui";
@@ -84,9 +96,11 @@ import { registerShortcut } from "../../composables/keyboard";
 import type { Surface } from "../_shared/axes";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
 import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_shared/overlay";
-import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
+import { readOrigin, resolveOrigin, type OriginSource } from "../_shared/overlay/origin";
+import { alphaOf, FADE, solid } from "../_shared/overlay/grow";
+import { useAway } from "../_shared/overlay/grow-away";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
-import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ inheritAttrs: false });
@@ -116,16 +130,16 @@ const props = withDefaults(
         expandLabel?: string;
         collapseLabel?: string;
         surface?: Surface;
-        /** Where the panel grows from and returns to: an element (read at the open and
-         *  again at the close) or a rect in viewport coordinates, by the rule and frame a
-         *  Dialog's origin uses, its opacity `1 − p` on the frame's `p`. Default `null`: the
-         *  panel grows in place. */
+        /** What the panel grows from and goes back into: the card or the figure that was
+         *  pressed, a rect in viewport coordinates, or a function that finds either, read at
+         *  the open and again at the close. A plate on the card's own ground grows to the
+         *  layer; the content moves into it once the card is covered, and comes up there.
+         *  The place it left is kept. Default `null`: the panel grows in place. */
         origin?: OriginSource;
-        /** Called once the content has moved into the layer, before the panel comes in.
-         *  When it returns a promise, the panel holds unseen where it starts (on its origin,
-         *  when it has one) until that settles and one frame has been shown, so content that
-         *  redraws at its new size (a canvas, a map) enters drawn. The scrim comes in
-         *  meanwhile. */
+        /** Called once the content has moved into the layer, before it comes in. When it
+         *  returns a promise, the content holds unseen until that settles and one frame has
+         *  been shown, so content that redraws at its new size (a canvas, a map) enters
+         *  drawn. The scrim, and from an origin the plate, come in meanwhile. */
         moved?: () => unknown;
     }>(),
     {
@@ -229,35 +243,121 @@ let leave = 0;
 /* `data-phase`: where the transition stands, `collapsed`, `opening`, `open` or `closing`. */
 const phase = ref<"collapsed" | "opening" | "open" | "closing">(open.value ? "open" : "collapsed");
 
-/* THE ORIGIN (`_shared/overlay/origin.ts`, the Dialog's rule and frame). With one, the
-   panel grows out of its origin's rect and returns to it, and its opacity is `1 − p` on
-   the same `p` as its frame, as the Dialog's plate's is: the panel is laid out at the
-   layer's size, so on the origin it is that layout scaled down, not the content as it sat
-   there, and it is seen only as it nears its own size. The opening reads the origin before
-   the content moves, and the panel's resting box once it is laid out in the layer; the
-   close reads the origin again and keeps the opening's rect if the origin has gone. Under
-   reduced motion, read at each edge, the origin is set aside and the panel fades in place.
-   Without an origin the panel comes in place as before. */
+/* THE ORIGIN (`_shared/overlay/grow-away.ts`, the Dialog's law). With one that is in view, a
+   plate comes up over the card on the card's own ground and corner and grows to the layer.
+   The content is one subtree and cannot stand in two places: it moves into the layer once the
+   plate has covered the card, is laid out there once, is cut with the plate, and comes up
+   from the frame it is first drawn. The way back is the same in reverse. Under reduced motion,
+   read at the open, the origin is set aside and the panel fades in place. */
 const grown = ref(false);
 const holding = ref(false);
 /* Back home under reduced motion, where it would appear whole, it fades in (`styles.css`). */
 const returned = ref(false);
-const from = shallowRef<OriginBox | null>(null);
+const plateEl = ref<HTMLElement | null>(null);
+const scrimEl = ref<HTMLElement | null>(null);
+const placeEl = ref<HTMLElement | null>(null);
+const place = ref<StyleValue>();
+let corner = 16;
+let shown = false;
+let landed = false;
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-/** The panel's resting box in the layer, its own transform set aside: the layer is fixed
- *  and untransformed, and offsets ignore the panel's transform. */
-function restBox(panel: HTMLElement): OriginBox | null {
-    const layer = getContainer();
-    if (!layer) return null;
-    const box = layer.getBoundingClientRect();
-    const rect = {
-        x: box.x + layer.clientLeft + panel.offsetLeft,
-        y: box.y + layer.clientTop + panel.offsetTop,
-        width: panel.offsetWidth,
-        height: panel.offsetHeight,
+/** What was pressed. One that holds the container, or stands elsewhere, is itself; one that
+ *  moves with the content is read by its box, and by the place it left while it is away. */
+function pressed() {
+    const at = resolveOrigin(props.origin);
+    if (!(at instanceof Element) || !getContainer()?.contains(at)) return at;
+    return placed.value ? (placeEl.value?.getBoundingClientRect() ?? null) : at.getBoundingClientRect();
+}
+const away = useAway({
+    plate: () => plateEl.value,
+    origin: () => pressed,
+    // The content comes up on its own clock, and goes out on the plate's.
+    words: () => (placed.value && !open.value && panelEl.value ? [panelEl.value] : []),
+    behind: () => [scrimEl.value],
+    mates: () => (placed.value && panelEl.value ? [panelEl.value] : []),
+    target: () => (placed.value ? (panelEl.value?.getBoundingClientRect() ?? null) : null),
+    corner: () => corner,
+    covers: (covered) => void (covered ? comeIn() : goHome()),
+    landed: () => {
+        landed = true;
+        settleOpen();
+    },
+});
+
+/** The plate wears the card's ground, its line and its corner. */
+function dressPlate(): void {
+    const plate = plateEl.value;
+    const at = resolveOrigin(props.origin);
+    const card = at instanceof Element ? at : getContainer();
+    if (!plate || !card) return;
+    const own = getComputedStyle(card);
+    corner = Math.min(28, Math.max(16, Number.parseFloat(own.borderTopLeftRadius) || 0));
+    let ground: Element | null = card;
+    while (ground && alphaOf(getComputedStyle(ground).backgroundColor) === 0) ground = ground.parentElement;
+    if (ground) plate.style.backgroundColor = solid(getComputedStyle(ground).backgroundColor);
+    if (Number.parseFloat(own.borderTopWidth) > 0) plate.style.borderColor = own.borderTopColor;
+}
+
+let ground: Animation | null = null;
+function settleOpen(): void {
+    if (!shown || !landed || !open.value) return;
+    const [panel, plate] = [panelEl.value, plateEl.value];
+    if (panel && plate) {
+        // A panel with a plate of its own, or one set in from the layer, stands on the scrim.
+        const style = getComputedStyle(panel);
+        const box = panel.getBoundingClientRect();
+        const fills = box.width >= document.documentElement.clientWidth - 1 && box.height >= window.innerHeight - 1;
+        if (!fills || alphaOf(style.backgroundColor) > 0 || !["none", "", undefined].includes(style.backdropFilter))
+            ground = plate.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, fill: "forwards" }) ?? null;
+    }
+    phase.value = "open";
+    emit("settle", "open");
+}
+
+/** The card is covered: the content moves into the layer, and is cut with the plate. */
+async function comeIn(): Promise<void> {
+    const run = leave;
+    const box = getContainer()?.getBoundingClientRect();
+    if (box) place.value = { inlineSize: `${box.width}px`, blockSize: `${box.height}px`, visibility: "hidden" };
+    if (panelEl.value) panelEl.value.style.opacity = "0";
+    placed.value = true;
+    await nextTick();
+    if (run !== leave || !open.value) return;
+    away.laid();
+    focusFullscreen();
+    if (props.moved) {
+        // A hook that throws or rejects still lets the content in; its error stays its own.
+        await Promise.allSettled([Promise.resolve().then(props.moved)]);
+        await nextFrame();
+        if (run !== leave || !open.value) return;
+    }
+    show(run);
+}
+const LATE = 90;
+function show(run: number): void {
+    const panel = panelEl.value;
+    const done = () => {
+        if (run !== leave || !open.value) return;
+        shown = true;
+        settleOpen();
     };
-    return rect.width >= 1 && rect.height >= 1 ? rect : null;
+    if (!panel) return;
+    const from = getComputedStyle(panel).opacity;
+    panel.style.removeProperty("opacity");
+    const rise = panel.animate?.([{ opacity: from }, { opacity: 1 }], LATE);
+    if (rise) void rise.finished.then(done, () => {});
+    else done();
+}
+
+/** About to be seen again: the content goes home, once, under the plate. */
+function goHome(): void {
+    placed.value = false;
+    for (const key of ["opacity", "clip-path"]) panelEl.value?.style.removeProperty(key);
+    void nextTick(() => {
+        for (const key of ["opacity", "clip-path"]) panelEl.value?.style.removeProperty(key);
+        if (!open.value) restoreFocus();
+    });
 }
 /* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
    opened from inside it stands above it, and its Escape yields to any surface above it:
@@ -265,7 +365,11 @@ function restBox(panel: HTMLElement): OriginBox | null {
    a list opened from it, which takes the key even while focus stays on its trigger in
    the figure), or a surface the key was pressed in that it does not contain. The figure
    is placed at the end of `body`, so a layer that follows it there opened after it. */
-const layer = useModalLayer(() => placed.value);
+const layer = useModalLayer(() => placed.value || grown.value);
+const stacked = computed(() => (layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined));
+/* The scrim and the plate over it stand on this layer's scrim rung: over every layer before it,
+   and under the content, wherever each one is in `body`. */
+const under = computed(() => ({ zIndex: scrimZ(layer.index.value) }));
 
 function onEscape(event: KeyboardEvent) {
     const container = getContainer();
@@ -306,44 +410,20 @@ function whenSettled(done: () => void): void {
     void Promise.allSettled(running.map((a) => a.finished)).then(done);
 }
 
-/** Lays the panel over its origin, `p` = 1: the frame and the opacity `1 − p`. */
-function layOver(panel: HTMLElement, to: OriginBox, rest: OriginBox): void {
-    panel.style.transform = originFrame(to, rest, 1);
-    panel.style.opacity = "0";
-}
-
-function clearFrame(panel: HTMLElement | null): void {
-    for (const key of ["transition", "transform", "opacity"]) panel?.style.removeProperty(key);
-}
-
 function settle(run: number) {
     if (run !== leave || open.value) return;
     placed.value = false;
     phase.value = "collapsed";
     returned.value = readReducedMotion();
-    grown.value = false;
-    from.value = null;
-    clearFrame(panelEl.value);
     syncRootOverflowLock(false);
     nextTick(restoreFocus);
     emit("settle", "closed");
 }
 
-/* THE WAY IN, after the render that places the content in the layer. From an origin the
-   panel is laid over it, unseen, with no transition, the frame is resolved, and the
-   transitions the stylesheet names carry its frame and its opacity home on one clock; a
-   `moved` hook holds it there first. A reopen during the way out turns the running
-   transitions round from where they stand. */
+/* THE WAY IN PLACE, after the render that places the content in the layer: the transitions
+   the stylesheet names carry it, and a `moved` hook holds it first. A reopen during the way
+   out turns the running transitions round from where they stand. */
 async function enter(run: number, reopen: boolean) {
-    const panel = panelEl.value;
-    if (grown.value && panel && !reopen) {
-        const rest = restBox(panel);
-        if (rest && from.value) {
-            panel.style.transition = "none";
-            layOver(panel, from.value, rest);
-            void getComputedStyle(panel).transform;
-        }
-    }
     if (props.moved && !reopen) {
         // A hook that throws or rejects still lets the panel in; its error stays its own.
         await Promise.allSettled([Promise.resolve().then(props.moved)]);
@@ -351,7 +431,6 @@ async function enter(run: number, reopen: boolean) {
         if (run !== leave || !open.value) return;
     }
     holding.value = false;
-    clearFrame(panel);
     await nextTick();
     whenSettled(() => {
         if (run !== leave || !open.value) return;
@@ -365,14 +444,13 @@ watch(
     (isOpen, wasOpen) => {
         if (isOpen && wasOpen === false && !placed.value) {
             // Read before the render that moves the content, where the reader saw it.
-            from.value = readReducedMotion() ? null : readOrigin(props.origin);
-            grown.value = from.value !== null;
-            holding.value = !!props.moved;
+            if (!grown.value) grown.value = !readReducedMotion() && readOrigin(props.origin) !== null;
+            holding.value = !!props.moved && !grown.value;
         }
         if (isOpen) {
             leave++;
             returned.value = false;
-            placed.value = true;
+            if (!grown.value) placed.value = true;
             syncRootOverflowLock(true);
         }
 
@@ -386,12 +464,10 @@ watch(
                 group: "UI",
                 allowInInput: true,
             });
-            void enterFullscreenFocus();
+            if (!grown.value) void enterFullscreenFocus();
         } else if (!isOpen && wasOpen) {
             unregEsc?.();
             unregEsc = null;
-            // Reduce Motion turned on while the panel was open: it fades where it is.
-            if (grown.value && readReducedMotion()) grown.value = false;
         }
     },
     { immediate: true },
@@ -406,6 +482,15 @@ watch(
         if (isOpen && !wasOpen) {
             const reopen = phase.value === "closing";
             phase.value = "opening";
+            if (grown.value) {
+                shown = landed = false;
+                away.begin();
+                if (!reopen) {
+                    dressPlate();
+                    away.laid();
+                } else if (placed.value) show(leave);
+                return;
+            }
             void enter(leave, reopen);
             return;
         }
@@ -413,17 +498,28 @@ watch(
         const run = ++leave;
         phase.value = "closing";
         holding.value = false;
-        const panel = panelEl.value;
-        if (grown.value && panel) {
-            // Back to the origin where it stands now, or to the rect read at the open.
-            const to = readOrigin(props.origin) ?? from.value;
-            const rest = restBox(panel);
-            panel.style.removeProperty("transition");
-            if (to && rest) layOver(panel, to, rest);
-        } else clearFrame(panel);
+        if (grown.value) {
+            ground?.cancel();
+            ground = null;
+            away.close();
+            return;
+        }
         whenSettled(() => settle(run));
     },
     { flush: "post" },
+);
+
+/* The plate is back in the card. */
+watch(
+    away.present,
+    (present) => {
+        if (present || open.value) return;
+        phase.value = "collapsed";
+        grown.value = false;
+        syncRootOverflowLock(false);
+        emit("settle", "closed");
+    },
+    { flush: "sync" },
 );
 
 onUnmounted(() => {

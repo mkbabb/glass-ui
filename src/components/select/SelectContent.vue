@@ -35,7 +35,9 @@ import {
     useLeaveFinished,
     useOverlayOutside,
 } from "../_shared/overlay";
+import { useGrows } from "../_shared/overlay/grow";
 import { useFramedRoom } from "./framedRoom";
+import { useSelectGrow } from "./grow";
 import { injectSelectOpenInput } from "./openInput";
 
 defineOptions({
@@ -138,6 +140,11 @@ watch(
     { flush: "post" },
 );
 const sheet = computed(() => form.value === "sheet");
+const grows = useGrows();
+const grow = useSelectGrow({
+    grows: () => grows() && form.value === undefined && !room.framed.value && !attrs.reference,
+    list,
+});
 /* A phone's list in a frame has the reader's room and no more, three rows of it at the foot
  * of the screen, so it opens without the scroll buttons, as the sheet does. */
 const scrollButtons = computed(() => !sheet.value && !(narrow.value && room.framed.value));
@@ -223,7 +230,16 @@ const rootAttrs = computed(() => ({
               avoidCollisions: false,
               collisionPadding: { top: seat.value?.padTop ?? EDGE, right: 0, bottom: 0, left: 0 },
           }
-        : {
+        : grow.on.value
+          ? {
+                side: "bottom" as const,
+                sideOffset: 0,
+                align: "start" as const,
+                alignOffset: 0,
+                avoidCollisions: false,
+                collisionPadding: EDGE,
+            }
+          : {
               side: props.side,
               sideOffset: props.sideOffset,
               align: props.align,
@@ -264,7 +280,10 @@ const exitPress = useExitPress(
 const leave = useLeaveFinished({
     kind: "select",
     open: () => selectRoot?.open.value ?? false,
-    emit: () => emit("leaveFinished"),
+    emit: () => {
+        grow.left();
+        emit("leaveFinished");
+    },
 });
 function onPointerDownOutside(event: PointerDownOutsideEvent): void {
     exitPress.letThrough(event);
@@ -276,7 +295,9 @@ const leaving = useLeavingPopper({
     anchor: () =>
         sheet.value
             ? viewportFoot
-            : ((attrs.reference as Element | undefined) ??
+            : grow.on.value
+              ? grow.reference.value
+              : ((attrs.reference as Element | undefined) ??
               // Against the trigger at rest, so a press does not move the list.
               restingAnchor(selectRoot?.triggerElement.value)),
     trigger: () => selectRoot?.triggerElement.value,
@@ -325,13 +346,15 @@ const onEscapeKeyDown = useLayerEscape({
             data-slot="select-content"
             :data-form="form"
             :data-seating="room.waiting.value ? '' : undefined"
+            :data-waits="grow.on.value && grow.waits.value ? '' : undefined"
             :data-seated="sheet && seat?.seated ? '' : undefined"
             :data-plate="narrow ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
             :aria-labelledby="sheetName ? nameId : undefined"
             :class="
                 cn(
-                    'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
+                    'relative z-popover overflow-hidden text-popover-foreground',
+                    grow.on.value ? 'grow-surface' : 'glass-reveal',
                     sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
                     'glass-floating glass-field-portal',
                     props.class,

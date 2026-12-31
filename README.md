@@ -336,6 +336,24 @@ so it keeps the attribute's floor. `.control-bit` is the binary-control register
 paint sits on the smaller `.control-bit__face` child — so the rect the pointer
 hits is the rect `getBoundingClientRect` reads, and the paint stays small.
 
+## Growing from what was pressed
+
+What a press opens can start as the box that was pressed and go back into it. Nothing is scaled, a
+press in flight turns it round from where it is, and Reduce Motion fades it in place. It's off
+until you ask:
+
+| Part | Write | It grows from |
+|---|---|---|
+| `Popover`, `DropdownMenu`, `Select` | `grow` | its trigger; a Select lays the chosen option where the value stood |
+| `Dialog`, and a `SheetContent` in it | `grow` | its `DialogTrigger` |
+| | `:origin="row"` | a row, a card or a mark of yours; a rect; or a function that returns either |
+| `ExpandableContainer` | `:origin="card"` | the card, whose content moves into the enlarged plate |
+
+An `origin` is read at the open and again at the close. One that is gone or out of view leaves a
+Dialog to fade where it stands and a Sheet to slide to its edge. A Select's phone sheet and a Sheet
+with `detents` keep their own opening. See the [Dialog](./src/components/dialog/README.md) and
+[ExpandableContainer](./src/components/expandable-container/README.md) pages.
+
 ## Closing a surface
 
 Close a dialog, sheet, popover, menu, select, tooltip or toast through its `open`

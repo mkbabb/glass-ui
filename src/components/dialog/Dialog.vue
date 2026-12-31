@@ -10,26 +10,29 @@ export interface DialogProps {
     modal?: boolean;
     unmountOnHide?: boolean;
     /**
-     * Where the content grows from: the control that opened it (the button the reader
-     * pressed, taken from its click), or a rect in viewport coordinates. Pass `null` when
-     * no control opened it (a link loaded with the dialog open, a history step), and the
-     * plate blooms in place. A control is read as the dialog opens. The plate leaves by
-     * its fade where it stands, as every floating surface does.
+     * What the content grows from and goes back into: the row, the card or the control that
+     * was pressed, a rect in viewport coordinates, or a function that finds either. It is read
+     * at the open and again at the close, so a function finds a row the page has drawn anew.
+     * It is kept away while the plate is out. One that is gone or out of view at the close
+     * leaves the plate to fade where it stands. `null` says nothing on the page opened it: a
+     * fade in place.
      */
     origin?: DialogOrigin;
+    /** Grow from the dialog's own trigger, and go back into it. `origin` wins over it. */
+    grow?: boolean;
 }
 
 const props = defineProps<DialogProps>();
 const emits = defineEmits<{ "update:open": [value: boolean] }>();
 
-// `origin` is withheld from the forward set. reka's root does not know the prop, so
-// forwarding it would drop it into `$attrs` on a component that renders no element of
-// its own. The content reads it through the injection instead.
+// `origin` and `grow` are withheld from the forward set. reka's root does not know them, so
+// forwarding them would drop them into `$attrs` on a component that renders no element of
+// its own. The content reads them through the injection instead.
 const rootProps = computed(() => {
-    const { origin: _origin, ...forwardable } = props;
+    const { origin: _origin, grow: _grow, ...forwardable } = props;
     return forwardable;
 });
-provide(DIALOG_ORIGIN, () => props.origin);
+provide(DIALOG_ORIGIN, { origin: () => props.origin, grow: () => props.grow });
 
 const forwarded = useForwardPropsEmits(rootProps, emits);
 
