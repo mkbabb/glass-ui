@@ -1,79 +1,112 @@
-# The prototype: an even field and ruled paper
+# The prototype: a constellation that joins, and ruled paper
 
-30 December 2026. Base: release/11.5.0 at 4da7093f5, in `trees/proto`. The design is `DESIGN.md`; the rows for 11.5.0 stand apart in `rows/ROWS.md`.
+STAMP, third round, 08:02 on 31 December. **The patches to take are in `rows/on-6fa4f4390/`**, cut on release/11.5.0's head of 07:39; they apply as they are to 88d748fe6 too, its head at 08:02 (`tools/recut.py`). `ready/`, the pictures and every gate below are of `trees/proto`, which stands on the older head 4da7093f5 with two lanes' patches under it, `idle-rate/idle-1150.patch` and `sheet-writes/writes-1150.patch`; both lanes have since landed on the branch. The design is `DESIGN.md`, the order `BUILD.md`. The aim is a small release after 11.5.0; the patches are cut again when that branch moves: run `tools/recut.py`.
 
 ## See it
 
-`trees/proto/demo-dist`, 3.1 MB, built by `tools/build-all.sh`. One page in three builds, with a switch at the top: `/` is everything, `/release/` is the 11.5.0 rows alone, `/today/` is the head. `?theme=dark` opens it dark. On it: atlas's 293 school units or glass's own field behind a heading, at 48, 64 or 96 px; grid paper behind a chart, turned by two buttons; both on one sheet; and an Aurora that reads the page's pointer. The button beside the theme holds all of them still. Under "Grid paper" a second switch sets the bow beside the other form, more ink (DESIGN.md, question 1).
+`ready/`, two builds of one page with a switch at the top: **Proposed** (`/`) and **Today** (`/today/`, the head). Both carry the warm lane's controls, its 26 rows of 03:53. `?theme=dark` opens it dark. On it: atlas's 293 school units or glass's own field behind a heading; grid paper behind a chart, turned by two buttons; both on one sheet; an Aurora that reads the pointer. Beside the chart's buttons, **White, no grid** shows a theme that leaves the paper out. The button beside the theme holds all of them still.
 
-Pictures, today beside each build, both widths and themes: `shots/proto/`.
+Pictures, in `shots/final/`: `proposed-field-*`, `proposed-paper-*` and `proposed-both-*`, at 1440 and 390, light and dark, `proposed-no-grid-*` and `today-*` at 1440 (`tools/shoot-final.mjs`, 04:52 on the 31st).
+
+## What the critic of round 2 found, and the cure of each
+
+`critique-build.md`, round 2. Gates 26 and 27 were written first and read on the build the critic saw (`gates/round2-26-27.log`, 04:17). The readings after are in `gates/proto-gates-7.log` (Chromium) and `gates/webkit-1.log` (Playwright's WebKit), both of 04:32.
+
+| Fault | Root | Cure | Before, then after |
+|---|---|---|---|
+| The room round marked words stays behind when they move | `clear.ts` heard a mark, a word's own size and a scroll. A word moves for other reasons, and the parent's size does not tell all of them: a block put in below a centred block moves it and changes no size round it | each marked word is watched by an IntersectionObserver whose root is cut to the word's own box, so a step out of the box is told, whatever caused it. 150 ms after the last step the boxes are read and the watch is set again where the word stands. A word clipped out of sight is watched for coming into view. Nothing is watched while no ground is on the page or the paper is out | pixels stronger than a fine line in the words' own boxes, a second later, no scroll, no hand: 150 px opened above 697, a block put in below 667, the heading above made smaller 105, a rise of 16, 24 and 40 px 105, 161 and 292; then 0 in every case, light and dark, in both engines. At rest: 0 boxes, 0 styles |
+| A link and a dot through "Its own field" in WebKit's dark | the tabs' track is see-through there and the row was not marked | both rows of controls on the demo carry `v-ground-clear`; the README says a control with a see-through track is marked like a bare word | pixels under the controls: 53 to 134 at 390, 118 under the chart's row at 1440; then 0 in both engines |
+| The owner is told things that are not so | the tab "11.5.0" showed rows that wait for his answer; `OWNER-READ.md` was the fold's | the tab is gone, and `/release/` is built for the gates and left out of `ready/`. `OWNER-READ.md` is written again from this build, with `shots/final/` | |
+
+The critic's cure to try was the parent's size, the end of an animation, a hand's arrival and the body's size. The observer covers those and the centred block, with one mechanism in place of four, so they were not added.
+
+Of what the critic said should change: a pointer line within 15 degrees of a link at the same dot is left out, where it was 8. Old and new links still cross for about a fifth of a second when a window is resized in one large step; holding the new ones back would strip the links from a field while a window is dragged, so it stays.
+
+Marking the controls takes ground from the field: at 390 and 96 px, 3 dots were left. A phone is offered 28, 44 and 64 px in the demo.
+
+The four faults of round 1 (a line through the headline, the answer away from the hand, a dot alone, the theme with no paper) are held by gates 22 to 25, read again below.
+
+## What changed when it was drawn
+
+The fold's numbers were drawn first and the field still read as dust. These were changed after looking (`tools/look-probe.mjs`, `design/inks.log`). The page's ink keeps 4.5 to 1 over all of them, and quiet ink over a fine line.
+
+| | The fold | Built |
+|---|---|---|
+| a link off the paper, light and dark | 1.18, 1.22 | 1.4, 1.7 |
+| a link lit by the hand | 1.5, 1.7 | 1.9, 2.3 |
+| dots, far, middle and near, light | 1.3, 1.6, 2 | 1.6, 2.2, 2.9 |
+| dots, dark | 1.5, 2.1, 2.7 | 2, 2.7, 3.2 |
+| a middle dot | 3.5 px | 4 px, and solid, so nothing under it shows through |
+| a long link's ink | fades to nothing at its reach | fades to half |
+| the farthest a place in open country is linked | 120 px, or three spacings | 160 px, or three spacings |
+| links a dot, on the demo's school units | 2 | 3, the default |
+| the paper's lines, dark | 1.10 and 1.40 | 1.15 and 1.45 |
+| how far a line bows | 4 px | 6 px, what a near dot leans |
+| the most nodes a field lays | 512 | about 256; 531 cost 0.70 ms a frame under a hand (gate 10) |
+
+**One consequence.** A resting link is now too strong to run under quiet words, where the fold's was not: quiet ink over one reads 3.6 to 1 on glass's warm paper. So a link joins fifth lines and dots in keeping out of words marked `v-ground-clear`, and a bare quiet line on a ground has to be marked or stand on a plate. The README and CHANGELOG say so.
 
 ## What is here
 
 | File | |
 |---|---|
-| `rows/` | six patches for 11.5.0, each with tests and CHANGELOG lines; `rows/ROWS.md` has the witness and bytes of each |
-| `prototype.patch` | the later minor, over those rows: 40 files. `tools/patch.sh` checks that the rows and then this give `trees/proto` |
-| `gates/proto-chromium.json` | the readings below; `tools/gates.mjs` takes it |
-| `gates/names.log` | gate 16's names |
+| `rows/on-6fa4f4390/` | the six rows, then `prototype.patch`, or `alone-5-data-theme.patch` by itself. The merge had no conflict, `git apply` takes them in order with no fuzz, and on the result 169 tests of the constellation and the grounds pass and `vue-tsc` finds nothing (`gates/recut-tests.log`). Their CHANGELOG lines stand in "A later minor", above 11.5.0's. **No browser has opened the page on this head** |
+| `rows/` | the same on 4da7093f5: six patches for the release line; `rows/ROWS.md` has the witness and bytes of each, and what waits |
+| `rows/alone/5-data-theme.patch` | row 5 over the head with no other row; it takes nothing away |
+| `prototype.patch` | the later minor, 41 files, over the rows and the two patches named above. `tools/patch.sh` checks that they give `trees/proto` |
+| `gates/proto-chromium.json`, `gates/proto-webkit.json` | the readings below, by `tools/gates.mjs`; the logs of this round are `gates/proto-gates-7.log` to `-9` and `gates/webkit-*.log` |
+| `gates/bench-proto-3.log`, `gates/bench-most.log` | gate 10 |
 
-`later minor` in the tables means the parts with new names: `GridPaper`, `v-ground-clear` and `useGrounds` from `@mkbabb/glass-ui/grounds`; `nodes`, `aspect`, `fit`, `spacing` and `degree` on Constellation; `spacing` on StillConstellation; `pointerReactive` on Aurora; `--ground-ink`, `--ground-paper` and `--constellation-node-size`.
+**Rows 1, 4, 6, 7 and 8 wait for question 1 of `OWNER-READ.md`**: row 1 drops the dot, the rings and the flick, which the head documents, and the others build on it.
 
-## The gates
+## The gates, each as it is
 
-Read in Chromium 149's headless shell on the GPU, at 390 by 844 and 1440 by 900, by `tools/gates.mjs`; numbers are in `gates/proto-chromium.json`, and gate 4's in `gates/chromium-2.log` and `gates/chromium-3.log`. "Head" is 11.5.0 today. **Nothing here has been read in WebKit or in Safari** (below).
+Chromium 149 in the GPU lane (`gates/proto-chromium.json`), Playwright's WebKit 26.5 (`gates/proto-webkit.json`), and Safari on the iOS 26.5 simulator (`gates/proto-sim.json`). What each asks is `DESIGN.md` section 10; 22 to 27 are the critic's faults.
 
-| # | Head | 11.5.0 rows | Later minor | |
-|---|---|---|---|---|
-| 1 even | 1.15 and 1.13; nearest 7 px | 1.82 and 1.80; nearest 58 and 115 px | 1.78 and 1.81; nearest 96.7 and 96 px; 0.67 and 0.73 nodes a 100 px square | passes |
-| 2 a site's own places | takes none | | each dot on a given place, 0 px off; the kept set is the rule's at 28 and 64 px, three widths | passes; a node joining or leaving on a resize was not seen, since none did in the window read |
-| 3 a held pointer | 6 nodes drawn in over 8 s, 5 px apart | none | 1 more, by its own turn | passes over 8 s; 120 s is read on the module, not in a browser |
-| 4 the answer, a near node 54 px off | -0.5 and 1.2 px at 100 ms; 82 px off its path later | 4.3 and 3.9 px at 100 ms, 5.8 and 5.3 at 400; 0 at 1.9 s; 0 past 150 px; 0.1 px 0.6 s after a cancel | 4.8 and 4.7 px, then 6.0; 0 at 1.9 s; 0.1 px after a cancel. Grid: no pixel past 120 px | passes for a moving pointer, a cancel and the grid (`gates/chromium-3.log`). A tap: 4.9 to 6.0 px at 240 ms and under 0.7 at 0.9 s for the rows at both widths and the later minor at 1440 (`gates/chromium-2.log`); **at 390 the later minor's tap is unread** |
-| 5 words over it | the page's ink 3.96 light, 1.56 dark; quiet ink 1.23 and 1.01 | sums only: 8.4 and 5.9 (`rows/ROWS.md`) | the page's ink 7.1 light, 4.57 dark; quiet ink 4.52 and 6.30; no ink within 23 px of a marked word | passes on glass's two papers, over the hand's sweep; atlas's three are unread |
-| 6 the grid's inks | 8 and 10 inks | | three: paper, 1.06 and 1.15 in light, 1.10 and 1.22 in dark. Chromium dithers a gradient, so an ink varies by up to 2 of 255 | passes |
-| 7 a line's edges | | | 1 px, on whole device pixels, at scale 1, 2 and 3 and root 16 and 17 px | passes |
-| 8 Reduce Motion | | | 0 pixels change in 2.5 s, and 0 under a sweep; an advance fades and does not travel | passes over 2.5 s, not 5 |
-| 9 at rest and parked | 120 draws a second | 120 | 32.5 a second; the grid 0 callbacks and 0 animations; 0 off screen, hidden or paused; back within 0.2 px | **misses by 0.5**: 30 within 2 was asked; the rest passes |
-| 10 cost | page thread +0.18 ms scrolling | +0.20 | field +0.10 scrolling, +0.29 under a hand; both grounds +0.11 scrolling; **the grid +1.1 under a hand, both +1.3**; no late frame, 95th gap within 0.4 ms | **the grid fails under a hand** |
-| 11 reads a frame | one style in each frame, one box as a pointer moves | none; one box as a hand arrives | the same | passes |
-| 12 travel | | | 0.16 of the way a frame at most, 36 frames or more; a turn reversed half way sets off from where it stood; `translate` alone | passes for the grid; the field's legs were not held frame by frame |
-| 13 first frames, theme | `data-theme` unheard | heard | heard, either way; no frame lighter or darker than both its neighbours | passes |
-| 14 the lens's edge | | | 2 of 255 at the most, scale 1, 2 and 3, light and dark | passes in Chromium |
-| 15 the dock over a ground | | | | **not read** |
-| 16 names | | none gone | none gone; the new ones are listed above | passes for names; no site was built against a tarball |
-| 17 dot sizes | StillConstellation 7.4 to 7.8 px | | 2.1, 3.3 and 4.8 px live; 2.2, 3.4 and 4.8 still | passes |
-| 18 the switch | none | | field and Aurora ease to a stop in 0.45 s and back; 0 pixels change while held | passes |
+| Gate | Chromium | WebKit | Simulator |
+|---|---|---|---|
+| 1 evenness, dots without a link | holds: 1.78 and 1.81, nearest pair 96 px | owed | evenness 1.71 |
+| 2 places kept by the rule | holds | not run | |
+| 3 a held pointer heaps nothing | holds over 8 s; the 120 s asked is a unit test, not a browser reading | owed | 0 dots added in 6 s |
+| 4 the answer, a tap, a cancel, a tremor | holds: 4.5 px at 100 ms, 6.0 at 400 | owed | move, tap and cancel hold |
+| 5 words over the grounds | holds: page ink 10.04 or more, quiet ink 4.60 or more | holds: 9.99 and 4.58 | |
+| 6 the paper's inks | holds: three values | holds: 1.09 and 1.32, 1.14 and 1.43 | three values |
+| 7 whole device pixels | holds at seven scales | holds at seven scales | |
+| 8 Reduce Motion | holds: 0 pixels change | owed | |
+| 9 work at rest | holds: 30 draws a second, 0 for the paper, 0 when parked | holds | 46 a second where 30 is meant; 0 for the paper and when parked |
+| 10 cost | **over in one case**: both grounds under a hand on a still page add 0.74 ms at 1440 and 0.68 at 390, where 0.5 is asked. The paper alone adds 0.49, the field 0.38, both while scrolling 0.15 to 0.30. One late frame in 17,281 | not read | not a phone |
+| 11 boxes and styles read | holds | owed | |
+| 12 legs in held frames | holds: 0.16 at the most in a frame | owed | the turn takes 0.91 in one frame; the simulator drops frames, so this says nothing of a phone |
+| 13 first frames, a theme change | holds | holds | |
+| 14 the bow's edge meets the sheet | holds: 2 of 255 at the most | **fails at 13 of 14 cells**, below | not read: the bow never came up in the picture, so its 0 means nothing |
+| 15 the dock over a ground | not run: needs the dock lane's page | | |
+| 16 names, sites, `seedField` | names and `seedField` hold (`gates/names.log`, unit test); no site built against a tarball | | |
+| 17 dot sizes | holds | not run | |
+| 18 a pause eases | holds | owed | |
+| 19 a changed paper under the hand | holds | holds | |
+| 20 the field answers everywhere | holds: 96.7 % of places or more | not run | |
+| 21 three lines at the most | holds | owed | |
+| 22 no ink in marked rooms | holds | holds | |
+| 23 the answer is at the hand after the page moves | holds | holds | |
+| 24 no dot alone | holds at every spacing the demo offers | the same | |
+| 25 no paper in one theme | holds | holds | |
+| 26 words that move | holds, 14 cases and at rest | holds | |
+| 27 nothing through a control | holds | holds | nothing through "Its own field" (`shots/proto/sim-demo-dark.png`) |
 
-## Failing, or not read
+`24, 390, School units 96 px` is marked false in both files: it is a spacing the demo no longer offers a phone.
 
-1. **WebKit and the simulator: everything is owed.** No WebKit browser opened. The orchestrator withdrew this lane's run at 15:12 so that 11.4.2's could go, and asked for no other until 11.4.2 is tagged (`INBOUND-WEBKIT.md`); two earlier ones were ended the same way in the line, at about 13:55 and 14:55, with no note. Once it is tagged, one hold reads both: `~/.claude/guard/guarded --exclusive webkit --timeout 12 -- <grounds>/tools/wk-grounds.sh`, into `gates/webkit.log`, `gates/proto-webkit.json` and `gates/proto-sim.json`. Neither script has run yet, so expect to mend them. Gate 14 there decides between the bow and more ink, and that choice is open until it is read.
-2. **Gate 10, the grid under a moving hand: 1.1 ms a frame, limit 0.5.** 0.7 ms of it is `UpdateLayoutTree`: Chromium works out styles again each time the lens's inline `translate` is written. The BL record has that as a fault of four sheet rules on every inline style write, to be cured in 11.4.2 (`driver/resume/RESUME-2026-12-21.md`). Without it the grid would add about 0.4 ms. That is a subtraction; it has not been read with the cure in. The hand's own script is 0.27 ms. No frame is late with it.
-3. **A mouse pressed where it already rested**, 0.6 s after it last moved, gets no answer in the 11.5.0 rows. The later minor cures it, with a test that fails without the cure. A finger is not affected.
-4. **Gate 9, the rate at rest: 32.5 draws a second**, where 30 within 2 was asked.
-5. **Not read at all:** gate 15; a tap on the later minor at 390 px; gate 5 on atlas's three sets of colours; an iPhone, and Low Power Mode on one; each site's build.
+**Gate 14 in WebKit** (`gates/webkit-2.log`, 06:33). Between 118 and 130 px from the hand, where the picture should not change, up to 168 pixels differ by more than 2 of 255, and by 11 at the most. Every scale has it in light or in dark; only 1.5 in light is clean. By sum the bow moves no device pixel past 115.3 px of the hand at any of the seven scales (`tools/bow-sum.mjs`, `gates/bow-sum.log`), so the lines' geometry is not the cause; what is has not been found. The critic of round 2 saw no seam in WebKit by eye. `BUILD.md`, row 17, lets the bow ship only when gate 14 holds in both engines. Until then the paper goes without the bow: `pointer-reactive` false, or row 16 alone.
 
-## Tests
+`tools/edge-probe.mjs` is written to find the cause: it says whether the canvas holds each wrong pixel or only the picture does, and tries the bow without a path and without its own layer. **It has not run.** Nor has the change to `tools/sim.mjs` that asks the simulator why the bow did not come up (`LENS=1`).
 
-The whole vitest run: 3,852 of 3,882 pass (`gates/vitest.json`). The other 30, and one file that did not start, want `docs/`, `dist-demo/` or a git checkout, which this tree is without. One file changed after that run (`grounds/hand.ts`, item 3 above); the 136 constellation and grounds tests were run again with it and pass. The library was built once, before the later cures (`gates/library.log`). `vue-tsc` is clean over `src`.
+**Unit tests** (`gates/vitest.json`, 05:51): 3,913 of 3,943 pass. The 30 that fail read what the tree does not hold: 25 `docs/`, 3 a built `dist-demo/`, and 2 a census of comments that counted no line here, so the comment rule has not been read on these files. The library builds and its six dist files' 169 tests pass (`gates/library.log`). The head has not been run in the same tree for comparison.
 
-## Bytes
+## Owed
 
-The demo page's CSS and script, minified, raw and gzipped (`gates/bytes.log`): the head is 392,505 and 61,328 of CSS, 554,355 and 192,316 of script. The 11.5.0 rows add 1,836 and 906 of script and no CSS. The whole adds 18,225 and 7,592 of script and 2,225 and 430 of CSS, the demo's use of the new parts included.
+- An iPhone. Gates 15 and 16's site builds. WebKit's gates 1, 3, 4, 8, 11, 12, 18 and 21, for the release that carries this, by the order of 07:19 in `HOUSE-FIRST.md`. Gate 14's cause and cure in WebKit. Gate 10's one case over.
+- The orchestrator took the WebKit run out of the line at 07:19. This seat had read the note before that change, queued the run again at about 07:30, and it was stopped at 07:42 without having started. It is not queued now.
+- A look at the page on 6fa4f4390 or later, whose controls and crossfade are new, and one build of it.
 
-## Where the build differs from the design
+## Left on disk
 
-- **A door of its own.** DESIGN.md names no import path. The parts are at `@mkbabb/glass-ui/grounds`, a new subpath; Constellation and Aurora stay at theirs.
-- **The fill tries three places a cell**, laid cell by cell out from the top left corner. Twelve tries is a little more even (1.79 to 1.83 against 1.76 to 1.78) and denser than gate 1 allows (`gates/fill.log`).
-- **Links do not cross**, and stop at a dot's edge. The design capped them at three and did not say this.
-- **The boxes of marked words are read again 150 ms after a scroll**, not in each frame of it.
-- **A field runs past its edge.** Homes laid outside the box stay outside, so links lead off the sheet; they were once held at the border and lined up there.
-- **At rest it waits 28 ms between draws**, which is 30 a second at 60 and 120 Hz.
-- **A square at three pixels to one is a whole px.** 25.5 px rounds to 77 device px, a tile the browser cannot lay out exactly, and its lines smeared to 4 px with four values. It is 26 px there now.
-- **The lens needs an opaque paper.** With `--ground-paper: transparent` the grid is ruled in and turns, and does not bow.
-- **`--constellation-edge-alpha`, `-edge-focus-alpha` and `-edge-floor` are read by `readPalette` alone.** The live field takes its strength from the page's words. Nothing is removed.
-
-## By release
-
-- **11.5.0:** the six patches in `rows/`.
-- **A later minor:** `prototype.patch`.
-- **12.0.0:** nothing built here. DESIGN.md section 6 lists what goes then: the old tokens, and `.paper-grid` painting through GridPaper's sheet.
+`trees/` 370M, `shots/` 31 MB, `ready/` 2 MB. For another round `trees/` needs only `proto`, `snap`, `pa`, `pb`, `recut` and `demo-*`.
