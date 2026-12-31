@@ -1,0 +1,548 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -510,6 +510,17 @@
+   holds nothing. Under Reduce Motion it keeps its size. It
+   moves with the page if the layout shifts under it.
+ 
++### Aurora, Blob and MusicStaff
++
++- **A field nobody is touching draws less often.** An Aurora and a Blob drew on every refresh
++  of the screen for as long as the page was open. Two seconds after the last press, key, move
++  or scroll, an Aurora now draws 30 times a second, and a Blob or an Aurora in a metal medium
++  60. The next input, a new config, a pause or a play brings the full rate back in the next
++  frame, and it stays while a change is easing in. The motion runs at the speed it did, and
++  Reduce Motion, a pause, a hidden tab and a field off screen work as they did.
++- A MusicStaff's bead breathes in opacity alone. It also grew by 6%, a tenth of a pixel on a
++  bead 2px wide, and that laid the staff out again on every frame.
++
+ ### Parts
+ 
+ - **StatusDot is quiet.** `success`, `online`, `warning` and `active` paint 35 % of their hue
+--- a/src/components/PROCEDURAL-SUITE.md
++++ b/src/components/PROCEDURAL-SUITE.md
+@@ -16,6 +16,8 @@
+ `createCanvasLifecycle` owns backing-store sizing, DPR policy, tab and content
+ visibility, optional intersection parking, reduced motion, scheduling, wake, and
+ disposal. `createGpuSubstrate` composes that lifecycle for WebGPU and WebGL2.
++With `idleHz` it also slows a field nobody is touching: Aurora rests at 30 draws a
++second, and its metal mediums and Blob, whose edges move faster, at 60.
+ `useCanvas2D` is the proportionate adapter for Constellation. Every retained
+ surface opens a drawing context; the context-free mark that used to sit outside
+ the canvas substrate was `WatercolorDot`, relocated to value.js at BK #55.
+--- a/src/components/aurora/composables/runtime.ts
++++ b/src/components/aurora/composables/runtime.ts
+@@ -444,6 +444,9 @@
+         // cross-fade IS the entrance. A consumer opts the reveal's fade back in via the
+         // door (pass a truthy `revealBloom`); it defaults OFF here.
+         revealBloom: options.revealBloom ?? false,
++        // The metal folds' edges move up to 6.4 px between two draws at 30 a second, where
++        // the other mediums' seldom pass two, so metal rests at 60.
++        idleHz: () => (drawn.medium.startsWith("metal") ? 60 : 30),
+         contextAttrs: {
+             antialias: false,
+             alpha: presentation.contextAlpha,
+--- a/src/components/blob/composables/useMetaballRenderer.ts
++++ b/src/components/blob/composables/useMetaballRenderer.ts
+@@ -169,6 +169,7 @@
+             // Blob keeps the reveal enabled for its materialize entrance, an opacity
+             // fade alone (viz-reveal.css). A consumer opts out via `revealBloom: false`.
+             revealBloom: options.revealBloom ?? true,
++            idleHz: 60,
+             contextAttrs: {
+                 alpha: true,
+                 premultipliedAlpha: true,
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -270,8 +270,6 @@
+ 
+         .music-staff__playhead circle {
+             animation: music-staff-bead 5.2s var(--ease-standard) infinite alternate;
+-            transform-box: fill-box;
+-            transform-origin: center;
+         }
+ 
+         /* The transport is linear on purpose: an eased conveyor reads as stutter,
+@@ -359,9 +357,10 @@
+     to { opacity: 0.61; }
+ }
+ 
++/* Opacity alone: a scale inside an SVG lays the staff out again on every frame. */
+ @keyframes music-staff-bead {
+-    from { opacity: 0.7; transform: scale(1); }
+-    to { opacity: 0.9; transform: scale(1.06); }
++    from { opacity: 0.7; }
++    to { opacity: 0.9; }
+ }
+ 
+ @keyframes music-staff-reel {
+--- a/src/composables/glass/webgl/createCanvasLifecycle.ts
++++ b/src/composables/glass/webgl/createCanvasLifecycle.ts
+@@ -140,6 +140,14 @@
+      * field paints settled from frame 0 (zero ramp). Default `false` (opt-in per viz).
+      */
+     revealBloom?: boolean;
++    /**
++     * Draws a second once nobody has touched the page for IDLE_AFTER_MS and nothing is
++     * settling. An input, a wake, a pause or a play brings the display's own rate back in
++     * the next frame. The field's time runs on the wall clock, so its motion keeps its
++     * speed. A function is read before each resting draw, for a field whose config decides.
++     * Omitted, the field always draws at the display's rate.
++     */
++    idleHz?: number | (() => number);
+ }
+ 
+ export interface CanvasLifecycleHandle {
+@@ -207,6 +215,22 @@
+ // an ease would draw in steps, and each frame is likely a long task.
+ const EASE_FRAME_MS = 50;
+ 
++// How long the page goes untouched before a field drops to its `idleHz`.
++const IDLE_AFTER_MS = 2000;
++// A resting field waits on a timer and then asks for one frame, so the display's other
++// refreshes cost the page nothing. The timer ends this long before the frame is due, to
++// ask ahead of the refresh that draws it.
++const IDLE_LEAD_MS = 5;
++const INPUT_EVENTS = [
++    "pointermove",
++    "pointerdown",
++    "pointerup",
++    "wheel",
++    "scroll",
++    "keydown",
++    "input",
++] as const;
++
+ export function createCanvasLifecycle(
+     options: CanvasLifecycleOptions,
+ ): CanvasLifecycleHandle {
+@@ -241,6 +265,8 @@
+     const isRunning = (): boolean => suspended.size === 0;
+ 
+     let raf = 0;
++    let idleTimer: ReturnType<typeof setTimeout> | 0 = 0;
++    let lastActiveMs = 0;
+     let hooks: CanvasFrameHooks | null = null;
+     let armed = false;
+     let disposed = false;
+@@ -283,6 +309,41 @@
+         lastTickMs = now;
+         return clockSec;
+     }
++    // ── The rate at rest. `raf` or `idleTimer` holds the loop's next frame, never both.
++    const { idleHz } = options;
++    let idleDueMs = 0; // when the resting loop's next draw is due
++    function scheduleNext(): void {
++        const now = performance.now();
++        const resting =
++            idleHz && now - lastActiveMs >= IDLE_AFTER_MS && !hooks?.settling?.();
++        if (!resting) {
++            raf = requestAnimationFrame(tick);
++            return;
++        }
++        // Due a period after the last draw was due, so a late or an early frame does not
++        // shift the ones after it; a loop that has fallen a period behind counts from now.
++        const idleMs = 1000 / (typeof idleHz === "function" ? idleHz() : idleHz);
++        idleDueMs = (now - idleDueMs < idleMs ? idleDueMs : now) + idleMs;
++        idleTimer = setTimeout(() => {
++            idleTimer = 0;
++            raf = requestAnimationFrame(tick);
++        }, idleDueMs - IDLE_LEAD_MS - now);
++    }
++    // Something happened: a resting loop draws in the next frame, and at full rate after it.
++    function rouse(): void {
++        if (!idleHz) return;
++        lastActiveMs = performance.now();
++        if (!idleTimer) return;
++        clearTimeout(idleTimer);
++        idleTimer = 0;
++        raf = requestAnimationFrame(tick);
++    }
++    function cancelNext(): void {
++        cancelAnimationFrame(raf);
++        clearTimeout(idleTimer);
++        idleTimer = 0;
++    }
++
+     // A parked loop measures no interval, and one its owner has paused holds at rest.
+     function park(): void {
+         raf = 0;
+@@ -334,11 +395,12 @@
+         const next = easingOut
+             ? rate > 0
+             : (!reducedMotion && hooks.shouldContinue()) || (hooks.settling?.() ?? false);
+-        if (next) raf = requestAnimationFrame(tick);
++        if (next) scheduleNext();
+         else parkHolding();
+     }
+ 
+     function wake(): void {
++        rouse();
+         if (!armed || raf || !hooks) return;
+         if (!isRunning()) {
+             owesFrame = true;
+@@ -390,7 +452,7 @@
+         if (next === reducedMotion) return;
+         reducedMotion = next;
+         if (next) {
+-            cancelAnimationFrame(raf);
++            cancelNext();
+             // A pause still easing when the preference turns hands its change to held frames.
+             parkHolding();
+             if (!suspended.has("manual")) holdRate(1);
+@@ -405,6 +467,7 @@
+ 
+     function suspend(reason: CanvasSuspendReason = "manual"): void {
+         if (suspended.has(reason)) return;
++        rouse();
+         const wasRunning = isRunning();
+         const wasSettling = settling();
+         const eases = reason === "manual" && wasRunning && easesPause();
+@@ -418,6 +481,7 @@
+     }
+ 
+     function resume(reason: CanvasSuspendReason = "manual"): void {
++        rouse();
+         const wasSuspended = !isRunning();
+         suspended.delete(reason);
+         // A play eases the field back to full speed; one made while the surface is
+@@ -525,7 +589,7 @@
+             // re-heals normally.
+             () => {
+                 hooks = null;
+-                cancelAnimationFrame(raf);
++                cancelNext();
+                 park();
+                 options.onContextStateChange?.("lost");
+                 clearRestoreTimer();
+@@ -555,6 +619,11 @@
+         // Bind the content-visibility + IO park observers at the leaf (every consumer
+         // inherits the park without per-scene wiring).
+         visibility.bindPark();
++        rouse();
++        if (idleHz && typeof document !== "undefined") {
++            for (const type of INPUT_EVENTS)
++                document.addEventListener(type, rouse, { capture: true, passive: true });
++        }
+         armed = true;
+         // arm the one-shot entrance bloom (fires at FIRST-VISIBLE
+         // via a dedicated IO, NEVER here at arm; no-op when `revealBloom` is off, under PRM).
+@@ -584,7 +653,10 @@
+ 
+     function dispose(): void {
+         disposed = true;
+-        cancelAnimationFrame(raf);
++        cancelNext();
++        if (idleHz && typeof document !== "undefined") {
++            for (const type of INPUT_EVENTS) document.removeEventListener(type, rouse, true);
++        }
+         cancelAnimationFrame(pausedPaint);
+         raf = 0;
+         pausedPaint = 0;
+--- a/src/composables/glass/webgl/useWebGLCanvas.ts
++++ b/src/composables/glass/webgl/useWebGLCanvas.ts
+@@ -127,6 +127,8 @@
+     intersectionRootMargin?: string;
+     /** Fire the one-shot cold-first-visible entrance bloom via `data-substrate-reveal`. Default `false`. */
+     revealBloom?: boolean;
++    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
++    idleHz?: number | (() => number);
+     /**
+      * Build the program + geometry on a fresh context. Called on `arm()` AND on
+      * every `webglcontextrestored`. Returns the per-frame hooks.
+@@ -216,6 +218,7 @@
+         composeIntersectionPark: options.composeIntersectionPark,
+         intersectionRootMargin: options.intersectionRootMargin,
+         revealBloom: options.revealBloom,
++        idleHz: options.idleHz,
+         onContextStateChange: options.onContextStateChange,
+         onContextError: options.onContextError,
+         buildContext,
+--- a/src/composables/glass/webgpu/useGpuSubstrate.ts
++++ b/src/composables/glass/webgpu/useGpuSubstrate.ts
+@@ -81,6 +81,8 @@
+      * one-shot (zero second bloom), PRM-instant. Default `false` (opt-in per viz).
+      */
+     revealBloom?: boolean;
++    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
++    idleHz?: number | (() => number);
+     /** WebGPU `context.configure` alpha mode (default `"premultiplied"`). */
+     alphaMode?: WebGPUCanvasOptions["alphaMode"];
+     /** WebGPU adapter/device request options. */
+@@ -156,6 +158,7 @@
+         composeIntersectionPark: options.composeIntersectionPark,
+         intersectionRootMargin: options.intersectionRootMargin,
+         revealBloom: options.revealBloom,
++        idleHz: options.idleHz,
+         onContextStateChange: (state) => {
+             options.onStatus?.(
+                 state === "lost"
+@@ -227,6 +230,7 @@
+             composeIntersectionPark: options.composeIntersectionPark,
+             intersectionRootMargin: options.intersectionRootMargin,
+             revealBloom: options.revealBloom,
++            idleHz: options.idleHz,
+             setup: options.setupWGPU as WebGPUCanvasOptions["setup"],
+             alphaMode: options.alphaMode,
+             adapterOptions: options.adapterOptions,
+--- a/src/composables/glass/webgpu/useWebGPUCanvas.ts
++++ b/src/composables/glass/webgpu/useWebGPUCanvas.ts
+@@ -298,6 +298,7 @@
+         composeIntersectionPark: options.composeIntersectionPark,
+         intersectionRootMargin: options.intersectionRootMargin,
+         revealBloom: options.revealBloom,
++        idleHz: options.idleHz,
+         onContextStateChange: (state) => {
+             if (state === "lost") {
+                 options.onContextStateChange?.(state);
+--- a/src/composables/glass/webgpu/webgpuCanvasTypes.ts
++++ b/src/composables/glass/webgpu/webgpuCanvasTypes.ts
+@@ -70,6 +70,8 @@
+     intersectionRootMargin?: string;
+     /** Fire the one-shot cold-first-visible entrance bloom via `data-substrate-reveal`. Default `false`. */
+     revealBloom?: boolean;
++    /** Draws a second while nobody touches the page; see createCanvasLifecycle. */
++    idleHz?: number | (() => number);
+     /**
+      * Build the WGSL pipeline + bind groups on the resolved device. Called on the
+      * async arm AND on every device-restore. Returns the per-frame hooks.
+--- /dev/null
++++ b/tests/components/music-staff.bead.test.ts
+@@ -0,0 +1,12 @@
++// The bead breathes for as long as a staff shows its progress. A transform animated inside an
++// SVG lays it out on every frame, so the breath is opacity alone.
++import { readFileSync } from "node:fs";
++import { expect, it } from "vitest";
++
++const css = readFileSync("src/components/music-staff/styles.css", "utf8");
++
++it("the bead's breath animates opacity and nothing that needs layout", () => {
++    const frames = css.match(/@keyframes music-staff-bead \{([\s\S]*?)\n\}/)?.[1] ?? "";
++    const properties = [...frames.matchAll(/([\w-]+):/g)].map((m) => m[1]);
++    expect(properties).toEqual(["opacity", "opacity"]);
++});
+--- /dev/null
++++ b/tests/composables/glass/webgl/idleRate.test.ts
+@@ -0,0 +1,223 @@
++// A field nobody is touching draws at its `idleHz`; an input, a wake, a pause, a play or a
++// settling change brings the display's rate back in the next frame, and the field's time
++// stays on the wall clock at either rate.
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
++import { createCanvasLifecycle } from "@glass/composables/glass/webgl/createCanvasLifecycle";
++
++const HZ = 120;
++let clock = 1000;
++let id = 0;
++const frames = new Map<number, () => void>();
++const timers = new Map<number, { at: number; run: () => void }>();
++const listeners = new Map<string, Set<() => void>>();
++let hidden = false;
++let reduced = false;
++
++beforeEach(() => {
++    clock = 1000;
++    hidden = reduced = false;
++    for (const m of [frames, timers, listeners]) m.clear();
++    vi.stubGlobal("requestAnimationFrame", (run: () => void) => (frames.set(++id, run), id));
++    vi.stubGlobal("cancelAnimationFrame", (h: number) => frames.delete(h));
++    vi.stubGlobal("setTimeout", (run: () => void, ms = 0) => (timers.set(++id, { at: clock + ms, run }), id));
++    vi.stubGlobal("clearTimeout", (h: number) => timers.delete(h));
++    vi.stubGlobal("ResizeObserver", undefined);
++    vi.stubGlobal("IntersectionObserver", undefined);
++    vi.stubGlobal("performance", { now: () => clock });
++    vi.stubGlobal("document", {
++        get hidden() {
++            return hidden;
++        },
++        addEventListener: (type: string, fn: () => void) => {
++            if (!listeners.has(type)) listeners.set(type, new Set());
++            listeners.get(type)!.add(fn);
++        },
++        removeEventListener: (type: string, fn: () => void) => listeners.get(type)?.delete(fn),
++    });
++    vi.stubGlobal("window", {
++        devicePixelRatio: 1,
++        matchMedia: () => ({
++            matches: reduced,
++            addEventListener: vi.fn(),
++            removeEventListener: vi.fn(),
++        }),
++    });
++});
++afterEach(() => vi.unstubAllGlobals());
++
++const fire = (type: string): void => listeners.get(type)?.forEach((fn) => fn());
++
++/** `sec` seconds of a display at `hz`: the timers due before each refresh, then its frames. */
++function run(sec: number, hz = HZ): void {
++    for (let i = Math.round(sec * hz); i > 0; i--) {
++        const next = clock + 1000 / hz;
++        for (const [h, t] of [...timers])
++            if (t.at <= next) {
++                clock = Math.max(clock, t.at);
++                timers.delete(h);
++                t.run();
++            }
++        clock = next;
++        const due = [...frames.values()];
++        frames.clear();
++        for (const f of due) f();
++    }
++}
++
++function field(idleHz?: number | (() => number)) {
++    const times: number[] = [];
++    let changing = false;
++    const life = createCanvasLifecycle({
++        canvas: {
++            width: 0,
++            height: 0,
++            parentElement: null,
++            getBoundingClientRect: () => ({ width: 100, height: 50, left: 0, top: 0 }),
++            dispatchEvent: () => true,
++        } as unknown as HTMLCanvasElement,
++        dprPolicy: 1,
++        idleHz,
++        resize: () => {},
++        buildContext: () => ({
++            frame: (t) => void times.push(t),
++            shouldContinue: () => true,
++            settling: () => changing,
++        }),
++    });
++    life.arm();
++    /** Draws over `sec` seconds. */
++    const draws = (sec: number, hz = HZ): number => {
++        const from = times.length;
++        run(sec, hz);
++        return times.length - from;
++    };
++    return { life, times, draws, settle: (on: boolean) => void (changing = on) };
++}
++// Just past the two untouched seconds after which a field rests.
++const REST = 2.1;
++
++it("draws four seconds at rest at its idle rate, after two at the display's", () => {
++    const f = field(30);
++    expect(f.draws(1.9)).toBeGreaterThan(225);
++    run(0.2);
++    const n = f.draws(4);
++    expect(n).toBeGreaterThan(110);
++    expect(n).toBeLessThanOrEqual(121);
++    f.life.dispose();
++});
++
++it.each([60, 144, 240])("rests at 30 a second on a %d Hz display", (hz) => {
++    const f = field(30);
++    run(REST, hz);
++    expect(Math.abs(f.draws(10, hz) - 300)).toBeLessThanOrEqual(2);
++    f.life.dispose();
++});
++
++it("draws at 60 a second where the field asks for it, and at every refresh where it asks for none", () => {
++    const at60 = field(60);
++    run(REST);
++    expect(Math.abs(at60.draws(4) - 240)).toBeLessThanOrEqual(2);
++    at60.life.dispose();
++    const full = field();
++    run(REST);
++    expect(full.draws(4)).toBe(480);
++    expect(listeners.get("pointermove")?.size ?? 0).toBe(0);
++    full.life.dispose();
++});
++
++it("reads the rate before each draw where the field's config decides its rate", () => {
++    let hz = 30;
++    const f = field(() => hz);
++    run(REST);
++    expect(Math.abs(f.draws(2) - 60)).toBeLessThanOrEqual(1);
++    hz = 60;
++    expect(Math.abs(f.draws(2) - 120)).toBeLessThanOrEqual(2);
++    f.life.dispose();
++});
++
++it.each(["pointermove", "pointerdown", "pointerup", "wheel", "scroll", "keydown", "input"])(
++    "a %s draws the very next frame, and every frame for two seconds",
++    (type) => {
++        const f = field(30);
++        run(REST);
++        run(1 / HZ);
++        fire(type);
++        expect(f.draws(1 / HZ)).toBe(1);
++        expect(f.draws(1)).toBe(HZ);
++        run(REST);
++        expect(f.draws(1)).toBeLessThanOrEqual(31);
++        f.life.dispose();
++    },
++);
++
++it("a config change draws the next frame, and full rate lasts until it has settled", () => {
++    const f = field(30);
++    run(REST);
++    f.settle(true);
++    f.life.wake();
++    expect(f.draws(3)).toBe(3 * HZ);
++    f.settle(false);
++    run(0.1);
++    expect(f.draws(1)).toBeLessThanOrEqual(31);
++    f.life.dispose();
++});
++
++it("a pause at rest eases to a stop on every refresh, and draws nothing after it", () => {
++    const f = field(30);
++    run(REST);
++    f.life.suspend("manual");
++    expect(f.draws(0.3)).toBe(36);
++    run(0.3);
++    expect(f.draws(4)).toBe(0);
++    expect(timers.size).toBe(0);
++    f.life.resume("manual");
++    expect(f.draws(1)).toBeGreaterThanOrEqual(HZ);
++    f.life.dispose();
++});
++
++it("a hidden tab draws nothing and holds no timer, and its return draws at once", () => {
++    const f = field(30);
++    run(REST);
++    run(1 / HZ);
++    hidden = true;
++    fire("visibilitychange");
++    expect(f.draws(4)).toBe(0);
++    expect(timers.size + frames.size).toBe(0);
++    const held = f.times.at(-1)!;
++    hidden = false;
++    fire("visibilitychange");
++    expect(f.draws(1)).toBeGreaterThanOrEqual(HZ);
++    expect(f.times.find((t) => t > held)! - held).toBeLessThan(0.02);
++    f.life.dispose();
++});
++
++it("reads the same field time at a wall time, whatever the rate", () => {
++    const idle = field(30);
++    const full = field();
++    run(REST + 5);
++    // Both have drawn within one idle frame of now.
++    expect(Math.abs(idle.times.at(-1)! - full.times.at(-1)!)).toBeLessThan(0.034);
++    fire("pointermove");
++    run(1 / HZ);
++    expect(idle.times.at(-1)!).toBeCloseTo(full.times.at(-1)!, 6);
++    idle.life.dispose();
++    full.life.dispose();
++});
++
++it("under reduced motion paints one still and holds no timer", () => {
++    reduced = true;
++    const f = field(30);
++    run(REST);
++    expect(f.times.length).toBeLessThanOrEqual(1);
++    expect(timers.size).toBe(0);
++    f.life.dispose();
++});
++
++it("a dispose at rest leaves no timer, frame or listener", () => {
++    const f = field(30);
++    run(REST);
++    run(1 / HZ);
++    f.life.dispose();
++    expect(timers.size + frames.size).toBe(0);
++    for (const set of listeners.values()) expect(set.size).toBe(0);
++});
