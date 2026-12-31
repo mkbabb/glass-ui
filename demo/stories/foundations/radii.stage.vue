@@ -1,15 +1,13 @@
 <script setup lang="ts">
-// Radii's stage: each corner rung as one filled shape, at natural size. The fill is
+// Radii's stage: each corner glass draws, by its token, as one filled shape, at natural size. The fill is
 // mixed from the ink, so the corner reads against the stage plate in both themes.
 
 const RUNGS = [
-    { cls: "rounded-sm", label: "4" },
-    { cls: "rounded-md", label: "6" },
-    { cls: "rounded-lg", label: "10" },
-    { cls: "rounded-xl", label: "12" },
-    { cls: "rounded-2xl", label: "16" },
-    { cls: "rounded-3xl", label: "24" },
-    { cls: "rounded-full", label: "Full", wide: true },
+    { cls: "rounded-mark", label: "8" },
+    { cls: "rounded-pill", label: "16" },
+    { cls: "rounded-surface", label: "20" },
+    { cls: "rounded-dialog", label: "28" },
+    { cls: "rounded-control", label: "Full", wide: true },
 ] as const;
 </script>
 
@@ -25,7 +23,7 @@ const RUNGS = [
 <style scoped>
 .radii-stage {
     display: grid;
-    grid-template-columns: repeat(7, auto);
+    grid-template-columns: repeat(5, auto);
     justify-content: center;
     align-items: end;
     gap: var(--sp-5);
@@ -57,13 +55,13 @@ const RUNGS = [
 
 @container (inline-size < 60rem) {
     .radii-stage {
-        grid-template-columns: repeat(4, auto);
+        grid-template-columns: repeat(3, auto);
     }
 }
 
 @container (inline-size < 26rem) {
     .radii-stage {
-        grid-template-columns: repeat(3, auto);
+        grid-template-columns: repeat(2, auto);
         gap: var(--sp-4);
     }
     .radii-plate {

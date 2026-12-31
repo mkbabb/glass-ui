@@ -9,7 +9,7 @@ import { Card } from "@mkbabb/glass-ui/card";
 <\/script>
 
 <template>
-    <Card tier="floating">
+    <Card class="shadow-cartoon-md">
         <slot />
     </Card>
 </template>`;
