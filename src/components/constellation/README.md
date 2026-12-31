@@ -188,7 +188,7 @@ frames a second it runs slow, so a leg and a rest take longer than their `durMs`
 | `warpSettled` | `warpSettled(): boolean` | `true` when the warp spring has arrived on its target, or when no warp is active. A consumer can poll it to drive a “warping…” indicator. |
 | `pinNode` | `pinNode(idx: number): void` | imperatively re-point the pinned node (G1) — `idx` is HELD by every step pass; `idx < 0` clears the pin. A `pinnedDrift` starts afresh on the new pin, anchored where it stands and resting before its first leg. The node already pinned changes nothing, and its leg runs on |
 | `holdWellAt` / `releaseWell` | `(x, y) => boolean` / `() => void` | imperatively arm/release the gravity-well at a canvas-local point (the test/debug seam; no-op when `gravityWell` is off) |
-| `pause` / `resume` | `() => void` | hold the field still where it is, and run it on from there. A held field still repaints a change of colour or size, and finishes a change of `count`, `seed`, `link` or `opacityCeiling` it was easing in. `resume` does not thaw a `freeze` |
+| `pause` / `resume` | `() => void` | ease the field to a stop in 0.4 seconds, and run it on from there. A held field still repaints a change of colour or size, and finishes a change of `count`, `seed`, `link` or `opacityCeiling` it was easing in. `resume` does not thaw a `freeze` |
 
 ### `ConstellationField`
 
