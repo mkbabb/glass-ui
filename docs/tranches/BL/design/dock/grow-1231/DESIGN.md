@@ -1,5 +1,9 @@
 # A dock that grows into its panel, and one law for everything that opens
 
+> 2026-12-31 10:49 EST: OWNER-0740.md and GROW.md win over this text. The windows ("The cut") are dropped for one `clip-path`, and the corner is rounder while the plate is small.
+> Round 2, same day: three rules were added after the review, and are written in their places below: when the glass changes strength ("The travel"), what lies on the button's spot ("Role and keys"), and a theme row that needs no `shape` ("The theme row").
+> Round 3, same day: a theme that turns while the plate is up ("The travel").
+
 2026-12-31 06:49 EST (`date`). Design seat, claude-fable-5-2 by its own system identity. No browser was launched; nothing was built. A number is arithmetic (`node design/frames.mjs`, its output `design/frames.log`, cited `fr:` and a section), a line of source, or another seat's reading, named. Figure: `figure.svg` (`node design/figure.mjs`; `figure.png` is ImageMagick's drawing of it). `R:` is `src/` at release/11.5.0's head, 4da7093f5; `S:` `~/.dev-logs/glass-studies-1230/SURFACES.md`; `O:` `../owner-1229/`; `AP:`, `BR:`, `OR:` atlas's `owner-1230/APPLE.md`, `BRAND.md`, `ORDER.md`; `IN:` `INBOUND-BM.md`.
 
 **His words** (`OR:102`): "this should be a dock and our container item should grow from that, communicate with glass-ui". Minutes later he widened it to all of glass-ui: what is pressed grows into what it opens, as in iOS 27, and nothing teleports. That it goes back the same way is the sessions' reading and Apple's rule (`AP:22`).
@@ -72,13 +76,23 @@ A row that closes its plate and opens another hands the box on; the second goes 
 | 10, 167 | 358 × 750 | | rows 8 to 11 came in under the foot | |
 | 16, 267 | 358 × 812 | | 12.9 of 20; the list scrolls | windows off; the plate's border is the edge |
 
+**The glass keeps the panel's strength for all but the last stretch.** Between the dock's strength and the panel's, any strong colour underneath lights up (a red block read 128 of 255 where the panel at rest lets 73 through). So the wash is whole once the cut stands one dock-height past the dock, and 0.70 of it a third of that way: on the way out it is there by the first or second frame, on the way back it leaves over the last 60 px. Glass that no dock lends comes and goes over the same stretch.
+
+**The button's picture on the way back wears the fill the button will have**: closed, and under a mouse if one still rests there. When the button is back it goes on from that fill in 120 ms, so a mouse that came or went is no step. The trip ends when the box is home, not when the spring's unseen swing has died away.
+
 Largest step a frame: 0.27 of a leg, 0.35 of a fade. The inline edge takes 8 frames, the block edge 16, a fade 5 or more (`fr:` 1, 2a, 3). **Turned round** at 100 ms the foot goes on 29 px, repasses that place in 33 ms and is home 276 ms after the turn (`fr:` 3).
+
+**A theme may turn while the plate is up,** and a theme row in the panel does just that. The plate wears two glasses, the dock's and its own, so both are read again when either changes and before the way back: at rest it crosses to the new theme in 180 ms, in flight the trip goes on in the new colours.
 
 **Corners.** `side` is the way it grows, `align` the corner it shares: down and inward from a top corner, up from a bottom one, mirrored right to left; inside the window less 16 px (`R:components/popover/PopoverContent.vue:108`) and the safe areas.
 
 **The long panel** (`fr:` 2a, 2b): a head of the dock's height (title, close); a 48 px search field; one scrolling list of a 124 px theme block and 20 rows of 44, showing 12.9 rows at 844 and 8.9 at 667. The field stands 72 to 120 px down, so a keyboard does not move it; the foot is held 8 px over the keyboard by one write a `visualViewport` resize, as the Sheet does (`R:components/sheet/SheetContent.vue:510`). Keyboards of 336 and 260 px (taken, not read) leave 8.3 and 6.0 rows. From a bottom corner the field is the row nearest the dock and the plate rides up (`AP:172`). Its text is 16 px (`AP:179`).
 
-**Role and keys.** A panel with a field or a theme row is a `Popover`: `role="dialog"`, not modal, named, and a theme chosen does not close it (`OR:46`); a `DropdownMenu`, `role="menu"`, is for commands alone. Enter or Space opens; focus goes to the close, the plate's first control, and Tab stays inside (`PopoverContent.vue:327`); Escape, a press outside or the close sends it back and focus to the trigger, which keeps its name, `aria-expanded` and `aria-controls` (`R:components/popover/PopoverTrigger.vue:39`). Windows add no role, name or tab stop. Reduce Motion: a fade in place, 150 ms. Forced colours: `Canvas`, `CanvasText`, a 1 px edge in every frame.
+**Role and keys.** A panel with a field or a theme row is a `Popover`: `role="dialog"`, not modal, named, and a theme chosen does not close it (`OR:46`); a `DropdownMenu`, `role="menu"`, is for commands alone. Enter or Space opens; focus goes to the close, the plate's first control, and Tab stays inside (`PopoverContent.vue:327`); Escape, a press outside or the close sends it back and focus to the trigger, which keeps its name, `aria-expanded` and `aria-controls` (`R:components/popover/PopoverTrigger.vue:39`). 
+
+**What lies on the button's spot.** A second press there never runs what came in under the hand. While the plate moves, a press on the button's box turns it round, whatever is drawn there. At rest a panel's site puts its close there. A menu is made of commands alone, so the plate keeps a line for the button itself: as high as the button, its name at one end, a close where its glyph stood, at the plate's top or foot, whichever is over the button. A press on the line closes the menu; the rows scroll past it. The line is drawn for the eye and the hand (`aria-hidden`): the menu's name, keys and rows are what they were, and Escape closes it.
+
+The plate's parts add no role, name or tab stop. Reduce Motion: a fade in place, 150 ms. Forced colours: `Canvas`, `CanvasText`, a 1 px edge in every frame (in flight the line is a background, so the edge sets its own colour there).
 
 ## The one new name
 
@@ -103,7 +117,7 @@ The close, 40 px and 8 px in, stands on the trigger's centre. On published 11.4.
    White      Paper       Dark
 ```
 
-**A:** a `ToggleGroup`, `type="single"`, `shape="cell"`, "a picture over a name" (`R:components/toggle-group/README.md:13`). Each picture is a page of 109 by 60 px wearing its theme's class, so its ground, the ink of "Aa" and the rule's accent are that theme's tokens. At 6,540 px² each, White and Paper, 3.6 L* apart (`fr:` 4), are told at a glance. **B:** a strip of names after 16 px dots of ground; the two pale dots read as one, like the suns (`OR:101`). A is chosen.
+**A:** a `ToggleGroup`, `type="single"`, whose items the site's sheet stands in a column, a picture over a name (`sunday/panel.css`, `.themes`). `shape="cell"` does the same from 11.5.0 (`R:components/toggle-group/README.md:13`), but 11.4.2 and the new dock's tree have no such value, so the recipe does not ask for it. Each picture is a page of 109 by 60 px wearing its theme's class, so its ground, the ink of "Aa" and the rule's accent are that theme's tokens. At 6,540 px² each, White and Paper, 3.6 L* apart (`fr:` 4), are told at a glance. **B:** a strip of names after 16 px dots of ground; the two pale dots read as one, like the suns (`OR:101`). A is chosen.
 
 ## Gates
 

@@ -1,0 +1,21 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ba03a7aa0..fe1bfa0cd 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -400,6 +400,16 @@ Changed:
+   scroll from a jump by a wheel or touch in the last 100ms, so on a page with a 100ms frame it glided
+   some steps of one scroll. It counts two frames instead. Each step is still drawn in one frame, so on
+   such a page the ring moves in jumps of one size.
++- `Popover` and `DropdownMenu` take `grow`: the plate opens from the glass that holds its trigger, laid over it
++  corner on corner, and goes back into it when it closes. A dock whose one seat is the trigger becomes the panel;
++  a trigger among other seats, or outside a dock, grows from its own box. A round seat stays
++  round while the plate is small, and its corner comes down to the seat's own as it opens. Nothing in the plate is
++  scaled, a press on the button's place in flight turns it round from where it is, and Reduce Motion crossfades it
++  in place. A menu keeps a line as high as its button, with the button's name and a close where its glyph stood, so a
++  second press closes it and never picks a command. `side` says which way it
++  grows and `align` which corner it shares; the two offsets aren't read. It's off by default, and no other menu
++  changes. On 11.4.2 and before the prop does nothing and writes no attribute.
++- `playSpring` can move `clip-path`, and takes a `tolerance`.
+ 
+ ### Engagement
+ 
