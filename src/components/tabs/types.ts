@@ -85,13 +85,12 @@ export interface SegmentedTabsProps<V extends string = string> {
      */
     responsive?: boolean | SegmentedTabsResponsive<V>;
     /**
-     * Motion weight. `full` (default) lets the pill indicator follow a pointer
-     * and settle to the nearest tab, at its own size. Drag supplements the
-     * fully operable click and keyboard path; it is never the sole selection method.
-     * `reduced` and `off` use the click-only strip while preserving roving focus.
-     * Underline has no draggable indicator. Reduced-motion preference forces
-     * `full → reduced`.
+     * The pill's mark is a lens a hand can lift: pressed or slid along the strip it stands out,
+     * magnifies what it covers and follows; let go, it lands on the nearest tab. It adds to the
+     * press and the keys and replaces neither. On unless `false`.
      */
+    lens?: boolean;
+    /** Motion weight. Reduced motion forces `full → reduced`: the lens crosses in place. */
     motion?: Motion;
     class?: HTMLAttributes["class"];
 }

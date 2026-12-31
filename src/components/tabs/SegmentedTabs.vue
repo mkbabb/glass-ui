@@ -27,11 +27,10 @@ import {
 // indicator always measures via JS, so Chrome and Safari paint the same pixels by
 // construction.
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
-import { useTabDragMorph } from "./composables/useTabDragMorph";
+import { useStripLens } from "./composables/useStripLens";
 import { useTabResponsive } from "./composables/useTabResponsive";
 import { useStripReading } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
-// Motion weight is the sole drag-enrichment axis.
 import { useMotionAxis } from "../_shared/useMotionAxis";
 
 const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
@@ -39,9 +38,9 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
     orientation: "horizontal",
     activation: "automatic",
     responsive: false,
+    lens: true,
 });
 
-// Resolved `full` motion arms drag enrichment; the other modes keep selection intact.
 const motionAxis = useMotionAxis(() => props.motion);
 
 // Vue 3.5 defineModel — single-select, typed by the options' value union `T`
@@ -110,6 +109,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
     vertical: isVertical,
     activation: computed(() => props.activation),
     containerRef,
+    scroller: () => scroller(),
     indicatorRef,
     buttonRefs,
 });
@@ -135,23 +135,19 @@ onBeforeUpdate(() => {
 });
 
 
-// ── Liquid tab motion ───────────────────────────────────────────────────
-//
-// The drag-morph wiring (the center-anchored snap targets, the `useDragMorph` call,
-// the option/axis refresh watchers) lives in the colocated
-// `useTabDragMorph` composable. The SFC binds `drag.dragging` and `dragEnabled`;
-// useElementMorph owns
-// the gesture transform.
-// template; the drag is the `pill` material ONLY + the `:draggable` opt-in.
-const { dragEnabled, drag } = useTabDragMorph({
-    indicatorRef,
-    isVertical,
-    isUnderline,
-    // Drag arms only for resolved `full` motion.
-    draggable: () => motionAxis.armed.value,
-    stripOptions,
-    buttonRefs,
-    model,
+// THE LENS: the pill's mark, laid over the row (useStripLens). The measured indicator stays the
+// strip's one record of where the selected tab is, and the underline's own mark.
+const lensRef = ref<HTMLElement | null>(null);
+const lensOn = computed(() => props.lens && !isUnderline.value && (props.motion ?? "full") === "full");
+const { held, scroller } = useStripLens({
+    strip: containerRef,
+    port: portRef,
+    lens: lensRef,
+    tabs: buttonRefs,
+    selected: () => stripOptions.value.findIndex((option) => option.value === stripModel.value),
+    vertical: () => isVertical.value,
+    on: () => lensOn.value,
+    select: (idx) => select(stripOptions.value[idx]!.value, idx),
 });
 
 // The mobile Select emits an untyped value; it resolves through the options, so
@@ -207,6 +203,8 @@ function onMobileUpdate(value: unknown) {
         :data-motion="motionAxis.dataMotion.value"
         :data-shape="barShape"
         :data-overflow="strip.overflow.value"
+        :data-draggable="lensOn || undefined"
+        :data-held="held || undefined"
         :style="motionAxis.hostStyle.value"
         :class="
             cn(
@@ -250,9 +248,8 @@ function onMobileUpdate(value: unknown) {
         >
             <!-- THE ONE indicator node — both materials, every engine, always present.
                  `aria-hidden` because it is pure decoration and would otherwise be a
-                 non-`tab` element child of a `role="tablist"`. When draggable it carries
-                 the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
-                 grabbed state; the shared morph engine owns its compositor offset. -->
+                 non-`tab` element child of a `role="tablist"`. The pill's is not painted:
+                 its mark is the lens, below. -->
             <div
                 ref="indicatorRef"
                 aria-hidden="true"
@@ -265,8 +262,6 @@ function onMobileUpdate(value: unknown) {
                     // pill is glass; the underline composes the shared paper ink-mark
                     // register, which this makes its FIRST real class consumer.
                     isUnderline ? 'paper-ink-mark' : 'glass-capsule',
-                    dragEnabled && 'glass-drag-grabbable',
-                    dragEnabled && drag.dragging.value && 'glass-drag-lift',
                 ]"
                 :style="singleSliderStyle"
             />
@@ -311,6 +306,25 @@ function onMobileUpdate(value: unknown) {
                     </slot>
                 </button>
             </template>
+
+            <!-- The lens, over the row: two windows, the row again in the full ink, and its line. -->
+            <div v-if="!isUnderline" ref="lensRef" class="glass-lens segmented-lens" aria-hidden="true" inert>
+                <div class="glass-lens__near">
+                    <div class="glass-lens__far">
+                        <div class="glass-lens__row">
+                            <span v-for="option in stripOptions" :key="option.value" class="segmented-lens__tab">
+                                <span>
+                                    <slot name="option" :option="option" :active="true">{{ option.label }}</slot>
+                                </span>
+                            </span>
+                        </div>
+                        <div class="glass-lens__edge">
+                            <div class="glass-lens__line"></div>
+                            <div class="glass-lens__cap"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </template>

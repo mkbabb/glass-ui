@@ -183,10 +183,10 @@ src/components/tabs/
 │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
 │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
 │   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
-│   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
+│   └── useStripLens.ts        # the mark: a lens that travels, stretches and can be lifted
 ├── styles/
-│   ├── segmented.css          # the material grammar, the glide and the rest paint
-│   └── drag.css               # the liquid-tab drag affordance + travel occlusion
+│   ├── segmented.css          # the strip, its lens and the rest paint
+│   └── drag.css               # the `.glass-drag-*` classes the sortable list uses
 └── index.ts                   # the package barrel
 ```
 
@@ -223,8 +223,11 @@ edit. A consumer row that wants the same colour-only hover writes
 - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
   not hand-roll a second keyboard handler.
-- `useTabDragMorph` — the `:draggable` pull/drag-to-morph liquid-tab gesture,
-  composing the shared `useDragMorph` primitive. Do not fork a second drag engine.
+- `useStripLens`: the soft mark over the row. A second row of words, in the chosen ink, shows
+  only where the lens lies. A hand lifts it by a press on the chosen tab or a slide from any tab
+  (`lens`, on by default): it stands 6 px past the strip, shows its words 1.15 times larger, follows,
+  and lands on the nearest option. In a strip that pans, the chosen tab alone gives it. The motion is
+  `composables/motion/morph/lens.ts`, which the dock's places share. Keys and ARIA are the strip's own.
 
 ---
 

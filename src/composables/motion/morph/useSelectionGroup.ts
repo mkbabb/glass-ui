@@ -84,6 +84,8 @@ export interface UseSelectionGroupParams<O extends SelectionOption> {
     activation?: ComputedRef<TabActivation> | TabActivation;
     /** The container scroller root (observed by the indicator's ResizeObserver). */
     containerRef: Ref<HTMLElement | null>;
+    /** What scrolls the items, where for a time it is not the container. */
+    scroller?: () => HTMLElement | null;
     /**
      * The traveling-indicator element (the measured node). Omit (or leave null) for
      * a group with no glide indicator at all (a plain toggle row). ~~The MEASURE does not no-op, and BK #84's rewording asserted
@@ -181,6 +183,7 @@ export function useSelectionGroup<O extends SelectionOption>(
 
     const { singleSliderStyle } = useSelectionIndicator<O>({
         containerRef,
+        scroller: params.scroller,
         indicatorRef: indicatorRef ?? { value: null } as Ref<HTMLElement | null>,
         buttonRefs,
         options,
