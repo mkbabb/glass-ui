@@ -499,8 +499,10 @@ const cornersOf = (el: Element) => {
 };
 function readCorners() {
     const plate = resolveContentEl();
-    const halo = sibling(plate?.nextElementSibling ?? null, "glass-graded-halo");
-    if (!plate || !halo) return;
+    // None on a server, which has no element to ask about.
+    if (!plate) return;
+    const halo = sibling(plate.nextElementSibling, "glass-graded-halo");
+    if (!halo) return;
     const copied = halo.hasAttribute("data-corners");
     halo.removeAttribute("data-corners");
     const corners = cornersOf(plate);
