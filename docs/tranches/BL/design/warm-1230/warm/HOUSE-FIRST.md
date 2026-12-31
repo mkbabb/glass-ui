@@ -3,6 +3,6 @@
 The owner's order: the house, then SCI (atlas), then gaggle, then the rest; and glass, "which everyone uses". So glass goes on, ONE heavy run at a time across all of its lanes:
 
 - Every heavy or browser run of yours goes through `guarded --exclusive glass ...`, so that glass's lanes wait for each other. A WebKit run keeps `--exclusive webkit`, and only one your verdict turns on.
-- No full test suite, no long film and no measuring under load before tonight. Short builds one at a time.
+- The general hold ended at 06:59: a suite, a film or a measurement your verdict needs may run, one at a time, through the lock.
 - From 09:00 a house install runs. If `~/Programming/glass-ui/docs/tranches/BL/driver/HOLD` exists, start no heavy or browser run until it is gone; read and write code meanwhile. Kill nothing halfway.
 - A gate you could not read is named in your record; do not wait hours for it.
