@@ -1,3 +1,9 @@
 # One more for the new dock (2026-12-31 06:14, from the orchestrator)
 
 Another site found that a selector ending in a bare tag after `:has()` restyled every drawing on the page at each change of the tree. A search by pattern finds none in release/11.5.0 and one in the arm: `src/components/dock/styles/run.css:610`, `.glass-dock .dock-run:has(~ .glass-lens[data-slides]) ... svg`. Read what it costs on a page with 100 SVGs, before and after it ends in a class or an attribute the dock writes; cure it in row 1's patch if the figure moves, and say so either way. No script in `src/` writes an inherited property on the page's root during a scroll, by the same kind of search; row 3's map confirms it.
+
+## The grasp's bare `:has()` (2026-12-31 07:15)
+
+The value.js session's reading of the built sheets, checked here in the source: `src/styles/glass/grasp.css` lines 99 and 197 (release/11.5.0; 99 and 190 in the arm), with 188 to 211, begin at `:has(> .glass-grasp-carrier[data-grasp="grasp"])` or `:not([data-held]):has(...)`, with nothing that names the element. In `src/` only the dock renders a carrier (`GlassDock.vue:743` and `:934`). Measure, on a page of 2,000 elements with and without a dock, what a change of the tree and a class toggle cost with the rules as they are and with the subject named, in Chromium's trace; WebKit once if the lock is free. If the figure moves, name the subject in a way that keeps a site's own carrier working (read whether the README or CHANGELOG offers it to sites) and cut `rows/4-grasp-1150.patch` and its twin for the arm. If it does not move, say so and leave the sheet alone. It does not hold 11.5.0 or row 1.
+
+`--dock-morph-t` (inherited, written each frame of a fold in 11.x) needs nothing: the faces inside the dock read it for their fades (`layers.css:227, 231`), and the arm no longer writes or registers it. Say that in the map.
