@@ -70,7 +70,9 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
   open.
 
 `ControlsDock` is the corner preset for a few action seats: with one control it is that
-control and never folds; with two or more it folds at every width. A row of controls
+control and never folds; with two or more it folds at every width, to a circle that
+holds its `collapsed` slot: give it an icon there
+(`<template #collapsed><SlidersHorizontal /></template>`), or the circle is empty. A row of controls
 that must never fold stays a `GlassDock` with `:collapse="false"`. Its `corner` names the
 corner it sits in, and `within` what that corner belongs to: `"viewport"` (the default)
 is fixed to the window and never moves with a scroll, which is what a page's top-right

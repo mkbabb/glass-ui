@@ -55,11 +55,52 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 /* now: the glass is one layer, and these are what a site sets on it */
 .site-dock { --dock-strength: 0.85; --dock-capsule-gap: 0.75rem; }
 .dark .site-dock { --dock-strength: 0.8; }
+/* its place is yours: 16 px in from each side, or a long row takes a phone's whole width */
+.site-dock { position: fixed; inset-inline: 1rem; bottom: 1rem; margin-inline: auto; width: fit-content; }
 ```
 
 Each page is a `DockControl`, since the chosen seat's fill, its heavier word and the quieter ink of
 the others are the control's. A bare link in the run took a mark from the dock in 11.4.2; now it
 takes none at rest. A `RouterLink` with `custom` writes no `aria-current`, so the control does.
+
+### A menu in the dock
+
+```vue
+<script setup lang="ts">
+import { Ellipsis } from "@lucide/vue";
+import { DockTrigger } from "@mkbabb/glass-ui/dock-trigger";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@mkbabb/glass-ui/menu";
+</script>
+
+<!-- in the dock's row -->
+<DropdownMenu>
+  <DockTrigger for="dropdown" aria-label="More"><Ellipsis /></DockTrigger>
+  <DropdownMenuContent><DropdownMenuItem @select="share">Share</DropdownMenuItem></DropdownMenuContent>
+</DropdownMenu>
+```
+
+`DockTrigger` is the menu's trigger itself: put no `DropdownMenuTrigger` round it. Write `for` every
+time: `"dropdown"` in a `DropdownMenu`, `"popover"` in a `Popover`, `"select"` in a `Select`. Without
+it the trigger is a select's, as in 11.4.2, and in a `DropdownMenu` it throws
+`Injection ... SelectRootContext ... not found` and the page stays blank.
+
+### A corner dock
+
+```vue
+<script setup lang="ts">
+import { Pencil, Ruler, SlidersHorizontal } from "@lucide/vue";
+import { ControlsDock, DockControl } from "@mkbabb/glass-ui/dock";
+</script>
+
+<ControlsDock label="Page tools" corner="top-end">
+  <DockControl aria-label="Edit"><Pencil /></DockControl>
+  <DockControl aria-label="Measure"><Ruler /></DockControl>
+  <template #collapsed><SlidersHorizontal /></template>
+</ControlsDock>
+```
+
+With two controls or more it folds to a 52 px circle, and `#collapsed` is the icon in it. Leave the
+slot out and the circle is empty. With one control it never folds and needs no icon.
 
 ### The parts
 
@@ -77,13 +118,16 @@ takes none at rest. A `RouterLink` with `custom` writes no `aria-current`, so th
 | `GlassDock` events | none, before or now. Its ref keeps eight: `expanded`, `isPinned`, `isHeld`, `isTransitioning`, `expand`, `collapse`, `keepOpen`, `release`. `graspHeld` is gone from it; `data-held` on the dock says the same |
 | `Popover` `keep-dock-open` | not read: a popover, menu, select or sheet opened inside a dock holds it open by itself. One opened by a control you teleport in still needs `keepOpen()` and `release()`, or `DockOutlet` |
 | a press outside waited while `keepOpen()` held the dock | the press folds it; `keepOpen()` holds off the wait after a leave alone |
+| a dock that keyboard focus opened, and that folded by itself under a resting pointer, stayed folded when the pointer moved inside it | the move opens it again after `--dock-intent`. After Escape or `collapse()` it stays folded until the pointer leaves and comes back, or presses |
+| while a dock opened by a press, its capsule took presses | it takes none until the opening ends or the pointer moves 6 px, as after a hover; the press lands on the dock. A finger's long press is the exception |
 | `DockControl` `as`, `as-child` | not props any more. `as="a"` with an `href` still works; `as-child` does not |
+| `DockTrigger` `for="dropdown"` drew no arrow | in the dock's row it draws one, as a select does; hide `.dock-select-trigger__chevron` to be without it. A trigger's words are `--type-small`, as a place's are; a size of yours has to be outside any layer to win |
 | `DockSeparator` `anchor` | gone |
 | `DockLayerGroup` `orientation`, `switcher-position`, `motion` | gone: it takes its dock's axis |
 | `DockBackgroundToggle` | gone: a `DockControl` with `:active` that calls your `pause()` and `resume()` |
 | `useDockContext`, `provideDockContext`, `DOCK_CONTEXT_KEY` | gone from `/dock`; `useOptionalDockContext` stays |
 | `useDockCtaReceive` from `/dock` | from `/motion` |
-| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds |
+| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds; two or more need a `#collapsed` icon (above) |
 | | `DockOutlet`, new: `<DockOutlet to="my-dock" region="run">` puts a page's controls in the `GlassDock` with that `id` |
 
 ### What a site's CSS can reach
@@ -131,6 +175,7 @@ The page's card colour at 80 % in light and 78 % in dark, over a 10 px blur; wha
 
 - **A site may set, on the dock:** `--dock-strength` (0.8, 0.78; for dark, set it under `.dark`), `--dock-ink`, `--seat-tone`, `--dock-hover-step`, `--dock-capsule-gap`, the density names above. Glass's own rules are in a layer, so a rule of yours outside any layer wins.
 - **Leave alone:** anything that starts `--_`.
+- **A slider or a progress bar in the dock:** the glass is near the card's own colour now, so an empty track you painted for the old grey dock may not show. Set `--glass-slider-track-background` on `.glass-dock` to about 14 % of the ink.
 - `backdrop-mode="static"` is solid card with no blur. For a dock that lies on a card of yours, hide its `.dock-glass` and set `--dock-ink` to the card's ink.
 
 ### Page changes
@@ -147,6 +192,8 @@ Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages thr
 | `--glass-shadow-capsule` | nothing: `.glass-capsule` casts no shadow |
 | `--glass-rim-top`, `--glass-rim-bottom`, `--glass-specular-*` | nothing: no painted light. An edge is `--glass-border-*` |
 | `--chrome-shadow-lift`, `--scale-press-dock`, `--dock-resize-spring`, `--tab-track-recess-ink` | nothing |
+| `--field-h`, the hue behind an open Select's list | nothing: no colour is painted there |
+| `--btn-hover-color`, a dock seat's ink under the pointer | nothing: a hover fills the seat by `--dock-hover-step` and leaves its ink. `--dock-ink` sets the ink |
 
 ### Corners, pads and shadows
 

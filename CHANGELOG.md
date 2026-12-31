@@ -30,7 +30,14 @@ MIGRATION.md's section for this version lists each, and moves a dock from that p
 - **A menu, select, popover, dialog or sheet opened from a dock holds it open** by itself.
 - **A press outside folds the dock even while `keepOpen()` holds it.** A hold now answers the wait
   after a leave, and nothing else.
-- **`ControlsDock`**, new: a corner dock for up to six controls. **`DockOutlet`**, new: it puts a
+- **A menu's trigger draws an arrow** in a dock's row, as a select's does: `DockTrigger` with
+  `for="dropdown"`.
+- **A dock that focus opened and that folded by itself** under a resting pointer opens again when the
+  pointer moves inside it.
+- **A capsule takes no press while its dock opens**, after a press as after a hover, until the
+  opening ends or the pointer moves 6 px.
+- **`ControlsDock`**, new: a corner dock for up to six controls. With two or more it folds, and needs
+  a `#collapsed` icon. **`DockOutlet`**, new: it puts a
   page's controls in a dock elsewhere in the tree, with the dock's context.
 - **A run is announced once**, as in 11.4.2, and a nested dock leaves it to the dock that holds
   the seat.
