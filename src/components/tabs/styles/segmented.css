@@ -403,7 +403,13 @@
     .segmented-tabs:not(.dark *) .segmented-lens {
         --_segmented-edge: 0.72;
     }
-    .segmented-tabs[data-lensed] {
+    .segmented-tabs[data-lensed="goes"] .segmented-tab[data-active] {
+        &,
+        svg {
+            transition: none !important;
+        }
+    }
+    .segmented-tabs[data-lensed=""] {
         cursor: grabbing;
         & .segmented-indicator {
             visibility: hidden;

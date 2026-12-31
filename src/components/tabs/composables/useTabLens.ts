@@ -54,7 +54,16 @@ export function useTabLens(o: UseTabLensOptions): { scroller: () => HTMLElement 
         pans: () => (o.strip.value?.hasAttribute("data-overflow") ? stage.scroller() : null),
         choose: o.select,
         stage: stage.set,
-        drawn: (now) => o.strip.value?.toggleAttribute("data-lensed", now),
+        drawn(now) {
+            const strip = o.strip.value;
+            strip?.setAttribute("data-lensed", now ? "" : "goes");
+            if (now) return;
+            // The selected word has its ink back in the frame the lens goes: its style is worked
+            // out here with no transition, so none is left to start.
+            const tab = o.tabs.value[o.selected()];
+            if (tab) void getComputedStyle(tab).color;
+            strip?.removeAttribute("data-lensed");
+        },
     });
     let gone = false;
     const arrive = (e: PointerEvent): void => {
