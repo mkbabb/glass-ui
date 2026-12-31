@@ -100,14 +100,14 @@ Select triggers styled by your own CSS or classes. Both are described below.
 
 ### Sheet
 
-- **One inline style write costs a page less.** Four rules for a bottom sheet's header
-  tested the `style` attribute, so each time a script wrote an inline style anywhere, the
-  browser looked back over the ancestors of the element it wrote to, with no sheet open.
-  Springs, sliders and docks write on every frame. In glass's demo, in Chromium at a
-  phone's size with the processor slowed four times, one write went from 2.7 ms to 0.04, and
-  the work of dragging a Slider from 1,039 ms to 834. A bottom sheet's leading header still shares the close button's row only while it
-  shows. In a server's markup, one that `v-show` hides now leaves the grip its row before the
-  page's script runs.
+- **One inline style write costs a page less.** Four rules for a bottom sheet's header tested
+  the `style` attribute, so each time a script wrote an inline style anywhere, the browser
+  looked back over the ancestors of the element it wrote to, with no sheet open. Springs,
+  sliders and docks write on every frame. In glass's demo, in Chromium at a phone's size with
+  the processor slowed four times, one write went from 2.7 ms to 0.04, and the work of
+  dragging a Slider from 1,039 ms to 834. A bottom sheet's leading header still shares the
+  close button's row only while it shows. In a server's markup, one that `v-show` hides now
+  leaves the grip its row before the page's script runs.
 
 ### Aurora, Blob and MusicStaff
 
