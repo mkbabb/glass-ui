@@ -61,3 +61,74 @@ Critic: claude-opus-5-6 by its own system identity; wrote none of the build. Rea
 ### Unread
 
 - WebKit by this seat; the build seat's held frames of 11:25 are on paper alone, so item 2 is unread there. Right to left. The count of layouts. The suites were not run again here.
+
+## Round 3, 2026-12-31 15:16 EST
+
+Critic: claude-opus-5-6 by its own system identity; wrote none of the build. Read: `ready/index.html` of 15:03, the six patches in `rows/`, the packed 12.0.0-dock.3 of 15:02 in a page of mine (`critic/r3/site/`), all in Chromium's GPU lane at a fifth of the speed where not said otherwise. Verdict: **holds after fixes.** The cures asked for are there. One fault in the shared piece blocks.
+
+### Blocking
+
+1. **A menu that grows from a button at its left has its line drawn 20 px off the glass, for the whole way out.** In the side dock of the packed build ("Tools", six rows, `side="bottom" align="start"`) a second, empty outline stands to the right of the plate from the first frame; from half way the panel has no right edge and its top and bottom lines run on past it, until it lands (`critic/r3/z-white-side.png`, `z-dark-side.png`; 390 the same, `z-w390-side.png`). At full speed: the glass ends at 114.3 px and the line at 134.1 at 31 ms, 130.2 and 150 at 248 ms, both at 130.2 only at rest (`critic/r3/side.log`). The way back is right. Cause, read in the source: `GrowPlate.vue`, `go()`, calls `seat()` and then `growth.open()` in the same task. `seat()` moves the close from the end to the start; that is drawn only after the trip has been measured, and `grow.css` takes the name's start padding away for it, 20 px. Where the button's line is the widest row, the plate is then 20 px narrower than the width the line was cut for. With a longer row ("Rename this view", "Download the whole table") the two agree to 0.2 px, and from a button at the end (the bottom dock) as well. So it is every short menu in a left dock or a left corner. The same lines are in `dock/grow-1231/grow-1150.patch`, whose rounds did not have a menu this narrow; it is in all three trees, so it would ship in 11.6.0 and in 12.0.0-dock.3. Cure to try, not tried here: let the head be drawn before the measure (`await nextTick()` between the two, with the check that it is still open), then cut the patches again and put it on the dock's branch as one more commit. One reading: `critic/r3/side.mjs`, first case.
+
+### The cures, read
+
+- **Dialog and Sheet in dark and light, 1440 and 390, out and back:** the plate is whole as it opens past the button; no page words are read through it and the two sets of words are never there together (`s-*.png`, `z-dark-back.png`, `z-paper-back.png`). Round in every frame looked at. Each goes back into its button, with nothing left behind and no error (`film.log`).
+- **Select at a fifth:** 2023 after Escape, 2021 after a pick, 2023 with the list taken away 300 ms into the close; the value stands still all the way (`z-select-escape.png`, `z-select-pick.png`, `film.log`).
+- **The title first:** yes for the record at 1440 and 390 and the Dialog at 1440 (`z-dark-row.png`, `z-390-row.png` out of the build seat's film, `s-dark-dialog.png`).
+- **A theme pressed in the open panel,** packed build, 390, both ways, full speed: glass and words are the new theme's in the first frame after the press, no empty frame, and the way back carries it (`t-wD.png`, `t-dW.png`).
+- **Turned round at 30, 90 and 200 ms,** the Dialog at full speed: opens again, closes, nothing left.
+
+### The patches and the commits
+
+- On clean trees out of git (`critic/r3/apply.sh`), with `-F0`: `grow-1150` and `family` on v11.5.0 at 5fd06aea8; `grow-1150`, `family-1160` and `changelog-1160` on release/11.6.0 at 551e81916; `grow-dock` and `family-dock` on a558b6453. No reject, no fuzz, no offset. The five shared files are the same bytes on all three. The sums in `ORDER.md` are right.
+- `src` on the branch is what the two dock patches give, byte for byte. Five commits, no attribution line, no tag. `last.sh`'s units: 3,525 pass, 4 expected to fail, 1 failed (the boot ceiling), so CLOSE-RECORD's "3529 of 3530" counts the four; the file was raised after and the whole suite not run again, as it says.
+
+### The bottom dock's menu, packed
+
+Round in every frame looked at, out and back, dark and white, 1440 and 390; the close is on the seat's centre; a second press closes it and picks nothing; a row picks; focus goes back to the seat (`menus.log`, `m-dark-foot.png`, `z-w-foot.png`).
+
+### Not blocking
+
+- **At 390 the title is not the first thing read** when the button is at the right: the Dialog shows "w?", then "his view?", and the Sheet "count." and its close; the whole title comes in the last third, about 95 ms in at full speed (`s-dark-390-dialog.png`, `s-paper-390-sheet.png`). `CHANGELOG.md`'s "Its title comes first" and CLOSE-RECORD's row are true at 1440 only. `heads` carries the plate by its top; carrying it by its start edge too would cure it.
+- A trigger that keeps `DockTrigger`'s chevron has its glyph 10 px left of the seat's centre, so the gear and the close cross side by side for about 30 ms at full speed. A round seat of one glyph, as MIGRATION writes it, does not.
+- After Escape the button's focus ring comes up while the plate still covers most of it, so a dark arc stands at one end (`z-paper-back.png`, close 613 to 747).
+
+### Unread
+
+WebKit by this seat (I looked at the build seat's `r3/w-menu.png` alone, which is right); types and suites on 11.6.0; the card; Reduce Motion after these edits.
+
+## Round 4, 2026-12-31 15:40 EST
+
+Critic: claude-opus-5-6 by its own system identity; wrote none of the build. It reads the one cure of build round 2 (`GrowPlate.vue`, `go()`) and what was cut again for it. Verdict: **clean.** Nothing blocks.
+
+### The cure, read on the packed 12.0.0-dock.3 of 15:28
+
+The package's `dist` is the same as the `dist` in the dock's tree, file by file. Page: `r4/site-out/index.html`, the same bytes as `ready/menu.html`.
+
+| Menu | Line off its glass, most in any frame, full speed | Film at a fifth, out and back |
+|---|---|---|
+| Side dock, "Tools", dark, 390 | 0.20 px of 86 frames | `critic/r4/s-side390.png` |
+| Side dock, white, 1440 | 0.19 px of 85 (it was 20) | `critic/r4/s-side1440.png` |
+| Bottom dock, "More", dark, 1440 | 0.09 px of 85 | `critic/r4/s-foot1440.png` |
+| Bottom dock, white, 390 | 0.27 px of 85 | `critic/r4/s-foot390.png` |
+| Side dock, dark, 390, WebKit 26.5 | 0.45 px of 43 | `critic/r4/s-wk.png` |
+
+Numbers: `critic/r4/read.log` and `wk.log`. In the frames looked at there is one outline, round, and it goes back into its button. Each run left no plate behind and gave no error.
+
+**WebKit's pictures show the page's words sharp through the plate, and that is the picture, not the glass.** A bare `div` with a 16 px backdrop blur in the same page shows them sharp as well (`critic/r4/ctl.png`), and the plate computes to `blur(22px) saturate(1.5)` (`ctl.log`). `design/dock/REGISTRY.md:504` has the same of `page.screenshot()`. So those pictures settle shape, line and trip in WebKit and say nothing of its blur.
+
+### The patches and the commits
+
+- Clean trees out of git, `-F0`, in the order of `ORDER.md`: v11.5.0 at 5fd06aea8, release/11.6.0 at 551e81916, and a558b6453. That branch moved at 15:36 to e67aef5f3 (the grounds and the lens); the same three apply there too with no reject, no fuzz and no offset, tried after. Types and suites were not run on that head. No reject, no fuzz, no offset; the six sums are the ones in `ORDER.md` and `CLOSE-RECORD.md`; the five shared files are the same bytes on all three (`critic/r4/apply.log`).
+- `src` and `tests` on the dock's branch are what the two dock patches give, but for the boot ceiling in `boot-graph.test.ts`, which has its own commit.
+- cb37ffb67 is the head, the tree is clean, nothing is pushed (the remote branch stands at a558b6453) and there is no dock.3 tag. The units file of `last.sh dock3-2` has 3531 of 3531 and no failure.
+- `ready/index.html` is the same bytes as the page read in round 3, so that round's reading of the Dialog, the Sheet, the Select and the record stands for it.
+
+### Not blocking
+
+- Round 3's three notes are as they were: part of the title first at 390 (CHANGELOG now says "opens from its title down"), the gear and the close crossing side by side in a trigger that keeps its chevron (`s-side390.png`, open 408), the focus ring early.
+- Right to left, read in the source and not tried: a menu whose site gives reka `dir="rtl"`, from a button at the right, also becomes 20 px narrower in `go()`, but there the plate hangs from its right edge, and the popper moves it only after its next measure. The trip may be measured 20 px off for a frame. With `dir` on `html` alone the plate stays left to right and is right (`critic/r4/rest.log`).
+
+### Unread
+
+The theme press in WebKit; Reduce Motion after these edits; the whole suites on 11.5.0 and 11.6.0, which the joining lane runs; a phone.
