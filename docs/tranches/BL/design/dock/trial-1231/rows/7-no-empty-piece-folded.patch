@@ -1,0 +1,64 @@
+--- a/src/components/dock/composables/useDockGlass.ts
++++ b/src/components/dock/composables/useDockGlass.ts
+@@ -147,14 +147,20 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         const gap = Number.parseFloat(getComputedStyle(o.glass.value!).scrollMarginTop) || 0;
+         if (at > 0) glass[k] = scene.pieces.get(all[at - 1]!)![k + 2]! + gap;
+         if (at < all.length - 1) glass[k + 2] = scene.pieces.get(all[at + 1]!)![k]! - gap;
+-        // A side dock's glass closes round its face, which stands at the chosen seat.
++        // Folded with nothing in it, the dock's own piece is the round end of the piece beside it.
+         const face = o.summary.value && scene.boxes.get(o.summary.value);
++        const held = [face, ...(["start", "end"] as const).map((key) => !scene.pieces.has(key) && o[key].value && scene.boxes.get(o[key].value))];
++        if (!posture && all.length > 1 && held.every((b) => !b || b[k + 2]! - b[k]! < 1)) {
++            const near = at > 0 ? all[at - 1]! : all[at + 1]!;
++            scene.pieces.set("glass", endOf(scene.pieces.get(near)!, k, at === 0));
++        }
++        // A side dock's glass closes round its face, which stands at the chosen seat.
+         if (standing() && face) {
+             const pad = face[1 - k]! - glass[1 - k]!;
+             [glass[k], glass[k + 2]] = [face[k]! - pad, face[k + 2]! + pad];
+         }
+         for (const key of joined) {
+-            scene.pieces.set(key, glass);
++            scene.pieces.set(key, scene.pieces.get("glass")!);
+             scene.pieces.set(key, beside(scene, order(scene), key)!);
+         }
+         if (posture && o.run.value)
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -43,6 +43,36 @@
+         padding-block-start: calc(var(--dock-padding-block) * var(--_across));
+         padding-inline-start: calc(var(--dock-padding-inline) * var(--_down));
+     }
++    /* Folded with nothing between them or beside them, the pieces that stay are the whole dock: no
++       room is kept for a piece of its own, which is drawn as the round end of the first. */
++    .glass-dock.glass-dock.glass-dock.collapsed[data-summary="empty"] {
++        &:not(:has(> .dock-persistent-start)):has(> .dock-persistent-end > .dock-separator:first-child) {
++            padding-block-start: calc(var(--dock-padding-block) * var(--_across));
++            padding-inline-start: calc(var(--dock-padding-inline) * var(--_down));
++            & > .dock-persistent-end.dock-persistent {
++                margin: 0;
++            }
++        }
++        &:not(:has(> .dock-persistent-end)):has(> .dock-persistent-start .dock-separator:last-child) {
++            padding-block-end: calc(var(--dock-padding-block) * var(--_across));
++            padding-inline-end: calc(var(--dock-padding-inline) * var(--_down));
++            & > .dock-persistent-start.dock-persistent {
++                margin: 0;
++            }
++        }
++        &:has(> .dock-persistent-start .dock-separator:last-child):has(> .dock-persistent-end > .dock-separator:first-child) {
++            & > .dock-persistent-start.dock-persistent {
++                margin: 0;
++            }
++            & > .dock-persistent-end.dock-persistent {
++                margin-block: calc(var(--_dock-gap) * var(--_down)) 0;
++                margin-inline: calc(var(--_dock-gap) * var(--_across)) 0;
++            }
++        }
++        &:has(> .dock-persistent-end > .dock-separator:first-child, > .dock-persistent-start .dock-separator:last-child) > .dock-controls {
++            margin: 0;
++        }
++    }
+     /* Beside a piece the run keeps the room its rings need, as at a bare end (run.css). */
+     .glass-dock.glass-dock > .dock-controls:has(+ .dock-persistent-end > .dock-separator:first-child) {
+         margin-block-end: calc(max(0px, var(--dock-run-reserve-block) - var(--_dock-pad)) * var(--_down));

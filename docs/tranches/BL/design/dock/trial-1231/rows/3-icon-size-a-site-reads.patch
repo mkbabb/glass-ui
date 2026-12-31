@@ -1,0 +1,16 @@
+--- a/src/components/dock/styles/density.css
++++ b/src/components/dock/styles/density.css
+@@ -165,10 +165,12 @@
+        rung block above: the concern is the resolution ELEMENT, not the rung, and it
+        keeps its own rationale beside it. */
+     .glass-dock {
++        /* Seven tenths of the seat at most, as the seat draws it (controls/seat.css), so a glyph a site sizes by this
++           name is the size of glass's own. */
+         --dock-icon-glyph: max(
+             calc(
+                 var(--dock-control-size, calc(2.5rem * var(--dock-scale))) *
+-                    var(--dock-icon-glyph-ratio)
++                    min(var(--dock-icon-glyph-ratio), 0.7)
+             ),
+             var(--dock-icon-glyph-floor)
+         );

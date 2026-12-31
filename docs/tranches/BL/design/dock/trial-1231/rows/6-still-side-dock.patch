@@ -1,0 +1,1008 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 6a4742182..2094fac65 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -438,6 +438,12 @@ watch(
+     },
+     { flush: "post" },
+ );
++/* A SIDE DOCK STANDS STILL. A vertical dock that folds to a face of its own keeps its open
++   length, and its glass closes round the chosen seat (dockStill.ts). One with a region that stays
++   folds round that region, and a rim is drawn round the dock's whole box. */
++const stands = (): boolean =>
++    orientation.value === "vertical" && !!slots.collapsed && !slots.persistent && !slots["persistent-end"] && !slots.rim &&
++    !regionWanted(siteId.value, "persistent") && !regionWanted(siteId.value, "persistent-end");
+ const summaryIsDisclosure = (): boolean =>
+     outerCurrentLayer.value === "summary" && !persistentFace();
+ /** Once the expand has patched the full face live, focus its first seat. The full face
+@@ -446,9 +452,13 @@ const summaryIsDisclosure = (): boolean =>
+     inert on expand — a keyboard trap. */
+ async function focusFirstSeat(): Promise<void> {
+     await nextTick();
+-    (
+-        fullEl.value?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? fullEl.value
+-    )?.focus({
++    const seats = [...(fullEl.value?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [])];
++    // A side dock opens from its chosen seat, so the keyboard starts there: the first may be
++    // scrolled away, and bringing it in would move the rest.
++    const chosen = dockEl.value?.hasAttribute("data-stands")
++        ? seats.find((el) => el.matches('[aria-current]:not([aria-current="false"]), [aria-pressed="true"]'))
++        : undefined;
++    (chosen ?? seats[0] ?? fullEl.value)?.focus({
+         preventScroll: true,
+     });
+ }
+@@ -658,7 +668,8 @@ defineExpose({
+         :data-backdrop-mode="props.backdropMode"
+         :data-run="props.run === 'plain' ? 'plain' : undefined"
+         :data-anchor="props.anchor === 'center' ? undefined : props.anchor"
+-:data-lens="props.lens || undefined"
++        :data-lens="props.lens || undefined"
++        :data-stands="stands() ? '' : undefined"
+         :data-held="graspHeld || undefined"
+         :data-persistent="$slots.persistent || $slots['persistent-end'] || regionWanted(siteId, 'persistent') || regionWanted(siteId, 'persistent-end') ? '' : undefined"
+         @mouseenter="onMouseEnter"
+diff --git a/src/components/dock/README.md b/src/components/dock/README.md
+index a7058a0c6..f50887f86 100644
+--- a/src/components/dock/README.md
++++ b/src/components/dock/README.md
+@@ -70,6 +70,13 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
+ - `false` never collapses: hover, focus, the idle window and outside clicks leave it
+   open.
+ 
++A vertical dock with a `#collapsed` face folds round its chosen seat, the one with
++`aria-current` (or `aria-pressed`), where that seat stands: the glass closes and nothing else
++moves. Opened by a key, it gives the focus to that seat. Give it that seat's own icon as the face and the seat's icon is the one that stays. The
++folded dock keeps its open length in the layout, so what is laid under it does not move either,
++and the page beside its glass takes the pointer. With a `#persistent` or `#persistent-end`
++region, or a face wider than the dock, it folds to a box of its own, as a row does.
++
+ `ControlsDock` is the corner preset for a few action seats: with one control it is that
+ control and never folds; with two or more it folds at every width. A row of controls
+ that must never fold stays a `GlassDock` with `:collapse="false"`. Its `corner` names the
+diff --git a/src/components/dock/composables/dockStill.ts b/src/components/dock/composables/dockStill.ts
+new file mode 100644
+index 000000000..72bad73aa
+--- /dev/null
++++ b/src/components/dock/composables/dockStill.ts
+@@ -0,0 +1,90 @@
++// A side dock folds round its chosen place, where that place stands.
++//
++// The dock keeps its open length while it is folded (`data-stands`, layers.css), so no seat is
++// laid anywhere else: the glass closes round one of them and opens from it. Where the folded face
++// is that seat's own icon, the seat's is the one drawn, folded and open, and the face's copy is
++// not (`data-keeps`, `data-dock-kept`). Any other face stands at the seat's place and fades there.
++import { DOCK_SEAT_ATTR } from "../constants";
++
++const PLACES = `[${DOCK_SEAT_ATTR}], a[href], button`;
++const CHOSEN = ['[aria-current]:not([aria-current="false"])', '[aria-pressed="true"]'];
++
++/** What an element's one icon draws, whatever its size and weight; null where it says more. */
++function drawingOf(el: Element): string | null {
++    const icons = el.querySelectorAll("svg, img");
++    if (icons.length !== 1 || el.textContent?.trim()) return null;
++    const [icon] = icons;
++    return icon instanceof HTMLImageElement ? icon.currentSrc || icon.src : icon!.innerHTML;
++}
++
++/** The part of a port a seat is out of: before it (-1), after it (1), or in it (0). */
++function outOf(run: HTMLElement, seat: HTMLElement): -1 | 0 | 1 {
++    if (getComputedStyle(run).overflowY === "visible") return 0;
++    const [port, box] = [run.getBoundingClientRect(), seat.getBoundingClientRect()];
++    return box.top < port.top - 0.5 ? -1 : box.bottom > port.bottom + 0.5 ? 1 : 0;
++}
++
++export interface DockStill {
++    /** Whether the dock stands: read from the root, which a face too wide for it leaves. */
++    on(): boolean;
++    /** Whether `choose` would choose another. */
++    stale(): boolean;
++    /** Choose the seat the folded dock stands at. True where it is another than before. */
++    choose(): boolean;
++    /** The seat the folded face stands at: the chosen one, or, where the run has scrolled it
++     *  away, the one at that end of the port. */
++    place(): HTMLElement | null;
++    /** The seat whose icon the folded dock shows; null where the face is its own. */
++    kept(): HTMLElement | null;
++    /** Folded and out of sight: scroll the chosen seat to the place the face stands at. */
++    bringIn(): void;
++}
++
++export function createDockStill(root: () => HTMLElement | null, run: () => HTMLElement | null, summary: () => HTMLElement | null): DockStill {
++    let seat: HTMLElement | null = null;
++    let kept: HTMLElement | null = null;
++    const places = (): HTMLElement[] => [...(run()?.querySelectorAll<HTMLElement>(PLACES) ?? [])].filter((el) => el.getClientRects().length > 0);
++
++    function place(): HTMLElement | null {
++        const port = run();
++        if (!port || !seat?.isConnected) return null;
++        const side = outOf(port, seat);
++        if (side === 0) return seat;
++        const shown = places().filter((el) => outOf(port, el) === 0);
++        return (side < 0 ? shown[0] : shown.at(-1)) ?? seat;
++    }
++    /** The seat to stand at, and the same seat where the face is its icon and it can be seen. */
++    function next(): [HTMLElement | null, HTMLElement | null] {
++        const [port, face] = [run(), summary()];
++        if (!port || !face) return [null, null];
++        const all = places();
++        const drawn = drawingOf(face);
++        const chosen = CHOSEN.map((is) => all.find((el) => el.matches(is))).find(Boolean);
++        const to = chosen ?? (drawn ? all.find((el) => drawingOf(el) === drawn) : undefined) ?? all[0] ?? null;
++        return [to, to && drawn && drawingOf(to) === drawn && outOf(port, to) === 0 ? to : null];
++    }
++    function mark(): void {
++        const port = run();
++        port?.querySelector("[data-dock-kept]")?.removeAttribute("data-dock-kept");
++        kept?.setAttribute("data-dock-kept", "");
++        port?.toggleAttribute("data-keeps", !!kept);
++    }
++    return {
++        on: () => !!root()?.hasAttribute("data-stands"),
++        stale: () => next().some((el, i) => el !== [seat, kept][i]),
++        choose() {
++            const [to, keeps] = next();
++            if (to === seat && keeps === kept) return false;
++            [seat, kept] = [to, keeps];
++            mark();
++            return true;
++        },
++        place,
++        kept: () => kept,
++        bringIn() {
++            const [port, at] = [run(), place()];
++            if (!port || !seat || !at || at === seat) return;
++            port.scrollTop += (seat.getBoundingClientRect().top - at.getBoundingClientRect().top) / ((port as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1);
++        },
++    };
++}
+diff --git a/src/components/dock/composables/useDockGlass.ts b/src/components/dock/composables/useDockGlass.ts
+index 0e3035ed6..909791edd 100644
+--- a/src/components/dock/composables/useDockGlass.ts
++++ b/src/components/dock/composables/useDockGlass.ts
+@@ -15,6 +15,7 @@
+ import { onBeforeUnmount, onMounted, type Ref } from "vue";
+ import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Share, type Travel } from "../../../composables/motion/morph/playTravel";
+ import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
++import { createDockStill } from "./dockStill";
+ import { outline, type Box } from "./outline";
+ import { readFit, readRoom } from "./useDockFit";
+ import { isMarkRecord, isRunSeat } from "./useDockRunMark";
+@@ -79,6 +80,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+     let armed: Map<HTMLElement, number> | null = null;
+     let posture = o.expanded();
+     let settled: Array<() => void> = [];
++    const still = createDockStill(() => o.root.value, () => o.run.value, () => o.summary.value);
++    /** A side dock folded where its chosen seat stands. */
++    const standing = (): boolean => !posture && still.on();
+ 
+     /** A box in the frame the dock is placed in, so neither a scroll nor a zoom reads as a move. */
+     function boxOf(el: Element): Box {
+@@ -143,6 +147,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         const gap = Number.parseFloat(getComputedStyle(o.glass.value!).scrollMarginTop) || 0;
+         if (at > 0) glass[k] = scene.pieces.get(all[at - 1]!)![k + 2]! + gap;
+         if (at < all.length - 1) glass[k + 2] = scene.pieces.get(all[at + 1]!)![k]! - gap;
++        // A side dock's glass closes round its face, which stands at the chosen seat.
++        const face = o.summary.value && scene.boxes.get(o.summary.value);
++        if (standing() && face) {
++            const pad = face[1 - k]! - glass[1 - k]!;
++            [glass[k], glass[k + 2]] = [face[k]! - pad, face[k + 2]! + pad];
++        }
+         for (const key of joined) {
+             scene.pieces.set(key, glass);
+             scene.pieces.set(key, beside(scene, order(scene), key)!);
+@@ -185,11 +195,27 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         const outer = at(0);
+         return [`path("${outer}")`, `path(evenodd, "${outer}${at(1)}")`];
+     }
++    /** Lay the folded face at the seat it stands at. A face wider than the dock cannot stand in it,
++     *  and that dock folds as a row does. */
++    function stand(): void {
++        const [root, face, seat] = [o.root.value!, o.summary.value!, still.place()];
++        if (!seat) return;
++        if (face.scrollWidth > face.clientWidth + 1) {
++            root.removeAttribute("data-stands");
++            return;
++        }
++        const [at, frame, own] = [boxOf(seat), boxOf(face.parentElement!), boxOf(face)];
++        put("--_dock-at", `${((at[1] + at[3] - own[3] + own[1]) / 2 - frame[1]).toFixed(3)}px`);
++    }
+     /** Read the dock as it is laid, and draw its glass there. */
+     function read(): Scene {
+         const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
++        // The readings lay the run at its full length, which would lose where it was scrolled to.
++        const scrolled = still.on() ? run?.scrollTop : undefined;
+         if (o.vertical()) readRoom(root, run);
+-        if (posture && run && run.offsetParent !== null) readFit(root, run, o.vertical());
++        if ((posture || still.on()) && run && run.offsetParent !== null) readFit(root, run, o.vertical());
++        if (scrolled !== undefined && run!.scrollTop !== scrolled) run!.scrollTop = scrolled;
++        if (standing()) stand();
+         rootSize = sizeOf(root);
+         const scene = measure();
+         put("--_dock-corner", scene.corner === ROUND ? "" : `${scene.corner}px`);
+@@ -246,6 +272,16 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         return still ? { at: still } : null;
+     }
+ 
++    /** How strongly a seat is drawn now. */
++    const seen = (el: HTMLElement): number => {
++        const { opacity, visibility } = getComputedStyle(el);
++        return visibility === "hidden" ? 0 : Number(opacity);
++    };
++    /** The run's seats but one, which a group may hold. */
++    function leavesOf(el: Element, but: HTMLElement | null): HTMLElement[] {
++        return seatsOf(el).flatMap((s) => (s === but ? [] : but && s.contains(but) ? leavesOf(s, but) : [s]));
++    }
++
+     function arm(): void {
+         const root = o.root.value;
+         if (!root || !rest) return;
+@@ -256,6 +292,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+                 const { opacity, visibility } = getComputedStyle(el);
+                 armed.set(el, el.getClientRects().length > 0 && visibility !== "hidden" ? Number(opacity) : 0);
+             }
++        if (still.on() && o.run.value) for (const s of leavesOf(o.run.value, null)) armed.set(s, seen(s));
+     }
+ 
+     function go(): void {
+@@ -275,6 +312,15 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         // A dock grows first and shrinks last, so no seat stands off the glass while it fades.
+         const share: Share | undefined = reduced ? (open ? [0, 0.6] : [0.4, 1]) : undefined;
+         const was = rest;
++        // The seat a folded side dock showed, and the one it shows now.
++        const [keptWas, keptOp] = [still.kept(), still.kept() ? seen(still.kept()!) : 0];
++        const port = o.run.value;
++        const scrolled = port?.scrollTop;
++        const chosen = standing() && still.choose();
++        if (chosen && !swaps) {
++            still.bringIn();
++            still.choose();
++        }
+         const piecesWas = new Map([...was.pieces].map(([key, b]) => [key, where(key, b)!]));
+         const boxWas = new Map([...was.boxes].map(([el, b]) => [el, where(el, b)!]));
+         const deepOf = (s: Scene) => (s.pieces.get("glass")![3 - axis()]! - s.pieces.get("glass")![1 - axis()]!) / 2;
+@@ -311,18 +357,25 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         });
+ 
+         // WHAT STANDS BESIDE THE RUN rides with its piece, or its own end. Under Reduce Motion it
+-        // does not travel, and the capsule's seats fade where they are shown, open.
++        // does not travel. The capsule's seats come and go where they stand, open: its glass parts
++        // from the dock and joins it, and passes over them.
+         for (const key of ["start", "end", "capsule"] as const) {
+             const el = o[key].value;
+             const end = el && to.boxes.get(el);
+             if (!el || !end) continue;
++            // Folded, the capsule is the dock's round end and holds nothing: it is drawn only on its
++            // way in and out, not in a travel from one chosen seat to another.
++            if (key === "capsule" && !open && !swaps) continue;
+             const from = boxWas.get(el);
+             const off: Point = from ? [from.at[0] - end[0], from.at[1] - end[1]] : [0, 0];
+-            const seen = key === "capsule" && swaps;
+-            if (reduced) {
++            if (key === "capsule" && swaps) {
++                const [dx, dy] = open ? [0, 0] : off;
++                const own = [end[0] + dx, end[1] + dy, end[2] + dx, end[3] + dy];
+                 courses.set(el, { from: end, to: end });
+-                if (seen) parts.push({ el, at: () => (open ? shift(0, 0) : shift(...off)) });
+-                else if (!from) fade(el, 0, 1, 0, 150);
++                parts.push({ el, at: (r) => ({ ...shift(dx, dy), ...(reduced ? {} : inside(r(key), own, r)) }) });
++            } else if (reduced) {
++                courses.set(el, { from: end, to: end });
++                if (!from) fade(el, 0, 1, 0, 150);
+                 else if (Math.hypot(...off) > 0.5) dip(el, ...off, open ? share![1] : share![0]);
+             } else if (to.pieces.has(key)) {
+                 const side = all.indexOf(key) < at ? k + 2 : k;
+@@ -332,7 +385,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+                     d[1 - k] = r(key)[1 - k]! - to.pieces.get(key)![1 - k]!;
+                     return end.map((x, i) => x + d[i % 2]!);
+                 };
+-                parts.push({ el, at: (r) => ({ ...shift(own(r)[0]! - end[0], own(r)[1]! - end[1]), ...(seen ? inside(r(key), own(r), r) : {}) }) });
++                parts.push({ el, at: (r) => shift(own(r)[0]! - end[0], own(r)[1]! - end[1]) });
+                 if (!from) fade(el, 0, 1, 70, 110);
+             } else {
+                 course(el, from ?? { at: end }, end);
+@@ -355,8 +408,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+             return b;
+         };
+         parts.push({ el: frame, at: (r) => inside(lane(r), laid, r) });
+-        // The face that leaves stands where it was drawn; the other is laid where it lands.
+-        for (const el of [o.run.value, o.summary.value]) {
++        // The face that leaves stands where it was drawn; the other is laid where it lands. A side
++        // dock's faces both stand where they are laid.
++        for (const el of still.on() ? [] : [o.run.value, o.summary.value]) {
+             if (!el) continue;
+             const from = boxWas.get(el);
+             const end = to.boxes.get(el);
+@@ -384,14 +438,44 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+             const half = open || reduced ? 0 : travel.when((r) => last.every((x, i) => Math.abs(r("glass")[i]! - x) <= Math.abs(first[i]! - x) / 2));
+             const [enter, leave] = open ? [o.run.value, o.summary.value] : [o.summary.value, o.run.value];
+             const op = (el: HTMLElement | null) => (el && shown?.get(el)) || 0;
+-            if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90);
+-            if (enter) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120);
++            if (still.on()) tradeSeats(open, reduced, travel, half, shown);
++            else if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90);
++            // The seat's own icon is the folded face, and is there throughout.
++            if (still.on() && open && !still.kept()) fade(leave!, op(leave), 0, 0, 90);
++            if (enter && !(still.on() && (open || still.kept()))) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120);
+             const region = o.capsule.value;
+             if (region) fade(region, op(region), open ? 1 : 0, open ? (reduced ? 60 : 70) : 0, open && !reduced ? 110 : 90);
+         }
++        // Folded, another place was chosen: its icon comes in where it stands, and the last goes out.
++        if (chosen && !swaps) {
++            if (keptWas?.isConnected && keptWas !== still.kept() && port?.scrollTop === scrolled) {
++                write(keptWas, { visibility: "visible" });
++                fade(keptWas, keptOp, 0, 0, 90);
++            }
++            const face = still.kept() ?? o.summary.value;
++            if (face) fade(face, 0, 1, 45, 120);
++        }
+         land();
+     }
+ 
++    /** A side dock's seats, each where it stands: one comes in as the glass has passed it and goes
++     *  out as the glass reaches it. The one the folded dock shows stays as it is; one under a face
++     *  that is not its icon goes as the face comes. */
++    function tradeSeats(open: boolean, reduced: boolean, move: Travel, half: number, shown: Map<HTMLElement, number> | null): void {
++        const k = axis();
++        for (const s of leavesOf(o.run.value!, still.kept())) {
++            if (s.matches("[data-dock-press-origin]")) continue;
++            const b = boxOf(s);
++            const under = (r: Read): boolean => r("glass")[k]! <= b[k]! && b[k + 2]! <= r("glass")[k + 2]!;
++            const at = reduced ? 0 : move.when((r) => under(r) === open);
++            const from = shown?.get(s) ?? (open ? 0 : 1);
++            const covered = !open && rest!.pieces.get("glass")![k]! <= b[k]! && b[k + 2]! <= rest!.pieces.get("glass")![k + 2]!;
++            const [delay, duration] = open ? [at, 120] : [covered ? half : Math.max(0, at - 90), 90];
++            // Open, it comes to the strength it rests at.
++            fades.push(s.animate(open ? [{ opacity: from, offset: 0 }] : [{ opacity: from }, { opacity: 0 }], { delay, duration, easing: reduced ? REDUCED.easing : FADE, fill: "both" }));
++        }
++    }
++
+     function changeSeats(
+         was: Scene,
+         to: Scene,
+@@ -445,6 +529,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+                 o.root.value?.removeAttribute("data-morphing");
+                 o.root.value?.removeAttribute("data-carried");
+                 o.moving.value = false;
++                if (standing()) still.bringIn();
+                 if (o.root.value?.isConnected) rest = read();
+                 for (const cb of settled.splice(0)) cb();
+             },
+@@ -469,6 +554,14 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+             return;
+         }
+         const was = rest;
++        if (standing()) {
++            // Folded, only its chosen seat and what its face shows are news.
++            const [l, , r] = was.pieces.get("glass")!;
++            if (l === r) place();
++            else if (still.stale()) go();
++            else rest = read();
++            return;
++        }
+         const now = read();
+         const [a, , b] = was.pieces.get("glass")!.slice(axis());
+         rest = a === b || (signature(now) === signature(was) && [...now.seats].every((s) => was.seats.has(s))) ? now : was;
+@@ -477,15 +570,26 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+ 
+     let ro: ResizeObserver | null = null;
+     let mo: MutationObserver | null = null;
++    let choices: MutationObserver | null = null;
+     let first = 0;
++    /** The dock as it mounts, a folded side dock at its chosen seat. */
++    function place(): void {
++        if (standing()) {
++            read();
++            still.choose();
++            still.bringIn();
++            still.choose();
++        }
++        rest = read();
++    }
+     const onWindowResize = (): void => {
+-        if (rest && !travel) rest = read();
++        if (rest && !travel) place();
+     };
+     onMounted(() => {
+-        if (o.root.value) rest = read();
++        if (o.root.value) place();
+         first = requestAnimationFrame(() => {
+             if (!o.root.value) return;
+-            rest = read();
++            place();
+             if (typeof ResizeObserver === "undefined") return;
+             ro = new ResizeObserver(() => {
+                 // A travel leaves the root its size, so only a size no read has seen is news.
+@@ -496,6 +600,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+                 if (records.some((r) => !isMarkRecord(r) && ![...r.addedNodes, ...r.removedNodes].some((n) => ghosts.includes(n as HTMLElement)))) change();
+             });
+             if (o.run.value) mo.observe(o.run.value, { childList: true, subtree: true });
++            // Folded, a side dock follows its chosen seat and what its face shows.
++            if (still.on()) {
++                choices = new MutationObserver(() => standing() && change());
++                choices.observe(o.run.value!, { attributes: true, attributeFilter: ["aria-current", "aria-pressed"], subtree: true });
++                choices.observe(o.summary.value!, { childList: true, characterData: true, subtree: true });
++            }
+         });
+         window.addEventListener("resize", onWindowResize);
+     });
+@@ -504,6 +614,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
+         window.removeEventListener("resize", onWindowResize);
+         ro?.disconnect();
+         mo?.disconnect();
++        choices?.disconnect();
+         travel?.cancel();
+         travel = null;
+     });
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 4520456b1..ea6e75bfc 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -681,6 +681,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     let declared: HTMLElement | null = null;
+     let open = false;
+     let painted = false;
++    /** Whether the posture has been read once: a dock is placed as it mounts. */
++    let placed = false;
+ 
+     /** The run's first seat it rests on, in document order. */
+     function firstSeatOf(run: HTMLElement): HTMLElement | null {
+@@ -790,6 +792,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         const active = run.classList.contains("is-active");
+         const shown = painted;
+         painted = active || run.classList.contains("is-leaving");
++        const stands = placed && !!run.closest("[data-stands]");
++        placed = true;
+         if (active === open) return;
+         open = active;
+         if (!active) {
+@@ -802,6 +806,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             return;
+         }
+         holdSnap(run, false);
++        // A side dock opens from its chosen seat, which does not move: its run stays where the
++        // fold left it, unless that hides the seat.
++        const seat = stands ? currentSeatOf(run) : null;
++        if (stands && !(seat && occluded(run, seat, false))) {
++            declared = declaredSeatOf(run);
++            strayed = false;
++            restSoon();
++            return;
++        }
+         centreCurrent(shown, true);
+     }
+ 
+diff --git a/src/components/dock/composables/useDockRunMark.ts b/src/components/dock/composables/useDockRunMark.ts
+index 42cb0ceac..27054e334 100644
+--- a/src/components/dock/composables/useDockRunMark.ts
++++ b/src/components/dock/composables/useDockRunMark.ts
+@@ -78,7 +78,8 @@ export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLE
+         if (!run) return;
+         const [last, next] = [seat, destinationOf(run)];
+         if (next === last) return;
+-        if (carried()) {
++        // Folded, the run is out of sight, and there is no glide to see.
++        if (carried() || run.hasAttribute("inert")) {
+             seat = next;
+             return stop();
+         }
+diff --git a/src/components/dock/styles/capsule.css b/src/components/dock/styles/capsule.css
+index b9bf30d2b..9d1a12594 100644
+--- a/src/components/dock/styles/capsule.css
++++ b/src/components/dock/styles/capsule.css
+@@ -17,7 +17,7 @@
+         --_across: 0;
+         --_down: 1;
+     }
+-    .glass-dock.collapsed {
++    .glass-dock.collapsed:not([data-stands]) {
+         --_dock-pad: var(--dock-pad-collapsed);
+     }
+     .dock-persistent-end > .dock-separator:first-child,
+@@ -35,7 +35,7 @@
+         margin-block-end: calc(var(--_dock-part) * var(--_down));
+         margin-inline-end: calc(var(--_dock-part) * var(--_across));
+     }
+-    .glass-dock.glass-dock:is(:not(.collapsed):has(> .dock-capsule), :has(> .dock-persistent-end > .dock-separator:first-child)) {
++    .glass-dock.glass-dock:is(:is(.expanded, [data-stands]):has(> .dock-capsule), :has(> .dock-persistent-end > .dock-separator:first-child)) {
+         padding-block-end: calc(var(--dock-padding-block) * var(--_across));
+         padding-inline-end: calc(var(--dock-padding-inline) * var(--_down));
+     }
+@@ -53,15 +53,17 @@
+         margin-inline-start: calc(max(0px, var(--dock-run-reserve-inline) - var(--_dock-pad)) * var(--_across));
+     }
+ 
+-    .glass-dock.collapsed > .dock-capsule.dock-persistent {
++    .glass-dock.collapsed:not([data-stands]) > .dock-capsule.dock-persistent {
+         position: absolute;
+         display: flex;
+         inset-inline-end: 0;
+     }
+-    .glass-dock.collapsed.vertical > .dock-capsule.dock-persistent {
++    .glass-dock.collapsed.vertical:not([data-stands]) > .dock-capsule.dock-persistent {
+         inset: auto var(--dock-padding-inline) 0;
+     }
+-    .glass-dock.collapsed:not([data-carried]) > .dock-capsule {
++    /* Folded, it is seen only while the dock folds. A dock that travels folded, to another chosen
++       seat or a longer face, is `[data-carried]` and not `[data-morphing]`. */
++    .glass-dock.collapsed:not([data-morphing]) > .dock-capsule {
+         visibility: hidden;
+     }
+     /* A hand on the dock raises what will travel, so the first frame makes no layer. */
+diff --git a/src/components/dock/styles/layers.css b/src/components/dock/styles/layers.css
+index 9cc229b44..d41dfecb8 100644
+--- a/src/components/dock/styles/layers.css
++++ b/src/components/dock/styles/layers.css
+@@ -144,7 +144,7 @@
+        folded dock's hidden seats report no rectangle and add no overflow. It is laid out
+        only while the window is open: the carrier sets `[data-morphing]` before the class
+        changes and reads the new layout after it. */
+-    .glass-dock:not([data-carried]) > .dock-controls > .dock-layers > .dock-layer:not(.is-active):not(.is-press-keepalive) {
++    .glass-dock:not([data-carried], [data-stands]) > .dock-controls > .dock-layers > .dock-layer:not(.is-active):not(.is-press-keepalive) {
+         display: none;
+     }
+ 
+@@ -173,14 +173,54 @@
+        reserved footprint. The gate hands the box to the transform for the morph and
+        back to 100% on settle (the transform/reserve vanish when `[data-morphing]`
+        clears). */
+-    .glass-dock.expanded:not(.fit-content) .dock-layers {
++    .glass-dock:is(.expanded, [data-stands]):not(.fit-content) .dock-layers {
+         width: 100%;
+     }
+ 
+-    .glass-dock.expanded:not(.fit-content) .dock-layer--full {
++    .glass-dock:is(.expanded, [data-stands]):not(.fit-content) .dock-layer--full {
+         width: 100%;
+     }
+ 
++    /* A SIDE DOCK STANDS STILL (dockStill.ts). Folded, it keeps its open length and its seats
++       stay laid where they are, unseen; the glass closes round the chosen one, and the folded
++       face lies over that seat (`--_dock-at`). Only the face and the glass take a pointer. */
++    .glass-dock[data-stands] > .dock-controls > .dock-layers {
++        & > .dock-run {
++            position: relative;
++            opacity: 1;
++            transition: none;
++        }
++        & > .dock-layer--summary {
++            position: absolute;
++            inset: var(--_dock-at, 0px) 0 auto;
++            inline-size: auto;
++        }
++        /* The seat's own icon is the folded face: its copy is not drawn. */
++        & > .dock-run[data-keeps] ~ .dock-layer--summary > * {
++            visibility: hidden;
++        }
++    }
++    .glass-dock.collapsed[data-stands] {
++        justify-content: flex-start;
++        & > .dock-controls {
++            pointer-events: none;
++        }
++        & .dock-run:not(.is-leaving) [data-dock-kept] {
++            visibility: visible;
++        }
++        /* Folded, the glass is the mark. */
++        & .dock-run [data-dock-kept][data-dock-kept] {
++            background-color: transparent;
++            &::before {
++                opacity: 0;
++            }
++        }
++        & > .dock-glass:not([data-drawn]) {
++            inset-block-end: auto;
++            block-size: calc(var(--dock-control-size) + 2 * var(--dock-padding-inline));
++        }
++    }
++
+     .glass-dock.always-expanded {
+         cursor: default;
+     }
+diff --git a/src/components/dock/styles/morph.css b/src/components/dock/styles/morph.css
+index d5825a4cd..d38a7d864 100644
+--- a/src/components/dock/styles/morph.css
++++ b/src/components/dock/styles/morph.css
+@@ -80,7 +80,7 @@
+         padding-block: var(--dock-padding-block, 0.375rem);
+     }
+ 
+-    .glass-dock.vertical.collapsed {
++    .glass-dock.vertical.collapsed:not([data-stands]) {
+         padding-block: var(--dock-pad-collapsed);
+     }
+ 
+diff --git a/src/components/dock/styles/run.css b/src/components/dock/styles/run.css
+index 2845e261a..d1e3865cc 100644
+--- a/src/components/dock/styles/run.css
++++ b/src/components/dock/styles/run.css
+@@ -107,8 +107,10 @@
+         --dock-run-reserve-block: round(up, var(--dock-ring-reserve), 1px);
+     }
+     /* A side dock's run shows whole seats, so its clip may stand as far out as the next seat is:
+-       the arc at its ends then clears a badge on a seat's corner. */
+-    .glass-dock.expanded.vertical {
++       the arc at its ends then clears a badge on a seat's corner. A run that leaves keeps that
++       room, or its seats would step by the difference as the dock folds. */
++    .glass-dock.vertical:is(.expanded, [data-stands]),
++    .glass-dock.vertical > .dock-controls > .dock-layers > .dock-run.is-leaving {
+         --dock-run-reserve-inline: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
+         --dock-run-reserve-block: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
+     }
+@@ -164,7 +166,7 @@
+         margin-inline-end: calc(var(--dock-layer-gap, 0.375rem) + var(--dock-run-reserve-inline));
+     }
+ 
+-    .glass-dock.vertical:not(.collapsed) > .dock-controls {
++    .glass-dock.vertical:is(.expanded, [data-stands]) > .dock-controls {
+         /* A vertical dock's end pad is its side pad (morph.css, THE ENDS MATCH THE
+            SIDES). */
+         margin-block: max(
+@@ -454,7 +456,7 @@
+ 
+     /* A side dock's window is as many whole seats as its room holds, at their starts, and the
+        dock is no longer than that, so each end stands one pad from a whole seat. */
+-    .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] {
++    .glass-dock.vertical:is(.expanded, [data-stands]) :where(.dock-layers) > .dock-run[data-run-whole] {
+         flex: 0 0 auto;
+         block-size: var(--_dock-run-window);
+         & > :not(.dock-run-mark, [role="group"]),
+@@ -635,7 +637,7 @@
+     }
+ 
+     /* An idle run is no scroll container; a leaving one keeps its offset. */
+-    .glass-dock :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
++    .glass-dock:not([data-stands]) :where(.dock-layers) > .dock-run:not(.is-active):not(.is-leaving) {
+         overflow: clip;
+     }
+ 
+diff --git a/tests/components/custom/dock/GlassDock.still.browser.test.ts b/tests/components/custom/dock/GlassDock.still.browser.test.ts
+new file mode 100644
+index 000000000..47b486aea
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.still.browser.test.ts
+@@ -0,0 +1,133 @@
++// A folded dock's capsule stays out of sight while the dock goes to another chosen place.
++//
++// A folded side dock's glass travels to the place a key or a route chooses. The capsule is the
++// dock's round end then and shows nothing, but its rule hid it only while nothing travelled, so
++// its seats were drawn on the page beside the glass for the length of the travel, and again
++// after a fold a choice was made in. A REAL ENGINE, because happy-dom plays no animation and
++// lays nothing out. `GLASS_BROWSER=webkit` runs it in Playwright's WebKit. The page is
++// dock-still.fixture.ts, built by Vite in memory with glass's sheet.
++
++import { fileURLToPath } from "node:url";
++import tailwindcss from "@tailwindcss/vite";
++import vue from "@vitejs/plugin-vue";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { build } from "vite";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import type { Page as Fixed } from "./dock-still.fixture";
++
++type Fixture = typeof import("./dock-still.fixture");
++
++const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++
++let browser: Browser;
++let bundle = "";
++let sheet = "";
++
++beforeAll(async () => {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [tailwindcss(), vue()],
++        resolve: { alias: { "@glass": at("../../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            minify: false,
++            cssCodeSplit: false,
++            lib: { entry: at("./dock-still.fixture.ts"), formats: ["iife"], name: "fixture" },
++        },
++    });
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output) {
++                if (file.type === "chunk") bundle += file.code;
++                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
++            }
++    browser = await engine.launch();
++}, 120_000);
++
++afterAll(async () => {
++    await browser?.close();
++});
++
++interface Frame {
++    /** How strongly the capsule's seats are drawn, 0 where they are hidden. */
++    capsule: number;
++    /** The capsule's top left corner. */
++    corner: [number, number];
++    travels: boolean;
++}
++
++/** Chooses `place`, `after` ms into a fold or, where that is null, folded and at rest, and reads
++ *  every frame from the choice on until the dock has been still for a while. */
++function choose(page: Page, place: number, after: number | null): Promise<Frame[]> {
++    return page.evaluate(
++        async ({ place, after }) => {
++            const { dock, choose } = window as unknown as Fixed;
++            const root = document.querySelector<HTMLElement>(".glass-dock")!;
++            const region = root.querySelector<HTMLElement>(".dock-capsule")!;
++            const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
++            const frames: Frame[] = [];
++            const read = () => {
++                const seat = getComputedStyle(region.querySelector("svg")!);
++                const { opacity } = getComputedStyle(region);
++                const box = region.getBoundingClientRect();
++                frames.push({ capsule: seat.visibility === "visible" ? Number(opacity) : 0, corner: [box.left, box.top], travels: root.hasAttribute("data-carried") });
++            };
++            if (after !== null) {
++                dock.expand();
++                await wait(1200);
++                dock.collapse();
++                await wait(after);
++            }
++            choose(place);
++            const end = performance.now() + 1800;
++            while (performance.now() < end) {
++                await new Promise(requestAnimationFrame);
++                read();
++            }
++            return frames;
++        },
++        { place, after },
++    );
++}
++
++describe.each([
++    ["a side dock", true, 700],
++    ["a side dock longer than its room", true, 300],
++    ["a row", false, 0],
++] as const)("%s", (_name, standing, length) => {
++    async function onPage(body: (page: Page) => Promise<void>) {
++        const context = await browser.newContext({ viewport: { width: 900, height: 760 } });
++        try {
++            const page = await context.newPage();
++            await page.setContent(`<style>${sheet}</style>`);
++            await page.addScriptTag({ content: bundle });
++            await page.evaluate(([standing, length]) => (window as unknown as { fixture: Fixture }).fixture.mount(standing, length), [standing, length] as const);
++            await page.waitForTimeout(600);
++            await body(page);
++        } finally {
++            await context.close();
++        }
++    }
++
++    it("a place chosen while it is folded draws nothing of the capsule on any frame", () =>
++        onPage(async (page) => {
++            const frames = await choose(page, 2, null);
++            expect(frames.some((f) => f.travels)).toBe(true);
++            expect(Math.max(...frames.map((f) => f.capsule))).toBe(0);
++        }));
++
++    it("a place chosen as it folds lets the capsule finish going out, and it does not come back", () =>
++        onPage(async (page) => {
++            const frames = await choose(page, 2, 40);
++            const drawn = frames.filter((f) => f.capsule > 0);
++            const gone = frames.findIndex((f) => f.capsule === 0);
++            expect(gone).toBeGreaterThanOrEqual(0);
++            expect(frames.slice(gone).every((f) => f.capsule === 0)).toBe(true);
++            // It goes out where it stands, never stronger than the frame before.
++            expect(drawn.every((f, i) => i === 0 || f.capsule <= drawn[i - 1]!.capsule)).toBe(true);
++            for (const axis of [0, 1] as const) expect(Math.max(0, ...drawn.map((f) => Math.abs(f.corner[axis] - drawn[0]!.corner[axis])))).toBeLessThan(0.25);
++        }));
++});
+diff --git a/tests/components/custom/dock/GlassDock.still.test.ts b/tests/components/custom/dock/GlassDock.still.test.ts
+new file mode 100644
+index 000000000..2a5b7c6bf
+--- /dev/null
++++ b/tests/components/custom/dock/GlassDock.still.test.ts
+@@ -0,0 +1,129 @@
++// A side dock folds round its chosen place where that place stands (dockStill.ts).
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++import DockControl from "../../../../src/components/dock/DockControl.vue";
++import GlassDock from "../../../../src/components/dock/GlassDock.vue";
++import { createDockStill } from "../../../../src/components/dock/composables/dockStill";
++
++const icon = (d: string, weight = 2) => `<svg stroke-width="${weight}"><path d="${d}"></path></svg>`;
++/** A dock's run and face, its seats 48 px apart in a port `room` px long. */
++function lay(face: string, seats: string[], room = 1000, scroll = 0) {
++    document.body.innerHTML = `<div class="glass-dock" data-stands><div class="run" style="overflow-y: auto">${seats.join("")}</div><div class="face">${face}</div></div>`;
++    const [root, run, summary] = [".glass-dock", ".run", ".face"].map((s) => document.querySelector<HTMLElement>(s)!);
++    run.scrollTop = scroll;
++    const box = (top: number, height: number) => ({ top, bottom: top + height, height, left: 0, right: 40, width: 40 }) as DOMRect;
++    vi.spyOn(run, "getBoundingClientRect").mockImplementation(() => box(0, room));
++    const all = [...run.querySelectorAll<HTMLElement>("button")];
++    all.forEach((el, i) => {
++        vi.spyOn(el, "getBoundingClientRect").mockImplementation(() => box(i * 48 - run.scrollTop, 40));
++        vi.spyOn(el, "getClientRects").mockImplementation(() => [box(0, 40)] as unknown as DOMRectList);
++    });
++    return { still: createDockStill(() => root, () => run, () => summary), run, all };
++}
++const seat = (d: string, attrs = "") => `<button ${attrs}>${icon(d, attrs ? 2.6 : 2)}</button>`;
++
++describe("the seat a folded side dock stands at", () => {
++    afterEach(() => vi.restoreAllMocks());
++
++    it("is the chosen one, and its own icon is the face, whatever its weight", () => {
++        const { still, run, all } = lay(icon("b"), [seat("a"), seat("b", 'aria-current="page"'), seat("c")]);
++        expect(still.choose()).toBe(true);
++        expect(still.place()).toBe(all[1]);
++        expect(still.kept()).toBe(all[1]);
++        expect(all[1]!.hasAttribute("data-dock-kept")).toBe(true);
++        expect(run.hasAttribute("data-keeps")).toBe(true);
++        expect(still.stale()).toBe(false);
++    });
++
++    it("moves with the choice, and one seat is kept", () => {
++        const { still, run, all } = lay(icon("b"), [seat("a"), seat("b", 'aria-current="page"')]);
++        still.choose();
++        all[1]!.removeAttribute("aria-current");
++        all[0]!.setAttribute("aria-current", "page");
++        document.querySelector(".face")!.innerHTML = icon("a");
++        expect(still.stale()).toBe(true);
++        expect(still.choose()).toBe(true);
++        expect(still.kept()).toBe(all[0]);
++        expect(run.querySelectorAll("[data-dock-kept]")).toHaveLength(1);
++    });
++
++    it("keeps no seat where the face says something else, and stands at the chosen one", () => {
++        const { still, run, all } = lay("<span>3 of 9</span>", [seat("a"), seat("b", 'aria-pressed="true"')]);
++        still.choose();
++        expect(still.kept()).toBeNull();
++        expect(still.place()).toBe(all[1]);
++        expect(run.hasAttribute("data-keeps")).toBe(false);
++    });
++
++    it("with none chosen, is the seat the face shows, or the first", () => {
++        const shown = lay(icon("c"), [seat("a"), seat("b"), seat("c")]);
++        shown.still.choose();
++        expect(shown.still.kept()).toBe(shown.all[2]);
++        const other = lay(icon("z"), [seat("a"), seat("b")]);
++        other.still.choose();
++        expect(other.still.place()).toBe(other.all[0]);
++        expect(other.still.kept()).toBeNull();
++    });
++
++    it("where the run has scrolled it away, is the seat at that end, and the chosen one is brought there", () => {
++        const { still, run, all } = lay(icon("a"), [seat("a", 'aria-current="page"'), ...["b", "c", "d", "e", "f"].map((d) => seat(d))], 136, 96);
++        still.choose();
++        expect(still.kept()).toBeNull();
++        expect(still.place()).toBe(all[2]);
++        still.bringIn();
++        expect(run.scrollTop).toBe(0);
++        expect(still.place()).toBe(all[0]);
++        still.choose();
++        expect(still.kept()).toBe(all[0]);
++    });
++});
++
++describe("which docks stand", () => {
++    const dock = (props: Record<string, unknown>, slots: Record<string, () => unknown>) =>
++        mount(GlassDock, { props, slots: { default: () => h(DockControl, { "aria-label": "One" }), ...slots } as never }).find(".glass-dock");
++
++    it("a side dock with a folded face of its own, and no other", () => {
++        const collapsed = () => h("svg");
++        expect(dock({ orientation: "vertical" }, { collapsed }).attributes("data-stands")).toBe("");
++        expect(dock({ orientation: "horizontal" }, { collapsed }).attributes("data-stands")).toBeUndefined();
++        expect(dock({ orientation: "vertical" }, {}).attributes("data-stands")).toBeUndefined();
++        expect(dock({ orientation: "vertical" }, { collapsed, "persistent-end": () => h("b") }).attributes("data-stands")).toBeUndefined();
++        expect(dock({ orientation: "vertical" }, { collapsed, rim: () => h("i") }).attributes("data-stands")).toBeUndefined();
++    });
++
++    it("a side dock that opens and folds in a page with no animations lands in each posture", async () => {
++        const host = mount(
++            defineComponent({
++                setup: (_, { expose }) => {
++                    const el = ref<{ expand(): void; collapse(): void }>();
++                    expose({ el });
++                    return () => h(GlassDock, { ref: el, orientation: "vertical" }, { default: () => h(DockControl, { "aria-label": "One" }), collapsed: () => h("svg") });
++                },
++            }),
++        );
++        const inner = (host.vm as unknown as { el: { expand(): void; collapse(): void } }).el;
++        inner.expand();
++        await nextTick();
++        expect(host.find(".glass-dock").classes()).toContain("expanded");
++        inner.collapse();
++        await nextTick();
++        expect(host.find(".glass-dock").classes()).toContain("collapsed");
++    });
++
++    it("opened by a key, gives the focus to its chosen seat, where a row gives it to the first", async () => {
++        for (const [orientation, at] of [["vertical", "Two"], ["horizontal", "One"]] as const) {
++            const host = mount(GlassDock, {
++                attachTo: document.body,
++                props: { orientation },
++                slots: { default: () => [h(DockControl, { "aria-label": "One" }), h(DockControl, { "aria-label": "Two", "aria-current": "page" })], collapsed: () => h("svg") },
++            });
++            await nextTick();
++            await host.find(".dock-layer--summary").trigger("keydown", { key: "Enter" });
++            await nextTick();
++            await nextTick();
++            expect(document.activeElement?.getAttribute("aria-label")).toBe(at);
++            host.unmount();
++        }
++    });
++});
+diff --git a/tests/components/custom/dock/dock-still.fixture.ts b/tests/components/custom/dock/dock-still.fixture.ts
+new file mode 100644
+index 000000000..2d1d0533f
+--- /dev/null
++++ b/tests/components/custom/dock/dock-still.fixture.ts
+@@ -0,0 +1,48 @@
++// The page GlassDock.still.browser.test.ts drives: a dock with five places, a folded face that
++// shows the chosen one, and two seats in a capsule. `standing` is a side dock in a box `length`
++// px long, its face the chosen place's own icon; otherwise it is a row whose face is a word.
++// `window.choose` chooses a place as a key or a route does.
++
++import "./dock-host.fixture.css";
++import { createApp, h, ref, type ComponentPublicInstance } from "vue";
++import { DockControl, GlassDock } from "@glass/components/dock";
++
++type Dock = ComponentPublicInstance & { collapse: () => void; expand: () => void };
++export type Page = Window & { dock: Dock; choose: (place: number) => void };
++
++const DRAWN = ["M4 4h16", "M4 8h16", "M4 12h16", "M4 16h16", "M4 20h16"];
++const WORDS = ["One", "Two", "The third place", "Four", "Five"];
++const icon = (d: string) => h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, stroke: "currentColor" }, [h("path", { d })]);
++
++export function mount(standing: boolean, length: number): void {
++    const page = window as unknown as Page;
++    const chosen = ref(1);
++    page.choose = (place) => (chosen.value = place);
++    const seats = () =>
++        DRAWN.map((d, i) => h(DockControl, { key: i, "aria-label": WORDS[i], "aria-current": chosen.value === i ? "page" : undefined }, () => icon(d)));
++    const box = standing ? `block-size:${length}px` : "align-items:flex-start";
++    const host = document.createElement("div");
++    document.body.append(host);
++    createApp({
++        render: () =>
++            h("div", { style: `position:fixed;inset:12px auto auto 16px;display:flex;${box}` }, [
++                h(
++                    GlassDock,
++                    {
++                        ref: (el: unknown) => void (page.dock = el as Dock),
++                        orientation: standing ? "vertical" : "horizontal",
++                        collapse: "closed",
++                        backdropMode: "static",
++                        "aria-label": "Places",
++                        collapsedLabel: "Open the places",
++                        class: "min-h-0",
++                    },
++                    {
++                        default: seats,
++                        collapsed: () => (standing ? icon(DRAWN[chosen.value]!) : h("span", WORDS[chosen.value])),
++                        capsule: () => ["Theme", "Settings"].map((word) => h(DockControl, { "aria-label": word }, () => icon("M2 2h20v20h-20z"))),
++                    },
++                ),
++            ]),
++    }).mount(host);
++}
+diff --git a/tests/components/custom/dock/g-dock-lattice.test.ts b/tests/components/custom/dock/g-dock-lattice.test.ts
+index 587d41cd0..640648ce8 100644
+--- a/tests/components/custom/dock/g-dock-lattice.test.ts
++++ b/tests/components/custom/dock/g-dock-lattice.test.ts
+@@ -870,7 +870,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+             /* PIN   · a horizontal run's cross (block) axis */
+             `${STYLES}/layers.css: .glass-dock:not(.vertical) .dock-layer { min-height: var(--dock-layer-height, 2.5rem) }`,
+             /* PIN   · the vertical run's cross (inline) axis */
+-            `${STYLES}/layers.css: .glass-dock.expanded:not(.fit-content) .dock-layer--full { width: 100% }`,
++            `${STYLES}/layers.css: .glass-dock:is(.expanded, [data-stands]):not(.fit-content) .dock-layer--full { width: 100% }`,
+             /* FLOOR · releases the flex/grid min-content floor on the scroll axis */
+             `${STYLES}/run.css: .glass-dock :where(.dock-layers) > .dock-run { min-inline-size: 0 }`,
+             /* CAP   · W-I.8 RU-27's whole-seat window, on the scroll axis. It caps the CONTENT
+@@ -878,7 +878,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", ()
+                        and the trailing one is inside the cap: the ring keeps its room. */
+             `${STYLES}/run.css: .glass-dock.expanded:not(.vertical) :where(.dock-layers) > .dock-run[data-run-whole] { inline-size: var(--_dock-run-window) }`,
+             /* WINDOW · a side dock's own, as many whole seats as its room holds */
+-            `${STYLES}/run.css: .glass-dock.expanded.vertical :where(.dock-layers) > .dock-run[data-run-whole] { block-size: var(--_dock-run-window) }`,
++            `${STYLES}/run.css: .glass-dock.vertical:is(.expanded, [data-stands]) :where(.dock-layers) > .dock-run[data-run-whole] { block-size: var(--_dock-run-window) }`,
+             /* FLOOR · the same release, rotated */
+             `${STYLES}/run.css: .glass-dock.vertical :where(.dock-layers) > .dock-run { min-block-size: 0 }`,
+             /* FLOOR · vertical layer stack */

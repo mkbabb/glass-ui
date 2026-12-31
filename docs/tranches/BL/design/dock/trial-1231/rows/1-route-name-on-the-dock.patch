@@ -1,0 +1,11 @@
+--- a/src/components/dock/styles/dock.css
++++ b/src/components/dock/styles/dock.css
+@@ -88,7 +88,7 @@
+     }
+     /* A bar named for a route change samples nothing while it is (routeTransition), so its glass
+        stands nearly solid for the flight and clears again after it. */
+-    [data-route-held] .glass-dock {
++    :is([data-route-held] .glass-dock, .glass-dock[data-route-held]) {
+         --dock-strength: 0.94;
+         & > .dock-glass {
+             transition: none;

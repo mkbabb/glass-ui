@@ -1,0 +1,23 @@
+--- a/src/components/dock/composables/useDockFit.ts
++++ b/src/components/dock/composables/useDockFit.ts
+@@ -88,13 +88,18 @@
+ /** What a side dock stands clear of the window's edges, px. */
+ const CLEAR = 16;
+ /** Where a side dock may stand: the window, for one held to it (it, or what holds it, is `fixed`);
+- *  the box that would cut it, for one in the page, with the room at its foot it has at its head, 8 px at most;
++ *  nearer an edge a site has put it nearer. The box that would cut it, for one in the page, with the room at its foot it has at its head, 8 px at most;
+  *  null where the page scrolls to all of it. */
+ function holdOf(root: HTMLElement): [number, number] | null {
+     let cut: [number, number] | null = null;
+     for (let el: HTMLElement | null = root; el; el = el.parentElement) {
+         const { position, overflowY } = getComputedStyle(el);
+-        if (position === "fixed") return [CLEAR, window.innerHeight - CLEAR];
++        if (position === "fixed") {
++            const r = root.getBoundingClientRect();
++            const [head, foot] = [r.top, window.innerHeight - r.bottom];
++            const near = Math.abs(head - foot) < 1 ? CLEAR : Math.min(CLEAR, ...[head, foot].filter((d) => d >= 0));
++            return [near, window.innerHeight - near];
++        }
+         if (el === root || cut) continue;
+         if (overflowY === "auto" || overflowY === "scroll") return null;
+         if (overflowY === "visible" || el === document.body) continue;

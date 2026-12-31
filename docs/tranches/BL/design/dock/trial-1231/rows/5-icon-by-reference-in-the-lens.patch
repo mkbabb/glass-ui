@@ -1,0 +1,45 @@
+--- a/src/composables/motion/morph/lens.ts
++++ b/src/composables/motion/morph/lens.ts
+@@ -68,11 +68,11 @@
+     stop(): void;
+ }
+ 
+-/** What a copy of a place may not carry: a name, a role, a target, an id. */
+-const DROPPED = /^(id|name|href|for|role|tabindex|title|aria-.*|data-testid|data-state|data-glass-dock-seat|autofocus)$/;
++/** What a copy of a place may not carry: a name, a role, a target, an id. An icon's `<use>` keeps the drawing it refers to. */
++const DROPPED = /^(id|name|href|for|role|tabindex|title|aria-.*|data-(testid|state|glass-dock-seat)|autofocus)$/;
+ export function copyOf(place: HTMLElement): HTMLElement {
+     const copy = place.cloneNode(true) as HTMLElement;
+-    for (const el of [copy, ...copy.querySelectorAll("*")]) for (const { name } of [...el.attributes]) if (DROPPED.test(name)) el.removeAttribute(name);
++    for (const el of [copy, ...copy.querySelectorAll(":not(use)")]) for (const { name } of [...el.attributes]) if (DROPPED.test(name)) el.removeAttribute(name);
+     return copy;
+ }
+ /** A lens for a row that has none in its markup. */
+--- a/tests/components/custom/dock/dock-lens.test.ts
++++ b/tests/components/custom/dock/dock-lens.test.ts
+@@ -4,6 +4,7 @@
+ import { mount, type VueWrapper } from "@vue/test-utils";
+ import GlassDock from "@glass/components/dock/GlassDock.vue";
+ import DockControl from "@glass/components/dock/DockControl.vue";
++import { copyOf } from "@glass/composables/motion/morph/lens";
+ 
+ // A dock's three places, 100 by 40, in a run with 8 px round them.
+ const rect = (x: number, y: number, w: number, h: number) => ({ x, y, left: x, top: y, width: w, height: h, right: x + w, bottom: y + h, toJSON: () => ({}) }) as DOMRect;
+@@ -33,6 +34,17 @@
+     await later(40);
+ }
+ 
++describe("a place's copy", () => {
++    it("keeps the drawing an icon refers to, and drops a link's target", () => {
++        const place = document.createElement("a");
++        place.href = "/reports";
++        place.innerHTML = '<svg><use href="/icons.svg#reports" /></svg>';
++        const copy = copyOf(place);
++        expect(copy.querySelector("use")!.getAttribute("href")).toBe("/icons.svg#reports");
++        expect(copy.hasAttribute("href")).toBe(false);
++    });
++});
++
+ describe("the dock's lens", () => {
+     beforeEach(() => {
+         vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
