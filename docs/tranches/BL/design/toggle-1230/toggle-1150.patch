@@ -1,0 +1,3876 @@
+--- a/src/composables/dark/useGlobalDark.ts
++++ b/src/composables/dark/useGlobalDark.ts
+@@ -1,7 +1,7 @@
+ // @mkbabb/glass-ui/composables/dark — vueuse-bearing dark-mode composable
+ //
+-// `useGlobalDark` wraps `createGlobalState` + `useDark` + `useToggle` from
+-// `@vueuse/core`. Pulled out as its own subpath so consumers that want to
++// `useGlobalDark` wraps `createGlobalState` + `useColorMode` from `@vueuse/core`.
++// Pulled out as its own subpath so consumers that want to
+ // apply a vueuse manualChunk can do so without the root barrel forcing
+ // vueuse into the eager critical path.
+ //
+@@ -14,8 +14,20 @@
+ // misconfiguration is loud, not silently swallowed). This pairs with
+ // `darkModeSyncScript()` — the parse-time `<head>` script that sets the theme
+ // before first paint — so the seed, the key and the FOUC eliminator agree.
+-import { createGlobalState, useColorMode, useToggle } from "@vueuse/core";
+-import { computed, ref, watch, type Ref, type WritableComputedRef } from "vue";
++//
++// THE THEME TURNS IN ONE CROSSFADE. Every change of the class after the first (a
++// toggle, a write to `isDark`, the system scheme under `"auto"`, another tab's stored
++// write) runs inside one view transition, typed `theme`, which captures the page's old
++// picture and nothing of the new page: the old picture fades over the live page
++// (view-transition.css), so the ground, the words and the glass change together, a
++// glyph's own motion shows through, and the page keeps the pointer. An engine skips a
++// captured element in hit testing, so capturing the new page would lose every press made
++// in the crossfade. Without view transitions the page's ground and text turn instead, on
++// the same clock. A write made while a site's own view transition runs applies at once,
++// and that transition carries it. `isDark` is written with the class on every path, after
++// it, so whatever watches it reads the new theme's colours.
++import { createGlobalState, useColorMode } from "@vueuse/core";
++import { computed, nextTick, ref, type Ref, type WritableComputedRef } from "vue";
+ import { useHydrating } from "../dom/useHydrating";
+ 
+ /** Stable color-scheme seed accepted by the shared dark-mode controller. */
+@@ -30,32 +42,36 @@
+ /**
+  * The `useGlobalDark` return shape. The
+  * single shared dark-mode instance: the reactive `isDark` flag, a `toggleDark`
+- * that optionally suppresses transitions, the transition-suppression switch, and
++ * that turns the theme, the transition-suppression switch, and
+  * the post-flip settle hook.
+  */
+ export interface UseGlobalDarkReturn {
+-    /** Reactive dark-mode flag (writable; reads the resolved scheme). */
++    /**
++     * Reactive dark-mode flag (writable; reads the scheme the page shows). A write turns
++     * the theme in one crossfade where the engine has view transitions. The flag turns
++     * with `<html>`'s class and `color-scheme`, just after them, in the transition's
++     * update: a frame after the write, or after the system scheme changed.
++     */
+     isDark: WritableComputedRef<boolean>;
+-    /** Toggle dark mode (suppresses transitions when configured). */
++    /** Turn the theme. A turn made while one crosses turns it back from where it is. */
+     toggleDark: () => void;
+-    /** Whether transitions are suppressed during a toggle. */
++    /** Whether the page's own transitions sit out a turn. */
+     disableTransitions: Ref<boolean>;
+-    /** Configure transition suppression during the dark-mode toggle. */
++    /** Keep the page's own transitions still while the theme crosses. */
+     setDisableTransitions: (value: boolean) => void;
+     /**
+-     *  A-1 — the post-flip SETTLE hook. Register a callback
+-     * that runs in ONE coalesced task AFTER each dark↔light flip's instant chrome
++     * The post-flip settle hook. Register a callback
++     * that runs in ONE coalesced task AFTER each dark↔light flip's
+      * paint, so consumers BATCH N expensive re-theme operations (e.g. a consumer's
+      * palette memo + N-chart `merge-setOption` palette tween + aurora
+      * re-derivation) into a single beat instead of N watchers firing in N
+-     * sequential storms on the critical frame. The class toggle is synchronous
+-     * (chrome flips instantly); the batch drains one frame later via a single
+-     * `requestAnimationFrame` (an SSR/no-rAF env falls back to a macrotask).
+-     * EVERY registered callback shares that ONE task — no per-subscriber
+-     * scheduling. No View Transition is involved anywhere in this path (PRM-safe
+-     * by construction — a flip is a CSS-class swap, not a DOM mutation to
+-     * snapshot). Returns an unsubscribe function. Idempotent re-registration of
+-     * the same callback is a no-op.
++     * sequential storms on the critical frame. The batch drains one frame after the
++     * class lands, via a single `requestAnimationFrame` (an SSR/no-rAF env falls back
++     * to a macrotask). Where the theme crosses in a view transition, the class lands in
++     * the transition's update, a frame after the tap, so the batch drains a frame later
++     * than the tap's own. EVERY registered callback shares that ONE task — no
++     * per-subscriber scheduling. Returns an unsubscribe function. Idempotent
++     * re-registration of the same callback is a no-op.
+      */
+     onFlipSettled: (callback: DarkFlipSettledCallback) => () => void;
+ }
+@@ -92,7 +108,6 @@
+ let seededInitialValue: GlobalColorSchema | undefined;
+ let seededStorageKey: string | undefined;
+ 
+-/** Single shared dark mode instance — avoids multiple useDark() watchers racing on classList. */
+ /* THE SCHEME FLIP IS MARKED for the frame it paints in: `data-glass-scheme-flip` on
+    `<html>`, set with the class change and removed two frames later. One frame would not
+    do: the class changes in Vue's post flush, and the next frame's animation callbacks
+@@ -102,7 +117,8 @@
+    included. */
+ let schemeFlipFrame = 0;
+ function markSchemeFlip(): void {
+-    if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
++    if (typeof document === "undefined" || typeof requestAnimationFrame !== "function")
++        return;
+     const root = document.documentElement;
+     root.setAttribute("data-glass-scheme-flip", "");
+     cancelAnimationFrame(schemeFlipFrame);
+@@ -113,70 +129,405 @@
+     });
+ }
+ 
++const TURN = "data-glass-theme-turn";
++
++type TurningDocument = Document & {
++    startViewTransition?: (
++        update:
++            | (() => Promise<void>)
++            | { update: () => Promise<void>; types: string[] },
++    ) => { ready: Promise<unknown>; finished: Promise<unknown> };
++};
++
++const selects = (selector: string): boolean =>
++    typeof CSS !== "undefined" && !!CSS.supports?.(`selector(${selector})`);
++
++/** One frame after the next style change: two animation frames, so the frame that
++ *  styles a change made before this frame's callbacks still sees it. */
++function afterNextStyle(run: () => void): void {
++    requestAnimationFrame(() => requestAnimationFrame(run));
++}
++
++/** A scheme asked for, and what writes it: a toggle stores its mode, a system or stored
++ *  change has nothing to store. */
++interface Scheme {
++    dark: boolean;
++    write: () => void;
++}
++
++/** A turn in flight: the scheme its update writes, the one wanted now (the other, after a
++ *  turn made inside it), the crossfade's animation once it runs, the legs a glyph runs
++ *  through it, and whether the old scheme has been written back. */
++interface Turn {
++    dark: boolean;
++    want: Scheme;
++    fade: Animation[] | null;
++    legs: Animation[];
++    back: boolean;
++}
++
++/** Whether an animation is a transition in a part that keeps its motion through a turn
++ *  (`data-allow-motion`, a glyph). */
++const keepsMotion = (a: Animation): boolean =>
++    a instanceof CSSTransition &&
++    !!(a.effect as KeyframeEffect | null)?.target?.closest("[data-allow-motion]");
++
++/** What an iPhone needs under the picture: the grounds turning, and the sheet that hides them. */
++interface Ground {
++    turning: Animation[];
++    end: () => void;
++}
++
++/** ON AN IPHONE the picture covers the page between Safari's bars and nothing behind them, where
++ *  the live page shows, and Safari washes the page's two ends in the live ground's colour. So
++ *  there the ground of `<html>` and `<body>` turns on the picture's clock. Between the bars a
++ *  ground turning under a fading picture would lag the page's words and glass, so a plain sheet
++ *  of the new ground lies over it, under the page's content. It is placed in the page: Safari
++ *  can take a sheet fixed to the view for a bar, and tint its own to match. Where `<html>` and
++ *  `<body>` both paint, `<body>` covers the sheet and its ground lags. `-webkit-touch-callout`
++ *  is known to WebKit on iOS alone.
++ *
++ *  Called with the old theme; what it returns is called with the new, and holds the grounds at
++ *  the old until the picture's clock starts. */
++function turnGround(): (() => Ground) | null {
++    if (!CSS.supports?.("-webkit-touch-callout", "none")) return null;
++    const root = document.documentElement;
++    const seen = [document.body, root]
++        .map((el) => ({ el, from: getComputedStyle(el).backgroundColor }))
++        .filter(({ from }) => !/^rgba\(.*, 0\)$|^transparent$|\/ 0\)$/.test(from));
++    return () => {
++        const sheet = document.createElement("div");
++        sheet.setAttribute("data-glass-theme-ground", "");
++        const turning = seen.map(({ el, from }, i) => {
++            const to = getComputedStyle(el).backgroundColor;
++            if (i === 0)
++                sheet.style.cssText =
++                    "all:initial;position:absolute;z-index:-1;pointer-events:none;" +
++                    `left:${scrollX}px;top:${scrollY}px;` +
++                    `width:${root.clientWidth}px;height:${innerHeight}px;background:${to}`;
++            const a = el.animate({ backgroundColor: [from, to] }, { duration: 1, fill: "both" });
++            a.pause();
++            return a;
++        });
++        if (turning.length) root.append(sheet);
++        return {
++            turning,
++            end: () => {
++                sheet.remove();
++                for (const a of turning) a.cancel();
++            },
++        };
++    };
++}
++
++const UNNAMED = "data-glass-unnamed";
++
++/** Take the name from every element that has one, so the page crosses as one picture; the
++ *  sheet drops it and the mark is removed as the turn ends. The named are looked for, since
++ *  a rule on every element would restyle the whole page twice more than the theme does. */
++function unname(): void {
++    for (const el of document.querySelectorAll("body, body :not(svg *)"))
++        if (getComputedStyle(el).viewTransitionName !== "none")
++            el.setAttribute(UNNAMED, "");
++}
++
++const PRESS = [
++    "pointerdown",
++    "mousedown",
++    "pointerup",
++    "mouseup",
++    "pointercancel",
++    "click",
++    "dblclick",
++    "contextmenu",
++];
++
++/** Focus as a press at a point does: the nearest element under it that takes focus, or none.
++ *  The ring shows, and the caret goes under the point, only in a field that takes typing. */
++function focusAt(el: Element | null, x: number, y: number): void {
++    for (; el; el = el.parentElement) {
++        const typed = el.matches(":read-write");
++        (el as HTMLElement).focus?.({ preventScroll: true, focusVisible: typed });
++        if (document.activeElement !== el) continue;
++        const at = typed && document.caretPositionFromPoint?.(x, y);
++        if (at && at.offsetNode === el)
++            (el as HTMLInputElement).setSelectionRange?.(at.offset, at.offset);
++        else if (at && el.contains(at.offsetNode))
++            getSelection()?.collapse(at.offsetNode, at.offset);
++        return;
++    }
++    (document.activeElement as HTMLElement | null)?.blur?.();
++}
++
++/** While the engine takes the old picture (a frame or so, longer on a slow device or while the
++ *  page's own work on the turn runs) it gives every press to `<html>`. A press that begins then
++ *  is held, and given whole once the page is live, as the engine would have sent it: its down
++ *  to the element under it, found through open shadow roots, with the focus the down moves;
++ *  its up to the element under the up; its click to the nearest element that holds both; a
++ *  right press's context menu with it. The click of a press still held as the page goes live
++ *  comes to `<html>` too, and follows. A control inside an iframe cannot be reached from the
++ *  page, so a press on one in that frame is lost. */
++function handOn(live: Promise<unknown>): void {
++    const root = document.documentElement;
++    const held: MouseEvent[] = [];
++    let open = true;
++    let begun = false;
++    const stop = () => PRESS.forEach((k) => removeEventListener(k, take, true));
++    let down: Element | null = null;
++    const give = (e: MouseEvent): [Element, boolean] => {
++        let to: Element = document.elementFromPoint(e.clientX, e.clientY) ?? root;
++        for (let inner; (inner = to.shadowRoot?.elementFromPoint(e.clientX, e.clientY)) && inner !== to; )
++            to = inner;
++        if (e.type === "pointerdown") down = to;
++        else if (down && e.type.endsWith("click"))
++            while (to !== root && !to.contains(down)) to = to.parentElement ?? root;
++        return [to, to.dispatchEvent(new (e.constructor as typeof MouseEvent)(e.type, e))];
++    };
++    function take(e: Event): void {
++        const m = e as MouseEvent;
++        // The press ends: its click, if it has one, comes in the same task.
++        if (!open && (m.type === "pointerup" || m.type === "pointercancel")) setTimeout(stop);
++        if (m.target !== root || !m.isTrusted) return;
++        if (m.type === "pointerdown" ? !open : !begun || (!open && !m.type.endsWith("click")))
++            return;
++        begun = true;
++        m.stopImmediatePropagation();
++        // Focus moves once, when the press is given.
++        if (m.type === "mousedown" || m.type === "contextmenu") m.preventDefault();
++        if (open) held.push(m);
++        else give(m);
++    }
++    PRESS.forEach((k) => addEventListener(k, take, true));
++    void live.then(() => {
++        open = false;
++        // A down a control cancels sends no mouse events, as the engine's own does not.
++        let mouse = true;
++        for (const e of held) {
++            if (!mouse && e.type.startsWith("mouse")) continue;
++            const [to, ok] = give(e);
++            if (e.type === "pointerdown") mouse = ok;
++            if (e.type === "mousedown" && ok) focusAt(to, e.clientX, e.clientY);
++        }
++        if (!begun || held.some((e) => e.type === "pointerup" || e.type === "pointercancel"))
++            stop();
++    });
++}
++
+ const createGlobalDark = createGlobalState(() => {
++    const disableTransitions = ref(false);
++    // The scheme `<html>` shows; unset until the first apply, which never crosses.
++    const shown = ref<boolean>();
++    let turn: Turn | null = null;
++    let tintTimer = 0;
++    // A write before the page's first frame (a site seeding the scheme in its setup) is
++    // part of the first apply: it lands before anything paints, and crosses nothing.
++    let booting = typeof requestAnimationFrame === "function";
++    if (booting) requestAnimationFrame(() => (booting = false));
++
+     // The color mode `useDark` builds on, with `useDark`'s own modes: `.dark` on
+-    // `<html>` for dark, no class for light.
++    // `<html>` for dark, no class for light. A system or stored change crosses like a
++    // toggle.
+     const mode = useColorMode({
+         initialValue: seededInitialValue,
+         storageKey: seededStorageKey,
+-        disableTransition: false,
+-        modes: { dark: "dark", light: "" },
+-        onChanged: (next, apply) => {
+-            markSchemeFlip();
+-            apply(next);
++        onChanged: (next) => {
++            const dark = next === "dark";
++            if (shown.value === undefined || dark === shown.value) land(dark);
++            else head({ dark, write: () => land(dark) });
+         },
+     });
+-    // Reads the resolved scheme (a stored `"auto"` follows the system). A write
+-    // stores the concrete mode when the consumer seeded an `initialValue`; without
+-    // one, a write that lands on the system scheme stores `"auto"`, as `useDark`
+-    // does.
++    // A write stores the concrete mode when the consumer seeded an `initialValue`; without
++    // one, a write that lands on the system scheme stores `"auto"`, as `useDark` does.
+     const concreteWrites = seededInitialValue !== undefined;
+     const isDark = computed<boolean>({
+-        get: () => mode.state.value === "dark",
+-        set: (dark) => {
+-            const next = dark ? "dark" : "light";
+-            mode.value = !concreteWrites && mode.system.value === next ? "auto" : next;
+-        },
++        get: () => shown.value === true,
++        set: (dark) =>
++            head({
++                dark,
++                write: () => {
++                    const next = dark ? "dark" : "light";
++                    mode.value =
++                        !concreteWrites && mode.system.value === next ? "auto" : next;
++                    land(dark);
++                },
++            }),
+     });
+-    const _toggle = useToggle(isDark);
+-    const disableTransitions = ref(false);
+ 
+-    /**
+-     * Toggle dark mode. When `disableTransitions` is enabled (via
+-     * `setDisableTransitions`), CSS transitions are suppressed for the
+-     * duration of the toggle to avoid visual jank.
+-     */
+-    function toggleDark() {
+-        if (disableTransitions.value) {
+-            document.documentElement.classList.add("no-transition");
+-            //  B-2 — NO forced reflow.
+-            // The E9b.1 profile caught the removed `void offsetHeight` read at
+-            // ~40ms/flip on a dense page (a synchronous whole-document
+-            // style+layout flush). None is needed: the `.no-transition` class and
+-            // the scheme toggle land in the SAME style recalc, so the after-change
+-            // computed style already carries `transition: none` and no transition
+-            // can start (CSS Transitions §starting — transitions fire off the
+-            // after-change style's transition-property, not the before-change).
+-        }
++    /** Turn the theme, or turn a crossing turn back toward where it came from. */
++    function toggleDark(): void {
++        isDark.value = !(turn ? turn.want.dark : isDark.value);
++    }
+ 
+-        _toggle();
++    /** Keep the page's own transitions still while the theme crosses. */
++    function setDisableTransitions(value: boolean) {
++        disableTransitions.value = value;
++    }
+ 
+-        if (disableTransitions.value) {
+-            requestAnimationFrame(() => {
+-                document.documentElement.classList.remove("no-transition");
+-            });
++    /** Write a scheme to `<html>`: its class and `color-scheme` together, then `isDark`, in
++     *  the frame the flip is marked, then the settle batch. `color-scheme` mirrored as an
++     *  inline style makes Safari recompute the custom properties an ancestor class change
++     *  leaves stale. `isDark` comes last, so a part that reads a token on it reads the
++     *  theme it names. A server has no page to write on. */
++    function land(dark: boolean): void {
++        if (typeof document === "undefined") return void (shown.value = dark);
++        const root = document.documentElement;
++        const flipped = shown.value !== undefined && dark !== shown.value;
++        markSchemeFlip();
++        root.classList.toggle("dark", dark);
++        root.style.colorScheme = dark ? "dark" : "light";
++        shown.value = dark;
++        if (flipped) scheduleFlipSettle(dark);
++    }
++
++    /** Keep the page's own transitions out of the next style change (`.no-transition`,
++     *  a11y-overrides.css). */
++    function still(): void {
++        const root = document.documentElement;
++        root.classList.add("no-transition");
++        afterNextStyle(() => root.classList.remove("no-transition"));
++    }
++
++    /** Head the page toward a scheme: turn it, or steer the turn already crossing. */
++    function head(want: Scheme): void {
++        if (turn) {
++            turn.want = want;
++            steer(turn);
++        } else if (booting || want.dark === shown.value) want.write();
++        else cross(want);
++    }
++
++    function cross(want: Scheme): void {
++        const doc = document as TurningDocument;
++        const root = document.documentElement;
++        // An engine that cannot say whether a transition runs would let this one skip a
++        // site's own, so it takes the colour form.
++        const crosses =
++            typeof doc.startViewTransition === "function" &&
++            selects(":active-view-transition");
++        // A page without glass's sheet (a dock in a shadow root, on another app's page) is not
++        // glass's to cross, and a site's own transition carries the write itself.
++        const ours = getComputedStyle(root).getPropertyValue("--_theme-turn") !== "";
++        if (!ours || (crosses && root.matches(":active-view-transition"))) {
++            if (disableTransitions.value) still();
++            return want.write();
+         }
++        if (!crosses) return tint(want.write);
++        const self: Turn = { dark: want.dark, want, fade: null, legs: [], back: false };
++        turn = self;
++        root.setAttribute(TURN, "view");
++        // The root is named for the old picture and drops its name with the write, so the new
++        // page is never captured. Inline, so it outranks a site's own name on the root.
++        root.style.setProperty("view-transition-name", "root");
++        let running = new Set<Animation>();
++        let ground: Ground | undefined;
++        const update = async () => {
++            if (disableTransitions.value) still();
++            const turned = turnGround();
++            running = new Set(document.getAnimations());
++            want.write();
++            root.style.setProperty("view-transition-name", "none");
++            await nextTick();
++            ground = turned?.();
++            // What the new theme names, or has just drawn with a name.
++            unname();
++        };
++        const transition = selects(":active-view-transition-type(theme)")
++            ? doc.startViewTransition!({ update, types: ["theme"] })
++            : doc.startViewTransition!(update);
++        // Once it has started, so a name given only while a transition runs is found.
++        unname();
++        const live = transition.ready.then(
++            () => {
++                self.fade = document.getAnimations().filter((a) => {
++                    const effect = a.effect as KeyframeEffect | null;
++                    return (
++                        effect?.target === root &&
++                        !!effect.pseudoElement?.startsWith("::view-transition")
++                    );
++                });
++                const picture = self.fade[0]?.effect as KeyframeEffect | undefined;
++                for (const a of ground?.turning ?? []) {
++                    // A sheet's animation holds its curve on its keyframes.
++                    if (picture)
++                        a.effect!.updateTiming({
++                            duration: picture.getTiming().duration as number,
++                            easing: picture.getKeyframes()[0]?.easing,
++                        });
++                    a.play();
++                    self.fade.push(a);
++                }
++                // What the write started in a part that keeps its motion through the turn.
++                self.legs = document
++                    .getAnimations()
++                    .filter((a) => !running.has(a) && keepsMotion(a));
++                steer(self);
++            },
++            () => {},
++        );
++        handOn(live);
++        // The turn may end short of the scheme wanted: a site's own transition skips it, or
++        // a turn was made in its last frame.
++        const end = () => {
++            turn = null;
++            root.removeAttribute(TURN);
++            ground?.end();
++            for (const el of document.querySelectorAll(`[${UNNAMED}]`))
++                el.removeAttribute(UNNAMED);
++            root.style.removeProperty("view-transition-name");
++            if (self.want.dark !== shown.value) head(self.want);
++        };
++        transition.finished.then(end, end);
+     }
+ 
+-    /** Configure whether transitions are suppressed during dark mode toggle. */
+-    function setDisableTransitions(value: boolean) {
+-        disableTransitions.value = value;
++    /** Head a crossing turn toward the scheme wanted. Turned back, the crossfade runs
++     *  backwards from where it stands, and the old scheme is written back on the reversed
++     *  run's last frame, under the old picture before it is removed, with the page's own
++     *  transitions still. A second view transition would skip this one to its end. */
++    function steer(t: Turn): void {
++        // Not crossing yet, or over as its picture goes: `cross` steers it when it starts, and
++        // gives what is wanted when it ends.
++        if (!t.fade || t.back) return;
++        const back = t.want.dark !== t.dark;
++        // The direction is set, not flipped: a rate changed in this frame reads as the
++        // old one until the next, so a flip would undo a second turn made in the same frame.
++        // A glyph's legs turn with the picture: they started with it, so they reach their
++        // start as it covers them.
++        for (const a of [...t.fade, ...t.legs]) a.updatePlaybackRate(back ? -1 : 1);
++        if (!back) return;
++        Promise.all(t.fade.map((a) => a.finished)).then(
++            () => {
++                if (turn !== t || t.back || t.want.dark === t.dark) return;
++                t.back = true;
++                still();
++                t.want.write();
++                // The page beneath must be the old picture as that goes: what the return
++                // starts in a part that keeps its motion through `.no-transition`
++                // (`data-allow-motion`, a glyph) ends at once. Nothing else is touched.
++                for (const a of document.getAnimations())
++                    if (a.pending && keepsMotion(a)) a.finish();
++            },
++            () => {},
++        );
+     }
+ 
+-    // ──  A-1 — the post-flip settle batch ────────────────
+-    // One shared subscriber set, drained in ONE coalesced task per flip. The
+-    // class toggle is already synchronous (the chrome flips instantly); this
+-    // schedules the consumers' expensive re-theme work AFTER that paint, batched.
++    /** Without view transitions, the page's ground and text turn on the crossfade's clock
++     *  while `<html>` carries the mark (view-transition.css), which goes once they land.
++     *  A turn made inside one reverses from where it stands. */
++    function tint(write: () => void): void {
++        const root = document.documentElement;
++        root.setAttribute(TURN, "color");
++        write();
++        clearTimeout(tintTimer);
++        const clock = parseFloat(getComputedStyle(root).transitionDuration) * 1000 || 0;
++        tintTimer = window.setTimeout(
++            () => afterNextStyle(() => root.removeAttribute(TURN)),
++            clock,
++        );
++    }
++
++    // ── The post-flip settle batch ──
++    // One shared subscriber set, drained in ONE coalesced task per flip, scheduled
++    // where the class is written, so it drains AFTER that paint, batched.
+     const flipSettledCallbacks = new Set<DarkFlipSettledCallback>();
+     let settleScheduled = false;
+     let pendingSettleValue = false;
+@@ -200,9 +551,9 @@
+             }
+         };
+ 
+-        // `requestAnimationFrame` runs AFTER the synchronous class flip's style
+-        // recalc/paint — the "instant chrome flip, then the batched re-theme"
+-        // ordering. No rAF (SSR, headless) → a macrotask. No View Transition.
++        // `requestAnimationFrame` runs AFTER the class flip's style recalc and paint —
++        // the "flip, then the batched re-theme" ordering. No rAF (SSR, headless) →
++        // a macrotask.
+         if (typeof requestAnimationFrame === "function") {
+             requestAnimationFrame(drain);
+         } else {
+@@ -218,27 +569,6 @@
+         };
+     }
+ 
+-    // Safari: force style recalculation after.dark class toggle.
+-    // WebKit doesn't always invalidate CSS custom properties when an ancestor
+-    // class changes. Mirroring color-scheme as an inline style on <html> forces
+-    // a full cascade recalculation. A server has no page to write it on.
+-    watch(
+-        isDark,
+-        (dark) => {
+-            if (typeof document === "undefined") return;
+-            document.documentElement.style.colorScheme = dark ? "dark" : "light";
+-        },
+-        { immediate: true },
+-    );
+-
+-    //  A-1 — the FLIP watch (non-immediate: the initial seed
+-    // is not a flip). On a genuine dark↔light change, schedule the ONE coalesced
+-    // post-flip settle task. Separate from the Safari color-scheme watch so the
+-    // settle fires ONLY on a real flip, never on construction.
+-    watch(isDark, (dark) => {
+-        scheduleFlipSettle(dark);
+-    });
+-
+     return {
+         isDark,
+         toggleDark,
+--- a/src/composables/dark/installDarkModeSync.ts
++++ b/src/composables/dark/installDarkModeSync.ts
+@@ -3,7 +3,8 @@
+  * variables after a dark-mode toggle.
+  *
+  * The contract:
+- * 1. nextTick() waits for Vue to apply or remove the `.dark` class.
++ * 1. `isDark` turns once the `.dark` class and `color-scheme` are written, and nextTick()
++ *    waits for Vue to render what reads it.
+  * 2. requestAnimationFrame() waits for the browser to repaint with updated
+  *    computed CSS variable values.
+  *
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -497,7 +497,64 @@
+     }
+ }
+ 
+-/* Keep the non-transitioned UI interactive while the snapshot animates. */
++/* Let a press through the pictures to whatever of the page the engine still hit-tests. An
++ * engine skips a captured element, and a captured root is the whole page, so an ordinary
++ * transition still takes every press to `<html>` while it runs; the theme's, below, captures
++ * nothing of the live page. For the frame or so in which it takes the old picture, Chromium
++ * gives every press to `<html>` all the same: `useGlobalDark` holds such a press and gives it
++ * whole to its control once the page is live. */
+ @layer components {
+     ::view-transition { pointer-events: none; }
+ }
++
++/* ═══ THE THEME'S ONE CROSSFADE ═════════════════════════════════════════════════════
++ * `useGlobalDark` turns the theme inside a view transition (typed `theme` where the engine
++ * takes a type) and marks `<html>` with `data-glass-theme-turn="view"` for its length. The
++ * whole page is one picture, so no element keeps a name of its own (`data-glass-unnamed`, on
++ * each that has one), and the root drops its name with the theme's write, so the new page is
++ * never captured: the old picture fades over the live page, which draws, moves and takes the pointer as it does at rest. Over an opaque
++ * ground that is a crossfade of every pixel on one clock. A site's own rules for its
++ * transitions would meet this one, so the fade is stated `!important`, which outranks an
++ * unlayered rule. `--_theme-turn` is its clock, shorter under Reduce Motion; a page without it
++ * does not hold this sheet, and its theme lands at once.
++ *
++ * Without view transitions the mark is `color`: the page's ground and text turn on the
++ * same clock. Only `<html>` and `<body>` take the transition; the text below inherits
++ * the turning colour, where a transition of its own would restart from the colour it
++ * inherits on every frame in WebKit and trail the page. */
++@layer components {
++    :root {
++        --_theme-turn: var(--duration-fast);
++    }
++    @media (prefers-reduced-motion: reduce) {
++        :root {
++            --_theme-turn: 150ms;
++        }
++    }
++
++    [data-glass-unnamed] {
++        view-transition-name: none !important;
++    }
++
++    :root[data-glass-theme-turn="view"]::view-transition-group(root) {
++        animation: none !important;
++    }
++    :root[data-glass-theme-turn="view"]::view-transition-old(root) {
++        display: block !important;
++        animation: gl-theme-out var(--_theme-turn) var(--ease-standard) both !important;
++    }
++
++    :root[data-glass-theme-turn="color"],
++    :root[data-glass-theme-turn="color"] > body {
++        transition-property: color, background-color !important;
++        transition-duration: var(--_theme-turn) !important;
++        transition-timing-function: var(--ease-standard) !important;
++        transition-delay: 0s !important;
++    }
++}
++
++/* From full, so a site's own opacity on the old page's picture does not hide this one. */
++@keyframes gl-theme-out {
++    from { opacity: 1; }
++    to   { opacity: 0; }
++}
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -138,16 +138,17 @@
+ 
+ @layer components {
+     /* ── No-transition class (for theme switches, etc.) ──────────────────────────
+-       The theme-flip transition-suppression storm: `useGlobalDark.toggleDark()` adds
+-       `.no-transition` to `<html>` for the flip's single style recalc so the page's
+-       incidental transitions (colour cross-fades, glass surfaces) don't jank, then
+-       rAF-removes it. The kill is BLANKET by design — every descendant snaps.
++       With `disableTransitions` set, `useGlobalDark` adds `.no-transition` to `<html>`
++       for the style change that turns the theme, so the page's own transitions (colour
++       fades, glass surfaces) sit out while the page crosses, and removes it after that
++       change is styled. It adds it too when a turn made inside the crossfade writes the
++       old theme back. The kill is BLANKET by design — every descendant snaps.
+ 
+        — THE CARVE
+        (`*:not([data-allow-motion])`): an element may declare `data-allow-motion` to
+        keep its OWN authored transition through the flip — the suppression is for
+        INCIDENTAL motion, never a control whose whole purpose IS an animation (the
+-       DarkModeToggle's half-turn icon spring). This reuses the SAME carve attribute
++       DarkModeToggle's glyph and its colour). This reuses the SAME carve attribute
+        the reduced-motion block reads, generalized into a single
+        "motion-allowed-during-suppression" capability (any element may opt in; no
+        toggle-special-case, no `!important` re-enable arms race). Reduced-motion still
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -7,7 +7,10 @@
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+    The system-color arm yields fully to the user's forced palette. A tile draws its own
+    selected perimeter in both (glass/control-surfaces.css), and a wider border would move
+-   its words, so it is left out. */
++   its words, so it is left out. A control whose glyph
++   is its on-mark (`data-glyph-mark`, the dark-mode toggle) shows its state in the glyph,
++   so it takes no second mark and no border that would shrink the glyph as the state
++   changes. */
+ @layer components {
+     @media (prefers-contrast: more) {
+         :is(
+@@ -17,7 +20,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ):not(.glass-menu-row, .toggle-group__item[data-shape="cell"]) {
++        ):not(.glass-menu-row, .toggle-group__item[data-shape="cell"], [data-glyph-mark]) {
+             border-color: currentColor !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+@@ -58,7 +61,7 @@
+             :is([data-state="checked"], [data-state="on"]):not(
+                 :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) *
+             )
+-        ):not(.control-bit, .toggle-group__item[data-shape="cell"]) {
++        ):not(.control-bit, .toggle-group__item[data-shape="cell"], [data-glyph-mark]) {
+             outline: 2px solid Highlight !important;
+             outline-offset: -2px !important;
+ 
+--- a/src/components/dark-mode-toggle/README.md
++++ b/src/components/dark-mode-toggle/README.md
+@@ -7,5 +7,28 @@
+ <DarkModeToggle />
+ ```
+ 
+-The control owns no theme state. It reads and flips `useGlobalDark`, uses the shared
+-interruptible press response, and removes spatial motion under reduced motion.
++The control owns no theme state. It reads and turns `useGlobalDark`. Its name is
++"Dark mode" and `aria-pressed` states the theme.
++
++Its glyph is a gold eight-point star by day and a gold crescent by night, both flat. The star
++turns an eighth and draws its points into a disc as a night slides across to carve the
++crescent, in 450 ms; the gold turns with the page, in 200 ms. A second press turns every part
++round from where it is. Under Reduce Motion the two faces crossfade in place. The glyph is the
++toggle's on-mark, so the button shows no on fill; its plate answers hover, focus and a press,
++growing from four fifths, and a press dips the glyph to 0.96. Set `--toggle-tone` on an
++ancestor to draw both faces in one ink.
++
++The night carves the crescent through a mask whose id comes from Vue's `useId()`, which
++counts within one app. Where two Vue apps on one page each mount the toggle, give each app
++its own `app.config.idPrefix`; with the same ids, Chromium can draw the second app's
++crescent as a full disc.
++
++The page turns with it in one crossfade (`useGlobalDark`), and the glyph's motion shows
++through it. While Chromium takes the page's old picture it sends every press to `<html>`;
++glass holds such a press and gives it on, a frame or so late, as the browser would have:
++its down to the element under it (inside an open shadow root too), its click to the
++nearest element that holds the down's and the up's, and a right press with its context
++menu. A given press is not trusted, so a native `<select>` does not open, a range input
++does not follow the pointer and a drag selects no text, and a control inside an iframe
++gets nothing. A site's own toggle whose glyph shows its state carries `data-glyph-mark`, so
++glass draws no second state mark on it under More Contrast or forced colours.
+--- a/src/components/dark-mode-toggle/DarkModeToggle.vue
++++ b/src/components/dark-mode-toggle/DarkModeToggle.vue
+@@ -1,7 +1,6 @@
+ <script setup lang="ts">
+-import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
++import { computed, useAttrs, useId, watchEffect } from "vue";
+ import { useGlobalDark } from "../../composables/dark";
+-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { cn } from "../_shared/class-names";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+@@ -11,7 +10,7 @@
+ 
+ export interface DarkModeToggleProps {
+     size?: DarkModeToggleSize;
+-    /** Suppress incidental page transitions during the theme flip. */
++    /** Keep the page's own transitions still while the theme crosses. */
+     disableTransitions?: boolean;
+ }
+ 
+@@ -20,12 +19,9 @@
+     disableTransitions: false,
+ });
+ const attrs = useAttrs();
+-const button = ref<HTMLElement | null>(null);
+-const press = useLiquidPress({ el: button, squish: false });
++const night = `${useId().replace(/[^\w-]/g, "")}-night`;
+ const { isDark, toggleDark, setDisableTransitions } = useGlobalDark();
+ 
+-/* A wrapper's own pointer, key and blur handlers run first, then the press's: the two
+-   are chained, never one written over the other. */
+ const forwardedAttrs = computed(() => {
+     const { class: _class, type: _type, ...rest } = attrs;
+     return {
+@@ -43,26 +39,56 @@
+ </script>
+ 
+ <template>
++    <!-- The glyph is the toggle's on-mark (`data-glyph-mark`): the button holds no on fill. -->
+     <button
+         data-engagement="chosen"
+-        ref="button"
+         type="button"
+         :class="cn('dark-mode-toggle-button', attrs.class as string | undefined)"
+         :data-size="props.size"
+-        :data-press-armed="press.armed.value ? '' : undefined"
+-        :style="press.pressStyle.value"
+-        v-bind="mergeProps(forwardedAttrs, press.handlers)"
+-        @click="toggleDark"
++        data-glyph-mark
++        data-motion-count="3"
++        v-bind="forwardedAttrs"
++        @keydown.enter="$event.repeat && $event.preventDefault()"
++        @click="toggleDark()"
+     >
+-        <svg viewBox="0 0 472.39 472.39" aria-hidden="true">
+-            <g class="toggle-sun" data-allow-motion>
+-                <path
+-                    d="M403.21,167V69.18H305.38L236.2,0,167,69.18H69.18V167L0,236.2l69.18,69.18v97.83H167l69.18,69.18,69.18-69.18h97.83V305.38l69.18-69.18Zm-167,198.17a129,129,0,1,1,129-129A129,129,0,0,1,236.2,365.19Z"
++        <!-- By day an eight-point star of two squares, by night a crescent. A luminance
++             mask cuts only under black, so the night is filled black. Each part that moves
++             carries `data-allow-motion`, so a page that keeps its own transitions still in a
++             flip leaves these running. -->
++        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-allow-motion>
++            <mask
++                :id="night"
++                maskUnits="userSpaceOnUse"
++                x="0"
++                y="0"
++                width="24"
++                height="24"
++            >
++                <rect width="24" height="24" fill="#fff" />
++                <circle
++                    class="toggle-night"
++                    data-allow-motion
++                    cx="14.6"
++                    cy="9.6"
++                    r="6.2"
++                    fill="#000"
+                 />
++            </mask>
++            <g class="toggle-day" data-allow-motion>
++                <g :mask="`url(#${night})`">
++                    <path
++                        class="toggle-star"
++                        data-allow-motion
++                        d="M12 1.82 14.98 4.8H19.2V9.02L22.18 12 19.2 14.98V19.2H14.98L12 22.18 9.02 19.2H4.8V14.98L1.82 12 4.8 9.02V4.8H9.02Z"
++                    />
++                    <circle class="toggle-disc" data-allow-motion cx="12" cy="12" r="7.2" />
++                </g>
+             </g>
+-            <g class="toggle-circle" data-allow-motion>
+-                <circle cx="236.2" cy="236.2" r="90" />
+-            </g>
++            <path
++                class="toggle-crescent"
++                data-allow-motion
++                d="M18.9 14.07A7.2 7.2 0 1 1 10.49 4.96a6.2 6.2 0 1 0 8.41 9.11Z"
++            />
+         </svg>
+     </button>
+ </template>
+--- a/src/components/dark-mode-toggle/dark-mode-toggle.css
++++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -2,6 +2,8 @@
+     .dark-mode-toggle-button {
+         --dark-mode-toggle-size: 2.25rem;
+         --dark-mode-toggle-padding: 0.375rem;
++        position: relative;
++        isolation: isolate;
+         appearance: none;
+         display: inline-grid;
+         place-items: center;
+@@ -13,29 +15,45 @@
+         border-radius: var(--radius-control);
+         color: var(--foreground);
+         background: transparent;
+-        opacity: 0.8;
+         cursor: pointer;
+         /* The ring at rest (`.focus-ring`). */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: 2px;
++        transition: outline-color var(--duration-instant) var(--ease-standard);
++    }
++
++    /* The plate: one fill behind the glyph that answers hover, focus and a press, fading in
++       as it grows from four fifths. The glyph marks the state, so the plate holds none. */
++    .dark-mode-toggle-button::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++        z-index: -1;
++        border-radius: inherit;
++        background: var(--dock-control-hover-bg);
++        opacity: 0;
++        scale: 0.8;
++        pointer-events: none;
+         transition:
+-            opacity var(--duration-fast) var(--ease-standard),
+-            background-color var(--duration-fast) var(--ease-standard),
+-            box-shadow var(--duration-fast) var(--ease-standard),
+-            outline-color var(--duration-instant) var(--ease-standard);
++            opacity var(--duration-control) var(--ease-standard),
++            scale var(--duration-control) var(--ease-out);
+     }
+ 
++    .dark-mode-toggle-button:is(:focus-visible, [data-press])::before {
++        opacity: 1;
++        scale: 1;
++    }
++
+     @media (hover: hover) {
+-        .dark-mode-toggle-button:hover {
+-            background: var(--surface-tint-10);
++        .dark-mode-toggle-button:hover::before {
+             opacity: 1;
++            scale: 1;
+         }
+     }
+ 
+     .dark-mode-toggle-button:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+-        opacity: 1;
+     }
+ 
+     .dark-mode-toggle-button > svg {
+@@ -45,6 +63,137 @@
+         fill: currentColor;
+     }
+ 
++    /* The glyph's gold, on glass's own glyph (`data-glyph-mark`), so a site's own icon in a
++       button of this class keeps its ink: a deep gold by day and a bright one by night, each
++       3:1 or more on a page, a card and light glass (a dark dock over a bright picture can
++       fall under it). `--toggle-tone` on an ancestor draws
++       both faces in one ink. The gold turns on the page's crossfade clock. */
++    .dark-mode-toggle-button[data-glyph-mark] > svg {
++        color: var(--toggle-tone, oklch(0.55 0.11 82));
++        transition:
++            color var(--duration-fast) var(--ease-standard),
++            scale var(--spring-press-duration) var(--spring-press);
++    }
++
++    :where(.dark) .dark-mode-toggle-button[data-glyph-mark] > svg {
++        color: var(--toggle-tone, oklch(0.8 0.13 88));
++    }
++
++    /* Under forced colours the glyph takes the button's system ink. The mask keeps its own
++       white and black, so the night still carves. */
++    @media (forced-colors: active) {
++        .dark-mode-toggle-button[data-glyph-mark] > svg {
++            color: inherit;
++        }
++    }
++
++    .dark-mode-toggle-button mask {
++        forced-color-adjust: none;
++    }
++
++    /* THE DAY FACE AT REST: the star whole, the disc inside it, the night off the frame and
++       the crescent not drawn. */
++    .toggle-star,
++    .toggle-disc,
++    .toggle-night {
++        transform-box: view-box;
++        transform-origin: 12px 12px;
++    }
++
++    .toggle-disc {
++        scale: 0.82;
++    }
++
++    .toggle-night {
++        translate: 10px -10px;
++    }
++
++    .toggle-crescent {
++        opacity: 0;
++    }
++
++    @media (prefers-reduced-motion: no-preference) {
++        .dark-mode-toggle-button[data-press] > svg {
++            scale: 0.96;
++        }
++
++        /* CHANGE A. The star turns an eighth and draws its points into the disc as the night
++           slides across it to carve the crescent. One declaration serves both ways, so a
++           second press turns every part round from where it stands. */
++        .dark-mode-toggle-button:not([data-change="b"])
++            :is(.toggle-star, .toggle-disc, .toggle-night) {
++            transition:
++                rotate 450ms var(--ease-standard),
++                scale 450ms var(--ease-standard),
++                translate 450ms var(--ease-standard);
++        }
++
++        :where(.dark) .dark-mode-toggle-button:not([data-change="b"]) .toggle-star {
++            rotate: 45deg;
++            scale: 0.62;
++        }
++
++        :where(.dark) .dark-mode-toggle-button:not([data-change="b"]) .toggle-disc {
++            scale: 1;
++        }
++
++        :where(.dark) .dark-mode-toggle-button:not([data-change="b"]) .toggle-night {
++            translate: 0 0;
++        }
++
++        /* CHANGE B, a pop-up book. The old piece twists down into a hinge and the new one
++           springs up out of it, a little past full size, and settles. The hinge is the middle
++           of the crescent's thick limb, inside both pieces, and neither fades, so a piece
++           always stands on the page. The two pass each other small: the old one is seen to
++           sink to two fifths before the new one, then half grown, stands clear of it. Folded,
++           a piece keeps 0.14 of its size, inside the other, so a second press has something to
++           raise at once; it is not drawn at rest. One clock serves the piece that leaves and
++           one the piece that comes, neither with a delay, so a second press turns both round
++           from where they stand. */
++        .dark-mode-toggle-button[data-change="b"] {
++            --_sink: 300ms cubic-bezier(0.4, 0.1, 0.55, 0.42);
++            --_rise: 520ms cubic-bezier(0.68, 0, 0.4, 1.42);
++        }
++
++        .dark-mode-toggle-button[data-change="b"] :is(.toggle-day, .toggle-crescent) {
++            transform-box: view-box;
++            transform-origin: 8.4px 15.3px;
++            opacity: 1;
++            transition:
++                rotate var(--_rise),
++                scale var(--_rise),
++                visibility var(--_rise);
++        }
++
++        .dark-mode-toggle-button[data-change="b"] .toggle-crescent,
++        :where(.dark) .dark-mode-toggle-button[data-change="b"] .toggle-day {
++            scale: 0.14;
++            visibility: hidden;
++            transition:
++                rotate var(--_sink),
++                scale var(--_sink),
++                visibility var(--_sink);
++        }
++
++        .dark-mode-toggle-button[data-change="b"] .toggle-crescent {
++            rotate: 15deg;
++        }
++
++        :where(.dark) .dark-mode-toggle-button[data-change="b"] .toggle-day {
++            rotate: -15deg;
++        }
++
++        :where(.dark) .dark-mode-toggle-button[data-change="b"] .toggle-crescent {
++            rotate: 0deg;
++            scale: 1;
++            visibility: inherit;
++            transition:
++                rotate var(--_rise),
++                scale var(--_rise),
++                visibility var(--_rise);
++        }
++    }
++
+     .dark-mode-toggle-button[data-size="sm"] {
+         --dark-mode-toggle-size: 1.75rem;
+         --dark-mode-toggle-padding: 0.25rem;
+@@ -90,19 +239,23 @@
+         }
+     }
+ 
+-    .toggle-sun,
+-    .toggle-circle {
+-        transform-origin: center;
+-        transition-property: transform;
+-        transition-duration: var(--spring-dock-duration);
+-        transition-timing-function: var(--spring-dock);
+-    }
++    /* Under Reduce Motion nothing turns, slides, shrinks or dips: the two faces cross where
++       they stand, and the plate fades at its own size. */
++    @media (prefers-reduced-motion: reduce) {
++        .dark-mode-toggle-button::before {
++            scale: 1;
++        }
+ 
+-    :where(.dark) .dark-mode-toggle-button .toggle-sun {
+-        transform: rotate(0.5turn);
+-    }
++        :is(.toggle-day, .toggle-crescent) {
++            transition: opacity 150ms var(--ease-standard);
++        }
+ 
+-    :where(.dark) .dark-mode-toggle-button .toggle-circle {
+-        transform: translateX(-15%);
++        :where(.dark) .toggle-day {
++            opacity: 0;
++        }
++
++        :where(.dark) .toggle-crescent {
++            opacity: 1;
++        }
+     }
+ }
+--- a/tests/composables/dark/useGlobalDark.test.ts
++++ b/tests/composables/dark/useGlobalDark.test.ts
+@@ -1,5 +1,5 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import { nextTick } from "vue";
++import { nextTick, watch } from "vue";
+ 
+ // `useGlobalDark` is a module-level singleton, so every case imports a fresh copy
+ // of the module. The system scheme is a stubbed `prefers-color-scheme` query.
+@@ -111,3 +111,97 @@
+         expect(localStorage.getItem("vueuse-color-scheme")).toBe("auto");
+     });
+ });
++
++// happy-dom has no view transitions, so a turn here takes the colour form on a page that
++// holds glass's sheet, whose clock the root carries.
++describe("useGlobalDark without view transitions", () => {
++    beforeEach(() => document.documentElement.style.setProperty("--_theme-turn", "0.2s"));
++    afterEach(() => document.documentElement.removeAttribute("style"));
++
++    it("lands at once on a page without glass's sheet", async () => {
++        document.documentElement.removeAttribute("style");
++        document.documentElement.removeAttribute("data-glass-theme-turn");
++        const { isDark, toggleDark } = (await freshUseGlobalDark())();
++        await new Promise((r) => requestAnimationFrame(() => r(null)));
++        toggleDark();
++        expect(isDark.value).toBe(true);
++        expect(document.documentElement.classList.contains("dark")).toBe(true);
++        expect(document.documentElement.hasAttribute("data-glass-theme-turn")).toBe(false);
++    });
++
++    it("turns isDark with the class and the scheme, after both", async () => {
++        const { isDark, toggleDark } = (await freshUseGlobalDark())();
++        const root = document.documentElement;
++        const seen: unknown[] = [];
++        watch(isDark, (dark) => seen.push([dark, root.classList.contains("dark"), root.style.colorScheme]), {
++            flush: "sync",
++        });
++        toggleDark();
++        expect(seen).toEqual([[true, true, "dark"]]);
++    });
++
++    it("marks a turn for the colour transition, and not the first apply", async () => {
++        document.documentElement.removeAttribute("data-glass-theme-turn");
++        const useGlobalDark = await freshUseGlobalDark();
++        const { isDark, toggleDark } = useGlobalDark();
++        await nextTick();
++        const root = document.documentElement;
++        expect(root.hasAttribute("data-glass-theme-turn")).toBe(false);
++        // A write before the first frame lands as part of the first apply.
++        await new Promise((r) => requestAnimationFrame(() => r(null)));
++        toggleDark();
++        expect(root.getAttribute("data-glass-theme-turn")).toBe("color");
++        await nextTick();
++        expect(isDark.value).toBe(true);
++        expect(root.classList.contains("dark")).toBe(true);
++        expect(root.style.colorScheme).toBe("dark");
++    });
++
++    // A browser starts its crossfade from the page's change, which the class makes: the
++    // `color-scheme` write is for Safari's custom properties, and the turn starts, lands and
++    // ends without it.
++    it("crosses with the color-scheme write out", async () => {
++        const root = document.documentElement;
++        const style = Object.getOwnPropertyDescriptor(root.style, "colorScheme");
++        Object.defineProperty(root.style, "colorScheme", { configurable: true, get: () => "", set: () => {} });
++        const matches = vi.spyOn(root, "matches").mockReturnValue(false);
++        vi.stubGlobal("CSS", { ...globalThis.CSS, supports: () => true });
++        const doc = document as unknown as Record<string, unknown>;
++        const marks: unknown[] = [];
++        let end = (): void => {};
++        doc.getAnimations = () => [];
++        doc.startViewTransition = (arg: { update: () => Promise<void> }) => {
++            marks.push(root.getAttribute("data-glass-theme-turn"));
++            const updated = arg.update();
++            return { ready: updated, updateCallbackDone: updated, finished: new Promise<void>((r) => (end = r)), skipTransition: () => {} };
++        };
++        const { isDark, toggleDark } = (await freshUseGlobalDark())();
++        await new Promise((r) => requestAnimationFrame(() => r(null)));
++        toggleDark();
++        await nextTick();
++        expect(marks, "one crossfade, marked as it starts").toEqual(["view"]);
++        expect([isDark.value, root.classList.contains("dark"), root.style.colorScheme]).toEqual([true, true, ""]);
++        end();
++        await new Promise((r) => setTimeout(r, 0));
++        expect(root.hasAttribute("data-glass-theme-turn"), "the turn ends").toBe(false);
++        delete doc.startViewTransition;
++        delete doc.getAnimations;
++        matches.mockRestore();
++        vi.unstubAllGlobals();
++        if (style) Object.defineProperty(root.style, "colorScheme", style);
++        else delete (root.style as unknown as Record<string, unknown>).colorScheme;
++    });
++
++    it("drains onFlipSettled once per flip, after the class lands", async () => {
++        const useGlobalDark = await freshUseGlobalDark();
++        const { toggleDark, onFlipSettled } = useGlobalDark();
++        await nextTick();
++        const seen: [boolean, boolean][] = [];
++        onFlipSettled((dark) => seen.push([dark, document.documentElement.classList.contains("dark")]));
++        toggleDark();
++        await nextTick();
++        await new Promise((r) => requestAnimationFrame(() => r(null)));
++        await new Promise((r) => setTimeout(r, 20));
++        expect(seen).toEqual([[true, true]]);
++    });
++});
+--- /dev/null
++++ b/tests/components/dark-mode-toggle/held-press.fixture.ts
+@@ -0,0 +1,52 @@
++// The held press's page: the theme-turn fixture, with the controls a press in the turn's first
++// frame must reach as it would at rest (BM-1's close, the critic's round-3 probe).
++import { mount as mountTurn, type How } from "./theme-turn.fixture";
++
++export function mount(how: How & { only?: string }): void {
++    mountTurn(how);
++    const want = (k: string) => !how.only || how.only === k;
++    const w = window as unknown as Record<string, unknown>;
++    const log: string[] = [];
++    w.log = log;
++    const fixed = <E extends HTMLElement>(el: E, css: string): E => {
++        el.style.cssText = `position:fixed;${css}`;
++        document.body.append(el);
++        return el;
++    };
++    if (want("drag")) {
++        for (const [id, top] of [
++            ["da", 24],
++            ["db", 96],
++        ] as const) {
++            const b = fixed(document.createElement("button"), `right:24px;top:${top}px;width:160px;height:44px`);
++            b.id = id;
++            b.type = "button";
++            b.textContent = id;
++            b.addEventListener("pointerdown", () => log.push(`${id}:down`));
++            b.addEventListener("click", (e) => log.push(`${id}:click${e.isTrusted ? "" : "*"}`));
++        }
++        const a = fixed(document.createElement("a"), "right:24px;top:168px;width:160px;height:44px;display:block;background:#8884");
++        a.id = "lk";
++        a.href = "#landed";
++        a.textContent = "a link";
++    }
++    if (want("shadow")) {
++        // A control in an open shadow root, as a web component draws it.
++        const host = fixed(document.createElement("div"), "right:24px;top:240px;width:160px;height:44px");
++        host.id = "sh";
++        const inner = host.attachShadow({ mode: "open" });
++        inner.innerHTML = `<button style="width:160px;height:44px">shadow</button>`;
++        const sb = inner.querySelector("button")!;
++        sb.addEventListener("pointerdown", () => log.push("sh:down"));
++        sb.addEventListener("click", () => log.push("sh:click"));
++    }
++    if (want("menu")) {
++        // A target with a context menu of its own.
++        const cx = fixed(document.createElement("div"), "right:24px;top:384px;width:160px;height:44px;background:#8884");
++        cx.id = "cx";
++        cx.addEventListener("contextmenu", (e) => {
++            e.preventDefault();
++            log.push("cx:menu");
++        });
++    }
++}
+--- /dev/null
++++ b/tests/components/dark-mode-toggle/held-press.browser.test.ts
+@@ -0,0 +1,210 @@
++// A press held in the theme turn's capture frame goes where the engine would have sent it (BM-1's
++// close ruling, from the critic's round-3 probe). Each case presses a control at rest, then the
++// same press 20 ms after the toggle's, on a page whose own click work after the toggle's runs
++// 120 ms, so the press lands in the frame Chromium gives every press to `<html>`. The turn must
++// read as the rest does. In Chromium a case is taken again until its press meets `<html>` (six
++// tries), and fails if it never does; WebKit sends no press there, so it reads as at rest.
++import { mkdirSync, writeFileSync } from "node:fs";
++import { fileURLToPath } from "node:url";
++import tailwindcss from "@tailwindcss/vite";
++import vue from "@vitejs/plugin-vue";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { build } from "vite";
++import { afterAll, beforeAll, expect, it, vi } from "vitest";
++
++const ENGINE = process.env.GLASS_BROWSER === "webkit" ? "webkit" : "chromium";
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++vi.setConfig({ testTimeout: 120_000 });
++
++let browser: Browser;
++let bundle = "";
++let sheet = "";
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [tailwindcss(), vue()],
++        resolve: { alias: { "@glass": at("../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            minify: false,
++            cssCodeSplit: false,
++            lib: { entry: at("./held-press.fixture.ts"), formats: ["iife"], name: "fixture" },
++        },
++    });
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output) {
++                if (file.type === "chunk") bundle += file.code;
++                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
++            }
++    browser = await (ENGINE === "webkit" ? webkit : chromium).launch();
++}, 180_000);
++
++afterAll(async () => {
++    await browser?.close();
++    if (process.env.BM1_OUT) {
++        mkdirSync(process.env.BM1_OUT, { recursive: true });
++        writeFileSync(`${process.env.BM1_OUT}/held-press-${ENGINE}.json`, JSON.stringify(readings, null, 1));
++    }
++});
++
++async function onPage(only: string, body: (page: Page) => Promise<void>) {
++    const context = await browser.newContext({
++        reducedMotion: "no-preference",
++        colorScheme: "light",
++        viewport: { width: 1440, height: 800 },
++    });
++    try {
++        const page = await context.newPage();
++        await page.route("**/*", (route) =>
++            route.fulfill({ contentType: "text/html", body: `<!doctype html><style>${sheet}</style>` }),
++        );
++        await page.goto("http://glass.test/");
++        await page.addScriptTag({ content: bundle });
++        await page.evaluate((o) => (window as unknown as { fixture: { mount: (h: object) => void } }).fixture.mount({ only: o }), only);
++        await page.waitForTimeout(600);
++        await body(page);
++    } finally {
++        await context.close();
++    }
++}
++
++const centre = (page: Page, sel: string) =>
++    page.evaluate((s) => {
++        const r = document.querySelector(s)!.getBoundingClientRect();
++        return [r.left + r.width / 2, r.top + r.height / 2] as const;
++    }, sel);
++
++type Read = () => Promise<unknown>;
++type Pts = Record<string, readonly [number, number]>;
++type Press = (page: Page, pts: Pts) => Promise<void>;
++
++const CASES: Record<string, { only: string; press: Press; read: (page: Page) => Promise<unknown>; reset?: (page: Page) => Promise<void> }> = {
++    // Down on one button, slid onto another, up there.
++    "drag off a button onto another": {
++        only: "drag",
++        press: async (page, pts) => {
++            const [ax, ay] = pts["#da"];
++            const [bx, by] = pts["#db"];
++            await page.mouse.move(ax, ay);
++            await page.mouse.down();
++            await page.mouse.move(bx, by, { steps: 4 });
++            await page.mouse.up();
++        },
++        read: (page) => page.evaluate(() => (window as unknown as { log: string[] }).log.join(" ")),
++    },
++    "drag off a button onto a link": {
++        only: "drag",
++        press: async (page, pts) => {
++            const [ax, ay] = pts["#da"];
++            const [bx, by] = pts["#lk"];
++            await page.mouse.move(ax, ay);
++            await page.mouse.down();
++            await page.mouse.move(bx, by, { steps: 6 });
++            await page.mouse.up();
++        },
++        read: (page) => page.evaluate(() => location.hash || "none"),
++        reset: (page) => page.evaluate(() => history.replaceState(null, "", "/")),
++    },
++    "a button in a shadow root": {
++        only: "shadow",
++        press: async (page, pts) => {
++            const [x, y] = pts["#sh"];
++            await page.mouse.move(x, y);
++            await page.mouse.down();
++            await page.mouse.up();
++        },
++        read: (page) => page.evaluate(() => (window as unknown as { log: string[] }).log.join(" ")),
++    },
++    "a right press on a target with its own menu": {
++        only: "menu",
++        press: async (page, pts) => {
++            const [x, y] = pts["#cx"];
++            await page.mouse.move(x, y);
++            await page.mouse.down({ button: "right" });
++            await page.mouse.up({ button: "right" });
++        },
++        read: (page) => page.evaluate(() => (window as unknown as { log: string[] }).log.join(" ")),
++    },
++};
++
++async function once(name: string): Promise<Record<string, unknown>> {
++    const c = CASES[name];
++    let r: Record<string, unknown> = {};
++    await onPage(c.only, async (page) => {
++        await page.evaluate(() => {
++            const w = window as unknown as { met: boolean; crossed: boolean };
++            const root = document.documentElement;
++            w.met = false;
++            w.crossed = false;
++            addEventListener(
++                "pointerdown",
++                (e) => {
++                    if (e.isTrusted && e.target === root) w.met = true;
++                },
++                true,
++            );
++            new MutationObserver(() => {
++                if (root.hasAttribute("data-glass-theme-turn")) w.crossed = true;
++            }).observe(root, { attributeFilter: ["data-glass-theme-turn"] });
++        });
++        const clear = async () => {
++            await page.evaluate(() => {
++                (window as unknown as { log: string[] }).log.length = 0;
++                (document.activeElement as HTMLElement | null)?.blur?.();
++            });
++            await c.reset?.(page);
++        };
++        const pts: Pts = {};
++        for (const sel of ["#da", "#db", "#lk", "#sh", "#cx"])
++            if (await page.$(sel)) pts[sel] = await centre(page, sel);
++        await clear();
++        await c.press(page, pts);
++        await page.waitForTimeout(400);
++        const rest = await c.read(page);
++        await clear();
++        await page.evaluate(() =>
++            document.getElementById("toggle")!.addEventListener("click", () => {
++                const t = performance.now();
++                while (performance.now() - t < 120);
++            }),
++        );
++        const [tx, ty] = await centre(page, "#toggle");
++        await page.mouse.move(tx, ty);
++        await page.waitForTimeout(100);
++        const first = (async () => {
++            await page.mouse.down();
++            await page.mouse.up();
++        })();
++        await page.waitForTimeout(20);
++        await c.press(page, pts);
++        await first;
++        await page.waitForTimeout(700);
++        const turn = await c.read(page);
++        const flags = await page.evaluate(() => {
++            const w = window as unknown as { met: boolean; crossed: boolean };
++            return { met: w.met, crossed: w.crossed, dark: document.documentElement.classList.contains("dark") };
++        });
++        r = { rest, turn, ...flags };
++    });
++    return r;
++}
++
++for (const name of Object.keys(CASES))
++    it(name, async () => {
++        const tries: Record<string, unknown>[] = [];
++        for (let i = 0; i < 6; i++) {
++            const r = await once(name);
++            tries.push(r);
++            if (r.met || ENGINE !== "chromium") break;
++        }
++        readings[name] = tries;
++        const last = tries.at(-1)!;
++        console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`);
++        if (ENGINE === "chromium") expect(last.met, "the press met <html> in the turn").toBe(true);
++        expect(last.turn).toEqual(last.rest);
++    });
+--- /dev/null
++++ b/tests/components/dark-mode-toggle/theme-turn.fixture.css
+@@ -0,0 +1,11 @@
++/* glass's sheet for the page theme-turn.fixture.ts builds, as a site's sheet holds it. */
++@import "tailwindcss" source(none);
++@import "tw-animate-css";
++@source "../../../src/components/dock";
++@source "../../../src/components/dark-mode-toggle";
++@import "../../../src/styles/index.css";
++
++body {
++    margin: 0;
++    background: var(--background);
++}
+--- /dev/null
++++ b/tests/components/dark-mode-toggle/theme-turn.fixture.ts
+@@ -0,0 +1,212 @@
++// The page the theme-turn browser tests drive: the page's ground, a line of words, a swatch
++// in the words' ink, a glass card, the palette's amber token and the toggle's two golds, and two toggles, the
++// second drawn large so its glyph can be read by pixels. With `dock`, an open dock holds a
++// toggle in its capsule, pressed directly, so the theme turns in glass's own transition. With
++// `reads`, the page keeps what reads a token when the theme turns: a watcher on `isDark`,
++// `installDarkModeSync` and a FourierField. With `named`, a box carries a name of the site's own.
++
++import "./theme-turn.fixture.css";
++import { createApp, h, watch } from "vue";
++import { DarkModeToggle } from "@glass/components/dark-mode-toggle";
++import { DockControl, GlassDock } from "@glass/components/dock";
++import FourierField from "@glass/components/fourier-field/FourierField.vue";
++import { installDarkModeSync, useGlobalDark } from "@glass/composables/dark";
++
++export interface How {
++    dock?: boolean;
++    disableTransitions?: boolean;
++    /** Write `isDark` in the mount's own task, before the first frame, as a site seeding its scheme does. */
++    seed?: boolean;
++    named?: boolean;
++    reads?: boolean;
++    /** Which of the two changes the toggles run. */
++    change?: "a" | "b";
++}
++
++/** What each reader of a token saw on a turn: the amber it read, and whether the class stood. */
++export interface Read {
++    by: "watch" | "sync" | "field";
++    colour: string;
++    isDark: boolean;
++    dark: boolean;
++    scheme: string;
++}
++
++const box = (id: string, style: string, cls = "") =>
++    h("div", { id, class: cls, style });
++
++function keepReads(dark: ReturnType<typeof useGlobalDark>): void {
++    const reads: Read[] = [];
++    (window as unknown as { reads: Read[] }).reads = reads;
++    const native = window.getComputedStyle.bind(window);
++    const root = document.documentElement;
++    const note = (by: Read["by"], colour: string) =>
++        reads.push({
++            by,
++            colour,
++            isDark: dark.isDark.value,
++            dark: root.classList.contains("dark"),
++            scheme: root.style.colorScheme,
++        });
++    // The token a turn re-reads: the palette's amber itself, as the field reads it.
++    const amber = () => native(document.getElementById("token")!).backgroundColor;
++    // At once, as the flag turns, before anything else has run.
++    watch(dark.isDark, () => note("watch", amber()), { flush: "sync" });
++    installDarkModeSync(() => note("sync", amber()));
++    // The field resolves its token through its own host.
++    window.getComputedStyle = (el: Element, pseudo?: string | null) => {
++        const style = native(el, pseudo);
++        if (
++            el.closest("#field") &&
++            (el as HTMLElement).style.color.includes("section-color-5")
++        )
++            note("field", style.color);
++        return style;
++    };
++}
++
++export function mount(how: How): void {
++    const dark = useGlobalDark();
++    if (how.reads) keepReads(dark);
++    (window as unknown as { dark: typeof dark }).dark = dark;
++    if (how.seed) {
++        const was = document.documentElement.classList.contains("dark");
++        dark.isDark.value = !dark.isDark.value;
++        void Promise.resolve().then(() => {
++            (window as unknown as { seeded: unknown }).seeded = {
++                was,
++                now: document.documentElement.classList.contains("dark"),
++                crossing: document.documentElement.matches(":active-view-transition"),
++                mark: document.documentElement.getAttribute("data-glass-theme-turn"),
++            };
++        });
++    }
++    const host = document.createElement("div");
++    document.body.append(host);
++    const App = {
++        setup() {
++            return () =>
++                h(
++                    "main",
++                    { style: "padding:16px;display:grid;gap:12px;justify-items:start" },
++                    [
++                        box("token", "position:absolute;width:1px;height:1px;background:var(--section-color-5)"),
++                        h(
++                            "div",
++                            { style: "display:flex;gap:12px;align-items:center" },
++                            [
++                                box("ground", "width:48px;height:48px"),
++                                box(
++                                    "ink",
++                                    "width:48px;height:48px;background:currentColor",
++                                ),
++                                box("card", "width:96px;height:48px", "glass-resting"),
++                                box(
++                                    "hero",
++                                    `width:48px;height:48px;background:var(--foreground);view-transition-name:${how.named ? "hero" : "none"}`,
++                                ),
++                                box(
++                                    "day-gold",
++                                    "width:24px;height:48px;background:oklch(0.55 0.11 82)",
++                                ),
++                                box(
++                                    "night-gold",
++                                    "width:24px;height:48px;background:oklch(0.8 0.13 88)",
++                                ),
++                                h(DarkModeToggle, {
++                                    id: "toggle",
++                                    size: "lg",
++                                    disableTransitions: how.disableTransitions,
++                                }),
++                            ],
++                        ),
++                        h(
++                            "p",
++                            { id: "words", style: "margin:0;font-size:18px" },
++                            "The page turns in one crossfade.",
++                        ),
++                        h(DarkModeToggle, {
++                            id: "big",
++                            "data-change": how.change,
++                            disableTransitions: how.disableTransitions,
++                            style: "--dark-mode-toggle-size:240px;--dark-mode-toggle-padding:0px",
++                        }),
++                        h(
++                            "button",
++                            {
++                                id: "other",
++                                type: "button",
++                                style: "width:120px;height:44px",
++                                onClick: () => {
++                                    const w = window as unknown as { pressed?: number };
++                                    w.pressed = (w.pressed ?? 0) + 1;
++                                },
++                            },
++                            "Another control",
++                        ),
++                        how.reads
++                            ? h(
++                                  "div",
++                                  { id: "field", style: "width:200px;height:80px" },
++                                  [
++                                      h(FourierField, {
++                                          color: "var(--section-color-5)",
++                                      }),
++                                  ],
++                              )
++                            : null,
++                        how.dock
++                            ? h(
++                                  "nav",
++                                  {
++                                      style: "position:fixed;inset-inline:1rem;inset-block-end:1rem;display:flex;justify-content:center",
++                                  },
++                                  [
++                                      h(
++                                          GlassDock,
++                                          {
++                                              collapse: "open",
++                                              expandOn: "hover",
++                                              fitContent: true,
++                                              shape: "pill",
++                                              backdropMode: "static",
++                                              "aria-label": "Pages and the theme",
++                                              collapsedLabel: "Open the dock",
++                                              "data-testid": "dock",
++                                          },
++                                          {
++                                              default: () =>
++                                                  ["One", "Two", "Three"].map((word) =>
++                                                      h(
++                                                          DockControl,
++                                                          { "aria-label": word },
++                                                          () => word[0],
++                                                      ),
++                                                  ),
++                                              capsule: () => [
++                                                  h(DarkModeToggle, {
++                                                      "data-glass-dock-seat": "",
++                                                      size: "dock",
++                                                      id: "seat",
++                                                      "aria-label": "Day and night",
++                                                  }),
++                                              ],
++                                              collapsed: () =>
++                                                  h(
++                                                      "span",
++                                                      {
++                                                          style: "padding-inline:0.75rem",
++                                                      },
++                                                      "Pages",
++                                                  ),
++                                          },
++                                      ),
++                                  ],
++                              )
++                            : null,
++                    ],
++                );
++        },
++    };
++    createApp(App).mount(host);
++}
+--- /dev/null
++++ b/tests/components/dark-mode-toggle/theme-turn.browser.test.ts
+@@ -0,0 +1,1830 @@
++// The dark-mode toggle's face and the theme's one turn, in a real engine
++// (`GLASS_BROWSER=webkit` runs Playwright's WebKit). The page is built by Vite in memory with
++// glass's sheet (theme-turn.fixture.ts).
++//
++// THE FACE. The large toggle's glyph is read by pixels: in light a gold eight-point star with
++// its points; in dark a gold crescent, the bite and the points showing the page. Under forced
++// colours the night still carves, with a dark-text and a light-text system theme. The glyph's
++// colour is the gold of its theme, or `--toggle-tone`, at 3:1 or more against the page and
++// against the plate. A tap's legs start together, leave no frame without a piece and land on
++// their own clock, the colour by 200 ms; a second tap turns every leg round from where it is.
++// A hover runs two, the plate's fade and its growth from four fifths; under Reduce Motion the
++// fade alone. In dark, at rest, the toggle shows no fill, and More Contrast and forced colours
++// draw no border on it.
++//
++// THE TURN. One flip is filmed frame by frame: every animation the flip starts is paused as
++// it starts and stepped a 60 Hz frame at a time, and each step is a screenshot. The ground, the
++// words' ink, a glass card and the glyph are read in each. A strip holds three or more frames
++// between the two themes for the ground and the words, no channel moves more than two fifths
++// of its travel in one frame, and no frame shows the ground turned while the words or the card
++// have not. Strips run for a tap, a system scheme change under "auto", a write to `isDark` and
++// an engine with no view transitions, with `disableTransitions` on and off, under Reduce Motion.
++// A second tap 100 ms in turns the turn back from where it stands, and the old theme returns
++// before the pictures are removed. A strip runs too on a page that names elements of its own
++// and writes rules for its own transitions.
++//
++// THE PAGE STAYS LIVE. A mouse and a finger press in the turn: the control under them takes the
++// press, the toggle's turns the turn back, and the plate under a pointer that has not moved
++// holds on every frame. A press the engine takes to `<html>` while it takes the old picture
++// (Chromium) reaches its control whole: a control that opens on its down opens, focus lands and
++// rings as at rest, and a field's caret goes under the pointer, at full speed and slowed. What reads a token on the turn (a watcher on `isDark`,
++// `installDarkModeSync`, a FourierField) reads the new theme's, for a tap, a system change and
++// another tab's. A turn the engine ends early still lands on the theme last asked for.
++
++import { mkdirSync, writeFileSync } from "node:fs";
++import { fileURLToPath } from "node:url";
++import tailwindcss from "@tailwindcss/vite";
++import vue from "@vitejs/plugin-vue";
++import { PNG } from "pngjs";
++import { chromium, webkit, type Browser, type Page } from "playwright";
++import { build } from "vite";
++import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
++import type { How, Read } from "./theme-turn.fixture";
++
++type Fixture = typeof import("./theme-turn.fixture");
++type Motion = "no-preference" | "reduce";
++type Scheme = "light" | "dark";
++type RGB = [number, number, number];
++
++const ENGINE = process.env.GLASS_BROWSER === "webkit" ? "webkit" : "chromium";
++const engine = ENGINE === "webkit" ? webkit : chromium;
++const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
++const FRAME = 1000 / 60;
++// A strip is a screenshot a frame; a 1440 px strip in WebKit runs past the default five seconds.
++vi.setConfig({ testTimeout: 30_000 });
++
++let browser: Browser;
++let bundle = "";
++let sheet = "";
++const readings: Record<string, unknown> = {};
++
++beforeAll(async () => {
++    const out = await build({
++        configFile: false,
++        logLevel: "silent",
++        plugins: [tailwindcss(), vue()],
++        resolve: { alias: { "@glass": at("../../../src") } },
++        define: { "process.env.NODE_ENV": JSON.stringify("production") },
++        build: {
++            write: false,
++            minify: false,
++            cssCodeSplit: false,
++            lib: {
++                entry: at("./theme-turn.fixture.ts"),
++                formats: ["iife"],
++                name: "fixture",
++            },
++        },
++    });
++    for (const output of [out].flat())
++        if ("output" in output)
++            for (const file of output.output) {
++                if (file.type === "chunk") bundle += file.code;
++                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
++            }
++    browser = await engine.launch();
++}, 180_000);
++
++afterAll(async () => {
++    await browser?.close();
++    if (process.env.BM1_OUT) {
++        mkdirSync(process.env.BM1_OUT, { recursive: true });
++        writeFileSync(
++            `${process.env.BM1_OUT}/theme-turn-${ENGINE}.json`,
++            JSON.stringify(readings, null, 1),
++        );
++    }
++});
++
++interface Page$ extends How {
++    scheme: Scheme;
++    motion?: Motion;
++    width?: number;
++    forced?: boolean;
++    contrast?: boolean;
++    noViewTransitions?: boolean;
++    touch?: boolean;
++    /** The engine cannot say whether a view transition runs. */
++    noActive?: boolean;
++    /** A sheet of the page's own, outside every layer. */
++    css?: string;
++    /** Glass's sheet is not the document's, as for a dock in a shadow root. */
++    noSheet?: boolean;
++}
++
++/** A fresh page in its own context; `body` runs on it and the context closes after. */
++async function onPage(how: Page$, body: (page: Page) => Promise<void>) {
++    const context = await browser.newContext({
++        reducedMotion: how.motion ?? "no-preference",
++        colorScheme: how.scheme,
++        viewport: { width: how.width ?? 1440, height: 800 },
++        ...(how.forced ? { forcedColors: "active" as const } : {}),
++        ...(how.contrast ? { contrast: "more" as const } : {}),
++        hasTouch: how.touch,
++    });
++    try {
++        const page = await context.newPage();
++        // Served from an origin, so the stored mode has a store.
++        await page.route("**/*", (route) =>
++            route.fulfill({
++                contentType: "text/html",
++                body: `<!doctype html><style>${how.noSheet ? "" : sheet}</style><style>${how.css ?? ""}</style>`,
++            }),
++        );
++        await page.goto("http://glass.test/");
++        if (how.noActive)
++            await page.evaluate(() => {
++                const supports = CSS.supports.bind(CSS) as (...a: string[]) => boolean;
++                CSS.supports = (...a: string[]) =>
++                    !a.join().includes(":active-view-transition") && supports(...a);
++                const matches = Element.prototype.matches;
++                Element.prototype.matches = function (this: Element, selector: string) {
++                    if (selector.includes(":active-view-transition"))
++                        throw new SyntaxError();
++                    return matches.call(this, selector);
++                } as typeof matches;
++            });
++        if (how.noViewTransitions)
++            await page.evaluate(() => {
++                delete (Document.prototype as { startViewTransition?: unknown })
++                    .startViewTransition;
++            });
++        await page.addScriptTag({ content: bundle });
++        await page.evaluate(
++            (h) => (window as unknown as { fixture: Fixture }).fixture.mount(h),
++            {
++                dock: how.dock,
++                disableTransitions: how.disableTransitions,
++                seed: how.seed,
++                named: how.named,
++                reads: how.reads,
++                change: how.change,
++            },
++        );
++        await page.evaluate(INSTALL);
++        await page.waitForTimeout(600);
++        await body(page);
++    } finally {
++        await context.close();
++    }
++}
++
++/* In-page helpers: catch a flip's animations as they start and pause them, step them, and
++   let them go. Each animation is stepped from where it was caught, so their offsets stay. */
++const INSTALL = `window.__w = {
++    caught: [],
++    frame: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
++    finite: () => document.getAnimations().filter((a) => {
++        const t = a.effect && a.effect.getComputedTiming();
++        return t && Number.isFinite(t.endTime) && a.playState !== "finished";
++    }),
++    async catchFlip(startDark) {
++        for (let i = 0; i < 40; i++) {
++            const vt = document.documentElement.matches(":active-view-transition");
++            const pseudo = document.getAnimations().some((a) => a.effect && (a.effect.pseudoElement || "").startsWith("::view-transition"));
++            const turned = document.documentElement.classList.contains("dark") !== startDark;
++            if (pseudo || (!vt && turned)) break;
++            await new Promise((r) => requestAnimationFrame(r));
++        }
++        const list = this.finite();
++        list.forEach((a) => a.pause());
++        this.caught = list.map((a) => ({ a, c0: a.currentTime || 0, end: a.effect.getComputedTiming().endTime }));
++        return { count: list.length, span: Math.max(0, ...this.caught.map((x) => x.end - x.c0)),
++            clock: Math.max(0, ...this.caught.filter((x) => (x.a.effect.pseudoElement || "").startsWith("::view-transition")).map((x) => x.end)) };
++    },
++    async seek(t) {
++        for (const x of this.caught) x.a.currentTime = Math.max(0, Math.min(x.c0 + t, x.end));
++        await this.frame();
++    },
++    release() { for (const x of this.caught) x.a.play(); this.caught = []; },
++}`;
++
++/** The centres the strips read: the ground, the words' ink, the card, and points of the large
++ *  glyph given in its 24-unit box. */
++async function places(page: Page) {
++    return page.evaluate(() => {
++        const c = (id: string) => {
++            const r = document.getElementById(id)!.getBoundingClientRect();
++            return [r.left + r.width / 2, r.top + r.height / 2];
++        };
++        const s = document.querySelector("#big svg")!.getBoundingClientRect();
++        const g = (x: number, y: number) => [
++            s.left + (x / 24) * s.width,
++            s.top + (y / 24) * s.height,
++        ];
++        return {
++            ground: c("ground"),
++            ink: c("ink"),
++            card: c("card"),
++            hero: c("hero"),
++            dayGold: c("day-gold"),
++            nightGold: c("night-gold"),
++            centre: g(12, 12),
++            point: g(21.5, 12),
++            bite: g(14, 10),
++            crescent: g(8, 15),
++            plate: g(3, 5),
++        };
++    });
++}
++type Places = Awaited<ReturnType<typeof places>>;
++type Sample = Record<keyof Places, RGB>;
++
++/** A strip named in `BM1_FILM` keeps its frames, cropped to the samples, under `BM1_OUT`. */
++let filming = "";
++let frameNo = 0;
++async function shoot(page: Page, at: Places): Promise<Sample> {
++    const raw = await page.screenshot();
++    if (filming) {
++        const dir = `${process.env.BM1_OUT}/film/${filming}`;
++        mkdirSync(dir, { recursive: true });
++        writeFileSync(
++            `${dir}/${String(frameNo++).padStart(2, "0")}.png`,
++            await page.screenshot({ clip: { x: 0, y: 0, width: 560, height: 400 } }),
++        );
++    }
++    const png = PNG.sync.read(raw);
++    const read = ([x, y]: number[]): RGB => {
++        const sum: RGB = [0, 0, 0];
++        let n = 0;
++        for (let dy = -1; dy <= 1; dy++)
++            for (let dx = -1; dx <= 1; dx++) {
++                const i = (Math.round(y! + dy) * png.width + Math.round(x! + dx)) * 4;
++                sum[0] += png.data[i]!;
++                sum[1] += png.data[i + 1]!;
++                sum[2] += png.data[i + 2]!;
++                n++;
++            }
++        return sum.map((v) => v / n) as RGB;
++    };
++    return Object.fromEntries(
++        Object.entries(at).map(([k, v]) => [k, read(v)]),
++    ) as Sample;
++}
++
++const dist = (a: RGB, b: RGB) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
++/** How far `c` has come from `s` toward `e`, along the line between them; a travel under
++ *  `still` (squared) counts as arrived. */
++function progress(c: RGB, s: RGB, e: RGB, still = 1): number {
++    const d = [e[0] - s[0], e[1] - s[1], e[2] - s[2]];
++    const len = d[0]! ** 2 + d[1]! ** 2 + d[2]! ** 2;
++    return len < still
++        ? 1
++        : ((c[0] - s[0]) * d[0]! + (c[1] - s[1]) * d[1]! + (c[2] - s[2]) * d[2]!) / len;
++}
++const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
++const luminance = (c: RGB) =>
++    0.2126 * lin(c[0] / 255) + 0.7152 * lin(c[1] / 255) + 0.0722 * lin(c[2] / 255);
++function contrast(a: RGB, b: RGB): number {
++    const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
++    return (x! + 0.05) / (y! + 0.05);
++}
++
++/** A computed colour as OKLab, from the forms engines print. */
++function oklab(text: string): [number, number, number] {
++    const n = (text.match(/-?[\d.]+(?:e-?\d+)?%?/g) ?? []).map((v) =>
++        v.endsWith("%") ? parseFloat(v) / 100 : parseFloat(v),
++    );
++    if (text.startsWith("oklab")) return [n[0]!, n[1]!, n[2]!];
++    if (text.startsWith("oklch")) {
++        const h = (n[2]! * Math.PI) / 180;
++        return [n[0]!, n[1]! * Math.cos(h), n[1]! * Math.sin(h)];
++    }
++    const rgb = text.startsWith("color(srgb")
++        ? [n[0]!, n[1]!, n[2]!]
++        : [n[0]! / 255, n[1]! / 255, n[2]! / 255];
++    const [r, g, b] = rgb.map(lin) as [number, number, number];
++    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
++    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
++    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
++    return [
++        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
++        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
++        0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
++    ];
++}
++const labProgress = (c: string, s: string, e: string) =>
++    progress(oklab(c) as RGB, oklab(s) as RGB, oklab(e) as RGB, 1e-8);
++
++const svgColor = (page: Page, id = "big") =>
++    page.evaluate(
++        (i) => getComputedStyle(document.querySelector(`#${i} svg`)!).color,
++        id,
++    );
++/** The ground's and the words' colours as the page computes them, beside what the screenshot
++ *  shows: a channel the pixels show ahead of its computed colour is the screenshot's. */
++const computedInks = (page: Page) =>
++    page.evaluate(() => [
++        getComputedStyle(document.body).backgroundColor,
++        getComputedStyle(document.getElementById("ink")!).backgroundColor,
++    ]);
++const isDark = (page: Page) =>
++    page.evaluate(() => document.documentElement.classList.contains("dark"));
++const click = (page: Page, id = "big") =>
++    page.evaluate((i) => (document.getElementById(i) as HTMLElement).click(), id);
++
++/** A tap on the large toggle, read every frame for `ms`: each leg's value, and the reach of the
++ *  larger piece on the page against the smaller resting piece's (a piece always stands). With
++ *  `again`, a second tap that many milliseconds after the theme lands. */
++const legs = (page: Page, ms: number, again?: number) =>
++    page.evaluate(
++        async ([ms, again]) => {
++            const svg = document.querySelector("#big svg")!;
++            const of = (c: string) => getComputedStyle(svg.querySelector(`.toggle-${c}`)!);
++            const size = (s: string) => (s === "none" ? 1 : parseFloat(s));
++            const turn = (s: string) => (s === "none" ? 0 : parseFloat(s));
++            const read = () => {
++                const [star, disc, night, day, moon] = ["star", "disc", "night", "day", "crescent"].map(of) as CSSStyleDeclaration[];
++                const L = /[\d.]+/.exec(getComputedStyle(svg).color)!;
++                const v: Record<string, number> = {
++                    starTurn: turn(star!.rotate),
++                    starSize: size(star!.scale),
++                    discSize: size(disc!.scale),
++                    night: night!.translate === "none" ? 0 : parseFloat(night!.translate),
++                    dayTurn: turn(day!.rotate),
++                    daySize: size(day!.scale),
++                    moonTurn: turn(moon!.rotate),
++                    moonSize: size(moon!.scale),
++                    day: +day!.opacity,
++                    crescent: +moon!.opacity,
++                    colour: +L[0],
++                };
++                return {
++                    t: performance.now(),
++                    v,
++                    reach: Math.max(v.daySize! * v.day! * Math.max(10.18 * v.starSize!, 7.2 * v.discSize!), 7.2 * v.moonSize! * v.crescent!) / 7.2,
++                    pseudo: document
++                        .getAnimations()
++                        .filter((a) => ((a.effect as KeyframeEffect).pseudoElement ?? "").startsWith("::view-transition-old(root)"))
++                        .map((a) => (a.effect as KeyframeEffect).getTiming().duration),
++                };
++            };
++            const frames = [read()];
++            const tap = () => (document.getElementById("big") as HTMLElement).click();
++            tap();
++            const t0 = performance.now();
++            const dark = () => document.documentElement.classList.contains("dark");
++            const was = dark();
++            let landed = 0;
++            let second = again === undefined;
++            while (performance.now() - t0 < ms!) {
++                await new Promise((r) => requestAnimationFrame(r));
++                if (!landed && dark() !== was) landed = performance.now();
++                if (!second && landed && performance.now() - landed >= again!) {
++                    second = true;
++                    tap();
++                }
++                frames.push(read());
++            }
++            return frames;
++        },
++        [ms, again] as const,
++    );
++
++/** One flip, filmed. `turn` starts it; returns each channel's progress per frame. */
++async function film(page: Page, turn: () => Promise<void>, label = "") {
++    filming =
++        process.env.BM1_FILM && label.includes(process.env.BM1_FILM)
++            ? label.replace(/[^\w=-]+/g, "_")
++            : "";
++    frameNo = 0;
++    const at = await places(page);
++    const startDark = await isDark(page);
++    const before = await shoot(page, at);
++    const colourBefore = await svgColor(page);
++    const inksBefore = await computedInks(page);
++    await turn();
++    const caught = await page.evaluate(
++        (d) =>
++            (
++                window as unknown as {
++                    __w: {
++                        catchFlip: (
++                            d: boolean,
++                        ) => Promise<{ count: number; span: number; clock: number }>;
++                    };
++                }
++            ).__w.catchFlip(d),
++        startDark,
++    );
++    const frames: { s: Sample; colour: string; inks: string[] }[] = [];
++    for (let t = 0; t <= caught.span + FRAME; t += FRAME) {
++        await page.evaluate(
++            (x) =>
++                (
++                    window as unknown as { __w: { seek: (t: number) => Promise<void> } }
++                ).__w.seek(x),
++            t,
++        );
++        frames.push({
++            s: await shoot(page, at),
++            colour: await svgColor(page),
++            inks: await computedInks(page),
++        });
++    }
++    await page.evaluate(() =>
++        (window as unknown as { __w: { release: () => void } }).__w.release(),
++    );
++    await page.waitForTimeout(700);
++    const after = await shoot(page, at);
++    const colourAfter = await svgColor(page);
++    const inksAfter = await computedInks(page);
++    filming = "";
++    const channels = ["ground", "ink", "card", "hero", "crescent"] as const;
++    const p = Object.fromEntries(
++        channels.map((k) => [
++            k,
++            [0, ...frames.map((f) => progress(f.s[k], before[k], after[k])), 1],
++        ]),
++    ) as Record<(typeof channels)[number], number[]>;
++    const step = (xs: number[]) =>
++        Math.max(...xs.slice(1).map((x, i) => Math.abs(x - xs[i]!)));
++    const between = (xs: number[]) => xs.filter((x) => x > 0.05 && x < 0.95).length;
++    const colour = [
++        0,
++        ...frames.map((f) => labProgress(f.colour, colourBefore, colourAfter)),
++        1,
++    ];
++    const out = {
++        caught,
++        frames: frames.length,
++        turned: (await isDark(page)) !== startDark,
++        travel: Object.fromEntries(
++            channels.map((k) => [k, Math.round(dist(before[k], after[k]))]),
++        ),
++        between: { ground: between(p.ground), ink: between(p.ink) },
++        step: Object.fromEntries(channels.map((k) => [k, +step(p[k]).toFixed(3)])),
++        colourStep: +step(colour).toFixed(3),
++        apart: +Math.max(
++            ...p.ground.map((g, i) =>
++                Math.max(...[p.ink, p.card, p.hero].map((x) => Math.abs(g - x[i]!))),
++            ),
++        ).toFixed(3),
++        apartWords: +Math.max(
++            ...p.ground.map((g, i) => Math.abs(g - p.ink[i]!)),
++        ).toFixed(3),
++        wordsOnGround: Math.min(
++            ...frames.map((f) => contrast(f.s.ink, f.s.ground)),
++        ).toFixed(2),
++        p: Object.fromEntries(channels.map((k) => [k, p[k].map((x) => +x.toFixed(3))])),
++        computed: ([0, 1] as const).map((j) =>
++            frames.map(
++                (f) => +labProgress(f.inks[j]!, inksBefore[j]!, inksAfter[j]!).toFixed(3),
++            ),
++        ),
++    };
++    return out;
++}
++
++function expectCrossing(r: Awaited<ReturnType<typeof film>>, glyphColour: boolean) {
++    const why = JSON.stringify(r);
++    expect(r.turned, why).toBe(true);
++    expect(r.travel.ground, `the ground turns: ${why}`).toBeGreaterThan(60);
++    expect(
++        r.between.ground,
++        `three frames between for the ground: ${why}`,
++    ).toBeGreaterThanOrEqual(3);
++    expect(
++        r.between.ink,
++        `three frames between for the words: ${why}`,
++    ).toBeGreaterThanOrEqual(3);
++    for (const [k, v] of Object.entries(r.step))
++        expect(v, `${k} moves at most two fifths a frame: ${why}`).toBeLessThanOrEqual(
++            0.4,
++        );
++    if (glyphColour)
++        expect(
++            r.colourStep,
++            `the glyph's colour never steps: ${why}`,
++        ).toBeLessThanOrEqual(0.4);
++    expect(
++        r.apart,
++        `the ground, the words, the card and the box turn together: ${why}`,
++    ).toBeLessThanOrEqual(0.25);
++}
++
++describe.each(["light", "dark"] as const)("from %s", (scheme) => {
++    describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
++        // Under Reduce Motion the glyph rides the page's crossfade, so its picture is read and
++        // not its computed colour, which changes at once beneath the crossfade.
++        const glyphColour = motion === "no-preference";
++
++        it.each([
++            [1440, false],
++            [390, false],
++            [1440, true],
++            [390, true],
++        ] as const)(
++            "a tap turns the page in one crossfade, at %i px, disableTransitions %s",
++            async (width, disableTransitions) => {
++                await onPage(
++                    { scheme, motion, width, disableTransitions },
++                    async (page) => {
++                        const label = `strip tap ${scheme} ${motion} ${width} dt=${disableTransitions}`;
++                        const r = await film(page, () => click(page), label);
++                        readings[label] = r;
++                        expectCrossing(r, glyphColour);
++                    },
++                );
++            },
++        );
++
++        it("a system scheme change under auto turns the page in one crossfade", async () => {
++            await onPage({ scheme, motion }, async (page) => {
++                const r = await film(page, () =>
++                    page.emulateMedia({
++                        colorScheme: scheme === "light" ? "dark" : "light",
++                    }),
++                );
++                readings[`strip system ${scheme} ${motion}`] = r;
++                expectCrossing(r, glyphColour);
++            });
++        });
++
++        it("a write to isDark turns the page in one crossfade", async () => {
++            await onPage({ scheme, motion }, async (page) => {
++                const r = await film(page, () =>
++                    page.evaluate(() => {
++                        const d = (
++                            window as unknown as {
++                                dark: { isDark: { value: boolean } };
++                            }
++                        ).dark;
++                        d.isDark.value = !d.isDark.value;
++                    }),
++                );
++                readings[`strip write ${scheme} ${motion}`] = r;
++                expectCrossing(r, glyphColour);
++            });
++        });
++
++        it("with no view transitions the colours turn on one clock", async () => {
++            await onPage({ scheme, motion, noViewTransitions: true }, async (page) => {
++                const label = `strip no-vt ${scheme} ${motion}`;
++                const r = await film(page, () => click(page), label);
++                readings[label] = r;
++                // The ground and the words turn together; the card keeps its own clock and is
++                // read, not held, and under Reduce Motion with no crossfade the glyph's shape
++                // changes at once.
++                const why = JSON.stringify(r);
++                expect(r.turned).toBe(true);
++                expect(r.between.ground, why).toBeGreaterThanOrEqual(3);
++                expect(r.between.ink, why).toBeGreaterThanOrEqual(3);
++                for (const k of ["ground", "ink"] as const)
++                    expect(r.step[k], why).toBeLessThanOrEqual(0.4);
++                expect(
++                    r.apartWords,
++                    `the ground and the words turn together: ${why}`,
++                ).toBeLessThanOrEqual(0.25);
++            });
++        });
++    });
++
++    it.each(["no-preference", "reduce"] as const)(
++        "a page that names its own elements and styles its own transitions turns whole, motion %s",
++        async (motion) => {
++            // A site's unscoped rules: a slow slide on the page, a still group and no root name, a
++            // name given only while a transition runs, and one the dark theme gives.
++            const css = `:root { view-transition-name: none }
++                :root:active-view-transition #card { view-transition-name: card }
++                .dark #ink { view-transition-name: ink }
++                ::view-transition-old(root) { animation: site-leave 900ms linear both }
++                ::view-transition-group(hero), ::view-transition-old(hero), ::view-transition-new(hero) { animation: none }
++                @keyframes site-leave { to { opacity: 0; translate: 24px 0 } }`;
++            await onPage({ scheme, motion, named: true, css }, async (page) => {
++                // Two elements of one name: an engine skips a transition that would capture both.
++                await page.evaluate(() => {
++                    for (const id of ["words", "other"])
++                        document
++                            .getElementById(id)!
++                            .style.setProperty("view-transition-name", "twice");
++                });
++                const r = await film(page, async () => {
++                    await click(page);
++                    await page.evaluate(() => {
++                        const w = window as unknown as { __pictures: Set<string> };
++                        w.__pictures = new Set();
++                        const look = () => {
++                            for (const a of document.getAnimations()) {
++                                const of =
++                                    (a.effect as KeyframeEffect).pseudoElement ?? "";
++                                if (of.startsWith("::view-transition"))
++                                    w.__pictures.add(of);
++                            }
++                            if (
++                                document.documentElement.hasAttribute(
++                                    "data-glass-theme-turn",
++                                )
++                            )
++                                requestAnimationFrame(look);
++                        };
++                        look();
++                    });
++                });
++                const pictures = await page.evaluate(() => [
++                    ...(window as unknown as { __pictures: Set<string> }).__pictures,
++                ]);
++                expect(pictures, "one picture, the old page's").toEqual([
++                    "::view-transition-old(root)",
++                ]);
++                expect(
++                    await page.evaluate(() => [
++                        getComputedStyle(document.getElementById("hero")!)
++                            .viewTransitionName,
++                        document.querySelectorAll("[data-glass-unnamed]").length,
++                    ]),
++                    "the names come back",
++                ).toEqual(["hero", 0]);
++                readings[`strip named ${scheme} ${motion}`] = r;
++                expectCrossing(r, motion === "no-preference");
++                expect(r.caught.clock, "on glass's clock").toBe(
++                    motion === "reduce" ? 150 : 200,
++                );
++            });
++        },
++    );
++
++    // Playwright's WebKit draws the picture off by the page's scroll; Safari on iOS 26.5 does not.
++    it.runIf(ENGINE === "chromium")("on a scrolled page the old picture lies where the page was", async () => {
++        const css = "main { margin-block: 600px 1500px }";
++        await onPage({ scheme, css }, async (page) => {
++            await page.evaluate(() => scrollTo(0, 450));
++            await page.waitForTimeout(300);
++            const at = await places(page);
++            const before = await shoot(page, at);
++            await click(page);
++            await page.evaluate(`window.__w.catchFlip(${scheme === "dark"})`);
++            await page.evaluate("window.__w.seek(0)");
++            const held = await shoot(page, at);
++            const off = Object.fromEntries((["ground", "ink", "card", "crescent"] as const).map((k) => [k, Math.round(dist(before[k], held[k]))]));
++            readings[`scrolled ${scheme}`] = off;
++            for (const v of Object.values(off)) expect(v, JSON.stringify(off)).toBeLessThan(8);
++            await page.evaluate("window.__w.release()");
++        });
++    });
++
++    // Only WebKit on iOS turns the live ground, so the engine is made to answer as it does.
++    it("on an iPhone the page starts as it stood, and its live ground turns on the page's clock", async () => {
++        await onPage({ scheme, dock: true }, async (page) => {
++            await page.evaluate(() => {
++                const supports = CSS.supports.bind(CSS) as (...a: string[]) => boolean;
++                CSS.supports = (...a: string[]) =>
++                    a[0] === "-webkit-touch-callout" || supports(...a);
++            });
++            const at = await places(page);
++            const seek = (t: number) => page.evaluate(`window.__w.seek(${t})`);
++            const sheets = () => page.locator("[data-glass-theme-ground]").count();
++            const before = await shoot(page, at);
++            const [was] = await computedInks(page);
++            await click(page);
++            await page.evaluate(`window.__w.catchFlip(${scheme === "dark"})`);
++            await seek(1);
++            const first = await shoot(page, at);
++            for (const k of Object.keys(at) as (keyof Places)[])
++                expect(dist(first[k], before[k]), `${k} at 1 ms`).toBeLessThan(6);
++            expect(await sheets()).toBe(1);
++            await seek(400);
++            const end = await shoot(page, at);
++            const [will] = await computedInks(page);
++            expect(will).not.toBe(was);
++            for (const t of [60, 100, 150]) {
++                await seek(t);
++                const [now] = await computedInks(page);
++                const { ground } = await shoot(page, at);
++                const crossed = progress(ground, before.ground, end.ground);
++                const cleared = await page.evaluate(
++                    () => 1 - Number(getComputedStyle(document.documentElement, "::view-transition-old(root)").opacity),
++                );
++                const live = progress(oklab(now!) as RGB, oklab(was!) as RGB, oklab(will!) as RGB, 1e-8);
++                const why = `at ${t} ms: page ${crossed}, picture ${cleared}, live ${now} ${live}`;
++                expect(Math.abs(crossed - cleared), why).toBeLessThan(0.03);
++                expect(Math.abs(live - cleared), why).toBeLessThan(0.1);
++            }
++            // Turned back, the ground goes back with the picture, and nothing is left behind.
++            await click(page);
++            await page.evaluate("window.__w.release()");
++            await page.waitForTimeout(700);
++            expect(await sheets()).toBe(0);
++            expect((await computedInks(page))[0]).toBe(was);
++            expect(await isDark(page)).toBe(scheme === "dark");
++        });
++    });
++
++    it("a second tap 100 ms in turns the turn back from where it stands", async () => {
++        await onPage({ scheme }, async (page) => {
++            const at = await places(page);
++            const before = await shoot(page, at);
++            await click(page);
++            await page.evaluate(
++                (d) =>
++                    (
++                        window as unknown as {
++                            __w: { catchFlip: (d: boolean) => Promise<unknown> };
++                        }
++                    ).__w.catchFlip(d),
++                scheme === "dark",
++            );
++            const seek = (t: number) =>
++                page.evaluate(
++                    (x) =>
++                        (
++                            window as unknown as {
++                                __w: { seek: (t: number) => Promise<void> };
++                            }
++                        ).__w.seek(x),
++                    t,
++                );
++            await seek(100);
++            const mid = await shoot(page, at);
++            // The end the first tap was heading for: the other theme's ground, read from the
++            // swatch of a fresh page would cost a page, so the turn's own last frame is read.
++            await seek(400);
++            const end = await shoot(page, at);
++            await seek(100);
++            const p100 = progress(mid.ground, before.ground, end.ground);
++            await page.evaluate(() => {
++                const w = window as unknown as {
++                    __log: { dark: boolean; crossing: boolean }[];
++                };
++                w.__log = [];
++                let was = document.documentElement.classList.contains("dark");
++                new MutationObserver(() => {
++                    const dark = document.documentElement.classList.contains("dark");
++                    if (dark === was) return;
++                    was = dark;
++                    w.__log.push({
++                        dark,
++                        crossing: document.documentElement.matches(
++                            ":active-view-transition",
++                        ),
++                    });
++                }).observe(document.documentElement, { attributeFilter: ["class"] });
++                (document.getElementById("big") as HTMLElement).click();
++            });
++            const back: number[] = [];
++            for (let t = 100 - FRAME; t > 0; t -= FRAME) {
++                await seek(t);
++                back.push(
++                    progress((await shoot(page, at)).ground, before.ground, end.ground),
++                );
++            }
++            await seek(8);
++            await page.evaluate(() =>
++                (window as unknown as { __w: { release: () => void } }).__w.release(),
++            );
++            await page.waitForTimeout(700);
++            const after = await shoot(page, at);
++            const log = await page.evaluate(
++                () => (window as unknown as { __log: unknown[] }).__log,
++            );
++            const r = {
++                p100: +p100.toFixed(3),
++                back: back.map((x) => +x.toFixed(3)),
++                final: +progress(after.ground, before.ground, end.ground).toFixed(3),
++                dark: await isDark(page),
++                log,
++            };
++            readings[`turn back ${scheme}`] = r;
++            const why = JSON.stringify(r);
++            expect(p100, `100 ms in, the turn is under way: ${why}`).toBeGreaterThan(
++                0.2,
++            );
++            expect(p100, why).toBeLessThan(0.95);
++            let last = p100;
++            for (const x of back) {
++                expect(
++                    x,
++                    `no frame after the turn back goes toward the new theme: ${why}`,
++                ).toBeLessThanOrEqual(last + 0.03);
++                expect(
++                    last - x,
++                    `at most two fifths a frame: ${why}`,
++                ).toBeLessThanOrEqual(0.4);
++                last = x;
++            }
++            expect(r.final, `the page rests on the old theme: ${why}`).toBeLessThan(
++                0.05,
++            );
++            expect(r.dark, why).toBe(scheme === "dark");
++            expect(log.length, why).toBeGreaterThan(0);
++            expect(
++                (log as { crossing: boolean }[]).every((x) => x.crossing),
++                `the old theme returns before the pictures go: ${why}`,
++            ).toBe(true);
++        });
++    });
++
++    it("a second tap 100 ms in, in real time, never shows the new theme once the pictures go", async () => {
++        await onPage({ scheme }, async (page) => {
++            const r = await page.evaluate(async (startDark) => {
++                const root = document.documentElement;
++                const log: { t: number; dark: boolean; crossing: boolean }[] = [];
++                const t0 = performance.now();
++                let on = true;
++                const tick = () => {
++                    log.push({
++                        t: performance.now() - t0,
++                        dark: root.classList.contains("dark"),
++                        crossing: root.matches(":active-view-transition"),
++                    });
++                    if (on) requestAnimationFrame(tick);
++                };
++                const flips: { dark: boolean; crossing: boolean }[] = [];
++                let was = root.classList.contains("dark");
++                new MutationObserver(() => {
++                    const dark = root.classList.contains("dark");
++                    if (dark === was) return;
++                    was = dark;
++                    flips.push({
++                        dark,
++                        crossing: root.matches(":active-view-transition"),
++                    });
++                }).observe(root, { attributeFilter: ["class"] });
++                (document.getElementById("big") as HTMLElement).click();
++                requestAnimationFrame(tick);
++                await new Promise((r) => setTimeout(r, 100));
++                (document.getElementById("big") as HTMLElement).click();
++                await new Promise((r) => setTimeout(r, 700));
++                on = false;
++                const settled = log.filter((x) => !x.crossing && x.t > 120);
++                return {
++                    startDark,
++                    flips,
++                    settledWrong: settled.filter((x) => x.dark !== startDark).length,
++                    end: root.classList.contains("dark"),
++                };
++            }, scheme === "dark");
++            readings[`turn back real time ${scheme}`] = r;
++            const why = JSON.stringify(r);
++            expect(r.end, why).toBe(r.startDark);
++            expect(r.settledWrong, why).toBe(0);
++            expect(r.flips.length, why).toBe(2);
++            expect(
++                r.flips.every((x) => x.crossing),
++                `each class change lands under the pictures: ${why}`,
++            ).toBe(true);
++        });
++    });
++
++    it.each([1440, 390])(
++        "the face: a gold star in light and a gold crescent in dark, at %i px",
++        async (width) => {
++            await onPage({ scheme, width }, async (page) => {
++                const s = await shoot(page, await places(page));
++                const near = (a: RGB, b: RGB) => dist(a, b) < 24;
++                const r = { s, scheme };
++                readings[`face ${scheme} ${width}`] = r;
++                const why = JSON.stringify(r);
++                if (scheme === "light") {
++                    for (const k of ["centre", "point", "bite", "crescent"] as const)
++                        expect(near(s[k], s.dayGold), `${k} is gold: ${why}`).toBe(true);
++                } else {
++                    expect(
++                        near(s.crescent, s.nightGold),
++                        `the crescent is gold: ${why}`,
++                    ).toBe(true);
++                    for (const k of ["centre", "point", "bite"] as const)
++                        expect(
++                            near(s[k], s.ground),
++                            `${k} shows the page: ${why}`,
++                        ).toBe(true);
++                }
++            });
++        },
++    );
++
++    it.each(["light", "dark"] as const)(
++        "under forced colours with a %s system theme the night carves",
++        async (system) => {
++            await onPage({ scheme: system, forced: true }, async (page) => {
++                if ((await isDark(page)) !== (scheme === "dark")) {
++                    await click(page);
++                    await page.waitForTimeout(700);
++                }
++                const s = await shoot(page, await places(page));
++                const r = { s, system, scheme };
++                readings[`forced ${system} ${scheme}`] = r;
++                const why = JSON.stringify(r);
++                expect(
++                    contrast(s.crescent, s.ground),
++                    `the glyph stands off the page: ${why}`,
++                ).toBeGreaterThanOrEqual(3);
++                if (scheme === "dark") {
++                    for (const k of ["bite", "point", "centre"] as const)
++                        expect(
++                            dist(s[k], s.ground),
++                            `${k} shows the page: ${why}`,
++                        ).toBeLessThan(24);
++                } else {
++                    for (const k of ["bite", "centre"] as const)
++                        expect(
++                            contrast(s[k], s.ground),
++                            `${k} is the star: ${why}`,
++                        ).toBeGreaterThanOrEqual(3);
++                }
++            });
++        },
++    );
++
++    it.each([false, true])(
++        "the glyph's colour is its theme's, or the tone, at 3:1 on the page and the plate (tone %s)",
++        async (tone) => {
++            await onPage({ scheme }, async (page) => {
++                if (tone)
++                    await page.evaluate(() =>
++                        document
++                            .querySelector("main")!
++                            .style.setProperty("--toggle-tone", "var(--foreground)"),
++                    );
++                await page.waitForTimeout(400);
++                const colours = await page.evaluate(() => ({
++                    glyph: getComputedStyle(document.querySelector("#big svg")!).color,
++                    day: getComputedStyle(document.getElementById("day-gold")!)
++                        .backgroundColor,
++                    night: getComputedStyle(document.getElementById("night-gold")!)
++                        .backgroundColor,
++                    ink: getComputedStyle(document.getElementById("ink")!)
++                        .backgroundColor,
++                }));
++                const at = await places(page);
++                const rest = await shoot(page, at);
++                await page.mouse.move(at.plate[0]!, at.plate[1]!);
++                await page.waitForTimeout(400);
++                const hovered = await shoot(page, at);
++                const r = {
++                    colours,
++                    onPage: +contrast(rest.crescent, rest.ground).toFixed(2),
++                    onPlate: +contrast(hovered.crescent, hovered.plate).toFixed(2),
++                };
++                readings[`colour ${scheme} tone=${tone}`] = r;
++                const why = JSON.stringify(r);
++                const want = tone
++                    ? colours.ink
++                    : scheme === "light"
++                      ? colours.day
++                      : colours.night;
++                expect(
++                    Math.hypot(
++                        ...oklab(colours.glyph).map((v, i) => v - oklab(want)[i]!),
++                    ),
++                    why,
++                ).toBeLessThan(0.01);
++                expect(r.onPage, why).toBeGreaterThanOrEqual(3);
++                expect(r.onPlate, why).toBeGreaterThanOrEqual(3);
++            });
++        },
++    );
++
++    describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
++        it.each(["a", "b"] as const)("a tap's legs start together and land on their clock, change %s", async (change) => {
++            await onPage({ scheme, motion, change }, async (page) => {
++                const f = await legs(page, 800);
++                const n = f.map((x) => x.v);
++                const moved = Object.keys(n[0]!).filter((k) => Math.abs(n.at(-1)![k]! - n[0]![k]!) > 1e-3);
++                const leg = Object.fromEntries(
++                    moved.map((k) => {
++                        const v = n.map((x) => (x[k]! - n[0]![k]!) / (n.at(-1)![k]! - n[0]![k]!));
++                        const first = v.findIndex((x) => Math.abs(x) > 1e-4);
++                        const landed = v.findIndex((_, i) => v.slice(i).every((y) => Math.abs(y - 1) < 0.005));
++                        const step = Math.max(...v.slice(1).map((x, i) => Math.abs(x - v[i]!) / Math.max(1, (f[i + 1]!.t - f[i]!.t) / FRAME)));
++                        return [k, { first, lands: Math.round(f[landed]!.t - f[first]!.t), step: +step.toFixed(3) }];
++                    }),
++                );
++                const least = Math.min(...f.map((x) => x.reach));
++                const out = { leg, least: +least.toFixed(3), crossfade: [...new Set(f.flatMap((x) => x.pseudo))], frames: f.length };
++                readings[`legs ${change} ${scheme} ${motion}`] = out;
++                const why = JSON.stringify(out);
++                expect(out.crossfade, why).toEqual([motion === "reduce" ? 150 : 200]);
++                const shapes = motion === "reduce" ? ["day", "crescent"] : change === "a" ? ["starTurn", "starSize", "discSize", "night"] : ["dayTurn", "daySize", "moonTurn", "moonSize"];
++                expect(moved.sort(), why).toEqual([...shapes, "colour"].sort());
++                const firsts = shapes.map((k) => leg[k]!.first);
++                expect(f[Math.max(...firsts)]!.t - f[Math.min(...firsts)]!.t, `they start together: ${why}`).toBeLessThanOrEqual(2 * FRAME);
++                for (const [k, v] of Object.entries(leg)) {
++                    expect(v.lands, `${k} lands on its clock: ${why}`).toBeLessThanOrEqual((motion === "reduce" ? 150 : k === "colour" ? 200 : change === "a" ? 450 : 520) + 2 * FRAME);
++                    expect(v.step, `${k} moves at most two fifths a frame: ${why}`).toBeLessThanOrEqual(0.4);
++                }
++                if (motion !== "no-preference") return;
++                expect(least, `a piece always stands: ${why}`).toBeGreaterThanOrEqual(change === "a" ? 0.55 : 0.45);
++                if (change === "a") return;
++                // The pop-up is seen: the piece that leaves is down to two fifths while it is
++                // still the larger, and the one that comes stands clear of it half grown.
++                const [old, REACH, next, NEXT] = scheme === "light" ? (["daySize", 10.18, "moonSize", 7.2] as const) : (["moonSize", 7.2, "daySize", 10.18] as const);
++                const over = n.findIndex((x) => x[next]! * NEXT > x[old]! * REACH);
++                expect(n[over - 1]![old], `it sinks before the other shows: ${why}`).toBeLessThanOrEqual(scheme === "light" ? 0.5 : 0.65);
++                expect(n[over]![next], `it rises from about half its size: ${why}`).toBeLessThanOrEqual(0.65);
++            });
++        });
++
++        it.runIf(motion === "no-preference").each([
++            ["a", 100],
++            ["a", 300],
++            ["b", 100],
++            ["b", 300],
++        ] as const)("a second tap turns change %s round from where it is, %i ms in", async (change, after) => {
++            await onPage({ scheme, change, disableTransitions: true }, async (page) => {
++                const f = await legs(page, 1600, after);
++                const key = change === "a" ? "starSize" : "daySize";
++                const v = f.map((x) => x.v[key]!);
++                const step = Math.max(...v.slice(1).map((x, i) => Math.abs(x - v[i]!) / Math.max(1, (f[i + 1]!.t - f[i]!.t) / FRAME)));
++                const out = { v: v.map((x) => +x.toFixed(3)), step: +step.toFixed(3), least: +Math.min(...f.map((x) => x.reach)).toFixed(3), dark: await isDark(page) };
++                readings[`legs back ${change} ${after} ${scheme}`] = out;
++                const why = JSON.stringify(out);
++                expect(out.dark, why).toBe(scheme === "dark");
++                expect(v.at(-1), `it rests where it began: ${why}`).toBeCloseTo(v[0]!, 3);
++                expect(Math.max(...v) - Math.min(...v), `it had left: ${why}`).toBeGreaterThan(0.02);
++                expect(step, `no jump: ${why}`).toBeLessThanOrEqual(change === "a" ? 0.15 : 0.4);
++                expect(out.least, `a piece always stands: ${why}`).toBeGreaterThanOrEqual(change === "a" ? 0.5 : 0.33);
++            });
++        });
++
++        it("a hover runs the plate's fade and, with motion, its growth from four fifths", async () => {
++            await onPage({ scheme, motion }, async (page) => {
++                const box = await page.evaluate(() => {
++                    const r = document.getElementById("big")!.getBoundingClientRect();
++                    return [r.left + r.width / 2, r.top + 8];
++                });
++                await page.mouse.move(5, 5);
++                const read = () =>
++                    page.evaluate(() => {
++                        const s = getComputedStyle(
++                            document.getElementById("big")!,
++                            "::before",
++                        );
++                        return [s.opacity, s.scale, s.content];
++                    });
++                const rest = await read();
++                // The page samples every frame from before the pointer arrives.
++                const sampling = page.evaluate(async () => {
++                    const el = document.getElementById("big")!;
++                    const out: string[][] = [];
++                    const t0 = performance.now();
++                    while (performance.now() - t0 < 450) {
++                        const s = getComputedStyle(el, "::before");
++                        out.push([s.opacity, s.scale]);
++                        await new Promise((r) => requestAnimationFrame(r));
++                    }
++                    return out;
++                });
++                await page.waitForTimeout(40);
++                await page.mouse.move(box[0]!, box[1]!);
++                const after = await sampling;
++                const op = after.map((x) => parseFloat(x[0]!));
++                const sc = after.map((x) => (x[1] === "none" ? 1 : parseFloat(x[1]!)));
++                const steps = (xs: number[], span: number) =>
++                    Math.max(
++                        ...xs
++                            .slice(1)
++                            .map((x, i) => Math.abs(x - xs[i]!) / (span || 1)),
++                    );
++                const out = {
++                    rest,
++                    opacity: [op[0], op.at(-1)],
++                    scale: [sc[0], sc.at(-1)],
++                    between: {
++                        opacity: op.filter((x) => x > 0.02 && x < 0.98).length,
++                        scale: sc.filter((x) => x > 0.81 && x < 0.99).length,
++                    },
++                    steps: {
++                        opacity: +steps(op, 1).toFixed(3),
++                        scale: +steps(sc, 0.2).toFixed(3),
++                    },
++                };
++                readings[`hover ${scheme} ${motion}`] = out;
++                const why = JSON.stringify(out);
++                expect(rest[2], `the plate exists: ${why}`).not.toBe("none");
++                expect(out.opacity[1], why).toBeCloseTo(1, 2);
++                expect(
++                    out.between.opacity,
++                    `the plate fades: ${why}`,
++                ).toBeGreaterThanOrEqual(3);
++                expect(out.steps.opacity, why).toBeLessThanOrEqual(0.4);
++                if (motion === "reduce") {
++                    expect(out.scale, `nothing grows: ${why}`).toEqual([1, 1]);
++                } else {
++                    expect(out.scale[0], `from four fifths: ${why}`).toBeCloseTo(
++                        0.8,
++                        2,
++                    );
++                    expect(out.scale[1], why).toBeCloseTo(1, 2);
++                    expect(
++                        out.between.scale,
++                        `the plate grows: ${why}`,
++                    ).toBeGreaterThanOrEqual(3);
++                    expect(out.steps.scale, why).toBeLessThanOrEqual(0.4);
++                }
++            });
++        });
++    });
++});
++
++describe("the toggle at rest", () => {
++    it.each(
++        (
++            [
++                ["light", false, false],
++                ["dark", false, false],
++                ["dark", true, false],
++                ["dark", false, true],
++            ] as const
++        ).flatMap((c) => [1440, 390].map((w) => [...c, w] as const)),
++    )(
++        "in %s (More Contrast %s, forced colours %s) shows no on fill and no border, at %i px",
++        async (scheme, more, forced, width) => {
++            await onPage({ scheme, contrast: more, forced, width }, async (page) => {
++                const r = await page.evaluate(() => {
++                    const el = document.getElementById("big")!;
++                    const s = getComputedStyle(el);
++                    const b = getComputedStyle(el, "::before");
++                    return {
++                        background: s.backgroundColor,
++                        border: s.borderTopWidth,
++                        plate: b.opacity,
++                        shadow: s.boxShadow,
++                        label: el.getAttribute("aria-label"),
++                        pressed: el.getAttribute("aria-pressed"),
++                        count: el.getAttribute("data-motion-count"),
++                    };
++                });
++                readings[`rest ${scheme} more=${more} forced=${forced} ${width}`] = r;
++                const why = JSON.stringify(r);
++                expect(r.border, `no selection border: ${why}`).toBe("0px");
++                expect(r.plate, `no on fill: ${why}`).toBe("0");
++                expect(r.label, why).toBe("Dark mode");
++                expect(r.pressed, why).toBe(String(scheme === "dark"));
++                expect(r.count, `the motion count: ${why}`).toBe("3");
++            });
++        },
++    );
++
++    it("two toggles on one page turn with it, the transition running", async () => {
++        await onPage({ scheme: "light" }, async (page) => {
++            const r = await page.evaluate(async () => {
++                (document.getElementById("big") as HTMLElement).click();
++                for (let i = 0; i < 20; i++) {
++                    if (
++                        document
++                            .getAnimations()
++                            .some((a) =>
++                                (
++                                    (a.effect as KeyframeEffect).pseudoElement ?? ""
++                                ).startsWith("::view-transition"),
++                            )
++                    )
++                        break;
++                    await new Promise((r) => requestAnimationFrame(r));
++                }
++                const names = [...document.querySelectorAll("svg")].map(
++                    (s) => getComputedStyle(s).viewTransitionName,
++                );
++                const pictures = document
++                    .getAnimations()
++                    .map((a) => (a.effect as KeyframeEffect).pseudoElement ?? "")
++                    .filter((p) => p.startsWith("::view-transition"));
++                return { names, pictures: [...new Set(pictures)] };
++            });
++            readings["two toggles"] = r;
++            const why = JSON.stringify(r);
++            expect(r.names, `no name to share: ${why}`).toEqual(["none", "none"]);
++            expect(r.pictures, `one picture, the old page's: ${why}`).toEqual([
++                "::view-transition-old(root)",
++            ]);
++        });
++    });
++
++    it("a write before the first frame lands at once and crosses nothing", async () => {
++        await onPage({ scheme: "light", seed: true }, async (page) => {
++            const r = await page.evaluate(
++                () => (window as unknown as { seeded: unknown }).seeded,
++            );
++            readings["seed"] = r;
++            expect(r, JSON.stringify(r)).toEqual({
++                was: false,
++                now: true,
++                crossing: false,
++                mark: null,
++            });
++        });
++    });
++
++    it("onFlipSettled drains once per flip, after the class lands", async () => {
++        await onPage({ scheme: "light" }, async (page) => {
++            const r = await page.evaluate(async () => {
++                const calls: { value: boolean; dark: boolean }[] = [];
++                const d = (
++                    window as unknown as {
++                        dark: { onFlipSettled: (cb: (v: boolean) => void) => void };
++                    }
++                ).dark;
++                d.onFlipSettled((value) =>
++                    calls.push({
++                        value,
++                        dark: document.documentElement.classList.contains("dark"),
++                    }),
++                );
++                (document.getElementById("big") as HTMLElement).click();
++                await new Promise((r) => setTimeout(r, 600));
++                return calls;
++            });
++            readings["settle"] = r;
++            expect(r, JSON.stringify(r)).toEqual([{ value: true, dark: true }]);
++        });
++    });
++
++    it.each([1440, 390])(
++        "an open dock stays open through glass's own turn pressed in it, at %i px",
++        async (width) => {
++            await onPage({ scheme: "light", dock: true, width }, async (page) => {
++                const folded = () =>
++                    page.evaluate(() =>
++                        document
++                            .querySelector(".glass-dock")!
++                            .classList.contains("collapsed"),
++                    );
++                const foldsWithin = async (ms: number) => {
++                    const end = Date.now() + ms;
++                    while (Date.now() < end) {
++                        if (await folded()) return true;
++                        await page.waitForTimeout(50);
++                    }
++                    return false;
++                };
++                const press = async () => {
++                    await page.mouse.down();
++                    await page.waitForTimeout(70);
++                    await page.mouse.up();
++                };
++                await page.mouse.move(5, 5);
++                const seat = await page.evaluate(() => {
++                    const r = document.getElementById("seat")!.getBoundingClientRect();
++                    return [r.left + r.width / 2, r.top + r.height / 2];
++                });
++                await page.mouse.move(seat[0]!, seat[1]!, { steps: 4 });
++                await page.waitForTimeout(300);
++                expect(await folded(), "the dock is open").toBe(false);
++                await press();
++                const first = await foldsWithin(1600);
++                const darkAfter = await isDark(page);
++                await press();
++                const second = await foldsWithin(1600);
++                const r = {
++                    first,
++                    darkAfter,
++                    second,
++                    lightAgain: !(await isDark(page)),
++                };
++                readings[`dock own turn ${width}`] = r;
++                expect(r, JSON.stringify(r)).toEqual({
++                    first: false,
++                    darkAfter: true,
++                    second: false,
++                    lightAgain: true,
++                });
++            });
++        },
++    );
++});
++
++/** The page's scheme, `isDark`, and what a turn leaves on `<html>`. */
++const state = (page: Page) =>
++    page.evaluate(() => {
++        const root = document.documentElement;
++        return {
++            dark: root.classList.contains("dark"),
++            isDark: (window as unknown as { dark: { isDark: { value: boolean } } }).dark
++                .isDark.value,
++            mark: root.getAttribute("data-glass-theme-turn"),
++            still: root.classList.contains("no-transition"),
++        };
++    });
++const settled = (dark: boolean) => ({ dark, isDark: dark, mark: null, still: false });
++
++describe("the page stays live through the turn", () => {
++    const centre = (page: Page, id: string) =>
++        page.evaluate((i) => {
++            const r = document.getElementById(i)!.getBoundingClientRect();
++            return [r.left + r.width / 2, r.top + r.height / 2] as const;
++        }, id);
++    const presser = (page: Page, touch: boolean) => async (id: string) => {
++        const [x, y] = await centre(page, id);
++        if (touch) return page.touchscreen.tap(x, y);
++        await page.mouse.move(x, y);
++        await page.mouse.down();
++        await page.mouse.up();
++    };
++    const w = (page: Page, run: string) => page.evaluate(`window.__w.${run}`);
++
++    describe.each(["mouse", "touch"] as const)("a %s", (by) => {
++        const touch = by === "touch";
++
++        it.each(["light", "dark"] as const)(
++            "pressed 100 ms into a turn from %s reaches the control under it",
++            async (scheme) => {
++                await onPage({ scheme, touch }, async (page) => {
++                    const press = presser(page, touch);
++                    await page.evaluate(() => {
++                        const log: unknown[] = [];
++                        (window as unknown as { __clicks: unknown[] }).__clicks = log;
++                        addEventListener(
++                            "click",
++                            (e) =>
++                                log.push([
++                                    (e.target as Element).closest("button")?.id ?? null,
++                                    document.documentElement.matches(
++                                        ":active-view-transition",
++                                    ),
++                                ]),
++                            true,
++                        );
++                    });
++                    await press("toggle");
++                    await w(page, `catchFlip(${scheme === "dark"})`);
++                    await w(page, "seek(100)");
++                    await press("other");
++                    await press("toggle");
++                    await w(page, "release()");
++                    await page.waitForTimeout(700);
++                    const r = {
++                        clicks: await page.evaluate(
++                            () =>
++                                (window as unknown as { __clicks: unknown[] }).__clicks,
++                        ),
++                        pressed: await page.evaluate(
++                            () =>
++                                (window as unknown as { pressed?: number }).pressed ??
++                                0,
++                        ),
++                        ...(await state(page)),
++                    };
++                    readings[`press in the turn ${by} ${scheme}`] = r;
++                    expect(r, JSON.stringify(r)).toEqual({
++                        clicks: [
++                            ["toggle", false],
++                            ["other", true],
++                            ["toggle", true],
++                        ],
++                        pressed: 1,
++                        ...settled(scheme === "dark"),
++                    });
++                });
++            },
++        );
++
++        it("pressed twice, at any time, turns the theme and turns it back", async () => {
++            await onPage({ scheme: "light", touch }, async (page) => {
++                const press = presser(page, touch);
++                const out: Record<string, unknown> = {};
++                for (const gap of [0, 15, 30, 60, 100, 150, 250]) {
++                    await press("toggle");
++                    if (gap) await page.waitForTimeout(gap);
++                    await press("other");
++                    await press("toggle");
++                    await page.waitForTimeout(700);
++                    out[gap] = {
++                        ...(await state(page)),
++                        pressed: await page.evaluate(() => {
++                            const v = window as unknown as { pressed?: number };
++                            const n = v.pressed ?? 0;
++                            v.pressed = 0;
++                            return n;
++                        }),
++                    };
++                }
++                readings[`two presses ${by}`] = out;
++                for (const [gap, r] of Object.entries(out))
++                    expect(r, `${gap} ms: ${JSON.stringify(out)}`).toEqual({
++                        ...settled(false),
++                        pressed: 1,
++                    });
++            });
++        });
++    });
++
++    // In Chromium, for the frame or so the engine takes the old picture in, every press meets
++    // `<html>`. On a page whose own work in the turn's task runs long (a click listener after the
++    // toggle's, 120 ms), a press sent meanwhile nearly always does; now and then the engine takes
++    // the picture first, and that turn is run again on a fresh page, at most three times, so the
++    // cell reads a press that met `<html>`. "by key" turns the theme with Space
++    // on the toggle first, after which a focus given by script would ring. Each press, quick and
++    // held, is read against the same press at rest on the same page: a control that opens on its
++    // down, its click, where focus lands and whether it shows a ring, and where a field's caret
++    // goes.
++    it.each(
++        (["opens", "text"] as const).flatMap((target) => [
++            [target, "at once", 1] as const,
++            [target, "busy", 1] as const,
++            [target, "by key, busy", 1] as const,
++            ...(ENGINE === "chromium"
++                ? ([
++                      [target, "at once", 4],
++                      [target, "busy", 4],
++                  ] as const)
++                : []),
++        ]),
++    )(
++        "a press on %s sent %s after the toggle's, the engine slowed %i times, does what it does at rest",
++        async (target, pace, rate) => {
++            const out: Record<string, unknown> = {};
++            for (const held of [false, true])
++                for (let tries = 1; tries <= 3; tries++) {
++                    let missed = false;
++                    await onPage({ scheme: "light" }, async (page) => {
++                        await page.evaluate(() => {
++                            const w = window as unknown as {
++                                log: string[];
++                                met: boolean;
++                                crossed: boolean;
++                            };
++                            const root = document.documentElement;
++                            const opens = document.createElement("button");
++                            opens.id = "opens";
++                            opens.type = "button";
++                            opens.textContent = "Opens on press";
++                            opens.style.cssText =
++                                "position:fixed;right:24px;top:24px;width:160px;height:44px";
++                            const text = document.createElement("input");
++                            text.id = "text";
++                            text.style.cssText =
++                                "position:fixed;right:24px;top:96px;width:200px;height:32px;font:16px monospace";
++                            document.body.append(opens, text);
++                            w.log = [];
++                            w.met = false;
++                            w.crossed = false;
++                            opens.addEventListener("pointerdown", () => w.log.push("down"));
++                            opens.addEventListener("click", () => w.log.push("click"));
++                            // Before glass's own listener, which a turn adds as it starts.
++                            addEventListener(
++                                "pointerdown",
++                                (e) => {
++                                    if (e.isTrusted && e.target === root) w.met = true;
++                                },
++                                true,
++                            );
++                            new MutationObserver(() => {
++                                if (root.hasAttribute("data-glass-theme-turn")) w.crossed = true;
++                            }).observe(root, { attributeFilter: ["data-glass-theme-turn"] });
++                        });
++                        const reset = () =>
++                            page.evaluate(() => {
++                                (document.activeElement as HTMLElement | null)?.blur();
++                                (window as unknown as { log: string[] }).log = [];
++                                (document.getElementById("text") as HTMLInputElement).value =
++                                    "aaaa bbbb cccc dddd";
++                            });
++                        const [cx, cy] = await centre(page, target);
++                        const [x, y] = [target === "text" ? cx - 40 : cx, cy];
++                        const pressTarget = async () => {
++                            await page.mouse.move(x, y);
++                            await page.mouse.down();
++                            if (held) await page.waitForTimeout(300);
++                            await page.mouse.up();
++                        };
++                        const read = async () => {
++                            if (target === "text") await page.keyboard.type("ab");
++                            return page.evaluate(() => ({
++                                log: (window as unknown as { log: string[] }).log.join(" "),
++                                focus: document.activeElement?.id || document.activeElement?.tagName,
++                                ring: document.activeElement?.matches(":focus-visible") ?? false,
++                                text: (document.getElementById("text") as HTMLInputElement).value,
++                            }));
++                        };
++                        await reset();
++                        await pressTarget();
++                        await page.waitForTimeout(300);
++                        const rest = await read();
++                        await reset();
++                        if (pace !== "at once")
++                            await page.evaluate(() =>
++                                document.getElementById("toggle")!.addEventListener("click", () => {
++                                    const t = performance.now();
++                                    while (performance.now() - t < 120);
++                                }),
++                            );
++                        const cdp =
++                            rate > 1 ? await page.context().newCDPSession(page) : null;
++                        await cdp?.send("Emulation.setCPUThrottlingRate", { rate });
++                        const [tx, ty] = await centre(page, "toggle");
++                        await page.mouse.move(tx, ty);
++                        await page.waitForTimeout(100);
++                        if (pace === "by key, busy")
++                            await page.evaluate(() => document.getElementById("toggle")!.focus());
++                        const first =
++                            pace === "by key, busy"
++                                ? page.keyboard.press("Space")
++                                : (async () => {
++                                      await page.mouse.down();
++                                      await page.mouse.up();
++                                  })();
++                        // On the busy page the press is sent while the toggle's task still runs.
++                        if (pace === "at once") await first;
++                        else await page.waitForTimeout(20);
++                        await pressTarget();
++                        await first;
++                        await page.waitForTimeout(400 + 300 * rate);
++                        await cdp?.send("Emulation.setCPUThrottlingRate", { rate: 1 });
++                        const turn = await read();
++                        const r = {
++                            rest,
++                            turn,
++                            ...(await page.evaluate(() => {
++                                const w = window as unknown as { met: boolean; crossed: boolean };
++                                return { met: w.met, crossed: w.crossed };
++                            })),
++                            ...(await state(page)),
++                            tries,
++                        };
++                        out[held ? "held" : "quick"] = r;
++                        const why = JSON.stringify(r);
++                        // Where the page crosses, the busy press is one the engine took to `<html>`.
++                        missed = ENGINE === "chromium" && pace === "busy" && r.crossed && !r.met;
++                        expect(r.turn, why).toEqual(r.rest);
++                        expect(r.rest.log, why).toBe(target === "opens" ? "down click" : "");
++                        const { dark, isDark, mark, still } = r;
++                        expect({ dark, isDark, mark, still }, why).toEqual(settled(true));
++                        if (missed && tries < 3) return;
++                        expect(missed, `the press met <html>: ${why}`).toBe(false);
++                    });
++                    if (!missed) break;
++                }
++            readings[`press whole ${target} ${pace} x${rate}`] = out;
++        },
++    );
++
++    // Only Chromium holds a press, so only there can the hand-on leave a listener behind. (In
++    // WebKit the later press sent `<html>` no click after the right press, on v11.3.0 as well.)
++    it.runIf(ENGINE === "chromium")(
++        "a press with no click in the turn leaves the page's later presses its own",
++        async () => {
++            await onPage({ scheme: "light" }, async (page) => {
++                await page.evaluate(() => {
++                    const w = window as unknown as { onRoot: boolean[] };
++                    w.onRoot = [];
++                    document.documentElement.addEventListener("click", (e) => {
++                        if (e.target === document.documentElement) w.onRoot.push(e.isTrusted);
++                    });
++                    document.getElementById("toggle")!.addEventListener("click", () => {
++                        const t = performance.now();
++                        while (performance.now() - t < 120);
++                    });
++                });
++                const [tx, ty] = await centre(page, "toggle");
++                const [ox, oy] = await centre(page, "other");
++                // A point on the page's own ground, where nothing of the page lies.
++                const [gx, gy] = await page.evaluate(() => {
++                    for (const [x, y] of [
++                        [1400, 790],
++                        [1400, 400],
++                        [700, 790],
++                    ])
++                        if (document.elementFromPoint(x, y) === document.documentElement)
++                            return [x, y];
++                    return [-1, -1];
++                });
++                expect(gx, "a point on the page's ground").toBeGreaterThan(0);
++                await page.mouse.move(tx, ty);
++                const first = (async () => {
++                    await page.mouse.down();
++                    await page.mouse.up();
++                })();
++                await page.waitForTimeout(20);
++                // The other button: a press that sends no click.
++                await page.mouse.move(ox, oy);
++                await page.mouse.down({ button: "right" });
++                await page.mouse.up({ button: "right" });
++                await first;
++                await page.waitForTimeout(700);
++                // A press on the page's own ground, after the turn.
++                await page.mouse.click(gx!, gy!);
++                await page.waitForTimeout(100);
++                const r = {
++                    onRoot: await page.evaluate(
++                        () => (window as unknown as { onRoot: boolean[] }).onRoot,
++                    ),
++                    ...(await state(page)),
++                };
++                readings["a press with no click"] = r;
++                expect(r, JSON.stringify(r)).toEqual({ onRoot: [true], ...settled(true) });
++            });
++        },
++    );
++
++    it.each(
++        (["no-preference", "reduce"] as const).flatMap((m) =>
++            [false, true].map((d) => [m, d] as const),
++        ),
++    )(
++        "the plate under a resting hand holds through a press, motion %s, disableTransitions %s",
++        async (motion, disableTransitions) => {
++            await onPage(
++                { scheme: "light", motion, disableTransitions },
++                async (page) => {
++                    const [x, y] = await centre(page, "toggle");
++                    // A hand is never quite still: the pointer trembles a pixel as it presses, so the
++                    // engine looks for what is under it on every frame of the turn.
++                    const press = async () => {
++                        await page.mouse.down();
++                        await page.mouse.up();
++                        for (let i = 0; i < 60; i++)
++                            await page.mouse.move(x + (i % 2), y);
++                    };
++                    await page.mouse.move(x, y);
++                    await page.waitForTimeout(500);
++                    const trace = page.evaluate(async () => {
++                        const el = document.getElementById("toggle")!;
++                        const root = document.documentElement;
++                        const rows: [number, number, boolean][] = [];
++                        const t0 = performance.now();
++                        while (performance.now() - t0 < 1500) {
++                            const s = getComputedStyle(el, "::before");
++                            if (s.content === "none") return null;
++                            rows.push([
++                                parseFloat(s.opacity),
++                                s.scale === "none" ? 1 : parseFloat(s.scale),
++                                root.hasAttribute("data-glass-theme-turn"),
++                            ]);
++                            await new Promise((r) => requestAnimationFrame(r));
++                        }
++                        return rows;
++                    });
++                    await page.waitForTimeout(60);
++                    await press();
++                    await page.waitForTimeout(300);
++                    await press();
++                    const rows = await trace;
++                    const r = rows && {
++                        opacity: Math.min(...rows.map((x) => x[0])),
++                        scale: Math.min(...rows.map((x) => x[1])),
++                        turning: rows.filter((x) => x[2]).length,
++                    };
++                    readings[
++                        `plate through a press ${motion} dt=${disableTransitions}`
++                    ] = r;
++                    const why = JSON.stringify(r);
++                    expect(r, "the plate exists").not.toBeNull();
++                    expect(r!.turning, why).toBeGreaterThan(5);
++                    expect(r!.opacity, `the plate never dims: ${why}`).toBeGreaterThan(
++                        0.99,
++                    );
++                    expect(r!.scale, `nor shrinks: ${why}`).toBeGreaterThan(0.999);
++                },
++            );
++        },
++    );
++
++    it.each(
++        (["tap", "system", "stored"] as const).flatMap((how) =>
++            (["light", "dark"] as const).map((s) => [how, s] as const),
++        ),
++    )(
++        "what reads a token on a %s turn from %s reads the new theme's",
++        async (how, scheme) => {
++            await onPage({ scheme, reads: true }, async (page) => {
++                await page.evaluate(() => {
++                    (window as unknown as { reads: Read[] }).reads.length = 0;
++                });
++                const other = scheme === "light" ? "dark" : "light";
++                if (how === "tap") await click(page, "toggle");
++                else if (how === "system")
++                    await page.emulateMedia({ colorScheme: other });
++                else
++                    await page.evaluate((to) => {
++                        localStorage.setItem("vueuse-color-scheme", to);
++                        dispatchEvent(
++                            new StorageEvent("storage", {
++                                key: "vueuse-color-scheme",
++                                newValue: to,
++                                oldValue: "auto",
++                                storageArea: localStorage,
++                            }),
++                        );
++                    }, other);
++                await page.waitForTimeout(800);
++                const r = await page.evaluate(() => ({
++                    reads: (window as unknown as { reads: Read[] }).reads,
++                    now: getComputedStyle(document.getElementById("token")!)
++                        .backgroundColor,
++                }));
++                readings[`reads ${how} ${scheme}`] = r;
++                const why = JSON.stringify(r);
++                expect([...new Set(r.reads.map((x) => x.by))].sort(), why).toEqual([
++                    "field",
++                    "sync",
++                    "watch",
++                ]);
++                for (const x of r.reads)
++                    expect(x, why).toEqual({
++                        by: x.by,
++                        colour: r.now,
++                        isDark: other === "dark",
++                        dark: other === "dark",
++                        scheme: other,
++                    });
++            });
++        },
++    );
++
++    it("a turn the engine ends early lands on the theme last asked for", async () => {
++        const out: Record<string, unknown> = {};
++        const run = async (name: string, turns: () => Promise<void>) => {
++            await onPage({ scheme: "light" }, async (page) => {
++                await page.evaluate(turns);
++                await page.waitForTimeout(900);
++                out[name] = await state(page);
++            });
++        };
++        await run("a site's own transition ends a turn going back", async () => {
++            const d = (window as unknown as { dark: { toggleDark: () => void } }).dark;
++            const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
++            d.toggleDark();
++            await wait(80);
++            d.toggleDark();
++            await wait(30);
++            document.startViewTransition(() => {});
++        });
++        await run("turned back, on, and back again", async () => {
++            const d = (window as unknown as { dark: { toggleDark: () => void } }).dark;
++            for (let i = 0; i < 4; i++) {
++                d.toggleDark();
++                await new Promise((r) => setTimeout(r, 45));
++            }
++        });
++        await run("two turns in one task", async () => {
++            const d = (window as unknown as { dark: { toggleDark: () => void } }).dark;
++            d.toggleDark();
++            d.toggleDark();
++        });
++        await run("two turns in one task, the transition skipped", async () => {
++            const d = (window as unknown as { dark: { toggleDark: () => void } }).dark;
++            d.toggleDark();
++            d.toggleDark();
++            document.startViewTransition(() => {});
++        });
++        readings["ended early"] = out;
++        for (const [name, r] of Object.entries(out))
++            expect(r, name).toEqual(settled(false));
++    });
++
++    it("a turn made as the old theme is written back crosses once the picture is gone", async () => {
++        await onPage({ scheme: "light" }, async (page) => {
++            await page.evaluate(async () => {
++                const root = document.documentElement;
++                const d = (window as unknown as { dark: { toggleDark: () => void } })
++                    .dark;
++                let seen = 0;
++                new MutationObserver(() => {
++                    const dark = root.classList.contains("dark");
++                    if (dark && !seen) seen = 1;
++                    else if (!dark && seen === 1) {
++                        seen = 2;
++                        d.toggleDark();
++                    }
++                }).observe(root, { attributeFilter: ["class"] });
++                d.toggleDark();
++                await new Promise((r) => setTimeout(r, 100));
++                d.toggleDark();
++                await new Promise((r) => setTimeout(r, 1200));
++            });
++            const r = await state(page);
++            readings["a third turn as the old theme returns"] = r;
++            expect(r, JSON.stringify(r)).toEqual(settled(true));
++        });
++    });
++
++    it("a page that does not hold glass's sheet takes the theme at once", async () => {
++        await onPage({ scheme: "light", noSheet: true }, async (page) => {
++            const r = await page.evaluate(async () => {
++                (
++                    window as unknown as { dark: { toggleDark: () => void } }
++                ).dark.toggleDark();
++                // Before the next frame, once Vue has flushed.
++                await new Promise((r) => setTimeout(r, 0));
++                return {
++                    dark: document.documentElement.classList.contains("dark"),
++                    crossing: document.documentElement.matches(
++                        ":active-view-transition",
++                    ),
++                };
++            });
++            readings["no sheet"] = r;
++            expect(r).toEqual({ dark: true, crossing: false });
++        });
++    });
++
++    it("an engine that cannot say a transition runs never ends a site's own", async () => {
++        await onPage({ scheme: "light", noActive: true }, async (page) => {
++            const r = await page.evaluate(async () => {
++                const d = (window as unknown as { dark: { toggleDark: () => void } })
++                    .dark;
++                const site = document.startViewTransition(() => d.toggleDark());
++                return site.ready.then(
++                    () => "ran",
++                    (e: Error) => e.message,
++                );
++            });
++            await page.waitForTimeout(700);
++            const s = await state(page);
++            readings["no :active-view-transition"] = { r, ...s };
++            expect(r).toBe("ran");
++            expect(s).toEqual(settled(true));
++        });
++    });
++});
+--- a/tests/components/dark-mode-toggle.contract.test.ts
++++ b/tests/components/dark-mode-toggle.contract.test.ts
+@@ -37,12 +37,15 @@
+         wrapper.unmount();
+     });
+ 
+-    it("uses the shared cancellable press response without a second command path", async () => {
++    it("marks its state with its glyph alone and runs three legs on a tap", async () => {
+         const wrapper = mount(DarkModeToggle);
+         const button = wrapper.get("button");
+ 
+-        await nextTick();
+-        expect(button.attributes("data-press-armed")).toBe("");
++        expect(button.attributes("data-glyph-mark")).toBe("");
++        expect(button.attributes("data-motion-count")).toBe("3");
++        expect(button.attributes("data-press-armed")).toBeUndefined();
++        expect(button.attributes("style")).toBeUndefined();
++        expect(button.get("svg").attributes("data-allow-motion")).toBe("");
+ 
+         await button.trigger("pointerdown", { button: 0, pointerType: "touch" });
+         await button.trigger("pointercancel");
+@@ -51,37 +54,63 @@
+         wrapper.unmount();
+     });
+ 
+-    it("runs a wrapper's own pointer, key and blur handlers beside the press", async () => {
++    it("gives each toggle on a page its own night mask", () => {
++        const page = mount({ components: { DarkModeToggle }, template: "<div><DarkModeToggle /><DarkModeToggle /></div>" });
++        const masks = page.findAll("mask").map((m) => m.attributes("id"));
++        expect(new Set(masks).size).toBe(2);
++        expect(page.findAll("g[mask]").map((g) => g.attributes("mask"))).toEqual(masks.map((id) => `url(#${id})`));
++        page.unmount();
++    });
++
++    it("draws one star by day and one crescent by night, each part in motion kept through a flip", () => {
++        const wrapper = mount(DarkModeToggle);
++        for (const part of ["star", "disc", "night", "day", "crescent"])
++            expect(wrapper.get(`.toggle-${part}`).attributes("data-allow-motion"), part).toBe("");
++        expect(wrapper.findAll("path")).toHaveLength(2);
++        expect(wrapper.html()).not.toMatch(/gradient|filter|stroke/);
++        wrapper.unmount();
++    });
++
++    it("answers a press at once, by pointer and by key", async () => {
++        const wrapper = mount(DarkModeToggle, { attachTo: document.body });
++        const button = wrapper.get("button");
++        const down = (type: string, init: object) =>
++            button.element.dispatchEvent(new (type === "keydown" ? KeyboardEvent : PointerEvent)(type, { bubbles: true, composed: true, ...init }));
++        down("pointerdown", { isPrimary: true, button: 0 });
++        expect(button.attributes("data-press")).toBe("");
++        window.dispatchEvent(new Event("blur"));
++        expect(button.attributes("data-press")).toBeUndefined();
++        down("keydown", { key: "Enter" });
++        expect(button.attributes("data-press")).toBe("");
++        window.dispatchEvent(new Event("blur"));
++        wrapper.unmount();
++    });
++
++    it("turns once for an Enter held down", () => {
++        const wrapper = mount(DarkModeToggle, { attachTo: document.body });
++        const down = (repeat: boolean) =>
++            wrapper.get("button").element.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", repeat, cancelable: true, bubbles: true }));
++        expect(down(false)).toBe(true);
++        expect(down(true)).toBe(false);
++        window.dispatchEvent(new Event("blur"));
++        wrapper.unmount();
++    });
++
++    it("runs a wrapper's own handlers beside its click", async () => {
+         const calls: string[] = [];
+-        const names = [
+-            "onPointerdown",
+-            "onPointerup",
+-            "onPointercancel",
+-            "onPointerleave",
+-            "onPointerenter",
+-            "onKeydown",
+-            "onKeyup",
+-            "onBlur",
+-        ] as const;
++        const names = ["onPointerdown", "onPointerup", "onKeydown", "onBlur", "onClick"] as const;
+         const attrs = Object.fromEntries(names.map((n) => [n, () => calls.push(n)]));
+         const wrapper = mount(DarkModeToggle, { attrs, attachTo: document.body });
+         const button = wrapper.get("button");
+-        await nextTick();
+ 
+-        await button.trigger("pointerenter", { buttons: 0 });
+         await button.trigger("pointerdown", { button: 0, pointerType: "mouse" });
+-        // The press still answers: its drive climbs while the button is down.
+-        await new Promise((r) => setTimeout(r, 80));
+-        const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attributes("style") ?? "")?.[1]);
+-        expect(drive).toBeGreaterThan(0);
+         await button.trigger("pointerup");
+-        await button.trigger("pointercancel");
+-        await button.trigger("pointerleave");
+         await button.trigger("keydown", { key: "Enter" });
+-        await button.trigger("keyup", { key: "Enter" });
+         await button.trigger("blur");
++        await button.trigger("click");
+ 
+-        expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0, 4), ...names.slice(5)]);
++        expect(calls).toEqual([...names]);
++        expect(dark.isDark.value).toBe(true);
+         wrapper.unmount();
+     });
+ });
+--- a/tests/components/sheet/sheet-flip.browser.test.ts
++++ b/tests/components/sheet/sheet-flip.browser.test.ts
+@@ -60,7 +60,8 @@
+     await browser?.close();
+ });
+ 
+-/** Each frame for `frames` frames after the turn to light: the muted line's contrast over its
++/** Each frame for `frames` frames from the one the turn to light lands in (glass writes the
++ *  scheme inside the turn's view transition, a frame after the write): the muted line's contrast over its
+  *  ground (the page, the scrim and the plate's fill at their opacities, composited), and the
+  *  contrast its resting ink, the colour it holds in the last frame, has over the same ground. */
+ async function turn(shape: Shape, motion: "no-preference" | "reduce", frames: number) {
+@@ -125,6 +126,7 @@
+                     const reads: ReturnType<typeof read>[] = [];
+                     (window as unknown as { fixture: Fixture }).fixture.toLight();
+                     const step = () => {
++                        if (document.documentElement.classList.contains("dark")) return void requestAnimationFrame(step);
+                         reads.push(read());
+                         if (reads.length < n) return void requestAnimationFrame(step);
+                         const rest = reads.at(-1)!.ink;
+--- a/tests-visual/atlas-flip.spec.ts
++++ b/tests-visual/atlas-flip.spec.ts
+@@ -7,18 +7,18 @@
+ // storm) is the binding truth, never the source diff alone.
+ //
+ // THE BINDING ARMS (the W3 readback). We read the REAL `<DarkModeToggle>` mounted on
+-// the `/display/atoms` story (its scoped `.toggle-sun[data-v-…]` rule +
++// the `/display/atoms` story (its scoped `.toggle-star[data-v-…]` rule +
+ // the `data-allow-motion` carve attribute are the SHIPPED bytes — a hand-mounted
+ // node could not match the scope-hashed selector). The flip window is reproduced by
+ // the exact DOM sequence `toggleDark({disableTransitions})` runs (`.no-transition` +
+ // `.dark` on `<html>`), so the cascade we read is the genuine one:
+-//   (a) THE ICON MORPH RUNS — in the suppression window the real `.toggle-sun`
+-//       resolves its authored non-zero transition-duration (~750ms — the half-turn
+-//       spring is ALIVE, the "dark mode does not animate the icon" defect GONE).
++//   (a) THE ICON MORPH RUNS — in the suppression window the real `.toggle-star`
++//       resolves its authored non-zero transition-duration (450ms — the star's
++//       turn is ALIVE, the "dark mode does not animate the icon" defect GONE).
+ //   (b) THE SIBLING STORM IS DEAD — a sibling `.glass-card` carrying a plain
+ //       (data-allow-motion-FREE) transition resolves `0s` in the SAME window.
+ //   (c) THE PRM ABSOLUTE SNAP — under prefers-reduced-motion the carve is OVERRIDDEN
+-//       and the `.toggle-sun` snaps to a near-zero duration (accessibility absolute).
++//       and the `.toggle-star` snaps to a near-zero duration (accessibility absolute).
+ //
+ // At ≥2 viewports. Fail-CLOSED: an icon morph 0s during the flip (gagged) OR a
+ // sibling NON-zero (storm leaked) reds.
+@@ -43,7 +43,7 @@
+     return raw.includes("ms") ? Number(m[1]) : Number(m[1]) * 1000;
+ }
+ 
+-// Read the REAL toggle's `.toggle-sun` transition-duration in the genuine flip
++// Read the REAL toggle's `.toggle-star` transition-duration in the genuine flip
+ // window, + a sibling glass card's. Returns the raw values for the assert + capture.
+ async function readFlipWindow(page: Page): Promise<{
+     iconMs: number;
+@@ -56,7 +56,7 @@
+         document.documentElement.classList.remove("dark", "no-transition");
+ 
+         // The REAL component's glyph (scope-hashed selector + the shipped carve).
+-        const sun = document.querySelector(".dark-mode-toggle-button .toggle-sun") as
++        const sun = document.querySelector(".dark-mode-toggle-button .toggle-star") as
+             | HTMLElement
+             | null;
+ 
+@@ -114,11 +114,11 @@
+ 
+         const r = await readFlipWindow(page);
+ 
+-        expect(r.foundReal, "a real <DarkModeToggle> .toggle-sun is on the page").toBe(true);
++        expect(r.foundReal, "a real <DarkModeToggle> .toggle-star is on the page").toBe(true);
+         expect(r.noTransitionUp, "the .no-transition suppression window is up").toBe(true);
+         expect(r.darkUp, ".dark landed in the window").toBe(true);
+ 
+-        // (a) THE ICON MORPH RUNS — non-zero, the authored ~750ms spring survives.
++        // (a) THE ICON MORPH RUNS — non-zero, the authored 450ms turn survives.
+         expect(
+             r.iconMs,
+             `the toggle icon morph is ALIVE during the flip (got ${r.iconMs}ms — the carve keeps it; the gag is gone)`,
+@@ -146,10 +146,10 @@
+ 
+ // (c) THE PRM ABSOLUTE SNAP — under reduced motion the carve is OVERRIDDEN. The
+ // `@media (prefers-reduced-motion: reduce)` [data-allow-motion] override is an
+-// `!important` rule that beats even the scoped `.toggle-sun[data-v-…]`, so the icon
++// `!important` rule that beats even the scoped `.toggle-star[data-v-…]`, so the icon
+ // snaps despite the carve. CONFIRMED PAINTED in a fresh reduced-motion context
+ // (a standalone `browser.newContext({reducedMotion:"reduce"})` reads the real
+-// `.toggle-sun` at `1e-05s` — the snap). The π here reads the LIVE rule from the
++// `.toggle-star` at `1e-05s` — the snap). The π here reads the LIVE rule from the
+ // page's own stylesheets — Chromium-headless does NOT re-resolve already-parsed
+ // `@media` blocks for `getComputedStyle` after a post-load preference flip (the WebGL
+ // project pins no-preference), so a runtime computed-style read is unreliable; the
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -23,6 +23,9 @@
+ - a good, waiting or active StatusDot is quiet, a held NumberField grows by 6% on its height, and
+   EasingPicker draws one curve;
+ - the words of a quiet Button and of a ToggleGroup item that is off are darker in light;
++- `DarkModeToggle` draws a gold star in light and a gold crescent in dark, where it drew a black sun;
++- the theme turns in one 200 ms crossfade of the whole page, 150 ms under Reduce Motion, and
++  `isDark` turns with it, a frame after you write it;
+ - in a right-to-left page glass's parts read right to left;
+ - under forced colours a selected part keeps its size.
+ 
+@@ -351,6 +354,84 @@
+ - **After a keyed list of ToggleGroup items is reordered, the arrow keys, Home and End follow
+   the new order**, also when the list sits in a component of yours or a TransitionGroup. They
+   kept walking the old one.
++
++### Dark mode
++
++- **`DarkModeToggle` has a new face.** A gold eight-point star in light and a gold crescent in
++  dark, flat shapes with no outline and no shadow, where it drew a black sun that spun half a
++  turn. The star turns an eighth and draws its points into a disc as the night slides across and
++  carves the crescent. The gold is glass's own, `oklch(0.55 0.11 82)` in light and
++  `oklch(0.8 0.13 88)` in dark, and reads 3:1 or more on a page, a card and light glass. In
++  dark, a dock's glass over a bright picture lets the picture through and the gold can read under
++  3:1 there; set `--toggle-tone` to a lighter ink on such a dock. To
++  draw both faces in one ink, set `--toggle-tone` on an ancestor, `--toggle-tone:
++  var(--foreground)` say. The page crosses in 200 ms and the glyph comes to rest at 450 ms. A
++  second press turns it round from where it is, and Enter held down turns it once. Under Reduce
++  Motion nothing turns or slides: the
++  two faces crossfade in place over 150 ms. A hover, a press or keyboard focus brings up a round
++  fill behind the glyph, which grows from four fifths as it fades in, and a press dips the glyph to
++  0.96. The button takes no fill when dark is on, and its 80 % rest opacity is gone. The name
++  stays "Dark mode" with `aria-pressed`. Under forced colours the glyph takes the button's system
++  ink. The props and the exports are as they were. If two Vue apps on one page each mount the
++  toggle, give each its own `app.config.idPrefix`, so their masks do not share ids.
++- **The theme turns in one crossfade.** Every change of the theme after the page's first
++  frame crosses: a toggle, a write to `isDark`, the system scheme while the mode is `auto`,
++  and another tab's stored change. A picture of the page as it was fades over the page as it
++  is, in 200 ms on `--ease-standard` (150 ms under Reduce Motion), through a view transition of
++  type `theme`, so the ground, the words and every glass surface change together. Only the old
++  page is a picture; the page under it is live, so a hover holds, a press reaches the control
++  under it, and a second press on the toggle turns the theme back from where it stands. The
++  toggle's glyph moves on that live page, and turns back with it. `disableTransitions` still
++  keeps the page's own transitions still while the picture fades.
++- **A press as the turn starts.** For the frame or so in which the browser takes the picture
++  (longer on a slow device, or while your own code in the same task runs), Chromium sends
++  every press to `<html>`. Glass holds such a press and gives it on as the page goes live, a
++  frame or so late, where the browser would have sent it: its `pointerdown` and `mousedown` to
++  the element under it, inside an open shadow root too, with the focus a press moves (with the
++  caret under the pointer in a text field, and a focus ring only where a press shows one); its
++  `pointerup` and `mouseup` where it lifts; its `click` to the nearest element that holds both,
++  so a press dragged off a control clicks neither it nor what it was dragged onto; and a right
++  press with its `contextmenu`, so a page's own menu opens. So a menu or tab that opens on its
++  down opens, and a field takes focus and typing. These events are dispatched by script, so
++  `isTrusted` is false on them, and the browser's own action on a down does not run for them:
++  a native `<select>` does not open its list, a native range input does not follow the
++  pointer, and a drag does not select text. A control inside an iframe gets nothing, since a
++  page cannot send a press into a frame. A click's action does run: a link, a checkbox, a
++  button. Where a browser sends the press to its control itself, as WebKit did in every test,
++  nothing is held.
++- **Where the turn lands at once, or as a colour turn.** A write made inside a view
++  transition of your own, as a site that wraps `toggleDark()` in `startViewTransition` does,
++  lands in that transition at once, as before. If your transition has already taken its
++  pictures, the page under them cuts to the new theme, as before. A view transition of yours
++  that starts during a turn (a link pressed in its 200 ms, say) ends glass's: the rest of the
++  fade cuts, and the theme last asked for lands. A write before the page's first frame lands
++  at once. On a page that does not load glass's stylesheet, the theme lands at once, as before.
++  Where the browser has no view transitions, or cannot say whether one is running
++  (`:active-view-transition`), `<html>` and `<body>` turn their ground and text colour over the
++  same clock instead; there `disableTransitions` does not hold the page still, since the
++  page's colour is what turns, and a part that sets its own colour from a token changes at
++  once.
++- **`isDark` turns with the page.** The flag, the class on `<html>` and its `color-scheme`
++  change together, the flag last, however the theme changed. So a watcher on `isDark` that
++  reads a token, `installDarkModeSync`'s callback and a part such as `FourierField` read the
++  new theme's colours. Where the theme turns in a view transition, this happens in the
++  transition, a frame after a write to `isDark`, a call to `toggleDark()` or a change of the
++  system scheme; in the colour turn, inside a view transition of your own and before the
++  page's first frame, it happens at once. `onFlipSettled` still drains once per flip, a frame
++  after the class lands, so after a view-transition turn it runs a frame later than it did.
++- **On an iPhone the page turns up to its edges.** Safari's picture of the old page stops at the
++  status bar and the toolbar, and the live page shows behind them. There the background
++  of `<html>` and `<body>` turns on the same 200 ms, over one `<div data-glass-theme-ground>` that
++  stands after `<body>` for the turn, so the ground behind the bars goes with the page. Read a token,
++  not `<body>`'s computed background, if you need the new theme's colour in that time. Words and parts
++  of yours that show behind the bars change at once, as they did. If your page paints its ground on
++  an element inside `<body>`, the ground behind the bars does too; put the colour on `<body>`, and
++  on `<body>` alone.
++- **Your own view-transition names and rules stay out of it.** During the turn no element keeps
++  its `view-transition-name`, so a dock, a header or a hero you name crosses with the page and
++  comes back to its name when the turn ends, and an animation you set on
++  `::view-transition-old(root)` for your own transitions does not replace the fade. An
++  `opacity` or a `display: none` you set there does not hide it either.
+ 
+ ### Right to left
+ 
+@@ -556,6 +637,11 @@
+   sheet lets `leading-6` win in either order. `border-spacing-*`, `touch-*`, `@container` and the
+   `tabular-nums` family aren't merged, nor are colours by name (`border-primary`).
+ 
++- **A control whose glyph shows its state takes no second mark.** Under More Contrast and forced
++  colours glass draws a 2px edge on every pressed, current, selected or checked control. A control
++  with `data-glyph-mark` now takes none, so the toggle in dark keeps its size and shows its state by
++  its crescent alone. Put `data-glyph-mark` on a toggle of your own whose icon shows its state.
++
+ ### A page rendered on a server
+ 
+ - **A lazy part that hydrates and takes the theme as a prop is drawn anew on a dark page.** The theme turns as
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -107,6 +107,20 @@
+   AccordionItem or a ConfiguratorLayer. Without it a closed part leaves the page, as in 11.4.
+ - **A class that sets a whole family** (`p-4`, `border`, `flex-1`) replaces the part's own classes for its
+   sides, and an important class gives way only to a later important one.
++
++### The dark toggle and the theme's crossfade
++
++| What moved | To keep 11.4's, or what to do |
++| --- | --- |
++| `DarkModeToggle` draws a gold star and a gold crescent in place of a black sun | For your text colour, set `--toggle-tone: var(--foreground)` at the root or on an ancestor. For the old drawing, use a button of your own that calls `toggleDark()` |
++| Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | `--toggle-tone` takes one ink for both. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
++| Its rest opacity goes from `0.8` to `1` | `.dark-mode-toggle-button { opacity: 0.8 }` |
++| Its hover fill goes from `--surface-tint-10` to `--dock-control-hover-bg`, on `::before` | Set `--dock-control-hover-bg` on the button |
++| The classes `.toggle-sun` and `.toggle-circle` inside its `svg` are gone | A rule of yours on them does nothing now. Delete it |
++| The theme changes in one 200 ms crossfade | Remove a crossfade of your own round `toggleDark()`; if you keep it, glass's stays out of it and the theme lands inside yours |
++| `isDark`, the class on `<html>` and `color-scheme` change together, a frame after a write | Code that reads the class in the same task as the write now reads the old theme. Watch `isDark`, or use `onFlipSettled` |
++| On an iPhone the ground behind Safari's bars turns with the page | Paint the page's ground on `<body>`, not on a wrapper inside it, and leave `<html>` without a background of its own |
++| A toggle of your own whose icon shows its state | Put `data-glyph-mark` on it, so it takes no second edge under More Contrast and forced colours. Put `data-allow-motion` on each part that moves, so `disableTransitions` leaves it running |
+ 
+ ## 11.4.0
+ 

@@ -175,3 +175,158 @@ Critic, claude-opus-5-6 (from its own system identity), 2026-12-30, 06:53 to 07:
 ### Left on disk
 
 My probes and readings are in `readings/crit3/`. `trees/crit3` (60 MB) holds the three archives and the cure. The permission check refused its removal, so it stays for a person to delete, and nothing is logged in `DELETED.tsv`. I had already taken out its links to `node_modules`.
+
+## Round 4
+
+Critic, claude-opus-5-6 (from its own system identity), 2026-12-30, 17:24 to 18:52. Read at `release/11.4.2` = `1410f6fe1`, base `v11.4.1`, and `release/11.5.0` = `4da7093f5`, the first two from my own `git archive`.
+
+**Verdict: holds after fixes.** B6, N7, N8, N9, row 5 and the tag's way hold. B5 is cured for a trigger that stays as it mounted. One case is left, and one line cures it.
+
+### Blocking
+
+**B7. A trigger whose least height comes by a media query still spills when the window crosses that width.** `readGrowth` in `SelectTrigger.vue` reads the browser when the trigger mounts and when its class changes, and at no other time. So a trigger that could grow when it mounted keeps its many lines after a phone is turned or a window narrowed, though its height is now held. Chromium, "Every county in the state" at twice the size, mounted at 844 and then set to 390:
+
+| Trigger | 11.4.1: trigger, lines, past each edge | 11.4.2 | 11.4.2 with the cure |
+| --- | --- | --- | --- |
+| /school-grades' own two rules, mouse | 40px, 1, 1px | 40px, 3, 43px | as 11.4.1 |
+| the same, touch | 40px, 1, 4px | 40px, 3, 52px | as 11.4.1 |
+| `max-md:min-h-[44px]`, mouse | 44px, 1, inside | 44px, 3, 41px | as 11.4.1 |
+| the same, touch | 50px, 1, inside | 50px, 3, 47px | as 11.4.1 |
+
+- **It reaches atlas.** /school-grades' `grades-controls.css` gives every trigger `block-size: auto` with a 32px least height, and under 719px sets both to 40px. A phone on its side is wider than 719. My page holds a copy of those rules; I didn't run the site. It shows where a value needs more than one line. The phone line in atlas's letter would avoid it, if atlas takes it.
+- The other way round, a trigger that mounts at 390 and is then widened stays on one line where a fresh page wraps it.
+- `LANDING.md` states this as a cost. The CHANGELOG and the letter don't: the CHANGELOG says a trigger with such a `min-height` keeps its one line.
+- **The cure I ran** is `readings/crit4/cure.diff`: `useEventListener("resize", readGrowth, { passive: true })`. Every width change then reads as a fresh page does, both ways, and the Select witness passes 6 of 6. It needs a cell that mounts at 844 and narrows to 390, and the ratchet read again.
+- **`release/11.5.0` has the same function**, so the same fault by its code. I didn't run it there.
+
+### What holds
+
+- **B5 otherwise.** From the seat's readings, set side by side by my own script: none of the 40 triggers stands further out than on 11.4.1, at one and a half and two times, in the three cells, and no height moves at the usual size. A trigger mounted inside a hidden box reads right too.
+- **B6.** `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` is 44px under a mouse and 50px under a finger, and grows.
+- **The witnesses, in Chromium on my archives:** rows 2 and 5 pass 14 of 14 on the head, and all 14 fail on 11.4.1's source. Row 5's two unit tests also fail there and pass on the head.
+- **Row 5.** `useDockRun.ts` is the same as on `release/11.5.0`. The Play controls that keyframes.js's and fourier's letters name rename one button, so the new name is what is said.
+- **The tag's way.** The merge's second parent is `v11.4.1`, and it changed no file against the branch. The CHANGELOG from 11.4.1 down is the tag's. `release.yml` loses the token's `env` lines and the comment, and nothing else.
+- **The logs** agree with `LANDING.md` on the 16 gate parts, both suites, the pack and the 14 WebKit cells of rows 2 and 5. My lint of the records and of the CHANGELOG's new section is clean.
+
+### Notes, not blocking
+
+- **N10.** Two more cases aren't read again. A `min-height` that comes by a class on a parent still spills, by 41 to 52px on my page. A trigger mounted in an element that isn't in the page yet keeps one line after it is put there, which cuts as 11.4.1 did. I found neither at a site, but I didn't search for them. One sentence in the CHANGELOG would do.
+- **N11.** The CHANGELOG's opening says the triggers that change are ones "your own CSS styles". Four of its own examples are classes: `text-lg/8`, `text-base/9`, `h-6` and the line clamps. "Your own CSS or classes" is exact.
+- **N12.** webkit-phone's part 2 has no whole pass on this head, as `LANDING.md` says. It wants its one quiet run before the tag.
+
+### Not read
+
+- **WebKit.** My run waited for the lock from 17:26 to 18:50, and I stopped it. B7 is a Chromium reading.
+- Rows 1, 3 and 4, whose sources haven't changed since round 3; the gate, the suites and the pixels, read from logs alone; any site on 11.4.2; a screen reader.
+
+### Left on disk
+
+My probe and its readings are in `readings/crit4/`. `trees/crit4` (58 MB) holds the two archives and the cure. The permission check refused its removal, so it stays for a person to delete, and nothing is logged in `DELETED.tsv`. I had already taken out its links to `node_modules`.
+
+## Round 5
+
+Critic, claude-opus-5-6 (from its own system identity), 2026-12-30, 20:37 to 21:43. Read at `release/11.4.2` = `9a18b980d` against `1410f6fe1`, and `release/11.5.0` = `4da7093f5`, from my own `git archive`.
+
+**Verdict: holds after fixes.** B7 is cured, and N10 and N11 are in. The cure brings one new fault, and one more line ends it.
+
+### Blocking
+
+**B8. A Select on a kept tab loses its growth if the window changes size while another tab is shown.** Vue's `<KeepAlive>` takes the tab off the page and keeps its components, so their `resize` listeners still run. The browser gives no styles for an element that isn't in the page, `readGrowth` takes that as "can't grow", and nothing asks again when the tab comes back. "Every county in the state" at twice the size in Chromium, under a mouse: the tab is left at 1440, the window goes to 1300, the tab is shown again (`readings/crit5/c5.jsonl`, `kind: "tab"`):
+
+| Trigger | `1410f6fe1` | `9a18b980d` | with the line below |
+| --- | --- | --- | --- |
+| a plain one | 157.6px, 3 lines | 59.2px, 1 line, cut | 157.6px, 3 lines |
+| /school-grades' two rules | 130px, 3 lines | 50px, 1 line, cut | 130px, 3 lines |
+
+- Under a finger it is the same. It stays so until the window next changes size. Nothing spills, and 11.4.1 cuts the value too, so it is a loss against `1410f6fe1` and not against the published version.
+- **Two sites keep their tabs this way**: value.js's panes (`demo/shell/PaneSlot.vue:578` at `origin/master`; `AuroraPane.vue:188` has such Selects), and /school-grades' tabs and views (`TabView.vue:164`, `DashboardBody.vue:191` at `c301365dc`). A phone turned on another tab is enough, where a value needs more than one line. I read this from their code and ran neither.
+- The CHANGELOG and value.js's letter say the value wraps. The sentence on a trigger mounted outside the page doesn't cover one that was in it.
+- **The cure I ran** is `readings/crit5/cure.diff`: `onActivated(readGrowth)` beside `onMounted`. It applies to the head. The turns read the same with it, and a resize costs the same. It wants a cell that leaves a kept tab, resizes, and comes back. With it the CHANGELOG and the letters can stand.
+- **`rows/3-resize-on-1150.patch` needs the same line**, since the function there reads the same way. I didn't run it there.
+
+### What holds
+
+- **B7.** Four turns under a mouse and a finger: 844 to 390, 390 to 844, 720 to 719, 719 to 720. On `1410f6fe1` /school-grades' trigger spills 40px past an edge, and `max-md:min-h-[44px]` 41px under a mouse and 47px under a finger. On the head both keep one line inside the trigger, and grow again when the window is turned back, twice over.
+- **The usual size.** No height, line or position differs from `1410f6fe1`, before a turn or after it, and a turned page is what a fresh one draws.
+- **The cost.** Thirty triggers, forty resizes: 30 reads and one layout each, and `1410f6fe1` has the one layout too. A window dragged with no width crossed takes 58ms in all, and 46 on `1410f6fe1`. Crossing 719 each time takes 171ms, and 118 there: 16 style passes a crossing where there was one. That is about 1ms a resize, on a loaded Mac.
+- **atlas's letter** is true on when glass reads the height. Its /school-grades line works on a trigger with those two rules alone: with `min-block-size: fit-content` it takes three lines at 390.
+- **N10, N11** are in the CHANGELOG as the seat's readings have them.
+- **`rows/3-resize-on-1150.patch`** passes `git apply --check` on `4da7093f5` and applies. The seat's logs show the turned cells red and green there.
+- The unit test for the listener passes on my copy with the cure in. The lint is clean on the CHANGELOG's new lines, `SITES.md` and `LANDING.md`.
+
+### Notes, not blocking
+
+- **N13.** /school-grades' `GroupPicker.vue:50` sets `min-block-size: 40px` under 719.98px in its own scoped CSS, which outranks the rule the letter changes. `OneYear.vue`'s `.grades-seat` sets the same least height at the same weight, so order decides there, and it sets `white-space: nowrap`, so those seats take no second line. The letter's line may not make those grow. It could say so in a few words.
+- **N14.** `LANDING.md` says `idle-1142.patch` needs `-C1`. The file as it stands (20:14) passes `git apply --check` on the head without it, and so does `writes-1142.patch`.
+- **N15.** A least height that a container query brings, when a side panel opens say, isn't read either until the window changes size. The CHANGELOG's sentence names a parent's class alone.
+
+### Not read
+
+- WebKit; the browser witness on my own copy (I read the seat's logs); the gate, the suites, the pack and the ratchet, which wait for the joined tree; any site on 11.4.2.
+
+### Left on disk
+
+My probe, its readings and the cure are in `readings/crit5/`. `trees/crit5` holds the archives and stays for a person to delete. In its `head`, `old` and `cure`, `node_modules` is a link to `.glass-release-1140`'s: the permission check refused its removal, so remove each link first and never follow it.
+
+## Round 6, the joined head
+
+Critic, claude-opus-5-6 (from its own system identity), 2026-12-31, 01:50 to 02:52. Read at `release/11.4.2` = `d5a781554` against `v11.4.1`, from my own `git archive` of each, without `docs/`.
+
+**Verdict: clean. Nothing blocks the tag.** Six notes are below; N16 is one line of code the owner may take now or in 11.5.0.
+
+### What I ran
+
+- **Types and the unit suite.** The typecheck passes. The suite had 29 failed tests and 4 files that didn't load, and the ones I opened wanted `.github`, eight files of `docs/` or a git tree, which my archive lacked. With those added I ran `tests/gates`, `tests/docs`, `drive-tokens`, `easing.contract` and `dissolve` again, every file that had failed, and all pass.
+- **The witnesses of the rows that joined last, in Chromium.** The Select's and the Dialog's browser files pass 102 of 102, the two kept-tab cells among them (`readings/crit6/witness.chromium.txt`). The Sheet's two files, the resting rate's and `dissolve` pass 57 of 57. I read their red sides from the seat's logs.
+- **The Select's reversed close in WebKit, on the joined tree.** This is the comparison `GO-IDLE.md` asks for at 01:36: ten runs a leg, in turn (`readings/crit6/abba.txt`, `abba-table.txt`). The gap is that of the film each run was judged on; a run films again when its first film has a gap.
+
+| Leg | Load at its end | Runs passed | Longest gaps, ms |
+| --- | --- | --- | --- |
+| head | 32 | 6 of 10 | 25 to 40, middle 32 |
+| 11.4.1 | 34 | 1 of 10 | 32 to 84, middle 38 |
+| 11.4.1 | 31 | 1 of 10 | 32 to 44, middle 36.5 |
+| head | 36 | 0 of 10 | 35 to 45, middle 39 |
+
+  The head passes 6 of 20 and 11.4.1 passes 2 of 20. The joined tree is no worse, so this cell doesn't block.
+
+- **One page by hand in the built demo**, both versions, Chromium's GPU lane (`page.mjs`, `page.jsonl`). /forms/slider at 390 has the Aurora, the Sliders and the navigation Sheet; I also read it at 1440, and / with the Blob. No console warning or error.
+
+| | 11.4.1 | 11.4.2 |
+| --- | --- | --- |
+| Aurora at rest, draws a second; longest gap | 131 to 132; 18 ms | 30; 38.5 ms |
+| Blob at rest | 118; 38 ms | 60; 31 ms |
+| first draw after a key, a wheel or a move | 0.1 to 4.2 ms | 0.1 to 2.1 ms |
+| first draw after a tap at 390 | 52 ms | 39 ms |
+| Aurora while a Slider is dragged | 125 to 130; 12 ms | 130; 16 ms |
+| Aurora while the Sheet opens | 132; 24 ms | 127; 38 ms, which can hold the last resting gap before the tap |
+| one inline style write, processor not slowed | 0.37 to 0.42 ms | 0.005 to 0.01 ms |
+
+  Nothing came late or stayed still after a rest. The Slider ends on the same value in both, and the Sheet leaves on Escape.
+
+### What holds
+
+- **No public name went.** Every `index.ts` under `src/` is the same as 11.4.1's, and so is `package.json` but for the version. `idleHz` is in four `.d.ts` files that no entry exports, so "nothing is added" is true.
+- **The pack.** 958 files and 3,436,781 bytes: `dist/`, the README, the licence, MIGRATION.md and `package.json`, with no test, demo file or source map. `dist/` has the kept-tab line, the 60 Hz line and the Sheet's mark, and no rule on the `style` attribute in the Sheet's sheet.
+- **`release.yml`** passes no token, and neither `NPM_TOKEN` nor `NODE_AUTH_TOKEN` is left under `.github` or `scripts`. The job has `id-token: write`, npm 11.5.1 or later, and `--provenance`. No run has published from this file yet.
+- **The CHANGELOG.** Its figures for the Sheet are `WRITES.md`'s, and mine agree on the write. From 11.4.1's section down it is the tag's, byte for byte.
+- **`LANDING.md` against its logs:** both suites, the 16 gate parts, the pack, the pixels and the dock cell's three runs are as written, and webkit-phone's part 2 is recorded as having no whole pass. The lint is clean on `LANDING.md`, `SITES.md`, `ROOT.md` and the CHANGELOG's section.
+
+### Notes, not blocking
+
+- **N16. A field can go to rest at full rate, and then stays there until the next input.** The 60 Hz cure keeps the pace of the last three frames before the rest. If two of them were slow, the loop takes the screen for a slow one and never reads its pace again. I made every frame slow for the two seconds before a rest (18 ms for the Blob, 34 for the Aurora). The Blob then drew 126 to 131 a second and the Aurora 123 to 132, still so ten seconds on, where 60 and 30 are due.
+  - Without such frames it didn't happen: 24 page loads and 12 scrolls, at full speed and at a quarter of it, all went to rest at 27 to 60 as due (`stuck.jsonl`, tree `head`).
+  - What it costs is the saving: the field draws as on 11.4.1. Nothing looks wrong, so I don't hold the release for it.
+  - **The cure I ran**, on a copy of the built demo: in `scheduleNext`, where `idleMs <= refreshMs * 1.1`, set `refreshMs = loopFrameMs()` before asking for the frame. The field then rests at 60 and 30 after the same slow frames, and at 60 and 30 everywhere else as before (tree `cure`). It wants a unit test, and the two limits measured again. `idle-1150.patch` with the same cure has the same fault by its code.
+- **N17.** `LANDING.md` gives forty films for the Select and names `1410f6fe1`, but doesn't say that commit is from before the Sheet's rules and the resting rate joined. The table above is from the joined tree and can stand beside it.
+- **N18.** webkit-phone's part 2 still has no whole pass on this head. I took the lock once for it, at 02:48, with the load at 29, and didn't run it. The load was 14 to 19 at about 02:20, so a quiet hour does come.
+- **N19.** The dock's theme-turn cell times out in WebKit on both versions, and it is in the browser suite. `release.yml` runs `npm test`, which isn't that suite, so it can't fail the publish. `scripts/release.sh` runs that suite before a tag, in Chromium, where the cell passes.
+- **N20.** On a screen between 60 and 120 Hz that isn't a multiple of 60, a resting Blob's draws can't be even: at 75 Hz some refreshes are skipped and most aren't. This is from the code; I had no such screen.
+- **N21.** With the processor slowed four times, a resting Blob drew 54 to 59 a second after a load. Nobody has watched either field at rest beside 11.4.1's, on a phone or on a desk screen; atlas's letter asks for that.
+
+### Not read
+
+- The whole browser suite, the gate, the pixels and `verify:package` on my own copy: I read the seat's logs. In WebKit I ran the Select's cell alone. No phone, simulator, Safari, screen reader or site on 11.4.2.
+
+### Left on disk
+
+Scripts and readings are in `readings/crit6/`. `trees/crit6` holds my archives, its own git root in `head`, and the gate's caches. I removed its links to `node_modules`. It stays for a person to delete.
