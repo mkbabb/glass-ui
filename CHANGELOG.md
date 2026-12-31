@@ -2,7 +2,7 @@
 
 ## 11.5.0 — the date is set at the tag
 
-A minor on 11.4.2. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
+A minor on 11.4.2, with everything that patch has. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
 MIGRATION.md's 11.5.0 section has each token that moved, with the line that keeps 11.4's.
 
 These defaults change how a page looks or answers without you doing anything, and each has its own
@@ -16,6 +16,8 @@ entry below:
   stands further off the page than a secondary one, light and dark;
 - a chosen toggle or tab is one flat tint with a heavier word and no outline, and an item that is off
   has no fill or frame;
+- on a SegmentedTabs strip a press on the selected tab, or a slide along the row, lifts its mark as a
+  lens that magnifies the words under it and follows; `:lens="false"` keeps 11.4's drag;
 - a Select trigger and an Input share one field fill, and a highlighted menu row
   is a warm amber tint;
 - menus, popovers and hints are denser in dark;
@@ -36,11 +38,7 @@ entry below:
   colour in dark;
 - in a right-to-left page glass's parts read right to left;
 - no part paints a sheen, a lit edge or a glow, and nothing casts a soft shadow;
-- under forced colours a selected part keeps its size;
-- on a SegmentedTabs strip a press on the selected tab, or a slide along the row, lifts its pill as a
-  lens that magnifies the words under it and follows; `:lens="false"` keeps 11.4's drag;
-- a dock whose places stand in a `display: contents` group reads all of them, so one too long for
-  its room no longer marks itself as fitting (`data-run-fits`).
+- under forced colours a selected part keeps its size.
 
 ### Glass and colour
 
@@ -171,8 +169,8 @@ New:
 
 - **`--toggle-tint`** on a ToggleGroupItem or its group colours an item while it is on: the fill
   and the words, and the rim under more contrast. The words keep the colour's hue and read 4.5:1 or more for any colour,
-  hovered too, on the page and inside a Popover. Unset, a pressed item takes the page's ink, held to the same
-  bounds (OKLCH lightness 0.34 at most in light, 0.90 at least in dark).
+  hovered too, on the page and inside a Popover. Unset, a pressed item takes the warm tint,
+  `--control-tint`, under words in the page's ink.
 - **`--glass-bound`** (`0.892` in light, `0.77` in dark) is the least alpha at which glass's own
   words on a plate read over any ground. It rises with a base you set above it. Set
   `--glass-veil-tier: var(--glass-bound)` on glass of your own that carries text over a picture or
@@ -295,7 +293,6 @@ the demo's own grounds, on a Card and on a glass pane. Three moved:
   capitals at 550, tracked). The value is the text face at 400 with tabular figures (it was
   Fira Code at 650), and the unit and the delta share the face. The unit sits 0.3em after the
   value whatever its length: a value no longer holds a width of `3ch`, except while it loads.
-
 - **Captions are 14px or more at every width.** `--type-caption-floor` is `0.875rem`, where it
   was `0.75rem` under a mouse above 768px. From about 1258px up nothing changes, since the
   fluid size is past 14px there. `--dropdown-text-secondary` (a DropdownMenu's label and shortcut, a
@@ -402,7 +399,6 @@ Changed:
   longer pass where they land, however hard the throw. At 40 times its travel a second a body
   used to go 20 % past. One let go on its rest, or past it and still going, moves no further
   out: a Sheet at its top stop stays there, and a tabs plate turns back from the hand.
-
 - **A ScrollProgressRim draws your scroll in its frame however long the page's frames are.** It told a
   scroll from a jump by a wheel or touch in the last 100ms, so on a page with a 100ms frame it glided
   some steps of one scroll. It counts two frames instead. Each step is still drawn in one frame, so on
@@ -433,15 +429,13 @@ Changed:
 - **EasingPicker draws the mode being edited alone.** The other mode's faint line is gone.
   Each preset has a drawing of its curve beside its name, and `:presets="false"` leaves the
   list out for a page with its own gallery.
-- **The row a key moves to in a DataTable comes into view.** ArrowDown, ArrowUp, Home and End moved
-  the focus and scrolled nothing, so in a long table the focused row went out of sight. The
-  row now comes in by the least distance: first in the table's own box, clear of the header
-  that sticks there, then in each box around it, and last in the page. It holds in the table and
-  in the cards. A row already in view moves nothing, nothing moves sideways, and a held key
-  scrolls at once, whatever `scroll-behavior` you set. Your `scroll-padding` and the row's
-  `scroll-margin` count. If your page has a bar fixed over it, `scroll-padding-top` on the root
-  keeps rows out from under it. A press on a row still scrolls nothing. If you scroll the row in
-  yourself, from `focusin` say, you can drop that.
+- **A SegmentedTabs' mark lifts under a hand.** Press the selected tab, or press any tab and slide 6px:
+  the mark rises 6px past the strip on every side, shows the words under it 1.15 times larger, follows
+  the pointer or the finger, and lands on the nearest tab. In a strip that pans, the selected tab alone
+  lifts it, and a slide from another tab pans the row. A finger that moves up or down the page scrolls
+  the page. Under Reduce Motion the mark follows at its own size. `:lens="false"` keeps 11.4's drag.
+- A dock whose places stand in a `display: contents` group counts all of them, so one too long for its
+  room no longer marks itself as fitting (`data-run-fits`).
 - In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
   could stand a pixel or two off.
 - **A long Select in an embedded figure opens at its button.** Below 30rem a Select of more than seven
@@ -457,7 +451,6 @@ Changed:
   the last options were cut off. That list now opens as the sheet at the foot of the screen, over its
   button if it needs the room, with the field's name at its top. A list that fits above or below its
   button opens there, as before.
-
 - **A Chip answers the hand.** An interactive Chip deepens under a pointer and deepens again under a
   press, chosen or not, each eased in and out; it showed nothing. A ToggleGroup item takes a second
   step under a press.
@@ -476,24 +469,23 @@ New:
 - **A ToggleGroup of tiles: `<ToggleGroup shape="cell">`.** An option can hold more than one
   row, such as a name over its settings or a picture over a name. The tile brings a column of
   text, its padding (8 by 12px, 4 by 8 at `size="sm"`), the field corner, one height to a
-  row, and an edge in the page's ink at 3:1. The chosen tile draws a 2px perimeter and a light
-  fill, and nothing in it moves. The radio or toggle semantics, the roving tab stop and
+  row. The chosen tile is one flat tint, as a chosen item is, and nothing in it moves. The radio or toggle semantics, the roving tab stop and
   `v-model` are the group's own.
 
   | | an item in 11.4.0 | a tile |
   | --- | --- | --- |
-  | corner | `--radius-control`, 6px | the field corner, 6px; 16px at most if you set rounder controls |
-  | at rest | a plate with a faint edge | no plate; a 1px edge at 55% ink |
+  | corner | `--radius-control`, 6px | the field corner, 16px |
+  | at rest | a plate with a faint edge | no plate, no edge |
   | hover | the plate a step firmer | a 5% ink fill |
-  | chosen | a 20% ink fill and a 55% rim | an 8% fill and a 2px perimeter at full ink |
-  | chosen, under the pointer | a 24% ink fill | an 11% fill, the same perimeter |
-  | invalid | a red edge | a red edge; the chosen one keeps its 2px of ink inside it |
-  | disabled | half opacity | words and edge at full contrast, the edge dashed |
+  | chosen | a 20% ink fill and a 55% rim | the warm tint, 20% in light and 13% in dark |
+  | chosen, under the pointer | a 24% ink fill | 24% and 14% |
+  | invalid | a red edge | a red edge |
+  | disabled | half opacity | words at full contrast, a dashed edge |
   | muted words inside | `--muted-foreground` | the firmer muted ink, so they hold 4.5:1 on the chosen fill, hovered or not |
 
-- **`--selection-tone`** colours a chosen tile's perimeter and fill. Set it on the group or on
-  one item. Glass darkens the colour in light and lightens it in dark so it reads at 3:1. A tile
-  with no tone takes a `--toggle-tint` set there.
+- **`--selection-tone`** colours a chosen tile's fill. Set it on the group or on one item. A tile with
+  no tone takes a `--toggle-tint` set there. Under more contrast and forced colours the tile also draws
+  a 2px perimeter, in that colour made dark or light enough to read at 3:1.
 - **Every arrow key moves among tiles.** Left and Right go in order; Up and Down go to the
   nearest tile in the next row, across headings and wrappers. A tile that is hidden is passed over.
 - **A label held to one line: `<ToggleGroup shape="line">`.** A label wider than its row ends in
@@ -631,7 +623,6 @@ Fixed there:
 | captions, menu labels, Command headings and shortcuts, mouse window from 768 to 1257px | 12.97px at 768, 13.51px at 1024 | 14px |
 | a glass field in a disabled `<fieldset>` | looked as usual, and a RadioGroup and a Slider still worked | disabled, in its looks and in fact |
 | the text of a sortable row and of a static Chip | could not be selected | can be |
-| a Select's height when its text is enlarged | 40px, the text cut | grows with the text |
 | the caption and the column heads of a Table | `--muted-foreground`, 4.30:1 in light | `--muted-foreground-strong`, over 4.5:1; lighter in dark |
 | the label of a Metric in the `cell` posture | `--muted-foreground` | `--muted-foreground-strong`, a shade darker in light and lighter in dark |
 
@@ -689,16 +680,7 @@ Fixed:
   the end of a Dialog, Tab was lost there.
 - **A Slider inside a `<fieldset>` is drawn.** In Chromium one nested inside a wrapper there
   painted nothing at all.
-- **A Slider's pointer target is at least 24px under a mouse**, on its band and on each thumb.
-  The small slider's was 12px. Nothing moves: the box, the band and the thumb keep their size.
-  The target reaches past the small slider's box, so a control 4px away gives up 2 or 3px of
-  its near edge to it.
-  A box that scrolls counts that target. With a mouse, one that ends at a small slider's own edge can now
-  scroll 6px, and at a medium one's 2px; where scrollbars take up room, one appears and the slider gets
-  narrower. Give the box 6px of padding above and below the slider, or beside a vertical one, and nothing
-  scrolls or moves.
-  A spectrum slider's thumb now has its full 44px on touch, where it had 40.
-  In a range whose ends are close, a press goes to the end it is nearer, as it does on touch.
+- **A spectrum Slider's thumb has its full 44px on touch**, where it had 40.
 - **A mark you draw in a Slider thumb's `::after` stays where you put it**, with a mouse and on touch,
   whichever sheet loads first. The thumb's part of the target is that `::after`, and on touch it
   used to move your mark up and along with the value. A rule of yours there, a mark or a
@@ -706,46 +688,12 @@ Fixed:
 - **A Slider's `aria-label` is on its thumbs only.** It was on the wrapper too, where a name is
   not allowed. A selector such as `.glass-slider[aria-label="…"]` no longer matches; use
   `[role="slider"][aria-label="…"]`.
-- **A Select grows with its text.** At twice the text size a value wraps and the trigger gets
-  taller, where it was cut. With a mouse, at the usual sizes, a trigger keeps the height it had: 40px, or
-  yours, whether from the rung (`--control-h-md`), a class (`h-8`, `h-8 py-2`, `h-auto`, `h-full`) or your
-  CSS (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes.
-  - **A trigger whose height can't follow its text keeps its one line**, and cuts a long value: one with a
-    `min-height` of your own and no `height: auto`, by a class such as `min-h-[44px]` or in your CSS; one with
-    `h-full` or another share of the parent's height; and one with `h-auto` and a `max-height`. With a
-    `min-height`, add `h-auto` and the trigger grows. It is then as tall as its text and padding, and never
-    under your `min-height`: under a finger `min-h-[44px]` goes from 50px to 44px, and
-    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights. The browser is asked again when the
-    window's size changes and when a `<KeepAlive>` tab is shown again, so a height in a media query counts on
-    both sides of it. A `min-height` that a class on a parent or a container query brings later isn't read until
-    the window next changes size, and till then a value in enlarged text can stand past the trigger's edges. A trigger mounted outside the page keeps its one line after you put
-    it in, until the window next changes size.
-  - **So does small type** whose line is still under 30px when enlarged: `text-micro` at twice the size, say.
-  - **Large type by a class keeps its height and its one line**: `text-prose`, `text-math-body`,
-    `text-mono-prose`, `text-subheading`, `text-heading`, `text-title`, `text-hero`, `text-display*`,
-    `text-proportional-*`, `text-2xl` and up, `leading-relaxed`, `leading-loose`, `leading-prose` and
-    `leading-8` and up. It doesn't grow with the text either.
-  - **So does a layout by a class**: `block`, `grid`, `flex-col`, `flex-wrap`, `box-content`,
-    `items-start` and the like, or padding on one side (`pt-3`).
-
-  These heights move with a mouse, all from what your page adds:
-  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`, `text-lg/8` or
-    `text-base/9`.** It reads as enlarged text, so a value too long for one line wraps: 24px type on a 32px
-    line goes from 40px to 102px where the value takes three lines. In a window past 1,850px the limit
-    rises, to 34px. For one line always, set `-webkit-line-clamp: 1` on the trigger's `span`.
-  - **`height: auto` in your own CSS, or a percentage of a parent with no height.** The trigger loses its
-    block padding, so 42.6px becomes 26.6px. Use the class `h-auto` or `h-full` and it keeps it.
+- **A Select that grows with its text**, as of 11.4.2, does the same here, and its section below lists the
+  triggers that keep one line. Three heights differ from 11.4.2's:
   - **`p-0` or `py-0` beside `h-auto` or `h-fit`.** Your class wins now, so 42.6px becomes 26.6px.
   - **`size-fit`** is the content's height, as `h-fit` is: 42.6px, where it stayed at 40px.
-  - **Content taller than the trigger**, such as two lines of your own markup. It stood out past the edge,
-    and the trigger now holds it: 40px becomes 51.2px. So does a value you let take two lines, with
-    `[&>span]:line-clamp-2` or `[&>span]:line-clamp-none`.
-  - **A height under one line and its border.** `h-6` goes from 24px to 26.6px.
-  - A trigger takes no block padding from your CSS, since it painted nothing round a centred value in a set
-    height. If your CSS leaves the height to the content and pads it, add the class `h-auto`.
-- **A press on a dock's seat is announced once, with the name the seat ends with.** A dock inside another
-  dock's seat was announced by both, and a seat your handler renames, Play to Pause, was announced as Play.
-  A seat your handler takes off the page isn't announced.
+  - **On touch** a trigger under 44px keeps its height, with a 44px target round it (the table under
+    "Sizes, padding and touch").
 - **A step of a Carousel that shows both dots and a counter is announced once**, where each
   part announced it. A DeckStage and the dots inside it do the same. Dots that follow
   something else, such as the photos on one slide, still speak for themselves.
@@ -807,7 +755,6 @@ Fixed:
 - Left as they were: a size alone after a line height (`leading-6 text-lg`) keeps both, since Tailwind's own
   sheet lets `leading-6` win in either order. `border-spacing-*`, `touch-*`, `@container` and the
   `tabular-nums` family aren't merged, nor are colours by name (`border-primary`).
-
 - **A control whose glyph shows its state takes no second mark.** Under More Contrast and forced
   colours glass draws a 2px edge on every pressed, current, selected or checked control. A control
   with `data-glyph-mark` now takes none, so the toggle in dark keeps its size and shows its state by

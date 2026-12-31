@@ -30,10 +30,11 @@ people need to read the rest.
 ```
 
 The grid and its gap are yours. The tile brings the rest: a column of text, its padding, the
-field corner, one height to a row, an edge at 3:1, and a 2px perimeter on the selected one
-that moves nothing. Set `--selection-tone` on the group or an item to colour the selected
-perimeter and its light fill; glass darkens the tone in light and lightens it in dark until
-it reads at 3:1. A tile with no tone of its own takes a `--toggle-tint` set there. The words take the page's ink.
+field corner, one height to a row, and one flat tint on the selected one that moves nothing. Set
+`--selection-tone` on the group or an item to colour that tint. A tile with no tone of its own takes a
+`--toggle-tint` set there. Under more contrast and forced colours the selected tile also draws a 2px
+perimeter in the tone, darkened in light and lightened in dark until it reads at 3:1. The words take
+the page's ink.
 
 Every arrow key moves among tiles: Left and Right in order, Up and Down to the nearest tile
 in the next row. Headings and wrappers between the group and its tiles are fine.
