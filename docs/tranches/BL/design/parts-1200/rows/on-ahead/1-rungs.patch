@@ -1,0 +1,399 @@
+diff --git a/src/components/alert/index.ts b/src/components/alert/index.ts
+index 771fde9a46265158fed8857f7207fd51c2a8868f..16c2cc12fb9f5670e71a95f10cbb90c08bd41c6d 100644
+--- a/src/components/alert/index.ts
++++ b/src/components/alert/index.ts
+@@ -43,7 +43,7 @@ export { default as AlertTitle } from "./AlertTitle.vue";
+    (which is what `currentcolor` already resolved to, so neutral paint is unchanged) and
+    takes `--tone` on the four toned arms, where it is the whole colour event. */
+ const BASE =
+-    "glass-quiet liquid-enter w-full rounded-card px-4 py-3 grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] not-has-[>svg]:grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-(--ui-glyph) [&>svg]:translate-y-0.5";
++    "glass-quiet liquid-enter relative w-full rounded-card px-4 py-3 grid has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] not-has-[>svg]:grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-(--ui-glyph) [&>svg]:translate-y-0.5";
+ 
+ /* THE TONE ARMS — neutral glass + status ink. The status-tinted PLATE is not built:
+    colour arrives as the full-chroma glyph and the tone-keyed ink, over the same neutral
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 3f7feb73801fcbd28b4d3c61b10de45536502f10..6848988c60db22a4260acf2c44d13ec459f3c03e 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -1,5 +1,6 @@
+ @layer components.glass {
+     .command {
++        position: relative;
+         display: flex;
+         width: 100%;
+         height: 100%;
+diff --git a/src/components/configurator/Configurator.vue b/src/components/configurator/Configurator.vue
+index 36cf0ab449d67d9b925a15363cf4e0f1203dc739..083d5b5b70edc21a7a2d07c4371a383f3d588438 100644
+--- a/src/components/configurator/Configurator.vue
++++ b/src/components/configurator/Configurator.vue
+@@ -209,7 +209,7 @@ const detached = computed(() => props.layout === "detached");
+    `--radius-card` corner, clipped so the stage's content keeps the corner). */
+ const regionSurface = computed(() =>
+     detached.value
+-        ? "glass-floating rounded-card border border-border/60 overflow-hidden"
++        ? "glass-floating relative rounded-card border border-border/60 overflow-hidden"
+         : undefined,
+ );
+ 
+@@ -233,7 +233,7 @@ const shellClass = computed(() =>
+         // `detached` paints no shell plate: each region carries its own surface
+         // (`regionSurface` below) and the page ground shows between them.
+         !detached.value &&
+-            "glass-floating rounded-surface border border-border/60 overflow-hidden",
++            "glass-floating relative rounded-surface border border-border/60 overflow-hidden",
+         props.class,
+     ),
+ );
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 1884af3567968f12c82e138c7fc539b8e511cd16..3fd383a40a5d1e5f12669c8f3a8e1e12d8cfdd00 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -151,6 +151,7 @@
+     /* A card also wears the quiet rung, whose sheet may load after this one. */
+     .data-table-card.data-table-card,
+     .data-table-state {
++        position: relative;
+         border: 1px solid var(--border);
+         border-radius: var(--radius-card);
+         padding: 0.75rem;
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index cb6a2a4ffe87a0c01e70f0892702113f702c1a65..3c9cc2cac26de24f5a6426e127da67a102054976 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -463,10 +463,8 @@ const exitPress = useExitPress(
+ // `@utility glass-plate`), so there is no second plate recipe and no double-named token.
+ // `surface="opaque"` still reaches `--glass-level: 0` — the same machinery, zeroed.
+ //
+-// The surface corner rides the relay, as the sheet's does: the floating rung paints
+-// `var(--radius-ctx)`, which outranks the corner the stylesheet states at `:where()`
+-// weight. Publishing the corner and the pad also lets a nested surface derive a corner
+-// concentric with it, down to the relay's floor.
++// The plate publishes its corner (dialog/styles.css draws it) and its pad, as the sheet's
++// does, so a nested surface derives a corner concentric with it, down to the relay's floor.
+ const contentStyle = computed<CSSProperties>(() => ({
+     "--glass-veil-tier": "var(--glass-veil-dialog)",
+     "--radius-ctx": "var(--radius-surface)",
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 11ed5497146cb0acea1fca400babf669f06f7fc7..2b6775e3bde8fd9657861aa0da306f5bcc5520af 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -841,12 +841,12 @@
+ 
+     /* The sheet plate's own proportion — the room pad, 20 at every width (tokens/sizing.css);
+      * the gaps inside it are the space rungs, which step down on a phone — and the ROOM corner
+-     * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
+-     * name; the anchored edges are flush with the viewport and take no corner). */
++     * (PROPORTION:233 binds room to "dialog, sheet, drawer" by name). */
+     :where([data-slot="sheet-content"]) {
+         --_sheet-pad-end: var(--pad-room);
+         padding-inline: var(--pad-room);
+         padding-block: var(--pad-room) var(--_sheet-pad-end);
++        border-radius: var(--radius-ctx);
+     }
+     /* On the other three edges the padding keeps the content to the part that shows. */
+     :where([data-slot="sheet-content"][data-detents][data-side="end"]) {
+@@ -879,27 +879,9 @@
+         inset-block-start: calc(var(--pad-room) + var(--_sheet-over, 0px));
+     }
+ 
+-    :where([data-slot="sheet-content"][data-side="top"]) {
+-        border-end-start-radius: var(--radius-surface);
+-        border-end-end-radius: var(--radius-surface);
+-    }
+-    :where([data-slot="sheet-content"][data-side="bottom"]) {
+-        border-start-start-radius: var(--radius-surface);
+-        border-start-end-radius: var(--radius-surface);
+-    }
+-    :where([data-slot="sheet-content"][data-side="start"]) {
+-        border-start-end-radius: var(--radius-surface);
+-        border-end-end-radius: var(--radius-surface);
+-    }
+-    :where([data-slot="sheet-content"][data-side="end"]) {
+-        border-start-start-radius: var(--radius-surface);
+-        border-end-start-radius: var(--radius-surface);
+-    }
+-
+     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens
+      * and as the viewport moves it) squares the two corners on that edge. A plate set in
+-     * from its edge keeps all four. A plate rung rounds every corner with a class, so these
+-     * rules carry the attributes' weight rather than `:where()`'s. */
++     * from its edge keeps all four. */
+     [data-slot="sheet-content"][data-flush][data-side="top"] {
+         border-start-start-radius: 0;
+         border-start-end-radius: 0;
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index d71d6d90af7951971471a16a824663138c322184..32c41976c59740b3bfae2f7ad36c176ebc74e2c0 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -151,6 +151,7 @@
+        beneath it. `.glass-floating` is composed by the controller; the swell is here. */
+     .sortable-item[data-sortable-lifted] {
+         z-index: 1;
++        border-radius: var(--radius-card);
+         background-color: oklch(from var(--foreground) l c h / var(--fill-selected));
+         scale: var(--sortable-lift);
+         transition:
+diff --git a/src/components/surface/Surface.vue b/src/components/surface/Surface.vue
+index 64cbb09fc3720bb60a9b057542e7d805049798c4..f0a69172f3bbdb55de14bbeb25e727996bb785c8 100644
+--- a/src/components/surface/Surface.vue
++++ b/src/components/surface/Surface.vue
+@@ -66,7 +66,7 @@ const forwardedAttrs = computed(() => {
+         :data-slot="attrs['data-slot'] ?? 'surface'"
+         :data-surface="surface"
+         :data-backdrop-mode="backdropMode === 'live' ? undefined : backdropMode"
+-        :class="cn(surfaceClass(tier, deep), props.class)"
++        :class="cn('glass-surface', surfaceClass(tier, deep), props.class)"
+     >
+         <slot />
+     </Primitive>
+diff --git a/src/styles/glass/ladder.css b/src/styles/glass/ladder.css
+index 87dae57c61bbf956d5d55ece631b5a5054b35980..e79d143df9841903fb7e0fa72b4757df05d5e970 100644
+--- a/src/styles/glass/ladder.css
++++ b/src/styles/glass/ladder.css
+@@ -26,19 +26,11 @@
+        `tests/styles/backdrop-prefix-normalization.test.ts`
+        (G-GLASS-HAS-FROST arm (b)): every `-webkit-backdrop-filter` in the
+        built dist must have an unprefixed sibling in the same rule. */
+-    /* EVERY RUNG NOW DECLARES A CORNER AND A CLOCK — the two things a material
+-       must have and this one lacked.
+-
+-       THE CORNER: four rungs are clipped by `contain: paint` (material.css) and
+-       NOT ONE declared a `border-radius`, so every clipped plate cut a sharp
+-       rectangle out of the material it composed — the structural root of the
+-       66-radius census, and the reason a live external consumer documents a
+-       corner Surface does not have. `--radius-ctx` is the LAW-A relay channel
+-       and it already ships (theme/radius.css, defaulting to `--radius-card`):
+-       the rung reads the relay, a context overrides it by cascade, and nothing
+-       is minted. Deliberately NOT a per-rung ROLE radius — that binds radius (a
+-       role axis) to tier (a prominence axis), and a `quiet` used as a presented
+-       card would then corner at control-10 against LAW B.
++    /* A RUNG DECLARES NO CORNER AND NO POSITION. Both are the geometry of the element
++       that wears it: a Surface takes the relay's corner (glass/surface-axis.css), an
++       overlay plate its own (glass/overlay-plate.css), every other part its sheet's, and a
++       site's element the site's. A rung that set them beat the geometry of the part or the
++       element under it.
+ 
+        THE CLOCK: a material with no transition snaps between states. A rung's fill,
+        edge, frost and shadow are effects drawn on the page's thread, so they ride the
+@@ -52,9 +44,7 @@
+        leg, so a ring drawn on a plate (`.focus-ring`) tweens in and out. */
+ 
+     .glass-wash {
+-        position: relative;
+         @apply glass-plate;
+-        border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+@@ -74,9 +64,7 @@
+        (`--glass-under-shadow-*`) are no longer stacked under the lift: two outer
+        layers read as a halo. */
+     .glass-quiet {
+-        position: relative;
+         @apply glass-plate;
+-        border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+@@ -90,9 +78,7 @@
+     }
+ 
+     .glass-resting {
+-        position: relative;
+         @apply glass-plate;
+-        border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+@@ -111,9 +97,7 @@
+        rest of the ladder; it rides INSIDE the box-shadow stack so it composes with the
+        lift. */
+     .glass-floating {
+-        position: relative;
+         @apply glass-plate;
+-        border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+@@ -127,9 +111,7 @@
+     }
+ 
+     .glass-overlay {
+-        position: relative;
+         @apply glass-plate;
+-        border-radius: var(--radius-ctx);
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index 9a0679453cc1bbe1e9e50e5a5d3bb2019db32c90..f41337162b5cba9bc989f6df2ddb75922126ddf2 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -5,14 +5,10 @@
+    A partial of the glass.css cascade; @import-ed by glass.css in cascade order.
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+ @layer components.glass {
+-    /* The five ladder rungs, `.glass-card` and the dock's controls are positioned, so the
+-       grain on a rung's `::after` and a part placed absolutely inside anchor to them. */
+-    .glass-wash,
+-    .glass-quiet,
+-    .glass-resting,
+-    .glass-floating,
+-    .glass-overlay,
+-    .glass-card,
++    /* The rungs and `.glass-card` set no `position` and no corner: both are the element's own, a
++       part's in its sheet and a site's in the site's. Until 12.0.0 each set the two, and beat
++       the geometry of whatever wore it. They draw no pseudo-element, so nothing of theirs needs
++       one. The dock's controls are positioned: a part placed absolutely inside anchors to them. */
+     .dock-icon-button,
+     .dock-tab-button,
+     .dock-select-trigger,
+@@ -57,13 +53,8 @@
+ 
+        `contain: paint` clips DESCENDANTS only — the surface's OWN rim / drop-
+        shadow / focus-ring is NOT clipped (device-verified). It is PAINT-only
+-       (never `layout`, which would make the box a containing block for
+-       abs/fixed descendants — the pre-empt of the overlay-clip class the blast-
+-       radius note names). Each clipped surface carries a `border-radius`
+-       (`.glass-card` → `--radius-card`; the ladder rungs inherit the host's
+-       rounded box; the `::after` carries `border-radius: inherit`) so the clip FOLLOWS the corner (a
+-       clip with no radius trims to a SHARP RECT — the bug proof:glass-clip's
+-       radius-alongside arm reds). `overflow: hidden` stays FORBIDDEN (it would
++       (never `layout`). The clip follows the element's own corner, and the
++       `::before` inherits it: an element with no corner is clipped square. `overflow: hidden` stays FORBIDDEN (it would
+        clip the focus ring).
+ 
+        IT IS ALSO A BACKDROP-ROOT FORMER, which is why these four rungs are not
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 3e43e097c4eff8419d52eaa6dad064fde4e7cae7..d0fce247cd9b1117b350dc1178556a9e31f189e2 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -54,11 +54,9 @@
+        "select-content"]` block carries its own `--ink-edge` border plus the
+        cartoon under-stamp.
+ 
+-       RADIUS THROUGH THE RELAY, not over it. The rung paints
+-       `border-radius: var(--radius-ctx)`, so the register sets `--radius-ctx`
+-       rather than a second `border-radius` — one declaration paints, and the
+-       concentric relay (Law 1) still publishes the resolved corner + inset to
+-       nested cards instead of being bypassed. */
++       RADIUS THROUGH THE RELAY. The register sets `--radius-ctx` and draws its corner
++       from it, so the concentric relay (Law 1) publishes the corner it draws, and the
++       inset, to nested cards. */
+     /* These plates stand over content the page does not control, so a Select's list paints
+        at the bound (tokens/glass.css) as a menu does. The firm plate has its own recipe
+        (glass/surface-axis.css). */
+@@ -94,7 +92,9 @@
+     }
+ 
+     .glass-overlay-plate {
++        position: relative;
+         --radius-ctx: var(--radius-card);
++        border-radius: var(--radius-ctx);
+         --radius-inset: var(--overlay-pad);
+         padding: var(--overlay-pad);
+         color: var(--popover-foreground);
+@@ -139,8 +139,8 @@
+ 
+     /* THE SIZING LAW (U/B7 D-1..D-3), one statement for DropdownMenu, Select and
+        Popover. The plate's inline size answers to the inline bound above. Its height is the room reka measured on the side it opened, which
+-       already excludes the 16px collision padding every one of the three passes
+-       (`collisionPadding: 16`), so the plate ends 16px short of the viewport edge.
++       already excludes the collision padding each of the three passes (16px, and a Popover's
++       or a hint's own `collisionPadding`), so the plate ends that far short of the edge.
+        There is no fixed ceiling under it: a list that fits the room shows whole,
+        and a longer one scrolls inside the plate without scrolling the page. Before
+        reka measures, the plate takes the dynamic viewport height. */
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index fb54c18b677a62c89d878c54b75cd5d20394552e..18cabd374e38de76e3fd7436eed6813c1beca28e 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -49,6 +49,15 @@
+        every default mount and reached out of this file to kill any `::after` on
+        any element in the document that happened to carry it.) */
+ 
++    /* ── the Surface's own box ────────────────────────────────────────────────
++       A Surface holds what is positioned in it and takes the corner of the box it stands
++       in (`--radius-ctx`, the card's at the root). A rung sets neither. No weight, so a
++       Card's sheet and a site's one class both win. */
++    :where(.glass-surface) {
++        position: relative;
++        border-radius: var(--radius-ctx);
++    }
++
+     /* ── veil — the borderless text-legibility plate ──────────────────────────
+        A text plate with the box border AND rim stripped (a boxed look reads as a
+        dividing line under text). It is the quiet rung's own material — same ink, same
+diff --git a/src/styles/glass/surfaces.css b/src/styles/glass/surfaces.css
+index 995ddd69ddd87ee1e6f2a44e2d59e3b36a19e3a7..799dcdcaa1dd4319a9f1939856b0daca2de546f8 100644
+--- a/src/styles/glass/surfaces.css
++++ b/src/styles/glass/surfaces.css
+@@ -7,9 +7,9 @@
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+ 
+ @layer components.glass {
+-    /* ── Convenience shorthands (tier + shape) ── */
++    /* ── Convenience shorthand ── */
+ 
+-    /* Static surface utility — no hover lift, no transition.
++    /* Static surface utility — no hover lift, no position and no corner, as every rung.
+        Interactive cards live in <Card> (which owns its own hover composition)
+        or in components that explicitly opt into a hover variant. */
+     .glass-card {
+@@ -17,7 +17,6 @@
+            redefines the border's. */
+         --card-focus-shadow: var(--shadow-card);
+         --card-focus-border: var(--glass-border-quiet);
+-        position: relative;
+         /* The card plate reads the ONE plate recipe (`@utility glass-plate`,
+            glass/veil.css); its tier is declared beside every other rung's, in
+            glass/veil.css. */
+@@ -29,7 +28,6 @@
+            border`, which flows through `--glass-border-rung`. */
+         --glass-border-rung: var(--card-focus-border);
+         border: 1px solid var(--glass-border-accent);
+-        border-radius: var(--radius-card);
+         box-shadow: var(--glass-material-rim), var(--card-focus-shadow);
+         /* The `contain: paint` clip is RETIRED off this
+            per-class dialect onto the ONE narrowed clip register in
+diff --git a/tests/components/ui/surface/Surface.test.ts b/tests/components/ui/surface/Surface.test.ts
+index 5db08d190d118205dae4c908889ed045b9523bb9..32fe6fed2df35fcb6e25b13e157abe401c95d04c 100644
+--- a/tests/components/ui/surface/Surface.test.ts
++++ b/tests/components/ui/surface/Surface.test.ts
+@@ -64,19 +64,24 @@ describe("G-SM1 ONE-AXIS — one axis, four emitted attributes", () => {
+     });
+ });
+ 
+-describe("G-SM2 CLIP-HAS-CORNER — nothing clips without a corner", () => {
+-    /* RED at HEAD: `grep -c border-radius src/styles/glass/ladder.css` → 0 while
+-       four rungs sat under `contain: paint`, so every clipped plate cut a sharp
+-       rectangle. Mutation: narrowing the clip to `.glass-card` alone still reds —
+-       the rungs stay cornerless; only the radius ON the rung clears both arms. */
+-    it("every ladder rung declares a resolvable radius", () => {
+-        const ladder = stripComments(src("styles/glass/ladder.css"));
+-        for (const tier of SURFACE_TIERS) {
+-            const rule = ladder.slice(ladder.indexOf(`.glass-${tier} {`));
+-            const body = rule.slice(0, rule.indexOf("}"));
+-            expect(body).toMatch(/border-radius:\s*var\(--radius-ctx\)/);
++describe("G-SM2 CLIP-HAS-CORNER — a rung paints, and its element has the place and the corner", () => {
++    /* A rung that set `position` or a corner beat the geometry of whatever wore it: a
++       `fixed` sheet rendered in flow. A clip follows the corner of the element that has it. */
++    it("no rung sets a position or a corner", () => {
++        for (const sheet of ["ladder", "material", "surfaces"]) {
++            const css = stripComments(src(`styles/glass/${sheet}.css`));
++            for (const [, selector, body] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
++                const rung = !selector!.includes("::") && selector!.split(",").some((one) => /^\s*\.glass-(wash|quiet|resting|floating|overlay|card)\s*$/.test(one));
++                if (rung) expect(body, selector).not.toMatch(/(?<![\w-])(position|border(-\w+)*-radius):/);
++            }
+         }
+-        // the relay channel is DECLARED, so the read resolves
++    });
++
++    it("Surface sets both, under any class of the site's", () => {
++        const axis = stripComments(src("styles/glass/surface-axis.css"));
++        const body = axis.match(/:where\(\.glass-surface\)\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(body).toMatch(/position:\s*relative/);
++        expect(body).toMatch(/border-radius:\s*var\(--radius-ctx\)/);
+         expect(src("styles/theme/radius.css")).toMatch(/--radius-ctx:\s*var\(/);
+     });
+ 

@@ -1,0 +1,505 @@
+diff --git a/src/components/_shared/hit/HitArea.ts b/src/components/_shared/hit/HitArea.ts
+index 5a360c91a85c5e150b27eef4d60b837be84b33fb..3f4df9ed52eaee98434365c484f4b11fbee4926f 100644
+--- a/src/components/_shared/hit/HitArea.ts
++++ b/src/components/_shared/hit/HitArea.ts
+@@ -11,15 +11,18 @@ import { joinCrowd } from "./crowd";
+  * control itself would take the control's baseline away. Its own tag, so a site's
+  * `.my-button > span` finds the site's spans and not this.
+  *
+- * The area stops at the edge of a neighbour it would lie over (`crowd.ts`).
++ * The area stops at the edge of a neighbour it would lie over (`crowd.ts`). With `shared` its
++ * limits are written on the control, for a control whose own parts draw a target too (a
++ * Slider's thumbs).
+  */
+ export const HitArea = defineComponent({
+     name: "HitArea",
+-    setup() {
++    props: { shared: Boolean },
++    setup(props) {
+         const area = shallowRef<HTMLElement | null>(null);
+         let leave: (() => void) | undefined;
+         onMounted(() => (leave = area.value ? joinCrowd(area.value) : undefined));
+         onBeforeUnmount(() => leave?.());
+-        return () => h("glass-hit", { ref: area, "aria-hidden": "true" });
++        return () => h("glass-hit", { ref: area, "aria-hidden": "true", "data-shared": props.shared ? "" : undefined });
+     },
+ });
+diff --git a/src/components/_shared/hit/crowd.ts b/src/components/_shared/hit/crowd.ts
+index 757729d9984feda273f58fd46687eac65a10fce5..38bcc03fae479c90bc769cf1f04f386db1bc3529 100644
+--- a/src/components/_shared/hit/crowd.ts
++++ b/src/components/_shared/hit/crowd.ts
+@@ -57,6 +57,13 @@ function isOnTop(other: Element, x: number, y: number): boolean {
+     return !at || other.contains(at) || (at.contains(other) && getComputedStyle(other).pointerEvents === "none");
+ }
+ 
++/** A label that names this control hands it its press, and one that names nothing takes none. */
++const isOwnLabel = (el: Element, control: Element): boolean => {
++    if (el.localName !== "label") return false;
++    const named = (el as HTMLLabelElement).control;
++    return !named || control.contains(named);
++};
++
+ /** Whether a finger could press `el` at all: one that is hidden or `inert` limits nothing. */
+ const isLive = (el: Element) => getComputedStyle(el).visibility !== "hidden" && !el.closest("[inert]");
+ 
+@@ -136,7 +143,7 @@ function measure(some: Iterable<HTMLElement>): void {
+             // A control standing on this one, or one this stands on, is not beside it.
+             const under = b.left <= box.left && b.right >= box.right && b.top <= box.top && b.bottom >= box.bottom;
+             const within = b.left >= box.left && b.right <= box.right && b.top >= box.top && b.bottom <= box.bottom;
+-            if (under || within || !isLive(el)) continue;
++            if (under || within || isOwnLabel(el, control) || !isLive(el)) continue;
+             // Asked 2px into the neighbour, since a strip under a pixel is not hit reliably.
+             const x = toward((l + r) / 2, b.left + b.width / 2);
+             const y = toward((t + d) / 2, b.top + b.height / 2);
+@@ -148,12 +155,14 @@ function measure(some: Iterable<HTMLElement>): void {
+             limit[side] = Math.min(limit[side]!, Math.max(0, gaps[side]! - 1) / scale);
+         }
+     }
+-    for (const [area, limit] of limits)
++    for (const [area, limit] of limits) {
++        const holder = (area.hasAttribute("data-shared") && area.parentElement) || area;
+         SIDES.forEach((side, i) => {
+             const name = `--_hit-${side}`;
+             const value = Number.isFinite(limit[i]) ? `${-limit[i]!}px` : "";
+-            if (area.style.getPropertyValue(name) !== value) area.style.setProperty(name, value);
++            if (holder.style.getPropertyValue(name) !== value) holder.style.setProperty(name, value);
+         });
++    }
+ }
+ 
+ /** Once a run of changes (an opening panel, a scroll) has settled, and not on each of its frames. */
+@@ -200,8 +209,13 @@ function watch(area: HTMLElement): void {
+     const control = area.parentElement;
+     if (!sizes || !views || !control) return;
+     views.observe(control);
+-    sizes.observe(control);
+-    if (control.parentElement) sizes.observe(control.parentElement);
++    // In a task of its own: a control can arrive inside another observer's delivery (a tab strip
++    // that folds to its Select), and a box around it observed there is reported as a loop.
++    setTimeout(() => {
++        if (!areas.has(area)) return;
++        sizes?.observe(control);
++        if (control.parentElement) sizes?.observe(control.parentElement);
++    });
+ }
+ 
+ function start(): void {
+diff --git a/src/components/labeled-field/README.md b/src/components/labeled-field/README.md
+index 39a3c0118762f865a23a9e4045b383de4195db04..8b4f8321bd716c625e74f693ae37fdd86e25521b 100644
+--- a/src/components/labeled-field/README.md
++++ b/src/components/labeled-field/README.md
+@@ -32,6 +32,9 @@ label, tooltip trigger, or trailing action.
+ controls. They share the same `label`, `description`, `requirement`, state, layout, and error
+ contract and add no visual taxonomy of their own.
+ 
++On touch a field holds 44px for a slider's line, where the slider itself is its band's height, so
++its target is whole under the label and above the next field.
++
+ There is no `LabeledSelect`: an `items` array is a preset, not a composition, and it was the one
+ import that made this subpath drag the whole overlay chain behind it. Compose `<LabeledField>` with
+ `<Select>` — the slot hands you every id the anatomy owns, and the demo keeps a ~30-line worked
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index f686b2b2d1a3b569105ab6690e99c3209955031f..fc165bbae5660a95d4eb1e12b2c64ffdb21090ee 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -51,6 +51,7 @@ import { useDockHold } from "../dock/composables/useDockHold";
+ import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
+ import { resolveValueMarks } from "../_shared/field/valueDomain";
+ import { deepActive } from "../_shared/focus";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { useHoldToken } from "../_shared/overlay";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import type { SliderProps, SliderSize, SliderVariant } from "./types";
+@@ -1244,7 +1245,7 @@ function onReachMove(event: PointerEvent): void {
+     if (!root || !popoverOpen(bodyRef.value)) return;
+     if (event.target === shellRef.value) {
+         if (!rootTopmost(event)) root.setAttribute("data-reach-off", "");
+-    } else if (event.target === root) {
++    } else if (event.target === root || (event.target as Element).localName === "glass-hit") {
+         root.removeAttribute("data-reach-off");
+     }
+ }
+@@ -1771,6 +1772,7 @@ try {
+         data-engagement="held"
+         v-slot="{ modelValue: values }"
+         data-slot="slider"
++        data-control-target
+         ref="sliderRootRef"
+         class="glass-slider"
+         :class="props.class"
+@@ -1803,6 +1805,8 @@ try {
+         @focusin="onFocusIn"
+         @keydown.capture="onKeyDownCapture"
+     >
++        <!-- First, so the body and its thumbs lie over it. -->
++        <HitArea shared />
+         <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
+              group's own label (hidden nodes still name: accname computes from the text of
+              a referenced node whether or not it renders). -->
+diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
+index 70b77f123ac1e944cc6752d9af75145d9e791d4b..1fd304a8b4687d4e89a2ae53c1a5a65428acdf8a 100644
+--- a/src/components/slider/styles.css
++++ b/src/components/slider/styles.css
+@@ -113,32 +113,28 @@
+    stay below them.
+    THE INVARIANT THIS EXISTS TO KEEP: no track or thumb declaration may use a
+    percentage on the cross axis. reka gives the thumb `position: absolute` as a sibling
+-   of the track, so its containing block is the ROOT — and the root's cross axis is
+-   owned by the coarse-pointer floor below. A `height: 100%` thumb therefore resolves
+-   against the inflated root and overhangs its own capsule by 10px on every touch
+-   device. `.slider-range { height: 100% }` is exempt: its containing block is the
++   of the track, so its containing block is the ROOT's, which a site may make taller than
++   the band. A `height: 100%` thumb would then overhang its own capsule. `.slider-range { height: 100% }` is exempt: its containing block is the
+    track. */
+ .glass-slider[data-variant="spectrum"] {
+     --slider-track-height: calc(var(--slider-thumb-size, 1rem) * 1.5);
+ }
+ 
+-/* The coarse-pointer OPERABLE TARGET floor. The target a pointer acquires is the
+-   TRACK, not a thumb glyph — the scrubber paints no glyph at all and the spectrum's
+-   glyph is a handle on a track draggable along its whole length. So the floor rides
+-   the ROOT's own box: the root paints nothing and centres its children, the track keeps
+-   its authored 12/20/28px, and the acquired region is the element reka binds its
+-   pointer handler to. `max()` is self-limiting, so it can never shrink a target.
+-   The floor sets the SHORT axis only, the block size of a horizontal slider and the
+-   inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
+-   holds.
++/* THE TARGET. A pointer takes the whole TRACK, not a thumb alone: the scrubber paints no
++   glyph, and the spectrum's is a handle on a track draggable along its whole length.
++   ON TOUCH the target is `--touch-target`, 44px, by the hit area every glass control has
++   (`_shared/hit`): an area round the band, in the root and so reka's own, that ends at a
++   neighbour's edge and adds nothing to the page. The box keeps the band's height on every
++   pointer, so a slider takes the same room on a phone as on a desk.
+    EVERY THUMB IS A TARGET OF ITS OWN, the floor wide and as tall as the box, and it
+    paints nothing: the thumb's own `::after`, so a press on it is the thumb's and grabs
+    it where it is rather than moving it to the finger. It reaches `p·(floor − H)` before
+    the thumb and `(1 − p)·(floor − H)` after it, so it is centred on the thumb mid-travel
+    and, at either end of the travel, ends at the box's own end: a slider adds no width to
+-   its page. The ends of a range reach toward each other the same way, so two ends set
+-   close share some of their targets; there the press is the nearer end's (Slider.vue,
+-   `nearestThumb`).
++   its page. Across the track it ends where the hit area does (`--_hit-*`, which the
++   slider's area writes on the root). The ends of a range reach toward each other the same
++   way, so two ends set close share some of their targets; there the press is the nearer
++   end's (Slider.vue, `nearestThumb`).
+    UNDER A MOUSE THE FLOOR IS 24PX (WCAG 2.5.8) and only the targets take it: the box keeps
+    the band's height, so nothing beside the slider moves, and the band's own reach (the
+    root's `::before`) and each thumb's run past it, unseen. A thumb's reach is placed by its
+@@ -190,18 +186,20 @@
+ 
+ @media (pointer: coarse) {
+     .glass-slider {
+-        --slider-target-floor: max(
+-            var(--slider-track-height, 0.375rem),
+-            var(--slider-touch-target, 2.75rem)
+-        );
++        --slider-target-floor: max(var(--slider-track-height, 0.375rem), var(--touch-target, 2.75rem));
++        --slider-reach-across: calc(-0.5 * var(--slider-end-slop));
+     }
+ 
+-    .glass-slider:not([data-orientation="vertical"]) {
+-        min-block-size: var(--slider-target-floor);
++    /* In a LabeledField the line is the target's height: the box is the band's, and the target
++       would end at the next field, or where a box cuts what is in it. */
++    .labeled-field-control .glass-slider:not([data-orientation="vertical"]) {
++        margin-block: max(0px, (var(--touch-target) - var(--slider-track-height, 0.375rem)) / 2);
+     }
+ 
+-    .glass-slider[data-orientation="vertical"] {
+-        min-inline-size: var(--slider-target-floor);
++    /* The target runs past the slider's box, and layout containment keeps what does out of
++       every scroller's size. */
++    .glass-slider > .slider-body .slider-thumb {
++        contain: layout;
+     }
+ 
+     .glass-slider .slider-thumb::after {
+@@ -211,7 +209,8 @@
+     }
+ 
+     .glass-slider:not([data-orientation="vertical"]) .slider-thumb::after {
+-        inset-block: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
++        top: calc(max(var(--slider-reach-across), var(--_hit-top, -100vmax)) - var(--slider-thumb-edge, 0px));
++        bottom: calc(max(var(--slider-reach-across), var(--_hit-bottom, -100vmax)) - var(--slider-thumb-edge, 0px));
+     }
+ 
+     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
+@@ -229,7 +228,8 @@
+     }
+ 
+     .glass-slider[data-orientation="vertical"] .slider-thumb::after {
+-        inset-inline: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
++        left: calc(max(var(--slider-reach-across), var(--_hit-left, -100vmax)) - var(--slider-thumb-edge, 0px));
++        right: calc(max(var(--slider-reach-across), var(--_hit-right, -100vmax)) - var(--slider-thumb-edge, 0px));
+     }
+ 
+     .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index fa8b1c3357a326c03c363f3986ac060bf66aa35e..08e03090501223a8fd3e5324fbb310905e94bd39 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -312,13 +312,6 @@
+        `--dock-touch-target`, kept distinct so the two floors retune independently. */
+     --touch-target: max(2.75rem, 44px); /* never under 44px, whatever the base size */
+ 
+-    /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
+-       slider's box is this long on its short axis, and each end of a range takes a
+-       target this wide inside it (`slider/styles.css`). That file `max()`es it against
+-       the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
+-       shrink one. */
+-    --slider-touch-target: max(2.75rem, 44px); /* 44px */
+-
+     /* The Slider's size rungs per `data-size`. The track height is the band's one
+        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's
+        ring) are all that tall, so a thumb is resized by its track height. The thumb
+diff --git a/tests/components/_shared/crowd.test.ts b/tests/components/_shared/crowd.test.ts
+index 7fe9b4c2ab90ec0ec5557c96dca299131fd2c664..46a81bd21052c7c259397d9426b7dc27d3d36cce 100644
+--- a/tests/components/_shared/crowd.test.ts
++++ b/tests/components/_shared/crowd.test.ts
+@@ -78,6 +78,26 @@ describe("a touch area beside a neighbour", () => {
+         expect(limits(clear)).toEqual(["", "", "", ""]);
+     });
+ 
++    it("isn't stopped by a label that names it, or one that names nothing, and is by another's", () => {
++        const label = (y: number, htmlFor?: string) => {
++            const el = document.createElement("label");
++            if (htmlFor) el.htmlFor = htmlFor;
++            el.getBoundingClientRect = () => new DOMRect(0, y, 200, 20);
++            document.body.append(el);
++        };
++        const own = control([0, 40, 200, 12]);
++        own.id = "own";
++        label(16, "own");
++        label(56);
++        const other = control([400, 0, 28, 28]);
++        other.id = "other";
++        settle();
++        expect(limits(own)).toEqual(["", "", "", ""]);
++        label(56, "other");
++        window.dispatchEvent(touch(30, 46));
++        expect(limits(own)).toEqual(["", "", "-3px", ""]);
++    });
++
+     it("gives the reach back when the neighbour leaves", () => {
+         const one = control([0, 0, 28, 28]);
+         const two = control([32, 0, 28, 28]);
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index baf787d6d955e89d25ffe7a407783a0bb5e5aec8..bf0c48187869b1f64c0724d216a990204b09a18d 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -1,15 +1,13 @@
+ // BK row #31 (W-A11Y) — the A11Y family's `G-COARSE-TARGET` seat, W2-F's half.
+ //
+-// The Slider's coarse floor is the 44px touch target. On a coarse pointer its box is
+-// that long on its short axis, and every thumb takes a target of its own inside the
+-// box, the floor wide: the thumb's own `::after`, so a press on it is that thumb's and
++// The Slider's coarse target is the shared touch area, 44px (`_shared/hit`), round a box
++// that keeps the band's height, and every thumb takes a target of its own, as wide: the thumb's own `::after`, so a press on it is that thumb's and
+ // grabs it where it is. Where the two ends of a range sit close their targets share
+ // some ground, and a press there is the nearer end's (Slider.vue).
+ // The rungs it raises, derived here from the authored bytes: sm 12px, md 20px, lg 28px,
+ // all under 44.
+ //
+-// The floor's own token is DECLARED with the other target floors in
+-// `src/styles/tokens/sizing.css`, held below against the `var()` fallback that reads it.
++// The floor is `--touch-target`, every glass control's. The slider has no token of its own.
+ 
+ // [2026-08-05 · BK #41 W-SORTABLE] THE A6 ARM, seats +0. CWT-2 §5's fold ruling gives
+ // this seat sortable's G-6 ("every handle ≥32×32 fine, ≥44×44 coarse") along with the
+@@ -58,77 +56,32 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         expect(rungHeights()).toEqual({ sm: 12, md: 20, lg: 28 });
+     });
+ 
+-    it("a coarse-pointer floor exists, and it is scoped to coarse pointers", () => {
+-        const media = live.match(
+-            /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
+-        );
+-        expect(media, `${SLIDER} declares a (pointer: coarse) block`).not.toBeNull();
+-        expect(media![1]).toMatch(/\.glass-slider\s*\{/);
+-        expect(media![1]).toMatch(/min-block-size:/);
+-    });
++    const coarse = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1]!;
+ 
+-    it("the floor is SELF-LIMITING — max(), so lg is a no-op and nothing shrinks", () => {
+-        const rule = live.match(
+-            /@media \(pointer: coarse\)[\s\S]*?\.glass-slider\s*\{([\s\S]*?)\}/,
+-        );
+-        expect(rule).not.toBeNull();
+-        const declaration = rule![1];
+-        expect(declaration).toMatch(/--slider-target-floor:\s*max\(/);
+-        // one arm is the rung's own height, the other the floor token
+-        expect(declaration).toMatch(/var\(--slider-track-height/);
+-        expect(declaration).toMatch(/var\(--slider-touch-target,\s*2\.75rem\)/);
++    it("the slider takes the shared touch area, first in the root so its thumbs lie over it", () => {
++        const sfc = readFileSync("src/components/slider/Slider.vue", "utf8");
++        const root = sfc.slice(sfc.indexOf("<SliderRoot"), sfc.indexOf("</SliderRoot>"));
++        expect(root).toMatch(/\sdata-control-target\s/);
++        expect(root.indexOf("<HitArea shared />")).toBeGreaterThan(0);
++        expect(root.indexOf("<HitArea shared />")).toBeLessThan(root.indexOf('class="slider-body"'));
+     });
+ 
+-    it("the SHORT axis is floored, and only it — the narrow one swaps with the orientation", () => {
+-        // `[data-orientation="vertical"]` puts the 12/20/28px rung on the INLINE
+-        // axis (`width: var(--slider-track-height)`), so the floor follows it there. The
+-        // length is the site's: a floor on it replaced a site's `min-w-*` and ran a
+-        // Filters body wider than the phone.
+-        expect(live).toMatch(
+-            /\.glass-slider\[data-orientation="vertical"\]\s*\{[^}]*width:\s*var\(--slider-track-height/,
+-        );
+-        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
+-        expect(media).toMatch(
+-            /\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\{\s*min-block-size:\s*var\(--slider-target-floor\);\s*\}/,
+-        );
+-        expect(media).toMatch(
+-            /\.glass-slider\[data-orientation="vertical"\]\s*\{\s*min-inline-size:\s*var\(--slider-target-floor\);\s*\}/,
+-        );
+-        expect(media.match(/min-(block|inline)-size/g)).toHaveLength(2);
++    it("the box keeps the band's height on touch", () => {
++        expect(coarse).not.toMatch(/(?:min-|max-)?(?:block|inline)-size:|(?<![-\w])(?:min-)?(?:height|width):/);
+     });
+ 
+-    it("the floor token defaults to the 44px target", () => {
+-        const fallback = live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/);
+-        expect(fallback).not.toBeNull();
+-        expect(Number(fallback![1]) * 16).toBe(TARGET_FLOOR_PX);
+-    });
+-
+-    it("the floor token is DECLARED, and the fallback literal says the same thing", () => {
+-        // A `var(--x, 1.5rem)` whose `--x` is declared nowhere is a literal wearing a
+-        // token's name: nothing can retune it and the fallback IS the value. The
+-        // declaration lives with the other target floors (`--touch-target`,
+-        // `--dock-touch-target`) rather than on `.glass-slider`, so a consumer can
+-        // still override it from any ancestor scope. The fallback stays only as long
+-        // as it agrees with the declaration — a divergent pair is the masking class.
+-        const declared = readFileSync(SIZING, "utf8").match(
+-            /--slider-touch-target:\s*max\(([\d.]+)rem, 44px\)/,
++    it("the floor is the shared target, and no token of the slider's own", () => {
++        expect(coarse).toMatch(
++            /--slider-target-floor:\s*max\(var\(--slider-track-height, 0\.375rem\), var\(--touch-target, 2\.75rem\)\)/,
+         );
+-        expect(declared, `${SIZING} declares --slider-touch-target`).not.toBeNull();
+-        expect(Number(declared![1]) * 16).toBe(TARGET_FLOOR_PX);
+-        const fallback = live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/)!;
+-        expect(Number(fallback[1])).toBe(Number(declared![1]));
++        expect(readFileSync(SIZING, "utf8") + source).not.toContain("--slider-touch-target");
++        for (const height of Object.values(rungHeights())) expect(height).toBeLessThan(TARGET_FLOOR_PX);
+     });
+ 
+-    it("every rung clears the floor once the coarse rule applies", () => {
+-        const fallback = Number(
+-            live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/)![1],
+-        ) * 16;
+-        for (const [size, height] of Object.entries(rungHeights())) {
+-            expect(
+-                Math.max(height, fallback),
+-                `${size} rung resolves to ${Math.max(height, fallback)}px`,
+-            ).toBeGreaterThanOrEqual(TARGET_FLOOR_PX);
+-        }
++    it("a thumb's target ends where the slider's area does", () => {
++        for (const side of ["top", "right", "bottom", "left"])
++            expect(coarse).toMatch(new RegExp(`${side}: calc\\(max\\(var\\(--slider-reach-across\\), var\\(--_hit-${side}, -100vmax\\)\\)`));
++        expect(coarse).toMatch(/\.slider-thumb\s*\{\s*contain: layout;/);
+     });
+ 
+     it("every thumb is its own target, and it paints nothing", () => {
+@@ -171,7 +124,6 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+             expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\);/);
+             expect(body).toMatch(/translate:[^;]*var\(--slider-end-shift\)/);
+         }
+-        expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
+     });
+ 
+     it("under a mouse the floor is 24 px, taken by the targets and never by the box", () => {
+diff --git a/tests/components/slider.contract.test.ts b/tests/components/slider.contract.test.ts
+index 7af5949fb26b380348ab98301351b52721129107..959749b85784611e00b022fccb067d0179a20a95 100644
+--- a/tests/components/slider.contract.test.ts
++++ b/tests/components/slider.contract.test.ts
+@@ -25,9 +25,9 @@ describe("Slider", () => {
+             "data-variant": "spectrum",
+             "data-size": "lg",
+         });
+-        // The slider's coarse floor is its own, on its short axis (styles.css): the
+-        // shared control floor would also set its length.
+-        expect(wrapper.attributes("data-control-target")).toBeUndefined();
++        // It takes the shared touch area, which is an element, so its box is the band's.
++        expect(wrapper.attributes("data-control-target")).toBe("");
++        expect(wrapper.element.querySelector(":scope > glass-hit")).not.toBeNull();
+     });
+ 
+     it("links label, invalid state, and description to every semantic thumb", () => {
+diff --git a/tests/components/slider.touch-target.browser.test.ts b/tests/components/slider.touch-target.browser.test.ts
+index e1ca9e14ef92a0a83f0be179b68734be8d8d7b9a..fa12aae8c6eaba02361076999cbc2ac593ca7295 100644
+--- a/tests/components/slider.touch-target.browser.test.ts
++++ b/tests/components/slider.touch-target.browser.test.ts
+@@ -1,7 +1,7 @@
+ // Under a coarse pointer every Slider thumb is a target the touch floor wide.
+ //
+-// The thumb paints at the band's height (20 px at md); its `::after` is the target, the
+-// floor wide (44 px) and as tall as the box. It reaches `p·slop` before the thumb and
++// The thumb paints at the band's height (20 px at md) and the box is that tall too; its
++// `::after` is the target, 44 px each way. It reaches `p·slop` before the thumb and
+ // `(1 − p)·slop` after it, so it stays inside the box at either end of the travel,
+ // and it paints nothing. A single thumb has one, and so has each end of a range. A REAL
+ // ENGINE, because the target is a media query and a pseudo-element's box. The sheet moves
+@@ -15,15 +15,16 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
+ const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
+ const SIZING = readFileSync("src/styles/tokens/sizing.css", "utf8");
+ const SLIDER = readFileSync("src/components/slider/styles.css", "utf8");
++const RESPONSIVE = readFileSync("src/styles/utilities/responsive.css", "utf8");
+ const W = 144;
+ 
+ const thumb = (p: number) =>
+-    `<span class="slider-thumb" style="position:absolute; inset-block-start:12px; ` +
++    `<span class="slider-thumb" style="position:absolute; inset-block-start:0; ` +
+     `inset-inline-start:calc(${p} * (100% - 20px)); --slider-p:${p}"></span>`;
+ const slider = (id: string, ps: number[]) =>
+-    `<div class="glass-slider" id="${id}" data-size="md"` +
++    `<div class="glass-slider" id="${id}" data-size="md" data-control-target` +
+     `${ps.length > 1 ? " data-range" : ""}` +
+-    ` style="inline-size:${W}px"><span class="slider-track"></span>` +
++    ` style="inline-size:${W}px"><glass-hit></glass-hit><span class="slider-track"></span>` +
+     `${ps.map(thumb).join("")}</div>`;
+ 
+ let browser: Browser;
+@@ -39,7 +40,7 @@ beforeAll(async () => {
+     page = await context.newPage();
+     await page.setContent(
+         `<meta name="viewport" content="width=device-width, initial-scale=1">` +
+-            `<style>${SIZING}</style><style>${SLIDER}</style>` +
++            `<style>${SIZING}</style><style>${RESPONSIVE}</style><style>${SLIDER}</style>` +
+             `<div style="display:grid; gap:40px; padding:40px">` +
+             slider("start", [0]) +
+             slider("mid", [0.5]) +
+@@ -74,6 +75,17 @@ async function targets(id: string) {
+                 inside: left >= box.left - 0.5 && right <= box.right + 0.5,
+                 before: at(Math.max(box.left + 1, b.left + b.width / 2 - 18)),
+                 after: at(Math.min(box.right - 1, b.left + b.width / 2 + 18)),
++                box: box.height,
++                // On the thumb, above and below the band, and on the bare track beside it.
++                tall: [-20, 20].every((d) => {
++                    const hit = document.elementFromPoint(b.left + b.width / 2, cy + d);
++                    return hit?.closest(".slider-thumb") === t;
++                }),
++                track: [-20, 20].every((d) =>
++                    [0.25, 0.75].every((f) =>
++                        root.contains(document.elementFromPoint(box.left + f * box.width, cy + d)),
++                    ),
++                ),
+                 matches: matchMedia("(pointer: coarse)").matches,
+             };
+         });
+@@ -82,11 +94,13 @@ async function targets(id: string) {
+ 
+ describe("a Slider thumb under a coarse pointer", () => {
+     it.each(["start", "mid", "end", "range"])(
+-        "%s: a 44 px target inside the box",
++        "%s: a 44 px target, inside the box along the track",
+         async (id) => {
+             for (const t of await targets(id)) {
+                 expect(t.matches).toBe(true);
+                 expect(t.painted).toBe(20);
++                expect(t.box).toBe(20);
++                expect(t.tall && t.track).toBe(true);
+                 expect(t.width).toBeCloseTo(44, 1);
+                 expect(t.inside).toBe(true);
+                 expect(t.before && t.after).toBe(true);

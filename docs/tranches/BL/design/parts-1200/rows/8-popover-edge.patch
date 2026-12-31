@@ -1,0 +1,121 @@
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index 4c0a22e1ebfc605bcc86a6bfca1a9c3d2fa21dde..8def19d4b5f1b993326b1b6d0c526405ede30936 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -17,6 +17,7 @@ import {
+     loopTab,
+     outsideAttrs,
+     overlayContentAttrs,
++    OVERLAY_EDGE,
+     placementOf,
+     restingAnchor,
+     useDockParticipation,
+@@ -26,6 +27,7 @@ import {
+     useOverlayOutside,
+     useRootScrollLock,
+     type FloatingPlacementProps,
++    type FloatingSide,
+ } from "../_shared/overlay";
+ import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
+ import { usePopoverUnion } from "./popoverContext";
+@@ -51,6 +53,11 @@ export interface PopoverVirtualElement {
+ 
+ export interface PopoverContentProps extends FloatingPlacementProps {
+     class?: HTMLAttributes["class"];
++    /**
++     * How far the content keeps from the screen's edges, in px: one number for every edge,
++     * or one per side (a side left out is 0). Default 16, the edge every overlay keeps.
++     */
++    collisionPadding?: number | Partial<Record<FloatingSide, number>>;
+     /**
+      * Anchor the content to this instead of the trigger: an element, or a virtual
+      * element whose `getBoundingClientRect()` gives the anchor's rect. Side, align,
+@@ -84,6 +91,7 @@ const props = withDefaults(defineProps<PopoverContentProps>(), {
+     side: "bottom",
+     align: "center",
+     alignOffset: 0,
++    collisionPadding: OVERLAY_EDGE,
+     portal: true,
+ });
+ const emit = defineEmits<PopoverContentEmits>();
+@@ -100,6 +108,7 @@ const attrs = useAttrs();
+ 
+ const placementProps = computed(() => ({
+     ...placementOf(props, layer.gap.value),
++    collisionPadding: props.collisionPadding,
+     reference: props.reference ?? ownTrigger.value,
+ }));
+ 
+diff --git a/src/components/popover/README.md b/src/components/popover/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e80a023d81ec76d51daec12175d92a6f153baccf
+--- /dev/null
++++ b/src/components/popover/README.md
+@@ -0,0 +1,20 @@
++# Popover
++
++`@mkbabb/glass-ui/popover`: a panel placed against its trigger, opened by a press or, with
++`trigger="hover"`, by a hover.
++
++## The edge
++
++`collisionPadding` on `PopoverContent` is how far the panel keeps from the screen's edges,
++in px: one number for every edge, or one per side, where a side left out is 0. The default
++is 16, the edge a hint, a menu and a select keep. A bar stuck at the foot of a phone's
++screen passes its own height there, and the panel turns or slides clear of it:
++
++```vue
++<PopoverContent :collision-padding="{ top: 16, right: 16, bottom: 80, left: 16 }">
++    …
++</PopoverContent>
++```
++
++The panel's largest size is what is left inside that edge, so a tall one scrolls above the
++bar.
+diff --git a/tests/components/floating.public-contracts.test-d.ts b/tests/components/floating.public-contracts.test-d.ts
+index ab498d8d7c78fd67c5a18cea75f9439094cfbb1d..491df63ffe0a33decac550664a2016cab7395cc9 100644
+--- a/tests/components/floating.public-contracts.test-d.ts
++++ b/tests/components/floating.public-contracts.test-d.ts
+@@ -60,6 +60,7 @@ type PopoverContentContract = [
+     Assert<Lacks<"asChild", PopoverContentProps>>,
+     Assert<Lacks<"forceMount", PopoverContentProps>>,
+     Assert<Lacks<"collisionBoundary", PopoverContentProps>>,
++    Assert<Has<"collisionPadding", PopoverContentProps>>,
+     Assert<Lacks<"sticky", PopoverContentProps>>,
+     Assert<Has<"onEscapeKeyDown", InstanceType<typeof PopoverContent>["$props"]>>,
+     Assert<Has<"onPointerDownOutside", InstanceType<typeof PopoverContent>["$props"]>>,
+diff --git a/tests/components/popover.contract.test.ts b/tests/components/popover.contract.test.ts
+index fff8a57339a486e74d2279801b318a5c4d9d9e4f..512a64640cc0d69795db9b8af3d714ed3d9144bc 100644
+--- a/tests/components/popover.contract.test.ts
++++ b/tests/components/popover.contract.test.ts
+@@ -222,6 +222,30 @@ describe("Popover trigger contract", () => {
+     });
+ });
+ 
++describe("Popover's edge", () => {
++    it("keeps 16px from the screen's edges, or the edge a host gives it", async () => {
++        setCoarsePointer(false);
++        const Host = defineComponent({
++            components: { Popover, PopoverContent, PopoverTrigger },
++            props: { pad: { type: [Number, Object], default: undefined } },
++            template: `
++                <Popover :open="true">
++                    <PopoverTrigger>Open</PopoverTrigger>
++                    <PopoverContent :portal="false" :collision-padding="pad">Body</PopoverContent>
++                </Popover>
++            `,
++        });
++        const wrapper = mount(Host);
++        const pad = () => wrapper.getComponent(RekaPopoverContent).props("collisionPadding");
++        expect(pad()).toBe(16);
++        await wrapper.setProps({ pad: 8 });
++        expect(pad()).toBe(8);
++        await wrapper.setProps({ pad: { top: 16, bottom: 80 } });
++        expect(pad()).toEqual({ top: 16, bottom: 80 });
++        wrapper.unmount();
++    });
++});
++
+ // A modal popover holds the page while it is open, and only then: the clear layer takes a
+ // press beside the plate, the root lock holds the scroll and the rest of the page is
+ // inert, but for a live region and reka's focus guards, and a focus that leaves the plate

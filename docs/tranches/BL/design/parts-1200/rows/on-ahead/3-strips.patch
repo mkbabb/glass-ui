@@ -1,0 +1,1164 @@
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index 92370e932940f8e519c116a447f7cea40ba06453..ec91565898eecc3a483b7682f5adc617367013c8 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -32,9 +32,28 @@ Unset, `pill` is `toggle` and `underline` is `tabs`. The material is independent
+ `activation="manual"` moves focus independently and selects only on Enter,
+ Space, or click. The active indicator always follows selection, never focus.
+ 
+-`:responsive` (`true` or
+-`{ breakpoint, desktopOptions, ariaLabel, triggerClass }`) collapses the strip to
+-a `<Select>` below the breakpoint.
++A horizontal strip whose tabs do not fit its own box is a `<Select>`, in the same place
++and with the same model, and a strip again once a box around it has room for them. The
++strip's box decides, so a strip in a narrow panel of a wide window folds, and the change is
++made before anything is drawn; the form that arrives fades in. In a flex row the strip
++doesn't shrink: what stands beside it gives way first, and when that can give no more the
++strip folds. A box around the strip counts as the strip does, so one under a label in a plain
++`div`, in a row, a wrapping row, a grid, a table cell or a `fit-content` box, folds before it
++runs any of them past its room. A box that something else runs past leaves the strip alone,
++and so does a part that slides or scales in. A strip that should fill
++what its row has left takes `flex-1`: with `w-full` beside another part it asks for the whole
++row, never fits, and is a Select at any width. A Select whose list is
++open waits for it to close. `:responsive="{ desktopOptions, ariaLabel, triggerClass }"` gives the strip fewer
++options than the Select, and names and classes the Select's trigger.
++`:responsive="false"` never folds: the strip pans its tabs (below). A vertical strip
++never folds. With `semantics="tabs"` the Select has no tablist, so your panels show without
++one while it is folded. The Select shows each option's `label`, not the `option` slot, and takes the
++strip's `aria-label` or `aria-labelledby`. Two boxes give a
++strip all the room it asks for, so it stays a strip in them: one that takes its width from the
++strip in a row that scrolls sideways, as a dock's seats do, and an `absolute` or `fixed` one
++with no width of its own. Set a `max-inline-size` on that box for the strip to fold. In a
++scrolling box itself a strip folds once it is wider than the box, and what stands beside it
++scrolls.
+ 
+ ### ARIA semantics (load-bearing)
+ 
+@@ -78,7 +97,7 @@ stops; everything else changes state without moving.
+ | Press | No squish. The indicator starting to move is the acknowledgement. |
+ | Focus | The house focus ring, instant. |
+ | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
+-| Phone (`:responsive`) | The `<Select>` form, unchanged. |
++| Folded | The `<Select>` form. Each form fades in on `--duration-fast` as it takes the other's place, not on the first paint and not under reduced motion. |
+ | Shape | Each tab and the indicator take the control corner (`--radius-control`, 6px), at every width and pointer, and the track that corner plus its trim. A vertical strip bounds the control corner at the pill (`--radius-pill`, 16px), as a field does. |
+ 
+ The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
+@@ -93,7 +112,7 @@ dead on the other.
+ 
+ ## A strip that pans
+ 
+-A strip is no wider than its container. Past it, the strip scrolls its tabs and keeps
++With `:responsive="false"`, a strip is no wider than its container; past it, the strip scrolls its tabs and keeps
+ the selected one in view. Its edge feathers on each side that hides tabs, and only
+ there: at the start only the end feathers, midway both, at the end only the start. A
+ side's feather widens over 120 ms when that side starts to hide tabs and narrows when
+@@ -186,9 +205,10 @@ The feature-dir convention (see `docs/precepts/design-idioms.md` §7):
+ 
+ ```
+ src/components/tabs/
+-├── SegmentedTabs.vue          # the single component shell (variant axis + responsive collapse)
++├── SegmentedTabs.vue          # the single component shell (variant axis, strip or Select)
+ ├── composables/
+-│   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
++│   ├── useStripFold.ts        # when the strip is its Select, by its own box
++│   ├── useTabResponsive.ts    # what `:responsive` says of the strip and its Select
+ │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
+ │   └── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
+ ├── styles/
+@@ -204,7 +224,7 @@ neither did when the map was written. The engine is the library-wide
+ `useSelectionIndicator`, not a tabs-local leaf. The `styles/` pair was on disk and
+ absent from the map, so the map understated the dir in both directions.]
+ 
+-The SFC is the carved shell: the responsive-collapse, roving-focus and overflow concerns
++The SFC is the carved shell: the fold, roving-focus and overflow concerns
+ live in their colocated `composables/` leaves, which the SFC IMPORTS back — it does
+ not inline them.
+ 
+@@ -225,8 +245,7 @@ edit. A consumer row that wants the same colour-only hover writes
+   hand-roll a per-segment highlight, and do not fork the writer per material. ~~`useTabIndicator` — the active-indicator position + the
+   volume-preserving squish.~~ [2026-08-08 · BK #32: struck, phantom — see the
+   colocation map.]
+-- `useTabResponsive` — the below-breakpoint collapse to a `<Select>` (the
+-  `:responsive` axis). Do not re-fork the breakpoint/collapse logic in the SFC.
++- `useStripFold` — the fold to a `<Select>` by the strip's own box.
+ - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
+   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
+   not hand-roll a second keyboard handler.
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 0e47b87bc8c89b9521cbcf10444903d8a2dfc20a..3f967eb0976a6e66e5be2a41bad364e3f57b601e 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -27,6 +27,7 @@ import {
+ // construction.
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+ import { useTabResponsive } from "./composables/useTabResponsive";
++import { useStripFold } from "./composables/useStripFold";
+ import { useStripReading } from "./composables/useStripOverflow";
+ import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+@@ -35,7 +36,7 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
+     variant: "pill",
+     orientation: "horizontal",
+     activation: "automatic",
+-    responsive: false,
++    responsive: true,
+ });
+ 
+ // Vue 3.5 defineModel — single-select, typed by the options' value union `T`
+@@ -59,13 +60,7 @@ const isVertical = computed(() => props.orientation === "vertical");
+ // fills it, the underline draws its edge. Safari-identical by construction, because
+ // there is nothing left for an engine to differ about.
+ 
+-// ── Responsive collapse ────────────────────────────────────────────────
+-//
+-// The `<Select>`-below-the-breakpoint fold and its `matchMedia` lifecycle live in
+-// `useTabResponsive`. The SFC binds
+-// `stripValue`/`stripOptions`/`showMobileSelect` + feeds `stripValue`/`stripOptions`
+-// to the indicator + roving-focus concerns below.
+-const { responsiveCfg, stripValue, stripOptions, mobileAriaLabel, showMobileSelect } =
++const { tuning, stripValue, stripOptions, selectLabel } =
+     useTabResponsive({
+         responsive: () => props.responsive,
+         options: computed(() => props.options),
+@@ -82,8 +77,8 @@ const role = computed<"tablist" | "radiogroup">(() =>
+         : "radiogroup",
+ );
+ 
+-// The rendered strip owns one coherent selection projection. When a responsive
+-// desktop subset excludes the mobile-selected value, its enabled fallback drives
++// The rendered strip owns one coherent selection projection. When the strip's own
++// subset (`desktopOptions`) excludes the value chosen in the Select, its enabled fallback drives
+ // ARIA, indicator paint, and roving focus together. The projection is expressed as a
+ // WRITABLE ref so the ONE engine consumes it as its model unchanged: reads resolve
+ // the strip's fallback, writes land on the real `v-model`.
+@@ -127,15 +122,30 @@ const strip = useStripReading(
+     portRef,
+ );
+ 
++// A strip its box cannot hold is a Select (useStripFold.ts).
++const selectRef = ref<HTMLElement | null>(null);
++const { folded, open: listDrawn, arriving } = useStripFold({
++    enabled: () => props.responsive !== false && !isVertical.value,
++    overflow: strip.overflow,
++    need: strip.need,
++    strip: containerRef,
++    select: selectRef,
++    labels: () => stripOptions.value.map((option) => option.label).join("\n"),
++    seen: strip.seen,
++});
++const onListOpen = (now: boolean) => {
++    if (now) listDrawn.value = true;
++};
++
+ // Function refs are index-aligned to the rendered options. Clear stale entries
+ // before a responsive subset or option list changes shape.
+ onBeforeUpdate(() => {
+     buttonRefs.value = [];
+ });
+ 
+-// The mobile Select emits an untyped value; it resolves through the options, so
++// The Select emits an untyped value; it resolves through the options, so
+ // the model only ever receives one of them.
+-function onMobileUpdate(value: unknown) {
++function onChoice(value: unknown) {
+     const hit = props.options.find((option) => option.value === value);
+     if (hit) model.value = hit.value;
+ }
+@@ -144,25 +154,30 @@ installPress();
+ </script>
+ 
+ <template>
+-    <!-- Responsive collapse — the mobile Select below the breakpoint. -->
++    <!-- The Select a strip folds to while its box does not hold its tabs. -->
+     <div
+-        v-if="showMobileSelect"
++        v-if="folded"
++        ref="selectRef"
++        :data-arriving="arriving ? '' : undefined"
+         :class="cn('segmented-tabs__mobile w-fit', props.class)"
++        @animationend.self="arriving = false"
++        @animationcancel.self="arriving = false"
+     >
+-        <Select :model-value="model" @update:model-value="onMobileUpdate">
++        <Select :model-value="model" @update:open="onListOpen" @update:model-value="onChoice">
+             <SelectTrigger
+-                :aria-label="props.ariaLabel ?? mobileAriaLabel"
++                :aria-label="$attrs['aria-labelledby'] ? undefined : (props.ariaLabel ?? selectLabel)"
++                :aria-labelledby="$attrs['aria-labelledby'] as string | undefined"
+                 data-control-target
+                 :class="
+                     cn(
+                         'segmented-tabs__trigger text-small min-w-input-sm',
+-                        responsiveCfg?.triggerClass,
++                        tuning?.triggerClass,
+                     )
+                 "
+             >
+                 <SelectValue />
+             </SelectTrigger>
+-            <SelectContent>
++            <SelectContent @leave-finished="listDrawn = false">
+                 <SelectItem
+                     v-for="opt in options"
+                     :key="opt.value"
+@@ -186,6 +201,7 @@ installPress();
+             role === 'tablist' ? (isVertical ? 'vertical' : 'horizontal') : undefined
+         "
+         :data-overflow="strip.overflow.value"
++        :data-arriving="arriving ? '' : undefined"
+         :class="
+             cn(
+                 'segmented-tabs',
+@@ -199,6 +215,8 @@ installPress();
+             )
+         "
+         @keydown="onStripKeydown"
++        @animationend.self="arriving = false"
++        @animationcancel.self="arriving = false"
+     >
+         <!-- The port holds the indicator and the tabs, and takes their layout. The strip
+              around it keeps its role, its class and a site's attributes, paints the
+diff --git a/src/components/tabs/composables/useStripFold.ts b/src/components/tabs/composables/useStripFold.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..da0148ecd740109e778b644d40a483afffe7ed2a
+--- /dev/null
++++ b/src/components/tabs/composables/useStripFold.ts
+@@ -0,0 +1,331 @@
++import { nextTick, onBeforeUnmount, onMounted, shallowRef, watch, type Ref } from "vue";
++import { deepActive } from "../../_shared/focus";
++
++/* WHEN THE STRIP IS ITS SELECT. A strip whose tabs run past its own box is a Select, and a
++ * strip again once its box holds every tab, whatever the window's width.
++ *
++ * GOING. The strip's own reading (`useStripReading`) says it runs past its box, in a
++ * ResizeObserver's delivery: after layout and before paint. The fold is taken there, so the
++ * panning strip is never drawn, on the first frame included. The Select keeps the strip's
++ * room for that one frame, to the pixel: a box around it that changed size inside the
++ * delivery would be held to the next frame, and a page that observes one (a dock observes
++ * its own) would hear of a loop.
++ *
++ * A strip's own box says too little where the box takes its size from the strip. In a flex
++ * row the strip does not shrink, so its neighbours give way first (text wraps, a title takes
++ * its ellipsis), and once they can give no more the row runs past its box and the strip's
++ * still holds. A plain box round the strip, an item of a row or a grid, is held as wide as
++ * the tabs in the same way. So the boxes round the strip are read too, out to the first that
++ * scrolls or stands out of the flow: what each holds against its room. A strip folds when
++ * one is run past and is run past by less with the strip at no width; a row some other part
++ * fills past its end leaves the strip alone. The widths are used ones, from the style, so a
++ * part that slides or scales in reads as at rest.
++ * `flex-shrink` on the strip would say it with no reading, but every member shrinks by its
++ * share from the first pixel, so a strip beside a paragraph would be a Select at any width.
++ *
++ * COMING BACK. A Select says nothing of the room a strip would have, since its own box is
++ * as wide as its label. So while the strip is folded the boxes around it are watched, and
++ * when one grows, or a neighbour changes size, the Select's box asks once, in the next
++ * frame, for the width the strip needed, with the strip's own bounds
++ * (`.segmented-tabs__mobile`): given it, the tabs fit. The ask is read and taken back in
++ * one task, so nothing of it is drawn. The boxes' widths are recorded at the fold, and equal
++ * widths ask nothing, so a strip and its Select can never take turns in one box.
++ *
++ * New options or labels, and fonts that land late, need a width of their own, so the strip
++ * comes back to be read again, before paint as at the first reading. A Select whose list is
++ * drawn stays until the list has left, and what was asked of it meanwhile is done then.
++ *
++ * The form that arrives fades in (`arriving`, segmented.css), unless the one before it was
++ * never on the screen, as at the first paint. */
++export interface UseStripFoldParams {
++    /** Whether the strip may fold: horizontal, and `responsive` not off. */
++    enabled: () => boolean;
++    overflow: Readonly<Ref<"" | undefined>>;
++    /** The outer width the tabs need, in px, at the last reading. */
++    need: Readonly<Ref<number>>;
++    strip: Ref<HTMLElement | null>;
++    /** The Select's box, while folded. */
++    select: Ref<HTMLElement | null>;
++    /** What the tabs' widths come from. */
++    labels: () => unknown;
++    /** Whether the strip has been on the screen for a frame. */
++    seen: () => boolean;
++}
++
++const parentOf = (el: Element): Element | null =>
++    el.assignedSlot ?? el.parentElement ?? ((el.getRootNode() as ShadowRoot).host as Element | undefined) ?? null;
++
++const px = (length: string): number => parseFloat(length) || 0;
++const isRow = ({ display, flexDirection }: CSSStyleDeclaration): boolean => /flex$/.test(display) && flexDirection.startsWith("row");
++const isGrid = ({ display }: CSSStyleDeclaration): boolean => /grid$/.test(display);
++
++/** The padding and borders a used width leaves out. */
++const trim = (s: CSSStyleDeclaration): number =>
++    px(s.paddingLeft) + px(s.paddingRight) + px(s.borderLeftWidth) + px(s.borderRightWidth);
++/** The width a box takes, margins in. `auto`, on a box with no layout, is 0. */
++function outer(el: Element): number {
++    const s = getComputedStyle(el);
++    return px(s.width) + (s.boxSizing === "border-box" ? 0 : trim(s)) + px(s.marginLeft) + px(s.marginRight);
++}
++
++/** What `box` lays out in its flow: elements, through any with no box of their own, and bare text. */
++function members(box: Element): (Element | Text)[] {
++    const slotted = box instanceof HTMLSlotElement ? box.assignedNodes() : [];
++    return [...(slotted.length ? slotted : (box.shadowRoot ?? box).childNodes)].flatMap((node) => {
++        if (node instanceof Text) return node.data.trim() ? [node] : [];
++        if (!(node instanceof Element)) return [];
++        const { display, position } = getComputedStyle(node);
++        if (display === "none" || /absolute|fixed/.test(position)) return [];
++        return display === "contents" ? members(node) : [node];
++    });
++}
++function widthIn(row: HTMLElement, member: Element | Text): number {
++    if (member instanceof Element) return outer(member);
++    const range = document.createRange();
++    range.selectNodeContents(member);
++    // Text has no style to read, and a rectangle has the row's scale in it.
++    return (range.getBoundingClientRect().width * row.offsetWidth) / (widthOf(row) || 1);
++}
++
++/** The boxes a strip's width can press on, nearest first. */
++function boxesOf(el: Element): HTMLElement[] {
++    const boxes: HTMLElement[] = [];
++    for (let up = parentOf(el); up; up = parentOf(up)) {
++        const { display, overflowX, position } = getComputedStyle(up);
++        if (/auto|scroll/.test(overflowX)) break;
++        if (display !== "contents") boxes.push(up as HTMLElement);
++        if (/absolute|fixed/.test(position)) break;
++    }
++    return boxes;
++}
++
++/** How far what each of `boxes` holds runs past its room, in px. */
++function past(el: Element, boxes: HTMLElement[]): number[] {
++    return boxes.map((box, i) => {
++        const s = getComputedStyle(box);
++        const room = px(s.width) - (s.boxSizing === "border-box" ? trim(s) : 0);
++        if (room <= 0) return 0;
++        const sum = (widths: number[]) => widths.reduce((all, w) => all + w, px(s.columnGap) * (widths.length - 1));
++        let held = outer(boxes[i - 1] ?? el);
++        if (isGrid(s)) held = Math.max(held, sum((s.gridTemplateColumns.match(/[\d.]+px/g) ?? []).map(px)));
++        // A row that wraps is run past by one member at a time.
++        else if (isRow(s) && s.flexWrap === "nowrap") held = sum(members(box).map((member) => widthIn(box, member)));
++        return held - room;
++    });
++}
++
++/** Lays the page out as it now stands. An observer told next in the same delivery records the
++ *  size it finds, and one that is not the frame's own is reported as a loop. */
++const settle = (el: HTMLElement): void => void el.offsetWidth;
++
++/** How far `el` itself runs a box around it past its room, in px. */
++function pushOf(el: HTMLElement): number {
++    const boxes = boxesOf(el);
++    const over = past(el, boxes);
++    if (!over.some((by) => by > 1)) return 0;
++    // The page is shorter while the strip has no width, and one at its end would lose its place.
++    const places = ringsOf(el).map((ring) => [ring, ring.scrollLeft, ring.scrollTop] as const);
++    const { cssText } = el.style;
++    Object.assign(el.style, { inlineSize: "0", minInlineSize: "0", flex: "0 0 auto" });
++    const without = past(el, boxes);
++    el.style.cssText = cssText;
++    settle(el);
++    for (const [ring, left, top] of places)
++        if (ring.scrollLeft !== left || ring.scrollTop !== top) ring.scrollTo({ left, top, behavior: "instant" });
++    return Math.max(...over.map((by, i) => (by > 1 ? by - Math.max(0, without[i]!) : 0)));
++}
++
++/** What decides a strip's room: the boxes around it, and what stands beside it in them. */
++function around(el: Element): { rows: HTMLElement[]; boxes: HTMLElement[]; beside: Set<Element> } {
++    const boxes = boxesOf(el);
++    const rows = boxes.filter((box) => {
++        const s = getComputedStyle(box);
++        return isRow(s) || isGrid(s);
++    });
++    const own = new Set<Element | Text>([el, ...boxes]);
++    const beside = rows.flatMap(members).filter((other): other is Element => other instanceof Element && !own.has(other));
++    return { rows, boxes, beside: new Set(beside) };
++}
++
++/** Every box around `el`. */
++function ringsOf(el: Element): Element[] {
++    const rings: Element[] = [];
++    for (let up = parentOf(el); up; up = parentOf(up)) rings.push(up);
++    return rings;
++}
++
++const widthOf = (el: Element): number => el.getBoundingClientRect().width;
++const heightOf = (el: Element | null): number => el?.getBoundingClientRect().height ?? 0;
++
++export function useStripFold({ enabled, overflow, need, strip, select, labels, seen }: UseStripFoldParams) {
++    const folded = shallowRef(false);
++    const arriving = shallowRef(false);
++    /** Whether the Select's list is drawn. */
++    const open = shallowRef(false);
++    let wanted = 0;
++    let stood = { inlineSize: "", blockSize: "" };
++    let line = 0;
++    let owed = false;
++    let widths = new Map<Element, number>();
++    let observer: ResizeObserver | null = null;
++    let comings: MutationObserver | null = null;
++    let frame = 0;
++
++    const fits = (): boolean => {
++        const el = select.value;
++        if (!el) return false;
++        const { inlineSize } = el.style;
++        el.style.inlineSize = `${wanted}px`;
++        // The strip's reading allows the same pixel (useStripOverflow.ts).
++        const held = el.offsetWidth >= wanted - 1 && pushOf(el) <= 1;
++        el.style.inlineSize = inlineSize;
++        return held;
++    };
++    const unfold = (): void => {
++        arriving.value = true;
++        folded.value = false;
++    };
++    const ask = (): void => {
++        if (folded.value && !open.value && fits()) unfold();
++    };
++    const next = (task: () => void): void => {
++        cancelAnimationFrame(frame);
++        frame = requestAnimationFrame(task);
++    };
++    const stop = (): void => {
++        observer?.disconnect();
++        comings?.disconnect();
++        observer = comings = null;
++    };
++    /** Runs `task` when a member joins one of `rows` or leaves it, which can resize nothing. */
++    const watchMembers = (rows: HTMLElement[], task: () => void): void => {
++        if (typeof MutationObserver === "undefined") return;
++        comings = new MutationObserver((records) => {
++            // One that left is let go now: its size, gone to 0 in the middle of a delivery (the
++            // strip beside this one folds), is reported as a loop.
++            for (const { removedNodes } of records)
++                for (const gone of removedNodes) if (gone instanceof Element) observer?.unobserve(gone);
++            task();
++        });
++        for (const row of rows) comings.observe(row, { childList: true });
++    };
++    const begin = (): void => {
++        const el = select.value;
++        stop();
++        if (!el || typeof ResizeObserver === "undefined") return;
++        Object.assign(el.style, { inlineSize: "", blockSize: "", marginBlockEnd: "" });
++        const { rows, beside } = around(el);
++        observer = new ResizeObserver((entries) => {
++            let more = false;
++            for (const { target } of entries) {
++                const was = widths.get(target);
++                const now = widthOf(target);
++                widths.set(target, now);
++                more ||= was === undefined || (beside.has(target) ? Math.abs(now - was) > 0.5 : now > was + 0.5);
++            }
++            if (more) next(ask);
++        });
++        for (const box of [...ringsOf(el), ...beside]) observer.observe(box);
++        watchMembers(rows, () =>
++            next(() => {
++                begin();
++                ask();
++            }),
++        );
++    };
++    /** Watches what decides the strip's room, while the strip is drawn. */
++    const look = (): void => {
++        const el = strip.value;
++        stop();
++        if (!el || !enabled() || typeof ResizeObserver === "undefined") return;
++        const { rows, boxes, beside } = around(el);
++        observer = new ResizeObserver(press);
++        for (const box of [...boxes, ...beside]) observer.observe(box);
++        // Watched afresh in a frame of its own, since a box observed in a delivery is a loop too.
++        watchMembers(rows, () => {
++            press();
++            if (!folded.value) next(look);
++        });
++    };
++    const leave = (): void => {
++        cancelAnimationFrame(frame);
++        stop();
++    };
++
++    const fold = (over = 0): void => {
++        const el = strip.value;
++        if (!el || !enabled() || folded.value) return;
++        // A site can have stretched the strip, and that width has to fit again.
++        wanted = over ? Math.max(need.value, el.offsetWidth) : need.value;
++        const { inlineSize, blockSize } = getComputedStyle(el);
++        stood = { inlineSize: over ? `${Math.max(0, parseFloat(inlineSize) - over)}px` : inlineSize, blockSize };
++        line = heightOf(el.parentElement);
++        widths = new Map([...ringsOf(el), ...around(el).beside].map((box) => [box, widthOf(box)]));
++        arriving.value = seen();
++        folded.value = true;
++    };
++    const press = (): void => {
++        const el = strip.value;
++        if (!el?.offsetWidth) return;
++        const over = pushOf(el);
++        if (over > 1) fold(over);
++    };
++    const read = (): void => {
++        if (overflow.value === "") fold();
++    };
++    watch(overflow, read, { flush: "sync" });
++
++    // The keyboard stays on the control as it changes form.
++    let held = false;
++    watch(
++        folded,
++        () => {
++            const at = deepActive();
++            held = !!at && !!(strip.value ?? select.value)?.contains(at);
++        },
++        { flush: "sync" },
++    );
++    watch(
++        folded,
++        (now) => {
++            leave();
++            const el = select.value;
++            if (held)
++                (now ? el?.querySelector<HTMLElement>("button") : strip.value?.querySelector<HTMLElement>('[tabindex="0"]'))?.focus({
++                    preventScroll: true,
++                });
++            if (!now) look();
++            if (!now || !el) return;
++            Object.assign(el.style, stood);
++            // A strip stands in a line of text, whose own height can be the larger.
++            const spare = parseFloat(getComputedStyle(el).marginBlockEnd) || 0;
++            el.style.marginBlockEnd = `${spare + line - heightOf(el.parentElement)}px`;
++            settle(el);
++            next(begin);
++        },
++        { flush: "post" },
++    );
++
++    const reread = (): void => {
++        owed = open.value;
++        if (folded.value && !owed) unfold();
++    };
++    watch(labels, reread);
++    watch(enabled, (now) => {
++        if (folded.value) return reread();
++        look();
++        if (now) read();
++    });
++    watch(open, (now) => {
++        // Its focus goes back to the trigger first.
++        if (!now) void nextTick(() => (owed ? reread() : ask()));
++    });
++    onMounted(() => {
++        look();
++        const fonts = document.fonts;
++        if (fonts?.status === "loading") void fonts.ready.then(reread);
++    });
++    onBeforeUnmount(leave);
++
++    return { folded, open, arriving };
++}
+diff --git a/src/components/tabs/composables/useStripOverflow.ts b/src/components/tabs/composables/useStripOverflow.ts
+index 56f031740c0b635f458ea16ceca9a5dd72e3bfd7..22c32cefb69ac9a9cd00e71cdbc119bdbb9fc6ea 100644
+--- a/src/components/tabs/composables/useStripOverflow.ts
++++ b/src/components/tabs/composables/useStripOverflow.ts
+@@ -89,12 +89,17 @@ export function useStripReading(
+     port?: Ref<HTMLElement | null>,
+ ): StripOverflow & {
+     width: Readonly<Ref<number>>;
++    /** The outer width the members need, in px, at the last reading. */
++    need: Readonly<Ref<number>>;
+     rtl: Readonly<Ref<boolean>>;
+     feather: Readonly<Ref<boolean>>;
+     readDirection: () => void;
++    /** Whether the strip has been in layout since a frame before this one. */
++    seen: () => boolean;
+ } {
+     const overflow = shallowRef<"" | undefined>(undefined);
+     const width = shallowRef(0);
++    const need = shallowRef(0);
+     const rtl = shallowRef(false);
+     const feather = shallowRef(false);
+     // Whether the first and the last member are wholly in view, by the end observer.
+@@ -106,6 +111,9 @@ export function useStripReading(
+     let observed: HTMLElement[] = [];
+     // The strip's width at the last reading: 0 before the first and while it has no layout.
+     let laidOut = 0;
++    // The frame of its first one. The document's clock stands still within a frame.
++    let since: unknown;
++    const clock = () => document.timeline?.currentTime;
+ 
+     const readDirection = (el: HTMLElement, style = getComputedStyle(el)) =>
+         (rtl.value = style.direction === "rtl");
+@@ -142,13 +150,16 @@ export function useStripReading(
+             end = Math.max(end, tab.offsetLeft + tab.offsetWidth);
+         }
+         const style = getComputedStyle(el);
+-        const room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
++        const pad = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
++        const room = el.clientWidth - pad;
++        need.value = end - start + pad + el.offsetWidth - el.clientWidth;
+         // Each layout length is whole pixels, rounded, so a span within 1 px of the room
+         // fits: the tabs then reach at most a pixel into the trim.
+         overflow.value = end - start > room + 1 ? "" : undefined;
+         // The feather lands with the first overflowing reading; it leaves below.
+         if (overflow.value === "") feather.value = true;
+         const behavior: ScrollBehavior = laidOut > 0 ? "auto" : "instant";
++        if (laidOut === 0) since = clock();
+         laidOut = el.clientWidth;
+         width.value = laidOut;
+         readDirection(el, style);
+@@ -173,7 +184,10 @@ export function useStripReading(
+             if (el !== observedStrip) laidOut = 0;
+             observedStrip = el;
+             observed = list;
+-            if (!el) return;
++            if (!el) {
++                overflow.value = undefined;
++                return;
++            }
+             if (typeof ResizeObserver !== "undefined") {
+                 observer = new ResizeObserver(measure);
+                 observer.observe(el);
+@@ -260,11 +274,13 @@ export function useStripReading(
+         start: computed(() => overflow.value === "" && !firstWhole.value),
+         end: computed(() => overflow.value === "" && !lastWhole.value),
+         width,
++        need,
+         rtl,
+         feather,
+         readDirection: () => {
+             if (strip.value) readDirection(strip.value);
+         },
++        seen: () => laidOut > 0 && since !== clock(),
+         pan,
+     };
+ }
+diff --git a/src/components/tabs/composables/useTabResponsive.ts b/src/components/tabs/composables/useTabResponsive.ts
+index a9327b0ad2b93fde831816a54082cae5f398f661..c33846478e7eca00e186b2b1fcd26293ee3b3c6a 100644
+--- a/src/components/tabs/composables/useTabResponsive.ts
++++ b/src/components/tabs/composables/useTabResponsive.ts
+@@ -1,46 +1,29 @@
+-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
++import { computed } from "vue";
+ import type { ComputedRef, Ref } from "vue";
+ import type { SegmentedTabOption, SegmentedTabsResponsive } from "../types";
+ 
+ /**
+- * Package-private composable for `SegmentedTabs.vue` (the
+- * roving-focus/responsive carve). The responsive-collapse concern
+- * (the `<Select>`-below-the-breakpoint fold) lives here, held under
+- * the no-god-module bound — the `useTabRovingFocus` colocation-sibling
+- * pattern. The SFC IMPORTS it and binds `stripValue`/`stripOptions`/`showMobileSelect`
+- * in its template + feeds `stripValue`/`stripOptions` to the indicator/roving concerns.
+- *
+- * Owns the `matchMedia((min-width: <breakpoint>))` lifecycle END-TO-END (the
+- * `onMounted`/`onBeforeUnmount` wiring lives HERE — a composable is a legitimate
+- * lifecycle-hook owner), so the SFC never re-declares the `mql` listener. It owns the SSR/desktop-first
+- * default, the mobile-only model fall-back, and the accessible name resolution.
++ * What `:responsive` says of the strip and of the Select it folds to: the options the strip
++ * draws, the value it marks, and the Select's name and class. When it folds is
++ * `useStripFold`'s.
+  */
+ export interface UseTabResponsiveParams<V extends string = string> {
+-    /** The `:responsive` prop — `false` | `true` | a tuning object. */
++    /** The `:responsive` prop: `false`, `true`, or a tuning object. */
+     responsive: () => boolean | SegmentedTabsResponsive<V>;
+-    /** The full option list (the mobile `<Select>` keeps ALL options). */
++    /** The full option list (the Select keeps all of them). */
+     options: ComputedRef<SegmentedTabOption<V>[]>;
+-    /** The single-select model (the strip value the collapse falls back off). */
+     model: Ref<V | undefined>;
+ }
+ 
+ export interface UseTabResponsiveReturn<V extends string = string> {
+-    /** The resolved responsive config, or `null` when `:responsive` is off. */
+-    responsiveCfg: ComputedRef<SegmentedTabsResponsive<V> | null>;
+-    /** The collapse breakpoint CSS length (default `"640px"`). */
+-    breakpoint: ComputedRef<string>;
+-    /** The desktop-strip option subset (falls back to the full list). */
+-    desktopOptions: ComputedRef<SegmentedTabOption<V>[]>;
+-    /** `true` at/above the breakpoint (the matchMedia state; SSR-default `true`). */
+-    isDesktop: Ref<boolean>;
+-    /** The value the STRIP renders (falls back off a mobile-only model). */
++    /** The tuning object, or `null` where `:responsive` is `true` or `false`. */
++    tuning: ComputedRef<SegmentedTabsResponsive<V> | null>;
++    /** The value the strip marks. */
+     stripValue: ComputedRef<V | undefined>;
+-    /** The options the STRIP renders (desktop subset when responsive, else full). */
++    /** The options the strip draws. */
+     stripOptions: ComputedRef<SegmentedTabOption<V>[]>;
+-    /** The accessible name for the mobile `<SelectTrigger>`. */
+-    mobileAriaLabel: ComputedRef<string>;
+-    /** `true` when the mobile `<Select>` should render (responsive + below breakpoint). */
+-    showMobileSelect: ComputedRef<boolean>;
++    /** The accessible name of the Select. */
++    selectLabel: ComputedRef<string>;
+ }
+ 
+ export function useTabResponsive<V extends string = string>(
+@@ -48,85 +31,25 @@ export function useTabResponsive<V extends string = string>(
+ ): UseTabResponsiveReturn<V> {
+     const { responsive, options, model } = params;
+ 
+-    const responsiveCfg = computed<SegmentedTabsResponsive<V> | null>(() => {
++    const tuning = computed(() => {
+         const r = responsive();
+-        if (r === false) return null;
+-        if (r === true) return {};
+-        return r;
++        return typeof r === "object" ? r : null;
+     });
+-    const breakpoint = computed(() => responsiveCfg.value?.breakpoint ?? "640px");
+-    const desktopOptions = computed(
+-        () => responsiveCfg.value?.desktopOptions ?? options.value,
+-    );
+-
+-    // SSR/desktop-first default; the matchMedia listener corrects on mount.
+-    const isDesktop = ref(true);
+-    let mql: MediaQueryList | null = null;
+-    function onMql(e: MediaQueryListEvent | MediaQueryList) {
+-        if ("currentTarget" in e && e.currentTarget && e.currentTarget !== mql) return;
+-        isDesktop.value = e.matches;
+-    }
++    const subset = computed(() => tuning.value?.desktopOptions ?? null);
++    const stripOptions = computed(() => subset.value ?? options.value);
+ 
+-    // The active value the strip renders — when the model points at a mobile-only
+-    // option (absent from `desktopOptions`), fall back to the first enabled desktop
+-    // option. A fully-disabled subset has no fabricated selection.
++    // A choice the strip's own subset leaves out marks the first enabled tab. A fully
++    // disabled subset has no fabricated selection.
+     const stripValue = computed(() => {
+-        if (!responsiveCfg.value) return model.value;
+-        const opts = desktopOptions.value;
+-        if (opts.some((o) => o.value === model.value)) return model.value;
+-        return opts.find((option) => !option.disabled)?.value;
++        if (!subset.value || subset.value.some((o) => o.value === model.value)) return model.value;
++        return subset.value.find((option) => !option.disabled)?.value;
+     });
+-    const stripOptions = computed(() =>
+-        responsiveCfg.value ? desktopOptions.value : options.value,
+-    );
+-    const mobileAriaLabel = computed(
++    const selectLabel = computed(
+         () =>
+-            responsiveCfg.value?.ariaLabel ??
++            tuning.value?.ariaLabel ??
+             options.value.find((o) => o.value === model.value)?.label ??
+             "Select",
+     );
+-    const showMobileSelect = computed(
+-        () => !!responsiveCfg.value && !isDesktop.value,
+-    );
+-
+-    let mounted = false;
+-    function bindMediaQuery() {
+-        mql?.removeEventListener("change", onMql);
+-        mql = null;
+-        if (
+-            !mounted ||
+-            !responsiveCfg.value ||
+-            typeof window === "undefined" ||
+-            !window.matchMedia
+-        ) {
+-            isDesktop.value = true;
+-            return;
+-        }
+-        mql = window.matchMedia(`(min-width: ${breakpoint.value})`);
+-        isDesktop.value = mql.matches;
+-        mql.addEventListener("change", onMql);
+-    }
+-
+-    watch([responsiveCfg, breakpoint], bindMediaQuery);
+-    onMounted(() => {
+-        mounted = true;
+-        bindMediaQuery();
+-    });
+-
+-    onBeforeUnmount(() => {
+-        mounted = false;
+-        mql?.removeEventListener("change", onMql);
+-        mql = null;
+-    });
+ 
+-    return {
+-        responsiveCfg,
+-        breakpoint,
+-        desktopOptions,
+-        isDesktop,
+-        stripValue,
+-        stripOptions,
+-        mobileAriaLabel,
+-        showMobileSelect,
+-    };
++    return { tuning, stripValue, stripOptions, selectLabel };
+ }
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 683abcb076c4bb5b55ef8633d46a275b418e396f..74410ced1a18c0ddd1881161cd71c1d85d7ee48d 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -88,7 +88,23 @@
+         flex-shrink: 0;
+     }
+ 
+-    /* A STRIP WHOSE TABS RUN PAST IT PANS THEM, as the dock run does, and only then
++    /* The Select's box has the strip's bounds, so it can ask for the strip's width
++       (useStripFold.ts). */
++    .segmented-tabs__mobile {
++        max-inline-size: 100%;
++        min-inline-size: 0;
++        flex-shrink: 0;
++    }
++
++    /* The strip and its Select each fade in as they take the other's place. */
++    @media (prefers-reduced-motion: no-preference) {
++        :is(.segmented-tabs, .segmented-tabs__mobile)[data-arriving] {
++            animation: segmented-tabs-arrive var(--duration-fast) var(--ease-standard);
++        }
++    }
++
++    /* A STRIP THAT NEVER FOLDS (`:responsive="false"`) AND WHOSE TABS RUN PAST IT PANS
++       THEM, as the dock run does, and only then
+        (`data-overflow`, `useStripOverflow`). Every tab keeps its whole label, the strip
+        keeps its selected tab in view (`useStripOverflow`: there from the first frame,
+        and gliding there when the choice changes or the strip or one of its tabs
+@@ -556,3 +572,9 @@
+         color: var(--foreground);
+     }
+ }
++
++@keyframes segmented-tabs-arrive {
++    from {
++        opacity: 0;
++    }
++}
+diff --git a/src/components/tabs/types.ts b/src/components/tabs/types.ts
+index 5b41ff385c28fed5dd4166311ffbccd2643b00c9..5e9618d1e5bac20104658b292fa1ab2b67313951 100644
+--- a/src/components/tabs/types.ts
++++ b/src/components/tabs/types.ts
+@@ -37,26 +37,18 @@ export type SegmentedTabsActivation = TabActivation;
+ export type SegmentedTabsOrientation = "horizontal" | "vertical";
+ 
+ export interface SegmentedTabsResponsive<V extends string = string> {
+-    /**
+-     * CSS length consumed inside `(min-width: <breakpoint>)`. BELOW it the
+-     * strip collapses to a `<Select>`; at/above it renders the tab strip.
+-     * Defaults to `"640px"` (Tailwind `sm:`).
+-     */
+-    breakpoint?: string;
+-    /**
+-     * Optional subset shown in the desktop strip (the mobile Select keeps the
+-     * full option list). Falls back to `options`.
+-     */
++    /** The options the strip shows, where it shows fewer than its Select, which keeps
++     *  every one. Falls back to `options`. */
+     desktopOptions?: SegmentedTabOption<V>[] | null;
+-    /** Accessible name for the mobile `<SelectTrigger>`. */
++    /** Accessible name for the Select's trigger. */
+     ariaLabel?: string;
+-    /** Class merged onto the mobile `<SelectTrigger>` only. */
++    /** Class merged onto the Select's trigger only. */
+     triggerClass?: HTMLAttributes["class"];
+ }
+ 
+ export interface SegmentedTabsProps<V extends string = string> {
+     options: SegmentedTabOption<V>[];
+-    /** Accessible name shared by the desktop strip and responsive Select. */
++    /** Accessible name shared by the strip and its Select. */
+     ariaLabel?: string;
+     /**
+      * The material — `pill` (DEFAULT, the glass capsule) or `underline` (the paper
+@@ -78,9 +70,9 @@ export interface SegmentedTabsProps<V extends string = string> {
+      */
+     orientation?: SegmentedTabsOrientation;
+     /**
+-     * Responsive collapse — below the breakpoint the strip becomes a `<Select>`.
+-     * `true` uses defaults; an object tunes the breakpoint, desktop subset, and
+-     * accessible name.
++     * A horizontal strip whose tabs do not fit its own box is a Select, and a strip again
++     * once they do, at any window width. `true` by default; an object tunes the strip's
++     * options and the Select's name and class. `false` never folds: the strip pans.
+      */
+     responsive?: boolean | SegmentedTabsResponsive<V>;
+     class?: HTMLAttributes["class"];
+diff --git a/tests/components/custom/tabs/segmented-tabs.test.ts b/tests/components/custom/tabs/segmented-tabs.test.ts
+index f89d8bdbcb163acc76ff112ee20d7ad85645fda0..e6e2366fc9a86b8267c12456ac36a58209b1e72a 100644
+--- a/tests/components/custom/tabs/segmented-tabs.test.ts
++++ b/tests/components/custom/tabs/segmented-tabs.test.ts
+@@ -362,12 +362,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
+         expect(tabIndexes()).toEqual(["0", "-1"]);
+     });
+ 
+-    it("projects a responsive desktop fallback through ARIA and roving focus", () => {
+-        vi.spyOn(window, "matchMedia").mockReturnValue({
+-            matches: true,
+-            addEventListener: vi.fn(),
+-            removeEventListener: vi.fn(),
+-        } as unknown as MediaQueryList);
++    it("projects the strip's own subset through ARIA and roving focus", () => {
+         const wrapper = mount(SegmentedTabs, {
+             props: {
+                 options: PANES,
+diff --git a/tests/components/custom/tabs/strip-fold.test.ts b/tests/components/custom/tabs/strip-fold.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..52208eca6d7998bbff8d2fa79231c74c8106c078
+--- /dev/null
++++ b/tests/components/custom/tabs/strip-fold.test.ts
+@@ -0,0 +1,201 @@
++// A strip its own box cannot hold is a Select, and a strip again once the box holds it.
++// happy-dom has no layout, so the lengths are stubbed: each tab is 100 px and the box around
++// the strip is `room`. A real engine's boxes are read in the lane's own witness.
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick } from "vue";
++import { Select, SelectContent } from "@glass/components/select";
++import { SegmentedTabs } from "@glass/components/tabs";
++
++const OPTIONS = ["Day", "Week", "Month"].map((label) => ({ label, value: label.toLowerCase() }));
++let room = 0;
++let observers: Stub[] = [];
++class Stub {
++    targets = new Set<Element>();
++    constructor(private tell: (entries: { target: Element; contentRect: { width: number; height: number } }[]) => void) {
++        observers.push(this);
++    }
++    observe(el: Element) {
++        this.targets.add(el);
++    }
++    unobserve(el: Element) {
++        this.targets.delete(el);
++    }
++    disconnect() {
++        this.targets.clear();
++    }
++    deliver() {
++        if (this.targets.size)
++            this.tell([...this.targets].map((target) => ({ target, contentRect: { width: room, height: 32 } })));
++    }
++}
++
++const isBox = (el: Element) => el.matches(".segmented-tabs, .segmented-tabs__mobile");
++const boxWidth = (el: HTMLElement): number => {
++    if (!isBox(el)) return 100;
++    const set = parseFloat(el.style.inlineSize || el.style.getPropertyValue("inline-size"));
++    return Math.min(room, Number.isNaN(set) ? 300 : set);
++};
++const wrappers: VueWrapper[] = [];
++
++beforeEach(() => {
++    observers = [];
++    vi.stubGlobal("ResizeObserver", Stub);
++    const get = (name: string, read: (el: HTMLElement) => number) =>
++        vi.spyOn(HTMLElement.prototype, name as "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
++            return read(this);
++        });
++    get("offsetWidth", boxWidth);
++    get("clientWidth", boxWidth);
++    get("offsetLeft", (el) => [...(el.parentElement?.querySelectorAll(".segmented-tab") ?? [])].indexOf(el) * 100);
++    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function () {
++        return { width: room, height: 32, left: 0, top: 0, right: room, bottom: 32, x: 0, y: 0 } as DOMRect;
++    });
++});
++afterEach(() => {
++    for (const w of wrappers.splice(0)) w.unmount();
++    vi.restoreAllMocks();
++    vi.unstubAllGlobals();
++});
++
++async function resize(px: number) {
++    room = px;
++    for (const o of [...observers]) o.deliver();
++    await nextTick();
++    // The boxes around a Select are watched from the next frame.
++    await new Promise((done) => requestAnimationFrame(done));
++    for (const o of [...observers]) o.deliver();
++    // A Select asks for the strip's width in the frame after a box around it grew.
++    await new Promise((done) => requestAnimationFrame(done));
++    await nextTick();
++}
++async function strip(px: number, props: Record<string, unknown> = {}) {
++    const w = mount(SegmentedTabs, { props: { options: OPTIONS, modelValue: "week", ariaLabel: "Range", style: "padding: 0px; border-width: 0px", ...props }, attachTo: document.body });
++    wrappers.push(w);
++    await nextTick();
++    await resize(px);
++    return w;
++}
++const form = (w: VueWrapper) => (w.find(".segmented-tabs__mobile").exists() ? "select" : "strip");
++
++describe("SegmentedTabs fold", () => {
++    it("is a strip where its tabs fit and a Select where they do not, by its own box", async () => {
++        expect(form(await strip(300))).toBe("strip");
++        const w = await strip(299 - 1);
++        expect(form(w)).toBe("select");
++        expect(w.get("button").attributes("aria-label")).toBe("Range");
++        expect(w.find(".segmented-indicator").exists()).toBe(false);
++    });
++
++    it("gives the Select the name a site gave the strip by reference", async () => {
++        const w = await strip(200, { ariaLabel: undefined, "aria-labelledby": "coming" });
++        expect(w.get("button").attributes("aria-labelledby")).toBe("coming");
++        expect(w.get("button").attributes("aria-label")).toBeUndefined();
++    });
++
++    it("comes back once its box holds the tabs, and not before", async () => {
++        const w = await strip(200);
++        await resize(280);
++        expect(form(w)).toBe("select");
++        await resize(320);
++        expect(form(w)).toBe("strip");
++        await resize(250);
++        expect(form(w)).toBe("select");
++    });
++
++    it("pans, and never folds, with responsive off; and never folds upright", async () => {
++        const w = await strip(200, { responsive: false });
++        expect(form(w)).toBe("strip");
++        expect(w.get(".segmented-tabs").attributes("data-overflow")).toBe("");
++        await w.setProps({ responsive: true });
++        await nextTick();
++        expect(form(w)).toBe("select");
++        await w.setProps({ responsive: false });
++        await nextTick();
++        expect(form(w)).toBe("strip");
++        expect(form(await strip(200, { orientation: "vertical" }))).toBe("strip");
++    });
++
++    it("reads the strip again when its options change", async () => {
++        const w = await strip(200);
++        await w.setProps({ options: OPTIONS.slice(0, 2) });
++        await resize(200);
++        expect(form(w)).toBe("strip");
++    });
++
++    it.each([
++        ["new options", { options: OPTIONS.slice(0, 2) }],
++        ["responsive off", { responsive: false }],
++        ["a turn upright", { orientation: "vertical" as const }],
++    ])("takes %s that came while its list was open once the list has left", async (_, change) => {
++        const w = await strip(200);
++        w.getComponent(Select).vm.$emit("update:open", true);
++        await w.setProps(change);
++        await resize(200);
++        expect(form(w)).toBe("select");
++        const list = w.getComponent(SelectContent);
++        w.getComponent(Select).vm.$emit("update:open", false);
++        await resize(200);
++        expect(form(w)).toBe("select");
++        list.vm.$emit("leaveFinished");
++        await nextTick();
++        await resize(200);
++        expect(form(w)).toBe("strip");
++    });
++
++    it("folds in a row that runs past its box, though its own box holds it", async () => {
++        const Row = defineComponent({
++            props: { beside: Boolean },
++            render() {
++                const style = { display: "flex", flexDirection: "row", flexWrap: "nowrap", padding: "0px" };
++                return h("div", { "data-row": "", style }, [
++                    h(SegmentedTabs, { options: OPTIONS, modelValue: "week", ariaLabel: "Range", style: "padding: 0px; border-width: 0px" }),
++                    this.beside ? h("i", { "data-beside": "" }) : null,
++                ]);
++            },
++        });
++        const strips = (el: Element) => (isBox(el) ? boxWidth(el as HTMLElement) : el.matches("[data-beside]") ? 60 : room);
++        const style = window.getComputedStyle.bind(window);
++        vi.spyOn(window, "getComputedStyle").mockImplementation((el) => {
++            const read = style(el);
++            return new Proxy(read, {
++                get: (_, key) => (key === "width" ? `${strips(el)}px` : Reflect.get(read, key, read)),
++            });
++        });
++        // Where each part is drawn, a slide or a scale in it, says nothing of its room.
++        vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
++            return new DOMRect(this.matches("[data-beside]") ? 900 : 0, 0, strips(this), 32);
++        });
++        vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
++            return strips(this);
++        });
++        vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
++            return this.matches(".segmented-tab") ? 100 : strips(this);
++        });
++        const w = mount(Row, { attachTo: document.body });
++        wrappers.push(w);
++        await nextTick();
++        await resize(340);
++        expect(form(w)).toBe("strip");
++        // happy-dom holds a MutationObserver's callback weakly, so a resize brings the reading.
++        await w.setProps({ beside: true });
++        await resize(340);
++        expect(form(w)).toBe("select");
++        await resize(380);
++        expect(form(w)).toBe("strip");
++        await resize(340);
++        expect(form(w)).toBe("select");
++        await w.setProps({ beside: false });
++        await resize(340);
++        expect(form(w)).toBe("strip");
++    });
++
++    it("keeps the keyboard on the control", async () => {
++        const w = await strip(300);
++        w.get<HTMLElement>('[tabindex="0"]').element.focus();
++        await resize(200);
++        expect(document.activeElement).toBe(w.get("button").element);
++        await resize(300);
++        expect(document.activeElement).toBe(w.get('[tabindex="0"]').element);
++    });
++});
+diff --git a/tests/gates/tabs-seam.test.ts b/tests/gates/tabs-seam.test.ts
+index 8562cb70dca2f9c07af0b5b7b0a33fea2eeb042e..057c8d4bfbbcd76c095d3aea5ae28b0aa8a7fb5a 100644
+--- a/tests/gates/tabs-seam.test.ts
++++ b/tests/gates/tabs-seam.test.ts
+@@ -16,7 +16,7 @@
+ //   (c) NODE COUNT. The underline rendered ZERO indicator elements (`v-if="!isUnderline"`)
+ //       and drew a `::before` instead — two engines, one of which produced no indicator
+ //       at all under `semantics="toggle"`. Exactly one node, always, with the
+-//       responsive collapse CARVED because zero is correct there: that branch renders a
++//       fold to a Select CARVED because zero is correct there: that branch renders a
+ //       `<Select>` and no strip at all.
+ //   (d) NO ANCHOR PATH. The second engine was CSS anchor positioning behind an
+ //       `@supports not` arm that substituted a static border — a fallback hiding a dead
+@@ -160,19 +160,18 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
+             );
+         });
+ 
+-        it("CARVED: the responsive collapse renders zero, because it renders a Select instead", () => {
++        it("CARVED: the fold renders zero, because it renders a Select instead", () => {
+             const wrapper = mount(SegmentedTabs, {
+-                props: { options: OPTIONS, modelValue: "one", responsive: true },
++                props: { options: OPTIONS, modelValue: "one" },
+             });
+-            // jsdom `matchMedia` reports no match, so the strip branch renders; the
+-            // carve is asserted as a STRUCTURAL fact about the two branches rather
+-            // than by faking a viewport: the mobile branch has no indicator in it.
++            // There is no layout here, so the strip renders; the carve is a STRUCTURAL
++            // fact about the two branches: the Select's has no indicator in it.
+             const source = readFileSync(
+                 join(process.cwd(), "src/components/tabs/SegmentedTabs.vue"),
+                 "utf8",
+             );
+             const mobile = source.slice(
+-                source.indexOf("v-if=\"showMobileSelect\""),
++                source.indexOf("v-if=\"folded\""),
+                 source.indexOf("v-else"),
+             );
+             expect(mobile).not.toContain("segmented-indicator");
+diff --git a/tests/styles/layout-canon.test.ts b/tests/styles/layout-canon.test.ts
+index 15c891ff1ed3e2560eecd8d97199d9c6ed26ea42..5ca6abefd189bfb89f2cba4566b3359c11617e9c 100644
+--- a/tests/styles/layout-canon.test.ts
++++ b/tests/styles/layout-canon.test.ts
+@@ -315,15 +315,6 @@ describe("G-FORK-CENSUS — the seat law and the fork rubric (BK #59)", () => {
+         expect([...heights].sort()).toEqual(["30rem"]);
+     });
+ 
+-    it("no duplicated DOM tree survives — the family switcher is ONE control", () => {
+-        // `responsive` swapped the mounted strip for a <Select> below a width: a
+-        // second subtree for one control, and a different interaction model besides.
+-        const offenders = DEMO_FILES.filter((f) =>
+-            /<SegmentedTabs[\s\S]*?\sresponsive[\s\n>]/.test(strip(read(f))),
+-        );
+-        expect(offenders).toEqual([]);
+-    });
+-
+     it("the chassis and the shell carry ZERO viewport-keyed Tailwind variants", () => {
+         // The overlay class is exempt by enumeration and by mechanism — a portaled
+         // Sheet's container IS the viewport, so a viewport variant on it is not a

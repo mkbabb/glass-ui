@@ -1,0 +1,121 @@
+diff --git a/src/components/_shared/control.ts b/src/components/_shared/control.ts
+index 331a844beb0988804f8415d5ce3a8d0e751dcd39..496ac989d5e9d0d9baf3c89a450a78bfe19ce6f3 100644
+--- a/src/components/_shared/control.ts
++++ b/src/components/_shared/control.ts
+@@ -10,25 +10,6 @@
+ 
+ export type ControlSize = "sm" | "md" | "lg";
+ 
+-/* [2026-08-25 · BK #42 W-SEARCH] ~~`controlSizeClasses` + `controlSizeClass(size)`~~ —
+- * DELETED, and the deletion was not this unit's idea: `G-OVERFIT`'s EXPORT-REACH arm
+- * REDded the moment `SearchBar.vue` went, naming the function as "referenced nowhere
+- * outside its own module AND ships on no published subpath". `SearchBar` was its ONLY
+- * call site in the entire tree — measured, not assumed — so it went from one caller to
+- * zero in a single act. CWT-2 §SEARCH had already listed it for deletion ("the
+- * `controlSizeClass` re-export (F11)", the ROUND-1 shim), which is the same finding
+- * reached from the other end.
+- *
+- * NOTHING IS LOST, AND THIS IS THE PART WORTH READING. The function emitted two
+- * arbitrary-property utilities, `[--control-pill-h:…]` and `[--control-pill-text:…]`.
+- * Those CSS SEAMS are untouched and still live: `.input-bar`
+- * (`styles/utilities/components.css:33,60`) and `.control-pill`
+- * (`glass/control-surfaces.css:28,56`) both read them WITH FALLBACKS, so a consumer
+- * that wants a size rung sets the property and gets it. What died is a Tailwind-class
+- * string-builder wrapping a two-line lookup — a `md` rung that emitted the empty
+- * string, which is the tell: a "size axis" whose default value is no bytes at all was
+- * a lookup table pretending to be an API. */
+-
+ /** The state axis every binary control exposes. */
+ export interface ControlProps {
+     invalid?: boolean;
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index bc1b399f1908663f70015daee0429b888193a79b..88e976f404607e8757ecd35a235cd85132b19b31 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -31,14 +31,8 @@
+            font reads `--control-text`, the inline padding scales — so ONE override
+            grows the field's height + padding + font in lockstep. Desktop default is
+            the identity. */
+-        /* The height reads the `--control-pill-h` element-
+-           override seam, DEFAULTING to the cohort `--control-h-md` so a bare
+-           control keeps its default size. The shared `controlSizeClass(size)`
+-           (_shared/control.ts) re-points the seam per rung
+-           (sm→`--control-h-sm`, lg→`--control-h-lg`), so the `size` prop retunes
+-           the field height WITHOUT a recipe fork — ONE substitution rung, the
+-           cohort is still the source. */
+-        height: var(--control-pill-h, var(--control-h-md));
++        /* One field at another height sets `--control-h-md` on itself. */
++        height: var(--control-h-md);
+         /* A field: the control corner, bounded at the pill (_shared/field/control.css). */
+         border-radius: min(var(--radius-control), var(--radius-pill));
+         /* The resting field edge reads as an enclosed control at rest
+diff --git a/src/styles/utilities/components.css b/src/styles/utilities/components.css
+index 84f53518f9b7c5cbe347fb371505f500f4882ec6..2685eb1831b8c6056e970a5f67f84c728105b84d 100644
+--- a/src/styles/utilities/components.css
++++ b/src/styles/utilities/components.css
+@@ -23,14 +23,9 @@
+         backdrop-filter: var(--glass-blur-floating);
+ 
+         padding: 0 0.75rem;
+-        /* The height reads the shared `--control-pill-h`
+-           element-override seam (the SAME rung `.input-pill` reads), DEFAULTING to
+-           `--control-h-sm` so a bare search bar is byte-identical to the
+-           2.25rem pill. `controlSizeClass(size)` (_shared/control.ts) re-points
+-           the seam per rung (sm→`--control-h-xs`-ish via the cohort, lg→`--control-h-lg`),
+-           so the SearchBar/FuzzySearch `size` prop retunes the field height WITHOUT a
+-           recipe fork — ONE substitution rung, the cohort is still the source. */
+-        height: var(--control-pill-h, var(--control-h-sm));
++        /* A field's height, as `.input-pill` reads it. One bar at another height sets
++           `--control-h-md` on itself (`--control-h-md: var(--control-h-sm)` for 36 px). */
++        height: var(--control-h-md);
+         max-width: var(--max-width-input);
+         width: 100%;
+         /* The ring at rest (`.focus-ring`). */
+@@ -53,7 +48,7 @@
+            seam so a consumer retunes the seated-field face in ONE write, defaulting
+            to `var(--font-mono, monospace)`. The seat rung
+            itself (`.input-bar`, above) is already the P3 "seated field-chrome rung"
+-           — reading the shared `--control-pill-*` cohort + the floating glass rung;
++           — reading `--control-h-md`, `--control-pill-text` and the floating glass rung;
+            this token completes the ask's `--input-bar-font` half. */
+         font-family: var(--input-bar-font, var(--font-mono, monospace));
+         /* The field font reads the shared `--control-pill-text`
+diff --git a/tests-visual/customizability.spec.ts b/tests-visual/customizability.spec.ts
+index f51b5a3ffb554966252b468fb3cecf3d1485b6de..ec46cde207a1029933487b46a0440dc92eabecbd 100644
+--- a/tests-visual/customizability.spec.ts
++++ b/tests-visual/customizability.spec.ts
+@@ -199,10 +199,10 @@ test.describe("customizability (the golden default + the prop/token retune casca
+ 
+         // ── (4) BC.W-CONTROL-CUSTOM — the input-register size axis retunes the cohort directly ──
+         // The control arm (Mechanism §39): a bare <Input> = the golden default; the size axis
+-        // (controlSizeClass: sm→`--control-pill-h:var(--control-h-sm)` + `--control-pill-text:
+-        // var(--control-text-sm)`, lg→`--control-pill-h:var(--control-h-lg)`) visibly retunes the
+-        // height + font on the `.input-pill` recipe seam. We apply the SAME element-level token
+-        // overrides the prop emits onto a real rendered input and read the resolved deltas — the
++        // (sm: `--control-h-md: var(--control-h-sm)` and `--control-pill-text:
++        // var(--control-text-sm)`; lg: `--control-h-md: var(--control-h-lg)`) visibly retunes the
++        // height + font on the `.input-pill` recipe seam. We apply those element-level token
++        // overrides to a real rendered input and read the resolved deltas — the
+         // three rungs (sm < default < lg) are MEASURABLY distinct, all on the `--control-h-*` cohort.
+         test(`${mode}: the input size axis (sm < default < lg) retunes the box height + font on the cohort — /forms/inputs`, async ({
+             page,
+@@ -213,7 +213,7 @@ test.describe("customizability (the golden default + the prop/token retune casca
+             expect(await input.count(), `${mode}: no input matched`).toBeGreaterThan(0);
+ 
+             // Read the bare (default) golden rung, then apply the sm / lg element-level token
+-            // overrides (exactly what controlSizeClass(size) emits) and re-read.
++            // overrides and re-read.
+             const read = async () => ({
+                 h: await readPx(input, "height"),
+                 f: await readPx(input, "font-size"),
+@@ -222,8 +222,8 @@ test.describe("customizability (the golden default + the prop/token retune casca
+                 await input.evaluate(
+                     (node, { h, t }) => {
+                         const el = node as HTMLElement;
+-                        if (h) el.style.setProperty("--control-pill-h", h);
+-                        else el.style.removeProperty("--control-pill-h");
++                        if (h) el.style.setProperty("--control-h-md", h);
++                        else el.style.removeProperty("--control-h-md");
+                         if (t) el.style.setProperty("--control-pill-text", t);
+                         else el.style.removeProperty("--control-pill-text");
+                     },

@@ -1,0 +1,187 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d308996b107c22290c5d3360bd350ee10171671f..28a7377f143972c312e9f474033f21fb9cafd3b3 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -225,6 +225,17 @@ box holds it.
+   `useSpringMount` with its types `SpringPreset`, `UseSpringMountOptions` and
+   `SpringMountRef`, and the `vReveal` directive.
+ 
++### Strips, pagers, sliders and plates
++
++- **A SegmentedTabs strip that does not fit is a Select, by default.** The strip's own box decides, so one in a narrow panel folds on a wide screen, and it is a strip again when the box has room for its tabs. In a flex row its neighbours give way first, and then it folds. A strip in a box of its own, under a label or in a grid, a table or a wrapping row, folds the same way, so no box is run past for a strip's sake, up to one that scrolls or is placed. The change is made before anything is drawn, the form that arrives fades in, and the keyboard's focus stays on the control. The `breakpoint` option is gone: it read the window. `:responsive="false"` keeps the strip a strip, and it pans its tabs as before. A vertical strip never folds.
++- **PagerDots draws the dots its seat holds**, windowed round the active one. A rail sized by its content (`max-content`) still draws them all, until it has a `max-inline-size`. A rail that ran out of room used to shrink every dot. `windowFit` is gone. Each dot's name carries the count: "Go to slide 3 of 20".
++- **A Slider takes the same room on a touch screen as under a mouse.** Its 44px target lies round the band, as every other control's does, and ends at a neighbour's edge. A label that names a control no longer cuts its target, and `LabeledField` keeps a 44px line for a slider on touch. It used to be the slider's own box, so a slider was 44px tall on a phone and 12, 20 or 28 on a desk. `--slider-touch-target` is gone.
++- **The rung classes paint and place nothing.** `glass-wash`, `glass-quiet`, `glass-resting`, `glass-floating`, `glass-overlay` and `glass-card` no longer set `position: relative` or a corner, so a `fixed`, `absolute` or `sticky` element of yours can wear one, with its own radius. `Surface` and glass's own parts have the position and the corner they had.
++- **`text-sm` and `text-xs` are Tailwind's again**, 14px and 12px. Glass's theme cleared both, so the classes did nothing and the text kept its parent's size.
++- **`--control-pill-h` is `--control-h-md`**, beside `--control-h-sm` and `--control-h-lg`. An element that wears `input-bar` is 40px tall, from 36.
++- **The scroll latch takes a `foot`**: the height of a bar stuck at the foot of the page, as `inset` is the top bar's. A unit under that bar is out of view. It is 0 by default.
++- **`PopoverContent` takes `collisionPadding`**, as `TooltipContent` does: how far it keeps from the screen's edges, one number or one a side. It is 16 by default, which is what it kept.
++
+ ## 11.5.0 — the date is set at the tag
+ 
+ A minor on 11.4.1. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
+diff --git a/DESIGN.md b/DESIGN.md
+index cde9259508f8a9f511e3ee41fd88345b14ff78d5..33e94ecfee0a252d1c4d1869b5ae4f1b8ce077cf 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -524,7 +524,7 @@ Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dar
+ 
+ `@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), clamps it upward by the measured backdrop luminance into `--glass-veil-rest` → `--glass-veil-rung`, mixes that into `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
+ 
+-It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining.
++It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining. The tier classes keep the same rule: they set no position and no corner. `<Surface>` sets both (`.glass-surface`, `surface-axis.css`), under any class of the site's.
+ 
+ That omission is the stacking contract. A plate sharing a box with an `absolute inset-0` decorative layer — a canvas, an aurora, an atmosphere — takes its own positioning **plus** a `--z-content` rung, or the positioned sibling paints over it: a positioned `z-auto` element paints at CSS 2.1 Appendix E step 8, static in-flow content at step 7. The rungs are `--z-behind` / `--z-background` / `--z-content` in `tokens/scheme-motion.css`; see [Z-Index Stack](#z-index-stack).
+ 
+@@ -582,7 +582,7 @@ content/footer regions contribute one intentional gap without a default divider.
+ 
+ ### Convenience shorthands
+ 
+-- `.glass-card`—**static surface utility**: `.glass-resting` + `border-radius: var(--radius-card)` + offset card shadow. Card remains a static content group; explicit Button or Link descendants own commands.
++- `.glass-card`—**static surface utility**: `.glass-resting` + offset card shadow, with the corner the element's own. Card remains a static content group; explicit Button or Link descendants own commands.
+ - `.glass-pill`—`.glass-resting` + pill radius + press feedback (scale 0.97 on active)
+ - `.cartoon-surface`—**the static cartoon decoration utility** (`src/styles/utilities/components.css`), composed by `<Card cartoon>`: a 2px inked bezel and layered-offset cel-shadow stamp. It composes over the Surface-owned material and is not a surface-axis member.
+ 
+diff --git a/MIGRATION.md b/MIGRATION.md
+index ce08c992c663603c05d9e2ee87e27603b97e28b1..6031818348f8d128a94971297ac58519d3be26ae 100644
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -785,6 +785,89 @@ sets those three on its root reaches every control, mark and surface.
+   surface of your own mounts with Vue's `Transition` on glass's `--spring-*` tokens, or drives
+   `useSpring`.
+ 
++### Strips, pagers, sliders and plates
++
++- **`breakpoint`**, of SegmentedTabs' `responsive`, is removed, and a horizontal strip folds to
++  its Select by default. The strip's own box decides, at any window width, so take the option
++  out. A strip you had left without `responsive` now folds where it used to pan. Read a test
++  that looks for its tabs on a narrow screen, and give a strip that must stay one
++  `:responsive="false"`.
++
++  ```diff
++  - <SegmentedTabs v-model="view" :options="views" :responsive="{ breakpoint: '900px' }" />
++  + <SegmentedTabs v-model="view" :options="views" />
++  - <SegmentedTabs v-model="day" :options="days" />
++  + <SegmentedTabs v-model="day" :options="days" :responsive="false" />
++  ```
++
++  In a flex row what stands beside the strip gives way first: text wraps, a title is cut short.
++  Once it can give no more, the strip folds. The same goes for a strip in a box of its own,
++  under a label say, in a row, a wrapping row, a grid or a table: a box that ran past its room
++  for the strip's sake no longer does. A strip that fills the rest of a row takes `flex-1` and not `w-full`, which
++  asks for the whole row and so is always a Select beside another part.
++
++  Two boxes have room without end: one that takes its width from the strip in a row that
++  scrolls sideways, as a dock's seats do, and an `absolute` or `fixed` box with no width. A
++  strip there stays a strip until that box has a `max-inline-size`. In a scrolling box itself a
++  strip folds once it is wider than the box.
++
++  A folded strip with `semantics="tabs"` has no tablist and no tabs. Your `role="tabpanel"`
++  elements still show, named by whatever you gave them, so give each an `aria-label` if its
++  name came from its tab, or keep the strip with `:responsive="false"`.
++
++- **`windowFit`**, of PagerDots, is removed. The rail draws the dots its seat holds. Delete the
++  prop, with whatever worked out its number. To show fewer dots than would fit, narrow the
++  rail. A seat that takes its size from the rail (`max-content`, `fit-content`, an `absolute`
++  box with no width) holds every dot, so a rail there needs the bound, or it can run off a
++  phone's screen:
++
++  ```diff
++  - <PagerDots class="pager" :window-fit="5" … />
++  + <PagerDots class="pager" … />
++  + .pager {
++  +     max-inline-size: calc(5 * (var(--pager-hit-cell) + var(--pager-rail-gap)) - var(--pager-rail-gap) + 2 * var(--space-atom));
++  + }
++  ```
++
++  The last term is the plate's padding, and a rail with `:ring="false"` has none. A dot with no `slideLabel` is named "Go to slide 3 of 20", where it
++  was "Go to slide 3": change a test that finds one by its name.
++
++- **`--slider-touch-target`** is removed. On a touch screen a slider's target is 44px round its
++  band and takes no room, so the slider is as tall there as under a mouse: 12, 20 or 28px, from
++  44. The target ends at a button, a link or another slider beside it, and at the edge of a box
++  that clips. Delete a rule that sets the token, and one that gave the 44px box back (a negative
++  margin, a smaller token). `LabeledSlider` and a Slider in `LabeledField` keep a 44px line and
++  need nothing. A row of your own holds the room itself where something to press stands within
++  16px of the band, where the row clips, or where the page relied on the box for its spacing:
++
++  ```diff
++  - .row { --slider-touch-target: 2.75rem; }
++  + .row { min-block-size: var(--touch-target); align-items: center; }
++  ```
++
++- **`.glass-wash`, `.glass-quiet`, `.glass-resting`, `.glass-floating`, `.glass-overlay` and
++  `.glass-card`** set no `position` and no corner. An element of yours that wears one and holds
++  a positioned child, or counted on the plate's corner, says so itself:
++
++  ```diff
++  - <aside class="glass-floating p-4">
++  + <aside class="glass-floating relative rounded-card p-4">
++  ```
++
++  `rounded-card` is the corner they gave. A `z-index` or an offset (`top`, `inset`) on such an
++  element needs the `relative` too. A rule that undid theirs (`position: fixed !important`
++  on a plate) can lose its `!important`. `Surface`, `Card` and the other parts are as they were.
++
++- **`--control-pill-h`** is renamed `--control-h-md`. The value is the same, 40px. `input-bar`
++  read `--control-h-sm`, 36px, and reads this now; set `--control-h-md: var(--control-h-sm)` on
++  a bar to keep its height.
++
++- **`text-sm` and `text-xs`** are no longer cleared by glass's theme, so `text-sm` is
++  Tailwind's 14px on a 20px line and `text-xs` its 12px on 16. Each did nothing before, and the
++  text was its parent's size. Look at every element that wears one: keep it if you want that
++  size, delete it if you liked the page as it was, or write `text-small` or `text-caption` for
++  glass's own step.
++
+ ### Every theme name and utility that leaves
+ 
+ One row a name: these are the names Tailwind knew from `@mkbabb/glass-ui/styles`. The sections
+@@ -805,6 +888,8 @@ above say more.
+ | `--radius-panel` | `--radius-surface` |
+ | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
+ | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
++| `--text-sm` | your Tailwind has its own, 14 px; or `text-small` |
++| `--text-xs` | your Tailwind has its own, 12 px; or `text-caption` |
+ 
+ ## 11.5.0
+ 
+diff --git a/README.md b/README.md
+index b44482baca48e293f5bef0286e016bdc111eb55a..eba9c26ec6104533bf771b24fcb277c63416df45 100644
+--- a/README.md
++++ b/README.md
+@@ -230,6 +230,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
+ | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
+ 
++A tier class paints. It sets no position and no corner, so an element of yours that is `fixed`, `absolute` or `sticky` wears one as it is, with its own radius (`rounded-card` is the corner a plate takes). `Surface` is the same plate with both: the card's corner, and a box that holds a positioned child.
++
+ **Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+ 
+ **A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
+@@ -290,7 +292,7 @@ Set it where the tokens resolve, on `:root`, or on `:host` in a shadow root that
+ 
+ ## Typography
+ 
+-Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. The `@theme` block in `theme.css` maps these to Tailwind's `--font-size-*` tokens, so `text-sm` / `text-lg` adopt the golden-ratio scale.
++Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. `text-xs`, `text-sm`, `text-base` and the rest of Tailwind's own steps keep Tailwind's sizes in your site (`text-sm` is 14px on a 20px line); glass's parts use none of them, so your theme's `--text-*` never resizes a part.
+ 
+ ## Target size
+ 
+@@ -302,12 +304,15 @@ below 1 can drop a control under the floor. `[data-control-target]` is the
+ attribute opt-in — one shared rule in `styles/utilities/responsive.css` floors
+ both axes of any element wearing it under coarse pointer, and you can put it on
+ your own interactive faces. Glass's own controls (Button, the Select trigger,
+-Timeline's marks, ExpandableContainer's toggle, SortableList's handle) take the target
++Timeline's marks, ExpandableContainer's toggle, SortableList's handle, the Slider) take the target
+ as a hit area around them instead. On touch each keeps the size its own tokens or your
+ `height` give it, a finger lands on it up to 22px from its centre, and the area adds
+ nothing to a scroller's width. Beside another control the area stops at that control's
+ edge, so a press on what a control paints is always that control's; leave 44px between
+-centres where each should have its full target. A scroller or an
++centres where each should have its full target. A `label` that names the control doesn't stop it.
++A Slider at `sm` is 12px tall, so its area is most of its target: give a slider's row
++`min-block-size: var(--touch-target)` where a button or a link stands closer than that, or where
++the row clips. `LabeledField` holds that room for you. A scroller or an
+ `overflow: hidden` box cuts the area where it cuts the control, and so does `overflow: hidden`
+ on the control itself. A Button is never shorter than its `size`,
+ on touch as with a mouse (50px and 40px at `md`), so `h-8` alone doesn't shrink one:
