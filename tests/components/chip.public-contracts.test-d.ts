@@ -13,6 +13,10 @@ const removableChip = {
     removeLabel: "Remove filter",
 } satisfies ChipProps;
 
+const groupChip = { mode: "selectable", sign: true, modelValue: "indeterminate" } satisfies ChipProps;
+
+// @ts-expect-error some is told by the sign's shape, so it needs one
+const unsignedSome = { mode: "selectable", modelValue: "indeterminate" } satisfies ChipProps;
 // @ts-expect-error static chips do not own selection state
 const statefulStaticChip = { modelValue: true } satisfies ChipProps;
 // @ts-expect-error action chips are not form selection controls
@@ -27,6 +31,8 @@ const removableSelectionChip = { mode: "selectable", removeLabel: "Remove filter
 export type ChipContractFixtures = [
     typeof staticChip,
     typeof selectableChip,
+    typeof groupChip,
+    typeof unsignedSome,
     typeof actionChip,
     typeof removableChip,
     typeof statefulStaticChip,

@@ -64,6 +64,15 @@ A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill
 `--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
 single value draws only with `knob`. Set either on the Slider or on any ancestor.
 
+A Slider with few values can draw each as a dot: `stops`, or `stops="auto"` for 16 or fewer. Its `stop`
+slot puts a mark in a dot's seat and its `word` slot a word under it:
+
+```vue
+<Slider v-model="detail" :max="2" stops :value-text="(v) => LEVELS[v]" aria-label="Detail">
+    <template #word="{ value }">{{ LEVELS[value] }}</template>
+</Slider>
+```
+
 The fonts come in two optional entries. `styles/font-files` declares Plus
 Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
 file, so your bundler copies the files and the browser downloads a face only

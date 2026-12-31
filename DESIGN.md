@@ -1311,6 +1311,17 @@ token on a wrapper or on the slider in any layer, or on an unlayered `:root`; a 
 override inside `@theme` or `@layer glass-overrides` loses. The table above is the
 default paint.
 
+**A Slider with stops** (`stops`, off by default) draws each value it can rest on. Its band is
+the rung's plus `--slider-expand-outset`, so 20, 28 and 36 px, and its length is
+`band + (stops − 1) × pitch`, where the pitch is half the band plus a dot of 4, 6 or 8 px: 14, 20
+and 26 px. A mark in the seat makes the pitch 22, 30 and 38 px, and words make it 72, or
+what the widest pair needs to stand 12 px clear; `--slider-stop-pitch` sets another. Words that
+would come within 8 px, in a narrow row or at a set pitch, are left out: every second is kept, or every
+third, and so on, with the last always. Closer than half the band plus half a dot, where a dot
+would touch the fill's cap, no dot is drawn. A dot is `--foreground` ahead of the value and
+`--background` at 64% on the fill, 3:1 or more in both themes; a site with a pale fill sets
+`--slider-stop-passed`.
+
 ### Slider keep-dock-open contract
 
 A `<Slider>` inside a `<GlassDock>` always holds its dock; it has no prop to turn that off. The contract is pointer-anchored:

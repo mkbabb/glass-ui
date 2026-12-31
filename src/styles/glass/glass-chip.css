@@ -56,7 +56,7 @@
     /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
        selection, so a full-width Chip never runs wider than its box. The capsule draws
        no border, so the border colour here and in the contrast arm paints nothing. */
-    .glass-chip[data-mode="selectable"][data-state="on"] {
+    .glass-chip[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
         --chip-flood-t: 1;
         background-color: var(--accent-band);
         border-color: var(--accent-edge);
@@ -134,6 +134,48 @@
         block-size: var(--ui-glyph);
     }
 
+    /* THE SIGN (`sign`), for a Chip that stands for a group: a plus for none of it, a minus
+       for some, a tick for all, in the word's ink. Some and all share the chosen look, so
+       the shape alone tells them apart. The three lie in one seat, 16px at the medium size:
+       the old one fades where it is as the new one fades in and grows. */
+    .glass-chip__sign {
+        flex: none;
+        inline-size: 1.15em;
+        block-size: 1.15em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.25;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .glass-chip__sign > path {
+        --_sign-clock: var(--engage-control-engage-release) var(--ease-standard);
+        opacity: 0;
+        scale: 0.6;
+        transform-origin: 8px 8px;
+        transition:
+            opacity var(--_sign-clock),
+            scale 0s linear var(--engage-control-engage-release);
+    }
+
+    .glass-chip[data-state="off"] [data-sign="none"],
+    .glass-chip[data-state="indeterminate"] [data-sign="some"],
+    .glass-chip[data-state="on"] [data-sign="all"] {
+        opacity: 1;
+        scale: 1;
+        transition:
+            opacity var(--_sign-clock),
+            scale var(--_sign-clock);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .glass-chip__sign > path {
+            scale: 1;
+            transition: opacity var(--_sign-clock);
+        }
+    }
+
     .glass-chip__content {
         min-inline-size: 0;
     }
@@ -170,10 +212,10 @@
     .dark .glass-chip--interactive {
         --_chip-step: 8%;
     }
-    .glass-chip--interactive[data-mode="selectable"][data-state="on"] {
+    .glass-chip--interactive[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
         --_chip-face: var(--accent-band);
     }
-    .dark .glass-chip--interactive[data-mode="selectable"][data-state="on"] {
+    .dark .glass-chip--interactive[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
         --_chip-step: 10%;
         --_chip-toward: var(--background);
     }
@@ -181,7 +223,7 @@
         .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled]) {
             background-color: color-mix(in oklab, var(--_chip-face), var(--_chip-toward) var(--_chip-step));
         }
-        .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled], [data-state="on"]) {
+        .glass-chip.glass-chip--interactive:hover:not(:disabled, [data-disabled], [data-state="on"], [data-state="indeterminate"]) {
             color: var(--muted-foreground-strong);
         }
     }
@@ -192,7 +234,7 @@
             var(--_chip-toward) calc(2 * var(--_chip-step))
         );
     }
-    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled], [data-state="on"]) {
+    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled], [data-state="on"], [data-state="indeterminate"]) {
         color: var(--foreground);
     }
 
@@ -244,7 +286,7 @@
     }
 
     @media (prefers-contrast: more) {
-        .glass-chip[data-mode="selectable"][data-state="on"] {
+        .glass-chip[data-mode="selectable"]:is([data-state="on"], [data-state="indeterminate"]) {
             border-color: color-mix(
                 in srgb,
                 var(--foreground) 28%,
