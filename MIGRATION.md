@@ -72,6 +72,7 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 | | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line |
 | `GlassDock` events | none, before or now. Its ref keeps eight: `expanded`, `isPinned`, `isHeld`, `isTransitioning`, `expand`, `collapse`, `keepOpen`, `release`. `graspHeld` is gone from it; `data-held` on the dock says the same |
 | `Popover` `keep-dock-open` | not read: a popover, menu, select or sheet opened inside a dock holds it open by itself. One opened by a control you teleport in still needs `keepOpen()` and `release()`, or `DockOutlet` |
+| a press outside waited while `keepOpen()` held the dock | the press folds it; `keepOpen()` holds off the wait after a leave alone |
 | `DockControl` `as`, `as-child` | not props any more. `as="a"` with an `href` still works; `as-child` does not |
 | `DockSeparator` `anchor` | gone |
 | `DockLayerGroup` `orientation`, `switcher-position`, `motion` | gone: it takes its dock's axis |

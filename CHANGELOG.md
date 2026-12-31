@@ -26,6 +26,8 @@ MIGRATION.md's section for this version lists each, and moves a dock from that p
 - **A dock a hover opened folds 2.4 s after the pointer leaves it**, and one a press opened after
   6 s (`--dock-linger`).
 - **A menu, select, popover, dialog or sheet opened from a dock holds it open** by itself.
+- **A press outside folds the dock even while `keepOpen()` holds it.** A hold now answers the wait
+  after a leave, and nothing else.
 - **`ControlsDock`**, new: a corner dock for up to six controls. **`DockOutlet`**, new: it puts a
   page's controls in a dock elsewhere in the tree, with the dock's context.
 - **A run is announced once**, as in 11.4.2, and a nested dock leaves it to the dock that holds
