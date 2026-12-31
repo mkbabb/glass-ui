@@ -1,0 +1,261 @@
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -275,13 +275,16 @@
+     };
+ });
+ 
+-// The frost sampler takes the plate's fade, and while a later layer covers the sheet it
+-// stands with the sheet's own scrim, under the plate.
++// The frost sampler takes the plate's fade, and the plate's corners where a site gives it
++// its own (`readCorners`), and while a later layer covers the sheet it stands with the
++// sheet's own scrim, under the plate.
++const plateCorners = ref<string>();
+ const haloStyle = computed<CSSProperties | undefined>(() =>
+-    fade.value === null && !layer.covered.value
++    fade.value === null && !layer.covered.value && !plateCorners.value
+         ? undefined
+         : {
+               ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
++              ...(plateCorners.value ? { "--_plate-corners": plateCorners.value } : {}),
+               ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
+           },
+ );
+@@ -479,6 +482,44 @@
+     flush: "post",
+     immediate: true,
+ });
++// THE SAMPLER'S CORNERS. The stylesheet gives it the corners glass gives the plate, by the
++// same role and the same `data-flush`. A site can give the plate others by a class, and the
++// sampler is no child that could inherit them, so where the two differ it takes the plate's
++// drawn corners: read with the gap, and once a change of it, of the class or of the edge has
++// rendered. A site that sets the sampler's own corners still wins.
++const cornersOf = (el: Element) => {
++    const s = getComputedStyle(el);
++    const all = [
++        s.borderTopLeftRadius,
++        s.borderTopRightRadius,
++        s.borderBottomRightRadius,
++        s.borderBottomLeftRadius,
++    ].map((corner) => corner.split(" "));
++    return `${all.map((c) => c[0]).join(" ")} / ${all.map((c) => c[1] ?? c[0]).join(" ")}`;
++};
++function readCorners() {
++    const plate = resolveContentEl();
++    const halo = sibling(plate?.nextElementSibling ?? null, "glass-graded-halo");
++    if (!plate || !halo) return;
++    const copied = halo.hasAttribute("data-corners");
++    halo.removeAttribute("data-corners");
++    const corners = cornersOf(plate);
++    const own = corners === cornersOf(halo);
++    if (copied) halo.setAttribute("data-corners", "");
++    plateCorners.value = own ? undefined : corners;
++}
++watch(
++    [
++        () => dialogRoot.open.value,
++        contentAnchorEl,
++        haloPresent,
++        edgeGap,
++        () => props.class,
++        () => props.side,
++    ],
++    readCorners,
++    { flush: "post", immediate: true },
++);
+ // An open plate can move, and the corners and the home-bar pad follow it; a closing plate
+ // keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
+ // a resize or a pan of the visual viewport, and a window can be resized or turned: each of
+@@ -505,6 +546,7 @@
+         frame = requestAnimationFrame(() => {
+             frame = 0;
+             readOpen();
++            if (dialogRoot.open.value) readCorners();
+         });
+     };
+     const view = window.visualViewport;
+@@ -712,6 +754,8 @@
+                 :style="haloStyle"
+                 data-slot="glass-graded-halo"
+                 :data-side="props.side"
++                :data-flush="edgeGap < 0.5 ? '' : undefined"
++                :data-corners="plateCorners ? '' : undefined"
+                 :data-detents="detented ? '' : undefined"
+                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                 aria-hidden="true"
+diff --git a/src/components/sheet/motion.ts b/src/components/sheet/motion.ts
+--- a/src/components/sheet/motion.ts
++++ b/src/components/sheet/motion.ts
+@@ -33,7 +33,8 @@
+ /**
+  * The px between a sheet's box at rest and the viewport edge it leaves by: 0 for a sheet
+  * flush with its edge, a site's inset for one set in from it. Read off the laid-out box
+- * with its slide and shear lifted for the read. The right edge is the page's, inside a
++ * with its slide and shear lifted for the read, and the slide an animation holds it at
++ * (`detents/travel.ts`), which no inline style lifts, taken off. The right edge is the page's, inside a
+  * scrollbar that takes room, as a fixed box's `right: 0` is.
+  */
+ export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number {
+@@ -41,16 +42,19 @@
+     el.style.translate = "none";
+     el.style.transform = "none";
+     const r = el.getBoundingClientRect();
++    const slid = getComputedStyle(el).transform.match(/^matrix\((.+)\)$/)?.[1]?.split(",");
+     el.style.translate = translate;
+     el.style.transform = transform;
++    const x = Number(slid?.[4] ?? 0);
++    const y = Number(slid?.[5] ?? 0);
+     const px =
+         placement === "right"
+-            ? document.documentElement.clientWidth - r.right
++            ? document.documentElement.clientWidth - (r.right - x)
+             : placement === "left"
+-              ? r.left
++              ? r.left - x
+               : placement === "bottom"
+-                ? window.innerHeight - r.bottom
+-                : r.top;
++                ? window.innerHeight - (r.bottom - y)
++                : r.top - y;
+     return Math.max(0, Math.round(px * 100) / 100);
+ }
+ 
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -577,9 +577,13 @@
+         z-index: calc(var(--z-dock) - 2);
+     }
+ 
+-    /* The plate's own two inner corners, per edge. The radii are the
+-     * SURFACE's — the sampler is its shape, so it takes the same logical longhands rather than
+-     * a second set that could diverge from it under `direction: rtl`. */
++    /* The plate's corners: the two inner ones per edge, and all four
++     * where the plate stands clear of its edge (no `data-flush`, the plate's own mark), so no
++     * square corner of blur shows past a round one. A plate a site gives corners of its own is
++     * copied (`--_plate-corners`, SheetContent.vue). */
++    :where([data-slot="glass-graded-halo"]:not([data-flush])) {
++        border-radius: var(--radius-dialog);
++    }
+     :where([data-slot="glass-graded-halo"][data-side="top"]) {
+         border-end-start-radius: var(--radius-dialog);
+         border-end-end-radius: var(--radius-dialog);
+@@ -597,7 +601,14 @@
+         border-end-start-radius: var(--radius-dialog);
+     }
+ 
+-    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
++    :where([data-slot="glass-graded-halo"][data-corners]) {
++        border-radius: var(--_plate-corners);
++    }
++
++    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE — while the
++     * plate is flush with its edge. A plate that stands clear of its edge has page beyond
++     * it, where the surplus would show as a second, square blur, so there the sampler takes
++     * the plate's own box at every rung.
+      *
+      * A backdrop sample is re-derived whenever the box it is taken over changes, and on this
+      * arm that box IS the rung, so a drag re-filters a region of a new size on every frame of
+@@ -620,19 +631,19 @@
+      * PHYSICAL, per this file's lines 24-26: the side names, the ramp directions and the
+      * placements are all physical, and releasing a LOGICAL inset among them anchored the ramp
+      * ±865px off its own edge under `direction: rtl`. */
+-    :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
++    :where([data-slot="glass-graded-halo"][data-flush][data-detents][data-side="bottom"]) {
+         height: 100dvh;
+         bottom: auto;
+     }
+-    :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
++    :where([data-slot="glass-graded-halo"][data-flush][data-detents][data-side="top"]) {
+         height: 100dvh;
+         top: auto;
+     }
+-    :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
++    :where([data-slot="glass-graded-halo"][data-flush][data-detents][data-side="left"]) {
+         width: 100dvw;
+         left: auto;
+     }
+-    :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
++    :where([data-slot="glass-graded-halo"][data-flush][data-detents][data-side="right"]) {
+         width: 100dvw;
+         right: auto;
+     }
+diff --git a/tests/components/sheet/sheet-graded-edge.test.ts b/tests/components/sheet/sheet-graded-edge.test.ts
+--- a/tests/components/sheet/sheet-graded-edge.test.ts
++++ b/tests/components/sheet/sheet-graded-edge.test.ts
+@@ -1,7 +1,7 @@
+ import { readFileSync } from "node:fs";
+ import { mount } from "@vue/test-utils";
+ import { defineComponent, nextTick, ref } from "vue";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ 
+ import {
+     Dialog,
+@@ -146,6 +146,52 @@
+         }
+ 
+         wrapper.unmount();
++    });
++
++    it("carries the plate's own flush mark, and takes the plate's box and corners where it stands clear", async () => {
++        const Harness = defineComponent({
++            components: { Dialog, SheetContent, DialogDescription, DialogTitle },
++            template: `
++                <Dialog :open="true">
++                    <SheetContent side="right" :detents="[0.4, 0.7]" style="right: 20px">
++                        <DialogTitle>Clear sheet</DialogTitle>
++                        <DialogDescription>Set in from its edge</DialogDescription>
++                    </SheetContent>
++                </Dialog>
++            `,
++        });
++        // The plate's box: 20 px clear of the right edge, then flush with it.
++        let right = document.documentElement.clientWidth - 20;
++        const rect = vi
++            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
++            .mockImplementation(() => new DOMRect(right - 400, 20, 400, 700));
++        const wrapper = mount(Harness, {
++            attachTo: document.body,
++            global: { stubs: { teleport: false } },
++        });
++        const read = async () => {
++            for (let i = 0; i < 4; i += 1) await nextTick();
++            const plate = document.querySelector<HTMLElement>('[data-slot="sheet-content"]')!;
++            const halo = document.querySelector<HTMLElement>('[data-slot="glass-graded-halo"]')!;
++            return [plate.hasAttribute("data-flush"), halo.hasAttribute("data-flush")];
++        };
++        try {
++            expect(await read()).toEqual([false, false]);
++            right = document.documentElement.clientWidth;
++            window.dispatchEvent(new Event("resize"));
++            await new Promise((done) => requestAnimationFrame(() => done(null)));
++            expect(await read()).toEqual([true, true]);
++        } finally {
++            wrapper.unmount();
++            rect.mockRestore();
++        }
++        // The surplus is the flush sheet's alone, and a clear one rounds all four corners.
++        const surplus = sheetStyles.match(/\[data-slot="glass-graded-halo"\][^{]*\{\s*(?:height: 100dvh|width: 100dvw)/g) ?? [];
++        expect(surplus).toHaveLength(4);
++        for (const rule of surplus) expect(rule).toContain("[data-flush]");
++        expect(sheetStyles).toMatch(
++            /\[data-slot="glass-graded-halo"\]:not\(\[data-flush\]\)\)\s*\{\s*border-radius:\s*var\(--radius-dialog\)/,
++        );
+     });
+ 
+     it("keeps the sampler beside the plate and delegates the scrolling", async () => {
+diff --git a/tests/components/sheet/sheet-reach.test.ts b/tests/components/sheet/sheet-reach.test.ts
+--- a/tests/components/sheet/sheet-reach.test.ts
++++ b/tests/components/sheet/sheet-reach.test.ts
+@@ -395,7 +395,9 @@
+             rulesWhere(
+                 css,
+                 (selector) =>
+-                    selector.includes(`[data-detents][data-side="${side}"]`) &&
++                    // Only while the plate is flush: a plate that stands clear has page
++                    // beyond it, where the surplus would show.
++                    selector.includes(`[data-flush][data-detents][data-side="${side}"]`) &&
+                     selector.includes('[data-slot="glass-graded-halo"]'),
+             ).join("\n");
+ 

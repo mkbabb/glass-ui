@@ -1,0 +1,783 @@
+diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+--- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
++++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+@@ -35,6 +35,7 @@
+ <script setup lang="ts">
+ import { computed, onMounted, ref, watch, type CSSProperties } from "vue";
+ import { ownAnimation } from "../../composables/motion/core/ownAnimation";
++import { useBorderLine } from "./borderLine";
+ import type { ScrollProgressRimProps } from "./types";
+ 
+ defineOptions({ name: "ScrollProgressRim" });
+@@ -62,6 +63,7 @@
+     max: 1,
+     orientation: "horizontal",
+     edge: "inset",
++    closed: false,
+ });
+ 
+ const clamp = (value: number, min: number, max: number) =>
+@@ -69,8 +71,16 @@
+ const max = computed(() =>
+     Number.isFinite(props.max) && props.max > 0 ? props.max : 1,
+ );
++const rim = ref<HTMLElement | null>(null);
++const border = computed(() => props.edge === "border");
+ const value = computed(() => clamp(props.value, 0, max.value));
+ const fraction = computed(() => value.value / max.value);
++const { box, seeThrough } = useBorderLine(rim, {
++    on: () => border.value,
++    at: () => fraction.value,
++    vertical: () => props.orientation === "vertical",
++    closed: () => props.closed,
++});
+ const spectrum = computed(() => (props.stops?.length ? props.stops : DEFAULT_STOPS));
+ 
+ // The spectrum is a LINEAR gradient along the fill axis (never an angular conic):
+@@ -106,7 +116,7 @@
+ 
+ const fill = computed(() => `${(fraction.value * 100).toFixed(3)}%`);
+ 
+-/* The ring draws its value in the frame it arrives: the clip has no transition, so a value
++/* THE INSET EDGE. The band draws its value in the frame it arrives: the clip has no transition, so a value
+    the scroll drives never trails the page and stops when the page stops. A change is a
+    scroll, drawn in its frame, when the reader's wheel or touch moved within the last
+    two frames, when it is at most 2 % of the sweep, or when it comes the frame after another
+@@ -121,13 +131,14 @@
+    is drawn from there. */
+ const STEP = 0.02;
+ const READER_FRAMES = 2;
+-const rim = ref<HTMLElement | null>(null);
+ let last: { frame: number; step: number; glide: Animation | null } = {
+     frame: Number.NEGATIVE_INFINITY,
+     step: 0,
+     glide: null,
+ };
+-onMounted(listenForTheReader);
++onMounted(() => {
++    if (!border.value) listenForTheReader();
++});
+ 
+ /** Glide the ring from `by` (a fraction of the sweep) behind its value to its value. An
+  *  engine that cannot read the stylesheet's curve glides on `ease-out`; one that refuses
+@@ -161,6 +172,7 @@
+ watch(
+     fraction,
+     (next, prev) => {
++        if (border.value) return;
+         const step = next - prev;
+         const at = frameNow();
+         const stream = at - last.frame === 1 && step * last.step > 0;
+@@ -174,26 +186,23 @@
+     { flush: "sync" },
+ );
+ 
++/* The line's ink is one colour: the first of the consumer's `stops`, else the stylesheet's
++   focal ink. The stroke keeps the value a host reads off it. */
++const ink = computed(() =>
++    props.stops?.length ? { "--scroll-progress-rim-ink": props.stops[0] } : {},
++);
++
+ const style = computed<CSSProperties>(() =>
+-    props.edge === "border"
+-        ? {}
++    border.value
++        ? ({ ...box.value, ...ink.value, "--_scroll-progress-rim-at": fraction.value } as CSSProperties)
+         : ({
+               "--scroll-progress-rim-fill": fill.value,
+               "--scroll-progress-rim-spectrum": spectrumGradient.value,
+           } as CSSProperties),
+ );
+ 
+-/* THE BORDER EDGE writes its one changing value on the stroke itself, so a scroll tick
+-   restyles that one element and nothing around it. The ink is one colour: the first
+-   of the consumer's `stops`, else the stylesheet's focal ink. */
+-const strokeStyle = computed<CSSProperties>(
+-    () =>
+-        ({
+-            "--scroll-progress-rim-fill": fill.value,
+-            ...(props.stops?.length
+-                ? { "--scroll-progress-rim-ink": props.stops[0] }
+-                : {}),
+-        }) as CSSProperties,
++const strokeStyle = computed(
++    () => ({ "--scroll-progress-rim-fill": fill.value, ...ink.value }) as CSSProperties,
+ );
+ </script>
+ 
+@@ -211,11 +220,21 @@
+         :aria-valuemax="max"
+     >
+         <span
+-            v-if="edge === 'border'"
+-            class="scroll-progress-rim__stroke"
++            v-if="border"
++            class="scroll-progress-rim__face"
++            :data-see-through="seeThrough || undefined"
+             aria-hidden="true"
+-            :style="strokeStyle"
+-        />
++        >
++            <span class="scroll-progress-rim__window">
++                <span class="scroll-progress-rim__stroke" :style="strokeStyle" />
++            </span>
++            <span
++                v-for="side in ['start', 'end']"
++                :key="side"
++                class="scroll-progress-rim__end"
++                :data-side="side"
++            />
++        </span>
+         <span v-else class="scroll-progress-rim__track track-ground" aria-hidden="true">
+             <span class="scroll-progress-rim__fill" />
+             <span
+diff --git a/src/components/scroll-progress-rim/borderLine.ts b/src/components/scroll-progress-rim/borderLine.ts
+new file mode 100644
+--- /dev/null
++++ b/src/components/scroll-progress-rim/borderLine.ts
+@@ -0,0 +1,232 @@
++// The border edge's line: a stroke seen through a window, and two round ends.
++//
++// The stylesheet holds the one law of where the line stands for a value (`styles.css`, THE
++// BORDER EDGE): the window's place, and the place and turn of each end, as `translate`,
++// `rotate` and `scale`. This file gives that law the host's box as numbers, and moves the
++// parts from one value to the next. A move is four animations of those three properties on
++// one clock, which the compositor draws whatever the page's thread is doing. Along the
++// straight each is two keyframes; round a corner the law is read at each step of the way,
++// so an end never leaves the border it draws.
++
++import { onBeforeUnmount, onMounted, ref, watch, type CSSProperties, type Ref } from "vue";
++import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
++import { ownAnimation } from "../../composables/motion/core/ownAnimation";
++
++/** The px of border left bare between the two ends at the end of the page. */
++const GAP = 10;
++/** A change past this share of the line is a jump, and takes the jump's clock. */
++const JUMP = 0.12;
++/** The steps a move is read at round one corner. */
++const CORNER_STEPS = 10;
++const AT = "--_scroll-progress-rim-at";
++/** When the page last scrolled, in frames' time: read under reduced motion alone, where a
++ *  change the page made is drawn with it and any other fades to its value. */
++let pageAt = Number.NEGATIVE_INFINITY;
++const pageMoved = () => (pageAt = performance.now());
++
++interface BorderLineOptions {
++    /** Whether the rim draws its border edge. */
++    on: () => boolean;
++    /** The value, 0 to 1. */
++    at: () => number;
++    vertical: () => boolean;
++    closed: () => boolean;
++}
++
++export function useBorderLine(
++    rim: Ref<HTMLElement | null>,
++    options: BorderLineOptions,
++): { box: Ref<CSSProperties>; seeThrough: Ref<boolean> } {
++    // Until the host is measured (on a server, or while it is not laid out) nothing shows.
++    const box = ref<CSSProperties>({ visibility: "hidden" });
++    const seeThrough = ref(false);
++    const reduced = useReducedMotion();
++    /** The shares one corner and one stroke's width take of the axis. */
++    let near = 0;
++    let thin = 0;
++
++    /** Whether the ink has an alpha, read where the box is and at each move. */
++    const readInk = (stroke: Element) => {
++        const alpha = /(?:\/|rgba\(.*,)\s*([\d.]+)(%?)\s*\)$/.exec(getComputedStyle(stroke).columnRuleColor);
++        seeThrough.value = !!alpha && Number(alpha[1]) < (alpha[2] ? 100 : 1);
++    };
++
++    // ── the host's box, as the numbers the law reads ────────────────────────────────
++    function measure(): void {
++        const el = rim.value;
++        const stroke = el?.querySelector(".scroll-progress-rim__stroke");
++        if (!el || !stroke) return;
++        readInk(stroke);
++        const style = getComputedStyle(el);
++        const [w, h] = [Number.parseFloat(style.width), Number.parseFloat(style.height)];
++        if (!(w > 0 && h > 0)) return;
++        // The engine paints a box from whole pixel to whole pixel, so the border stands where
++        // that rounding puts it and not where the layout does. The parts lie in a face
++        // of the painted box: what moves or clips drops the fraction of its own place, so it is
++        // given none.
++        const pixel = Number.parseFloat(getComputedStyle(stroke).columnRuleWidth) || 1 / devicePixelRatio;
++        const at = el.getBoundingClientRect();
++        const whole = (from: number, size: number) => {
++            const first = Math.round(from / pixel);
++            return [(Math.round((from + size) / pixel) - first) * pixel, first * pixel - from] as const;
++        };
++        const [[wide, left], [tall, top]] = [whole(at.left, w), whole(at.top, h)];
++        const [length, cross] = options.vertical() ? [tall, wide] : [wide, tall];
++        const corner = style.borderTopLeftRadius;
++        const r = Math.min(
++            Number.parseFloat(corner) * (corner.includes("%") ? w / 100 : 1) || 0,
++            w / 2,
++            h / 2,
++        );
++        const k = Number.parseFloat(getComputedStyle(stroke).borderTopWidth) || 1;
++        // How far each end stops from the middle of the far side, and how much of that the
++        // side's own straight part gives. Where the corners meet (a capsule) the ends stop
++        // on the curve, short of the middle; on a flatter side they run down it.
++        const stop = options.closed() ? 0 : (GAP + k) / 2;
++        const side = cross / 2 - r;
++        const far =
++            side >= stop || r <= k ? 1 : Math.sqrt(1 - ((stop - side) / (r - k / 2)) ** 2);
++        // The window cuts the stroke square to the axis, so round the far corner the stroke's
++        // outer side stops short of its inner by a slant that is longest at the last place.
++        // A round end is as long as that, or as a straight piece can be before it leaves the
++        // curve by an eighth of the stroke.
++        const slant = r > k ? r * (Math.asin(far) - Math.asin((far * (r - k)) / r)) : 0;
++        const end = Math.max(5, (k + 1) / 2 + Math.min(slant, Math.sqrt(r * k)));
++        near = r / length;
++        thin = k / length;
++        box.value = {
++            "--_line-length": length,
++            "--_line-left": `${left}px`,
++            "--_line-top": `${top}px`,
++            "--_line-wide": `${wide}px`,
++            "--_line-tall": `${tall}px`,
++            "--_line-cross": cross,
++            "--_line-corner": Math.max(r, 0.01),
++            "--_line-width": k,
++            "--_line-far": far,
++            "--_line-end": end,
++            // Whether the far side itself is drawn: a straight one, or a closed line's.
++            "--_line-side": far < 1 ? 0 : 1,
++            "--_line-near-side": Math.max(0, side),
++            "--_line-far-side": Math.max(0, side - stop),
++            "--_line-notch": far < 1 || options.closed() ? "0px" : `${stop}px`,
++        } as CSSProperties;
++    }
++
++    // ── a move, on the compositor ───────────────────────────────────────────────────
++    let run: { parts: Animation[]; from: number; to: number; ends: number } | null = null;
++    const drop = () => {
++        for (const part of run?.parts ?? []) part.cancel();
++        run = null;
++    };
++    /** Where the line is drawn now. */
++    const shown = (to: number) => {
++        const progress = run?.parts[0]?.effect?.getComputedTiming().progress;
++        return run && typeof progress === "number"
++            ? run.from + (run.to - run.from) * progress
++            : to;
++    };
++    const seconds = (style: CSSStyleDeclaration, name: string) => {
++        const clock = style.getPropertyValue(name).trim();
++        return Number.parseFloat(clock) * (clock.endsWith("ms") ? 1 : 1000) || 0;
++    };
++
++    /** The shares of a move at which the law is read: its ends, and each step it takes round
++     *  a corner. */
++    function steps(from: number, to: number): number[] {
++        const at = new Set([from, to]);
++        // Closer where the border turns away from the axis; the stroke's width besides, where
++        // a flat side's end runs along it.
++        const corner = [thin];
++        for (let i = 1; i <= CORNER_STEPS; i += 1)
++            corner.push(near * (1 - Math.cos(((i / CORNER_STEPS) * Math.PI) / 2)));
++        for (const share of corner.flatMap((s) => [s, 1 - s]))
++            if (share > Math.min(from, to) && share < Math.max(from, to)) at.add(share);
++        return [...at].sort((a, b) => (to > from ? a - b : b - a));
++    }
++
++    function move(to: number, prev: number): void {
++        const el = rim.value;
++        if (!el || typeof el.animate !== "function") return;
++        const from = shown(prev);
++        const left = run ? run.ends - performance.now() : 0;
++        const running = left > 0;
++        drop();
++        const parts = [
++            ...el.querySelectorAll<HTMLElement>(
++                ".scroll-progress-rim__window, .scroll-progress-rim__stroke, .scroll-progress-rim__end",
++            ),
++        ];
++        const style = getComputedStyle(el);
++        if (parts[1]) readInk(parts[1]);
++        // Reduced: what the page's scroll moved is drawn with the page.
++        if (from === to || (reduced.value && performance.now() - pageAt < 100)) return;
++        const jump = reduced.value || (!running && Math.abs(to - from) > JUMP);
++        const duration = jump
++            ? seconds(style, "--_scroll-progress-rim-glide")
++            : Math.max(left, seconds(style, "--_scroll-progress-rim-step"));
++        if (!(duration > 0)) return;
++        const shares = steps(from, to);
++        const frames = parts.map((): Keyframe[] => []);
++        for (const share of shares) {
++            el.style.setProperty(AT, String(share));
++            parts.forEach((part, i) => {
++                const { translate, rotate, scale } = getComputedStyle(part);
++                frames[i]!.push({ offset: (share - from) / (to - from), translate, rotate, scale });
++            });
++        }
++        el.style.setProperty(AT, String(to));
++        const ease = jump ? style.getPropertyValue("--_scroll-progress-rim-ease").trim() : "";
++        for (const easing of [ease || "cubic-bezier(0, 0, 0.2, 1)", "ease-out"]) {
++            try {
++                const moved = parts.map((part, i) =>
++                    ownAnimation(part.animate(frames[i]!, { duration, easing, fill: "backwards" })),
++                );
++                // One start for the four, so no part leads another by a frame.
++                const now = document.timeline?.currentTime;
++                if (typeof now === "number") for (const part of moved) part.startTime = now;
++                const mine = (run = { parts: moved, from, to, ends: performance.now() + duration });
++                moved[0]!.onfinish = () => {
++                    if (run === mine) run = null;
++                };
++                return;
++            } catch {
++                // The next curve, else the change is drawn in its frame.
++            }
++        }
++    }
++
++    onMounted(() => {
++        watch(
++            options.at,
++            (next, prev) => {
++                if (options.on()) move(next, prev);
++            },
++            { flush: "sync" },
++        );
++        watch(
++            [options.on, rim],
++            ([on, el], _, onCleanup) => {
++                if (!on || !el) return;
++                addEventListener("scroll", pageMoved, { capture: true, passive: true });
++                // A window's own resize moves a host by part of a pixel and may leave its size.
++                addEventListener("resize", measure, { passive: true });
++                const sizes = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
++                sizes?.observe(el);
++                onCleanup(() => {
++                    removeEventListener("scroll", pageMoved, { capture: true });
++                    removeEventListener("resize", measure);
++                    sizes?.disconnect();
++                });
++            },
++            { immediate: true, flush: "post" },
++        );
++        watch([options.on, options.vertical, options.closed], measure, {
++            immediate: true,
++            flush: "post",
++        });
++    });
++    onBeforeUnmount(drop);
++
++    return { box, seeThrough };
++}
+diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
+--- a/src/components/scroll-progress-rim/styles.css
++++ b/src/components/scroll-progress-rim/styles.css
+@@ -30,7 +30,18 @@
+     initial-value: 0;
+ }
+ 
+-/* The glide's clock, registered so the script reads it as one time. */
++/* THE BORDER EDGE'S LINE: where it stands, 0 to 1. */
++@property --_scroll-progress-rim-at {
++    syntax: "<number>";
++    inherits: true;
++    initial-value: 0;
++}
++/* The clocks, registered so the script reads each as one time. */
++@property --_scroll-progress-rim-step {
++    syntax: "<time>";
++    inherits: true;
++    initial-value: 0s;
++}
+ @property --_scroll-progress-rim-glide {
+     syntax: "<time>";
+     inherits: false;
+@@ -85,7 +96,6 @@
+ 
+     /* What the clip cuts off along the axis: the part past the value, less the lag a
+        running glide draws behind it (below). */
+-    .scroll-progress-rim__stroke,
+     .scroll-progress-rim__fill {
+         --_scroll-progress-rim-cut: calc(
+             100% - var(--scroll-progress-rim-fill, 0%) - var(--_scroll-progress-rim-lag) * 1%
+@@ -125,20 +135,51 @@
+        border at DPR 1. Nothing paints where the host is unfilled, so at rest the border
+        is the host's border as it already was.
+ 
+-       The fill is a clip along the axis, so at 0.5 half of the traced outline is drawn.
+-       A tick moves one custom property on the stroke: a clip change, no layout and no
+-       restyle outside it. Each value is drawn in its own frame; a jump glides on the
+-       dock spring (below).
++       The line grows along the axis, so at 0.5 half of the traced outline is drawn, and its
++       two ends are round. It is a line and not a ring: at 1 its ends stop a small gap apart
++       at the middle of the far side, unless the host asks for a closed one (`closed`).
+ 
++       It is drawn by TWO TRANSLATES. A window as large as the host slides back along the
++       axis by the part past the value, and the stroke in it slides forward by the same, so
++       the stroke stands still and what shows is the stroke up to the window's edge. Each
++       round end is a short piece of the stroke that rides the border at that edge. So a move
++       paints nothing: it is `translate`, `rotate` and `scale` on four small layers, which
++       the compositor runs whatever the page's thread is doing (borderLine.ts).
++
+        Where the stroke sits: on the host's padding edge, which on a GlassDock is the
+        plate's border edge (the plate fills the dock box and the box draws no border).
+        A host whose border is its own CSS border sets `--scroll-progress-rim-outset` to
+        that width, so the stroke covers the border itself. */
+     .scroll-progress-rim[data-edge="border"] {
++        --_line-ink: var(--scroll-progress-rim-ink, var(--rainbow-violet));
+         inset: calc(-1 * var(--scroll-progress-rim-outset, 0px));
+         border-radius: inherit;
+     }
+ 
++    /* The host's box as the engine paints it, from whole pixel to whole pixel (borderLine.ts).
++       The window slides past its edge, and layout containment keeps that out of what a page
++       can scroll. `overflow` would do it with a rounded clip, which smooths the stroke's own
++       edge a second time and thins it round the corners. */
++    .scroll-progress-rim__face {
++        position: absolute;
++        top: var(--_line-top, 0);
++        left: var(--_line-left, 0);
++        width: var(--_line-wide, 100%);
++        height: var(--_line-tall, 100%);
++        border-radius: inherit;
++        contain: layout;
++    }
++
++    /* An end lies over the stroke, so a see-through ink would show twice there. The parts are
++       then drawn in the ink's solid colour, and its alpha is laid once over them all. A solid
++       ink has no mask: WebKit rounds one with the box, and thins the corners. */
++    @supports (color: oklch(from red l c h / 1)) {
++        .scroll-progress-rim__face[data-see-through] {
++            --_line-solid: oklch(from var(--_line-ink) l c h / 1);
++            mask: linear-gradient(var(--_line-ink) 0 0) no-clip;
++        }
++    }
++
+     /* The ink defaults to the rim's focal violet; a host retints it by setting
+        `--scroll-progress-rim-ink`, and `stops` sets it from the first stop. */
+     .scroll-progress-rim__stroke {
+@@ -146,18 +187,148 @@
+         inset: 0;
+         box-sizing: border-box;
+         border: var(--scroll-progress-rim-stroke, 1px) solid
+-            var(--scroll-progress-rim-ink, var(--rainbow-violet));
++            var(--_line-solid, var(--_line-ink));
++        /* Draws nothing, and is read by the script (borderLine.ts): a rule this thin is computed
++           as one painted pixel, the step the engine rounds the box to, and its colour is the ink's. */
++        column-rule: 0.01px solid var(--_line-ink);
+         border-radius: inherit;
+-        clip-path: inset(0 var(--_scroll-progress-rim-cut) 0 0);
++        translate: var(--_line-past);
++        /* A far side with a straight part of its own is cut open at its middle. */
++        clip-path: polygon(
++            0 0,
++            100% 0,
++            100% calc(50% - var(--_line-notch, 0px)),
++            calc(100% - var(--_line-width, 1) * 1px) calc(50% - var(--_line-notch, 0px)),
++            calc(100% - var(--_line-width, 1) * 1px) calc(50% + var(--_line-notch, 0px)),
++            100% calc(50% + var(--_line-notch, 0px)),
++            100% 100%,
++            0 100%
++        );
+     }
+ 
+-    .scroll-progress-rim[data-orientation="horizontal"]:dir(rtl) .scroll-progress-rim__stroke {
+-        clip-path: inset(0 0 0 var(--_scroll-progress-rim-cut));
++    /* WHERE THE LINE STANDS, the one law, in px without the unit: `--_line-x` is the place on
++       the axis; `--_line-turn` the sine of the way round a corner, below 0 at the near one
++       and above 0 at the far; `--_line-centre` that corner's centre, or the place itself on
++       the straight; `--_line-edge` the window's edge, which cuts the stroke square to the
++       axis and so stands back from the end by the slant that leaves; `--_line-down` is the
++       last of the way, the stroke's own width of axis, in which a far side shows. The box's numbers are
++       the script's (borderLine.ts); they change with the host's size and never with a
++       value. */
++    .scroll-progress-rim__window,
++    .scroll-progress-rim__end {
++        --_line-x: calc(var(--_scroll-progress-rim-at) * var(--_line-length, 0));
++        --_line-far-from: calc(var(--_line-length, 0) - var(--_line-corner, 0));
++        --_line-turn: clamp(
++            -1,
++            (
++                    max(0, var(--_line-x) - var(--_line-far-from)) -
++                        max(0, var(--_line-corner, 0) - var(--_line-x))
++                ) / var(--_line-corner, 1),
++            var(--_line-far, 1)
++        );
++        --_line-centre: clamp(var(--_line-corner, 0), var(--_line-x), var(--_line-far-from));
++        --_line-down: max(
++            0,
++            1 - (var(--_line-length, 0) - var(--_line-x)) / var(--_line-width, 1)
++        );
++        --_line-edge: calc(
++            var(--_line-centre) + max(0, var(--_line-turn)) *
++                (var(--_line-corner, 0) - var(--_line-width, 1)) + min(0, var(--_line-turn)) *
++                var(--_line-corner, 0) + var(--_line-down) * var(--_line-side, 0) *
++                var(--_line-width, 1)
++        );
+     }
+ 
++    .scroll-progress-rim__window {
++        --_line-past: calc((var(--_line-length, 0) - var(--_line-edge)) * 1px);
++        position: absolute;
++        inset: 0;
++        /* Square too: the radius is the stroke's to inherit. */
++        clip-path: inset(0);
++        border-radius: inherit;
++        translate: calc(-1 * var(--_line-past));
++    }
++
++    /* A round end: a piece of the stroke long enough to cover the slant, with the round of
++       the line at its tip. The tip's centre is the piece's own origin, on the stroke's middle;
++       a piece round a corner lies along the chord of the arc it covers. */
++    .scroll-progress-rim__end {
++        --_end-length: var(--_line-end, 5);
++        --_end-side: 1;
++        --_end-from: 0;
++        --_line-ride: calc(var(--_line-corner, 0) - var(--_line-width, 1) / 2);
++        /* From the border's outer edge: the corner, and the run down a straight side to the
++           far gap or up from the near middle, each in the stroke's own width of axis. */
++        --_end-cross: calc(
++            var(--_line-corner, 0) - var(--_line-ride) *
++                sqrt(1 - var(--_line-turn) * var(--_line-turn)) + var(--_line-far-side, 0) *
++                var(--_line-down) + var(--_line-near-side, 0) *
++                max(0, 1 - var(--_line-x) / var(--_line-width, 1))
++        );
++        --_end-along: calc(var(--_line-centre) + var(--_line-turn) * var(--_line-ride));
++        --_end-angle: asin(var(--_line-turn));
++        --_end-chord: calc(
++            var(--_end-angle) -
++                min(
++                    max(var(--_end-angle), -1 * var(--_end-angle)),
++                    (var(--_end-length) - var(--_line-width, 1)) / var(--_line-corner, 1) * 1rad
++                ) / 2 * (1 - var(--_line-down) * min(1, var(--_line-far-side, 0)))
++        );
++        position: absolute;
++        /* At the corner of the face and moved from there by its transform alone. */
++        top: 0;
++        left: 0;
++        inline-size: calc(var(--_end-length) * 1px);
++        block-size: calc(var(--_line-width, 1) * 1px);
++        box-sizing: content-box;
++        /* A clear pixel round it, so its turned edge is smooth on a layer of its own. */
++        padding: 1px;
++        border-radius: calc(var(--_line-width, 1) * 0.5px + 1px);
++        background: var(--_line-solid, var(--_line-ink)) content-box;
++        --_end-tip: calc(var(--_end-length) - var(--_line-width, 1) / 2 + 1);
++        --_end-half: calc(var(--_line-width, 1) / 2 + 1);
++        --_end-place: calc(var(--_end-from) + var(--_end-side) * var(--_end-cross));
++        transform-origin: calc(var(--_end-tip) * 1px) 50%;
++        translate: calc((var(--_end-along) - var(--_end-tip)) * 1px)
++            calc((var(--_end-place) - var(--_end-half)) * 1px);
++        rotate: calc(var(--_end-side) * var(--_end-chord));
++        /* Nothing at 0: the line starts as a dot and grows. */
++        scale: min(1, var(--_line-x) / var(--_line-width, 1));
++    }
++    .scroll-progress-rim__end[data-side="end"] {
++        --_end-side: -1;
++        --_end-from: var(--_line-cross, 0);
++    }
++
++    /* Right to left the whole line is turned round, and the stroke in it back again, so a
++       host's own corners stay where they are. */
++    .scroll-progress-rim[data-orientation="horizontal"]:dir(rtl)
++        :is(.scroll-progress-rim__face, .scroll-progress-rim__stroke) {
++        scale: -1 1;
++    }
++
++    /* Vertical, the axis runs up from the foot. */
++    .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__window {
++        translate: 0 var(--_line-past);
++    }
+     .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__stroke {
+-        clip-path: inset(var(--_scroll-progress-rim-cut) 0 0 0);
++        translate: 0 calc(-1 * var(--_line-past));
++        clip-path: polygon(
++            0 100%,
++            0 0,
++            calc(50% - var(--_line-notch, 0px)) 0,
++            calc(50% - var(--_line-notch, 0px)) calc(var(--_line-width, 1) * 1px),
++            calc(50% + var(--_line-notch, 0px)) calc(var(--_line-width, 1) * 1px),
++            calc(50% + var(--_line-notch, 0px)) 0,
++            100% 0,
++            100% 100%
++        );
+     }
++    .scroll-progress-rim[data-orientation="vertical"] .scroll-progress-rim__end {
++        translate: calc((var(--_end-place) - var(--_end-tip)) * 1px)
++            calc((var(--_line-length, 0) - var(--_end-along) - var(--_end-half)) * 1px);
++        rotate: calc(var(--_end-side) * var(--_end-chord) - 90deg);
++    }
+ 
+     /* The dot recipe is the value-marks register's — the third copy of it in this
+        family is DELETED, not maintained. The register's mechanic (a zero-thickness
+@@ -170,10 +341,23 @@
+        rim, so a host's own `transition` on the rim does not reach it (ScrollProgressRim.vue).
+        [2026-12-02 · 11.2.0] ~~`transition: clip-path` on the fill and the stroke~~: each
+        frame of a scroll restarted the glide from where the ring stood, so the ring
+-       trailed the page and kept moving after it stopped. */
++       trailed the page and kept moving after it stopped.
++       The border edge moves on the same clock for a jump. A step of the page's own takes the
++       short clock below, ten frames, and one that comes while it moves aims it again from
++       where it stands: the line is with the page within that clock of its stopping. */
+     .scroll-progress-rim {
++        --_scroll-progress-rim-step: calc(var(--duration-fast) * 5 / 6);
+         --_scroll-progress-rim-glide: var(--spring-dock-duration);
+         --_scroll-progress-rim-ease: var(--spring-dock);
++    }
++}
++
++/* Forced colours paint a ground over with the page's; an end keeps the border's ink. */
++@media (forced-colors: active) {
++    @layer components {
++        .scroll-progress-rim__end {
++            background: CanvasText content-box;
++        }
+     }
+ }
+ 
+diff --git a/src/components/scroll-progress-rim/types.ts b/src/components/scroll-progress-rim/types.ts
+--- a/src/components/scroll-progress-rim/types.ts
++++ b/src/components/scroll-progress-rim/types.ts
+@@ -35,4 +35,9 @@
+      * `segments` draw no checkpoints on the border. @default "inset"
+      */
+     edge?: ScrollProgressRimEdge;
++    /**
++     * On the `border` edge, at the end the line's two ends meet and it rings the host. By
++     * default they stop a small gap apart. @default false
++     */
++    closed?: boolean;
+ }
+diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+--- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
++++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+@@ -132,8 +132,8 @@
+         expect(wrapper.attributes("data-edge")).toBe("border");
+         expect(wrapper.findAll(".scroll-progress-rim__stroke")).toHaveLength(1);
+         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(false);
++        expect(wrapper.findAll(".scroll-progress-rim__end")).toHaveLength(2);
+         expect(wrapper.find(".glass-value-mark").exists()).toBe(false);
+-        expect(wrapper.attributes("style") ?? "").not.toContain("--scroll-progress-rim");
+     });
+ 
+     it("writes the fill on the stroke, with the first stop as its one ink", () => {
+@@ -151,30 +151,21 @@
+         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
+     });
+ 
+-    it("gives the stroke and the fill the one cut their clips read", () => {
+-        const rule = STYLES.match(/([^{}]*)\{\s*--_scroll-progress-rim-cut:/)?.[1] ?? "";
+-        expect(rule).toContain(".scroll-progress-rim__stroke,");
+-        expect(rule).toContain(".scroll-progress-rim__fill");
+-    });
+-
+-    it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
++    it("is a border-width stroke at the host radius, moved by translate and never by its clip", () => {
+         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+-        expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
++        expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--_line-solid, var\(--_line-ink\)\)/);
++        expect(STYLES).toMatch(/--_line-ink:\s*var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
+         expect(stroke).toMatch(/border-radius:\s*inherit/);
+-        expect(stroke).toMatch(/clip-path:\s*inset\(0 var\(--_scroll-progress-rim-cut\) 0 0\)/);
+-        // The cut is the part past the value, less the lag a running glide draws behind it.
+-        expect(STYLES).toMatch(/--_scroll-progress-rim-cut:\s*calc\(\s*100% - var\(--scroll-progress-rim-fill, 0%\) - var\(--_scroll-progress-rim-lag\) \* 1%\s*\)/);
+-        expect(STYLES).toMatch(/@property --_scroll-progress-rim-lag \{\s*syntax: "<number>";\s*inherits: true;\s*initial-value: 0;/);
+-        expect(STYLES).toMatch(/@property --_scroll-progress-rim-glide \{\s*syntax: "<time>";\s*inherits: false;\s*initial-value: 0s;/);
+-        // Nothing in the stylesheet transitions the clip or the lag: each value is drawn in its
+-        // frame, and a jump's glide is the script's Web Animation, which no host rule reaches.
+-        expect(STYLES).not.toMatch(/^\s*transition:/m);
+-        // The glide's clock: the dock spring, and under reduced motion the control clock.
+-        expect(STYLES).toMatch(/\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--spring-dock-duration\);\s*--_scroll-progress-rim-ease: var\(--spring-dock\);/);
++        expect(stroke).toMatch(/translate:\s*var\(--_line-past\)/);
++        const windowed = STYLES.match(/\.scroll-progress-rim__window\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(windowed).toMatch(/translate:\s*calc\(-1 \* var\(--_line-past\)\)/);
++        expect(STYLES).toMatch(/@property --_scroll-progress-rim-at \{\s*syntax: "<number>";\s*inherits: true;/);
++        // The jump's clock: the dock spring, and under reduced motion the control clock.
++        expect(STYLES).toMatch(/--_scroll-progress-rim-glide: var\(--spring-dock-duration\);\s*--_scroll-progress-rim-ease: var\(--spring-dock\);/);
+         expect(STYLES).toMatch(/@layer reduced-motion \{\s*@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--duration-control\);\s*--_scroll-progress-rim-ease: var\(--exit-curve\);/);
+     });
+ 
+-    it("draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide", async () => {
++    it("on the inset edge draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide", async () => {
+         // Let any frame count an earlier test started run out first.
+         await new Promise((done) => setTimeout(done, 150));
+         let now = 1000;
+@@ -205,7 +196,7 @@
+         const had = HTMLElement.prototype.animate;
+         HTMLElement.prototype.animate = animate as unknown as typeof HTMLElement.prototype.animate;
+         try {
+-            const wrapper = mount(ScrollProgressRim, { props: { value: 0, edge: "border" }, attachTo: document.body });
++            const wrapper = mount(ScrollProgressRim, { props: { value: 0, edge: "inset" }, attachTo: document.body });
+             let value = 0;
+             const wheel = () => window.dispatchEvent(new WheelEvent("wheel", { deltaY: 100 }));
+             // A change `frames` frames after the last, the reader's wheel turning or not.
+@@ -283,7 +274,7 @@
+             await at(3, 0.97);
+             expect(glides).toHaveLength(long + 1);
+             // The value lands in the render that carries the change, on the stroke.
+-            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("97.000%");
++            expect(fillVar(wrapper.attributes("style") ?? "")).toBe("97.000%");
+             wrapper.unmount();
+         } finally {
+             HTMLElement.prototype.animate = had;
+@@ -293,7 +284,7 @@
+         }
+     });
+ 
+-    it("glides a jump on ease-out where the engine cannot read the curve, and never throws", async () => {
++    it("on the inset edge glides a jump on ease-out where the engine cannot read the curve, and never throws", async () => {
+         await new Promise((done) => setTimeout(done, 150));
+         // Far from any wheel an earlier test turned, so each change below is a jump.
+         const clock = vi.spyOn(performance, "now").mockImplementation(() => 1e9);
+@@ -316,18 +307,50 @@
+         const had = HTMLElement.prototype.animate;
+         HTMLElement.prototype.animate = animate as unknown as typeof HTMLElement.prototype.animate;
+         try {
+-            const wrapper = mount(ScrollProgressRim, { props: { value: 0.2, edge: "border" }, attachTo: document.body });
++            const wrapper = mount(ScrollProgressRim, { props: { value: 0.2, edge: "inset" }, attachTo: document.body });
+             await wrapper.setProps({ value: 0.8 });
+             expect(easings).toEqual(["ease-out"]);
+             refuse = true;
+             await expect(wrapper.setProps({ value: 0.1 })).resolves.toBeUndefined();
+             expect(easings).toEqual(["ease-out"]);
+-            expect(fillVar(wrapper.find(".scroll-progress-rim__stroke").attributes("style") ?? "")).toBe("10.000%");
++            expect(fillVar(wrapper.attributes("style") ?? "")).toBe("10.000%");
+             wrapper.unmount();
+         } finally {
+             HTMLElement.prototype.animate = had;
+             style.mockRestore();
+             clock.mockRestore();
++        }
++    });
++
++    it("places the line on the box as the engine paints it, from whole pixel to whole pixel", () => {
++        const read = vi.spyOn(window, "getComputedStyle").mockImplementation(
++            () =>
++                ({
++                    width: "103.5625px",
++                    height: "56px",
++                    borderTopLeftRadius: "28px",
++                    borderTopWidth: "1px",
++                    columnRuleWidth: "0.5px",
++                    columnRuleColor: "rgba(28, 124, 74, 0.4)",
++                    getPropertyValue: () => "",
++                }) as unknown as CSSStyleDeclaration,
++        );
++        const rect = vi
++            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
++            .mockReturnValue({ left: 10.3, top: 4 } as DOMRect);
++        try {
++            const wrapper = mount(ScrollProgressRim, { props: { value: 1, edge: "border" }, attachTo: document.body });
++            // 10.3 to 113.8625 is painted from 10.5 to 114.
++            return wrapper.vm.$nextTick().then(() => {
++                const style = (wrapper.element as HTMLElement).style;
++                expect(Number(style.getPropertyValue("--_line-length"))).toBeCloseTo(103.5);
++                expect(Number.parseFloat(style.getPropertyValue("--_line-left"))).toBeCloseTo(0.2);
++                expect(wrapper.find("[data-see-through]").exists()).toBe(true);
++                wrapper.unmount();
++            });
++        } finally {
++            read.mockRestore();
++            rect.mockRestore();
+         }
+     });
+ 
