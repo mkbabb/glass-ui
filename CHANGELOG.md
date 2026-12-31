@@ -20,6 +20,19 @@ Select triggers styled by your own CSS or classes. Both are described below.
 - A press on a row still scrolls nothing.
 - If you scrolled the row in yourself, from `focusin` say, you can drop that.
 
+### Aurora, Blob and MusicStaff
+
+- **A field nobody is touching draws less often.** An Aurora and a Blob drew on every refresh
+  of the screen for as long as the page was open. Two seconds after the last press, key, move
+  or scroll, an Aurora now draws 30 times a second, and a Blob or an Aurora in a metal medium
+  60. The next input, a new config, a pause or a play brings the full rate back in the next
+  frame, and it stays while a change is easing in. The motion runs at the speed it did, and
+  Reduce Motion, a pause, a hidden tab and a field off screen work as they did. On a 60 Hz
+  screen a Blob draws as often as before. FourierField, Constellation and a canvas of your own
+  don't change.
+- A MusicStaff's bead breathes in opacity alone. It also grew by 6%, a tenth of a pixel on a
+  bead 2px wide, and that laid the staff out again on every frame.
+
 ### GlassDock
 
 - **A press is announced once, with the name the seat ends with.** A dock tells a screen
