@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { nextTick } from "vue";
+import { nextTick, type Component } from "vue";
 import { mount, type VueWrapper } from "@vue/test-utils";
 import { SegmentedTabs } from "@glass/components/tabs";
 
@@ -12,7 +12,7 @@ const later = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 let w: VueWrapper;
 async function open(props: Record<string, unknown> = {}) {
-    w = mount(SegmentedTabs as never, { attachTo: document.body, props: { options: OPTIONS, modelValue: "a", ariaLabel: "Row", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }), ...props } });
+    w = mount(SegmentedTabs as Component, { attachTo: document.body, props: { options: OPTIONS, modelValue: "a", ariaLabel: "Row", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }), ...props } });
     await nextTick();
     const strip = w.element as HTMLElement;
     return { strip, tabs: [...strip.querySelectorAll<HTMLElement>(".segmented-tabs__port > .segmented-tab")] };
