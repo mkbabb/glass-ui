@@ -5,15 +5,30 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
-## 12.0.0-dock.1
+## 12.0.0-dock.2
 
 A prerelease under the npm tag `next`, over 11.4.2. Everything below is a clean break: a name
-marked gone has no alias, and nothing warns about one left behind.
+marked gone has no alias, and nothing warns about one left behind. Coming from 12.0.0-dock.1,
+change nothing: no name moved between the two, and "Vertical docks" and "A corner dock" say what
+now looks different.
+
+### What changes on your pages besides the dock
+
+- **Rounder controls.** Buttons, chips and toggles are capsules; fields have 16 px corners, cards 20,
+  dialogs 28. "Corners, pads and shadows" has the lines that keep 11.4.2's.
+- **No soft shadows.** `--shadow-sm` to `--shadow-2xl`, `--shadow-soft` and `--shadow-elevated` are
+  empty. A rule of yours that reads one draws nothing, and so does a name you point at one. For a
+  shadow of your own, write its value in the rule.
+- **Stronger edges.** The line round a card or a field is 12 % of the ink, and round a panel that
+  floats 14 %, where they were 4 and 5; in dark 14 and 16. `--glass-edge-page` and
+  `--glass-edge-floating` set them.
+- **The dark toggle is redrawn:** an amber sun and an indigo crescent, where 11.4.2 drew both in the
+  ink. `--toggle-tone: currentColor` on it, or on what holds it, gives the one ink back.
 
 ### Install
 
 ```sh
-npm install --save-exact @mkbabb/glass-ui@12.0.0-dock.1   # add -D if glass is a dev dependency
+npm install --save-exact @mkbabb/glass-ui@12.0.0-dock.2   # add -D if glass is a dev dependency
 rm -rf node_modules/.vite                                 # or the dev server serves the old one
 ```
 
@@ -39,7 +54,7 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
   <template #capsule><DarkModeToggle /></template>
 </GlassDock>
 
-<!-- 12.0.0-dock.1 -->
+<!-- 12.0.0-dock.2 -->
 <GlassDock class="site-dock" data-route-chrome="site-dock">
   <template #persistent><DockControl aria-label="Home" /></template>
   <RouterLink v-for="p in pages" :key="p.to" :to="p.to" v-slot="{ href, navigate, isExactActive }" custom>
@@ -101,7 +116,9 @@ import { ControlsDock, DockControl } from "@mkbabb/glass-ui/dock";
 
 With two controls or more it folds to a 52 px circle, and `#collapsed` is the icon in it. Leave the
 slot out and it shows three dots. With one control it never folds and needs no icon.
-After a finger's tap it folds in 3 s, where a `GlassDock` takes 6.
+A pointer has to rest on it for 120 ms before it opens, where a `GlassDock` takes 60. Opened by a
+finger's tap it folds after 3 s, where a `GlassDock` takes 6. `--dock-intent` and `--dock-linger` on
+the dock change the two.
 
 ### The parts
 
@@ -116,7 +133,8 @@ After a finger's tap it folds in 3 s, where a `GlassDock` takes 6.
 | slots `default`, `collapsed`, `persistent`, `persistent-end`, `capsule` | the same. `capsule` stands 12 px off, was 8 (`--dock-capsule-gap`); set under 10 px, a neck of glass joins the two at rest |
 | slot `search` | gone, with `useDockSearch` |
 | | slot `rim`, new: drawn over the glass and under the places |
-| | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line |
+| | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line. A dock that folds with no `#collapsed` is then that glass alone |
+| a folded dock with no `#collapsed`, `#persistent` or `#persistent-end` was an empty circle | it shows three dots |
 | `GlassDock` events | none, before or now. Its ref keeps eight: `expanded`, `isPinned`, `isHeld`, `isTransitioning`, `expand`, `collapse`, `keepOpen`, `release`. `graspHeld` is gone from it; `data-held` on the dock says the same |
 | `Popover` `keep-dock-open` | not read: a popover, menu, select or sheet opened inside a dock holds it open by itself. One opened by a control you teleport in still needs `keepOpen()` and `release()`, or `DockOutlet` |
 | a press outside waited while `keepOpen()` held the dock | the press folds it; `keepOpen()` holds off the wait after a leave alone |
@@ -129,7 +147,7 @@ After a finger's tap it folds in 3 s, where a `GlassDock` takes 6.
 | `DockBackgroundToggle` | gone: a `DockControl` with `:active` that calls your `pause()` and `resume()` |
 | `useDockContext`, `provideDockContext`, `DOCK_CONTEXT_KEY` | gone from `/dock`; `useOptionalDockContext` stays |
 | `useDockCtaReceive` from `/dock` | from `/motion` |
-| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds; two or more need a `#collapsed` icon (above) |
+| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds; two or more fold, and `#collapsed` is the icon then (above) |
 | | `DockOutlet`, new: `<DockOutlet to="my-dock" region="run">` puts a page's controls in the `GlassDock` with that `id` |
 
 ### What a site's CSS can reach
@@ -165,11 +183,15 @@ Press the chosen place, or press any place and slide 6 px. The mark lifts 6 px p
 - **Off:** `:lens="false"` on the dock or the strip.
 - **A row that scrolls:** a finger on the chosen place lifts the lens and a finger on any other place still pans the row. Held at an end, the lens carries the row along.
 - **Your click handler** hears an ordinary click. If the page does not change within 1.5 s, the lens goes back.
+- **A throw:** let go while still moving, the lens goes where the hand would be 0.12 s later, so a quick slide can land one place further on. Stop, and it lands under the hand.
+- **If the choice takes the row away** (the page has tools of its own, or the dock folds), the lens goes with the row.
 - Reduce Motion: the mark follows the hand and nothing lifts or grows.
 
 ### Vertical docks
 
 `orientation="vertical"`, as before. The dock shows whole seats only, with a whole pad at each end. It is never longer than the window less 16 px at each end (less, if you stand it nearer), or than the box in the page that would cut it, and its row scrolls for the rest. `--dock-max-block-size` still caps it.
+
+With a `#collapsed` face and no `#persistent`, `#persistent-end` or `rim`, it folds round the chosen place, where that place stands, and opens from it; the other icons fade where they are. Give `#collapsed` the chosen place's own icon and that icon never changes. The folded dock keeps its open length in your layout, and the page beside its glass takes the pointer. Opened by a key, it gives the focus to the chosen place.
 
 ### The glass
 
@@ -196,6 +218,13 @@ Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages thr
 | `--chrome-shadow-lift`, `--scale-press-dock`, `--dock-resize-spring`, `--tab-track-recess-ink` | nothing |
 | `--field-h`, the hue behind an open Select's list | nothing: no colour is painted there |
 | `--btn-hover-color`, a dock seat's ink under the pointer | nothing: a hover fills the seat by `--dock-hover-step` and leaves its ink. `--dock-ink` sets the ink |
+
+Nothing takes the place of these either. Few sites set one, and a line that does can go:
+
+- the dock's room, size and motion: `--dock-content-safe-inset`, `--dock-control-safe-inset`, `--dock-coarse-scale`, `--dock-size-scale`, `--dock-density-compact-padding-inline`, `--dock-density-compact-trigger-padding-*`, `--dock-trigger-gap`, `--dock-trigger-min-height`, `--dock-motion-resize`, `--dock-motion-standard`, `--dock-vertical-extend-length`;
+- its layers and its side marks: `--dock-layer-switcher-active`, `--dock-layer-switcher-hover`, `--dock-layer-switcher-glyph-active`, `--dock-layer-tab-radius`, `--dock-vertical-accent-*`;
+- its search and its call-to-action seat: `--dock-search-*`, `--cta-seat-*`;
+- what glass wrote for itself as a dock moved: `--dock-cap-*`, `--dock-capsule-clip`, `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-*`, `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`, `--dock-press-t`, `--dock-region-shift`, `--dock-run`, `--dock-run-*`, `--dock-seat`, `--dock-t`.
 
 ### Corners, pads and shadows
 
