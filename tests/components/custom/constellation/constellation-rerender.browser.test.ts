@@ -107,7 +107,18 @@ type Point = { x: number; y: number };
 const stepsOf = (reads: Point[]) => reads.slice(1).map((r, i) => Math.hypot(r.x - reads[i]!.x, r.y - reads[i]!.y));
 const travel = (reads: Point[]) => stepsOf(reads).reduce((sum, s) => sum + s, 0);
 
-type Recorder = { fixture: Fixture; reads: Read[]; stop: boolean };
+/** A pause eases the field's clock to a stop over this long, a frame counting for a 30 Hz frame at most. */
+const EASE_MS = 400;
+/** The first frame by which a field paused at frame `from` has stopped, two frames to spare. */
+function stopped(reads: Timed[], from: number): number {
+    let eased = 0;
+    let i = from;
+    while (i < reads.length - 1 && eased < EASE_MS) eased += Math.min(1000 / 30, reads[++i]!.t - reads[i - 1]!.t);
+    return i + 2;
+}
+
+type Timed = Read & { t: number };
+type Recorder = { fixture: Fixture; reads: Timed[]; stop: boolean };
 /** Read the pinned node, or node `index`, on every frame from now until `stopRecording`. */
 function record(page: Page, index = -1): Promise<void> {
     return page.evaluate((i) => {
@@ -115,7 +126,7 @@ function record(page: Page, index = -1): Promise<void> {
         w.reads = [];
         w.stop = false;
         const step = () => {
-            w.reads.push(i < 0 ? w.fixture.read() : { ...w.fixture.read(), ...w.fixture.nodeAt(i) });
+            w.reads.push({ ...w.fixture.read(), ...(i < 0 ? {} : w.fixture.nodeAt(i)), t: performance.now() });
             if (!w.stop) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -168,8 +179,12 @@ describe.each([1440, 390])("at %i px", (width) => {
                         if (how === "reduce")
                             await page.emulateMedia({ reducedMotion: on ? "reduce" : "no-preference" });
                         else
-                            await page.evaluate(
-                                ([h, o]) => (window as unknown as { fixture: Fixture }).fixture.hold(h, o),
+                            return page.evaluate(
+                                ([h, o]) => {
+                                    const w = window as unknown as Recorder;
+                                    w.fixture.hold(h, o);
+                                    return w.reads.length;
+                                },
                                 [how, on] as const,
                             );
                         return at;
@@ -181,8 +196,9 @@ describe.each([1440, 390])("at %i px", (width) => {
                     return { all: await stopRecording(page), heldAt, releasedAt };
                 });
                 const before = reads.all.slice(0, reads.heldAt);
-                // A pause eases the field to a stop over 400 ms; the other two stop it at once.
-                const held = reads.all.slice(reads.heldAt + (how === "pause" ? 48 : 10), reads.releasedAt);
+                // A pause eases the field to a stop; the other two stop it at once. Counted in time: as many
+                // frames as are 800 ms at 60 Hz are less than the ease where the display runs faster.
+                const held = reads.all.slice(how === "pause" ? stopped(reads.all, reads.heldAt - 1) : reads.heldAt + 10, reads.releasedAt);
                 const after = stepsOf(reads.all.slice(reads.releasedAt - 1));
                 // The first three frames the pin moves on once let go, early in its leg, where
                 // the leg's ease-in has not yet grown the steps.
