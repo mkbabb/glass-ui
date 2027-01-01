@@ -16,6 +16,10 @@ this version moves a site from 11.6.1.
 - **No "ResizeObserver loop" error from a dock.** A part that changed a dock's seats as it was told its own
   size, a strip that folds as the page loads, raised one: the dock began to watch the new seat in the
   same delivery. It begins in a task of its own now.
+- **A seat its press takes away isn't named.** As in 11.4.2; dock.1 to dock.5 named it to a screen reader
+  while it faded.
+- **A strip or a Select's trigger in a `static` dock** is the dock's card and blurs nothing, as in 11.6.1. In
+  dock.1 to dock.5 it painted a veil of its own.
 - **A dark toggle in a dock** takes the dock's hover step, as the seats beside it do.
 
 ## 12.0.0-dock.5 — 2026-12-31

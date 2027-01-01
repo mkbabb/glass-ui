@@ -68,6 +68,22 @@
        `--glass-level` is 0 in each, so the card stands solid (glass/a11y-fallback.css). */
     .glass-dock[data-backdrop-mode="static"] {
         --glass-level: 0;
+        /* `:root` works these out at its own level, 1, so a strip or a Select's trigger in the
+           dock would paint a second veil and sample a backdrop. */
+        --glass-plate-wash: var(--card);
+        --glass-plate-quiet: var(--card);
+        --glass-plate-resting: var(--card);
+        --glass-plate-floating: var(--card);
+        --glass-plate-overlay: var(--card);
+        --glass-plate-chassis: var(--card);
+        --glass-plate-dialog: var(--card);
+        --control-surface-bg: var(--card);
+        --glass-blur-wash: none;
+        --glass-blur-quiet: none;
+        --glass-blur-resting: none;
+        --glass-blur-floating: none;
+        --glass-blur-overlay: none;
+        --control-surface-blur: none;
     }
     :is(.glass-dock[data-backdrop-mode="static"], :root[data-glass="opaque"] .glass-dock) > .dock-glass {
         backdrop-filter: none;

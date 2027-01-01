@@ -400,13 +400,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * page's own handler, which may rename the seat (Play becomes Pause), and a press can
      * reach twice, on its focus and on its click. So the name waits for the task after the
      * event, when the page has answered and patched, and the last seat asked for is the one
-     * named. A seat the page took away meanwhile is not named.
+     * named. A seat the page took away meanwhile is not named, though it fades where it stood
+     * (useDockGlass.ts, `data-dock-leaving`).
      */
     function announce(seat: HTMLElement): void {
         named = seat;
         window.clearTimeout(nameTimer);
         nameTimer = window.setTimeout(() => {
-            if (named?.isConnected) speak(named);
+            if (named?.isConnected && !named.hasAttribute("data-dock-leaving")) speak(named);
             named = null;
         });
     }

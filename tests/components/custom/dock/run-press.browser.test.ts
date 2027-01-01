@@ -164,7 +164,8 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             expect(await page.evaluate(() => (window as unknown as { put: number }).put)).toBe(0);
             const r = await read(page);
             expect(Math.abs(r.centres[OPEN + 1]!)).toBeLessThanOrEqual(1);
-        });
+            // Of seven seats the fifth is too near the end for the range to reach its centre.
+        }, { seats: 11 });
     });
 
     it(`a press held ${HOLD_MS} ms on a seat the run cuts chooses it, and the run brings it to the middle after`, async () => {
