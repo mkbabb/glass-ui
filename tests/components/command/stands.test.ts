@@ -25,6 +25,22 @@ it("keeps an inline list through a press beside it", async () => {
     wrapper.unmount();
 });
 
+it("keeps its rows through Escape and a pick, and says it closed", async () => {
+    for (const how of ["Escape", "pick"]) {
+        const wrapper = page(`<div>${finder()}</div>`);
+        await wait(5);
+        if (how === "pick") document.querySelector<HTMLElement>('[role="option"]')!.click();
+        else {
+            wrapper.find("input").element.focus();
+            wrapper.find("input").element.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        }
+        await wait(5);
+        expect(wrapper.findComponent(Command).emitted("update:open"), how).toEqual([[false]]);
+        expect(rows(), how).toBe(1);
+        wrapper.unmount();
+    }
+});
+
 it("still closes one that starts closed and was opened", async () => {
     const wrapper = page(`<div>${finder(':default-open="false"')}<button id="beside">Beside</button></div>`);
     await wrapper.find("input").setValue("a");

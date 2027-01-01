@@ -73,7 +73,8 @@ const listName = computed(() => {
 });
 /* A PALETTE THAT STANDS IN THE PAGE KEEPS ITS LIST. reka takes a press beside the list, and
  * the focus a Sheet moves as it opens, for a dismissal; the list then left the page and only
- * typing brought it back. The site's listeners hear both first. */
+ * typing brought it back. The site's listeners hear both first. Escape and a pick do close
+ * it, and `update:open` says so, but its rows stay where they stand. */
 const stands = inject(COMMAND_STANDS, () => false);
 function onInteractOutside(event: PointerDownOutsideEvent | FocusOutsideEvent): void {
     emit("interactOutside", event);
@@ -124,7 +125,7 @@ function revealChecked(list: HTMLElement): void {
         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
         data-slot="command-list"
         :disable-outside-pointer-events="false"
-        :force-mount="leaving || undefined"
+        :force-mount="leaving || stands() || undefined"
         :data-surface="props.surface"
         :class="cn('command__list fading-scroll fading-scroll--y', props.class)"
         @escape-key-down="layer.onEscapeKeyDown"
