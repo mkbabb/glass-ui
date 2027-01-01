@@ -54,6 +54,7 @@ const props = withDefaults(defineProps<SelectContentProps>(), {
     sideOffset: 4,
     align: "start",
     alignOffset: 0,
+    collisionPadding: 16,
 });
 const emit = defineEmits<SelectContentEmits>();
 const attrs = useAttrs();
@@ -142,7 +143,7 @@ watch(
         const anchor = (attrs.reference as Element | undefined) ?? restingTrigger();
         const at = anchor?.getBoundingClientRect();
         if (!at) return;
-        const most = Math.max(at.top, window.innerHeight - at.bottom) - (props.sideOffset ?? 0) - EDGE;
+        const most = Math.max(at.top - edges.value.top, window.innerHeight - at.bottom - edges.value.bottom) - (props.sideOffset ?? 0);
         tall.value = (list()?.offsetHeight ?? 0) > most;
     },
     { flush: "post" },
@@ -169,6 +170,11 @@ const scrollButtons = computed(() => !sheet.value && !(narrow.value && room.fram
  * trigger, never the sheet. */
 const SHEET_GAP = 8;
 const EDGE = 16;
+/** What a list at its trigger keeps clear of each edge. */
+const edges = computed(() => {
+    const own = props.collisionPadding;
+    return typeof own === "number" ? { top: own, right: own, bottom: own, left: own } : { top: 0, right: 0, bottom: 0, left: 0, ...own };
+});
 const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
     null,
 );
@@ -222,10 +228,9 @@ const viewportFoot = {
 
 // One object for each strip, so the popper places the list again only when it changes.
 const framedPadding = computed(() => ({
-    top: EDGE + room.hidden.value.top,
-    right: EDGE,
-    bottom: EDGE + room.hidden.value.bottom,
-    left: EDGE,
+    ...edges.value,
+    top: edges.value.top + room.hidden.value.top,
+    bottom: edges.value.bottom + room.hidden.value.bottom,
 }));
 /* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
  * whose overflow is not `visible` that turns `body` into the scroll container and drops
@@ -261,7 +266,7 @@ const rootAttrs = computed(() => ({
               alignOffset: props.alignOffset,
               avoidCollisions: true,
               prioritizePosition: room.tight.value,
-              collisionPadding: room.framed.value ? framedPadding.value : EDGE,
+              collisionPadding: room.framed.value ? framedPadding.value : edges.value,
           }),
     reference: leaving.reference.value,
     inert: leaving.inert.value,

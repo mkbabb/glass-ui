@@ -90,6 +90,7 @@ type ContentContract = [
     Assert<Lacks<"asChild", DropdownMenuContentProps>>,
     Assert<Lacks<"forceMount", DropdownMenuContentProps>>,
     Assert<Lacks<"collisionBoundary", DropdownMenuContentProps>>,
+    Assert<Has<"collisionPadding", DropdownMenuContentProps>>,
     Assert<Lacks<"loop", DropdownMenuContentProps>>,
     Assert<Lacks<"portal", DropdownMenuContentProps>>,
     Assert<Has<"onEscapeKeyDown", InstanceType<typeof DropdownMenuContent>["$props"]>>,

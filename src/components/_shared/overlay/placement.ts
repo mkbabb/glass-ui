@@ -23,4 +23,11 @@ export interface FloatingPlacementProps {
     sideOffset?: number;
     align?: FloatingAlign;
     alignOffset?: number;
+    /**
+     * How far it keeps from the window's edges, in px: one number for every edge, or one per
+     * side, where a side left out keeps none. Default 16. A popover or a menu with `grow` lies
+     * over its trigger and keeps the trigger's own distance, up to 16. A Select with `grow` keeps
+     * 16 and its phone sheet its own, whatever is given here.
+     */
+    collisionPadding?: number | Partial<Record<FloatingSide, number>>;
 }

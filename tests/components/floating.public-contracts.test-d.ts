@@ -60,6 +60,7 @@ type PopoverContentContract = [
     Assert<Lacks<"asChild", PopoverContentProps>>,
     Assert<Lacks<"forceMount", PopoverContentProps>>,
     Assert<Lacks<"collisionBoundary", PopoverContentProps>>,
+    Assert<Has<"collisionPadding", PopoverContentProps>>,
     Assert<Lacks<"sticky", PopoverContentProps>>,
     Assert<Has<"onEscapeKeyDown", InstanceType<typeof PopoverContent>["$props"]>>,
     Assert<Has<"onPointerDownOutside", InstanceType<typeof PopoverContent>["$props"]>>,

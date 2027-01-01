@@ -87,6 +87,7 @@ const props = withDefaults(defineProps<PopoverContentProps>(), {
     sideOffset: 4,
     align: "center",
     alignOffset: 0,
+    collisionPadding: 16,
     portal: true,
 });
 const emit = defineEmits<PopoverContentEmits>();
@@ -108,7 +109,7 @@ const placementProps = computed(() => ({
     alignOffset: props.alignOffset,
     reference: props.reference ?? ownTrigger.value,
     avoidCollisions: true,
-    collisionPadding: 16,
+    collisionPadding: props.collisionPadding,
 }));
 
 /* THE HOVER/CLICK FORK IS A COMPONENT SELECTION, and that is ALL it is. Three

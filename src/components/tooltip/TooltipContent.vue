@@ -12,17 +12,11 @@ import {
     useLayerEscape,
     useLeaveFinished,
     type FloatingPlacementProps,
-    type FloatingSide,
 } from "../_shared/overlay";
 import type { PopoverVirtualElement } from "../popover";
 
 export interface TooltipContentProps extends FloatingPlacementProps {
     class?: HTMLAttributes["class"];
-    /**
-     * How far the hint keeps from the screen's edges, in px: one number for every edge, or
-     * one per side. Default 16, the edge a menu, a select and a popover keep.
-     */
-    collisionPadding?: number | Partial<Record<FloatingSide, number>>;
     /**
      * Place the hint against this instead of its trigger: an element, or a virtual element
      * whose `getBoundingClientRect()` gives the point or box it names (a chart's datum, a

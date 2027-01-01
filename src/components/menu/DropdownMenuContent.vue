@@ -45,6 +45,7 @@ const props = withDefaults(defineProps<DropdownMenuContentProps>(), {
     sideOffset: 4,
     align: "start",
     alignOffset: 0,
+    collisionPadding: 16,
 });
 const emit = defineEmits<DropdownMenuContentEmits>();
 defineSlots<{ default?: () => unknown }>();
@@ -64,7 +65,7 @@ const placementProps = computed(() =>
         ? {
               alignOffset: props.alignOffset,
               avoidCollisions: true,
-              collisionPadding: 16,
+              collisionPadding: props.collisionPadding,
           }
         : {
               side: props.side,
@@ -72,7 +73,7 @@ const placementProps = computed(() =>
               align: props.align,
               alignOffset: props.alignOffset,
               avoidCollisions: true,
-              collisionPadding: 16,
+              collisionPadding: props.collisionPadding,
           },
 );
 /* The root overhead publishes `open` and `modal`; the family reads its own reka root
