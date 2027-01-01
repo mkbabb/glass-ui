@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@glass/components/menu";
 import { Popover, PopoverContent } from "@glass/components/popover";
+import { Select, SelectContent, SelectItem } from "@glass/components/select";
 import { DockControl, GlassDock } from "@glass/components/dock";
 import { DockTrigger } from "@glass/components/dock/trigger";
 import { growPlacement, lenderOf } from "@glass/components/_shared/overlay/grow";
@@ -43,6 +44,33 @@ describe("a plate that grows from what was pressed", () => {
     it.each(["popover", "dropdown"] as const)("a %s in a dock grows with nothing written", async (kind) => {
         const w = await open(undefined, kind);
         expect(document.querySelector(".grow-plate")).not.toBeNull();
+        w.unmount();
+    });
+
+    it("grows from the box it is placed against where that stands in the trigger's dock, and nowhere else", async () => {
+        const isOpen = ref(false);
+        const away = document.body.appendChild(document.createElement("div"));
+        // A site reads its trigger once it is there, and gives it to the content in the next render.
+        const at = (name: string) => (there.value ? document.querySelector(`.dock-trigger[aria-label="${name}"]`)! : undefined);
+        const there = ref(false);
+        const w = mount(
+            defineComponent(() => () => h(GlassDock, { collapse: false }, () => [
+                h(DropdownMenu, { open: isOpen.value }, () => [
+                    h(DockTrigger, { for: "dropdown", "aria-label": "Menu" }, () => "M"),
+                    h(DropdownMenuContent, { reference: at("Menu") }, () => h(DropdownMenuItem, () => "Print")),
+                ]),
+                h(Popover, { open: isOpen.value }, () => [h(DockTrigger, { for: "popover", "aria-label": "Far" }, () => "F"), h(PopoverContent, { ariaLabel: "Far", reference: away }, () => "Far")]),
+                h(Select, { open: isOpen.value }, () => [h(DockTrigger, { for: "select", "aria-label": "Unit" }, () => "s"), h(SelectContent, { reference: at("Unit") }, () => h(SelectItem, { value: "s" }, () => "s"))]),
+            ])),
+            { attachTo: document.body, global: { stubs: { teleport: false } } },
+        );
+        there.value = true;
+        await nextTick();
+        isOpen.value = true;
+        await flushPromises();
+        const grows = (slot: string) => document.querySelector(`[data-slot="${slot}"]`)!.classList.contains("grow-surface");
+        expect([grows("menu-content"), grows("select-content"), grows("popover-content")]).toEqual([true, true, false]);
+        expect(document.querySelector(".grow-head")!.textContent).toBe("Menu");
         w.unmount();
     });
 

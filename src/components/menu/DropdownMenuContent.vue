@@ -4,6 +4,7 @@ import { unrefElement } from "@vueuse/core";
 import { injectDropdownMenuRootContext } from "reka-ui";
 import { provideRowList } from "../_shared/menu/rowList";
 import GrowPlate from "../_shared/overlay/GrowPlate.vue";
+import { pressedOf } from "../_shared/overlay/grow";
 import { useGrowHost } from "../_shared/overlay/grow-host";
 import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
@@ -113,7 +114,7 @@ const dropdownRoot = family.trigger === "context" ? null : injectDropdownMenuRoo
    menu has no trigger to grow from. */
 const grow = useGrowHost({
     open: () => menuRoot?.open.value ?? false,
-    trigger: () => (attrs.reference ? undefined : dropdownRoot?.triggerElement.value),
+    trigger: () => pressedOf(dropdownRoot?.triggerElement.value, attrs.reference),
     side: () => props.side,
     content: () => unrefElement(contentRef),
     close: () => menuRoot?.onOpenChange(false),
@@ -123,7 +124,7 @@ const leaving = useLeavingPopper({
     open: () => menuRoot?.open.value ?? false,
     // Against the trigger at rest, so a press does not move the menu.
     anchor: () =>
-        (attrs.reference as Element | undefined) ?? grow.anchor.value ?? restingAnchor(dropdownRoot?.triggerElement.value),
+        grow.anchor.value ?? (attrs.reference as Element | undefined) ?? restingAnchor(dropdownRoot?.triggerElement.value),
     trigger: () => dropdownRoot?.triggerElement.value,
     content: () => unrefElement(contentRef),
 });
@@ -182,7 +183,8 @@ const contentAttrs = computed(() =>
             <GrowPlate
                 v-if="grow.on.value"
                 :open="menuRoot?.open.value ?? false"
-                :trigger="dropdownRoot?.triggerElement.value"
+                :trigger="grow.pressed.value"
+                :named="dropdownRoot?.triggerElement.value"
                 :lender="grow.lender.value"
                 :body="{
                     ...grow.body(contentAttrs, forwardedAttrs.style),

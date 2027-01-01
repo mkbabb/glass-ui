@@ -38,7 +38,7 @@ import {
     useOverlayOutside,
 } from "../_shared/overlay";
 import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
-import { useGrows } from "../_shared/overlay/grow";
+import { pressedOf, useGrows } from "../_shared/overlay/grow";
 import { useFramedRoom } from "./framedRoom";
 import { useSelectGrow } from "./grow";
 import { injectSelectOpenInput } from "./openInput";
@@ -165,12 +165,10 @@ watch(
 );
 const sheet = computed(() => form.value === "sheet");
 const grows = useGrows();
+const pressed = () => pressedOf(selectRoot?.triggerElement.value, attrs.reference);
 const grow = useSelectGrow({
-    grows: () =>
-        form.value === undefined &&
-        !room.framed.value &&
-        !attrs.reference &&
-        grows(selectRoot?.triggerElement.value),
+    grows: () => form.value === undefined && !room.framed.value && grows(pressed()),
+    field: () => pressed() ?? null,
     list,
 });
 /* A phone's list in a frame has the reader's room and no more, three rows of it at the foot

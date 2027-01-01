@@ -17,6 +17,8 @@ const props = defineProps<{
     open: boolean;
     trigger: HTMLElement | null | undefined;
     lender: Lender | null;
+    /** What names the head, where the plate grew from a box round its trigger. */
+    named?: HTMLElement | null;
     /** A line as high as the pressed thing, with its name and a close where its glyph stood. */
     head?: boolean;
     /** What the content element of a plate that does not grow would carry. */
@@ -63,8 +65,9 @@ function go(open: boolean): void {
     });
 }
 const leave = (): void => endHold(plate!.value?.parentElement);
-const words = props.trigger?.textContent?.trim() ?? "";
-const name = props.trigger?.getAttribute("aria-label") ?? words;
+const named = props.named ?? props.trigger;
+const words = named?.textContent?.trim() ?? "";
+const name = named?.getAttribute("aria-label") ?? words;
 const place = {
     "--grow-width": `${props.lender?.box.width}px`,
     "--grow-height": `${props.lender?.box.height}px`,

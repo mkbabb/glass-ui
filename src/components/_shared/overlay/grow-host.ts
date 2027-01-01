@@ -26,6 +26,8 @@ export function useGrowHost(o: {
 }): {
     on: ComputedRef<boolean>;
     lender: Readonly<ShallowRef<Lender | null>>;
+    /** What was pressed, which the plate is drawn as first. */
+    pressed: Readonly<ShallowRef<HTMLElement | null>>;
     anchor: ComputedRef<RestingAnchor | undefined>;
     placement: ComputedRef<Partial<ReturnType<typeof growPlacement>>>;
     host: (attrs: OverlayAttrs) => Record<string, unknown>;
@@ -36,6 +38,7 @@ export function useGrowHost(o: {
     const grows = useGrows();
     const origin = useGrowOrigin();
     const lender = shallowRef<Lender | null>(null);
+    const pressed = shallowRef<HTMLElement | null>(null);
     /** This open grows from its `origin`, and the plate is not yet placed. */
     const from = shallowRef(false);
     const waits = shallowRef(true);
@@ -70,7 +73,8 @@ export function useGrowHost(o: {
             if (from.value && away.present.value) return away.begin();
             from.value = origin() !== undefined;
             const trigger = o.trigger();
-            lender.value = !from.value && trigger && grows(trigger) ? lenderOf(trigger) : null;
+            pressed.value = !from.value && trigger && grows(trigger) ? trigger : null;
+            lender.value = pressed.value && lenderOf(pressed.value);
             if (!from.value) return;
             press.listen();
             waits.value = true;
@@ -104,6 +108,7 @@ export function useGrowHost(o: {
 
     return {
         lender,
+        pressed,
         on: computed(() => lender.value !== null),
         anchor: computed(() => (lender.value ? restingAnchor(lender.value.el) : undefined)),
         placement: computed(() => (lender.value ? growPlacement(lender.value, o.side()) : {})),

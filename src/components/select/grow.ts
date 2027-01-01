@@ -27,11 +27,13 @@ function wordsOf(el: Element): DOMRect {
 export function useSelectGrow(o: {
     /** Whether this open grows: asked once, as it opens. */
     grows: () => boolean;
+    /** What it grows from: the field, or the box round it the site places the list against. */
+    field: () => HTMLElement | null;
     list: () => HTMLElement | null;
 }) {
     const root = injectSelectRootContext(null);
     const open = () => root?.open.value ?? false;
-    const field = () => root?.triggerElement.value ?? null;
+    const { field } = o;
     const on = shallowRef(false);
     const waits = shallowRef(true);
     /** How far the list stands from its field, and how wide it is at least. */

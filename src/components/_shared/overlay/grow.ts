@@ -41,6 +41,14 @@ export const useGrows = (): ((trigger: Element | null | undefined) => boolean) =
     return (trigger) => !!trigger && (asked() ?? trigger.closest(".glass-dock") !== null);
 };
 
+/** What a plate grows from: its trigger; or, where the site places it against a box of its own, that
+ *  box while it stands in the trigger's dock. Undefined where it stands elsewhere: nothing grows. */
+export function pressedOf(trigger: HTMLElement | null | undefined, reference: unknown): HTMLElement | undefined {
+    if (!reference) return trigger ?? undefined;
+    const dock = trigger?.closest(".glass-dock");
+    return dock && reference instanceof HTMLElement && reference !== dock && dock.contains(reference) ? reference : undefined;
+}
+
 /** The glass a plate is drawn as first. */
 export interface Lender {
     readonly el: HTMLElement;
