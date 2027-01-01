@@ -602,9 +602,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /**
      * The snap goes back to the engine once nothing holds it: not while the glass carries the seats,
      * since a seat's snap position is where it is drawn. The engine snaps in its own scroll length,
-     * which the chosen mark lengthens as it travels past the last seat, and which it keeps from the
-     * seats' travel for a frame or more: given back then, the snap took the run off its end. So it
-     * goes back in the first frame with no mark in which the engine reads the seats' own length.
+     * which it keeps from the seats' travel for a frame or more: given back then, the snap took the
+     * run off its end. So it goes back in the first frame in which the engine reads the seats' own length.
      */
     function handBack(run: HTMLElement): void {
         if (handing || !snapHeld(run)) return;
@@ -613,7 +612,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             void requestAnimationFrame(() =>
                 window.setTimeout(() => {
                     const free = !carried() && !settling && !holding() && glideSeat === null;
-                    const long = run.querySelector(":scope > .dock-run-mark") !== null || Math.abs(engineMax(run) - lengthOf(run)) > 2;
+                    const long = Math.abs(engineMax(run) - lengthOf(run)) > 2;
                     if (free && long && frames > 0 && run.isConnected) return next(frames - 1);
                     handing = false;
                     if (free) holdSnap(run, false);

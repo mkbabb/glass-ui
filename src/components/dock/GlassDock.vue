@@ -752,7 +752,7 @@ defineExpose({
                 @keydown="onFullKeydown"
             >
                 <DockFace><slot /></DockFace>
-                <span v-if="choosing" ref="markEl" class="dock-run-mark" aria-hidden="true"></span>
+                <span v-if="choosing" class="dock-run-mark" aria-hidden="true"><span ref="markEl"></span></span>
             </div>
             <div
                 ref="summaryEl"

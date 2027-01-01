@@ -34,7 +34,7 @@ const boxes = (el: Element) => {
     return i < 0 ? at(100, 800, 0, 0) : at(100 + i * 68, 806, 60, 40);
 };
 
-const markOf = (run: Element): HTMLElement | null => run.querySelector(":scope > .dock-run-mark");
+const markOf = (run: Element): HTMLElement | null => run.querySelector(":scope > .dock-run-mark > span");
 const tab = (i: number, current: number | null): VNode =>
     h(DockControl, { shape: "tab", "data-n": i, "aria-current": current === i ? "page" : undefined }, () => `T${i}`);
 
@@ -88,7 +88,7 @@ describe("the run's mark", () => {
         await move(() => (current.value = 2));
         const mark = markOf(run)!;
         expect(mark).not.toBeNull();
-        expect(mark.getAttribute("aria-hidden")).toBe("true");
+        expect(mark.parentElement!.getAttribute("aria-hidden")).toBe("true");
         // Laid where it lands: the third seat, 136 px along, less the run's own start.
         expect([mark.style.left, mark.style.top]).toEqual(["136px", "6px"]);
         const travel = played.filter((p) => p.el === mark && !p.pseudo).at(-1)!;
@@ -173,7 +173,7 @@ describe("the run's mark", () => {
         const current = ref<number | null>(0);
         const { wrapper, run, move } = await dock(() => [0, 1, 2].map((i) => tab(i, current.value)));
         await move(() => (current.value = 1));
-        const mark = markOf(run)!;
+        const mark = markOf(run)!.parentElement!;
         expect(isRunSeat(mark)).toBe(false);
         expect([...run.children].filter(isRunSeat)).toHaveLength(3);
         expect(run.getAttribute("role")).toBe("toolbar");
@@ -211,6 +211,8 @@ describe("the run's mark", () => {
         expect(mark).toMatch(/position:\s*absolute/);
         expect(mark).toMatch(/z-index:\s*-1/);
         expect(mark).toMatch(/pointer-events:\s*none/);
+        // What it draws is ink, and adds no length to the run.
+        expect(mark).toMatch(/contain:\s*layout/);
         // A `:has()` about the mark restyled every seat each time it came and went.
         expect(RUN_CSS).not.toMatch(/:has\(> \.dock-run-mark\)/);
         expect(RUN_CSS).toMatch(/\.dock-run:has\(> :not\(\.dock-run-mark\)\)::before/);
