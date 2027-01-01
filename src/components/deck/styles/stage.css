@@ -80,6 +80,12 @@
         position: relative;
         z-index: var(--deck-z-slide);
         block-size: 100%;
+        /* The stage's whole width, in its own unit and not `100%`, so the strip is laid out
+           again whenever the unit changes. The turn's push and perspective only move and
+           draw, and on such parts alone Chromium (149) can leave the unit at a width the
+           stage was measured at and never had (`slider/styles.css`, THE TRACK STATES THE
+           UNIT). */
+        inline-size: calc(100 * var(--cqx));
     }
 
     /* TURN register — the members STACK and the authored turn moves them. */

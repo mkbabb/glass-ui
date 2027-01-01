@@ -124,7 +124,10 @@
     :where(.depth[data-depth-scene="caption"]) > [data-depth="front"] {
         place-self: end start;
         margin: 0 0 -1.5rem 1rem;
-        max-inline-size: 70%;
+        /* In the unit the figure's travel reads, and not `70%`: this scene lays out nothing
+           else by it, and Chromium (149) can leave the travel at a width the scene was only
+           measured at (`components/slider/styles.css`, THE TRACK STATES THE UNIT). */
+        max-inline-size: 70cqi;
     }
 
     /* ── Placement 3: a stage, its name behind the instrument, its value on it ── */
