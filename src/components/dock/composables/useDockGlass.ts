@@ -71,6 +71,8 @@ interface Scene {
     seats: Set<HTMLElement>;
     /** What the dock is placed in, outward: each box in the frame of the next. */
     hosts: Box[];
+    /** How far what holds the dock was scrolled as it was read. */
+    scrolled: Point;
 }
 
 export function useDockGlass(o: UseDockGlassOptions): DockGlass {
@@ -100,17 +102,24 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         for (let h = o.root.value!.offsetParent; h instanceof HTMLElement && h !== document.body; h = h.offsetParent) out.push(boxOf(h, h.offsetParent));
         return out;
     }
+    function scrolledTo(): Point {
+        const by: Point = [0, 0];
+        for (let el = o.root.value!.parentElement; el; el = el.parentElement) (by[0] += el.scrollLeft), (by[1] += el.scrollTop);
+        return by;
+    }
     /** How far the dock's own change moved the frame it is read in: a wrapper as wide as its dock,
-     *  which the page centres or holds by its far side, moves its near side as it grows. It moves by
-     *  no more than it grew; anything past that is the page's own doing and is not travelled. */
+     *  which the page centres or holds by its far side, moves its near side as it grows, by no more
+     *  than it grew. A longer move is the page's own doing, and so is any along an axis that was
+     *  scrolled since the last reading (a sticky wrapper goes with the scroll): neither is travelled. */
     function carried(was: Scene, to: Scene): Point {
         const by: Point = [0, 0];
         to.hosts.forEach((now, i) => {
             const then = was.hosts[i];
             if (then)
                 for (const k of [0, 1] as const) {
-                    const grown = now[k + 2]! - now[k]! - then[k + 2]! + then[k]!;
-                    by[k] += Math.min(Math.max(now[k]! - then[k]!, Math.min(-grown, 0)), Math.max(-grown, 0));
+                    if (Math.abs(to.scrolled[k] - was.scrolled[k]) > 0.5) continue;
+                    const [grown, moved] = [now[k + 2]! - now[k]! - then[k + 2]! + then[k]!, now[k]! - then[k]!];
+                    if (moved >= Math.min(-grown, 0) - 1 && moved <= Math.max(-grown, 0) + 1) by[k] += moved;
                 }
         });
         return by;
@@ -143,7 +152,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const root = o.root.value!;
         const k = axis();
         const glass = boxOf(root);
-        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf() };
+        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf(), scrolled: scrolledTo() };
         for (const el of [o.start.value, o.end.value, o.capsule.value, o.run.value, o.summary.value])
             if (el && el.getClientRects().length > 0) scene.boxes.set(el, boxOf(el));
         const shed = !posture ? 0 : Number.parseFloat(root.style.getPropertyValue("--_dock-shed")) || 0;

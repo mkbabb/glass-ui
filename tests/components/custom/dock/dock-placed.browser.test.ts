@@ -6,7 +6,7 @@ import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildPage, launch } from "../../presentations/harness";
 
-type Fixture = { fixture: { mount(): void; turn(open: boolean): Promise<void>; land(): void } };
+type Fixture = { fixture: { mount(): void; join(): Promise<void>; turn(open: boolean): Promise<void>; land(): void } };
 
 let browser: Browser;
 let page: Page;
@@ -82,4 +82,22 @@ it("the places and the strip of one dock have one mark and one quiet ink", async
         expect(await of("#both .segmented-tab:not([data-active])", "color")).toEqual(await of("#both [data-place]:not([aria-current])", "color"));
         expect(await of("#both .segmented-tab[data-active]", "color")).toEqual(await of("#both [aria-current]", "color"));
     }
+}, 30_000);
+
+it("a rail in a wrapper that sticks stays where it is as a seat joins after a scroll up", async () => {
+    const first = () => page.evaluate(() => document.querySelector("#rail [data-place]")!.getBoundingClientRect().top);
+    await page.evaluate(() => scrollTo(0, 800));
+    await page.waitForTimeout(300);
+    // The dock's last reading is made here: a seat joins, and its travel lands.
+    await page.evaluate(() => (window as unknown as Fixture).fixture.join());
+    await page.evaluate(() => (window as unknown as Fixture).fixture.land());
+    await page.waitForTimeout(400);
+    await page.evaluate(() => scrollTo(0, 500));
+    await page.waitForTimeout(300);
+    const before = await first();
+    await page.evaluate(() => (window as unknown as Fixture).fixture.join());
+    const glass = await page.evaluate(() => document.querySelector("#rail")!.getBoundingClientRect().top);
+    expect(glass).toBeCloseTo(200, 0);
+    expect(Math.abs((await first()) - before)).toBeLessThan(1);
+    await page.evaluate(() => (window as unknown as Fixture).fixture.land());
 }, 30_000);

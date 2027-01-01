@@ -17,6 +17,15 @@ export async function turn(open: boolean): Promise<void> {
 }
 export const land = (): void => document.getAnimations().forEach((a) => a.playState === "paused" && a.finish());
 
+/** A rail in a wrapper that sticks, on a page long enough to scroll. */
+const seats = ref(["Plan", "Maps", "Notes"]);
+export async function join(): Promise<void> {
+    seats.value = [...seats.value, "Team"];
+    await nextTick();
+    await nextTick();
+    for (const a of document.getAnimations()) if (!(a instanceof CSSTransition)) a.pause(), (a.currentTime = 0);
+}
+
 const dots = () => h("svg", { viewBox: "0 0 24 24", fill: "currentColor", "data-dots": "" }, [5, 12, 19].map((cx) => h("circle", { cx, cy: 12, r: 2 })));
 const place = (name: string, i: number) => h(DockControl, { key: name, shape: "tab", "data-place": name, "aria-current": i === 1 ? "page" : undefined }, () => name);
 
@@ -38,6 +47,11 @@ export function mount(): void {
             h(GlassDock, { id: "both", collapse: false, "aria-label": "Views" }, () => [
                 ...["Day", "Week"].map(place),
                 h(SegmentedTabs, { modelValue: "a", "aria-label": "Span", options: ["a", "b", "c"].map((value) => ({ value, label: value.toUpperCase() })) }),
+            ]),
+        ]),
+        h("div", { style: "height: 3000px; padding-top: 400px; padding-left: 40px" }, [
+            h("div", { id: "stuck", style: "position: sticky; top: 200px; width: fit-content" }, [
+                h(GlassDock, { id: "rail", collapse: false, orientation: "vertical", "aria-label": "Rail" }, () => seats.value.map(place)),
             ]),
         ]),
     ]).mount(host);
