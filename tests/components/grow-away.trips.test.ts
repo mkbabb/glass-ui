@@ -194,7 +194,7 @@ it("moves a card's content once it is covered, and home before it is seen again"
     const inCard = () => !!document.querySelector(".card .content");
     await set(true);
     expect(inCard()).toBe(true);
-    await run(34);
+    await run(30);
     expect(inCard()).toBe(true);
     await run(60);
     expect(inCard()).toBe(false);

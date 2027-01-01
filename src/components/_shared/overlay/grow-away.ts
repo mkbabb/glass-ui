@@ -14,6 +14,7 @@
 import { nextTick, onScopeDispose, shallowRef, type ShallowRef } from "vue";
 import { playSpring, type SpringPlayback } from "../../../composables/motion/spring/playSpring";
 import { arrival, FADE, lendGlass, smooth, type Point } from "./grow";
+import { paceOf } from "./grow-clock";
 import { readOrigin, resolveOrigin, type OriginBox, type OriginSource } from "./origin";
 
 /** How far each side of a box stands inside another, px: top, right, bottom, left. */
@@ -155,6 +156,8 @@ export function useAway(o: AwayOptions): Away {
     /** The plate's box where it last rested, the length the fades' number started at. */
     let rest: Edges | null = null;
     let full = 1;
+    /** The clock of the trip (`grow-clock.ts`), one for its cut and its fades. */
+    let pace = 1;
     /** What was pressed, and where it stood, when it was last read. */
     let last: Element | null = null;
     let stood: Edges | null = null;
@@ -201,6 +204,10 @@ export function useAway(o: AwayOptions): Away {
     }
     const longest = (a: Sides, b: Sides, x: Point, y: Point) =>
         Math.max(1, ...a.map((n, i) => Math.abs(n - b[i]!)), ...x.map((n, i) => Math.abs(n - y[i]!)));
+
+    /** How far the edges of what is seen go: top, right, bottom, left. */
+    const clockOf = ({ a, b, shiftA: [ax, ay], shiftB: [bx, by] }: Trip): number =>
+        paceOf(a[0] + ay - b[0] - by, a[1] - ax - b[1] + bx, a[2] - ay - b[2] + by, a[3] + ax - b[3] - bx);
 
     /** The trip between what was pressed and `b`, or null when it is not to be seen. */
     function fromOrigin(box: Edges, corner: number, b: Sides, shiftB: Point, rests: boolean): Trip | null {
@@ -264,7 +271,7 @@ export function useAway(o: AwayOptions): Away {
         const [bx = "0px", by = "0px"] = getComputedStyle(plate).getPropertyValue("translate").replace("none", "").split(" ").filter(Boolean);
         const [w, h] = [t.laid.r - t.laid.l, t.laid.b - t.laid.t];
         const play = (el: HTMLElement, property: "translate" | "clip-path", format: (n: number) => string) =>
-            cuts.push(playSpring(el, { property, format, row: "dock", from, to, velocity, clamp: true, tolerance: 0.05 }));
+            cuts.push(playSpring(el, { property, format, row: "dock", pace, from, to, velocity, clamp: true, tolerance: 0.05 }));
         const [own, style] = [cornersOf(plate), getComputedStyle(plate)];
         const lines = ["top", "right", "bottom", "left"].map((s) => Number.parseFloat(style.getPropertyValue(`border-${s}-width`)) || 0);
         // A plate on the window's edge has square corners and no line there at rest. In flight it
@@ -328,7 +335,7 @@ export function useAway(o: AwayOptions): Away {
         const q = (n: number) => 1 - n / full;
         const play = (el: Element, format: (q: number) => number) => {
             if (!own.has(el)) own.set(el, (el as Styled).style.getPropertyValue("opacity"));
-            fades.push(playSpring(el as HTMLElement, { property: "opacity", format: (n) => format(q(n)).toFixed(4), row: "dock", from, to, velocity, clamp: true }));
+            fades.push(playSpring(el as HTMLElement, { property: "opacity", format: (n) => format(q(n)).toFixed(4), row: "dock", pace, from, to, velocity, clamp: true }));
         };
         const now = q(from);
         const back = to > from;
@@ -536,6 +543,8 @@ export function useAway(o: AwayOptions): Away {
         const shiftA: Point = o.target ? none : [stands.l - box.l, stands.t - box.t];
         const a = inside(seen, moved(box, shiftA));
         const t: Trip = { laid: box, a, b, shiftA, shiftB, long: longest(a, b, shiftA, shiftB), home: false, rests: true };
+        // In flight it goes on by the clock it set out with, as its fades do.
+        if (!now) pace = clockOf(t);
         carry(t, t.long, 0, Math.min(0, velocity), land);
     }
 
@@ -590,6 +599,7 @@ export function useAway(o: AwayOptions): Away {
             return still(true, land);
         }
         full = t.long;
+        pace = clockOf(t);
         dress(plate);
         fade(full, 0, 0);
         carry(t, t.long, 0, 0, land);
@@ -623,6 +633,7 @@ export function useAway(o: AwayOptions): Away {
         if (!t) return still(false, gone);
         const was = full;
         full = t.long;
+        pace = clockOf(t);
         if (!back) {
             // Its origin is gone: it leaves by its edge, and what was pressed comes back.
             slides = true;

@@ -22,6 +22,7 @@
 import { inject, provide, type InjectionKey } from "vue";
 import { playSpring, type SpringPlayback, type SpringPlayProperty } from "../../../composables/motion/spring/playSpring";
 import { restingAnchor } from "./anchor";
+import { paceOf } from "./grow-clock";
 import { readOrigin, type OriginBox, type OriginSource } from "./origin";
 
 const GROW_KEY: InjectionKey<() => boolean> = Symbol("glass-grow");
@@ -232,8 +233,8 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
     let hand = false;
     let playing: SpringPlayback[] = [];
     let fades: Animation[] = [];
-    /** The legs of this trip: how far each edge of the resting plate stands past the lender. */
-    let legs: { left: number; right: number; top: number; bottom: number; shift: Point; long: number } | null = null;
+    /** The legs of this trip: how far each edge of the resting plate stands past the lender; and its clock. */
+    let legs: { left: number; right: number; top: number; bottom: number; shift: Point; long: number; pace: number } | null = null;
     let edges: readonly [number, number] = [1, 1];
     let run = 0;
     let back = false;
@@ -316,7 +317,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
         const shift: Point = [slide(l, r), slide(t, b)];
         const trim = (n: number) => (n < 0.5 ? 0 : n);
         const own = { left: trim(l - shift[0]), right: trim(r + shift[0]), top: trim(t - shift[1]), bottom: trim(b + shift[1]) };
-        legs = { ...own, shift, long: Math.max(...Object.values(own), ...shift.map(Math.abs), 1) };
+        legs = { ...own, shift, long: Math.max(...Object.values(own), ...shift.map(Math.abs), 1), pace: paceOf(l, r, t, b) };
         unpicture();
         const trigger = o.trigger();
         if (!trigger?.isConnected) return true;
@@ -371,7 +372,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
 
     function travel(from: number, to: number, velocity: number, done: () => void): void {
         const { plate, glass, wash, body, edge } = o.parts();
-        const { left, right, top, bottom, shift, long } = legs!;
+        const { left, right, top, bottom, shift, long, pace } = legs!;
         const mine = ++run;
         const was = playing;
         again = () => {
@@ -380,7 +381,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
         };
         playing = [];
         const play = (el: HTMLElement, property: SpringPlayProperty, format: (n: number) => string) =>
-            playing.push(playSpring(el, { property, format, row: "dock", from, to, velocity, clamp: true, ...(property === "opacity" ? {} : { tolerance: 0.05 }) }));
+            playing.push(playSpring(el, { property, format, row: "dock", pace, from, to, velocity, clamp: true, ...(property === "opacity" ? {} : { tolerance: 0.05 }) }));
         const share = (n: number) => Math.min(1, Math.max(0, n / long));
         if (shift.some((x) => Math.abs(x) > 0.01))
             play(plate, "translate", (n) => shift.map((x) => `${(x * share(n)).toFixed(3)}px`).join(" "));

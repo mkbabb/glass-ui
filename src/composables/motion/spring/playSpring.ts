@@ -24,6 +24,8 @@ export interface PlaySpringOptions {
     readonly format: (value: number) => string;
     /** The `SPRING_PRESETS` row the settle rides. */
     readonly row: SpringPresetName;
+    /** How many times the row's own time it takes, its curve the same. Default 1. */
+    readonly pace?: number;
     /** Where the body is drawn now. */
     readonly from: number;
     /** The rest it travels to. */
@@ -64,7 +66,7 @@ function reduced(): boolean {
 function sample(options: PlaySpringOptions): SpringKeyframes {
     const { row, from, to, property, velocity = 0 } = options;
     const preset = springPreset(row);
-    const response = preset.response * motionTempo();
+    const response = preset.response * (options.pace ?? 1) * motionTempo();
     // A length rests within half a pixel; a scale or an opacity within its row's band of
     // the motion's size (its travel, or the distance its speed alone would carry it).
     const size = Math.max(Math.abs(to - from), (Math.abs(velocity) * response) / (2 * Math.PI), 1e-3);
