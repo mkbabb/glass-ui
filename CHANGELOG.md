@@ -7,7 +7,7 @@ write in its place, and there are no aliases.
 
 ### Stylesheets
 
-- **`@mkbabb/glass-ui/styles` is the foundation alone**, 31,523 bytes gzipped, from 57,110 in 11.5.0. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A page that draws one Button loads 34,253 bytes of CSS, from 61,008. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
+- **`@mkbabb/glass-ui/styles` is the foundation alone**, 32,332 bytes gzipped, from 60,665 in 11.6.0. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A Button brings 2,836 bytes more. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
 - **Your rules win over a part's stylesheet.** Every rule in it, and every component class of `styles`, is in `@layer components.glass`, so a rule of yours in `@layer components` or in no layer wins at any weight, before the part's sheet or after it. What a part sets with a utility class of its own, such as a Badge's weight, still beats `@layer components`, as it did: change it with a class on the part or a rule in no layer. The Slider's rules were outside every layer and are in it now, so a class you pass to a Slider takes effect.
 - **Tailwind has nothing to scan in glass.** Each part's sheet carries its own utilities, compiled. Take out every `@source` line that points into the package.
 - **Each part's sheet has an export**, `@mkbabb/glass-ui/styles/<part>`, for a shadow root or a sheet you build by hand.
