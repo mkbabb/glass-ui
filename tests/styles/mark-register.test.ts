@@ -178,8 +178,13 @@ describe("BK #87 · the inert-mark register", () => {
         expect(css).not.toMatch(/border-radius:\s*50%/);
         // The unhandled default paints the UNKNOWN mark, never a live one.
         expect(css).toMatch(
-            /\.feedback-mark\s*\{[^}]*--feedback-state-hue:\s*var\(--muted-foreground\)/,
+            /\.feedback-mark\s*\{[^}]*--feedback-state-color:\s*var\(--muted-foreground\)/,
         );
+        // Only a state with a hue mixes it: the muted ink mixed with itself is a mix of two
+        // mixes where a site's muted ink is one, and WebKit ends the page there.
+        const hued = [...css.matchAll(/\.feedback-mark\[data-state="(\w+)"\]\s*\{[^}]*--feedback-state-hue/g)].map((m) => m[1]).sort();
+        const mixed = /\.feedback-mark:where\(([^)]*)\)\s*\{[^}]*color-mix/.exec(css)?.[1] ?? "";
+        expect([...mixed.matchAll(/"(\w+)"/g)].map((m) => m[1]).sort()).toEqual(hued);
     });
 
     // DETECTOR: no `.badge-atom*` rule declares a `border` shorthand or

@@ -85,15 +85,7 @@ const props = withDefaults(
        dashed unknown mark, which is the honest thing for a state the component has
        never been taught. */
     .feedback-mark {
-        /* A good or a waiting state is quiet: its hue mixed into the muted ink, so the mark
-           never outshouts the words beside it. `--feedback-state-strength: 100%` on the mark
-           or above it paints the hue whole. An error keeps its full hue. */
-        --feedback-state-hue: var(--muted-foreground);
-        --feedback-state-color: color-mix(
-            in oklab,
-            var(--feedback-state-hue) var(--feedback-state-strength, 35%),
-            var(--muted-foreground)
-        );
+        --feedback-state-color: var(--muted-foreground);
         --feedback-state-ink: var(--background);
         position: relative;
         display: inline-grid;
@@ -101,6 +93,19 @@ const props = withDefaults(
         block-size: var(--feedback-mark-size, 0.625em);
         place-items: center;
         color: var(--feedback-mark-color, var(--feedback-state-color));
+    }
+
+    /* A good or a waiting state is quiet: its hue mixed into the muted ink, so the mark
+       never outshouts the words beside it. `--feedback-state-strength: 100%` on the mark
+       or above it paints the hue whole. An error keeps its full hue. A state with no hue takes
+       the muted ink as it is: mixed with itself, a muted ink that is a site's own `color-mix`
+       gives WebKit a mix of two mixes, which ends the page there. */
+    .feedback-mark:where([data-state="success"], [data-state="warning"], [data-state="online"], [data-state="active"]) {
+        --feedback-state-color: color-mix(
+            in oklab,
+            var(--feedback-state-hue) var(--feedback-state-strength, 35%),
+            var(--muted-foreground)
+        );
     }
 
     .feedback-mark::before,
