@@ -38,6 +38,8 @@
     }
     .grow-plate {
         position: relative;
+        /* A menu's head holds its button's name on one line: it ends where the window's room does, and the name is cut. */
+        max-inline-size: var(--reka-popper-available-width, calc(100vw - 2rem));
     }
     .grow-plate > :is(.grow-glass, .grow-wash),
     .grow-edge {
