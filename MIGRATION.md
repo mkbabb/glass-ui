@@ -242,7 +242,7 @@ The page's card colour at 80 % in light and 78 % in dark, over a 10 px blur; wha
 
 ### Page changes
 
-Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages through `routeTransition()` from `/motion`. It names the bar for the change and takes the name off after. With your own `startViewTransition()`, set the name just before the call and remove it when `finished` settles.
+Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages through `routeTransition()` from `/motion-core`. It names the bar for the change and takes the name off after. With your own `startViewTransition()`, set the name just before the call and remove it when `finished` settles.
 
 ### Tokens that left
 
