@@ -1344,7 +1344,10 @@ async function filmTurn(page: Page, project: string, c: Turn, first: "open" | "c
         await page.waitForTimeout(wait);
         await markTurn(page);
     } else await markTurnAtClock(page, c.content, wait.clock);
-    await (first === "open" ? c.close : c.open)(page, project);
+    // A grown plate is most of its way home in 70 ms, and a press that waits for the page to
+    // stand still lands after it: this one goes to the button's place at once.
+    if (first === "close" && c.grows) await tapNow(c.grows.from)(page, project);
+    else await (first === "open" ? c.close : c.open)(page, project);
     return stopFilm(page, 1400);
 }
 
@@ -1382,7 +1385,7 @@ for (const c of turns) {
                 await c.open(page, project);
                 await page.locator(`${c.content}[data-state$="open"]`).waitFor();
                 await page.waitForTimeout(900);
-                return readOf(page, c, await filmTurn(page, project, c, "close", c.height ? 50 : 40), full);
+                return readOf(page, c, await filmTurn(page, project, c, "close", c.height ? 50 : c.grows ? 0 : 40), full);
             }, "open");
             expectTurn(read, "open");
         });
