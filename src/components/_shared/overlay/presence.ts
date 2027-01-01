@@ -18,13 +18,6 @@
 // interval held to one 30 Hz frame (`frameStep`, `exitClock.ts`), so the exit, and under
 // reduced motion the entrance's fade, run on the wall clock at 30 Hz or faster. The
 // entrance's spring steps on the same cap (`useSpring`).
-//
-// A HELD OPEN (`hold`): a surface with no box to grow into yet waits at the dismissed end.
-// What comes in with it and needs no box of its own (a scrim) reads `lead`, which comes in
-// by itself meanwhile, on the row's exit clock, so the page shows that the open took. When
-// the hold lets go the surface enters from the dismissed end, and the lead keeps coming in
-// on its own clock until the surface passes it. A close carries the two on one clock, and
-// a reopen before the close ends gives the lead its own clock back from where it stands.
 
 import {
     computed,
@@ -63,13 +56,6 @@ export interface PresenceOptions {
      *  entrance that lands at its rest without passing it). */
     preset?: MaybeRefOrGetter<PresenceRow>;
     /**
-     * While true, an open waits at the dismissed end and its entrance starts from there
-     * once this turns false: a surface that has no box to grow into yet. A hold that comes
-     * back while open (the box has gone) sends the surface back to the dismissed end.
-     * Meanwhile `lead` comes in on its own. Default false.
-     */
-    hold?: MaybeRefOrGetter<boolean>;
-    /**
      * A node in the tree the surface is drawn in, read at each open and close. The clock
      * is read there: in a shadow root that adopts glass's sheet, its own tokens; otherwise
      * the document's. Default none, the document's.
@@ -80,13 +66,6 @@ export interface PresenceOptions {
 export interface Presence {
     /** Position 0 (mounted) → 1 (dismissed). Bind to `transform: translateY` or scale. */
     position: SpringRef["value"];
-    /**
-     * The position of what comes in with the surface and needs no box (its scrim): the
-     * surface's own, except from a held open until the surface passes it, when it comes in
-     * by itself on the row's exit clock. It leaves on the surface's exit clock, so the two
-     * land together.
-     */
-    lead: SpringRef["value"];
     /**
      * Mount-hold: true while the surface must stay rendered — logically open, OR
      * exiting (the spring still riding toward the dismissed endpoint). Bind to
@@ -150,12 +129,6 @@ export function usePresence(options: PresenceOptions): Presence {
     const exitPosition = ref<number | null>(null);
     let stopExit = () => {};
     const position = computed(() => exitPosition.value ?? springRef.value.value.value);
-    // The lead's own position while it is ahead of the surface; null when it is the surface's.
-    const leadPosition = ref<number | null>(null);
-    let stopLead = () => {};
-    const lead = computed(() =>
-        leadPosition.value === null ? position.value : Math.min(leadPosition.value, position.value),
-    );
     const reducedMotion = () =>
         typeof window !== "undefined" &&
         typeof window.matchMedia === "function" &&
@@ -175,45 +148,22 @@ export function usePresence(options: PresenceOptions): Presence {
         stopExit();
         const from = exitPosition.value ?? springRef.value.value.value;
         exitPosition.value = from;
-        // A lead still ahead of the surface leaves on the same clock.
-        const leadFrom = to === 1 && leadPosition.value !== null ? lead.value : null;
         // The spring heads for the same end underneath, so a reversal retargets it.
         target.value = to;
         stopExit = runExitClock(
             exit,
-            (k) => {
-                exitPosition.value = from + (to - from) * k;
-                if (leadFrom !== null) leadPosition.value = leadFrom + (1 - leadFrom) * k;
-            },
+            (k) => (exitPosition.value = from + (to - from) * k),
             () => {
                 springRef.value.reset(to, 0);
                 exitPosition.value = null;
-                if (leadFrom !== null) leadPosition.value = null;
             },
         );
         return true;
     }
 
-    /** The lead comes in from `from`, alone, on the row's exit clock, until the surface
-     *  passes it (the handover below). */
-    function runLead(from: number): void {
-        stopLead();
-        leadPosition.value = from;
-        const clock = readExitClock(
-            presetName,
-            reducedMotion(),
-            MOUNT_EXIT_STRETCH[presetName],
-            toValue(options.within),
-        );
-        if (!clock || typeof requestAnimationFrame !== "function" || from === 0) return;
-        stopLead = runExitClock(clock, (k) => (leadPosition.value = from * (1 - k)), () => {});
-    }
-    /** The entrance: from where the surface stands to 0, on the row read now. A close that
-     *  carried the lead ahead of the surface carried it on the exit's clock, which the
-     *  entrance stops; the lead comes in again on its own clock from where it stands. */
+    /** The entrance: from where the surface stands to 0, on the row read now. */
     function enter(): void {
         ride(presetOf());
-        if (exitPosition.value !== null && leadPosition.value !== null) runLead(lead.value);
         if (tween(0)) return;
         if (exitPosition.value !== null) {
             stopExit();
@@ -222,24 +172,11 @@ export function usePresence(options: PresenceOptions): Presence {
         }
         target.value = 0;
     }
-    const held = (): boolean => toValue(options.hold) === true;
-    /** A held open: the surface waits at the dismissed end, and the lead comes in from
-     *  where it stands, alone, on the row's exit clock. */
-    function wait(): void {
-        const from = Math.min(1, Math.max(0, lead.value));
-        stopExit();
-        exitPosition.value = null;
-        ride(presetOf());
-        target.value = 1;
-        springRef.value.reset(1, 0);
-        runLead(from);
-    }
-
     // Arm the entrance on mount: if `open` is already true, drive target to
     // 0 across the next tick (the spring integrates from 1 → 0).
     onMounted(() => {
         if (options.open.value) {
-            void nextTick(() => (held() ? wait() : enter()));
+            void nextTick(enter);
         }
     });
 
@@ -249,45 +186,15 @@ export function usePresence(options: PresenceOptions): Presence {
         () => options.open.value,
         (next, prev) => {
             if (next === prev) return;
-            if (next) present.value = true; // mount before anything else can early-return
             if (next) {
-                if (held()) wait();
-                else enter();
+                present.value = true;
+                enter();
                 return;
             }
-            stopLead();
-            if (!tween(1)) {
-                leadPosition.value = null;
-                target.value = 1;
-            }
+            if (!tween(1)) target.value = 1;
         },
         { immediate: false },
     );
-    // A held open enters when the hold lets go, from the dismissed end, while the lead keeps
-    // coming in on its own clock. A hold that comes back while open waits again.
-    const stopHoldWatch = watch(held, (now) => {
-        if (!options.open.value) return;
-        if (now) {
-            wait();
-            return;
-        }
-        enter();
-    });
-    // The surface takes the lead back once its position has passed it, and the lead's own
-    // clock stops there.
-    const stopHandoverWatch = watch(
-        () =>
-            leadPosition.value !== null &&
-            options.open.value &&
-            !held() &&
-            position.value <= leadPosition.value,
-        (passed) => {
-            if (!passed) return;
-            stopLead();
-            leadPosition.value = null;
-        },
-    );
-
     // Mount-hold release — the dismissed EDGE owns unmount. Drops `present` once the
     // exit has ridden to within `EXIT_EDGE` of the dismissed endpoint while the host is
     // logically closed (`!open`), so reka Presence unmounts. Not the settle: `panel` is
@@ -312,16 +219,12 @@ export function usePresence(options: PresenceOptions): Presence {
     onScopeDispose(() => {
         springScope.stop();
         stopExit();
-        stopLead();
         stopOpenWatch();
-        stopHoldWatch();
-        stopHandoverWatch();
         stopPresentWatch();
     });
 
     return {
         position,
-        lead,
         present: readonly(present),
     };
 }
