@@ -2,7 +2,7 @@
 import { computed, onMounted, shallowRef, useTemplateRef, watch } from "vue";
 import type { OklchStop } from "../../composables/color";
 import { cssToOklch } from "../../composables/color";
-import { resolveTokenColor } from "../../composables/dom";
+import { resolveTokenColor } from "../../composables/dom/useResolveTokenColor";
 import { useGlobalDark } from "../../composables/dark";
 import { mulberry32, hashString } from "../../composables/glass/procedural/prng";
 import type { BasisComponent } from "@mkbabb/fourier";

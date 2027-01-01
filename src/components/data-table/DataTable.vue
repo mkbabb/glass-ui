@@ -14,7 +14,7 @@ import {
     watch,
     type FunctionalComponent,
 } from "vue";
-import { useResizeObserver } from "../../composables/dom";
+import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import {
     TableBody,
     TableCaption,

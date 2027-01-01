@@ -4,7 +4,7 @@ import { injectDropdownMenuRootContext } from "reka-ui";
 import type { PrimitiveProps } from "../_shared/primitive";
 import { fixedHostAttrs } from "../_shared/primitive";
 import { cn } from "../_shared/class-names";
-import { isMac } from "../../composables/keyboard/useKeyboardShortcuts";
+import { isMac } from "../../composables/keyboard/mac";
 import { useMenuFamily } from "./context";
 
 export type DropdownMenuTriggerAction = "click" | "pointerdown";

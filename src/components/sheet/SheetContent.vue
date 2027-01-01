@@ -6,7 +6,7 @@ import {
     DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
-import { useResizeObserver } from "../../composables/dom";
+import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import { isRtl, useDirection } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";

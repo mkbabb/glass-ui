@@ -19,7 +19,7 @@ import ModalOverlay from "./ModalOverlay.vue";
 import { useDialogOrigin } from "./origin";
 import { useAway } from "../_shared/overlay/grow-away";
 import type { OriginBox } from "../_shared/overlay/origin";
-import { useResizeObserver } from "../../composables/dom";
+import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";

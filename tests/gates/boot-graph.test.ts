@@ -318,7 +318,11 @@ const MAX_MODULEPRELOADS = 68;
 //    graph was 620,316 B at 11.6.0's growing. The demo's two docks mount at boot, and the new
 //    dock's outline, travel, still rail and lens load with them in the old one's place.
 //    SO: the byte ceiling is rebound to 612 KiB = 626,688 B, 1,994 B over the graph.
-const MAX_EAGER_JS_BYTES = 612 * 1024;
+// ── [2027-01-01 · 12.0.0-rc.1, set once for the release] 612 -> 614 KiB.
+//    MEASURED on a fresh `dist-demo/`: 62 + 1 = 63 files / 627,061 B, 373 B past 612 KiB, with the
+//    new dock and the overlays' one contract both in the graph.
+//    SO: the byte ceiling is rebound to 614 KiB = 628,736 B, 1,675 B over the graph.
+const MAX_EAGER_JS_BYTES = 614 * 1024;
 
 export interface BootGraphViolation {
     file: string;

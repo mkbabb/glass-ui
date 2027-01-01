@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject, useTemplateRef, watch, ref, computed, onScopeDispose } from "vue";
-import { createTokenColorCache } from "../../composables/dom";
+import { createTokenColorCache } from "../../composables/dom/useResolveTokenColor";
 import { createConfigEase } from "../../composables/glass/configEase";
 import type { BlobMood, BlobConfig } from "./types";
 import { BLOB_CONFIG_KEY } from "./types";

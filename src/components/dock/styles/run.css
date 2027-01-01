@@ -502,6 +502,12 @@
         scroll-snap-align: center;
     }
 
+    /* A strip with `responsive` gives way before the run scrolls, and is a Select where the row
+       has no room for its tabs. */
+    .glass-dock :where(.dock-layers) > .dock-run > .segmented-tabs__seat {
+        flex-shrink: 1;
+    }
+
     /* A SEPARATOR IS NO REST. Glass's `<DockSeparator>` divides the run's seats and is
        none of them, so the run never rests with it in the middle. */
     .glass-dock :where(.dock-layers) > .dock-run > .dock-separator {

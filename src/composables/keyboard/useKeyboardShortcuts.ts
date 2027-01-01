@@ -17,6 +17,8 @@ import {
     ref,
     type ComputedRef,
 } from "vue";
+import { isMac } from "./mac";
+import { barriers, counter, type Barrier } from "./suspend";
 
 export type ShortcutEventType = "keydown" | "keyup";
 
@@ -59,11 +61,6 @@ interface RegistryEntry extends RegisteredShortcut {
     seq: number;
 }
 
-/** One suspension. Identity is the resume token, so releases are order-free. */
-interface Barrier {
-    seq: number;
-}
-
 export interface ShortcutCombo {
     key: string;
     ctrl: boolean;
@@ -72,10 +69,6 @@ export interface ShortcutCombo {
     alt: boolean;
     mod: boolean;
 }
-
-export const isMac =
-    typeof navigator !== "undefined" &&
-    /Mac|iPhone|iPad|iPod/.test(navigator.platform);
 
 const MODIFIER_KEYS: Record<string, string> = {
     alt: "Alt",
@@ -341,11 +334,6 @@ function dispatchShortcut(
 
 const useShortcutRegistry = createGlobalState(() => {
     const shortcuts = new Set<RegistryEntry>();
-    const barriers: Barrier[] = [];
-    // Monotonic and never reset: a barrier only has to out-rank the registrations
-    // that existed when it was raised, and a counter that never goes backwards is
-    // the whole mechanism.
-    const counter = { seq: 0 };
     const version = ref(0);
 
     // The window by default, and nothing on a server, where an open Dialog still renders.
@@ -365,7 +353,7 @@ const useShortcutRegistry = createGlobalState(() => {
         );
     });
 
-    return { shortcuts, barriers, counter, version, labeled };
+    return { shortcuts, version, labeled };
 });
 
 export function registerShortcut(
@@ -373,7 +361,7 @@ export function registerShortcut(
     handler: (e: KeyboardEvent) => void,
     options: ShortcutOptions = {},
 ): () => void {
-    const { shortcuts, counter, version } = useShortcutRegistry();
+    const { shortcuts, version } = useShortcutRegistry();
 
     const entry: RegistryEntry = {
         combo: parseCombo(combo),
@@ -397,46 +385,6 @@ export function registerShortcut(
     }
 
     return cleanup;
-}
-
-/**
- * Quiet every shortcut registered SO FAR for non-Escape keys, and return the
- * release. A modal owns the keyboard while it is open: the nineteen app-level
- * accelerators behind it must not fire, and nothing but the modal's own bindings
- * should answer a keystroke aimed at it.
- *
- * ORDERING — call this BEFORE the modal registers its own bindings. The barrier is
- * `seq > topBarrier`, so anything registered after the call is still live and
- * anything registered before is not; suspending afterwards would silence the modal
- * along with the app. The in-house overlays wire it in that order.
- *
- * Content that stays mounted across a close (`force-mount`, `unmount-on-hide="false"`,
- * a reopen inside the exit spring) keeps the registration seq it took at mount and
- * so falls BELOW the next barrier. Register on open and release on close, as the
- * in-house overlays do — ExpandableContainer registers its Escape inside its open
- * watch, not at mount.
- *
- * Escape is exempt by design and keeps its reversed LIFO walk, so the top-most
- * overlay is always dismissable. Within a layer the forward first-registered-wins
- * order is untouched, so a late registrant cannot shadow a destructive binding.
- *
- * `useRegisteredShortcuts()` is NOT barrier-filtered, deliberately: it is the
- * reference list of what the app answers to, not a live capability probe. A help
- * overlay is itself a modal, and filtering would hand it an empty list.
- *
- * The returned release is idempotent and order-free — it splices out its own
- * barrier by identity, so nested suspensions can resume in any order.
- */
-export function suspendShortcuts(): () => void {
-    const { barriers, counter } = useShortcutRegistry();
-
-    const barrier: Barrier = { seq: counter.seq };
-    barriers.push(barrier);
-
-    return () => {
-        const index = barriers.indexOf(barrier);
-        if (index !== -1) barriers.splice(index, 1);
-    };
 }
 
 export function useRegisteredShortcuts(): ComputedRef<LabeledShortcut[]> {

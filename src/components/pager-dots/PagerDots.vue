@@ -6,7 +6,7 @@ import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
-import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+import { sequenceWindow, type SequenceWindowPolicy } from "../deck/window";
 import { useStepAnnouncer } from "../deck/announcer";
 import { usePagerWorm } from "./worm";
 import { installPress, showPressOn } from "../../composables/motion/engage/engageMarks";

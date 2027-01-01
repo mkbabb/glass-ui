@@ -13,7 +13,7 @@ import {
     type CSSProperties,
     type InjectionKey,
 } from "vue";
-import { suspendShortcuts } from "../../../composables/keyboard";
+import { suspendShortcuts } from "../../../composables/keyboard/suspend";
 import { deepActive } from "../focus";
 import type { PointerDownOutsideEvent } from "../interaction";
 import {
