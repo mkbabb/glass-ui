@@ -19,6 +19,7 @@ import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
 import { createDockStill } from "./dockStill";
 import { outline, type Box } from "./outline";
 import { readFit, readRoom } from "./useDockFit";
+import type { DockPort } from "./useDockRun";
 import { isMarkRecord, isRunSeat } from "./useDockRunMark";
 
 type Point = [number, number];
@@ -50,6 +51,8 @@ export interface UseDockGlassOptions {
     vertical: () => boolean;
     reduced: () => boolean;
     moving: Ref<boolean>;
+    /** The run's offset, which rests anew where its seats change (useDockRun.ts). */
+    port: DockPort;
 }
 export interface DockGlass {
     /** Before the posture's patch: where everything is drawn now. */
@@ -73,6 +76,8 @@ interface Scene {
     hosts: Box[];
     /** How far what holds the dock was scrolled as it was read. */
     scrolled: Point;
+    /** How far the run was scrolled as its seats were read. */
+    port: number;
 }
 
 export function useDockGlass(o: UseDockGlassOptions): DockGlass {
@@ -84,17 +89,20 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     let ghosts: HTMLElement[] = [];
     let armed: Map<HTMLElement, number> | null = null;
     let posture = o.expanded();
+    /** How far the run was scrolled as the reader last saw it, read before a change is laid. */
+    let shownAt = 0;
     let settled: Array<() => void> = [];
     const still = createDockStill(() => o.root.value, () => o.run.value, () => o.summary.value);
     /** A side dock folded where its chosen seat stands. */
     const standing = (): boolean => !posture && still.on();
 
     /** How many px of the screen one px of the dock's layout is: its zoom, and the scale of a host
-     *  that grows as it opens (a dialog), which the glass must not be cut to. Under 1 px apart,
-     *  the two are `offsetWidth`'s rounding. */
+     *  that grows as it opens (a dialog), which the glass must not be cut to. Read along the dock's
+     *  longer side, where a small scale shows; under 1 px apart, the two are the layout's rounding. */
     function scaleOf(root: HTMLElement): number {
         const zoom = (root as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
-        const [seen, laid] = [root.getBoundingClientRect().width, root.offsetWidth * zoom];
+        const { width, height } = root.getBoundingClientRect();
+        const [seen, laid] = height > width ? [height, root.offsetHeight * zoom] : [width, root.offsetWidth * zoom];
         return laid > 0 && Math.abs(seen - laid) > 1 ? (zoom * seen) / laid : zoom;
     }
     /** A box in the frame the dock is placed in, so neither a scroll nor a zoom reads as a move. */
@@ -160,7 +168,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const root = o.root.value!;
         const k = axis();
         const glass = boxOf(root);
-        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf(), scrolled: scrolledTo() };
+        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf(), scrolled: scrolledTo(), port: (o.vertical() ? o.run.value?.scrollTop : o.run.value?.scrollLeft) ?? 0 };
         for (const el of [o.start.value, o.end.value, o.capsule.value, o.run.value, o.summary.value])
             if (el && el.getClientRects().length > 0) scene.boxes.set(el, boxOf(el));
         const shed = !posture ? 0 : Number.parseFloat(root.style.getPropertyValue("--_dock-shed")) || 0;
@@ -262,6 +270,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if ((posture || still.on()) && run && run.offsetParent !== null) readFit(root, run, o.vertical());
         if (scrolled !== undefined && run!.scrollTop !== scrolled) run!.scrollTop = scrolled;
         if (standing()) stand();
+        // The seats are read at the offset their row rests at, so they travel over it with the rest.
+        if (posture) o.port.rest();
         rootSize = sizeOf(root);
         const scene = measure();
         put("--_dock-corner", scene.corner === ROUND ? "" : `${scene.corner}px`);
@@ -332,6 +342,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const root = o.root.value;
         if (!root || !rest) return;
         if (!travel) rest = measure();
+        shownAt = o.port.shown();
         armed = new Map();
         for (const el of [o.run.value, o.summary.value, o.capsule.value])
             if (el) {
@@ -375,12 +386,20 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (travel && row && rowNow)
             for (const s of was.seats)
                 if (!travel.now(s)) boxWas.set(s, { at: was.boxes.get(s)!.map((x, i) => x + rowNow.at[i % 2]! - row[i % 2]!) as Box, v: rowNow.v && [0, 1, 0, 1].map((i) => rowNow.v![i]!) });
+        // The run scrolled since its seats were read (the reader, a glide): they are drawn that much on.
+        const on = was.port - shownAt;
+        const slid = (b: Box) => b.map((x, i) => (i % 2 === axis() ? x + on : x)) as Box;
+        if (on !== 0) {
+            for (const s of was.seats) boxWas.get(s)!.at = slid(boxWas.get(s)!.at);
+            was = { ...was, boxes: new Map([...was.boxes].map(([el, b]) => [el, was.seats.has(el) ? slid(b) : b])) };
+        }
         const deepOf = (s: Scene) => (s.pieces.get("glass")![3 - axis()]! - s.pieces.get("glass")![1 - axis()]!) / 2;
         const cornerWas = travel?.now("corner")?.at ?? [was.corner === ROUND ? deepOf(was) : was.corner];
         const shown = armed;
         armed = null;
         release();
         const to = (rest = read());
+        o.port.taken();
         // From here on everything is in the frame as it is now.
         const moved = carried(was, to);
         if (moved.some((n) => n !== 0)) {
@@ -613,6 +632,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     function change(): void {
         const root = o.root.value;
         if (!rest || !root?.isConnected || o.expanded() !== posture) return;
+        shownAt = o.port.shown();
         if (travel) {
             if (root.hasAttribute("data-morphing")) settled.push(change);
             else go();

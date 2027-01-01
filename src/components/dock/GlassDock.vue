@@ -267,6 +267,7 @@ const {
     toolbar,
     controls: controlCount,
     syncRoving,
+    port,
 } = useDockRun({
     runEl: fullEl,
     statusEl,
@@ -373,6 +374,7 @@ const glass = useDockGlass({
     vertical: () => orientation.value === "vertical",
     reduced: () => reducedMotion.value,
     moving: isTransitioning,
+    port,
 });
 watch(reducedMotion, (reduced) => reduced && glass.finish());
 const outerCurrentLayer = ref<string>(visualExpanded.value ? "full" : "summary");

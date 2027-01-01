@@ -21,13 +21,13 @@ afterAll(async () => {
     await browser?.close();
 });
 
-/** The glass as it is cut: its ends across the page, px past the dock's own box, and its corner. */
+/** The glass as it is cut: its ends across the page and down it, and its corner. */
 const glass = (id: string) =>
     page.evaluate((id) => {
         const dock = document.getElementById(id)!;
         const n = dock.querySelector<HTMLElement>(".dock-glass")!.style.clipPath.match(/-?[\d.]+/g)!.map(Number);
-        const xs = n.filter((_, i) => i % 2 === 0);
-        return { width: Math.max(...xs) - Math.min(...xs), box: dock.offsetWidth, corner: Number.parseFloat(dock.style.getPropertyValue("--_dock-corner")) };
+        const [width, height] = [0, 1].map((k) => n.filter((_, i) => i % 2 === k)).map((at) => Math.max(...at) - Math.min(...at));
+        return { width: width!, height: height!, box: dock.offsetWidth, length: dock.offsetHeight, corner: Number.parseFloat(dock.style.getPropertyValue("--_dock-corner")) };
     }, id);
 
 it("a side dock of words keeps a row's corner, so no word is cut", async () => {
@@ -41,6 +41,10 @@ it("a side dock of words keeps a row's corner, so no word is cut", async () => {
 it("a dock that mounts while its host still grows has glass as wide as itself", async () => {
     const { width, box } = await glass("host");
     expect(Math.abs(width - box)).toBeLessThan(1.5);
+    // A side dock is narrow: its host's small scale shows along its length alone.
+    const side = await glass("side-host");
+    expect(side.length).toBeGreaterThan(400);
+    expect(Math.abs(side.height - side.length)).toBeLessThan(1.5);
 });
 
 it("a pad at a side dock's sides takes no place from its length", async () => {

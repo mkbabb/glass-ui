@@ -1,5 +1,5 @@
-// The docks dock-laid.browser.test.ts reads: a side dock of words, one in a host that grows as it
-// opens, one with a pad of its own at its sides, a row of things that act with one tool that is off,
+// The docks dock-laid.browser.test.ts reads: a side dock of words, two in hosts that grow as they
+// open, one with a pad of its own at its sides, a row of things that act with one tool that is off,
 // and a menu from a dock that sets its icons' size.
 
 import "../../presentations/presentations.fixture.css";
@@ -15,9 +15,10 @@ const at = (place: string, dock: unknown) => h("div", { style: `position:fixed;$
 export function mount(): void {
     const seats = (n: number) => () => Array.from({ length: n }, (_, i) => h(DockControl, { key: i, "aria-label": `${i}` }, () => icon()));
     createApp(() => [
-        h("style", ".grows{animation:grows 400ms linear both}@keyframes grows{from{scale:.9}} #pads .dock-run{padding-inline:24px;margin-inline:-24px}"),
+        h("style", ".grows{animation:grows 400ms linear both}@keyframes grows{from{scale:var(--from,.9)}} #pads .dock-run{padding-inline:24px;margin-inline:-24px}"),
         at("left:20px;top:20px", h(GlassDock, { id: "words", orientation: "vertical", collapse: false, style: "width:320px" }, () => words.map((w) => h(DockControl, { key: w, shape: "tab", style: "justify-content:flex-start" }, () => h("span", w))))),
         h("div", { class: "grows", style: "position:fixed;left:400px;top:20px;padding:20px" }, [h(GlassDock, { id: "host", collapse: false }, seats(7))]),
+        h("div", { class: "grows", style: "--from:.985;position:fixed;left:780px;top:20px" }, [h(GlassDock, { id: "side-host", orientation: "vertical", collapse: false }, seats(10))]),
         at("left:900px;top:20px", h(GlassDock, { id: "pads", orientation: "vertical", collapse: false }, seats(10))),
         at("left:400px;top:200px", h(GlassDock, { id: "acts", collapse: false }, () => [h(DockControl, { "aria-label": "Find" }, () => icon()), h(DockControl, { "aria-label": "Table", active: false }, () => icon()), h(DockControl, { "aria-label": "Share" }, () => icon())])),
         at("left:400px;top:300px", h(GlassDock, { id: "set", collapse: false }, () => ["Map", "Table"].map((w) => h(DockControl, { key: w, "aria-label": w, active: w === "Map" }, () => icon())))),

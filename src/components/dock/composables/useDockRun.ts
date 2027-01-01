@@ -78,6 +78,16 @@ export interface UseDockRunOptions {
     };
 }
 
+/** The run's scroll offset as the glass reads it (useDockGlass.ts). */
+export interface DockPort {
+    /** The offset the reader last saw, which one the engine or the hold wrote since is not. */
+    shown: () => number;
+    /** Puts the offset where the run rests as it is now laid, before its seats are read. */
+    rest: () => void;
+    /** The seats are drawn where they were, over the offset as it is now. */
+    taken: () => void;
+}
+
 export interface UseDockRunReturn {
     /**
      * Bring `seat` to the centre of the port, on the DOCK spring, when the port cuts it.
@@ -101,16 +111,8 @@ export interface UseDockRunReturn {
      * count here, never off the DOM.
      */
     controls: Readonly<Ref<number>>;
-    /**
-     * Where the run's scroll offset rests after a content change, read on the
-     * new layout from the offset `from`: the snap position of the seat it rests on, or of its
-     * current seat, else `from` clamped to the run's range. Null when the run does not
-     * scroll on its axis.
-     */
-    restingScroll: (from: number) => number | null;
-    /** Stops a reach's glide (the carrier owns the offset while it travels) and returns the
-     *  offset the run last showed, which a re-snap in this frame's layout is not. */
-    halt: () => number;
+    /** The run's offset, for the glass that carries the seats over a change of it. */
+    port: DockPort;
 }
 
 /**
@@ -380,20 +382,6 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return start < pos + reserve - slack || end > pos + port - reserve + slack;
     }
 
-    /** Where the offset rests after the seats change under an open run (the carrier's sync):
-     *  the seat it rests on, or else its current seat unless the reader scrolled the run
-     *  away from it; else `from`, clamped to the range. */
-    function restingScroll(from: number): number | null {
-        const run = runEl.value;
-        if (!run) return null;
-        const max = scrollMax(run);
-        if (max <= 0.5) return null;
-        const rtl = !vertical() && getComputedStyle(run).direction === "rtl";
-        const clamped = rtl ? Math.min(Math.max(from, -max), 0) : Math.min(Math.max(from, 0), max);
-        const seat = restingSeat() ?? homeSeatOf(run);
-        return seat ? centreFor(run, seat) : clamped;
-    }
-
     /** The seat to name once the event that reached for it is over, and its timer. */
     let named: HTMLElement | null = null;
     let nameTimer = 0;
@@ -461,7 +449,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         seenPos = to;
     }
 
-    /** Drop the run's glide without touching the offset (the carrier takes it over). */
+    /** Drop the run's glide without touching the offset. */
     function dropGlide(): void {
         glideTo = null;
         glideSeat = null;
@@ -525,6 +513,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     let settleTimer = 0;
     /** A hand, a settle, a glide or the carrier owns the run's travel: it is not at rest. */
     const owned = (): boolean => holding() || settling || glideSeat !== null || !!carry?.travels();
+    /** The glass carries the seats (useDockGlass.ts). It rested the run before they set out, and a
+     *  seat on its way past the run's end lengthens the scroll range, so no rest is read till it lands. */
+    const carried = (): boolean => !!runEl.value?.closest("[data-carried]");
 
     const SNAP_TARGETS =
         ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
@@ -594,7 +585,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function readRest(): void {
         const run = runEl.value;
         if (!run || !open || !isPort(run)) return;
-        if (owned()) {
+        if (owned() || carried()) {
             readRestSoon();
             return;
         }
@@ -637,7 +628,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const shown = seenPos;
         if (run) seenPos = scrollPos(run);
         const seat = restingSeat();
-        const at = run && seat ? centreFor(run, seat) : NaN;
+        // Carried, the run stands where the glass rested it unless the reader has moved it since.
+        const sent = carried();
+        const at = run && seat ? (sent ? restAt : centreFor(run, seat)) : NaN;
         if (run && Math.abs(at - scrollPos(run)) < 1) restAt = at;
         else if (glideSeat || !carry?.travels()) {
             if (Math.abs(at - restAt) >= 0.5 && hold()) seenPos = shown;
@@ -772,17 +765,18 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * back to the centre at once, or the far end it rests at stays its end. Until the run
      * has rested since it last travelled, that is its current seat, unless the reader moved
      * the run away from it. Not while a hand, a settle, a glide or the carrier owns the run,
-     * which goes to that seat's new rest itself. True when it held.
+     * which goes to that seat's new rest itself. True when it held. `before` the glass sets out
+     * it asks for the rest itself, and while it carries the seats no one else does.
      */
-    function hold(): boolean {
+    function hold(before = false): boolean {
         const run = runEl.value;
-        if (!run || !open || owned() || !isPort(run)) return false;
+        if (!run || !open || owned() || (!before && carried()) || !isPort(run)) return false;
         const seat = restingSeat() ?? homeSeatOf(run);
         if (!seat) return false;
         const to = centreFor(run, seat);
         if (seat === resting) restAt = to;
-        // The offset the reader last saw stays the one the carrier starts from, where the seats
-        // that moved are its to carry in this frame too.
+        // `seenPos` stays what the reader last saw: where the seats moved, the glass carries them
+        // over this write in the same frame, and says so (`port.taken`).
         if (Math.abs(to - scrollPos(run)) >= 0.5) (carry?.seat ?? ((at: number) => writeScroll(run, at)))(to);
         return true;
     }
@@ -1354,5 +1348,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     // a tab order that now reads across the wrong axis.
     watch(orientation, () => syncRoving());
 
-    return { reach, syncRoving, toolbar, controls, restingScroll, halt: () => (dropGlide(), seenPos) };
+    const port: DockPort = {
+        shown: () => seenPos,
+        rest: () => void hold(true),
+        taken: () => {
+            if (runEl.value) seenPos = scrollPos(runEl.value);
+        },
+    };
+    return { reach, syncRoving, toolbar, controls, port };
 }
