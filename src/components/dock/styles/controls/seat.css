@@ -125,6 +125,8 @@
     @media (prefers-reduced-motion: reduce) {
         :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
             --duration-control: 150ms;
+            /* A marked seat's own clock too, which its rule says with more weight. */
+            --_fill-clock: 150ms !important;
             --ease-standard: var(--exit-curve);
         }
         :is(.dock-icon-button, .dock-tab-button, .dock-trigger)::before {
