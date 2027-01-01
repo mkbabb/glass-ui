@@ -232,6 +232,19 @@ write in its place, and there are no aliases.
 - **The scroll latch takes a `foot`**: the height of a bar stuck at the foot of the page, as `inset` is the top bar's. A unit under that bar is out of view. It is 0 by default.
 - **`PopoverContent` takes `collisionPadding`**, as `TooltipContent` does: how far it keeps from the screen's edges, one number or one a side. It is 16 by default, which is what it kept.
 
+### Sheets
+
+- **`side` takes `start` and `end`** in place of `left` and `right`, so in a right-to-left page a
+  Sheet comes from the other edge. The default is `end`, the right edge of a left-to-right page. A
+  Sheet opens, is dragged and closes as it did in 11.6.1.
+- **An overlay opened inside a web component keeps its look in a native popover or dialog.** Where
+  the box is part of another component, or is the component itself, the overlay is drawn with the
+  button that opened it, in the shadow tree where glass's stylesheet is. It lost its plate, or could
+  not be seen.
+- **An overlay that is open from the first render is shown** when the box it is drawn in arrives
+  after it. It stayed out of sight.
+- `sheetSlideTransform`, `useSheetDetents` and the six drag helpers are removed from `/sheet`.
+
 ### Corner and Chip names that leave
 
 - `--radius`, `--radius-button`, `--radius-tab`, `--radius-badge`, `--radius-dialog`,

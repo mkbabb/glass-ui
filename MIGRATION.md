@@ -1182,6 +1182,29 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   surface of your own mounts with Vue's `Transition` on glass's `--spring-*` tokens, or drives
   `useSpring`.
 
+### Sheets
+
+- **`SheetContent`'s `side` takes `start` and `end`** in place of `left` and `right`. `top` and
+  `bottom` are unchanged and the default is `end`. vue-tsc names each `side="left"` and
+  `side="right"`; at run time neither is an edge, and the sheet has no place.
+
+  | 11 | 12.0.0 |
+  |---|---|
+  | `side="right"` | `side="end"`, or no `side` |
+  | `side="left"` | `side="start"` |
+  | `[data-side="right"]`, `[data-side="left"]` on a sheet | `[data-side="end"]`, `[data-side="start"]` |
+  | the type `SidePlacement` | the same name, with `start` and `end` in it |
+
+  In a right-to-left page `end` is the left edge. To keep a sheet on the right there, write
+  `side="start"`. A rule that places the sheet by `left` or `right` still works;
+  `inset-inline-start` and `inset-inline-end` follow the page. A Tooltip, a Popover, a menu and a
+  `SelectContent` keep `left` and `right`.
+
+- **Removed from `@mkbabb/glass-ui/sheet`:** `useSheetDetents`, `sheetSlideTransform`,
+  `settleHorizon`, `throwDistance`, `projectRest`, `nearestRung`, `resolveRelease`, `springOmega`
+  and the type `ProjectionRow`. A sheet of your own with stops is a `SheetContent` with `detents`.
+  `scrimOpacity` and `scrimDetentOpacity` stay.
+
 ### Every theme name and utility that leaves
 
 One row a name: these are the names Tailwind knew from `@mkbabb/glass-ui/styles`. The sections
