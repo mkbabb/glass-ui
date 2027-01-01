@@ -142,7 +142,9 @@
         /* A glyph target on a floating plate reads the control role, as an icon-only
          * Button does. On touch the size token rises to 44px. */
         border-radius: var(--radius-control);
-        background: color-mix(in srgb, var(--card) 70%, transparent);
+        /* Over a picture it cannot know: at 70% the glyph read 2.0:1 on a white one in dark
+           and 2.5:1 on a black one in light, and here 3:1 and up. */
+        background: color-mix(in srgb, var(--card) 90%, transparent);
         color: var(--muted-foreground);
         box-shadow: var(--glass-shadow-wash);
         backdrop-filter: var(--glass-blur-wash);

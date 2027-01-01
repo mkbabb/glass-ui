@@ -1211,7 +1211,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             );
             expect(block(`${dark}:where(.dark *)`)).toContain(`--button-quiet-ink: ${toward(20)}`);
             expect(block(`${dark}[aria-pressed="true"]:where(.dark *)`)).toContain(
-                `--_button-tone-ink: ${toward(50)}`,
+                `--_button-tone-ink: ${toward(55)}`,
             );
             expect(
                 block(

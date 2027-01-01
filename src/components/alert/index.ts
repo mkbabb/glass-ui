@@ -64,7 +64,7 @@ const BASE =
    source text, so a shared suffix may be interpolated but a class name may never be
    assembled. */
 const TONED =
-    "text-card-foreground [&>svg]:text-(--tone) *:data-[slot=alert-description]:text-card-foreground/90";
+    "text-card-foreground [&>svg]:text-(--_tone-mark) *:data-[slot=alert-description]:text-card-foreground/90";
 const TONE = {
     neutral: "text-card-foreground",
     destructive: `feedback-tone-destructive ${TONED}`,

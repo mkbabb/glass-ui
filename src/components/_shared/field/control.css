@@ -55,17 +55,9 @@
             transparent
         );
 
-        /* ── THE FILL ──
-           The shared control REST register, `--input-on-glass`, which a Select trigger
-           paints too (glass/control-surfaces.css), so the two are one surface. It is
-           OPAQUE at HEAD (α 1.0, `tokens/on-glass-fg.css:37`) — so the
-           `backdrop-filter` below is currently inert and the field sits ~6 L
-           ABOVE the page where A10 rules a recess. SEAM, NOT A WORKAROUND: the
-           token's transmissive re-anchor is #22 W-FROST's cut and is the second
-           half of a two-part kill (the first, `material.css`'s nested-cell
-           blanket, has already landed). This lane does not re-derive the fill
-           locally — that is two mechanisms tracking one value, the exact class
-           T-5 refused — so gate G-F2 ships KNOWN-RED with its owner named. */
+        /* ── THE FILL ── the shared control register, `--input-on-glass`, which a Select
+           trigger paints too (glass/control-surfaces.css), so the two are one surface. It
+           is opaque, so a field draws no backdrop filter: nothing of one would show. */
         --control-surface-bg: var(--input-on-glass);
 
         /* ── THE CLOCK ──
@@ -88,7 +80,6 @@
         border-style: solid;
         border-color: var(--field-control-ink);
         background-color: var(--control-surface-bg);
-        backdrop-filter: var(--control-surface-blur);
 
         /* 12px, the space series' third rung (16 was off it). The ≤768px
            transposition to 8 is below — this file's first media query. */
@@ -124,9 +115,7 @@
                 var(--field-control-ease),
             border-color var(--field-control-duration) var(--field-control-ease),
             box-shadow var(--field-control-duration) var(--field-control-ease),
-            outline-color var(--field-control-duration) var(--field-control-ease),
-            backdrop-filter var(--field-control-duration)
-                var(--field-control-ease);
+            outline-color var(--field-control-duration) var(--field-control-ease);
     }
 
     /* ── GEOMETRY, per kind ──
@@ -175,8 +164,8 @@
         overflow: auto;
     }
 
-    /* SEATED (glass/glass-capsule.css): a field in a plate is one edge and no fill, rim,
-       well or backdrop. The edge is its own perimeter ink, at the rung the seat carries,
+    /* SEATED (glass/glass-capsule.css): a field in a plate is one edge and no fill, rim
+       or well. The edge is its own perimeter ink, at the rung the seat carries,
        3:1 against the plate. The state rules below (invalid, read-only, disabled) come
        later and keep their inks. A field shown with neither a placeholder nor an icon
        relies on this edge to be seen. */
@@ -185,7 +174,6 @@
         --glass-rim-top: 0 0 #0000;
         --glass-rim-bottom: 0 0 #0000;
         --control-edge-inner: 0 0 #0000;
-        backdrop-filter: none;
     }
 
     .field-control[data-size="sm"] {
@@ -203,18 +191,15 @@
         color: var(--on-glass-muted);
     }
 
-    /* ── HOVER — the well deepens by one ink rung, the blur by one radius rung.
+    /* ── HOVER — the edge deepens by one ink rung.
        Guarded on a real pointer: a hover answer that fires on a touch tap is a
-       stuck state. The blur leg rides the same W-FROST fence as the fill (an
-       opaque fill makes any backdrop radius inert); the edge is the leg that
-       paints: it steps deeper and eases back. */
+       stuck state. It steps deeper and eases back. */
     @media (hover: hover) {
         .field-control:hover:not(
                 [data-state="disabled"],
                 [data-state="readonly"]
             ) {
             --field-control-ink: color-mix(in oklab, var(--foreground) 68%, transparent);
-            --control-surface-blur: var(--glass-blur-floating);
         }
     }
 

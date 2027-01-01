@@ -38,7 +38,6 @@ const BLURS = [
     "--glass-blur-resting",
     "--glass-blur-floating",
     "--glass-blur-overlay",
-    "--control-surface-blur",
 ];
 
 let browser: Browser;

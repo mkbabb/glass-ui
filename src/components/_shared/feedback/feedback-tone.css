@@ -101,11 +101,21 @@
         --tone: var(--destructive);
     }
 
+    /* A MARK READS 3:1. In light the success, the warning and the info are set for the wash and
+       read 2.2 to 2.9:1 on a toned Toast, so the glyph takes the tone at a lightness of 0.5 or
+       under, in its own hue. In dark each holds as it is. */
+    :where([class*="feedback-tone-"]) {
+        --_tone-mark: oklch(from var(--tone) min(l, 0.5) c h);
+    }
+    :where(.dark) :where([class*="feedback-tone-"]) {
+        --_tone-mark: var(--tone);
+    }
+
     /* The glyph helper — the leading status glyph carries the FULL-chroma tone (the one
        color event's saturated note over the tinted wash). A consumer composes it on its
-       icon, or reads `var(--tone)` directly in an arbitrary `[&>svg]:text-(--tone)`
-       utility. */
+       icon, or reads `--_tone-mark` in an arbitrary `[&>svg]:` utility, as
+       Alert and Toast do. */
     .feedback-tone-glyph {
-        color: var(--tone);
+        color: var(--_tone-mark, var(--tone));
     }
 }

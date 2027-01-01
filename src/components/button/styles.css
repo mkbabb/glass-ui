@@ -328,14 +328,21 @@
     /* In dark the red itself read 4.4:1 as the quiet and text arms' label on a glass pane,
        and 4.1:1 there under a press of the text arm. Drawn 20% toward the page's ink it reads
        4.9:1 and up in both. An on toggle lays the tone's fill under the words before a hover
-       or a press adds to it, so there they step to 50%: 4.8:1 and up while held. */
+       or a press adds to it, so there they step to 55%. */
     .button[data-tone="destructive"]:where(.dark *) {
         --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 20%);
         --button-accent: var(--button-quiet-ink);
     }
 
+    /* Held while on, a quiet Button lays twice the on fill under its words. On a dark popover
+       over a white page the page's ink reads 4.2:1 there and the red one 3.9:1, so the words
+       step lighter with the fill: 4.7:1 and up for both. */
+    .button[data-emphasis="quiet"]:where(.dark *) {
+        --_button-held-ink: oklch(from var(--foreground) max(l, 0.97) c h);
+    }
     .button[data-tone="destructive"][aria-pressed="true"]:where(.dark *) {
-        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
+        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 55%);
+        --_button-held-ink: color-mix(in oklab, var(--destructive), var(--foreground) 80%);
     }
 
     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
@@ -488,6 +495,7 @@
             [aria-disabled="true"],
             [data-loading]
         ) {
+        --button-ink: var(--_button-held-ink, var(--_button-tone-ink, var(--button-tone)));
         background: color-mix(
             in oklab,
             var(--button-tone) calc((var(--fill-selected) + var(--fill-hover)) * 100%),

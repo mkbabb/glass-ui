@@ -46,8 +46,7 @@
    sits on `:root`, where the plate tokens are declared, so they re-resolve at level 0;
    on any other element the attribute does nothing. A flip at run time eases: the level
    falls to 0 over its clock, each plate firms and its blur thins to `blur(0)`, and only
-   then do the five blur tokens (and `--control-surface-blur`, composed from one of them)
-   become `none`, as `.glass-opaque` sets them, so no plate samples a backdrop at rest.
+   then do the five blur tokens become `none`, as `.glass-opaque` sets them, so no plate samples a backdrop at rest.
    A style query reads the root's level from `<body>` (a query never matches its own
    element), so `none` lands in the frame the level reaches 0, and a flip back lifts it in
    the first frame the level leaves 0. The surfaces that answer the media query with a
@@ -77,7 +76,6 @@
             --glass-blur-resting: none;
             --glass-blur-floating: none;
             --glass-blur-overlay: none;
-            --control-surface-blur: none;
         }
     }
 }

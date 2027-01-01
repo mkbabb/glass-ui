@@ -20,10 +20,12 @@ const css = sourceFiles(join(process.cwd(), "src"))
     .join("\n")
     .replace(/\/\*[\s\S]*?\*\//g, "");
 
-// Two registers hand a parent's private colour down: a plate its error red, a row its two
-// inks. Each is written on the parent and read only by what stands in it, so the pair of
-// declarations sits on two elements and closes no cycle on either.
-const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|row-muted|row-red)\)/;
+// Three registers hand a parent's private colours down: a plate its lifted ones, the box of a
+// menu's rows the ones its tinted row takes, and a row all of its own. Each is written on the
+// parent and read only by what stands in it, so the pair of declarations sits on two elements
+// and closes no cycle on either.
+const HANDED_DOWN =
+    /var\(--_(?:plate-(?:on-)?(?:red|primary|info)|(?:lit|row)-(?:on-)?(?:red|primary|info|success|warning)|row-muted)\)/;
 const perElement = css
     .split(";")
     .filter((declaration) => !HANDED_DOWN.test(declaration))

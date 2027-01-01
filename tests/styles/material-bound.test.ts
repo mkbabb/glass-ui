@@ -89,23 +89,45 @@ describe("a dark dock's words hold over white, and the chosen one is the stronge
     });
 });
 
-describe("the error red holds on a dark plate at the bound, over white", () => {
+// In dark a plate lifts the coloured words that need it, and a menu's tinted row lifts all five,
+// whatever the list stands on. Each takes the words on a fill of it along.
+describe("the coloured words hold in dark, on a plate at the bound over white and on a card", () => {
     const strip = (f: string): string => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    const lift = (source: string, name: string): Rgb => {
-        const [, l, c] = new RegExp(`${name}: oklch\\(from [^)]*\\) max\\(l, ([\\d.]+)\\) min\\(c, ([\\d.]+)\\) h\\)`).exec(source)!;
-        const [L, C, h] = read(dark, "--destructive").match(/[\d.]+/g)!.map(Number);
+    const plates = strip("src/styles/glass/overlay-plate.css");
+    const menu = strip("src/components/_shared/menu/menu.css");
+    const lift = (source: string, name: string, token: string): Rgb => {
+        const [, l, c] = new RegExp(`${name}: oklch\\(from var\\(${token}\\) max\\(l, ([\\d.]+)\\) min\\(c, ([\\d.]+)\\) h\\)`).exec(source)!;
+        const [L, C, h] = read(dark, token).match(/[\d.]+/g)!.map(Number);
         return rgb(`oklch(${Math.max(L, Number(l))} ${Math.min(C, Number(c))} ${h})`);
     };
     const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
-    it("at rest", () => {
-        const red = lift(strip("src/styles/glass/overlay-plate.css"), "--_plate-red");
-        expect(contrast(red, plate)).toBeGreaterThanOrEqual(4.5);
+    const card = rgb(read(dark, "--card"));
+    const row = (ground: Rgb): Rgb => over(rgb(read(dark, "--section-color-5")), Number(read(colours, "--fill-selected")), ground);
+    const fillInk = (source: string, name: string, token: string): Rgb => {
+        expect(source).toContain(`${name}: oklch(from var(${token}-foreground) min(l, 0.22) c h);`);
+        return rgb("oklch(0.22 0 0)");
+    };
+    it.each([["red", "--destructive"], ["primary", "--primary"], ["info", "--info"]])("%s in the plate", (name, token) => {
+        const ink = lift(plates, `--_plate-${name}`, token);
+        expect(contrast(ink, plate)).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(fillInk(plates, `--_plate-on-${name}`, token), ink)).toBeGreaterThanOrEqual(4.5);
     });
-    it("on a highlighted row", () => {
-        const red = lift(strip("src/components/_shared/menu/menu.css"), "--destructive");
-        const fill = Number(read(colours, "--fill-selected"));
-        const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
-        expect(contrast(red, row)).toBeGreaterThanOrEqual(4.5);
+    it.each([["red", "--destructive"], ["primary", "--primary"], ["info", "--info"], ["success", "--success"], ["warning", "--warning"]])(
+        "%s on a highlighted row",
+        (name, token) => {
+            const ink = lift(menu, `--_lit-${name}`, token);
+            expect(contrast(ink, row(plate))).toBeGreaterThanOrEqual(4.5);
+            expect(contrast(ink, row(card))).toBeGreaterThanOrEqual(4.5);
+            expect(contrast(fillInk(menu, `--_lit-on-${name}`, token), ink)).toBeGreaterThanOrEqual(4.5);
+        },
+    );
+    it("moves the words on a fill wherever it moves the colour, on one clock", () => {
+        for (const [name, token] of [["red", "--destructive"], ["primary", "--primary"], ["info", "--info"], ["success", "--success"], ["warning", "--warning"]]) {
+            const count = (text: string): number => menu.split(text).length - 1;
+            expect(count(`    ${token}: `), token).toBe(count(`    ${token}-foreground: `));
+            expect(count(`--_row-${name} var(--_row-clock)`), name).toBe(1);
+            expect(count(`--_row-on-${name} var(--_row-clock)`), name).toBe(1);
+        }
     });
 });
 

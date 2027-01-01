@@ -50,8 +50,8 @@ describe("Alert announcement policy", () => {
 /* THE GLYPH CHANNEL. Alert's tone reaches paint in exactly one place — the glyph —
  * because the recompose that removed the tinted plate left the ink neutral on purpose.
  * BASE used to end `[&>svg]:text-current` and every toned arm adds
- * `[&>svg]:text-(--tone)`; `joinClassValues` is a bucketed deduper, not twMerge, so both
- * survived the join, and Tailwind emits `.[&>svg]:text-(--tone)>svg` BEFORE
+ * `[&>svg]:text-(--_tone-mark)`; `joinClassValues` is a bucketed deduper, not twMerge, so both
+ * survived the join, and Tailwind emits `.[&>svg]:text-(--_tone-mark)>svg` BEFORE
  * `.[&>svg]:text-current>svg` at equal specificity — currentcolor won, and a toned Alert
  * painted the plate's own ink. The collision was harmless while the wash carried the
  * tone; removing the wash promoted the dead channel to the only channel.
@@ -69,7 +69,7 @@ describe("Alert tone channel", () => {
         (tone) => {
             const classes = alertVariants({ tone }).split(/\s+/);
             const glyphColour = classes.filter((cls) => /^\[&>svg\]:text-/.test(cls));
-            expect(glyphColour).toEqual(["[&>svg]:text-(--tone)"]);
+            expect(glyphColour).toEqual(["[&>svg]:text-(--_tone-mark)"]);
         },
     );
 });

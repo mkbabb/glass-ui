@@ -197,14 +197,6 @@
     --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
 
-    /* The recessed WELL rung: the `--card` plate stepped a whisper DARKER toward the
-       warm `--foreground` ink so a nested control reads as recessed INTO the surface.
-       The tone-step is an oklab mix (the perceptual glass-tint family, NOT the in-srgb
-       brand-overlay fence). ONE knob, bounded to [6%, 10%] — below 6% reads flat, above
-       10% reads like a filled plate. `.glass-well` (glass/surface-axis.css) composes it
-       AT the element so a per-scope override re-resolves. */
-    --glass-well-tone: 8%;
-
     /* THE PER-INSTANCE PLATE-FILL TINT AXIS (`--glass-fill-tint` /
        `--glass-fill-strength`) — the third per-instance chromatic axis, beside the rim
        `--glass-accent` and the whole-plate legibility `--glass-veil-ink`. It tints the
@@ -275,7 +267,6 @@
        fill (glass/control-surfaces.css), so every control answers in lockstep in both
        modes. */
     --control-surface-border:    var(--glass-border-floating);
-    --control-surface-blur:      var(--glass-blur-quiet);
     --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 

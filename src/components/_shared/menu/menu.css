@@ -1,14 +1,59 @@
 /* A row also wears `.interactive-item` (utilities/base.css), whose sheet may load before or
    after this one. Where the two set one property, this file writes the row's class twice. */
 
-/* A row's quieter ink and its error red (below). Registered, so a change of either tweens
-   on the row's clock and carries every word and mark on the row that reads it. */
+/* A row's quieter ink, its coloured ones and the words on a fill of each (below). Registered,
+   so a change of any tweens on the row's clock and carries every word and mark that reads it. */
 @property --_row-muted {
     syntax: "<color>";
     inherits: true;
     initial-value: transparent;
 }
 @property --_row-red {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-on-red {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-primary {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-on-primary {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-info {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-on-info {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-success {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-on-success {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-warning {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-on-warning {
     syntax: "<color>";
     inherits: true;
     initial-value: transparent;
@@ -28,6 +73,21 @@
         /* The tint again, over the highlight, is twice the tint (`--_press`, utilities/base.css). */
         --_press: 13.6%;
         --_press-ink: var(--section-color-5);
+        /* The legs of the inks below, one clock for all: the release, and the attack in a state
+           the row lands in. */
+        --_row-clock: var(--engage-control-engage-release);
+        --_row-inks:
+            --_row-muted var(--_row-clock) var(--ease-standard),
+            --_row-red var(--_row-clock) var(--ease-standard),
+            --_row-on-red var(--_row-clock) var(--ease-standard),
+            --_row-primary var(--_row-clock) var(--ease-standard),
+            --_row-on-primary var(--_row-clock) var(--ease-standard),
+            --_row-info var(--_row-clock) var(--ease-standard),
+            --_row-on-info var(--_row-clock) var(--ease-standard),
+            --_row-success var(--_row-clock) var(--ease-standard),
+            --_row-on-success var(--_row-clock) var(--ease-standard),
+            --_row-warning var(--_row-clock) var(--ease-standard),
+            --_row-on-warning var(--_row-clock) var(--ease-standard);
         /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
            rows stand edge to edge, so a hit area around a shorter one would lie over its
            neighbours and take their presses. */
@@ -39,8 +99,7 @@
     .glass-menu-row.glass-menu-row {
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
         --_transition-reduced:
-            --_row-muted var(--duration-control) var(--ease-standard),
-            --_row-red var(--duration-control) var(--ease-standard),
+            var(--_row-inks),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
@@ -56,8 +115,7 @@
            below, because a transition reads its clock from the state it lands IN), and the
            lift rides the dock spring. */
         transition:
-            --_row-muted var(--engage-control-engage-release) var(--ease-standard),
-            --_row-red var(--engage-control-engage-release) var(--ease-standard),
+            var(--_row-inks),
             background-color var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
@@ -74,9 +132,9 @@
     .glass-menu-row[data-state="open"]:not([data-disabled]) {
         background: var(--menu-row-bg);
         color: var(--accent-foreground);
+        --_row-clock: var(--engage-control-engage-attack);
         transition:
-            --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
-            --_row-red var(--engage-control-engage-attack) var(--ease-standard),
+            var(--_row-inks),
             background-color var(--engage-control-engage-attack) var(--ease-standard),
             color var(--engage-control-engage-attack) var(--ease-standard),
             border-color var(--engage-control-engage-attack) var(--ease-standard),
@@ -87,26 +145,69 @@
 
     /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
        shortcut, an option's description), so on a tinted row `--muted-foreground` is the
-       strong muted ink. What stands in the row reads it, and the error red, through two
-       registered colours that tween on the row's clock, so a word moves with the fill
-       whichever class set it, a site's own included. The row's own words tween as
-       `color`. */
+       strong muted ink. What stands in the row reads it, the five colours and the words on a
+       fill of each through registered colours that tween on the row's clock, so a word moves
+       with the fill, and a Badge's words with the Badge, whichever class set it, a site's own
+       included. The row's own words tween as `color`. */
     .glass-menu-row {
         --_row-muted: var(--muted-foreground);
         --_row-red: var(--destructive);
+        --_row-on-red: var(--destructive-foreground);
+        --_row-primary: var(--primary);
+        --_row-on-primary: var(--primary-foreground);
+        --_row-info: var(--info);
+        --_row-on-info: var(--info-foreground);
+        --_row-success: var(--success);
+        --_row-on-success: var(--success-foreground);
+        --_row-warning: var(--warning);
+        --_row-on-warning: var(--warning-foreground);
     }
     :where(.glass-menu-row) > :where(:not(.glass-menu-row)) {
         --muted-foreground: var(--_row-muted);
         --destructive: var(--_row-red);
+        --destructive-foreground: var(--_row-on-red);
+        --primary: var(--_row-primary);
+        --primary-foreground: var(--_row-on-primary);
+        --info: var(--_row-info);
+        --info-foreground: var(--_row-on-info);
+        --success: var(--_row-success);
+        --success-foreground: var(--_row-on-success);
+        --warning: var(--_row-warning);
+        --warning-foreground: var(--_row-on-warning);
     }
     .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]),
     .glass-menu-row[aria-current="page"] {
         --muted-foreground: var(--muted-foreground-strong);
     }
-    /* The red on a tinted row of a dark plate at the bound (glass/overlay-plate.css). */
-    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
-        .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]) {
-        --destructive: oklch(from var(--_plate-red) max(l, 0.87) min(c, 0.08) h);
+    /* THE COLOURED WORDS ON A TINTED ROW, in dark. The tint takes them under 4.5:1 on any
+       ground a list can stand on (a menu, a Select, a Command on a Card or in a Dialog), so
+       the lift follows the row and asks nothing of the plate. A property cannot read its own
+       inherited value, so the box a row stands in holds the lifted colours, each made from
+       the colour that box has, and the row takes them. The words on a fill of one go dark
+       with it. In light each holds as its theme has it. */
+    :where(.dark, .dark *):where(:has(> .glass-menu-row)) {
+        --_lit-red: oklch(from var(--destructive) max(l, 0.87) min(c, 0.08) h);
+        --_lit-on-red: oklch(from var(--destructive-foreground) min(l, 0.22) c h);
+        --_lit-primary: oklch(from var(--primary) max(l, 0.87) min(c, 0.08) h);
+        --_lit-on-primary: oklch(from var(--primary-foreground) min(l, 0.22) c h);
+        --_lit-info: oklch(from var(--info) max(l, 0.87) min(c, 0.08) h);
+        --_lit-on-info: oklch(from var(--info-foreground) min(l, 0.22) c h);
+        --_lit-success: oklch(from var(--success) max(l, 0.87) min(c, 0.13) h);
+        --_lit-on-success: oklch(from var(--success-foreground) min(l, 0.22) c h);
+        --_lit-warning: oklch(from var(--warning) max(l, 0.87) min(c, 0.13) h);
+        --_lit-on-warning: oklch(from var(--warning-foreground) min(l, 0.22) c h);
+    }
+    :where(.dark) .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"], [aria-current="page"]):not([data-disabled]) {
+        --destructive: var(--_lit-red);
+        --destructive-foreground: var(--_lit-on-red);
+        --primary: var(--_lit-primary);
+        --primary-foreground: var(--_lit-on-primary);
+        --info: var(--_lit-info);
+        --info-foreground: var(--_lit-on-info);
+        --success: var(--_lit-success);
+        --success-foreground: var(--_lit-on-success);
+        --warning: var(--_lit-warning);
+        --warning-foreground: var(--_lit-on-warning);
     }
 
     /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
@@ -152,9 +253,9 @@
             background: var(--menu-row-bg);
             color: var(--accent-foreground);
             translate: 0 var(--menu-row-lift);
+            --_row-clock: var(--engage-control-engage-attack);
             transition:
-                --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
-                --_row-red var(--engage-control-engage-attack) var(--ease-standard),
+                var(--_row-inks),
                 background-color var(--engage-control-engage-attack)
                     var(--ease-standard),
                 color var(--engage-control-engage-attack) var(--ease-standard),
@@ -163,15 +264,37 @@
                 outline-color var(--duration-instant) var(--ease-standard),
                 translate var(--spring-dock-duration) var(--spring-dock);
         }
+        :where(.dark) .glass-menu-row:hover:not([data-disabled]) {
+            --destructive: var(--_lit-red);
+            --destructive-foreground: var(--_lit-on-red);
+            --primary: var(--_lit-primary);
+            --primary-foreground: var(--_lit-on-primary);
+            --info: var(--_lit-info);
+            --info-foreground: var(--_lit-on-info);
+            --success: var(--_lit-success);
+            --success-foreground: var(--_lit-on-success);
+            --warning: var(--_lit-warning);
+            --warning-foreground: var(--_lit-on-warning);
+        }
     }
 
     /* THE PRESS IS TONE. The row takes twice its highlight's tint while pressed, by finger,
        pointer or key: the highlight, and as much again by the layer (`--_press`,
        utilities/base.css). Twice the tint leaves no room for a quieter ink,
-       so while pressed every word on the row takes the row's own. */
+       so while pressed every word on the row takes the row's own, and a fill of one takes the
+       card's colour for its words. */
     .glass-menu-row:is(:active, [data-press]):not([data-disabled]) {
         --muted-foreground: var(--accent-foreground);
         --destructive: var(--accent-foreground);
+        --destructive-foreground: var(--card);
+        --primary: var(--accent-foreground);
+        --primary-foreground: var(--card);
+        --info: var(--accent-foreground);
+        --info-foreground: var(--card);
+        --success: var(--accent-foreground);
+        --success-foreground: var(--card);
+        --warning: var(--accent-foreground);
+        --warning-foreground: var(--card);
         background: var(--menu-row-bg);
         color: var(--accent-foreground);
     }
@@ -184,8 +307,7 @@
                by its token, so the spatial leg is not listed. */
             --menu-row-lift: 0px;
             transition:
-                --_row-muted var(--engage-control-engage-release) var(--ease-standard),
-                --_row-red var(--engage-control-engage-release) var(--ease-standard),
+                var(--_row-inks),
                 background-color var(--engage-control-engage-release) var(--ease-standard),
                 color var(--engage-control-engage-release) var(--ease-standard),
                 border-color var(--engage-control-engage-release) var(--ease-standard),

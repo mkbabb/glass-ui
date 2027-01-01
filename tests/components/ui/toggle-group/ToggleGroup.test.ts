@@ -334,7 +334,6 @@ describe("W-TOGGLE-ROW — the selection row", () => {
             "--glass-bg-",
             "--control-surface-bg:",
             "--control-surface-rim",
-            "--control-surface-blur",
             "--tab-",
         ]) {
             expect(

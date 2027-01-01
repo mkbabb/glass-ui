@@ -68,20 +68,29 @@
         --glass-veil-tier: var(--glass-bound);
     }
 
-    /* THE ERROR RED on these plates in dark. Over a bright ground the plate is a mid tone
-       and the page's red reads 3.3:1 on it, so what stands in the plate takes the red
-       lifted to 4.5:1 there, in its own hue: a site's red stays that site's, and one
-       already this light is left as it is. The words on a red fill go dark with it. The
-       plate holds the two colours and its children take them, since a property cannot read
-       its own inherited value. In light the page's red holds as it stands. */
+    /* THE COLOURED WORDS on these plates in dark. Over a bright ground the plate is a mid
+       tone, where the page's red reads 3.3:1, its primary 3.9:1 and its info 3.7:1. So what
+       stands in the plate takes each lifted to 4.5:1 there, in its own hue: a site's red
+       stays that site's, and one already this light is left as it is. The words on a fill of
+       any go dark with it. The plate holds the colours and its children take them, since a
+       property cannot read its own inherited value. `--success` and `--warning` hold as they
+       stand, and so does everything in light. */
     :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"])) {
         --_plate-red: oklch(from var(--destructive) max(l, 0.8) min(c, 0.12) h);
         --_plate-on-red: oklch(from var(--destructive-foreground) min(l, 0.22) c h);
+        --_plate-primary: oklch(from var(--primary) max(l, 0.8) min(c, 0.12) h);
+        --_plate-on-primary: oklch(from var(--primary-foreground) min(l, 0.22) c h);
+        --_plate-info: oklch(from var(--info) max(l, 0.8) min(c, 0.12) h);
+        --_plate-on-info: oklch(from var(--info-foreground) min(l, 0.22) c h);
     }
     :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
         > :where(:not(.glass-overlay-plate, [data-slot="select-content"])) {
         --destructive: var(--_plate-red);
         --destructive-foreground: var(--_plate-on-red);
+        --primary: var(--_plate-primary);
+        --primary-foreground: var(--_plate-on-primary);
+        --info: var(--_plate-info);
+        --info-foreground: var(--_plate-on-info);
     }
 
     .glass-overlay-plate {

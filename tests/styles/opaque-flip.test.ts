@@ -45,7 +45,7 @@ describe("a runtime flip of the opaque switch", () => {
     it("lands each blur at none once the level has reached 0, from <body>, and at the deep rung and the veil", () => {
         const q = block(fallback, /@container style\(--glass-level: 0\)\s*\{/);
         const body = block(q, /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) > body\s*\{/);
-        for (const t of [...BLURS, "--control-surface-blur"]) expect(body, t).toMatch(new RegExp(`${t}:\\s*none;`));
+        for (const t of BLURS) expect(body, t).toMatch(new RegExp(`${t}:\\s*none;`));
         const deep = block(read("src/styles/glass/deep.css"), /@container style\(--glass-level: 0\)\s*\{/);
         expect(deep).toMatch(/:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) :is\(\.glass-deep, \[data-surface="veil"\]\)/);
         for (const t of [...BLURS, "--veil-clarity"]) expect(deep, t).toMatch(new RegExp(`${t}:\\s*none;`));

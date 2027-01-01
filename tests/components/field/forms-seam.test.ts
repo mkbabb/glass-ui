@@ -105,7 +105,8 @@ describe("W-FIELD — the forms-seam lane battery", () => {
         // re-derive a transmissive fill locally while the token it would shadow is
         // another row's (two mechanisms, one value).
         expect(register).toMatch(/--control-surface-bg:\s*var\(--input-on-glass\)/);
-        expect(register).toMatch(/backdrop-filter:\s*var\(--control-surface-blur\)/);
+        // The fill is opaque, so a filter behind it would draw nothing.
+        expect(register).not.toContain("backdrop-filter");
     });
 
     it("G-F3 · ENGAGED — the register carries a clock, a guarded hover, and a reduced-motion arm paired with a live one", () => {
