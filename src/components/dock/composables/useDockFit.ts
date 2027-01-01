@@ -54,7 +54,7 @@ export function readFit(root: HTMLElement, run: HTMLElement, vertical: boolean):
     for (const c of boxesOf(run)) {
         const start = vertical ? c.offsetTop : c.offsetLeft;
         const length = vertical ? c.offsetHeight : c.offsetWidth;
-        if (n++ === 1) pitch = start - first;
+        if (n++ === 1) pitch = Math.abs(start - first);
         first = Math.min(first, start);
         last = Math.max(last, start + length);
         if (size < 0) size = length;

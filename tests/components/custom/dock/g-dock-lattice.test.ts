@@ -259,7 +259,7 @@ describe("G-DOCK-RUN — the platform is the detent engine", () => {
      */
     it("the pitch is read from the seats, and no token states it", () => {
         for (const { file, css } of bandCss()) expect(css, file).not.toMatch(/--dock-(pitch|open-pitches|open-seat)\b/);
-        expect(read(`${DOCK}/composables/useDockFit.ts`)).toMatch(/if \(n\+\+ === 1\) pitch = start - first;/);
+        expect(read(`${DOCK}/composables/useDockFit.ts`)).toMatch(/if \(n\+\+ === 1\) pitch = Math\.abs\(start - first\);/);
     });
 
     /**
