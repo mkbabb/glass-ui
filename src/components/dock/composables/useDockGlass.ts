@@ -69,6 +69,8 @@ interface Scene {
     corner: number;
     boxes: Map<HTMLElement, Box>;
     seats: Set<HTMLElement>;
+    /** What the dock is placed in, outward: each box in the frame of the next. */
+    hosts: Box[];
 }
 
 export function useDockGlass(o: UseDockGlassOptions): DockGlass {
@@ -86,14 +88,32 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     const standing = (): boolean => !posture && still.on();
 
     /** A box in the frame the dock is placed in, so neither a scroll nor a zoom reads as a move. */
-    function boxOf(el: Element): Box {
-        const root = o.root.value!;
-        const z = (root as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+    function boxOf(el: Element, host: Element | null = o.root.value!.offsetParent): Box {
+        const z = (o.root.value as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
         const r = el.getBoundingClientRect();
-        const host = root.offsetParent;
         const at = host?.getBoundingClientRect();
         const [x, y] = at && host ? [at.left - host.scrollLeft * z, at.top - host.scrollTop * z] : [0, 0];
         return [(r.left - x) / z, (r.top - y) / z, (r.right - x) / z, (r.bottom - y) / z];
+    }
+    function hostsOf(): Box[] {
+        const out: Box[] = [];
+        for (let h = o.root.value!.offsetParent; h instanceof HTMLElement && h !== document.body; h = h.offsetParent) out.push(boxOf(h, h.offsetParent));
+        return out;
+    }
+    /** How far the dock's own change moved the frame it is read in: a wrapper as wide as its dock,
+     *  which the page centres or holds by its far side, moves its near side as it grows. It moves by
+     *  no more than it grew; anything past that is the page's own doing and is not travelled. */
+    function carried(was: Scene, to: Scene): Point {
+        const by: Point = [0, 0];
+        to.hosts.forEach((now, i) => {
+            const then = was.hosts[i];
+            if (then)
+                for (const k of [0, 1] as const) {
+                    const grown = now[k + 2]! - now[k]! - then[k + 2]! + then[k]!;
+                    by[k] += Math.min(Math.max(now[k]! - then[k]!, Math.min(-grown, 0)), Math.max(-grown, 0));
+                }
+        });
+        return by;
     }
     /** The run's seats, through any wrapper that has no box of its own. */
     function seatsOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
@@ -123,7 +143,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const root = o.root.value!;
         const k = axis();
         const glass = boxOf(root);
-        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set() };
+        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf() };
         for (const el of [o.start.value, o.end.value, o.capsule.value, o.run.value, o.summary.value])
             if (el && el.getClientRects().length > 0) scene.boxes.set(el, boxOf(el));
         const shed = !posture ? 0 : Number.parseFloat(root.style.getPropertyValue("--_dock-shed")) || 0;
@@ -186,7 +206,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     function readRow(scene: Scene): void {
         const root = o.root.value!;
         const [near, far] = o.vertical() ? [0, 2] : [1, 3];
-        const leaves = [...root.querySelectorAll(`[${DOCK_SEAT_ATTR}], button, a[href]`)].filter((el) => el.getClientRects().length > 0 && !el.closest("[inert]")).map(boxOf);
+        const leaves = [...root.querySelectorAll(`[${DOCK_SEAT_ATTR}], button, a[href]`)].filter((el) => el.getClientRects().length > 0 && !el.closest("[inert]")).map((el) => boxOf(el));
         if (leaves.length === 0) return;
         const pad = Number.parseFloat(getComputedStyle(root)[o.vertical() ? "paddingLeft" : "paddingTop"]) || 0;
         const glass = scene.pieces.get("glass")!;
@@ -318,7 +338,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const reduced = o.reduced();
         // A dock grows first and shrinks last, so no seat stands off the glass while it fades.
         const share: Share | undefined = reduced ? (open ? [0, 0.6] : [0.4, 1]) : undefined;
-        const was = rest;
+        let was = rest;
         // The seat a folded side dock showed, and the one it shows now.
         const [keptWas, keptOp] = [still.kept(), still.kept() ? seen(still.kept()!) : 0];
         const port = o.run.value;
@@ -336,6 +356,13 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         armed = null;
         release();
         const to = (rest = read());
+        // From here on everything is in the frame as it is now.
+        const moved = carried(was, to);
+        if (moved.some((n) => n !== 0)) {
+            const here = (b: Box) => b.map((x, i) => x - moved[i % 2]!) as Box;
+            for (const now of [...piecesWas.values(), ...boxWas.values()]) now.at = here(now.at);
+            was = { ...was, pieces: new Map([...was.pieces].map(([key, b]) => [key, here(b)])), boxes: new Map([...was.boxes].map(([el, b]) => [el, here(b)])) };
+        }
         const k = axis();
         const courses = new Map<unknown, Course>();
         const parts: Part[] = [];

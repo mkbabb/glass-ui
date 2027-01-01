@@ -9,10 +9,16 @@ this version moves a site from 11.6.1.
 - **What a dock opens grows from it, with nothing written.** A `Popover`, a `DropdownMenu` or a `Select`
   whose trigger stands in a dock opens from the glass that holds it and goes back into it.
   `:grow="false"` opens it beside its trigger. Outside a dock `grow` is still asked for.
-- **A `SegmentedTabs` in a dock is 11.6.1's strip,** its mark and its lens with it. `--seat-tone` no longer
-  reaches a strip.
+- **A `SegmentedTabs` in a dock is 11.6.1's strip** in how it moves, its lens with it. Its mark and its
+  words are drawn in the dock's ink, as the seats beside it are, where 11.6.1 drew them in the warm tint.
+  `--seat-tone` no longer reaches a strip.
 - **The line round a dock** is 14% of the ink in light and 16% in dark, open and folded, and
   `--glass-edge-dock` sets it.
+- **A dock in a wrapper as wide as itself travels from where it stood.** In a wrapper the page centres, or
+  holds by its far side, the dock went to its landing place in one frame and then opened or folded, in
+  dock.1 to dock.5.
+- **A menu's button keeps its picture as the menu grows from it.** Three dots outside the dock's row
+  turned into small dots and an arrow on the way out and on the way back.
 - **No "ResizeObserver loop" error from a dock.** A part that changed a dock's seats as it was told its own
   size, a strip that folds as the page loads, raised one: the dock began to watch the new seat in the
   same delivery. It begins in a task of its own now.

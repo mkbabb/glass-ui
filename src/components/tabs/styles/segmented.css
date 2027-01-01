@@ -316,10 +316,11 @@
     /* ONE MARK: a flat tint under the chosen tab and nothing on its boundary, 20 % of the warm
        tint in light, 24 under a pointer and 28 under a press; 13 and 14 in dark. The tint alone is
        under 3:1, so the chosen word is in the full ink and a stroke heavier (below), and the
-       1 px edge, 3:1 against the track, is back under `prefers-contrast: more`. */
+       1 px edge, 3:1 against the track, is back under `prefers-contrast: more`. In a dock the
+       fill, the ink and the quiet ink are the dock's (dock/styles/controls/mark.css). */
     .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
         --_mark: 20%;
-        background: color-mix(in oklab, var(--control-tint) var(--_mark), transparent);
+        background: var(--_mark-fill, color-mix(in oklab, var(--control-tint) var(--_mark), transparent));
         backdrop-filter: none;
         box-shadow: none;
     }
@@ -416,7 +417,7 @@
             transition: none;
         }
         & > .segmented-tabs__port > .segmented-tab[data-active] {
-            color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
+            color: var(--_quiet, color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%));
         }
     }
     /* A slide along a strip that shows every tab is the lens's, from any of them, and across it
@@ -477,7 +478,7 @@
            shift is chromatic at a floor-clearing lightness — `--muted-foreground` is
            the token that table certifies — and the 36:1 is honoured on the LIFT
            channel, where the active label's step to full ink is the whole budget. */
-        color: color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%);
+        color: var(--_quiet, color-mix(in oklab, var(--muted-foreground), var(--glass-capsule-warm) 12%));
         /* The weight a chosen word gains is a stroke every word carries, clear until it is
            chosen, so no tab changes its width. */
         -webkit-text-stroke: 0.35px transparent;
@@ -512,7 +513,7 @@
        spellings of one fact and a paint rule that picks one is dead on the other. The
        arriving label takes full ink with no delay. */
     .segmented-tab[data-active] {
-        color: var(--foreground);
+        color: var(--dock-ink, var(--foreground));
     }
 
     .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab[data-active] {
@@ -533,7 +534,7 @@
        no lift, no light. */
     @media (hover: hover) {
         .segmented-tabs:not(.segmented-tabs--underline) .segmented-tab:not([data-active]):hover {
-            color: var(--foreground);
+            color: var(--dock-ink, var(--foreground));
         }
     }
 

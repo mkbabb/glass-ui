@@ -11,7 +11,8 @@ A prerelease under the npm tag `next`: 11.6.1 with the new dock. Everything belo
 name marked gone has no alias, and nothing warns about one left behind. A page of
 11.6.1 with no dock changes nothing. Coming from an earlier 12.0.0-dock, no dock name moved but these:
 
-- `--seat-tone` on a strip does nothing: a `SegmentedTabs` keeps 11.6.1's mark, in a dock too.
+- `--seat-tone` on a strip does nothing. A `SegmentedTabs` in a dock moves as 11.6.1's does, and its mark
+  and its words are in the dock's ink.
 - `--glass-edge-dock` and `--glass-border-dock` are back, and set the line round a dock, 14 % of the ink
   in light and 16 % in dark.
 - `--glass-rim-*`, `--glass-specular-*` and `--glass-shadow-capsule` are back as 11.6.1 has them, clear

@@ -171,6 +171,9 @@ function picture(trigger: HTMLElement, rest: OriginBox, ground: boolean): Pictur
         for (const name of ["width", "height", "color", "stroke-width", "flex-shrink"])
             now[i]!.style.setProperty(name, style.getPropertyValue(name));
     });
+    // What the thing's own place keeps hidden, as a dock does a menu's arrow, no rule hides here.
+    const [parts, drawn] = [trigger, ghost].map((el) => el.querySelectorAll<HTMLElement>(":not(svg *)"));
+    parts!.forEach((part, i) => getComputedStyle(part).display === "none" && (drawn![base ? i + 1 : i]!.style.display = "none"));
     for (const el of ghost.querySelectorAll("[id]")) el.removeAttribute("id");
     const wear = ([ground, ink, deep, depth, ...inks]: Look) => {
         Object.assign(ghost.style, { backgroundColor: ground, color: ink });
