@@ -48,18 +48,14 @@
 @import "./glass/ladder-undershadow.css";
 /* (the glass-tier paper-grain `::after` overlay is RETIRED — K1. It painted a
    blending pseudo on every rung, which makes the rung a backdrop-root former and
-   blurs nothing for any grasp carrier mounted inside it; and it was OFF on every
+   blurs nothing for any `backdrop-filter` inside it; and it was OFF on every
    `<Surface>` mount anyway, disabled by an unscoped `[data-grain="false"]` rule
    the primitive stamped unconditionally. The paper grain lives where it is
    authored on purpose: `styles/paper.css` and the dock plate, both of which read
    `--glass-grain-opacity` directly and keep it.) */
 @import "./glass/rim.css";
-/* The GRASP register — the material's answer to the hand. AFTER rim.css (it reads the
-   rung recipes and the one saturate); its own @layer components. */
-@import "./glass/grasp.css";
-/* The FOCUS VEIL — the gradient-blur focus primitive (MOTION-CANON §5). The grasp
-   register is the material's answer to the hand; this is the WORLD's answer to the same
-   hand, so the two engagement registers sit adjacent. Its selector (`.glass-focus-veil`)
+/* The FOCUS VEIL — the gradient-blur focus primitive (MOTION-CANON §5): the world's
+   answer to a hand. Its selector (`.glass-focus-veil`)
    is unique to the file, so the rung is cascade-order-invariant; its own @layer
    components. */
 @import "./glass/focus-veil.css";

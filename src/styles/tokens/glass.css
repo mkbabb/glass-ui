@@ -71,8 +71,7 @@
     /* THICKNESS — the rung IS the radius. The band is [10, 22]: 10px is the least
        radius that reads as a lens, 22px the ceiling past which cost climbs faster than
        the read improves (`backdrop-filter` is the library's most expensive idiom and
-       radius is its dominant cost). `resting` at 16px is the calibration host — the
-       grasp register (glass/grasp.css) derives its 26px from it at ×1.625.
+       radius is its dominant cost). `resting` is 16px.
 
        Every radius is multiplied by the ONE `--glass-level` clarity scalar: level 1
        paints the rung, level 0 paints `blur(0)` (the opaque escape), level > 1 goes
@@ -94,9 +93,6 @@
        it. Tunable in [1.40, 1.60] — any move adjudicates on the Safari arm first, where
        the saturate term diverges most. */
     --glass-saturate: 1.5;
-    /* The grasp register's own term: a held plate opens, and what comes forward comes
-       forward with more chroma, not less. */
-    --glass-saturate-grasp: 1.75;
 
     /* The composed rung recipes. NO brightness leg — the ink is the single writer on
        the L axis, and two writers on one axis is how a ladder stops being monotone.
@@ -150,11 +146,6 @@
     --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
     --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
-
-    /* THE HELD FLOOR (glass/grasp.css). A held plate sheds to 0.6 of its rest alpha. In
-       light it still carries words, so it never sheds below the bound; the dark ink
-       sheds the whole band (tokens/dark-arm.css). */
-    --_glass-veil-floor:   var(--glass-bound);
 
     /* A dock seat's hover, in per cent of the ink: the weaker of 5 and 6.5 whose hover reads
        1.1 against the dock in its scheme (tokens/dark-arm.css has dark's). */
@@ -289,10 +280,8 @@
    an unset surface is a no-op: `color-mix(in oklab, X, <hue> 0%)` ≡ X. A malformed
    override CLAMPS to the initial-value — the typed fail-safe. */
 
-/* The rung's ink alpha as it resolves ON a surface. Registered `<number>` so the grasp
-   register can LERP it across a release: an UNregistered custom property jumps between
-   its endpoints, which would step the plate's ink in one frame while the filters
-   cross-fade over ~180ms. */
+/* The rung's ink alpha as it resolves ON a surface. Registered `<number>`, so a
+   transition of it runs between its ends; an unregistered one jumps. */
 @property --glass-veil-rung {
     syntax: "<number>";
     inherits: true;

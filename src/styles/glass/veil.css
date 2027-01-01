@@ -56,12 +56,8 @@
 
    TWO NAMES, ONE ARITHMETIC. `--glass-veil-rest` is the CLAMPED rest ink — the tier
    plus whatever the backdrop earned. `--glass-veil-rung` is what the plate PAINTS, and
-   at rest it is exactly `--glass-veil-rest`. The split exists so the grasp register
-   (glass/grasp.css) can express its band as a factor of the rest ink rather than of the
-   raw tier: held = 0.6 × rest, releasing = rest. Written against the raw tier instead,
-   a held plate over a bright backdrop resolved BELOW the band floor the register's own
-   falsifier pins (0.6·tier < 0.6·rest whenever the clamp earned anything), and the
-   attribute drop at the end of a release stepped the ink instead of landing on it. */
+   at rest it is exactly `--glass-veil-rest`. A Button's hover and
+   press step the painted one from the other (button/styles.css). */
 @utility glass-plate {
     --_backdrop-tone: calc(1.055 * pow(var(--glass-backdrop-luma, 0), 0.4167) - 0.055);
     --glass-veil-rest: max(
@@ -106,13 +102,9 @@
        between them, and it is the only thing declared here. */
     .glass-wash {
         --glass-veil-tier: var(--glass-veil-wash);
-        --glass-grasp-radius: var(--glass-blur-wash-radius);
-        --glass-grasp-rest-filter: var(--glass-blur-wash);
     }
     .glass-quiet {
         --glass-veil-tier: var(--glass-veil-quiet);
-        --glass-grasp-radius: var(--glass-blur-quiet-radius);
-        --glass-grasp-rest-filter: var(--glass-blur-quiet);
     }
     /* `.glass-card` binds RESTING. It rode `quiet` while quiet and resting shared a
        radius and differed by a brightness lift — two names, one material, and the
@@ -122,17 +114,11 @@
     .glass-card,
     .glass-resting {
         --glass-veil-tier: var(--glass-veil-resting);
-        --glass-grasp-radius: var(--glass-blur-resting-radius);
-        --glass-grasp-rest-filter: var(--glass-blur-resting);
     }
     .glass-floating {
         --glass-veil-tier: var(--glass-veil-floating);
-        --glass-grasp-radius: var(--glass-blur-floating-radius);
-        --glass-grasp-rest-filter: var(--glass-blur-floating);
     }
     .glass-overlay {
         --glass-veil-tier: var(--glass-veil-overlay);
-        --glass-grasp-radius: var(--glass-blur-overlay-radius);
-        --glass-grasp-rest-filter: var(--glass-blur-overlay);
     }
 }
