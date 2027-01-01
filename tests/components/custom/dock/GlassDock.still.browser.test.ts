@@ -7,44 +7,20 @@
 // lays nothing out. `GLASS_BROWSER=webkit` runs it in Playwright's WebKit. The page is
 // dock-still.fixture.ts, built by Vite in memory with glass's sheet.
 
-import { fileURLToPath } from "node:url";
-import tailwindcss from "@tailwindcss/vite";
-import vue from "@vitejs/plugin-vue";
-import { chromium, webkit, type Browser, type Page } from "playwright";
-import { build } from "vite";
+import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { buildPage, launch } from "../../presentations/harness";
 import type { Page as Fixed } from "./dock-still.fixture";
 
 type Fixture = typeof import("./dock-still.fixture");
-
-const engine = process.env.GLASS_BROWSER === "webkit" ? webkit : chromium;
-const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 let browser: Browser;
 let bundle = "";
 let sheet = "";
 
 beforeAll(async () => {
-    const out = await build({
-        configFile: false,
-        logLevel: "silent",
-        plugins: [tailwindcss(), vue()],
-        resolve: { alias: { "@glass": at("../../../../src") } },
-        define: { "process.env.NODE_ENV": JSON.stringify("production") },
-        build: {
-            write: false,
-            minify: false,
-            cssCodeSplit: false,
-            lib: { entry: at("./dock-still.fixture.ts"), formats: ["iife"], name: "fixture" },
-        },
-    });
-    for (const output of [out].flat())
-        if ("output" in output)
-            for (const file of output.output) {
-                if (file.type === "chunk") bundle += file.code;
-                else if (file.fileName.endsWith(".css")) sheet += String(file.source);
-            }
-    browser = await engine.launch();
+    ({ bundle, sheet } = await buildPage(false, "../custom/dock/dock-still.fixture.ts"));
+    browser = await launch();
 }, 120_000);
 
 afterAll(async () => {
