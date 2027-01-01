@@ -79,7 +79,8 @@ it("a dock folds to a circle as tall as its open row, though the row is taller t
     const open = await size();
     // A seat's ring under the keyboard is the colour the page gave its dock.
     await page.keyboard.press("Shift");
-    await page.evaluate(() => document.querySelector<HTMLElement>("#tall .dock-tab-button")!.focus());
+    // WebKit shows no ring on a focus a script moves after a mouse press, unless it is asked to.
+    await page.evaluate(() => document.querySelector<HTMLElement>("#tall .dock-tab-button")!.focus({ focusVisible: true } as FocusOptions));
     await page.waitForTimeout(200);
     expect(await page.evaluate(() => [document.activeElement!.matches("#tall :focus-visible"), getComputedStyle(document.activeElement!).outlineColor])).toEqual([true, "rgb(1, 2, 3)"]);
     await page.mouse.click(1100, 600);
