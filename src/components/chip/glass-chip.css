@@ -130,7 +130,7 @@
     }
 
     /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s corner, the law
-       of one row; `cell` is a tile, 16 px; `icon` is a square box on the control corner.
+       of one row; `icon` is a square box on the control corner.
 
        Half of a Chip's one row is half of a line and its size's block pads (`--_chip-pad`,
        chip/chipVariants.ts), or half of `--chip-size`: a site sets that to make the row
@@ -138,11 +138,6 @@
     .glass-chip {
         --_row-end: calc((var(--chip-size, 1lh + 2 * var(--_chip-pad, 0.5rem))) / 2);
         min-block-size: var(--chip-size, auto);
-    }
-
-    .glass-chip--cell,
-    .glass-chip--cell.glass-capsule {
-        border-radius: min(var(--radius-card), var(--radius-pill));
     }
 
     .glass-chip--icon,
@@ -354,17 +349,6 @@
             block-size: var(--touch-target, 2.75rem);
             translate: 0 -50%;
             background: transparent;
-        }
-
-        /* A cell Chip is a column, so its remove button stands under the label. */
-        .glass-chip--cell[data-removable]::before {
-            content: none;
-        }
-
-        .glass-chip--cell > .glass-chip__remove {
-            position: relative;
-            inset: auto;
-            translate: none;
         }
 
         .glass-chip__remove > span {

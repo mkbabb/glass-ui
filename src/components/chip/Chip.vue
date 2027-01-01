@@ -23,10 +23,12 @@ defineOptions({ name: "Chip", inheritAttrs: false });
  * `:default-value` never seeded. Giving `defaultValue` the same treatment is a
  * REGRESSION, not a symmetry: with both undefined, `Toggle` resolves no pressed state
  * at all and Vue omits the attribute, stripping `aria-pressed` from a plain
- * `<Chip selectable>`. One key, measured. */
-const props: Readonly<ChipProps> = withDefaults(defineProps<ChipProps>(), {
-    modelValue: undefined,
-});
+ * `<Chip selectable>`. One key, measured.
+ *
+ * The default is written in the destructure because `withDefaults` over this union loses its
+ * types: the component's props were then `Record<string, any>`, and no page's Chip was
+ * checked. */
+const { modelValue = undefined, ...props } = defineProps<ChipProps>();
 
 const emit = defineEmits<{
     "update:modelValue": [value: boolean];
@@ -36,8 +38,8 @@ const emit = defineEmits<{
 const attrs = useAttrs();
 /* reka's Toggle holds a boolean and writes `aria-pressed` from it, so some is off to it, a
    press on some emits `true`, and the two attributes are written over its own. */
-const some = computed(() => props.modelValue === "indeterminate");
-const held = computed(() => (props.modelValue === "indeterminate" ? false : props.modelValue));
+const some = computed(() => modelValue === "indeterminate");
+const held = computed(() => (modelValue === "indeterminate" ? false : modelValue));
 const mixedAttrs = { "aria-pressed": "mixed", "data-state": "indeterminate" } as const;
 const shape = computed(() => props.shape ?? "rounded");
 const size = computed(() => props.size ?? "md");
@@ -93,7 +95,7 @@ const mergedStyle = computed<StyleValue>(() => [
  * no button: the root carries the state its toggle holds, for the paint. */
 const pressed = ref(props.defaultValue ?? false);
 const on = computed(() =>
-    props.modelValue === undefined ? pressed.value : props.modelValue === true,
+    modelValue === undefined ? pressed.value : modelValue === true,
 );
 function select(value: boolean): void {
     pressed.value = value;

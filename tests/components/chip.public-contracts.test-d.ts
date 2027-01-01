@@ -37,6 +37,8 @@ const selectableActionChip = { action: true, selectable: true } satisfies ChipPr
 const removableActionChip = { action: true, removable: true, removeLabel: "x" } satisfies ChipProps;
 // @ts-expect-error the pill shape is gone
 const pillChip = { shape: "pill" } satisfies ChipProps;
+// @ts-expect-error a tile is a ToggleGroup's
+const cellChip = { shape: "cell" } satisfies ChipProps;
 // @ts-expect-error selection chips do not expose the remove-action contract
 const removableSelectionChip = { selectable: true, removeLabel: "Remove filter" } satisfies ChipProps;
 
@@ -56,4 +58,5 @@ export type ChipContractFixtures = [
     typeof selectableActionChip,
     typeof removableActionChip,
     typeof pillChip,
+    typeof cellChip,
 ];

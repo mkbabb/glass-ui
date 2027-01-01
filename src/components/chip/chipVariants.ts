@@ -12,11 +12,10 @@ const SIZE = {
     md: "gap-1.5 px-3.5 py-1.5 text-small [--_chip-pad:0.375rem]",
     lg: "gap-2 px-5 py-2 text-[length:var(--type-body)]/(--type-leading-body) font-sans font-normal [--_chip-pad:0.5rem]",
 } as const;
-/* A cell and an icon Chip take their box and type from here, never SIZE's: joined, SIZE's
+/* An icon Chip takes its box and type from ICON_SIZE, never SIZE's: joined, SIZE's
  * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. */
 const SHAPE = {
     rounded: "",
-    cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro font-sans",
     icon: "glass-chip--icon not-data-removable:aspect-square not-data-removable:p-0 data-removable:px-1.5",
 } as const;
 /* An icon Chip's box is square, and widens for a remove button. */
@@ -41,7 +40,7 @@ export function chipVariants(options: ChipVariants = {}): string {
     return joinClassValues(
         BASE,
         options.interactive && INTERACTIVE,
-        shape === "icon" ? ICON_SIZE[size] : shape !== "cell" && SIZE[size],
+        shape === "icon" ? ICON_SIZE[size] : SIZE[size],
         SHAPE[shape],
         options.class,
         options.className,
