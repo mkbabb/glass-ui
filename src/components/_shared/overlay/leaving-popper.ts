@@ -1,5 +1,5 @@
 import { computed, onBeforeUnmount, shallowRef, watch, type ComputedRef } from "vue";
-import { deepActive } from "../focus";
+import { deepActive, focusAfterInput, hearInput } from "../focus";
 import { keepTriggerPress } from "./outside";
 
 type Box = Pick<DOMRect, "x" | "y" | "width" | "height" | "top" | "right" | "bottom" | "left">;
@@ -18,7 +18,8 @@ export interface AnchorBox {
  * `inert` while closed. The close hands focus in the content (or a sub-menu it opened) to
  * the trigger, or with none to where it was at the open, and lifts reka's hide of the page
  * from that node's line; a reopen hands both back. At the unmount, focus left there or on
- * `body` goes to the trigger in place of reka's return, unless a press outside moved it.
+ * `body` goes to the trigger in place of reka's return, unless a press outside moved it. The
+ * trigger takes the keyboard's ring only when a key was used last (`focusAfterInput`).
  * A press on the trigger is never outside, shadow root or not (`keepTriggerPress`).
  */
 export function useLeavingPopper(o: {
@@ -27,9 +28,6 @@ export function useLeavingPopper(o: {
     trigger: () => HTMLElement | null | undefined;
     /** The content, or an element around it, while it is mounted. */
     content: () => unknown;
-    /** True when the close came from a pointer, so the trigger takes focus without the
-     * keyboard ring (a pointer pick leaves the trigger as a click leaves a button). */
-    quiet?: () => boolean;
 }): {
     reference: ComputedRef<Element | AnchorBox | undefined>;
     inert: ComputedRef<"" | undefined>;
@@ -42,6 +40,7 @@ export function useLeavingPopper(o: {
     let lifted: Element[] = [];
     let kept = false;
     let frame = 0;
+    hearInput();
     const content = (el = o.content()) => (el instanceof Element && el.isConnected ? el : null);
     // The node in the content holding `el`: itself, or the row its sub-menu opened from,
     // found in the tree that holds the sub-menu.
@@ -52,8 +51,6 @@ export function useLeavingPopper(o: {
     };
     const trigger = () => o.trigger() ?? (opener instanceof HTMLElement ? opener : null);
     const lost = (active = deepActive()) => active === document.body || !!own(active);
-    const hand = (to: HTMLElement) =>
-        to.focus({ preventScroll: true, focusVisible: o.quiet?.() ? false : undefined });
     // Each frame while mounted: closed, the box takes in a re-lay; open, it glides home.
     const tick = () => {
         const h = held.value;
@@ -105,7 +102,7 @@ export function useLeavingPopper(o: {
                         node.removeAttribute("aria-hidden");
                         lifted.push(node);
                     }
-                hand(to);
+                focusAfterInput(to);
             }
         },
         { flush: "post" },
@@ -122,7 +119,7 @@ export function useLeavingPopper(o: {
             const to = trigger();
             if (event.defaultPrevented || !to) return;
             event.preventDefault();
-            if (!kept && lost()) hand(to);
+            if (!kept && lost()) focusAfterInput(to);
         },
     };
 }

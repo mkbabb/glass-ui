@@ -11,6 +11,10 @@ write in its place, and there are no aliases.
   screen readers (`class="sr-only"`) the word landed up to 40 px beside the field's and 8 px below it, so it was seen twice as
   the list closed. The list opens over those words too.
 - **A chosen dock seat's mark fades in 150 ms under Reduce Motion**, as the one it leaves does. It took 200.
+- **Under Reduce Motion a Select's words stay in its field.** The word picked hung over the page where its row had been,
+  after the list had faded, and then was in the field.
+- **A row picked with the mouse leaves no focus ring on the menu's button.** A pick by key leaves the ring. It is the same
+  for a Popover that hands focus back, and for a Select opened by key and picked from with the mouse.
 
 ### Since 12.0.0-rc.1
 

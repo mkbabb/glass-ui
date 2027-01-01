@@ -39,3 +39,24 @@ export function deepActive(): Element | null {
     while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
     return at;
 }
+
+let pointed = false;
+let hears = false;
+
+/** Starts hearing whether a hand or a key was used last, once for the page. */
+export function hearInput(): void {
+    if (hears || typeof window === "undefined") return;
+    hears = true;
+    for (const type of ["pointerdown", "keydown"] as const)
+        window.addEventListener(type, () => (pointed = type === "pointerdown"), { capture: true, passive: true });
+}
+
+/**
+ * Gives an element focus by script, ringed as a person's own way there would leave it. An
+ * engine rings a scripted focus by the element that had it before, and a menu's row had it by
+ * script too, so a pick with the mouse left the keyboard's ring on the button. After a press
+ * there is none, but on a field that takes typing, which has its ring either way.
+ */
+export function focusAfterInput(el: HTMLElement): void {
+    el.focus({ preventScroll: true, focusVisible: pointed && !el.matches(":read-write") ? false : undefined });
+}
