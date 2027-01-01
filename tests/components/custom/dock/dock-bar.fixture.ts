@@ -3,6 +3,7 @@
 import "../../presentations/presentations.fixture.css";
 import { createApp, h, ref, type VNode } from "vue";
 import { DockControl, GlassDock } from "@glass/components/dock";
+import { PagerDots } from "@glass/components/pager-dots";
 import { SegmentedTabs } from "@glass/components/tabs";
 
 const icon = () => h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, [h("circle", { cx: 12, cy: 12, r: 8 })]);
@@ -23,6 +24,23 @@ const PAGES: Record<string, () => VNode[]> = {
             h(DockControl, { id: "plain", "aria-label": "Filters" }, icon),
             h(DockControl, { id: "one", "aria-label": "Filters, 3 on" }, () => [icon(), h("span", { "data-count": "" }, "3")]),
             h(DockControl, { id: "many", "aria-label": "Filters, 128 on" }, () => [icon(), h("span", { "data-count": "" }, "128")]),
+        ]),
+    ],
+    // A row that scrolls, its places with a count; and a row of words with one.
+    counted: () => [
+        h(GlassDock, { collapse: false }, () =>
+            Array.from({ length: 8 }, (_, i) =>
+                h(DockControl, { key: i, id: `p${i}`, "aria-label": `Place ${i}`, "aria-current": view.value === String(i) || (i === 0 && view.value === "Map") ? "page" : undefined, onClick: () => (view.value = String(i)) }, () => [icon(), i % 2 ? h("span", { "data-count": "" }, i === 3 ? "3" : i === 5 ? "128" : "12") : null]))),
+    ],
+    words: () => [
+        h(GlassDock, { collapse: false }, () => ["Map", "Linked"].map((name) =>
+            h(DockControl, { key: name, shape: "tab", "aria-current": view.value === name ? "page" : undefined, onClick: () => (view.value = name) }, () => [icon(), h("span", name), h("span", { "data-count": "" }, "12")]))),
+    ],
+    pager: () => [
+        h(GlassDock, { collapse: false, fitContent: true }, () => [
+            h(DockControl, { "aria-label": "Previous" }, icon),
+            h(PagerDots, { active: 1, count: 9, ring: false, "aria-label": "Pages" }),
+            h(DockControl, { "aria-label": "Next" }, icon),
         ]),
     ],
     wrapped: () => [

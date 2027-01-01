@@ -167,25 +167,34 @@
     }
     /* A COUNT worn on a seat (`data-count` on the element that holds it): out of the seat's row, so
        the seat and its icon keep their sizes whatever the number. In the dock's two colours, turned
-       round. */
+       round. It lies inside the seat's own round shape: a scrolled row's end, the lens and the mask
+       under it each cut what stands past that. Beside an icon its end touches the curve at the corner;
+       over a word it is at the top edge, above the letters. */
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger) > [data-count] {
+        --_count: 0.875rem;
         position: absolute;
-        inset-block-start: -2px;
-        inset-inline-end: -2px;
+        inset-block-start: 1px;
+        inset-inline-end: calc(0.23 * var(--dock-control-size, 2.5rem));
         box-sizing: border-box;
-        min-inline-size: 1rem;
-        block-size: 1rem;
-        padding-inline: 0.25rem;
+        min-inline-size: var(--_count);
+        block-size: var(--_count);
+        padding-inline: 0.1875rem;
         border-radius: var(--radius-stadium);
         background-color: var(--_ink);
         color: var(--card);
         font-size: var(--type-micro);
         font-weight: 600;
-        line-height: 1rem;
+        line-height: var(--_count);
         text-align: center;
         font-variant-numeric: tabular-nums;
         -webkit-text-stroke: 0;
         pointer-events: none;
+    }
+    /* The corner of a circle: its radius less the count's, by one less the sine of 45 degrees. */
+    .dock-icon-button > [data-count] {
+        --_corner: calc(0.1465 * (var(--dock-control-size, 2.5rem) - var(--_count)));
+        inset-block-start: var(--_corner);
+        inset-inline-end: var(--_corner);
     }
     .dock-icon-button--compact {
         width: var(--dock-compact-control-size, auto);

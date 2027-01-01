@@ -194,8 +194,6 @@ table — every other `(response, ζ)` read derives via `springPreset(name)`:
 
 - **`useSpring`** `(0.5, 0.86)` — the base `SpringProgress` primitive default (the
   SETTLE register's response/ζ), the floor every `useSpring` caller may override.
-- **`useSpringPress`** `(0.25, 0.7)` — the press-squish primitive default (a crisp
-  short-response press settle, W-PRESS-UNIFY).
 - **`DOCK_SPRING`** — the dock expand/collapse morph register (`dock/constants.ts`),
   DERIVED from the `dock` `SPRING_PRESETS` row via `springPreset("dock")` (the
   no-second-authority fence — ONE table row feeds the CSS token, the JS-driven morph,

@@ -1349,7 +1349,7 @@ the dock change the two.
 | a dock a hover opened folds after half the time you spent in it, 0.4 to 6 s | a hover or keyboard focus opened it: 2.4 s after both have left. A finger's tap, `collapse="open"` or `expand()` opened it: 6 s, which `--dock-linger` on the dock changes |
 | a tap or a click opened a dock and pinned it | a click still does: it stays open until a press outside, Escape or `collapse()`. A tap no longer pins it, and it folds as above |
 | slots `default`, `collapsed`, `persistent`, `persistent-end`, `capsule` | the same. `capsule` stands 12 px off, was 8 (`--dock-capsule-gap`); set under 10 px, a neck of glass joins the two at rest |
-| slot `search` | gone, with `useDockSearch` |
+| slot `search` | gone, with `useDockSearch` and the types `UseDockSearchOptions` and `UseDockSearchReturn` |
 | | slot `rim`, new: drawn over the glass and under the places |
 | | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line. A dock that folds with no `#collapsed` is then that glass alone |
 | a folded dock with no `#collapsed`, `#persistent` or `#persistent-end` was an empty circle | it shows three dots |
@@ -1445,7 +1445,7 @@ Beside the rows above, nothing takes the place of these. Few sites set one, and 
 - what glass wrote for itself as a dock moved: `--dock-cap-*`, `--dock-capsule-clip`,
   `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-*`,
   `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`, `--dock-press-t`, `--dock-region-shift`,
-  `--dock-run`, `--dock-run-*`, `--dock-seat`.
+  `--dock-run`, `--dock-run-*`, `--dock-seat`, `--dock-t`.
 
 ### Every theme name and utility that leaves
 

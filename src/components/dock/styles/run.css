@@ -502,9 +502,9 @@
         scroll-snap-align: center;
     }
 
-    /* A strip with `responsive` gives way before the run scrolls, and is a Select where the row
-       has no room for its tabs. */
-    .glass-dock :where(.dock-layers) > .dock-run > .segmented-tabs__seat {
+    /* Two parts give way before the run scrolls: a strip with `responsive`, which is a Select where
+       the row has no room for its tabs, and a pager, which draws the dots it has room for. */
+    .glass-dock :where(.dock-layers) > .dock-run > :is(.segmented-tabs__seat, .pager-dots) {
         flex-shrink: 1;
     }
 

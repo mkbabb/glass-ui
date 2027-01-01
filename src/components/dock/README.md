@@ -71,7 +71,11 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
 
 **A count on a seat.** Put the number in an element with `data-count` inside the seat and say it in the
 seat's name: `<DockControl aria-label="Filters, 3 on"><Funnel /><span data-count>3</span></DockControl>`.
-It stands on the seat's top end corner and takes no width, so the seat and its icon keep their sizes.
+It lies inside the seat's top end corner, over a word at its top edge, and takes no width, so the seat and
+its icon keep their sizes.
+
+**A pager in the row.** `PagerDots` draws the dots the row has room for, windowed round the current one, and
+the seats beside it stay whole. The row scrolls once the rail is down to one dot.
 
 **Places in a wrapper.** A wrapper with `display: contents` is looked through: the places in it count in the
 run's fit, take the arrow keys and carry the mark. A wrapper with a box of its own is one place, unless it is a

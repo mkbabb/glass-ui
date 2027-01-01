@@ -1,5 +1,6 @@
 // What a bar on a phone asks of a dock, at 390 px: glass's own responsive strip folds in it with
-// no "ResizeObserver loop" error, a count takes no width, places in a wrapper with no box are the
+// no "ResizeObserver loop" error, a pager draws the dots it has room for, a count takes no width and
+// stays inside its seat, places in a wrapper with no box are the
 // run's, and a choice is said once however many docks the bar is made of.
 import { afterAll, beforeAll, expect, it } from "vitest";
 import type { Browser, Page } from "playwright";
@@ -61,6 +62,36 @@ it("takes no width for a count, and no size from the icon under it", async () =>
     );
     expect(seats[1]).toEqual(seats[0]);
     expect(seats[2]).toEqual(seats[0]);
+}, 60_000);
+
+it.each(["counted", "words"])("draws a count inside its seat's round shape, so nothing that cuts the seat cuts it (%s)", async (name) => {
+    const past = await on(name, (page) =>
+        page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>(".dock-run [data-count]")].map((el) => {
+                const [c, s] = [el.getBoundingClientRect(), el.parentElement!.getBoundingClientRect()];
+                const [r, big] = [c.height / 2, s.height / 2];
+                // How far the count's two round ends stand past the seat's, px.
+                const end = (x: number) => Math.hypot(Math.max(0, Math.abs(x - s.left - s.width / 2) - (s.width / 2 - big)), c.top + r - s.top - big) + r - big;
+                return Math.max(end(c.right - r), end(c.left + r));
+            }),
+        ),
+    );
+    expect(past.length).toBeGreaterThan(1);
+    expect(Math.max(...past)).toBeLessThanOrEqual(0.1);
+}, 60_000);
+
+it("gives a pager less room before the row scrolls: fewer dots, and both buttons whole", async () => {
+    const seen = await on("pager", (page) =>
+        page.evaluate(() => {
+            const run = document.querySelector<HTMLElement>(".dock-run")!;
+            const box = document.querySelector(".glass-dock > .dock-controls")!.getBoundingClientRect();
+            const ends = [...run.querySelectorAll(".dock-icon-button")].map((el) => el.getBoundingClientRect());
+            return { over: run.scrollWidth - run.clientWidth, in: ends.every((b) => b.left >= box.left && b.right <= box.right), dots: run.querySelectorAll('[data-slot="pager-dot"]').length };
+        }),
+    );
+    expect(seen).toMatchObject({ over: 0, in: true });
+    expect(seen.dots).toBeGreaterThan(1);
+    expect(seen.dots).toBeLessThan(9);
 }, 60_000);
 
 it("counts the places in a wrapper with no box: in the fit, the keys and the mark", async () => {
