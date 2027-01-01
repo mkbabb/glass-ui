@@ -78,6 +78,13 @@
     initial-value: 1;
 }
 
+/* How much of a pinned row's line is drawn, 0 to 1 (THE SEAM, below). */
+@property --_sheet-under {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
 /* THE DETENTED ROOT IS TWO ROWS, and it has to be: the grip's 44px target, then whatever
  * the rung leaves. A region given `block-size: 100%` resolves that percentage against the
  * WHOLE content box while sitting BELOW the handle, so the flow ran exactly one handle
@@ -227,6 +234,7 @@
         align-content: end;
         min-block-size: 0;
         gap: var(--space-body);
+        timeline-scope: --_sheet-body;
         /* The region stands the ring's reach into the plate's padding and pads itself by
            as much: every row keeps its place, and the body's own reach (below) stays inside
            the region's padding box, so nothing overflows the region. */
@@ -257,15 +265,17 @@
         min-block-size: 0;
         overflow-x: hidden;
         overflow-y: auto;
+        scroll-timeline: --_sheet-body block;
         overscroll-behavior: contain;
         padding-inline: var(--_sheet-ring-reach);
         margin-inline: calc(-1 * var(--_sheet-ring-reach));
     }
 
-    /* THE SEAM. A pinned row over a scrolling one needs its bound drawn, or the content
-     * slides under chrome that gives no sign it is chrome. One hairline of the plate's own
-     * warm ink at the two joins, and only on the detented arm — a plain sheet has nothing
-     * pinned and earns no line.
+    /* THE SEAM. A pinned row has a line only while content lies under it: the header's comes
+     * in over the first `--space-body` of the body's scroll and the footer's leaves over its
+     * last, each by the scroll alone. A body at its top, at its foot or too short to scroll
+     * draws none there, and nor does an engine without scroll timelines. The line keeps its
+     * pixel, so no row moves.
      *
      * THE INK is the in-content rule, `--ink-seam` (0.08), in the page's ink: the light
      * veil is the card, which would draw a cream line on cream. */
@@ -285,7 +295,11 @@
         overflow: hidden;
         padding-block-end: var(--space-body);
         border-block-end: var(--sheet-seam-width) solid
-            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+            color-mix(
+                in oklab,
+                var(--foreground) calc(var(--ink-seam) * var(--_sheet-under) * 100%),
+                transparent
+            );
     }
 
     :where(
@@ -295,7 +309,41 @@
     ) {
         padding-block-start: var(--space-body);
         border-block-start: var(--sheet-seam-width) solid
-            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+            color-mix(
+                in oklab,
+                var(--foreground) calc(var(--ink-seam) * var(--_sheet-under) * 100%),
+                transparent
+            );
+    }
+
+    @supports (timeline-scope: --a) {
+        :where(
+            [data-slot="sheet-content"][data-detents]
+                > [data-slot="sheet-content-region"]
+                > :is([data-slot="dialog-header"], [data-slot="dialog-footer"])
+        ) {
+            animation: sheet-under linear both;
+            animation-timeline: --_sheet-body;
+            animation-range: 0px var(--space-body);
+        }
+
+        :where(
+            [data-slot="sheet-content"][data-detents]
+                > [data-slot="sheet-content-region"]
+                > [data-slot="dialog-footer"]
+        ) {
+            animation-direction: reverse;
+            animation-range: calc(100% - var(--space-body)) 100%;
+        }
+    }
+
+    @keyframes sheet-under {
+        from {
+            --_sheet-under: 0;
+        }
+        to {
+            --_sheet-under: 1;
+        }
     }
 
     /* THE ✕ GUTTER — the same reservation the plate makes, on the surface that is not the

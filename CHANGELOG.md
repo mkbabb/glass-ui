@@ -20,6 +20,17 @@ write in its place, and there are no aliases.
 
 Nine sites were moved to rc.1 in copies. This is what they found, cured, and two names more that leave.
 
+- **A Slider's knob stays at its value when a text beside it changes.** In Chrome and Edge, a Slider in a grid whose
+  column is as wide as its content, with a picture of a set shape (`aspect-ratio`) beside it, could draw its knob and
+  its fill as if the track were as short as the longest word there: a limit at 80% was drawn at 6%. Dragged, with words
+  beside it that say its value, the knob left the hand. The value was right. A `Deck`'s turn and the figure of a `depth`
+  scene that trails the page had the same fault and have the same cure. A `.depth` scene is `position: relative` now, so
+  what a site places absolutely in one is placed from the scene.
+  11.7.0 to 11.8.1 have it too.
+- **A vertical Slider with only a `min-height` draws its knob on its track.** In Chrome and Edge it stood below the foot.
+- **A Sheet with `detents` draws no line under its title at rest.** The line comes in as the body scrolls under the title,
+  and the one over its footer leaves as the body reaches its end. A browser without scroll
+  timelines draws neither.
 - **Seats stay on the screen.** When an open dock's seats changed twice quickly, each set out from off the
   screen and travelled back. A row that fits could scroll by up to 20 px meanwhile.
 - **A dock's row that scrolls goes to its new seat in one travel.** It jumped sideways as its seats changed, by up to

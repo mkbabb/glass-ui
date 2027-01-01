@@ -1,10 +1,10 @@
 // A phone page whose button at the foot opens a sheet with two stops. Built by `presentations/harness.ts`.
 import { createApp, defineComponent, h, reactive } from "vue";
-import { Dialog, DialogHeader, DialogTitle } from "@glass/components/dialog";
+import { Dialog, DialogFooter, DialogHeader, DialogTitle } from "@glass/components/dialog";
 import { SheetContent } from "@glass/components/sheet";
 import "../presentations/presentations.fixture.css";
 
-const state = reactive({ open: false, rung: 0.46 as number | null, settled: [] as string[], origin: true, grow: true });
+const state = reactive({ open: false, rung: 0.46 as number | null, settled: [] as string[], origin: true, grow: true, foot: false });
 const ROWS = ["Durham", "Wake", "Orange", "Chatham", "Johnston", "Person", "Granville", "Harnett", "Lee", "Moore", "Nash", "Wilson"];
 
 function mount(dark = false): void {
@@ -18,6 +18,7 @@ function mount(dark = false): void {
             h(SheetContent, { side: "bottom", detents: [0.46, 0.76], detent: state.rung, "onUpdate:detent": (at: number | null) => (state.rung = at), style: "left:8px;right:8px;bottom:8px", onSettle: (at: string) => void state.settled.push(at) }, () => [
                 h(DialogHeader, null, () => h(DialogTitle, null, () => "Filters")),
                 h("div", ROWS.map((r) => h("label", { key: r, style: "display:flex;gap:12px;padding:10px 0" }, [h("input", { type: "checkbox" }), r]))),
+                state.foot ? h(DialogFooter, null, () => h("button", "Done")) : null,
             ]),
         ),
     ]);

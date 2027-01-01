@@ -96,7 +96,8 @@ it("is taken by a finger while it grows, with no step, and thrown past its last 
         await page.tap("#filters");
         await moving(page);
         await page.evaluate(() => {
-            const held = ((window as any).held = document.getAnimations());
+            // The title's line keeps the scroll's time, not the clock's.
+            const held = ((window as any).held = document.getAnimations().filter((a) => a.timeline === document.timeline));
             held.forEach((a) => (a.pause(), (a.currentTime = 90)));
         });
         const sides = () => page.evaluate((sel) => getComputedStyle(document.querySelector(sel)!).clipPath.split("round")[0]!.match(/-?[\d.]+(?=px)/g)!.map(Number), PLATE);
