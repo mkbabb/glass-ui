@@ -93,6 +93,7 @@ export function dockRunReadingOf(root: HTMLElement): string {
 }
 
 /** A region that stands in glass of its own beside the dock: the capsule, and a persistent
- *  region with a `<DockSeparator>` at its inner edge, which then draws nothing. */
+ *  region with a `<DockSeparator>` of its own at its inner edge, which then draws nothing. One
+ *  inside an element of the site's parts what is in that element, and is drawn. */
 export const DOCK_PIECE_SELECTOR =
-    ".dock-capsule, .dock-persistent-end:has(.dock-separator:first-child), .dock-persistent-start:has(.dock-separator:last-child)";
+    ".dock-capsule, .dock-persistent-end:has(> .dock-separator:first-child), .dock-persistent-start:has(> .dock-separator:last-child)";
