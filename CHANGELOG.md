@@ -1,11 +1,14 @@
 # Changelog
 
-## 12.0.0 — not yet dated; 12.0.0-rc.1 and rc.2 on 2027-01-01
+## 12.0.0 — 2027-01-01
 
-A major on 11.8.1: the look is 11.8.1's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
+A major on 11.8.2: the look is 11.8.2's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
 
-### Since 12.0.0-rc.2
+### Since 12.0.0-rc.1
+
+Nine sites were moved to rc.1 in copies. This is what they found, cured, with what the dock's row gained, and two names more
+that leave. A site on 12.0.0-rc.2 has part of it: a Slider's knob, a Select's words and the row that moves with its plate came after.
 
 - **A dock's Select whose field draws its own words sends the chosen word home to them.** With `SelectValue` kept for
   screen readers (`class="sr-only"`) the word landed up to 40 px beside the field's and 8 px below it, so it was seen twice as
@@ -15,18 +18,13 @@ write in its place, and there are no aliases.
   after the list had faded, and then was in the field.
 - **A row picked with the mouse leaves no focus ring on the menu's button.** A pick by key leaves the ring. It is the same
   for a Popover that hands focus back, and for a Select opened by key and picked from with the mouse.
-
-### Since 12.0.0-rc.1
-
-Nine sites were moved to rc.1 in copies. This is what they found, cured, and two names more that leave.
-
 - **A Slider's knob stays at its value when a text beside it changes.** In Chrome and Edge, a Slider in a grid whose
   column is as wide as its content, with a picture of a set shape (`aspect-ratio`) beside it, could draw its knob and
   its fill as if the track were as short as the longest word there: a limit at 80% was drawn at 6%. Dragged, with words
   beside it that say its value, the knob left the hand. The value was right. A `Deck`'s turn and the figure of a `depth`
   scene that trails the page had the same fault and have the same cure. A `.depth` scene is `position: relative` now, so
   what a site places absolutely in one is placed from the scene.
-  11.7.0 to 11.8.1 have it too.
+  11.7.0 to 11.8.1 have it too, and 11.8.2 has the cure.
 - **A vertical Slider with only a `min-height` draws its knob on its track.** In Chrome and Edge it stood below the foot.
 - **A Sheet with `detents` draws no line under its title at rest.** The line comes in as the body scrolls under the title,
   and the one over its footer leaves as the body reaches its end. A browser without scroll
@@ -495,6 +493,19 @@ box holds it.
 - **Removed:** `--z-fullscreen` and `--z-index-fullscreen` (the `z-fullscreen` utility),
   `useSpringMount` with its types `SpringPreset`, `UseSpringMountOptions` and
   `SpringMountRef`, and the `vReveal` directive.
+
+## 11.8.2 — 2027-01-01
+
+Two cures on 11.8.1. Nothing is removed or renamed.
+
+- **A Slider's knob stays at its value when a text beside it changes.** In Chrome and Edge, a Slider in a grid whose
+  column is as wide as its content, with a picture of a set shape (`aspect-ratio`) beside it, could draw its knob and
+  its fill as if the track were as short as the longest word there: a limit at 80% was drawn at 6%. Dragged, with words
+  beside it that say its value, the knob left the hand. The value was right. A `Deck`'s turn and the figure of a `depth`
+  scene that trails the page had the same fault and have the same cure. A `.depth` scene is `position: relative` now, so
+  what a site places absolutely in one is placed from the scene.
+  11.7.0 to 11.8.1 all have it; Safari doesn't.
+- **A vertical Slider with only a `min-height` draws its knob on its track.** In Chrome and Edge it stood below the foot.
 
 ## 11.8.1 — 2027-01-01
 
