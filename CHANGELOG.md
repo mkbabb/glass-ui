@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.8.0 — the date is set at the tag
+## 11.8.0 — 2027-01-01
 
 A minor on 11.7.0. Nothing is removed or renamed.
 
@@ -19,6 +19,18 @@ A minor on 11.7.0. Nothing is removed or renamed.
   `origin` and `grow` did nothing on a Sheet with `detents`: if you set either and want the slide, take it off.
 - **Words don't jump when a panel is turned round in flight.** Pressed again on its way, a growing panel's fades
   stepped by up to a fifth of their strength in one frame. They go on from where they are.
+- **A range rings one thing.** Reached with Tab, a range drew a ring round the handle and a second round the whole track,
+  and on a site whose track has square corners the second was a box. Only the handle is ringed now, at
+  rest, in the expanded view and under forced colours. A Slider with one value rings its track as before. So does a
+  range with `:knob="false"`, which draws no handle, and it still rings the end the keys move. A rule of yours that
+  took the track's outline off a range can go.
+- **A Slider has room over its track for a distribution: the `plot` slot is new.** What you put in it stands over the
+  band, and its left and right edges are the centres of the knobs at the track's two ends, so a bar at 50% is over a
+  knob at 50%. Set its height with `--slider-plot-height`, 2.5rem unless you do. It gets the Slider's `values`, on every
+  frame of a drag, so you can dim the bars outside them. Draw the least value at the left: it turns with the track under
+  `inverted` and right to left. A press on it does nothing and a screen reader skips it. It stays where it is while the
+  Slider is in use, clear of the grown track, and `valueText`'s readout stands above it. It's a horizontal Slider's:
+  `orientation="vertical"` and `variant="spectrum"` draw none.
 - **`collisionPadding` is a prop of `PopoverContent`, `DropdownMenuContent` and `SelectContent`**, as it was of
   `TooltipContent`: how far the panel keeps from the window's edges, in px, one number or one per side. The default is
   the 16 it was. A popover and a menu took it before, untyped; a Select dropped it. A popover or a menu with `grow`
