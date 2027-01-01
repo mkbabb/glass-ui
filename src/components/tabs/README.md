@@ -21,11 +21,12 @@ ONE component, two materials:
 - **`underline`** — panel-navigation tabs with an underline indicator: the same
   measured node, drawn as its edge instead of filled.
 
-`semantics="toggle"` exposes `role="group"` + `aria-pressed` buttons;
-`semantics="tabs"` exposes `role="tablist"` / `role="tab"` + `aria-selected`.
-When omitted, compatibility defaults preserve the historical pairing: pill is
-toggle semantics and underline is tab semantics. Material remains independent,
-so `variant="pill" semantics="tabs"` is the glass-pill panel-navigation form.
+`semantics="toggle"` is a radio group: `role="radiogroup"`, and `role="radio"` with
+`aria-checked` on each option. `semantics="tabs"` is a tablist (`role="tablist"`,
+`role="tab"`, `aria-selected`, `aria-controls`) once every option names its panel in
+`controls`; a strip with no panels has no tabs, so without them it is a radio group too.
+Unset, `pill` is `toggle` and `underline` is `tabs`. The material is independent, so
+`variant="pill" semantics="tabs"` is the glass-pill panel-navigation form.
 
 `activation="automatic"` (default) selects as roving focus moves.
 `activation="manual"` moves focus independently and selects only on Enter,
@@ -37,15 +38,23 @@ a `<Select>` below the breakpoint.
 
 ### ARIA semantics (load-bearing)
 
-The role is keyed to `semantics`, not the look:
+The role follows what the strip does, not its look:
 
-- `tabs` is **panel navigation** — `role="tablist"` / `role="tab"` +
-  `aria-selected`. Exactly one tab active; each reveals a distinct panel.
-- `toggle` is the **ToggleGroup-shaped surface** — `role="group"` +
-  `aria-pressed`. No panel swap; the toggles flip state on a shared view.
+- **It shows a panel**: `semantics="tabs"`, with the panel's `id` in each option's
+  `controls`. Options that share one panel name the same `id`. Its arrows are its axis's
+  two, with Home and End.
 
-Reach for `semantics="tabs"` for mutually-exclusive PANEL navigation and
-`semantics="toggle"` for a single-select control that mutates one surface.
+  ```vue
+  <SegmentedTabs v-model="page" :options="[
+      { label: 'Account', value: 'account', controls: 'settings' },
+      { label: 'Alerts', value: 'alerts', controls: 'settings' },
+  ]" semantics="tabs" aria-label="Settings" />
+  <div id="settings" role="tabpanel" aria-label="Settings">…</div>
+  ```
+
+- **It chooses a value**: a sort order, a unit, a filter. A radio group, announced with
+  its place in the set ("Day, radio button, 1 of 4"). Every arrow moves, as in any radio
+  group. Give it an `aria-label`.
 
 ---
 
@@ -75,10 +84,9 @@ The writer is `useSelectionIndicator`, the library's ONE traveling-indicator wri
 reached through `useSelectionGroup`. It writes geometry only; nothing in the engine
 deforms the indicator.
 
-State is `[data-active]`, presence-gated, on both semantics. `[aria-pressed]` and
+State is `[data-active]`, presence-gated, in both roles. `[aria-checked]` and
 `[aria-selected]` are two spellings of one fact, and a paint rule that picks one is
-dead on the other. The ARIA attributes themselves are untouched: they are the
-accessibility contract, not the paint hook.
+dead on the other.
 
 ---
 
@@ -243,7 +251,7 @@ overflows pans it, but for one that starts on the selected tab.
   per mount, with the responsive collapse carved because zero is correct there (c);
   no anchor-positioning engine survives in the tabs sheets (d); the glide carries no
   deform, press scale, capsule hover, label delay or wake (e). Bite: restore the
-  `::before` underline engine, key `aria-pressed` in a sheet, or put a `scale` leg
+  `::before` underline engine, key `aria-checked` in a sheet, or put a `scale` leg
   back on the indicator transition → RED. The motion itself is sampled per frame in
   a browser by `tests-visual/SegmentedTabs.glide.spec.ts`.
 - ~~`proof:tabs-unified` · `proof:no-god-module` · `proof:colocation`~~

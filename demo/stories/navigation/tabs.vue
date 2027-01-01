@@ -17,10 +17,15 @@ const orientation = ref<SegmentedTabsOrientation>("horizontal");
 
 const doc = ref("notes");
 const DOCS: SegmentedTabOption[] = [
-    { label: "Notes", value: "notes" },
-    { label: "Specs", value: "specs" },
-    { label: "Logs", value: "logs" },
+    { label: "Notes", value: "notes", controls: "tabs-story-doc" },
+    { label: "Specs", value: "specs", controls: "tabs-story-doc" },
+    { label: "Logs", value: "logs", controls: "tabs-story-doc" },
 ];
+const DOC_TEXT: Record<string, string> = {
+    notes: "Three notes from this week.",
+    specs: "Two specs, one in review.",
+    logs: "The last run finished at 9:40.",
+};
 
 const snippet = `<script setup lang="ts">
 import { ref } from "vue";
@@ -31,10 +36,20 @@ const views = [
     { label: "Grid", value: "grid" },
     { label: "List", value: "list" },
 ];
+
+const doc = ref("notes");
+const docs = [
+    { label: "Notes", value: "notes", controls: "doc-panel" },
+    { label: "Specs", value: "specs", controls: "doc-panel" },
+];
 <\/script>
 
 <template>
     <SegmentedTabs v-model="view" :options="views" aria-label="View" />
+
+    <!-- Tabs: each option names the panel it shows -->
+    <SegmentedTabs v-model="doc" :options="docs" variant="underline" aria-label="Document" />
+    <div id="doc-panel" role="tabpanel" aria-label="Document">…</div>
 </template>`;
 </script>
 
@@ -59,12 +74,17 @@ const views = [
                     ]"
                 />
                 <StoryVariantRow label="Underline">
-                    <SegmentedTabs
-                        v-model="doc"
-                        :options="DOCS"
-                        variant="underline"
-                        aria-label="Document"
-                    />
+                    <div class="flex flex-col gap-2">
+                        <SegmentedTabs
+                            v-model="doc"
+                            :options="DOCS"
+                            variant="underline"
+                            aria-label="Document"
+                        />
+                        <p id="tabs-story-doc" role="tabpanel" aria-label="Document" class="text-small text-muted-foreground">
+                            {{ DOC_TEXT[doc] }}
+                        </p>
+                    </div>
                 </StoryVariantRow>
             </StoryVariants>
         </template>

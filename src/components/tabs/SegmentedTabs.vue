@@ -53,13 +53,9 @@ const buttonRefs = ref<HTMLElement[]>([]);
 
 const isUnderline = computed(() => props.variant === "underline");
 const isVertical = computed(() => props.orientation === "vertical");
-const isTabsSemantic = computed(
-    () => props.semantics === "tabs" || (!props.semantics && isUnderline.value),
-);
-
 // ONE indicator node, both materials. It used to exist only on the pill, with the
 // underline drawn as a `::before` pseudo position-anchored to `[aria-selected]` —
-// two engines, and the second one had no indicator at all under `semantics="toggle"`
+// two engines, and the second one had no indicator at all on a strip that is no tablist
 // (no `anchor-name` is minted, `anchor()` is invalid at computed-value time, and the
 // rule collapsed to a zero-width box). Now the measured node IS the mark: the pill
 // fills it, the underline draws its edge. Safari-identical by construction, because
@@ -77,6 +73,16 @@ const { responsiveCfg, stripValue, stripOptions, mobileAriaLabel, showMobileSele
         options: computed(() => props.options),
         model,
     });
+
+// A tab reveals a panel, so the strip is a tablist only when it asks to be one and every
+// option it renders names its panel. Any other strip chooses one of its options: a radio group.
+const role = computed<"tablist" | "radiogroup">(() =>
+    (props.semantics ?? (isUnderline.value ? "tabs" : "toggle")) === "tabs" &&
+    stripOptions.value.length > 0 &&
+    stripOptions.value.every((option) => option.controls)
+        ? "tablist"
+        : "radiogroup",
+);
 
 // The rendered strip owns one coherent selection projection. When a responsive
 // desktop subset excludes the mobile-selected value, its enabled fallback drives
@@ -99,7 +105,9 @@ const stripModel = computed<T | undefined>({
 const selection = useSelectionGroup<SegmentedTabOption<T>>({
     options: stripOptions,
     model: stripModel,
-    role: computed(() => (isTabsSemantic.value ? "tablist" : "group")),
+    role,
+    // Every arrow moves in a radio group; a tablist moves on its own axis.
+    arrows: computed(() => (role.value === "radiogroup" ? "grid" : "axis")),
     vertical: isVertical,
     activation: computed(() => props.activation),
     containerRef,
@@ -108,7 +116,7 @@ const selection = useSelectionGroup<SegmentedTabOption<T>>({
     buttonRefs,
 });
 
-const { select, rovingTabindex, singleSliderStyle } = selection;
+const { select, rovingTabindex, singleSliderStyle, itemAttrs } = selection;
 const onStripKeydown = selection.onKeydown;
 const isActive = (value: T) => selection.isSelected(value);
 
@@ -184,15 +192,15 @@ installPress();
         </Select>
     </div>
 
-    <!-- Material and semantics are independent: `variant` owns the look;
-         `semantics` owns role/state, defaulting to the historical mapping. -->
+    <!-- The look and the role are independent: `variant` owns the look, and `semantics`
+         with the options' panels owns the role. -->
     <div
         v-else
         ref="containerRef"
-        :role="isTabsSemantic ? 'tablist' : 'group'"
+        :role="role"
         :aria-label="props.ariaLabel"
         :aria-orientation="
-            isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
+            role === 'tablist' ? (isVertical ? 'vertical' : 'horizontal') : undefined
         "
         :data-overflow="strip.overflow.value"
         :data-draggable="lensOn || undefined"
@@ -238,7 +246,7 @@ installPress();
         >
             <!-- THE ONE indicator node — both materials, every engine, always present.
                  `aria-hidden` because it is pure decoration and would otherwise be a
-                 non-`tab` element child of a `role="tablist"`. -->
+                 child that the strip's role doesn't allow. -->
             <div
                 ref="indicatorRef"
                 aria-hidden="true"
@@ -259,9 +267,9 @@ installPress();
                  an explanatory tooltip has the wrong label), so nine duplicated
                  attributes and a three-prop slot cannot diverge. `data-active` is
                  PRESENCE-gated (`|| undefined`), the house emit form; it is the styling
-                 hook for both semantics, because `[aria-pressed]` and `[aria-selected]`
+                 hook for both roles, because `[aria-checked]` and `[aria-selected]`
                  are two spellings of one state and paint may not know which. The ARIA
-                 attributes themselves are untouched. -->
+                 itself is the engine's, by role. -->
             <template v-for="(option, idx) in stripOptions" :key="option.value">
                 <button
                     data-engagement="chosen"
@@ -272,7 +280,6 @@ installPress();
                         }
                     "
                     class="segmented-tab"
-                    :role="isTabsSemantic ? 'tab' : undefined"
                     :tabindex="rovingTabindex(idx)"
                     v-bind="{
                         // Presence-gated, in the house form the landed emit sites use
@@ -280,12 +287,8 @@ installPress();
                         // on, the key absent when off. `data-active=&quot;false&quot;` would make
                         // `[data-active]` match every tab in the strip.
                         ...(isActive(option.value) ? { 'data-active': '' } : {}),
-                        ...(isTabsSemantic
-                            ? {
-                                  'aria-selected': isActive(option.value) ? 'true' : 'false',
-                                  'aria-controls': option.controls || undefined,
-                              }
-                            : { 'aria-pressed': isActive(option.value) ? 'true' : 'false' }),
+                        ...itemAttrs(option.value),
+                        ...(role === 'tablist' ? { 'aria-controls': option.controls } : {}),
                     }"
                     :disabled="option.disabled"
                     :class="[option.disabled && 'is-disabled']"

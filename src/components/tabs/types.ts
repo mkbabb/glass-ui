@@ -14,10 +14,9 @@ export interface SegmentedTabOption<V extends string = string> {
     icon?: string;
     disabled?: boolean;
     /**
-     * The `id` of the tabpanel this option reveals. When set and semantics resolve to
-     * `tabs`, it is emitted as the tab's `aria-controls`, completing the APG
-     * tablist↔tabpanel linkage for consumers that own a panel. Ignored in `toggle`
-     * semantics (a toggle group mutates a shared surface, not a distinct panel).
+     * The `id` of the panel this option reveals, written as the tab's `aria-controls`.
+     * A strip with `semantics="tabs"` is a tablist when every option it renders has one;
+     * otherwise it is a radio group, which reveals no panel and writes no `aria-controls`.
      */
     controls?: string;
 }
@@ -25,8 +24,8 @@ export interface SegmentedTabOption<V extends string = string> {
 /** The two materials: `pill` is the default glass capsule; `underline` is the paper ink hairline. */
 export type SegmentedTabsVariant = "pill" | "underline";
 
-/** The interaction semantic, independent of material. `toggle` exposes a
- *  group of pressed buttons; `tabs` exposes a tablist with selected tabs. */
+/** What the strip does, independent of material. `toggle` chooses one of its options, a
+ *  radio group; `tabs` shows one of its panels, a tablist whose options name them. */
 export type SegmentedTabsSemantics = "toggle" | "tabs";
 
 /** Whether focus movement also selects. Manual activation waits for Enter/Space. */
@@ -66,8 +65,9 @@ export interface SegmentedTabsProps<V extends string = string> {
      */
     variant?: SegmentedTabsVariant;
     /**
-     * Interaction semantics, independent of `variant`. When omitted, preserves the
-     * historical mapping: `pill` → `toggle`, `underline` → `tabs`.
+     * What the strip does, independent of `variant`: `toggle` is a radio group, and `tabs`
+     * a tablist once each option names its panel in `controls`. Unset, `pill` is `toggle`
+     * and `underline` is `tabs`.
      */
     semantics?: SegmentedTabsSemantics;
     /** Selection follows focus by default; manual mode activates with Enter/Space. */

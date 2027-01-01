@@ -6,7 +6,7 @@
 // the feedback_glass_ui_binding_verification class).
 //
 // THE TWO BINDING ARMS:
-//   (a) the defect-closing assertion — the DEFAULT `pill` strip (role="group") has
+//   (a) the defect-closing assertion — the DEFAULT `pill` strip (role="radiogroup") has
 //       getAttribute('aria-orientation') === null (the WAI-ARIA-§6.3-prohibited attr is
 //       GONE — the exact assertion kf's `proof:glassui-aria-ask` runs against the
 //       published cut, the bilateral lock);
@@ -35,14 +35,14 @@ for (const dark of [false, true]) {
     const mode = dark ? "dark" : "light";
 
     // (a) THE DEFECT-CLOSING ASSERTION — the pill default drops the prohibited attr.
-    test(`pill (role=group) carries NO aria-orientation — ${mode}`, async ({
+    test(`pill (role=radiogroup) carries NO aria-orientation — ${mode}`, async ({
         page,
     }) => {
         await setDark(page, dark);
         const pill = page.locator(".segmented-tabs--pill").first();
         if ((await pill.count()) === 0) test.skip();
-        // the pill strip renders role="group" (the ToggleGroup-shaped surface).
-        await expect(pill).toHaveAttribute("role", "group");
+        // the pill strip renders role="radiogroup" (a choice, with no panel).
+        await expect(pill).toHaveAttribute("role", "radiogroup");
         // … and the WAI-ARIA-prohibited aria-orientation is GONE (Vue dropped the
         // undefined-bound attr). getAttribute returns null when absent.
         const orientation = await pill.getAttribute("aria-orientation");

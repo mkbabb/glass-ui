@@ -25,7 +25,6 @@ const VIEWS: SegmentedTabOption[] = [
         v-model="view"
         :options="VIEWS"
         :orientation="orientation"
-        semantics="tabs"
         aria-label="View"
     />
 </template>

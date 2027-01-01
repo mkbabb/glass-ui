@@ -122,9 +122,9 @@ test.describe("motion-demo (π lane — the robust /motion render, fail-CLOSED)"
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto("/motion/scroll", { waitUntil: "networkidle" });
 
-        await page.getByRole("button", { name: "Bar", exact: true }).click();
+        await page.getByRole("radio", { name: "Bar", exact: true }).click();
         await expect(page.locator(".scroll-progress")).toBeAttached();
-        await page.getByRole("button", { name: "Latch", exact: true }).click();
+        await page.getByRole("radio", { name: "Latch", exact: true }).click();
         await expect(page.locator("[data-latch]").first()).toBeAttached();
     });
 

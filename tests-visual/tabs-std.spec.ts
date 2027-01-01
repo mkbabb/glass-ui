@@ -202,7 +202,7 @@ for (const variant of ["pill", "underline"] as const) {
             // Activate the second tab and settle.
             btns[1].click();
             await new Promise((r) => setTimeout(r, 500));
-            const activeSel = v === "underline" ? '[aria-selected="true"]' : '[aria-pressed="true"]';
+            const activeSel = v === "underline" ? '[aria-selected="true"]' : '[aria-checked="true"]';
             const active = strip.querySelector(activeSel) as HTMLElement | null;
             if (!active) return { ok: false, reason: "no active tab" };
             const labelRect = active.getBoundingClientRect();

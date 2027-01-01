@@ -38,8 +38,8 @@ async function openConfigurator(page: Page) {
 /** Read the structural facts the user audit binds:
  *   - the gear trigger carries aria-expanded reflecting the open state;
  *   - the FIRST control row in the editor is "Dark mode" (dark-at-TOP, R4-3);
- *   - the Preset + Density rows render a SegmentedTabs strip (role=group), NOT a
- *     radiogroup or bare buttons (R4-4). */
+ *   - the Preset + Density rows render a SegmentedTabs strip (role=radiogroup), NOT
+ *     bare buttons (R4-4). */
 async function readEditorContract(page: Page) {
     return page.evaluate(() => {
         const dialog = document.querySelector('[role="dialog"]');
@@ -58,9 +58,9 @@ async function readEditorContract(page: Page) {
         // Does the dialog still contain ANY radiogroup? (R4-4 — must be zero.)
         const radioGroups = dialog.querySelectorAll('[role="radiogroup"]').length;
 
-        // The SegmentedTabs strips present (role=group with the segmented-tabs class).
+        // The SegmentedTabs strips present (a radio group with the segmented-tabs class).
         const segmentedStrips = Array.from(
-            dialog.querySelectorAll('.segmented-tabs[role="group"]'),
+            dialog.querySelectorAll('.segmented-tabs[role="radiogroup"]'),
         ).map((s) =>
             Array.from(s.querySelectorAll(".segmented-tab")).map((b) =>
                 (b.textContent ?? "").trim(),
@@ -101,7 +101,7 @@ async function captureMode(page: Page, mode: "light" | "dark") {
     // The Preset + Density glassy rows, zoomed (R4-4 evidence). Scroll the Preset
     // section into view first.
     const presetStrip = page
-        .locator('.segmented-tabs[role="group"]')
+        .locator('.segmented-tabs[role="radiogroup"]')
         .first();
     await presetStrip.scrollIntoViewIfNeeded();
     await page.waitForTimeout(150);
@@ -134,14 +134,14 @@ test("AZ.R4-SHELL — gear→PresetEditor, glassy rows, panel padding (shell)", 
     });
     // The Density strip is the SECOND segmented strip in the editor; click its
     // "Compact" segment.
-    const densityStrip = page.locator('.segmented-tabs[role="group"]').nth(1);
+    const densityStrip = page.locator('.segmented-tabs[role="radiogroup"]').nth(1);
     await densityStrip.scrollIntoViewIfNeeded();
     const compactSeg = densityStrip.locator(".segmented-tab", {
         hasText: "Compact",
     });
     await compactSeg.click();
     await page.waitForTimeout(300);
-    const compactPressed = await compactSeg.getAttribute("aria-pressed");
+    const compactPressed = await compactSeg.getAttribute("aria-checked");
     const densityTokens = await page.evaluate(() => {
         const r = getComputedStyle(document.documentElement);
         return {

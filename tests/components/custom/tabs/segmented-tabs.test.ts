@@ -4,13 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import SegmentedTabs from "@glass/components/tabs/SegmentedTabs.vue";
 
 // The unified SegmentedTabs replaced BouncyToggle/BouncyTabs/UnderlineTabs +
-// ResponsiveTabs. v-model round-trip across the variant axis (segmented default = group/
-// aria-pressed; underline = tablist/aria-selected), keyed off the Vue 3.5 defineModel.
+// ResponsiveTabs. v-model round-trip across the variant axis (pill = radiogroup/aria-checked;
+// underline with panels = tablist/aria-selected), keyed off the Vue 3.5 defineModel.
 const OPTIONS = [
     { label: "One", value: "one" },
     { label: "Two", value: "two" },
     { label: "Three", value: "three" },
 ];
+const PANES = OPTIONS.map((option) => ({ ...option, controls: "pane" }));
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -87,7 +88,7 @@ describe("SegmentedTabs v-model (segmented default)", () => {
                 attrs: { dir },
                 props: { options: OPTIONS, modelValue: "one", orientation },
             });
-            const group = wrapper.get<HTMLElement>('[role="group"]');
+            const group = wrapper.get<HTMLElement>('[role="radiogroup"]');
             const buttons = wrapper.findAll<HTMLElement>(".segmented-tab");
 
             vi.spyOn(group.element, "getBoundingClientRect").mockReturnValue(container);
@@ -122,21 +123,21 @@ describe("SegmentedTabs v-model (segmented default)", () => {
         const wrapper = mount(SegmentedTabs, {
             props: { options: OPTIONS, modelValue: "one" },
         });
-        const btns = wrapper.findAll('[role="group"] button');
+        const btns = wrapper.findAll('[role="radiogroup"] button');
         expect(btns.length).toBe(3);
         await btns[1]!.trigger("click");
         expect(wrapper.emitted("update:modelValue")?.at(-1)?.[0]).toBe("two");
     });
-    it("reflects an external modelValue write in aria-pressed", async () => {
+    it("reflects an external modelValue write in aria-checked", async () => {
         const wrapper = mount(SegmentedTabs, {
             props: { options: OPTIONS, modelValue: "one", ariaLabel: "Priority" },
         });
         await wrapper.setProps({ modelValue: "three" });
-        const group = wrapper.get('[role="group"]');
+        const group = wrapper.get('[role="radiogroup"]');
         expect(group.attributes("aria-label")).toBe("Priority");
         expect(group.attributes("aria-orientation")).toBeUndefined();
         const btns = group.findAll("button");
-        expect(btns[2]!.attributes("aria-pressed")).toBe("true");
+        expect(btns[2]!.attributes("aria-checked")).toBe("true");
     });
 });
 
@@ -144,7 +145,7 @@ describe("SegmentedTabs variant=underline (panel nav)", () => {
     it("renders a tablist and round-trips aria-selected", async () => {
         const wrapper = mount(SegmentedTabs, {
             props: {
-                options: OPTIONS,
+                options: PANES,
                 modelValue: "one",
                 variant: "underline",
                 ariaLabel: "View",
@@ -169,7 +170,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
         const Harness = defineComponent({
             components: { SegmentedTabs },
             setup() {
-                return { options: OPTIONS, value: ref("two") };
+                return { options: PANES, value: ref("two") };
             },
             template: `<SegmentedTabs v-model="value" :options="options" variant="pill" semantics="tabs" />`,
         });
@@ -204,7 +205,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
     });
 
     it("keeps focus separate from selection in manual activation", async () => {
-        const options = [OPTIONS[0]!, { ...OPTIONS[1]!, disabled: true }, OPTIONS[2]!];
+        const options = [PANES[0]!, { ...PANES[1]!, disabled: true }, PANES[2]!];
         const Harness = defineComponent({
             components: { SegmentedTabs },
             setup() {
@@ -283,7 +284,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
         const Harness = defineComponent({
             components: { SegmentedTabs },
             setup() {
-                return { options: OPTIONS, value: ref("one") };
+                return { options: PANES, value: ref("one") };
             },
             template: `
                 <SegmentedTabs
@@ -311,7 +312,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
     it("prevents native Enter/Space clicks and follows visual direction in RTL", async () => {
         const Harness = defineComponent({
             components: { SegmentedTabs },
-            setup: () => ({ options: OPTIONS, value: ref("two") }),
+            setup: () => ({ options: PANES, value: ref("two") }),
             template: `<div dir="rtl"><SegmentedTabs v-model="value" :options="options" semantics="tabs" activation="manual" /></div>`,
         });
         const wrapper = mount(Harness, { attachTo: document.body });
@@ -344,7 +345,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
     it("keeps one enabled tab stop across controlled and option-list changes", async () => {
         const wrapper = mount(SegmentedTabs, {
             props: {
-                options: [{ ...OPTIONS[0]!, disabled: true }, OPTIONS[1]!, OPTIONS[2]!],
+                options: [{ ...PANES[0]!, disabled: true }, PANES[1]!, PANES[2]!],
                 modelValue: "one",
                 semantics: "tabs",
                 activation: "manual",
@@ -357,7 +358,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
         await wrapper.setProps({ modelValue: "three" });
         expect(tabIndexes()).toEqual(["-1", "-1", "0"]);
 
-        await wrapper.setProps({ options: [OPTIONS[0]!, OPTIONS[1]!] });
+        await wrapper.setProps({ options: [PANES[0]!, PANES[1]!] });
         expect(tabIndexes()).toEqual(["0", "-1"]);
     });
 
@@ -369,11 +370,11 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
         } as unknown as MediaQueryList);
         const wrapper = mount(SegmentedTabs, {
             props: {
-                options: OPTIONS,
+                options: PANES,
                 modelValue: "three",
                 semantics: "tabs",
                 responsive: {
-                    desktopOptions: [{ ...OPTIONS[0]!, disabled: true }, OPTIONS[1]!],
+                    desktopOptions: [{ ...PANES[0]!, disabled: true }, PANES[1]!],
                 },
             },
         });
@@ -383,5 +384,75 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
             "true",
         ]);
         expect(tabs.map((tab) => tab.attributes("tabindex"))).toEqual(["-1", "0"]);
+    });
+});
+
+describe("SegmentedTabs without panels is a radio group", () => {
+    const roles = (props: Record<string, unknown>) => {
+        const wrapper = mount(SegmentedTabs, {
+            props: { options: OPTIONS, modelValue: "two", ariaLabel: "View", ...props } as never,
+        });
+        const strip = wrapper.get(".segmented-tabs");
+        const options = wrapper.findAll(".segmented-tab");
+        const read = (name: string) => [...new Set(options.map((o) => o.attributes(name)))];
+        const out = {
+            strip: strip.attributes("role"),
+            option: read("role"),
+            chosen: options.map((o) => o.attributes("aria-checked") ?? o.attributes("aria-selected")),
+            controls: read("aria-controls"),
+            pressed: read("aria-pressed"),
+            orientation: strip.attributes("aria-orientation"),
+        };
+        wrapper.unmount();
+        return out;
+    };
+    const radios = {
+        strip: "radiogroup",
+        option: ["radio"],
+        chosen: ["false", "true", "false"],
+        controls: [undefined],
+        pressed: [undefined],
+        orientation: undefined,
+    };
+    const tabs = { ...radios, strip: "tablist", option: ["tab"], controls: ["pane"], orientation: "horizontal" };
+
+    it.each([
+        ["a pill", {}, radios],
+        ["a pill that asks for toggle", { semantics: "toggle" }, radios],
+        ["toggle, its options naming panels", { semantics: "toggle", options: PANES }, radios],
+        ["tabs with no panel", { semantics: "tabs" }, radios],
+        ["an underline with no panel", { variant: "underline" }, radios],
+        ["tabs, one option without a panel", { semantics: "tabs", options: [...PANES.slice(0, 2), OPTIONS[2]] }, radios],
+        ["tabs with panels", { semantics: "tabs", options: PANES }, tabs],
+        ["an underline with panels", { variant: "underline", options: PANES }, tabs],
+    ])("%s", (_, props, expected) => {
+        expect(roles(props)).toEqual(expected);
+    });
+
+    it("every arrow moves and chooses, on either axis", async () => {
+        for (const orientation of ["horizontal", "vertical"] as const) {
+            const wrapper = mount(
+                defineComponent({
+                    components: { SegmentedTabs },
+                    setup: () => ({ options: OPTIONS, value: ref("one"), orientation }),
+                    template: `<SegmentedTabs v-model="value" :options="options" :orientation="orientation" />`,
+                }),
+                { attachTo: document.body },
+            );
+            const chosen = () =>
+                wrapper.findAll('[role="radio"]').findIndex((o) => o.attributes("aria-checked") === "true");
+            const walk: number[] = [];
+            for (const key of ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft", "ArrowUp"]) {
+                const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+                document.activeElement === document.body
+                    ? wrapper.get('[role="radio"]').element.dispatchEvent(event)
+                    : document.activeElement!.dispatchEvent(event);
+                await nextTick();
+                expect(event.defaultPrevented).toBe(true);
+                walk.push(chosen());
+            }
+            expect(walk).toEqual([1, 2, 1, 0, 2]);
+            wrapper.unmount();
+        }
     });
 });

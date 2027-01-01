@@ -31,7 +31,7 @@
    on hover or press. Labels change colour on `--duration-fast` with no delay.
    Under reduced motion the indicator snaps and the colour fade stays.
 
-   STATE IS `[data-active]`, PRESENCE-GATED, on both semantics. `[aria-pressed]`
+   STATE IS `[data-active]`, PRESENCE-GATED, in both roles. `[aria-checked]`
    and `[aria-selected]` are two spellings of one state and a paint rule that picks
    one is dead on the other.
    ════════════════════════════════════════════════════════════════════════ */
@@ -507,7 +507,7 @@
         }
     }
 
-    /* ONE state seam, both semantics. `[aria-pressed]` and `[aria-selected]` are two
+    /* ONE state seam, both roles. `[aria-checked]` and `[aria-selected]` are two
        spellings of one fact and a paint rule that picks one is dead on the other. The
        arriving label takes full ink with no delay. */
     .segmented-tab[data-active] {

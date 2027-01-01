@@ -109,9 +109,9 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
         case "tabs":
             return h(SegmentedTabs, {
                 options: [
-                    { value: "one", label: "One" },
-                    { value: "two", label: "Two" },
-                    { value: "three", label: "Three" },
+                    { value: "one", label: "One", controls: "panel" },
+                    { value: "two", label: "Two", controls: "panel" },
+                    { value: "three", label: "Three", controls: "panel" },
                 ],
                 modelValue: value.value,
                 "onUpdate:modelValue": (v: string) => (value.value = v),

@@ -16,9 +16,9 @@ import StageSwap from "../../chassis/variants/StageSwap.vue";
 type Tab = "account" | "display" | "alerts";
 
 const TABS: SegmentedTabOption<Tab>[] = [
-    { value: "account", label: "Account" },
-    { value: "display", label: "Display" },
-    { value: "alerts", label: "Alerts" },
+    { value: "account", label: "Account", controls: "settings-panel" },
+    { value: "display", label: "Display", controls: "settings-panel" },
+    { value: "alerts", label: "Alerts", controls: "settings-panel" },
 ];
 
 type Theme = "light" | "dark" | "system";
@@ -54,7 +54,7 @@ const digest = ref(true);
                     semantics="tabs"
                     aria-label="Settings"
                 />
-                <StageSwap :swap-key="tab">
+                <StageSwap id="settings-panel" role="tabpanel" aria-label="Settings" :swap-key="tab">
                     <div v-if="tab === 'account'" class="settings-stage-rows">
                         <LabeledInput v-model="name" label="Name" layout="horizontal" />
                         <LabeledInput

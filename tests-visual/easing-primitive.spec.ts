@@ -102,7 +102,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
     test("P2 — the steps stroke is constructed, not sampled", async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto(ROUTE, { waitUntil: "networkidle" });
-        await page.getByRole("button", { name: "Steps", exact: true }).click();
+        await page.getByRole("radio", { name: "Steps", exact: true }).click();
 
         const picker = page.locator(`${PICKER}[data-mode="steps"]`);
         await expect(picker, "the editor switches to steps mode").toBeVisible();
@@ -179,7 +179,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
             .textContent();
         expect(bezierLiteral?.trim()).toMatch(/^cubic-bezier\(/);
 
-        await page.getByRole("button", { name: "Steps", exact: true }).click();
+        await page.getByRole("radio", { name: "Steps", exact: true }).click();
         const stepsLiteral = await page
             .locator(`${PICKER}[data-mode="steps"] code`)
             .first()
@@ -204,7 +204,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
         expect(Math.abs(box!.width - box!.height) / box!.width, "element aspect == viewBox aspect")
             .toBeLessThan(0.005);
 
-        await page.getByRole("button", { name: "Steps", exact: true }).click();
+        await page.getByRole("radio", { name: "Steps", exact: true }).click();
         expect(await svg.getAttribute("viewBox"), "the frame is not a function of the curve")
             .toBe(before);
     });
@@ -228,7 +228,7 @@ test.describe("BK #85 W-EASING — the published curve family (π)", () => {
             };
             requestAnimationFrame(tick);
         }, INK);
-        await page.getByRole("button", { name: "Steps", exact: true }).click();
+        await page.getByRole("radio", { name: "Steps", exact: true }).click();
         await page.waitForTimeout(700);
         return page.evaluate(
             () => (window as unknown as { __sweep?: number[] }).__sweep ?? [],

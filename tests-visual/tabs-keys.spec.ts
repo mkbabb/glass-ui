@@ -11,11 +11,11 @@ for (const [orientation, next] of [
         page,
     }) => {
         await page.goto("/navigation/tabs", { waitUntil: "networkidle" });
-        await page.getByRole("radio", { name: orientation, exact: true }).or(
-            page.getByRole("button", { name: orientation, exact: true }),
-        ).first().click();
+        await page.getByRole("radio", { name: orientation, exact: true }).click();
         const strips = page.locator(".segmented-tabs[aria-label='View']");
-        const strip = strips.and(page.locator(`[aria-orientation="${orientation.toLowerCase()}"]`));
+        const strip = strips.and(
+            page.locator(orientation === "Vertical" ? ".segmented-tabs--vertical" : ":not(.segmented-tabs--vertical)"),
+        );
         // The story swaps one strip for the other; wait for the one that leaves.
         await expect(strip).toBeVisible();
         await expect(strips).toHaveCount(1);

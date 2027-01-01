@@ -59,6 +59,8 @@ const OPTIONS = [
     { label: "Three", value: "three" },
 ];
 
+const PANES = OPTIONS.map((option) => ({ ...option, controls: "pane" }));
+
 const COMBINATIONS = [
     { variant: "pill", semantics: "toggle" },
     { variant: "pill", semantics: "tabs" },
@@ -73,7 +75,7 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
             "variant=$variant semantics=$semantics marks exactly the selected tab, by PRESENCE",
             ({ variant, semantics }) => {
                 const wrapper = mount(SegmentedTabs, {
-                    props: { options: OPTIONS, modelValue: "two", variant, semantics },
+                    props: { options: PANES, modelValue: "two", variant, semantics },
                 });
                 const tabs = wrapper.findAll(".segmented-tab");
                 expect(tabs).toHaveLength(3);
@@ -93,10 +95,10 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
                 props: { options: OPTIONS, modelValue: "two", variant: "pill" },
             });
             const tabs = mount(SegmentedTabs, {
-                props: { options: OPTIONS, modelValue: "two", variant: "underline" },
+                props: { options: PANES, modelValue: "two", variant: "underline" },
             });
             expect(
-                toggle.findAll(".segmented-tab").map((t) => t.attributes("aria-pressed")),
+                toggle.findAll(".segmented-tab").map((t) => t.attributes("aria-checked")),
             ).toEqual(["false", "true", "false"]);
             expect(
                 tabs.findAll(".segmented-tab").map((t) => t.attributes("aria-selected")),
@@ -107,7 +109,7 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
     // ── (b) ──────────────────────────────────────────────────────────────────
     it("G-TABS-SEAM arm (b) — no styles partial keys an ARIA attribute as a state selector", () => {
         const offenders = styleSheets().flatMap(({ name, code }) =>
-            [...code.matchAll(/\.segmented-tab\[aria-(pressed|selected)/g)].map(
+            [...code.matchAll(/\.segmented-tab\[aria-(pressed|checked|selected)/g)].map(
                 (m) => `${name} :: ${m[0]}`,
             ),
         );
