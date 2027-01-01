@@ -21,6 +21,8 @@ export function mount(): void {
         box("fit", "inline-size: fit-content", flip("Automatic")),
         box("wide", wide, flip("Automatic")),
         box("wideError", wide, flip("Automatic", { invalid: true }, { error: () => "The lamp did not answer." })),
+        box("atEnd", wide, flip("Automatic", { controlAlign: "end" })),
+        box("atEndError", wide, flip("Automatic", { controlAlign: "end", invalid: true }, { error: () => "The lamp did not answer." })),
         box("checkbox", phone, h(LabeledField, { label: "Automatic", layout: "horizontal" }, { default: ({ controlId }: { controlId: string }) => h(Checkbox, { id: controlId }) })),
         box("form", phone, h("form", [flip("Automatic", { name: "automatic" })])),
         ...[["more", phone], ["wideMore", wide]].flatMap(([id, style]) => [

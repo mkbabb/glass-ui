@@ -37,6 +37,9 @@ const snippet = `<LabeledInput
                     <LabeledSlider v-model="intensity" class="labeled-row-item" :min="0" :max="100" label="Intensity" />
                     <LabeledSwitch v-model="grain" class="labeled-row-item" label="Paper grain" />
                 </StoryVariantRow>
+                <StoryVariantRow label="At the line's end">
+                    <LabeledSwitch v-model="grain" class="labeled-row-line" label="Paper grain" layout="horizontal" control-align="end" />
+                </StoryVariantRow>
             </StoryVariants>
         </template>
 
@@ -49,5 +52,9 @@ const snippet = `<LabeledInput
 <style scoped>
 .labeled-row-item {
     inline-size: 14rem;
+}
+
+.labeled-row-line {
+    inline-size: min(100%, 40rem);
 }
 </style>

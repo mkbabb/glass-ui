@@ -27,7 +27,9 @@ without styling the control.
 `layout="horizontal"` places label copy beside the control, and stacks them in document order when
 the field itself is narrower than 36rem, in a wide window as in a narrow one. A Switch or a Checkbox
 that is all the control holds stays on its name's line at any width, at the line's end, and an error
-has a line under both. The default
+has a line under both. In a wider field it stands where the other fields' controls start;
+`controlAlign="end"`, on `LabeledField` or `LabeledSwitch`, keeps it at the line's end there too, as a
+list of settings has it. The default
 layout is stacked. No mode adds a divider, control paint, hidden
 label, tooltip trigger, or trailing action.
 

@@ -26,6 +26,7 @@ const controlProps = computed(() => {
         description: _description,
         requirement: _requirement,
         layout: _layout,
+        controlAlign: _controlAlign,
         errorLive: _errorLive,
         invalid: _invalid,
         modelValue: _modelValue,
@@ -41,6 +42,7 @@ const controlProps = computed(() => {
         :description="description"
         :requirement="required ? 'required' : requirement"
         :layout="layout"
+        :control-align="controlAlign"
         :error-live="errorLive"
         :invalid="invalid"
         :disabled="disabled"

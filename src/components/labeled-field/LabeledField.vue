@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<LabeledFieldProps>(), {
     invalid: false,
     layout: "default",
     controlLabelable: true,
+    controlAlign: "start",
 });
 
 const slots = defineSlots<{
@@ -41,6 +42,7 @@ const off = computed(() => props.disabled || fieldsetDisabled.value);
         class="labeled-field"
         data-slot="labeled-field"
         :data-layout="layout"
+        :data-control-align="controlAlign === 'end' ? 'end' : undefined"
         :data-invalid="invalid || undefined"
         :data-disabled="off || undefined"
     >
@@ -194,6 +196,15 @@ const off = computed(() => props.disabled || fieldsetDisabled.value);
             --_under: clamp(0px, (100% - 36rem) * 999, var(--_copy) + var(--space-body));
             flex: 0 0 calc(100% - var(--_under));
             margin-inline-start: var(--_under);
+        }
+
+        /* `controlAlign="end"`: the line's end at every width, and the error under both. */
+        &[data-control-align="end"] > .labeled-field-copy {
+            max-inline-size: none;
+        }
+
+        &[data-control-align="end"] > .labeled-field-control > .labeled-field-error {
+            --_under: 0px;
         }
     }
 }
