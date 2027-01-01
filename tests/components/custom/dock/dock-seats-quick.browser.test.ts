@@ -96,6 +96,8 @@ it.each<[string, Which, string[], string, Step[]]>([
     ["two join well after a seat is renamed", "short", but("Plan", "Maps"), "Team", [{ at: 0, called: longer }, { at: 700, seats: every }]],
     ["three leave 40 ms after one is chosen, in a side dock", "tall", but("Maps"), "Notes", [{ at: 0, chosen: "Files" }, { at: 40, seats: ["Notes", "Team", "Files", "People"] }]],
     ["another is chosen 90 ms after the last, right to left", "rtl", every, "Plan", [{ at: 0, chosen: "People" }, { at: 90, chosen: "Maps" }]],
+    ["the seats take another order", "short", every, "Notes", [{ at: 0, seats: moved }]],
+    ["the seats take another order, in a side dock", "tall", every, "Notes", [{ at: 0, seats: moved }]],
 ])("a row that scrolls goes to its new seat in one travel: %s", async (_, which, from, first, steps) => {
     await follow([{ at: 0, seats: from, chosen: first, called: {} }], which);
     const { step, off, cut, mark, longer, scrolled } = await follow(steps, which);

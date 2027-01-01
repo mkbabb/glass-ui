@@ -660,7 +660,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         }
         const now = read();
         const [a, , b] = was.pieces.get("glass")!.slice(axis());
-        rest = a === b || (signature(now) === signature(was) && [...now.seats].every((s) => was.seats.has(s))) ? now : was;
+        const order = [...was.seats];
+        rest = a === b || (signature(now) === signature(was) && [...now.seats].every((s, i) => s === order[i])) ? now : was;
         if (rest === was) go();
     }
 
