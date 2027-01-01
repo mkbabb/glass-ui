@@ -70,8 +70,8 @@ async function filmClose(page: Page, project: string, popup: Popup, route: Route
 }
 
 /** A plate that grew from what was pressed goes back into it: what is seen of it only comes
- *  nearer, its last painted box lies on what was pressed, and that is there again, whole, on
- *  the first frame without the plate. No frame is without the glass of one or the other. */
+ *  nearer, its rows fade over three frames or more, its last painted box lies on what was
+ *  pressed, and that is there again, whole, on the first frame without the plate. No frame is without the glass of one or the other. */
 function expectHome(film: Film, kind: Growth): void {
     const { home } = tripOf(film, kind);
     const after = film.frames.filter((f) => f.t >= film.mark);
@@ -83,6 +83,8 @@ function expectHome(film: Film, kind: Growth): void {
     for (let i = 1; i < read.length; i++) expect(read[i][1], `it only comes nearer ${at}`).toBeLessThanOrEqual(read[i - 1][1] + 1);
     expect(read[read.length - 1][1], `its last painted box lies on what was pressed ${at}`).toBeLessThanOrEqual(HOME);
     expect(Math.min(...read.map((r) => r[2])), `the glass is there on every frame ${at}`).toBeGreaterThanOrEqual(0.8);
+    const rows = on.map((f) => +f.grown!.rows.toFixed(3));
+    expect(rows.filter((r) => r > 0.05 && r < 0.95).length, `its rows fade over frames ${JSON.stringify(rows)}`).toBeGreaterThanOrEqual(3);
     const words = on[on.length - 1]?.words;
     if (kind === "away") {
         // The chosen words stand for themselves all the way, and land on the field's own.
@@ -1345,7 +1347,8 @@ async function filmTurn(page: Page, project: string, c: Turn, first: "open" | "c
         await markTurn(page);
     } else await markTurnAtClock(page, c.content, wait.clock);
     // A grown plate is most of its way home in 70 ms, and a press that waits for the page to
-    // stand still lands after it: this one goes to the button's place at once.
+    // stand still lands after it: this one goes to the button's place at once. It is sent well
+    // into the way back, so a plate that snapped open from there would show.
     if (first === "close" && c.grows) await tapNow(c.grows.from)(page, project);
     else await (first === "open" ? c.close : c.open)(page, project);
     return stopFilm(page, 1400);
@@ -1385,7 +1388,7 @@ for (const c of turns) {
                 await c.open(page, project);
                 await page.locator(`${c.content}[data-state$="open"]`).waitFor();
                 await page.waitForTimeout(900);
-                return readOf(page, c, await filmTurn(page, project, c, "close", c.height ? 50 : c.grows ? 0 : 40), full);
+                return readOf(page, c, await filmTurn(page, project, c, "close", c.height ? 50 : 40), full);
             }, "open");
             expectTurn(read, "open");
         });
@@ -1920,6 +1923,32 @@ function expectOnce(log: Heard[], kind: string, seenAt: number, emits: number | 
     expect(log[0].at, `it comes at or after the last seen frame ${at}`).toBeGreaterThanOrEqual(seenAt);
     expect(emits, `the Vue emit fires once with it ${at}`).toBe(1);
 }
+
+// The button a dock's list was opened from has focus again as the list leaves: with the
+// keyboard's ring after a pick by key, and with none after one by the mouse.
+for (const c of [{ name: "DropdownMenu", ...dockMenu }, { name: "Select", ...dockSelect }])
+    test(`leave · a ${c.name} picked from rings its button by key and not by the mouse`, async ({ page }, info) => {
+        test.skip(isPhone(info.project.name), "a phone has neither");
+        await openHarness(page);
+        const back = async () => {
+            await page.locator(c.content).waitFor({ state: "detached" });
+            return page.locator(c.trigger).evaluate((el) => ({ focus: el === document.activeElement, ring: el.matches(":focus-visible") }));
+        };
+        const shown = async () => {
+            await page.locator(`${c.content}[data-state="open"]`).waitFor();
+            await page.waitForTimeout(700);
+        };
+        await page.locator(c.trigger).focus();
+        await page.keyboard.press("Enter");
+        await shown();
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Enter");
+        expect(await back(), "picked by key").toEqual({ focus: true, ring: true });
+        await page.locator(c.trigger).click();
+        await shown();
+        await page.locator(c.pick).click();
+        expect(await back(), "picked by the mouse").toEqual({ focus: true, ring: false });
+    });
 
 test("leave · a Popover inside a shadow root says so to its host", async ({ page }, info) => {
     await openLeaveHarness(page);
