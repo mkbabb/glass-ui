@@ -5,15 +5,14 @@
 // bypass the fluid clamps), never through a raw `text-[<len>]` arbitrary, and —
 // for the enumerated control-text declarations — never through a raw CSS
 // font-size/letter-spacing literal that a named `--type-*` token expresses,
-// and never through a `var(--text-sm)`/`var(--text-xs)` reference to a @theme
-// key the ramp reset CLEARED to `initial` (a guaranteed-invalid resolution that
-// falls back to inherit — the exact bypass class the `var()` channel let ship).
+// and never through a `var(--text-sm)`/`var(--text-xs)` reference to Tailwind's own
+// theme keys, which a site's theme sizes and glass's scale does not.
 //
 // AUTHORED BORN-RED in BAND-GATES W4, FLIPPED GREEN in the SAME CUT by
 // BAND-MATERIAL W6 (`BJ.W-TYPE-CODEMOD`): the codemod migrated the utility set
-// onto `text-small`/`text-micro`, the four CSS-declaration sites repoint to
-// `var(--type-*)`, and `theme/bridges.css` clears the `text-sm`/`text-xs`
-// namespace keys so a residual is a build-visible unknown. Because the flip is
+// onto `text-small`/`text-micro` and the four CSS-declaration sites repoint to
+// `var(--type-*)`. A site's `text-sm` and `text-xs` are Tailwind's, so this gate alone
+// keeps the two out of glass's parts. Because the flip is
 // same-cut this ships as the STANDING GREEN regression lock (no `it.fails`
 // scaffold to strip) with self-test bites proving teeth — the RULING-2 "never
 // RED-at-tag" law.
@@ -79,12 +78,9 @@ export const scanTypeUtilities = (file: string, text: string): TypeUtilityViolat
 
 const RAW_FONT_SIZE = /(?:^|[\s,(])\d*\.?\d+(?:px|rem|em)\b/i;
 const CAPS_TRACKING = /(?:^|\s)0\.1em(?:\s|$)/i;
-// A reference to a @theme key the ramp reset cleared to `initial`. `bridges.css`
-// clears `--text-sm`/`--text-xs`, so any surviving `var(--text-sm)` resolves to
-// a guaranteed-invalid value → the declaration falls back to inherit. Banned
-// across ALL src CSS (not just components) so a dangling reference to a cleared
-// key cannot ship GREEN again — the class of bypass that stranded `.card-description`.
-const CLEARED_VAR = /[vV][aA][rR]\(\s*(--text-(?:sm|xs))\b/g;
+// A reference to Tailwind's `--text-sm`/`--text-xs`: off glass's scale, and declared only
+// where a site's own build uses the class. Banned across ALL src CSS, not just components.
+const TAILWIND_VAR = /[vV][aA][rR]\(\s*(--text-(?:sm|xs))\b/g;
 
 export interface TypeDeclarationViolation {
     file: string;
@@ -122,14 +118,14 @@ export const scanTypeDeclarations = (file: string, text: string): TypeDeclaratio
     return violations;
 };
 
-/** Scans for references to the cleared `--text-sm`/`--text-xs` @theme keys. */
+/** Scans for references to the `--text-sm`/`--text-xs` @theme keys. */
 export const scanClearedVarRefs = (file: string, text: string): TypeDeclarationViolation[] => {
     const violations: TypeDeclarationViolation[] = [];
     const root = postcss.parse(text, { from: file });
     root.walkDecls((declaration) => {
-        CLEARED_VAR.lastIndex = 0;
+        TAILWIND_VAR.lastIndex = 0;
         let m: RegExpExecArray | null;
-        while ((m = CLEARED_VAR.exec(declaration.value)) !== null) {
+        while ((m = TAILWIND_VAR.exec(declaration.value)) !== null) {
             violations.push({
                 file,
                 line: declaration.source?.start?.line ?? 1,
@@ -195,7 +191,7 @@ describe("gate:type-hygiene — off-ladder type utilities and declarations", () 
         ).toEqual([]);
     });
 
-    it("no `var(--text-sm)`/`var(--text-xs)` reference to a cleared @theme key in src/**/*.css", () => {
+    it("no `var(--text-sm)`/`var(--text-xs)` reference to a Tailwind theme key in src/**/*.css", () => {
         expect(fmtDecl(clearedVarViolations)).toBe("");
         expect(
             scanClearedVarRefs(
