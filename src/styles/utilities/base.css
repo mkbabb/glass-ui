@@ -200,8 +200,8 @@
        class composed alongside this one, in the same layer at equal-or-higher
        specificity, REPLACES the whole property list rather than merging with it. Every
        such recipe therefore carries the coherent set — `.tap-squish` / `.button` below,
-       and `.glass-menu-row` (components/_shared/menu/menu.css), which wins over this
-       rule by the import order stated at styles/index.css. A leg added here and not
+       and `.glass-menu-row` (components/_shared/menu/menu.css), which writes its
+       class twice so that it wins whichever sheet loads last. A leg added here and not
        there does not paint on the six menu/command rows that compose both. */
     .interactive-item {
         /* identity base */

@@ -617,7 +617,9 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   its build sees the size used, so a stylesheet outside that build that reads
   `--radius-md`, `-xl` or `-2xl` or a `--shadow-*` size finds nothing: read a role there.
 
-  Setting one of these sizes no longer moves a glass part. `--shadow-md` on a `.switch` set
+  Setting one of these sizes no longer moves a glass part, but for the dock: it reads `--radius-xs`,
+  `-sm` and `-lg`, so a `rounded` dock's cut goes from 4 to 2 px and a `card` dock's from 10 to 8.
+  `--shadow-md` on a `.switch` set
   its thumb's shadow; that line is `--glass-shadow-quiet` now. A `--shadow-lg`, `-xl` or `-2xl` that you
   set to give a Card, a menu or a Dialog its shadow back takes its name from the table.
 

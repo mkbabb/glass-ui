@@ -25,15 +25,6 @@
     .glass-menu-row {
         --menu-row-bg: oklch(from var(--section-color-5) l c h / var(--fill-selected));
         --menu-row-lift: -1px;
-        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
-        --_transition-reduced:
-            --_row-muted var(--duration-control) var(--ease-standard),
-            --_row-red var(--duration-control) var(--ease-standard),
-            background-color var(--duration-control) var(--ease-standard),
-            color var(--duration-control) var(--ease-standard),
-            border-color var(--duration-control) var(--ease-standard),
-            box-shadow var(--duration-control) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard);
         /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
            rows stand edge to edge, so a hit area around a shorter one would lie over its
            neighbours and take their presses. */
@@ -43,6 +34,15 @@
     }
 
     .glass-menu-row.glass-menu-row {
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            --_row-muted var(--duration-control) var(--ease-standard),
+            --_row-red var(--duration-control) var(--ease-standard),
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
            `transition` is a SHORTHAND: it RESETS the property list. On every row that
            composes both classes (rowClass.ts, the four DropdownMenu items, CommandItem)
