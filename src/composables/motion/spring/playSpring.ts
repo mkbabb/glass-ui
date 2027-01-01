@@ -92,7 +92,7 @@ function sample(options: PlaySpringOptions): SpringKeyframes {
 function keep(el: HTMLElement, property: SpringPlayProperty, value: string, animation: Animation): void {
     el.style.setProperty(property, value);
     animation.cancel();
-    for (const own of el.getAnimations())
+    for (const own of el.getAnimations?.() ?? [])
         if ((own as CSSTransition).transitionProperty === property) own.cancel();
 }
 

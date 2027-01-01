@@ -2,7 +2,7 @@ import { computed, nextTick, onBeforeUnmount, shallowRef, watch } from "vue";
 import { injectSelectRootContext } from "reka-ui";
 import { restingAnchor } from "../_shared/overlay/anchor";
 import { useAway } from "../_shared/overlay/grow-away";
-import { FADE, type Point } from "../_shared/overlay/grow";
+import { endHold, FADE, type Point } from "../_shared/overlay/grow";
 import type { AnchorBox } from "../_shared/overlay/leaving-popper";
 
 const EDGE = 16;
@@ -107,6 +107,11 @@ export function useSelectGrow(o: {
         await nextTick();
         const [plate, trigger] = [o.list(), field()];
         if (!plate || !trigger || !open()) return;
+        // A document that plays no animation (a test's) measures nothing: the list is where it lands.
+        if (!document.timeline) {
+            waits.value = false;
+            return away.laid();
+        }
         const box = restingAnchor(trigger)!.getBoundingClientRect();
         const option = chosen() ?? first();
         const words = value();
@@ -165,7 +170,7 @@ export function useSelectGrow(o: {
         open,
         (is) => {
             if (is || !on.value) return;
-            const [option, words] = [chosen(), value()];
+            const [option, words] = document.timeline ? [chosen(), value()] : [];
             if (option && words && seen(option) && !waits.value) {
                 const [a, b] = [copy ? copy.getBoundingClientRect() : wordsOf(option), atRest(words)];
                 gap = copy ? null : [b.left - a.left, b.top + b.height / 2 - a.top - a.height / 2];
@@ -180,9 +185,7 @@ export function useSelectGrow(o: {
         (present) => {
             if (present) return;
             drop();
-            // reka keeps a closing list while its hold runs (`grow.css`); the trip's end is the hold's.
-            for (const a of o.list()?.getAnimations?.() ?? [])
-                if ((a as CSSAnimation).animationName === "glass-reveal-hold") a.finish();
+            endHold(o.list());
         },
         { flush: "sync" },
     );

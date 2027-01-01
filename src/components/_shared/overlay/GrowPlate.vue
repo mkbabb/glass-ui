@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch, type HTMLAttributes, type StyleValue } from "vue";
 import { X } from "@lucide/vue";
-import { useGrowth, type GrowParts, type Lender } from "./grow";
+import { endHold, useGrowth, type GrowParts, type Lender } from "./grow";
 
 /**
  * The inside of a content element whose plate grows from what was pressed (`grow.ts`): the
@@ -60,11 +60,7 @@ function go(open: boolean): void {
         waits.value = false;
     });
 }
-/** reka keeps a closing plate while its hold runs (`grow.css`); the trip's end is the hold's. */
-function leave(): void {
-    for (const a of plate!.value?.parentElement?.getAnimations() ?? [])
-        if ((a as CSSAnimation).animationName === "glass-reveal-hold") a.finish();
-}
+const leave = (): void => endHold(plate!.value?.parentElement);
 const words = props.trigger?.textContent?.trim() ?? "";
 const name = props.trigger?.getAttribute("aria-label") ?? words;
 const place = {

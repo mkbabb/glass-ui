@@ -50,7 +50,7 @@ function lookOf(trigger: HTMLElement): Look {
     const marks = Array.from(trigger.querySelectorAll(MARKS), (mark) => getComputedStyle(mark).color);
     return [own.backgroundColor, own.color, before.backgroundColor, before.opacity, ...marks];
 }
-const under = (trigger: HTMLElement) => matchMedia("(hover: hover)").matches && trigger.matches(":hover");
+const under = (trigger: HTMLElement) => typeof matchMedia === "function" && matchMedia("(hover: hover)").matches && trigger.matches(":hover");
 
 /** What else a dock may hold: with any of these in it, the trigger grows alone. */
 const OTHERS = 'button, a[href], input, select, textarea, [tabindex="0"], img';
@@ -199,6 +199,13 @@ export function arrival(plate: HTMLElement, cuts: readonly SpringPlayback[]): Pr
     return plate.animate(null, { duration: Math.max(...there) }).finished;
 }
 
+/** reka keeps a closing plate while its hold runs (`grow.css`); the trip's end is the hold's. A
+ *  document with no Web Animations (a test's) holds nothing. */
+export function endHold(plate: Element | null | undefined): void {
+    for (const a of plate?.getAnimations?.() ?? [])
+        if ((a as CSSAnimation).animationName === "glass-reveal-hold") a.finish();
+}
+
 export interface Growth {
     /** Grow, or go on growing from where a close was turned round. */
     open(): void;
@@ -249,7 +256,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
             held = null;
             // The glass turns with the words, in one frame: were either eased, they would pass
             // through one grey. So do the fills and inks in the plate that ease by themselves.
-            for (const a of plate.getAnimations({ subtree: true })) if (/color$|^fill$|^stroke$/.test((a as CSSTransition).transitionProperty ?? "")) a.finish();
+            for (const a of plate.getAnimations?.({ subtree: true }) ?? []) if (/color$|^fill$|^stroke$/.test((a as CSSTransition).transitionProperty ?? "")) a.finish();
         }
         dressed = key;
         let first = 0;
