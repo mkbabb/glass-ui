@@ -29,10 +29,12 @@ import { Primitive } from "reka-ui";
 import type { Size, Tone } from "../_shared/axes";
 import { cn } from "../_shared/class-names";
 import type { PrimitiveProps } from "../_shared/primitive";
+import { HitArea } from "../_shared/hit/HitArea";
 import DotRing from "../_shared/feedback/DotRing.vue";
 import { asElement } from "../../composables/motion/core/asElement";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useBarShape } from "../_shared/shape/useBarShape";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
 export type ButtonSize = Extract<Size, "xs" | "sm" | "md" | "lg">;
@@ -172,10 +174,13 @@ function guardDisabledActivation(event: MouseEvent): void {
     event.preventDefault();
     event.stopImmediatePropagation();
 }
+
+installPress();
 </script>
 
 <template>
     <Primitive
+        data-engagement="pressed"
         :ref="captureHost"
         :as="as"
         :as-child="asChild"
@@ -213,5 +218,6 @@ function guardDisabledActivation(event: MouseEvent): void {
             <span v-show="loading" class="button-mark"><DotRing /></span>
         </Transition>
         <slot />
+        <HitArea v-if="!asChild" />
     </Primitive>
 </template>

@@ -4,6 +4,7 @@ import { injectDropdownMenuRootContext } from "reka-ui";
 import type { PrimitiveProps } from "../_shared/primitive";
 import { fixedHostAttrs } from "../_shared/primitive";
 import { cn } from "../_shared/class-names";
+import { isMac } from "../../composables/keyboard/useKeyboardShortcuts";
 import { useMenuFamily } from "./context";
 
 export type DropdownMenuTriggerAction = "click" | "pointerdown";
@@ -53,6 +54,28 @@ function onPointerDown(event: PointerEvent): void {
     if (root.open.value) event.preventDefault();
 }
 
+/* A CONTEXT MENU OPENS FROM THE KEYBOARD. Shift+F10 is the key for it, and macOS sends no
+   `contextmenu` for it (nor for a PC keyboard's menu key), so the trigger sends the same
+   event the pointer does, at the foot of the element that has focus: the menu opens there,
+   and a handler the site has on `contextmenu` hears it too. */
+function onKeydown(event: KeyboardEvent): void {
+    if (family.trigger !== "context" || props.disabled || event.defaultPrevented) return;
+    const asks = (event.key === "F10" && event.shiftKey) || (isMac && event.key === "ContextMenu");
+    if (!asks || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    event.preventDefault();
+    const from = event.target as HTMLElement;
+    const box = from.getBoundingClientRect();
+    from.dispatchEvent(
+        new MouseEvent("contextmenu", {
+            bubbles: true,
+            cancelable: true,
+            composed: true,
+            clientX: box.left,
+            clientY: box.bottom,
+        }),
+    );
+}
+
 function onClickCapture(event: MouseEvent): void {
     if (!suppressTrailingClick) return;
     suppressTrailingClick = false;
@@ -64,6 +87,7 @@ function onClickCapture(event: MouseEvent): void {
 
 <template>
     <component
+        data-engagement="disclosed"
         :is="TriggerComp"
         v-bind="forwardedAttrs"
         as="button"
@@ -71,6 +95,7 @@ function onClickCapture(event: MouseEvent): void {
         :disabled="disabled"
         :class="cn('menu__trigger', props.class)"
         data-slot="menu-trigger"
+        @keydown="onKeydown"
         @pointerdown.capture="onPointerDown"
         @pointercancel.capture="suppressTrailingClick = false"
         @click.capture="onClickCapture"

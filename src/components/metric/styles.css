@@ -12,6 +12,10 @@
    a metric label IS the annotation on a value). Every other size is a canonical
    `--type-*` series rung. Nothing here invents a scale.
 
+   ONE VOICE. The label is sentence case at regular weight, the value, unit and
+   delta share the text face at regular weight with tabular figures, and the unit
+   sits at the reading's gap whatever the value's length.
+
    ONE INK. The loading plate reads `--ink-seam` off the one-ink ladder, not
    `--surface-tint-15` (a brand-overlay token on a different axis entirely).
 
@@ -45,9 +49,6 @@
 
     .metric__label {
         font-size: var(--control-label);
-        font-weight: 550;
-        letter-spacing: var(--type-tracking-wide);
-        text-transform: uppercase;
     }
 
     .metric__context {
@@ -64,11 +65,10 @@
     }
 
     .metric__value {
-        min-inline-size: 3ch;
         overflow-wrap: anywhere;
-        font-family: var(--font-mono);
+        font-family: var(--font-text);
         font-size: var(--type-prose);
-        font-weight: 650;
+        font-weight: 400;
         font-variant-numeric: tabular-nums lining-nums;
         letter-spacing: var(--type-tracking-tight);
         line-height: 1;
@@ -77,7 +77,7 @@
     .metric__unit {
         flex: none;
         color: var(--muted-foreground);
-        font-family: var(--font-mono);
+        font-family: var(--font-text);
         font-size: var(--type-caption);
         line-height: 1;
     }
@@ -95,7 +95,7 @@
     .metric__delta {
         flex: none;
         color: var(--foreground);
-        font-family: var(--font-mono);
+        font-family: var(--font-text);
         font-size: var(--type-caption);
         font-variant-numeric: tabular-nums lining-nums;
         line-height: 1;
@@ -119,6 +119,7 @@
     }
 
     .metric[data-loading] .metric__value {
+        min-inline-size: 3ch;
         color: transparent;
         border-radius: var(--radius-mark);
         background: color-mix(
@@ -142,6 +143,11 @@
         border-radius: var(--radius-card);
         background: var(--glass-plate-wash);
         gap: 0.375rem;
+    }
+
+    /* The page's muted ink reads 4.36:1 on this wash; the next rung clears 4.5. */
+    .metric[data-posture="cell"] :is(.metric__label, .metric__context) {
+        color: var(--muted-foreground-strong);
     }
 
     /* ── The two layout composers — placement only, zero visual authority ──────── */

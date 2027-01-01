@@ -105,6 +105,15 @@ export interface RovingSelectionOption<V extends SelectionValue = string> {
 export type TabActivation = "automatic" | "manual";
 
 /**
+ * The arrow model. `axis` is a tablist's and a toolbar's: the orientation's two arrows
+ * move and the cross pair does nothing. `grid` is a radio group's, where every arrow
+ * moves: Left and Right step in order (flipped in a right-to-left page), Up and Down go
+ * to the nearest enabled item in the next row, and step in order where there is none.
+ * Rows are read from layout at the key, so no column count is asked for.
+ */
+export type RovingArrows = "axis" | "grid";
+
+/**
  * Package-private composable for `SegmentedTabs.vue` (the
  * roving-focus/responsive carve). The WAI-ARIA tablist/toolbar
  * roving-tabindex keyboard machine lives here, held under the
@@ -132,6 +141,8 @@ export interface UseTabRovingFocusParams<V extends SelectionValue = string> {
     buttonRefs: Ref<HTMLElement[]>;
     /** The SFC's selection handler (focus-follows activation → model write + squish). */
     select: (value: V, idx: number) => void;
+    /** The arrow model; `axis` when omitted. */
+    arrows?: ComputedRef<RovingArrows>;
 }
 
 export interface UseTabRovingFocusReturn {
@@ -214,18 +225,50 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
         if (activation.value === "automatic") select(option.value, idx);
     }
 
+    // Whether a key may land on option `idx`: it is enabled and, among tiles, it has a box,
+    // since a family of tiles may be folded away. Where nothing is laid out, all count.
+    function reachable(idx: number): boolean {
+        const option = stripOptions.value[idx];
+        if (!option || option.disabled) return false;
+        if (params.arrows?.value !== "grid") return true;
+        const boxed = (el?: HTMLElement) => (el?.getBoundingClientRect().height ?? 0) > 0;
+        return boxed(buttonRefs.value[idx]) || !buttonRefs.value.some(boxed);
+    }
+
     // Move focus to (and activate) the next enabled tab in `dir` (+1/-1), wrapping.
     function focusEnabled(fromIdx: number, dir: 1 | -1) {
         const n = stripOptions.value.length;
         if (n === 0) return;
         for (let step = 1; step <= n; step++) {
             const idx = (fromIdx + dir * step + n * step) % n;
-            const option = stripOptions.value[idx];
-            if (option && !option.disabled) {
+            if (reachable(idx)) {
                 focusOption(idx);
                 return;
             }
         }
+    }
+
+    // The enabled item in the next row in `dir` (+1 below, -1 above) whose centre is
+    // nearest `fromIdx`'s on the inline axis, or -1 when no row lies that way. The next
+    // row is the nearest item past the origin's centre line together with every item that
+    // shares a centre line with it, so items of unequal height stay one row.
+    function rowNeighbour(fromIdx: number, dir: 1 | -1): number {
+        const at = buttonRefs.value[fromIdx]?.getBoundingClientRect();
+        if (!at) return -1;
+        const mid = (r: DOMRect) => r.top + r.height / 2;
+        const centre = (r: DOMRect) => r.left + r.width / 2;
+        const beyond = buttonRefs.value
+            .map((el, idx) => ({ idx, r: el.getBoundingClientRect() }))
+            .filter(({ idx }) => idx !== fromIdx && reachable(idx))
+            .map((c) => ({ ...c, gap: dir === 1 ? c.r.top - mid(at) : mid(at) - c.r.bottom }))
+            .filter((c) => c.gap > 0)
+            .sort((a, b) => a.gap - b.gap);
+        const lead = beyond[0]?.r;
+        if (!lead) return -1;
+        const holds = (a: DOMRect, b: DOMRect) => mid(b) >= a.top && mid(b) <= a.bottom;
+        const row = beyond.filter((c) => holds(lead, c.r) || holds(c.r, lead));
+        const off = (r: DOMRect) => Math.abs(centre(r) - centre(at));
+        return row.reduce((best, c) => (off(c.r) < off(best.r) ? c : best)).idx;
     }
 
     // Move focus to (and activate) the first/last enabled tab.
@@ -236,8 +279,7 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
                 ? Array.from({ length: n }, (_, i) => i)
                 : Array.from({ length: n }, (_, i) => n - 1 - i);
         for (const idx of range) {
-            const option = stripOptions.value[idx];
-            if (option && !option.disabled) {
+            if (reachable(idx)) {
                 focusOption(idx);
                 return;
             }
@@ -263,9 +305,19 @@ export function useTabRovingFocus<V extends SelectionValue = string>(
             ?.getAttribute("dir")
             ?.toLowerCase();
         const rtl =
-            !isVertical.value &&
+            (!isVertical.value || params.arrows?.value === "grid") &&
             (computedDirection === "rtl" || declaredDirection === "rtl");
         const nextDirection: 1 | -1 = rtl ? -1 : 1;
+        if (params.arrows?.value === "grid" && /^Arrow(Up|Down|Left|Right)$/.test(e.key)) {
+            e.preventDefault();
+            const across = e.key === "ArrowRight" || e.key === "ArrowLeft";
+            const forward = e.key === "ArrowRight" || e.key === "ArrowDown";
+            const dir: 1 | -1 = forward === (across && rtl) ? -1 : 1;
+            const row = across ? -1 : rowNeighbour(from, dir);
+            if (row >= 0) focusOption(row);
+            else focusEnabled(from, dir);
+            return;
+        }
         switch (e.key) {
             case nextKey:
                 e.preventDefault();

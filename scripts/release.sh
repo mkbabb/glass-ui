@@ -35,6 +35,7 @@ fi
 # before it, as release.yml builds it before its test step.
 npm run demo:dist:build
 npm run prepublishOnly
+npm run payload
 npm run verify:package
 
 # The unit tests that need a real engine (cascade layers happy-dom drops). CI installs

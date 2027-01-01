@@ -4,10 +4,12 @@ import {
     HoverCardRoot as RekaHoverCardRoot,
     PopoverRoot as RekaPopoverRoot,
 } from "reka-ui";
+import { useHydrating } from "../../composables/dom/useHydrating";
 import type { Trigger } from "../_shared/axes";
 import { useDockParticipation } from "../_shared/overlay";
 import { provideGrow } from "../_shared/overlay/grow";
 import { providePopoverUnion } from "./popoverContext";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type PopoverTriggerMode = Extract<Trigger, "click" | "hover">;
 
@@ -53,7 +55,8 @@ export interface PopoverProps {
      * Grow from what was pressed: the plate lies over the glass that holds its trigger, corner
      * on corner, and that glass is the plate; closed, it goes back into it. `side` on the
      * content is the way it grows and `align` the corner it shares; the two offsets are not
-     * read, and a dock around the trigger is held open. A hover preview does not grow.
+     * read. A trigger in a dock grows with nothing written, unless this is `false`. A hover
+     * preview does not grow.
      */
     grow?: boolean;
 }
@@ -72,7 +75,7 @@ const props = withDefaults(defineProps<PopoverProps>(), {
     closeDelay: 150,
     keepDockOpen: false,
     modal: false,
-    grow: false,
+    grow: undefined,
 });
 const emit = defineEmits<PopoverEmits>();
 defineSlots<{ default?: () => unknown }>();
@@ -95,9 +98,12 @@ const isCoarsePointer =
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
     window.matchMedia("(pointer: coarse)").matches;
-const usesHoverRoot = computed(() => props.trigger === "hover" && !isCoarsePointer);
+const hydrating = useHydrating();
+const usesHoverRoot = computed(
+    () => props.trigger === "hover" && (hydrating.value || !isCoarsePointer),
+);
 
-provideGrow(() => props.grow && !usesHoverRoot.value);
+provideGrow(() => (usesHoverRoot.value ? false : props.grow));
 providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
 
 /* THE KEEP-OPEN TOKEN IS THE CONTRACT'S, not this component's. What stood here
@@ -109,14 +115,14 @@ providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
    collapse owns the WHEN; the root owns the HOW, because the root is the one place
    that holds the open state for both arms, controlled and uncontrolled alike. */
 useDockParticipation({
-    // Every overlay opened from a dock is part of it and holds
-    // it while open, by default. A prop a consumer has to know is the local knowledge
-    // the controls dock removes.
+    // What a dock's seat opens is part of the dock and holds it while open.
     hold: () => resolvedOpen.value,
     close: () => {
         if (resolvedOpen.value) updateOpen(false);
     },
 });
+
+installPress();
 </script>
 
 <template>

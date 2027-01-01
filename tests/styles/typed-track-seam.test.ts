@@ -60,8 +60,9 @@ describe("W4 typed-seam — generic `--track-bg` is absent (§3.1)", () => {
         expect(src(rel)).not.toMatch(/--track-bg/);
     });
 
-    it("the well register declares SHAPE alone, never a ground and never a shade", () => {
+    it("the well register declares SHAPE alone, never a ground or a line", () => {
         const body = stripComments(WELL);
+        /* The groove is its shape and its darker ground: no line, no shade. */
         expect(body).toMatch(/border-radius:/);
         expect(body).not.toMatch(/box-shadow/);
         // and NO background: the ground is the consuming surface's, read from the

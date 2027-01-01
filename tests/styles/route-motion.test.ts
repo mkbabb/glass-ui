@@ -562,6 +562,7 @@ describe("the route grammar — lateral is an opaque card swap", () => {
             (rule) =>
                 typesOf(rule.selector).includes("lateral") &&
                 rule.selector.includes(pseudo) &&
+                !rule.selector.includes("[data-route-page]") &&
                 !rule.selector.includes(":only-child"),
         );
     const namesOf = (pseudo: string) =>
@@ -592,10 +593,15 @@ describe("the route grammar — lateral is an opaque card swap", () => {
             "gl-route-card-enter",
         ]);
         const enter = keyframes.get("gl-route-card-enter")?.toString() ?? "";
-        expect(enter).toMatch(/translate:\s*calc\(var\(--route-direction, 0\) \* var\(--route-card-travel\)\)/);
+        // The sign is the direction's, +1 where it is 0 or unset, and mirrored by the
+        // page's own direction; never a second axis.
+        const from = enter.replace(/\s+/g, " ");
+        expect(from).toMatch(
+            /translate: calc\( \( var\(--route-direction, 1\) \+ 1 - max\(var\(--route-direction, 1\), -1 \* var\(--route-direction, 1\)\) \) \* var\(--route-inline-sign, 1\) \* var\(--route-card-travel\) \) 0/,
+        );
     });
 
-    it("stacks both cards opaque on one spring with the group", () => {
+    it("stacks both cards opaque on one spring, and the group's box does not travel", () => {
         const pair = lateral("::view-transition-old(gl-route-window)").find(
             (rule) => declOf(rule, "mix-blend-mode") !== null,
         );
@@ -604,10 +610,14 @@ describe("the route grammar — lateral is an opaque card swap", () => {
             "var(--route-lateral-spring)",
         );
         const group = lateral("::view-transition-group(gl-route-window)").find(
-            (rule) => declOf(rule, "animation-timing-function") !== null,
+            (rule) => declOf(rule, "animation-name") !== null,
         );
-        expect(group && declOf(group, "animation-timing-function")).toBe(
-            "var(--route-lateral-spring)",
+        expect(group && declOf(group, "animation-name")).toBe("none");
+        const leaving = lateral("::view-transition-old(gl-route-window)").find(
+            (rule) => declOf(rule, "animation-name") !== null,
+        );
+        expect(leaving && declOf(leaving, "animation-duration")).toBe(
+            "var(--route-page-exit-clock)",
         );
     });
 

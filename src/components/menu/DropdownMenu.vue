@@ -16,7 +16,7 @@ export interface DropdownMenuProps {
     /** Grow from what was pressed: the plate lies over the glass that holds its trigger,
      *  corner on corner, and that glass is the plate; closed, it goes back into it. `side` on
      *  the content is the way it grows and `align` the corner it shares; the two offsets are
-     *  not read, and a dock around the trigger is held open. */
+     *  not read. A trigger in a dock grows with nothing written, unless this is `false`. */
     grow?: boolean;
 }
 
@@ -27,9 +27,11 @@ export interface DropdownMenuEmits {
 
 <script setup lang="ts">
 import { DropdownMenuRoot as RekaDropdownMenuRoot } from "reka-ui";
+import { useDirection } from "../../composables/dom/useDirection";
 import { provideMenuFamily } from "./context";
 import { CLICK_MENU_FAMILY } from "./family-click";
 import { provideGrow } from "../_shared/overlay/grow";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "DropdownMenu", inheritAttrs: false });
 
@@ -44,14 +46,18 @@ const props = withDefaults(defineProps<DropdownMenuProps>(), {
        must make the page inert. */
     modal: false,
     open: undefined,
+    grow: undefined,
 });
 const emit = defineEmits<DropdownMenuEmits>();
 defineSlots<{ default?: () => unknown }>();
+const direction = useDirection();
 
 /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
 provideMenuFamily(CLICK_MENU_FAMILY);
 provideGrow(() => props.grow);
+
+installPress();
 </script>
 
 <template>
@@ -60,7 +66,7 @@ provideGrow(() => props.grow);
         data-menu-trigger="click"
         :open="open"
         :default-open="defaultOpen ?? false"
-        :dir="dir"
+        :dir="dir ?? direction"
         :modal="modal"
         @update:open="emit('update:open', $event)"
     >

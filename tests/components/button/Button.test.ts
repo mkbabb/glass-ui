@@ -142,14 +142,12 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
     });
 
     it("never writes a BARE plate token into the capsule's fill", () => {
-        const writes = live(STYLES).match(/--glass-capsule-fill:[\s\S]*?;/g) ?? [];
+        const writes = live(STYLES).match(/--(?:glass-capsule-fill|_glass-capsule-own):[\s\S]*?;/g) ?? [];
         expect(writes.length).toBeGreaterThan(0);
         for (const write of writes) {
-            // Every write COMPOSES over `--glass-veil` — the element-composed plate,
-            // so the tier, the earned-darken clamp and `--glass-level` all survive
-            // inside the mix instead of being replaced by a `:root`-baked literal.
-            expect(write).toMatch(/color-mix\(/);
-            expect(write).toMatch(/var\(--glass-veil\)/);
+            // A write composes over `--glass-veil`, the plate the element composes, or is the
+            // warm brought up: never a colour baked at `:root`.
+            expect(write).toMatch(/var\(--glass-veil\)|\(from var\(--glass-capsule-warm\)/);
             expect(write).not.toMatch(/var\(--glass-plate-[a-z]+\)/);
         }
     });
@@ -329,7 +327,7 @@ describe("Button §5 STATE — three states that differ", () => {
             return css.slice(open);
         });
         expect(prm).toHaveLength(2);
-        const press = prm.filter((block) => /--glass-veil-rung:/.test(block));
+        const press = prm.filter((block) => /--_button-hover-step/.test(block));
         expect(press).toHaveLength(1);
         expect(press[0]).not.toMatch(/transition/);
         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
@@ -469,19 +467,18 @@ describe("Button §5 TONE — it tints, it never replaces", () => {
             live(STYLES).match(
                 /\.button\[data-tone="destructive"\][^{]*\{[^}]*\}/g,
             ) ?? [];
-        // The tone's block, its light arm for the words' ink, and under Reduce Motion
-        // the words' ink held down on the glass arms, dark and light.
-        expect(blocks.length).toBe(4);
-        // Not `background:` — the fill rides the capsule's own knob; not `box-shadow:`
-        // — the capsule's rim and lift ARE the elevation channel; not a fourth
-        // boundary ink — the edge is the perimeter rung at the tone's hue.
+        // The tone's block, its light arm for the words' ink, its dark one at rest, on and
+        // hovered, and under Reduce Motion the words' ink held down, dark and light.
+        expect(blocks.length).toBe(7);
+        // Not `background:`, since the fill rides the capsule's own knob; no `box-shadow:` and
+        // no edge of the tone's own: the one line is the secondary's.
         for (const block of blocks) {
             expect(block).not.toMatch(/\n\s*background:/);
             expect(block).not.toMatch(/\n\s*box-shadow:/);
             expect(block).not.toMatch(/--shadow-sm/);
         }
         expect(blocks[0]).toMatch(/var\(--feedback-tone-strength\)/);
-        expect(blocks[0]).toMatch(/var\(--ink-perimeter\)/);
+        for (const [, edge] of live(STYLES).matchAll(/--button-edge:\s*([^;]+);/g)) expect(edge).toMatch(/^(transparent|rgb\(from var\(--foreground\) r g b \/ var\(--glass-edge-plate\)\))$/);
     });
 
     it("emphasis stays live under tone — no rule keys on two axes at once", () => {

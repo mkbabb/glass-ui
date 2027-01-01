@@ -95,6 +95,7 @@ const leave = useLeaveFinished({
 
 <template>
     <ToastRoot
+        data-engagement="presented"
         data-slot="toast"
         :data-tone="tone"
         :data-surface="surface"
@@ -123,10 +124,10 @@ const leave = useLeaveFinished({
                 // dismissal is `.glass-vaporize`'s (below). The swipe-drag gesture keeps its
                 // reka-driven `translate-x` (with `transition-none` during the active move);
                 // the reveal's own `translate` leg springs the cancel/settle back.
-                // The overlay-band golden padding ladder (inline anchor --spacing(6),
-                // block axis sqrt-phi *1.272) is the ONLY inline padding: the close mark
-                // straddles the corner rather than sitting inside the box, so the
-                // right-hand clearance an inset × needed is struck with it (below).
+                // The padding is the presented plate's (`--pad-plate`, 12), the same on every
+                // side and at every width, as a menu's and a popover's is. The close mark
+                // straddles the corner rather than sitting inside the box, so it needs no
+                // clearance of its own.
                 // Toast wears the card corner (`--radius-card`, the surface role). A toast
                 // is a presented plate floating above the card band, so it is never less
                 // rounded than the card it floats over; the two move together.
@@ -145,7 +146,7 @@ const leave = useLeaveFinished({
                 // measured against the border box and an absolute child resolves against
                 // the padding box, so the host states its border or the mark sits a pixel
                 // too far in on both axes.
-                'glass-reveal glass-vaporize glass-corner-host [--corner-affordance-host-border:1px] [--overlay-pad-inline:--spacing(6)] [--overlay-pad-block:calc(var(--overlay-pad-inline)*1.272)] group pointer-events-auto relative flex w-full items-center justify-between space-x-4 rounded-card px-(--overlay-pad-inline) py-(--overlay-pad-block) data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:transition-none',
+                'glass-reveal glass-vaporize glass-corner-host [--corner-affordance-host-border:1px] [--overlay-pad-inline:var(--pad-plate)] [--overlay-pad-block:var(--pad-plate)] group pointer-events-auto relative flex w-full items-center justify-between space-x-4 rounded-card px-(--overlay-pad-inline) py-(--overlay-pad-block) data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:transition-none',
                 // The body text stays --foreground (legibility); the tinted-glass wash + the
                 // tone-keyed rim + the full-chroma glyph carry the semantic. Toggling on the
                 // tone register only for a NON-neutral tone keeps `neutral` the un-toned

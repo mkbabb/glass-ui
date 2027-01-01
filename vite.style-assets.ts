@@ -19,6 +19,7 @@ import {
     inlineFonts,
     linkFonts,
     normalizeShippedBackdropPairs,
+    baseSizeStyleAssets,
     minifyStyleAssets,
     collectStyleClosure,
     type StyleClosure,
@@ -74,6 +75,7 @@ function addWatchInputs(plugin: { addWatchFile: (path: string) => void }, root: 
         "scripts/verify-export-types.mjs",
         "vite.config.ts",
         "vite.iter.config.ts",
+        "vite.base-size.ts",
     ];
     for (const path of fixed) plugin.addWatchFile(resolve(root, path));
     for (const path of closure.sources) plugin.addWatchFile(path);
@@ -178,6 +180,7 @@ export function publishStyleAssets(): Plugin {
                     distComponents,
                     ...chunkSheets(outputRoot),
                 );
+                baseSizeStyleAssets(distStyles, distComponents, ...chunkSheets(outputRoot));
                 minifyStyleAssets(distStyles, distComponents);
                 stageTypesAndRelays(outputRoot);
                 generateComponentStyles(outputRoot, closure.orderedCssSources);

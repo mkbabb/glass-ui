@@ -13,6 +13,7 @@ import type { SelectionValue } from "../../../components/_shared/selection";
 import {
     revealInScroller,
     useTabRovingFocus,
+    type RovingArrows,
     type TabActivation,
 } from "../../../components/tabs/composables/useTabRovingFocus";
 
@@ -80,6 +81,8 @@ export interface UseSelectionGroupParams<O extends SelectionOption> {
     role?: ComputedRef<SelectionRole> | SelectionRole;
     /** True for the vertical (block-axis) orientation. */
     vertical?: ComputedRef<boolean>;
+    /** The arrow model: `axis` (default), or `grid`, where every arrow moves. */
+    arrows?: ComputedRef<RovingArrows>;
     /** Whether roving focus selects immediately. Defaults to automatic. */
     activation?: ComputedRef<TabActivation> | TabActivation;
     /** The container scroller root (observed by the indicator's ResizeObserver). */
@@ -222,6 +225,7 @@ export function useSelectionGroup<O extends SelectionOption>(
         activation,
         buttonRefs,
         select,
+        arrows: params.arrows,
     });
 
     // ── Role-per-mode item attributes (the WAI-ARIA contract) ──

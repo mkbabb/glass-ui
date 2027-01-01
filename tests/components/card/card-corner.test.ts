@@ -37,7 +37,7 @@ describe("Card corner", () => {
         expect(decls('.card[data-corner="room"][data-size="sm"]')["--radius-ctx"]).toBe("var(--radius-card)");
     });
 
-    it("pads the room one rung wider than the card, and a small room one rung down", () => {
+    it("pads the room with the room pad, and a small room with the card", () => {
         expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--pad-room)");
         expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--pad-plate)");
     });

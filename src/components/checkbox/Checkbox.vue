@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { Check, Minus } from "@lucide/vue";
-import { computed, type HTMLAttributes } from "vue";
-import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from "reka-ui";
+import { computed, ref, type HTMLAttributes } from "vue";
+import { CheckboxIndicator, CheckboxRoot, useForwardProps } from "reka-ui";
 import { type ControlProps, controlStateAttrs } from "../_shared/control";
+import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
 import type { CheckedState, SelectionValue } from "../_shared/selection";
+import { installPress } from "../../composables/motion/engage/engageMarks";
+
+installPress();
 
 export interface CheckboxProps extends PrimitiveProps, FormFieldProps, ControlProps {
     modelValue?: CheckedState;
@@ -14,15 +18,37 @@ export interface CheckboxProps extends PrimitiveProps, FormFieldProps, ControlPr
     class?: HTMLAttributes["class"];
 }
 
-const props = defineProps<CheckboxProps>();
+const props = withDefaults(defineProps<CheckboxProps>(), {
+    modelValue: undefined,
+    defaultValue: undefined,
+});
 const emit = defineEmits<{
     "update:modelValue": [value: CheckedState];
 }>();
 const delegatedProps = computed(() => {
-    const { class: _class, invalid: _invalid, ...delegated } = props;
+    const {
+        class: _class,
+        invalid: _invalid,
+        modelValue: _modelValue,
+        defaultValue: _defaultValue,
+        disabled: _disabled,
+        ...delegated
+    } = props;
     return delegated;
 });
-const forwarded = useForwardPropsEmits(delegatedProps, emit);
+const forwarded = useForwardProps(delegatedProps);
+
+const rootRef = ref();
+const host = () => partElement(rootRef.value);
+const { value, set, initial } = useFieldValue<CheckedState>(props, (next) => emit("update:modelValue", next));
+const fieldsetDisabled = useFieldsetDisabled(host);
+const { invalid } = useFormParticipation<CheckedState>({
+    host,
+    name: () => props.name,
+    value: () => value.value ?? false,
+    initial: () => initial() ?? false,
+    reset: set,
+});
 </script>
 
 <template>
@@ -32,11 +58,16 @@ const forwarded = useForwardPropsEmits(delegatedProps, emit);
          it replaces bled 14px past a 16px box in every direction and made the rect
          lie. `invalid` is stamped by the ONE shared grammar; `state` is Reka's. -->
     <CheckboxRoot
+        data-engagement="chosen"
         v-slot="{ state }"
-        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
+        ref="rootRef"
+        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
+        :model-value="value"
+        :disabled="props.disabled || fieldsetDisabled"
         data-slot="checkbox"
         class="checkbox control-bit tap-squish"
         :class="props.class"
+        @update:model-value="set($event as CheckedState)"
     >
         <span class="control-bit__face" aria-hidden="true">
             <!-- FORCE-MOUNTED (D4): the indicator used to mount ON state, so the

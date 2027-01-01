@@ -2,6 +2,11 @@
    @import-ed by tokens.css immediately AFTER offsets.css; adjacent same-selector
    :root blocks resolve identically, so the dist is byte-isomorphic. */
 :root {
+    /* THE BASE SIZE. Every `rem` in glass's sheets ships as a multiple of
+       `--ui-base-size` (`vite.base-size.ts`), so a page whose own root is not 16px sets
+       one line, `--ui-base-size: 16px`, and glass keeps its size. It is not declared
+       here: unset it reads `1rem`, and a page's declaration wins from any layer. It sets
+       the size everything starts from; `--ui-scale` then grows the controls. */
     /* `--ui-scale` is the MASTER comfortable-sizing scalar — one unitless knob
        (registered @property <number>, inherits:true, identity 1) every
        interactive-control magnitude derives through `calc(<base> * var(--ui-scale))`,
@@ -48,13 +53,20 @@
        while the `-sm` control rung keeps its ratio for every non-field reader. */
     --field-text-floor: 0px;
     /* THE CAPTION FLOOR: the least size the caption step (`--type-caption`,
-       typography/scale.css) paints. 12px in a mouse window 768px or wider; light-dark.css
-       lifts it to 14px on touch (its coarse block) and below 768px (its width block).
-       Declared here, ahead of those arms, so their value is the one those screens read. */
-    --type-caption-floor: 0.75rem;
+       typography/scale.css) paints, 14px under every pointer and at every width. The fluid
+       step alone read 13.5px at 1024 and 12.9px at 768 under a mouse. light-dark.css
+       states it again for touch and for windows under 768px, so a site that lowers this one
+       for its wide mouse windows keeps 14px on a phone. */
+    --type-caption-floor: 0.875rem;
+    /* THE MICRO FLOOR, declared here for the same reason: 0 under a mouse, where the micro
+       step paints its 11px, and 12px on touch (light-dark.css's coarse block). */
+    --type-micro-floor: 0px;
     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
        `:not([class*=size-])` host-sized-icon escape intact. */
+    /* The line of an icon in a chosen ToggleGroup item or tab, in the icon's own units, where 2
+       is its line at rest: the weight a chosen word gains, for a glyph. */
+    --glyph-stroke-on: 2.75;
     --ui-glyph:    calc(1rem     * var(--ui-scale));
     --ui-glyph-sm: calc(0.875rem * var(--ui-scale));
 
@@ -79,7 +91,7 @@
     --icon-label-gap: 0.25rem;
 
     --dropdown-text:           var(--control-text);
-    --dropdown-text-secondary: var(--control-text-sm);
+    --dropdown-text-secondary: max(0.875rem, var(--control-text-sm));
     --dropdown-input-height:   var(--control-h-md);
 
     /* Search-family magnitude rungs: ALIASES onto the cohorts above, never a parallel
@@ -113,22 +125,17 @@
        changes. A px name could not survive that transposition, and `--space-3` would
        collide with Tailwind's own scale where `p-3` already means 12px.
 
+       A plate's own padding is not a rung: it is `--pad-*`, below. The padding roles here
+       are the insets inside one.
+
        | rung    | px | padding role                                    | gap role                                     |
        |---------|----|-------------------------------------------------|----------------------------------------------|
        | residue |  4 | concentric residue · inline-mark block inset    | intra-atom — dot ↔ caption                   |
        | atom    |  8 | atom ↔ glyph · pager pill · tooltip plate       | control ↔ glyph · term ↔ value               |
-       | body    | 12 | list plate + row · field inset ·                | peer ↔ peer, same rank; row ↔ row            |
-       |         |    | THE PRESENTED PLATE — card/popover/menu/toast   |                                              |
-       | family  | 20 | THE ROOM PLATE — dialog/sheet/drawer ·          | item ↔ item; THE SEPARATOR CHANNEL           |
-       |         |    | showcase frame                                  |                                              |
+       | body    | 12 | list row · field inset                          | peer ↔ peer, same rank; row ↔ row            |
+       | family  | 20 | showcase frame                                  | item ↔ item; THE SEPARATOR CHANNEL           |
        | section | 32 | section frame · page gutter                     | at this distance NO rule is ever drawn       |
        | page    | 52 | page-section break (block axis only)            | page-section                                 |
-
-       THE PAIRING LAW: `pad(role) = r(role) − 4`. Room 24−20=4 · card 16−12=4 ·
-       control 10−8=2→floor · stadium control (h/2)−4 = 10/14/16/18. Every radius
-       rung paired with the padding rung one below it yields the 4px floor exactly,
-       and it is the pairing law — not the plate labels — that is the arithmetic
-       ground.
 
        THE GAP RATIO: section : family : body = 32 : 20 : 12 = 8 : 5 : 3.
 
@@ -189,10 +196,10 @@
        THE SUBSTITUTION-VS-INHERITANCE TRAP: `--dock-layer-height` is painted only on
        `.glass-dock[data-size]` (density.css), so this `:root` declaration resolves the
        inline FALLBACK ladder; density.css RE-RESOLVES `--dock-icon-glyph` inside each
-       `[data-size]` scope so the density-painted height flows in. The 16px floor keeps
+       `[data-size]` scope so the density-painted height flows in. The 20px floor keeps
        a sub-1 density or coarse register from dropping the glyph below legibility. */
     --dock-icon-glyph-ratio: 0.9;
-    --dock-icon-glyph-floor: 1rem;
+    --dock-icon-glyph-floor: 1.25rem;
     --dock-icon-glyph: max(
         calc(var(--dock-layer-height, calc(2.5rem * var(--dock-scale))) * var(--dock-icon-glyph-ratio)),
         var(--dock-icon-glyph-floor)
@@ -226,12 +233,6 @@
        selected member with ≥1px slack, never jammed flush against the port edge. */
     --dock-scroll-safe-inset: calc(var(--focus-ring-width, 2px) + 1px);
     --dock-scroll-gutter: var(--dock-scroll-safe-inset);
-
-    /* Both legs point at NAMED glass tiers a measurable step above the dock's own
-       composed substrate — a same-hue `--card` mix at an adjacent alpha is a sub-1%-ΔL
-       no-op ("nothing on hover, something on click"). Hover wakes as the 65% plate;
-       active is the tier above it, a glass surface the substrate shows through rather
-       than a flat ink wash. A REGISTER change, not a magnitude knob. */
 
     /* The layer switcher is a HAIRLINE register, not a fused tinted gutter: the
        switcher box paints no fill, and `--dock-hairline` is the only visible switcher
@@ -270,14 +271,14 @@
     /* WCAG 2.5.5 floor for the NON-dock coarse-pointer surfaces, read by the
        `@media (pointer: coarse)` block in utilities.css. Numerically equal to
        `--dock-touch-target`, kept distinct so the two floors retune independently. */
-    --touch-target: 2.75rem; /* 44px */
+    --touch-target: max(2.75rem, 44px); /* never under 44px, whatever the base size */
 
     /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
        slider's box is this long on its short axis, and each end of a range takes a
        target this wide inside it (`slider/styles.css`). That file `max()`es it against
        the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
        shrink one. */
-    --slider-touch-target: 2.75rem; /* 44px */
+    --slider-touch-target: max(2.75rem, 44px); /* 44px */
 
     /* The Slider's size rungs per `data-size`. The track height is the band's one
        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's

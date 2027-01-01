@@ -12,7 +12,7 @@ import { Skeleton } from "@mkbabb/glass-ui";
 <\/script>
 
 <template>
-    <div aria-busy="true" aria-label="Loading">
+    <div role="group" aria-busy="true" aria-label="Loading">
         <Skeleton class="h-4 w-2/5" />
         <Skeleton shimmer class="aspect-video w-full rounded-card" />
     </div>
@@ -30,19 +30,19 @@ import { Skeleton } from "@mkbabb/glass-ui";
         <template #variants>
             <StoryVariants>
                 <StoryVariantRow label="Shapes">
-                    <div class="skeleton-row-text" aria-busy="true" aria-label="Loading text">
+                    <div class="skeleton-row-text" role="group" aria-busy="true" aria-label="Loading text">
                         <Skeleton class="h-4 w-full" />
                         <Skeleton class="h-4 w-4/5" />
                         <Skeleton class="h-4 w-3/5" />
                     </div>
-                    <div class="skeleton-row-avatar" aria-busy="true" aria-label="Loading a profile">
+                    <div class="skeleton-row-avatar" role="group" aria-busy="true" aria-label="Loading a profile">
                         <Skeleton class="size-10 shrink-0 rounded-full" />
                         <div class="skeleton-row-text">
                             <Skeleton class="h-4 w-full" />
                             <Skeleton class="h-3 w-3/5" />
                         </div>
                     </div>
-                    <div class="skeleton-row-card" aria-busy="true" aria-label="Loading a card">
+                    <div class="skeleton-row-card" role="group" aria-busy="true" aria-label="Loading a card">
                         <Skeleton class="aspect-[16/9] w-full rounded-card" />
                         <Skeleton class="h-4 w-1/2" />
                     </div>

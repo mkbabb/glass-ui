@@ -27,9 +27,9 @@ import { useSheetWidth } from "./sheet-width";
  * the tap that closes the surface lands on the layer and presses nothing under it. A
  * modal menu turns `body`'s pointer events off, and in WebKit a tap on a spot with no
  * pointer events sends no click; the layer answers it. A modal popover lays the layer
- * with a mouse too, while it is open. The layer stands at `--z-popover`, as the plate
- * does, and a modal Dialog or Sheet stands above that rung: beside a menu or a popover
- * opened in one, the tap lands on the modal plate and presses what is under it there. A
+ * with a mouse too, while it is open. The layer stands on its plate's own rung
+ * (`useRung`): `--z-popover` on the page, and over the Dialog, the Sheet or the enlarged
+ * figure it was opened in, so there too the tap closes it and presses nothing. A
  * `modal={false}` Sheet or Dialog lays no layer: the page beside it stays live to a
  * tap, as beside an iPhone's nonmodal sheet, so a site can keep the sheet open while
  * the reader works the page. A sheet whose tap beside should only close it is a modal

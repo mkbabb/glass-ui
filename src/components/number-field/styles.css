@@ -9,6 +9,19 @@
         align-items: center;
     }
 
+    /* Held by a step button, the field grows on its height alone, and comes back when the
+       hand leaves. The wait keeps a tap still. */
+    @media (prefers-reduced-motion: no-preference) {
+        .number-field {
+            transition: scale var(--spring-dock-duration) var(--spring-dock);
+        }
+
+        .number-field[data-held] {
+            scale: 1 1.06;
+            transition-delay: 120ms;
+        }
+    }
+
     .number-field > * {
         grid-row: 1;
     }

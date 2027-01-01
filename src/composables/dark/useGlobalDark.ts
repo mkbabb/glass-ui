@@ -28,6 +28,7 @@
 // it, so whatever watches it reads the new theme's colours.
 import { createGlobalState, useColorMode } from "@vueuse/core";
 import { computed, nextTick, ref, type Ref, type WritableComputedRef } from "vue";
+import { useHydrating } from "../dom/useHydrating";
 
 /** Stable color-scheme seed accepted by the shared dark-mode controller. */
 export type GlobalColorSchema = "auto" | "light" | "dark";
@@ -155,13 +156,73 @@ interface Scheme {
 }
 
 /** A turn in flight: the scheme its update writes, the one wanted now (the other, after a
- *  turn made inside it), the crossfade's animation once it runs, and whether the old scheme
- *  has been written back. */
+ *  turn made inside it), the crossfade's animation once it runs, the legs a glyph runs
+ *  through it, and whether the old scheme has been written back. */
 interface Turn {
     dark: boolean;
     want: Scheme;
     fade: Animation[] | null;
+    legs: Animation[];
     back: boolean;
+}
+
+/** Whether an animation is a transition in a part that keeps its motion through a turn
+ *  (`data-allow-motion`, a glyph). */
+const keepsMotion = (a: Animation): boolean =>
+    a instanceof CSSTransition &&
+    !!(a.effect as KeyframeEffect | null)?.target?.closest("[data-allow-motion]");
+
+/** What an iPhone needs under the picture: the grounds turning, and the sheet over them. */
+interface Ground {
+    turning: Animation[];
+    end: () => void;
+}
+
+/** ON AN IPHONE the picture covers the page between Safari's bars and nothing behind them, where
+ *  the live page shows, and Safari washes the page's two ends in the live ground's colour. So
+ *  there the ground of `<html>` and `<body>` turns on the picture's clock. Between the bars a
+ *  ground turning under a fading picture would lag the page's words and glass, so a plain sheet
+ *  of the new ground lies over it. It takes the lowest z-index there is, under any backdrop a
+ *  page draws behind itself. An image on `<html>` or `<body>` is painted with the ground, which
+ *  no z-index goes under, so a page with one gets no sheet. The sheet is placed in the page:
+ *  Safari can take one fixed to the view for a bar, and tint its own to match. Where `<html>`
+ *  and `<body>` both paint, `<body>` covers the sheet and its ground lags.
+ *  `-webkit-touch-callout` is known to WebKit on iOS alone.
+ *
+ *  Called with the old theme; what it returns is called with the new, and holds the grounds at
+ *  the old until the picture's clock starts. */
+function turnGround(): (() => Ground) | null {
+    if (!CSS.supports?.("-webkit-touch-callout", "none")) return null;
+    const root = document.documentElement;
+    const seen = [document.body, root]
+        .map((el) => ({ el, from: getComputedStyle(el).backgroundColor }))
+        .filter(({ from }) => !/^rgba\(.*, 0\)$|^transparent$|\/ 0\)$/.test(from));
+    return () => {
+        const imaged = [document.body, root].some(
+            (el) => getComputedStyle(el).backgroundImage !== "none",
+        );
+        const sheet = document.createElement("div");
+        sheet.setAttribute("data-glass-theme-ground", "");
+        const turning = seen.map(({ el, from }, i) => {
+            const to = getComputedStyle(el).backgroundColor;
+            if (i === 0)
+                sheet.style.cssText =
+                    "all:initial;position:absolute;z-index:-2147483648;pointer-events:none;" +
+                    `left:${scrollX}px;top:${scrollY}px;` +
+                    `width:${root.clientWidth}px;height:${innerHeight}px;background:${to}`;
+            const a = el.animate({ backgroundColor: [from, to] }, { duration: 1, fill: "both" });
+            a.pause();
+            return a;
+        });
+        if (turning.length && !imaged) root.append(sheet);
+        return {
+            turning,
+            end: () => {
+                sheet.remove();
+                for (const a of turning) a.cancel();
+            },
+        };
+    };
 }
 
 const UNNAMED = "data-glass-unnamed";
@@ -311,8 +372,9 @@ const createGlobalDark = createGlobalState(() => {
      *  the frame the flip is marked, then the settle batch. `color-scheme` mirrored as an
      *  inline style makes Safari recompute the custom properties an ancestor class change
      *  leaves stale. `isDark` comes last, so a part that reads a token on it reads the
-     *  theme it names. */
+     *  theme it names. A server has no page to write on. */
     function land(dark: boolean): void {
+        if (typeof document === "undefined") return void (shown.value = dark);
         const root = document.documentElement;
         const flipped = shown.value !== undefined && dark !== shown.value;
         markSchemeFlip();
@@ -355,17 +417,22 @@ const createGlobalDark = createGlobalState(() => {
             return want.write();
         }
         if (!crosses) return tint(want.write);
-        const self: Turn = { dark: want.dark, want, fade: null, back: false };
+        const self: Turn = { dark: want.dark, want, fade: null, legs: [], back: false };
         turn = self;
         root.setAttribute(TURN, "view");
         // The root is named for the old picture and drops its name with the write, so the new
         // page is never captured. Inline, so it outranks a site's own name on the root.
         root.style.setProperty("view-transition-name", "root");
+        let running = new Set<Animation>();
+        let ground: Ground | undefined;
         const update = async () => {
             if (disableTransitions.value) still();
+            const turned = turnGround();
+            running = new Set(document.getAnimations());
             want.write();
             root.style.setProperty("view-transition-name", "none");
             await nextTick();
+            ground = turned?.();
             // What the new theme names, or has just drawn with a name.
             unname();
         };
@@ -383,6 +450,21 @@ const createGlobalDark = createGlobalState(() => {
                         !!effect.pseudoElement?.startsWith("::view-transition")
                     );
                 });
+                const picture = self.fade[0]?.effect as KeyframeEffect | undefined;
+                for (const a of ground?.turning ?? []) {
+                    // A sheet's animation holds its curve on its keyframes.
+                    if (picture)
+                        a.effect!.updateTiming({
+                            duration: picture.getTiming().duration as number,
+                            easing: picture.getKeyframes()[0]?.easing,
+                        });
+                    a.play();
+                    self.fade.push(a);
+                }
+                // What the write started in a part that keeps its motion through the turn.
+                self.legs = document
+                    .getAnimations()
+                    .filter((a) => !running.has(a) && keepsMotion(a));
                 steer(self);
             },
             () => {},
@@ -393,6 +475,7 @@ const createGlobalDark = createGlobalState(() => {
         const end = () => {
             turn = null;
             root.removeAttribute(TURN);
+            ground?.end();
             for (const el of document.querySelectorAll(`[${UNNAMED}]`))
                 el.removeAttribute(UNNAMED);
             root.style.removeProperty("view-transition-name");
@@ -405,14 +488,23 @@ const createGlobalDark = createGlobalState(() => {
      *  backwards from where it stands, and the old scheme is written back on the reversed
      *  run's last frame, under the old picture before it is removed, with the page's own
      *  transitions still. A second view transition would skip this one to its end. */
-    function steer(t: Turn): void {
+    function steer(t: Turn, framed = false): void {
         // Not crossing yet, or over as its picture goes: `cross` steers it when it starts, and
         // gives what is wanted when it ends.
         if (!t.fade || t.back) return;
         const back = t.want.dark !== t.dark;
+        // Before the page's script has had a frame of the fade its clock reads 0, while a busy
+        // phone may already show it part of the way. Turned back from 0 it would end at once, so
+        // it is turned in the next frame, from what the clock says then.
+        if (back && !framed && !t.fade[0]?.currentTime) {
+            requestAnimationFrame(() => turn === t && steer(t, true));
+            return;
+        }
         // The direction is set, not flipped: a rate changed in this frame reads as the
         // old one until the next, so a flip would undo a second turn made in the same frame.
-        for (const a of t.fade) a.updatePlaybackRate(back ? -1 : 1);
+        // A glyph's legs turn with the picture: they started with it, so they reach their
+        // start as it covers them.
+        for (const a of [...t.fade, ...t.legs]) a.updatePlaybackRate(back ? -1 : 1);
         if (!back) return;
         Promise.all(t.fade.map((a) => a.finished)).then(
             () => {
@@ -424,14 +516,7 @@ const createGlobalDark = createGlobalState(() => {
                 // starts in a part that keeps its motion through `.no-transition`
                 // (`data-allow-motion`, a glyph) ends at once. Nothing else is touched.
                 for (const a of document.getAnimations())
-                    if (
-                        a instanceof CSSTransition &&
-                        a.pending &&
-                        (a.effect as KeyframeEffect | null)?.target?.closest(
-                            "[data-allow-motion]",
-                        )
-                    )
-                        a.finish();
+                    if (a.pending && keepsMotion(a)) a.finish();
             },
             () => {},
         );
@@ -538,5 +623,14 @@ export function useGlobalDark(options?: UseGlobalDarkOptions): UseGlobalDarkRetu
             );
         }
     }
-    return createGlobalDark();
+    const shared = createGlobalDark();
+    const hydrating = useHydrating();
+    if (!hydrating.value) return shared;
+    // What the server drew: the seed, or light where the system decides.
+    const served = seededInitialValue === "dark";
+    const isDark = computed<boolean>({
+        get: () => (hydrating.value ? served : shared.isDark.value),
+        set: (dark) => (shared.isDark.value = dark),
+    });
+    return { ...shared, isDark };
 }

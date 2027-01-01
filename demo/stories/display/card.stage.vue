@@ -28,7 +28,7 @@ const selected = defineModel<boolean>("selected", { default: false });
                 @keydown.space.prevent="selected = !selected"
             >
                 <CardHeader>
-                    <CardTitle>Weekly report</CardTitle>
+                    <CardTitle as="h2">Weekly report</CardTitle>
                     <CardDescription>Seven days of activity across the team.</CardDescription>
                 </CardHeader>
                 <CardContent>Twelve reviews closed, three waiting on a reply.</CardContent>

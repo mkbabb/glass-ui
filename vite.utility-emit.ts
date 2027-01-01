@@ -234,6 +234,10 @@ export async function emitComponentUtilities(
         });
     }
 
+    // glass sets the spacing step in its theme, for the base size (theme/literals.css), and a
+    // page that takes the emitted sheet without that theme still needs the step.
+    glassDefined.delete("--spacing");
+
     const referenced = new Set<string>();
     const keptStr = kept.toString();
     const varRe = /var\(\s*(--[a-zA-Z0-9_-]+)/g;

@@ -36,7 +36,7 @@ describe("a runtime flip of the opaque switch", () => {
     });
 
     it("sets no blur token at the root, so each blur thins with the level", () => {
-        const sw = block(fallback, /:root\[data-glass="opaque"\]\s*\{/);
+        const sw = block(fallback, /:root\[data-glass="opaque"\],\s*:root\[data-glass-power="low"\]\s*\{/);
         expect(sw).toMatch(/--glass-level:\s*0;/);
         expect(sw).toMatch(/--glass-grain-opacity:\s*0;/);
         for (const t of BLURS) expect(sw, t).not.toContain(t);
@@ -44,16 +44,16 @@ describe("a runtime flip of the opaque switch", () => {
 
     it("lands each blur at none once the level has reached 0, from <body>, and at the deep rung and the veil", () => {
         const q = block(fallback, /@container style\(--glass-level: 0\)\s*\{/);
-        const body = block(q, /:where\(:root\[data-glass="opaque"\]\) > body\s*\{/);
+        const body = block(q, /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) > body\s*\{/);
         for (const t of [...BLURS, "--control-surface-blur"]) expect(body, t).toMatch(new RegExp(`${t}:\\s*none;`));
         const deep = block(read("src/styles/glass/deep.css"), /@container style\(--glass-level: 0\)\s*\{/);
-        expect(deep).toMatch(/:where\(:root\[data-glass="opaque"\]\) :is\(\.glass-deep, \[data-surface="veil"\]\)/);
+        expect(deep).toMatch(/:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) :is\(\.glass-deep, \[data-surface="veil"\]\)/);
         for (const t of [...BLURS, "--veil-clarity"]) expect(deep, t).toMatch(new RegExp(`${t}:\\s*none;`));
     });
 
     it("fades the strong scrim's halo and then takes it away", () => {
         const sheet = read("src/components/sheet/styles.css");
-        const halo = block(sheet, /:where\(:root\[data-glass="opaque"\] \[data-slot="glass-graded-halo"\]\)\s*\{/);
+        const halo = block(sheet, /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\) \[data-slot="glass-graded-halo"\]\)\s*\{/);
         expect(halo).toMatch(/opacity:\s*0 !important;/);
         expect(halo).toMatch(/display:\s*none;/);
         expect(halo).toMatch(/opacity var\(--duration-fast\) var\(--ease-standard\),\s*display var\(--duration-fast\) allow-discrete/);

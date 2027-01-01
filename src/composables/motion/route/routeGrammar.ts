@@ -28,10 +28,10 @@
 //             rest, so it rides the patient row that does, not `panel`, whose rebound is
 //             kept for the spatial morphs the owner ruled.
 //
-//   lateral   `dock` — the coordinated travel. A sibling swap is a card travelling in
-//             over the one it replaces, which is dock's job by name (BK ⊕⁴¹ made the
-//             same ruling for #48's member travel). The page does not fade and the world
-//             does not move.
+//   lateral   `bloom` — a page arrives, so it rides the entrance's row. The arriving card
+//             slides in whole from its side on the page clock (`--route-page-clock`) and
+//             the one it replaces recedes in place on the page's exit clock. The page does
+//             not fade and the world does not move.
 //
 //   collapse  NO SPRING. MOTION-CANON §7: an exit takes `--ease-in`, a bezier, always —
 //             "an exit must not overshoot past gone" — and the codex measures the return
@@ -104,13 +104,13 @@ export const ROUTE_GRAMMAR: readonly RouteNavRow[] = [
     },
     {
         nav: "lateral",
-        foreground: "dock",
+        foreground: "bloom",
         ease: null,
         world: null,
         clock: "duration",
         worldWaitsForForeground: false,
         comment:
-            "Sibling to sibling — an opaque card swap: the departing card recedes in place, the arriving card slides in from the destination's side above it, and nothing else moves or fades.",
+            "Sibling to sibling — an opaque card swap: the arriving card slides in from the destination's side on the page clock, the departing card recedes in place under it on the exit clock, and nothing else moves or fades.",
     },
     {
         nav: "collapse",

@@ -8,6 +8,7 @@ import {
     useForwardPropsEmits,
 } from "reka-ui";
 import { useResizeObserver } from "../../composables/dom";
+import { isRtl } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
@@ -22,6 +23,7 @@ import { surfaceClass } from "../_shared/surface/resolve";
 import {
     holdsFocus,
     keepTriggerPress,
+    loopTab,
     returnFocusQuietly,
     useDockParticipation,
     useExitPress,
@@ -43,6 +45,7 @@ import {
 import { useSheetSlide } from "./detents/use";
 import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import type { DismissableContentEmits } from "../_shared/interaction";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export interface SheetContentProps {
     forceMount?: boolean;
@@ -165,7 +168,7 @@ useOverlayOutside(
 // A sheet opened from a dock seat is part of that dock. While open it
 // holds the dock and its content carries the dock's mark, so focus moving into it and a
 // press inside it are not leaving the dock, however the dock was opened, and on close
-// focus returns to a live seat. It closes with the dock's fold, by its own exit (R-9).
+// focus returns to a live seat. It closes with the dock's fold, by its own exit.
 const dock = useDockParticipation({
     hold: () => dialogRoot.open.value,
     close: () => dialogRoot.onOpenChange(false),
@@ -324,13 +327,16 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     };
 });
 
-// The frost sampler takes the plate's fade, and while a later layer covers the sheet it
-// stands with the sheet's own scrim, under the plate.
+// The frost sampler takes the plate's fade, and the plate's corners where a site gives it
+// its own (`readCorners`), and while a later layer covers the sheet it stands with the
+// sheet's own scrim, under the plate.
+const plateCorners = ref<string>();
 const haloStyle = computed<CSSProperties | undefined>(() =>
-    fade.value === null && !layer.covered.value
+    fade.value === null && !layer.covered.value && !plateCorners.value
         ? undefined
         : {
               ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
+              ...(plateCorners.value ? { "--_plate-corners": plateCorners.value } : {}),
               ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
           },
 );
@@ -419,11 +425,12 @@ function onGripKeydown(event: KeyboardEvent) {
     const rungs = ladder.value;
     const last = rungs.length - 1;
     let index = rungIndex.value;
+    const rtl = event.currentTarget instanceof Element && isRtl(event.currentTarget);
     if (event.key === "Home") index = 0;
     else if (event.key === "End") index = last;
-    else if (event.key === "ArrowUp" || event.key === "ArrowRight")
+    else if (event.key === "ArrowUp" || event.key === (rtl ? "ArrowLeft" : "ArrowRight"))
         index = Math.min(last, index + 1);
-    else if (event.key === "ArrowDown" || event.key === "ArrowLeft")
+    else if (event.key === "ArrowDown" || event.key === (rtl ? "ArrowRight" : "ArrowLeft"))
         index = Math.max(0, index - 1);
     else return;
     event.preventDefault();
@@ -542,6 +549,46 @@ useResizeObserver(
     () => away.laid(),
     { box: "border-box", rafBatch: false },
 );
+// THE SAMPLER'S CORNERS. The stylesheet gives it the corners glass gives the plate, by the
+// same role and the same `data-flush`. A site can give the plate others by a class, and the
+// sampler is no child that could inherit them, so where the two differ it takes the plate's
+// drawn corners: read with the gap, and once a change of it, of the class or of the edge has
+// rendered. A site that sets the sampler's own corners still wins.
+const cornersOf = (el: Element) => {
+    const s = getComputedStyle(el);
+    const all = [
+        s.borderTopLeftRadius,
+        s.borderTopRightRadius,
+        s.borderBottomRightRadius,
+        s.borderBottomLeftRadius,
+    ].map((corner) => corner.split(" "));
+    return `${all.map((c) => c[0]).join(" ")} / ${all.map((c) => c[1] ?? c[0]).join(" ")}`;
+};
+function readCorners() {
+    const plate = resolveContentEl();
+    // None on a server, which has no element to ask about.
+    if (!plate) return;
+    const halo = sibling(plate.nextElementSibling, "glass-graded-halo");
+    if (!halo) return;
+    const copied = halo.hasAttribute("data-corners");
+    halo.removeAttribute("data-corners");
+    const corners = cornersOf(plate);
+    const own = corners === cornersOf(halo);
+    if (copied) halo.setAttribute("data-corners", "");
+    plateCorners.value = own ? undefined : corners;
+}
+watch(
+    [
+        () => dialogRoot.open.value,
+        contentAnchorEl,
+        haloPresent,
+        edgeGap,
+        () => props.class,
+        () => props.side,
+    ],
+    readCorners,
+    { flush: "post", immediate: true },
+);
 // An open plate can move, and the corners and the home-bar pad follow it; a closing plate
 // keeps its gap for its exit. A site stands a phone sheet on the keyboard, which arrives as
 // a resize or a pan of the visual viewport, and a window can be resized or turned: each of
@@ -568,6 +615,7 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
         frame = requestAnimationFrame(() => {
             frame = 0;
             readOpen();
+            if (dialogRoot.open.value) readCorners();
         });
     };
     const view = window.visualViewport;
@@ -634,6 +682,8 @@ const contentStyle = computed<CSSProperties>(() => ({
     ...(springStyle.value ?? {}),
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
+
+installPress();
 </script>
 
 <template>
@@ -652,6 +702,7 @@ const contentStyle = computed<CSSProperties>(() => ({
              site's fade of `--sheet-fade` here takes the frost with the plate. -->
         <div v-if="present" data-slot="sheet" style="display: contents">
             <RekaDialogContent
+                data-engagement="presented"
                 v-bind="{
                     ...forwardedToContent,
                     ...$attrs,
@@ -669,6 +720,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
+                @keydown="loopTab"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
                 @focus-outside="shadow.focusOutside"
                 @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
@@ -702,7 +754,7 @@ const contentStyle = computed<CSSProperties>(() => ({
 
                      DOM-FIRST, as on the plate: authored ahead of the content so tab order,
                      DOM order and the family's one contract agree. -->
-                <RekaDialogClose data-slot="dialog-close">
+                <RekaDialogClose data-engagement="pressed" data-slot="dialog-close">
                     <svg
                         class="size-(--ui-glyph)"
                         viewBox="0 0 24 24"
@@ -724,6 +776,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                      plate-wide, which is a plate reacting to nothing. -->
                 <div
                     v-if="detented"
+                    data-engagement="dragged"
                     data-slot="sheet-detent-handle"
                     role="slider"
                     tabindex="0"
@@ -773,6 +826,8 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :style="haloStyle"
                 data-slot="glass-graded-halo"
                 :data-side="props.side"
+                :data-flush="edgeGap < 0.5 ? '' : undefined"
+                :data-corners="plateCorners ? '' : undefined"
                 :data-detents="detented ? '' : undefined"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 aria-hidden="true"

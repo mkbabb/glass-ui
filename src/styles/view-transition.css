@@ -81,7 +81,7 @@
      *
      *   route     nothing is continuous — the whole transition is the root cross-fade.
      *   zoom      forward into the tapped cell: inhale, extent morph, world recedes.
-     *   lateral   sibling to sibling: an opaque card swap, signed by the direction.
+     *   lateral   sibling to sibling: an opaque card swap, always from a side.
      *   collapse  back out: ease-in, opacity cut at the last tenth, world recovers last.
      *
      * ALPHA IS CONSERVED IN EVERY CLASS THAT FADES, and that is the whole of G-NO-FLASH. The root pair
@@ -173,6 +173,22 @@
         animation: none;
         mix-blend-mode: normal;
     }
+    /* A crossing with no window in it moves the page itself, when `routeTransition` marks
+       the root: the same slide and the same recede, on the root pair. The ground behind
+       the two pages is the page's own. */
+    html[data-route-page]:active-view-transition-type(lateral)::view-transition {
+        background: var(--background);
+    }
+    html[data-route-page]:active-view-transition-type(lateral)::view-transition-old(root) {
+        animation: gl-route-card-recede var(--route-page-exit-clock)
+            var(--route-lateral-spring) both;
+        mix-blend-mode: normal;
+        opacity: 1;
+    }
+    html[data-route-page]:active-view-transition-type(lateral)::view-transition-new(root) {
+        animation: gl-route-card-enter var(--route-lateral-clock)
+            var(--route-lateral-spring) both;
+    }
 
     /* ── The window — the ONE element that participates. The group carries the rect, so the
        extent morph is the group's animation and nothing else's. A zoom rides `bloom`, an
@@ -199,9 +215,17 @@
         animation-duration: var(--route-zoom-clock);
         animation-timing-function: var(--route-zoom-spring);
     }
+    /* Between two boxes of different sizes the group carries both cards along a diagonal,
+       which reads as an arrival from a corner. `routeTransition` writes where the old card
+       stood; the box then stands still at the new place, and the old picture is laid where
+       it was painted. A crossing run without it has no such place to read, so its box
+       travels, on the crossing's clock. */
     html:active-view-transition-type(lateral)::view-transition-group(gl-route-window) {
         animation-duration: var(--route-lateral-clock);
         animation-timing-function: var(--route-lateral-spring);
+    }
+    html[data-route-placed]:active-view-transition-type(lateral)::view-transition-group(gl-route-window) {
+        animation-name: none;
     }
     html:active-view-transition-type(collapse)::view-transition-group(gl-route-window) {
         animation-duration: var(--route-collapse-clock);
@@ -225,11 +249,10 @@
 
     /* lateral — THE CARD SWAP. Both halves stay opaque and the new card is stacked
        above the old (the image pair's own order), so there is no cross-fade to
-       conserve: the departing card recedes in place (it shrinks a little, sinks a little
-       and dims), and the arriving card slides in from the side the destination lies on,
-       `--route-direction` (+1 forward, −1 back, 0 unknown: scale and recede only). The
-       group still carries the rect, so a change of size between the two cards animates
-       on the same spring. One spring drives the group and both halves. */
+       conserve. The arriving card slides in from the side the destination lies on, on the
+       page clock; the departing card recedes in place under it, on the exit clock.
+       `--route-direction` signs the slide: −1 comes from the inline start, and +1, 0 and
+       unset from the inline end, so a crossing always has a side. */
     html:active-view-transition-type(lateral)::view-transition-old(gl-route-window),
     html:active-view-transition-type(lateral)::view-transition-new(gl-route-window) {
         animation-duration: var(--route-lateral-clock);
@@ -237,8 +260,16 @@
         animation-fill-mode: both;
         mix-blend-mode: normal;
     }
+    /* The place is in px from the box's left and top, so the picture is laid from there in
+       either writing direction. */
+    html[data-route-placed]:active-view-transition-type(lateral)::view-transition-old(gl-route-window) {
+        inset: 0 auto auto 0;
+        inline-size: calc(100% * var(--route-window-share));
+        translate: var(--route-window-dx) var(--route-window-dy);
+    }
     html:active-view-transition-type(lateral)::view-transition-old(gl-route-window) {
         animation-name: gl-route-card-recede;
+        animation-duration: var(--route-page-exit-clock);
     }
     html:active-view-transition-type(lateral)::view-transition-new(gl-route-window) {
         animation-name: gl-route-card-enter;
@@ -417,8 +448,8 @@
 }
 
 /* THE CARD SWAP — the lateral pair. The departing card recedes in place by scale alone;
- * the arriving card travels in from the destination's side and grows the last 2% to
- * full size. At `--route-direction: 0` the arrival has no travel. */
+ * the arriving card travels in from its side at its own size. The sign is the direction's,
+ * and +1 where the direction is 0 or unset: d + 1 − |d|. */
 @keyframes gl-route-card-recede {
     to {
         scale: var(--route-card-recede);
@@ -427,7 +458,13 @@
 @keyframes gl-route-card-enter {
     from {
         scale: var(--route-card-enter-scale);
-        translate: calc(var(--route-direction, 0) * var(--route-card-travel)) 0;
+        translate: calc(
+                (
+                        var(--route-direction, 1) + 1 -
+                            max(var(--route-direction, 1), -1 * var(--route-direction, 1))
+                    ) * var(--route-inline-sign, 1) * var(--route-card-travel)
+            )
+            0;
     }
 }
 
@@ -476,8 +513,8 @@
  * `useGlobalDark` turns the theme inside a view transition (typed `theme` where the engine
  * takes a type) and marks `<html>` with `data-glass-theme-turn="view"` for its length. The
  * whole page is one picture, so no element keeps a name of its own (`data-glass-unnamed`, on
- * each that has one), and the root drops its name with the theme's write, so the new page is never captured: the old picture fades over
- * the live page, which draws, moves and takes the pointer as it does at rest. Over an opaque
+ * each that has one), and the root drops its name with the theme's write, so the new page is
+ * never captured: the old picture fades over the live page, which draws, moves and takes the pointer as it does at rest. Over an opaque
  * ground that is a crossfade of every pixel on one clock. A site's own rules for its
  * transitions would meet this one, so the fade is stated `!important`, which outranks an
  * unlayered rule. `--_theme-turn` is its clock, shorter under Reduce Motion; a page without it
@@ -505,7 +542,14 @@
         animation: none !important;
     }
     :root[data-glass-theme-turn="view"]::view-transition-old(root) {
-        animation: gl-vt-route-out var(--_theme-turn) var(--ease-standard) both !important;
+        display: block !important;
+        animation: gl-theme-out var(--_theme-turn) var(--ease-standard) both !important;
+    }
+
+    /* No new picture is taken. WebKit still runs the animation a rule gives one, as the
+       Reduce Motion crossfade above does, so none is given. */
+    :root[data-glass-theme-turn="view"]::view-transition-new(root) {
+        animation: none !important;
     }
 
     :root[data-glass-theme-turn="color"],
@@ -515,4 +559,10 @@
         transition-timing-function: var(--ease-standard) !important;
         transition-delay: 0s !important;
     }
+}
+
+/* From full, so a site's own opacity on the old page's picture does not hide this one. */
+@keyframes gl-theme-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
 }

@@ -29,6 +29,6 @@ describe("GlassDock backdrop mode", () => {
         const css = readFileSync(join(process.cwd(), "src/components/dock/styles/dock.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
         expect(css).toMatch(/\.glass-dock\[data-backdrop-mode="static"\]\s*\{\s*--glass-level: 0;\s*\}/);
         expect(css).toMatch(/:is\(\.glass-dock\[data-backdrop-mode="static"\][^{]*\) > \.dock-glass\s*\{\s*backdrop-filter: none;\s*\}/);
-        expect(css.match(/background-color: var\(--glass-border-floating\);/g)).toHaveLength(1);
+        expect(css.match(/background-color: var\(--glass-border-dock\);/g)).toHaveLength(1);
     });
 });

@@ -15,7 +15,7 @@ const formatted = ref(true);
     <DockScene place="center">
         <Card size="sm" class="pane">
             <div class="pane-head">
-                <CardTitle as="h3" class="text-body">card.css</CardTitle>
+                <CardTitle as="h2" class="text-body">card.css</CardTitle>
                 <div class="pane-dock">
                     <GlassDock :collapse="false" fit-content aria-label="Stylesheet actions">
                         <DockControl shape="tab">Apply</DockControl>

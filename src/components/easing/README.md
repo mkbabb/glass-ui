@@ -26,10 +26,11 @@ interface EasingPickerValue {
 }
 ```
 
-`<EasingPicker>` takes four props — `initial` (any subset of the payload above),
-`playback`, `label`, `surface` — plus `class`. The mode is chosen **in** the editor,
-not by the parent: a segmented control switches which curve the handles edit, and the
-other mode's curve stays on screen as a ghost.
+`<EasingPicker>` takes five props — `initial` (any subset of the payload above),
+`playback`, `presets`, `label`, `surface` — plus `class`. The mode is chosen **in** the
+editor, not by the parent: a segmented control switches which curve is drawn and edited.
+Each preset is listed beside a small drawing of its curve; `:presets="false"` leaves the
+list out, for a page whose own gallery is the selector.
 
 ### Drive a preview from external progress
 

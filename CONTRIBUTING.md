@@ -26,10 +26,10 @@ Before opening a PR, the structural gates must pass:
 
 ```bash
 npm run verify:package         # subpath dts publication probe
-npm run profile:bundle         # bundle-budget gate (hard mode: `-- --enforce`; run locally — CI does not run it)
+npm run payload                # what a site loads, by entry (after a build; CI runs it)
 ```
 
-CI runs `typecheck` + `demo:dist:build` + `build` + `test` on every PR + push to
+CI runs `typecheck` + `demo:dist:build` + `build` + `payload` + `test` on every PR + push to
 `master` (`.github/workflows/ci.yml`), with no browser. The browser gates run locally:
 `npm run test:browser` (the unit tests that need a real engine) and the visual
 pixel floor both run in `scripts/release.sh` before a tag.

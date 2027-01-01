@@ -1,10 +1,12 @@
 import {
     getCurrentScope,
+    onMounted,
     onScopeDispose,
     readonly,
     ref,
     type Ref,
 } from "vue";
+import { useHydrating } from "./useHydrating";
 
 export interface UseBreakpointControls {
     /** Live `matches` state for the given media query. */
@@ -73,7 +75,9 @@ export function useBreakpoint(query: string): UseBreakpointControls {
     if (getCurrentScope()) {
         onScopeDispose(stop);
     }
-    start();
+    // Over a server's markup the first render repeats the server's answer, `false`.
+    if (useHydrating().value) onMounted(start);
+    else start();
 
     return {
         matches: readonly(matches),

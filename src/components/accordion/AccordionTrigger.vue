@@ -40,6 +40,7 @@ const forwardedAttrs = computed(() => {
 <template>
     <RekaAccordionHeader as="h3" data-slot="accordion-header" class="disclosure-header">
         <RekaAccordionTrigger
+            data-engagement="disclosed"
             v-bind="forwardedAttrs"
             as="button"
             data-slot="accordion-trigger"

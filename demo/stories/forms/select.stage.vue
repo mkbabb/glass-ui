@@ -34,7 +34,7 @@ const value = ref<Record<"short" | "long", string>>({ short: "Medium", long: "Po
     <div class="select-stage">
         <Label for="select-stage-trigger">{{ field.label }}</Label>
         <Select v-model="value[props.list]">
-            <SelectTrigger id="select-stage-trigger">
+            <SelectTrigger id="select-stage-trigger" class="w-full">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>

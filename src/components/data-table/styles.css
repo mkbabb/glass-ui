@@ -198,7 +198,7 @@
     }
 
     .data-table-card-title {
-        font-weight: 600;
+        font-weight: 400;
     }
 
     .data-table-card-fields {
@@ -331,7 +331,14 @@
 
     .data-table [data-align="right"] {
         justify-content: flex-end;
-        text-align: right;
+        text-align: end;
+    }
+
+    /* A row runs the width of the box that scrolls it, so its ring is inside the row: outside,
+       the box cut both its sides. */
+    tr.data-table-row-interactive,
+    tr.data-table-row-interactive:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
     }
 
     .data-table-row-interactive {

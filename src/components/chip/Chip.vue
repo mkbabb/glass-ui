@@ -11,6 +11,7 @@ import { cn } from "../_shared/class-names";
 import { useAccentTone } from "../../composables/color/useAccentTone";
 import { chipVariants } from "./chipVariants";
 import type { ChipMode, ChipProps } from "./types";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "Chip", inheritAttrs: false });
 
@@ -31,6 +32,11 @@ const emit = defineEmits<{
 }>();
 
 const attrs = useAttrs();
+/* reka's Toggle holds a boolean and writes `aria-pressed` from it, so some is off to it, a
+   press on some emits `true`, and the two attributes are written over its own. */
+const some = computed(() => props.modelValue === "indeterminate");
+const pressed = computed(() => (props.modelValue === "indeterminate" ? false : props.modelValue));
+const mixedAttrs = { "aria-pressed": "mixed", "data-state": "indeterminate" } as const;
 const mode = computed<ChipMode>(() => props.mode ?? "static");
 const shape = computed(() => props.shape ?? "rounded");
 const size = computed(() => props.size ?? "md");
@@ -89,13 +95,16 @@ watchEffect(() => {
         );
     }
 });
+
+installPress();
 </script>
 
 <template>
     <Toggle
+        data-engagement="chosen"
         v-if="mode === 'selectable'"
-        v-bind="controlAttrs"
-        :model-value="modelValue"
+        v-bind="some ? { ...controlAttrs, ...mixedAttrs } : controlAttrs"
+        :model-value="pressed"
         :default-value="defaultValue"
         :disabled="disabled"
         :class="chipClass"
@@ -105,9 +114,15 @@ watchEffect(() => {
         :data-surface="surface"
         @update:model-value="emit('update:modelValue', $event)"
     >
+        <svg v-if="sign" class="glass-chip__sign" viewBox="0 0 16 16" aria-hidden="true">
+            <path data-sign="none" d="M8 3v10M3 8h10" />
+            <path data-sign="some" d="M3 8h10" />
+            <path data-sign="all" d="M2.5 8.5 6 12l7.5-8" />
+        </svg>
         <slot />
     </Toggle>
     <button
+        data-engagement="pressed"
         v-else-if="mode === 'action'"
         v-bind="controlAttrs"
         type="button"
@@ -132,6 +147,7 @@ watchEffect(() => {
     >
         <span class="glass-chip__content"><slot /></span>
         <button
+            data-engagement="pressed"
             type="button"
             class="glass-chip__remove focus-ring"
             :aria-label="removeLabel"

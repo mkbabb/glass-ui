@@ -12,6 +12,18 @@ declare global {
     }
 }
 
+// The built page links its stylesheet after the boot shell, so the shell paints first
+// (demo/vite.demo-dist.config.ts). A route's own stylesheet is added to the head and has to
+// come after this one, so it moves there before the router starts. The browser reads it
+// again from its cache; the boot shell, which has its own styles, stands meanwhile.
+const styles = document.querySelector('body > link[rel="stylesheet"]');
+const styled = new Promise<void>((resolve) => {
+    if (!styles) return resolve();
+    styles.addEventListener("load", () => resolve(), { once: true });
+    styles.addEventListener("error", () => resolve(), { once: true });
+    document.head.append(styles);
+});
+
 const app = createApp(App_).use(router);
 
 // Surface route-component failures in the console with the
@@ -71,7 +83,15 @@ if (captureRoute) {
     // Await the router; beforeResolve eagerly resolves
     // the first navigation's lazy chunk) BEFORE mount, so the first paint is the resolved
     // page, never an empty <RouterView> + the "Pick a story" flash.
-    void router.isReady().then(() => app.mount("#app"));
+    void Promise.all([router.isReady(), styled]).then(() => {
+        app.mount("#app");
+        // Only a marked page needs the check, so its module stays out of the boot graph.
+        if (document.documentElement.dataset.glassPower) {
+            void import("@glass/composables/dark/glassPowerSyncScript").then((power) =>
+                power.confirmGlassPower(),
+            );
+        }
+    });
 }
 
 /**
@@ -120,7 +140,7 @@ async function bootCaptureMode(
     const target = extraStr
         ? `${route}${route.includes("?") ? "&" : "?"}${extraStr}`
         : route;
-    await router.isReady();
+    await Promise.all([router.isReady(), styled]);
     appInstance.mount("#app");
     if (router.currentRoute.value.fullPath !== target) {
         await router.push(target).catch((e) => {

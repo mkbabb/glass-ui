@@ -219,13 +219,13 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
             );
         });
 
-        it("the indicator transition is translate/width/height on the dock spring, plus its fill and opacity", () => {
+        it("the indicator transition is translate/width/height on the dock spring, plus opacity and its tint", () => {
             const block = css.match(/\.segmented-indicator--js\s*\{[^}]*transition:([^;]*);/);
             expect(block).not.toBeNull();
             const legs = block![1]!
                 .split(/,(?![^(]*\))/)
                 .map((leg) => leg.trim().split(/\s+/)[0]);
-            expect(legs).toEqual(["translate", "width", "height", "background-color", "opacity"]);
+            expect(legs).toEqual(["translate", "width", "height", "opacity", "background-color"]);
             expect(block![1]).not.toMatch(/cartoon-punch/);
             for (const leg of ["translate", "width", "height"]) {
                 expect(block![1]).toMatch(
@@ -249,9 +249,9 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
             expect(sfc).not.toMatch(/deform:/);
         });
 
-        it("hover on an inactive pill tab is colour only, on the shared hover weight", () => {
+        it("hover on an inactive pill tab is colour only, to the full ink", () => {
             expect(css).toMatch(
-                /\.segmented-tab:not\(\[data-active\]\):hover\s*\{\s*color:\s*color-mix\(in oklab, var\(--muted-foreground\), var\(--foreground\) var\(--hover-ink-mix\)\);\s*\}/,
+                /\.segmented-tab:not\(\[data-active\]\):hover\s*\{\s*color:\s*var\(--foreground\);\s*\}/,
             );
             const tokens = readFileSync(
                 join(process.cwd(), "src/styles/tokens/color-radius.css"),

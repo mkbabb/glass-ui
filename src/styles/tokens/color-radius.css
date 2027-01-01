@@ -75,7 +75,9 @@
        lifted ~~hsl(24 8% 16%)~~ [2026-09-22 · O-32 §2.2: hsl(26 22% 17%), dark-arm.css]
        (NOT re-warmed here — the dark register is its work).
        Bounded: the cream family, never a tinted cast (the triumvirate bar). */
-    --card: hsl(30 85% 96%);
+    /* 97%, one point over the value above: the light veil is this colour
+       (tokens/glass.css), and at 96% a plate over the page read a shade under it. */
+    --card: hsl(30 85% 97%);
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
@@ -100,8 +102,7 @@
 
     /* `--border` and `--input` are hairlines (about 1.9:1 on the page): never a control's
        only boundary. A control's own edge is the perimeter ink, `--ink-perimeter` below:
-       3:1 on the page, and under it against a light glass plate, so a plate that seats
-       controls carries the rung at 0.55 (glass/glass-capsule.css). */
+       3:1 on the page and on every light plate. */
     --border: var(--neutral-4);
     --input: var(--neutral-4);
 
@@ -111,7 +112,7 @@
        PROPORTION §1.2: the divider ink is the warm `rgb(28,25,23)` (== --foreground,
        `hsl(24 10% 10%)`) at EVERY rung. 1px always — 277 of 277 borders in one
        category are already 1px; no second weight is minted. What varies is α, and it
-       varies on ONE ratio: seam : edge : perimeter = 1 : 2 : 6.
+       varies by rung: seam 0.08, edge 0.16, perimeter 0.55.
 
        These are BARE α SCALARS (<number>), never pre-composed colors. §1.2 names one
        ink at three alphas, so composition is the reader's job —
@@ -125,21 +126,19 @@
          gap   20 (--space-family)  → seam
          gap ≤ 12 (--space-body)    → edge
        Control perimeter and focus ring are GAP-INDEPENDENT, because WCAG 1.4.11 does
-       not care what is beside them: 0.48 on the page. Against a light glass plate 0.48
-       reads under 3:1, so a plate that seats controls carries the rung at 0.55
-       (glass/glass-capsule.css): the rung moves, and every edge that reads it moves
-       with it. A control on a glass plate that seats nothing still reads 0.48.
+       not care what is beside them: 0.55, which reads 3:1 on the page and on a light
+       plate over any ground.
 
        DERIVATIONS, NOT MEMBERS (do NOT mint a token for either — §6 is 6 net):
          · the "both" fill rung = --fill-hover + --fill-selected = 0.17
-         · the *indicator* = 2px @ 0.24 — the perimeter rung spread over 2px: same ink
-           mass (2 × 0.24 == 0.48), twice the height, because it must be findable
+         · the *indicator* = 2px @ 0.24 — close to half the perimeter rung over 2px,
+           twice the height, because it must be findable
            along a 1288px run.
 
        `--border` RETIRES as a divider ink (it stays a SURFACE token above). Tan at
        α1.0 computes dip 47.5 / ~~contrast 1.28:1~~ [2026-09-22 · O-32 §2.2: that
        figure reproduces on no token ground; as a token pair `--border`
-       computes 1.87:1 on --card and 1.94:1 on --background] — it fails 3:1 for a
+       computes 1.90:1 on --card and 1.94:1 on --background] — it fails 3:1 for a
        control perimeter and is 1.43× the plate edge for a grouping line. It sits
        between two rungs and belongs to neither; two inks is a second colour system.
 
@@ -151,7 +150,7 @@
        against no measurement. */
     --ink-seam: 0.08;      /* in-content rule · group ↔ group · a FLUSH plate's own edge (break-even 0.0705) */
     --ink-edge: 0.16;      /* a FLOATING plate's boundary — where a drop shadow sits outside it */
-    --ink-perimeter: 0.48; /* a control's own edge · the selection indicator — 3.0:1 on the page */
+    --ink-perimeter: 0.55; /* a control's own edge · the selection indicator — 3:1 on the page and on a light plate */
 
     /* §1.3 FILL — the channel the stroke ladder does not cover. Same ink.
        Where a glyph or a stroke CO-carries the state, these two rungs suffice. Where
@@ -258,23 +257,20 @@
        Only `--constellation-accent` (the anomaly tint) stays a CONSUMER preset
        (slides aliases it to `--ncsu-red`); the library ships a neutral default.
 
-       PLAIN-hsl LITERALS, per arm — NEVER `light-dark()` and NEVER a
-       `var(--neutral-*)`/`var(--foreground)`/`var(--border)`/`var(--card)`
-       alias. Canvas2D silently REJECTS a `light-dark()` value into
-       `strokeStyle`/`fillStyle` (the 86.3%-red-splatter cardinal defect),
-       and the rejection is identical whether the value is a literal
-       `light-dark(…)` OR a `var()` that RESOLVES to one — so the constellation
-       tokens are plain-hsl LEAVES, the `:root` vs `.dark` cascade carrying two
-       literals. `proof:constellation-tokens` clause (c) machine-locks this
-       (the no-`light-dark(`-substring NOR transitive-`var()` static assertion).
+       No `light-dark()` here: Canvas2D rejects one in `strokeStyle` and `fillStyle`, and reads
+       black or the last colour. Each arm sets `--ground-ink` to one colour, and the field reads
+       the resolved value.
        ═══════════════════════════════════════════════ */
-    /* Node tones — readable on the warm-cream ground. The two-tone split (the
-       `dim` half rides `-node-dim`). Warm-grey ink, NOT a neutral-ladder alias. */
-    --constellation-node:      hsl(36 8% 46%);
-    --constellation-node-dim:  hsl(36 8% 60%);
-    /* Edge hairline stroke — warm near-black on cream (the plain-hsl complement
-       the slides deck reads to fix the `--foreground` light-dark() leak). */
-    --constellation-line:      hsl(24 14% 14%);
+    /* The ground's ink, for a Constellation and GridPaper: the paper's own hue, deeper. Its
+       strength is not set here. Each part draws it at the opacity that stands a set contrast off
+       the paper and leaves the page's words 4.5 to 1 over it (`components/grounds/law.ts`). A
+       site sets the hue. `--ground-paper` is the page's `--background` unless a site sets it. */
+    --ground-ink: oklch(0.50 0.085 64);
+    /* The middle node's dot; a far one is 0.7 of it and a near one 1.4. */
+    --constellation-node-size: 4px;
+    --constellation-node:      var(--ground-ink);
+    --constellation-node-dim:  var(--ground-ink);
+    --constellation-line:      var(--ground-ink);
     /* Anomaly tint — NEUTRAL library default (a desaturated warm accent). The
        consumer overrides this (slides → `--ncsu-red`); the library does NOT
        bake a brand hue. This is the single consumer-preset boundary. */
@@ -284,10 +280,8 @@
        the focus-proximity edge reads a touch stronger. */
     --constellation-edge-alpha:          0.22;
     --constellation-edge-focus-alpha:  0.34;
-    /* §7 field-yields-to-type translucency knob — the legible-but-RECESSIVE
-       MIDPOINT, NOT max-legibility. On cream the node tones already read, so the
-       field recedes further: BELOW the slides 0.92 max-legibility reference. */
-    --constellation-alpha:               0.80;
+    /* The whole field's strength, over the opacity the paper and the page's words allow it. */
+    --constellation-alpha:               1;
     /* ACCENT-edge skin weights — the flagged-node EDGE legibility
        set the optional `drawEdges(…, accentIndex)` pass reads. `--constellation-accent`
        (above) is the edge TINT; `-edge-floor` is the neutral-edge alpha MINIMUM so a
@@ -343,7 +337,7 @@
     --section-color-2:  oklch(0.484 0.163 265.5);  /* indigo */
     --section-color-3:  oklch(0.542 0.089 222.8);  /* teal-cyan  — the thinnest rung over the floor; untouched */
     --section-color-4:  oklch(0.521 0.088 171.1);  /* forest     — L 0.551 → 0.521 (was 4.27). --viz-green tracks it. */
-    --section-color-5:  oklch(0.530 0.124 69.6);   /* amber — #13: the safeAccentColor-derived value (~~5.11:1~~ [2026-09-17 · O-20 B-7: 5.02:1 — the retune landed the value, the figure beside it was never re-derived] vs the warm-cream card; the dark arm already clears ~~8.07:1~~ [2026-09-17 · O-20 residue: 7.72:1 — the figure was never derived; §5 holds it now] so it stays). --viz-amber auto-tracks; fourier's :root override deletes on adopt. */
+    --section-color-5:  oklch(0.530 0.124 69.6);   /* amber — #13: the safeAccentColor-derived value (~~5.11:1~~ [2026-09-17 · O-20 B-7: 5.12:1 — the retune landed the value, the figure beside it was never re-derived] vs the warm-cream card; the dark arm already clears ~~8.07:1~~ [2026-09-17 · O-20 residue: 7.72:1 — the figure was never derived; §5 holds it now] so it stays). --viz-amber auto-tracks; fourier's :root override deletes on adopt. */
     --section-color-6:  oklch(0.549 0.201 30.4);   /* tomato-red — L 0.579 → 0.549 (was 4.39) */
     --section-color-7:  oklch(0.532 0.180 317.5);  /* violet     — the tinted eyebrow's default rung */
     --section-color-8:  oklch(0.520 0.176 8.4);    /* ruby */
@@ -367,8 +361,9 @@
     --viz-green:     var(--section-color-4);
 
     /* Semantic UI accents */
-    --tier-featured: oklch(0.841 0.173 84.2);
-    --tier-saved:    oklch(0.676 0.176 252.3);
+    /* The two tiers are words as well as marks: 5:1 on the page under a 10% amber wash. */
+    --tier-featured: oklch(0.500 0.103 84.2);
+    --tier-saved:    oklch(0.500 0.150 252.3);
     --like:          oklch(0.633 0.200 24.9);
     --success:       oklch(0.600 0.192 149.5);
     --warning:       oklch(0.635 0.165 70.6);
@@ -397,8 +392,8 @@
        against the card, and the light success and warning plates missed it. Both drop
        L on the B-7 recipe, hue and chroma kept (success 0.720 → 0.600, warning 0.770 →
        0.635); the dark arm already clears and does not move. The struck rows, re-derived:
-         success  dark ink 4.91  ·  white ink 3.42  ·  over --card 3.30
-         warning  dark ink 4.96  ·  white ink 3.39  ·  over --card 3.27
+         success  dark ink 4.91  ·  white ink 3.42  ·  over --card 3.36
+         warning  dark ink 4.96  ·  white ink 3.39  ·  over --card 3.33
        The dark ink still wins both, so the polarity holds.] */
     --success-foreground: hsl(24 10% 10%);
     --warning-foreground: hsl(24 10% 10%);

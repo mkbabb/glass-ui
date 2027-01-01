@@ -55,11 +55,11 @@
 @keyframes dock-in {
     from {
         opacity: 0;
-        transform: translateY(14px) scale(0.96);
+        transform: translateY(14px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
@@ -273,31 +273,26 @@
  * (`useSpringMount`) is also untouched — a legitimate iOS-physics variant, not a
  * duplicate of this fade.
  *
- * Baseline: `@starting-style` = Widely Available; `transition-behavior:
- * allow-discrete` + `overlay` = Newly Available → adopt natively, gate the
- * whole grammar on `@supports (overlay: auto)`. A non-supporting engine shows
- * the element instantly (acceptable for a native top-layer surface; glass-ui
- * ships no JS top-layer coordinator — that is reka-ui Dialog's remit).
+ * Baseline: `@starting-style` and `transition-behavior: allow-discrete` run in Chromium,
+ * Safari and Firefox, and the whole grammar is gated on the second; an engine before it
+ * shows the element at once. Every engine fades a surface in. The fade out needs `overlay`,
+ * which is Chromium's alone and holds a closing surface in the top layer: elsewhere it
+ * would lose its place as it faded, so it closes at once, where it stands.
  *
  * Uses `scale:` (the longhand) not `transform: scale()` so it composes with the
  * identity-base transform work and does not mint a stacking context. Every
  * visual axis reads a `--top-layer-*` token from the top-layer token group.
  */
 @layer components {
-    @supports (overlay: auto) {
+    @supports (transition-behavior: allow-discrete) {
         /* Base (closed / exit) + the transition list. `allow-discrete` MUST come
          * after the property longhands, never negated. */
         .glass-top-layer[popover],
         dialog.glass-top-layer {
             opacity: 0;
             scale: var(--top-layer-enter-scale, 0.96);
-            /* Coupled blur-settle decongestion (the iOS
-               "light-bending modulation" arrival). The surface's OWN pixels decongest
-               `filter: blur(--top-layer-enter-blur)` → `blur(0)` AS it blooms (a `filter`
-               radius interp is compositor-safe; it rides the surface's pixels, so it does
-               NOT fight the resting glass-tier `backdrop-filter` plate blur). This is the
-               twin of the `.glass-reveal` recipe's blur leg in glass/reveal.css. */
-            filter: blur(var(--top-layer-enter-blur, 4px));
+            /* The surface enters sharp: `--top-layer-enter-blur` rests at 0px. */
+            filter: blur(var(--top-layer-enter-blur, 0px));
             transition-property: opacity, scale, filter, display, overlay;
             /* The native `.glass-top-layer`
                @starting-style enter is FOLDED onto the `enter-overlay` register bundle (the
@@ -306,8 +301,8 @@
                + spring (`--enter-overlay-spring`) — the `bloom` row, read by name;
                the scale/blur re-point to the register via the `--top-layer-enter-*` tokens
                (scroll-tokens.css). There is no independent celebration clock:
-               the native dialog/popover enter matches the reka Dialog enter. The blur
-               decongest keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
+               the native dialog/popover enter matches the reka Dialog enter. The filter leg
+               keeps the no-overshoot `--ease-out` (EFFECTS), while scale uses the
                register spring (SPATIAL); being a bezier, it runs a length of its own, 0.3 s
                (scaled by `--motion-tempo`), so it lands before the `bloom` row's 0.37 s.
                Hover-triggered Popover inherits the folded recipe. */
@@ -317,6 +312,14 @@
             transition-timing-function: var(--enter-overlay-spring), var(--enter-overlay-spring),
                 var(--ease-out), linear, linear;
             transition-behavior: allow-discrete;
+        }
+
+        /* No `display` leg without `overlay`: Firefox would hold the box, out of place. */
+        @supports not (overlay: auto) {
+            .glass-top-layer[popover],
+            dialog.glass-top-layer {
+                transition-property: opacity, scale, filter;
+            }
         }
 
         /* Open state + `@starting-style` entry (starting-style AFTER the open
@@ -329,7 +332,7 @@
             @starting-style {
                 opacity: 0;
                 scale: var(--top-layer-enter-scale, 0.96);
-                filter: blur(var(--top-layer-enter-blur, 4px));
+                filter: blur(var(--top-layer-enter-blur, 0px));
             }
         }
 

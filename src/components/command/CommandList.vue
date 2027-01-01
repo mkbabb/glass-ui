@@ -7,6 +7,7 @@ import {
     injectDialogRootContext,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { provideRowList } from "../_shared/menu/rowList";
 import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
 import type { ComboboxListEmits } from "../_shared/selection";
 import type { CommandListProps } from "./types";
@@ -25,6 +26,7 @@ const props = withDefaults(defineProps<CommandListProps>(), { surface: "glass" }
 const emit = defineEmits<ComboboxListEmits>();
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => ({ ...attrs }));
+provideRowList();
 
 /* The third stampless surface (with the hint and the submenu). A dock-anchored
    command palette's own list read as foreign DOM to the dock's click-away, so
@@ -46,6 +48,27 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
    no focus moved, and no scroll but its own. */
 const listRef = ref();
 const comboboxRoot = injectComboboxRootContext(null);
+
+/* THE PAGE STAYS READABLE BESIDE THE LIST. reka marks everything outside an open combobox
+   `aria-hidden`, and an inline palette is open for as long as it is on the page, so a
+   screen reader lost the rest of the page. A dialog that holds a palette hides the page
+   itself. reka's list watches the root's element for this and only this; given one that is
+   not a ref, it hides nothing, and every other reader of the element still has it. */
+if (comboboxRoot) {
+    const root = comboboxRoot.parentElement;
+    comboboxRoot.parentElement = {
+        get value() {
+            return root.value;
+        },
+    } as typeof root;
+}
+
+/* The list is named by its field, unless the site names it. */
+const listName = computed(() => {
+    if (attrs["aria-label"] || attrs["aria-labelledby"]) return undefined;
+    const input = comboboxRoot?.inputElement.value;
+    return input?.getAttribute("aria-label") || input?.labels?.[0]?.textContent?.trim() || input?.placeholder || undefined;
+});
 const onEscapeKeyDown = useLayerEscape({
     open: () => comboboxRoot?.open.value ?? false,
     element: () => unrefElement(listRef),
@@ -81,6 +104,7 @@ function revealChecked(list: HTMLElement): void {
        node between a listbox and its options is a node the a11y tree has to walk. -->
     <RekaComboboxContent
         ref="listRef"
+        :aria-label="listName"
         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
         data-slot="command-list"
         data-fade-start

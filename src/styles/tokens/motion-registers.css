@@ -20,8 +20,8 @@
    stated nowhere here.
    | register        | spring row | scale-from | blur  | rise  |
    |-----------------|------------|------------|-------|-------|
-   | enter-overlay   | bloom      | 0.94       | 6px   | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT: an entrance, so it rides a row that lands without passing its rest. Blur is the dominant overlay channel.
-   | enter-menu      | present    | 0.96       | 2px   | 0.5rem|  dropdown/select/combobox/command — the anchored materialization, born from its anchor and landing dead.
+   | enter-overlay   | bloom      | 0.94       | 0     | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT: an entrance, so it rides a row that lands without passing its rest.
+   | enter-menu      | present    | 0.96       | 0     | 0.5rem|  dropdown/select/combobox/command — the anchored materialization, born from its anchor and landing dead.
    | enter-tooltip   | (bezier)   | 0.97       | 0     | 0     |  tooltip/hover-card — an annotation has no mass, so it takes `--ease-out-expo`, not a spring.
 
    Toast rides `enter-overlay` too (F20 parity) — the same spring/scale/exit contract
@@ -32,7 +32,7 @@
    |-----------------|------------|------------------------|
    | route           | present    | duration               |  the chrome-only cut: nothing is continuous, so the whole transition is the alpha-conserving root cross-fade.
    | zoom            | bloom      | duration               |  forward into the tapped cell: a room-sized growth that lands without passing its rest.
-   | lateral         | dock       | duration               |  sibling to sibling: an opaque card swap; the world does not move.
+   | lateral         | bloom      | duration               |  sibling to sibling: the arriving card slides in whole from its side on the page clock, and the leaving one recedes behind it on the page's exit clock; the world does not move.
    | collapse        | (bezier)   | bloom exit-duration    |  back out: `--ease-in`, never a spring, on the exit reader of the row it reverses.
 
    This block is a MIRROR of `composables/motion/route/routeGrammar.ts`, not a second
@@ -70,15 +70,15 @@
     --enter-overlay-spring: var(--spring-bloom);
     --enter-overlay-clock: var(--spring-bloom-duration);
     --enter-overlay-scale: 0.94;
-    /* Blur is the dominant overlay channel — 4px → 6px. */
-    --enter-overlay-blur: 6px;
+    /* A surface enters sharp. */
+    --enter-overlay-blur: 0px;
     --enter-overlay-slide: 0.5rem;
 
     /* ── enter-menu — dropdown / select / combobox / command ── */
     --enter-menu-spring: var(--spring-present);
     --enter-menu-clock: var(--spring-present-duration);
     --enter-menu-scale: 0.96;
-    --enter-menu-blur: 2px;
+    --enter-menu-blur: 0px;
     --enter-menu-slide: 0.5rem;
 
     /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ──
@@ -100,8 +100,13 @@
     --route-route-clock: var(--spring-present-duration);
     --route-zoom-spring: var(--spring-bloom);
     --route-zoom-clock: var(--spring-bloom-duration);
-    --route-lateral-spring: var(--spring-dock);
-    --route-lateral-clock: var(--spring-dock-duration);
+    /* The page's two clocks. A crossing between siblings starts and ends on the first, and
+       what leaves goes on the second. A site that carries a part of its own across reads
+       them, so the crossing has one end. */
+    --route-page-clock: var(--route-lateral-clock);
+    --route-page-exit-clock: var(--spring-bloom-exit-duration);
+    --route-lateral-spring: var(--spring-bloom);
+    --route-lateral-clock: var(--spring-bloom-duration);
     /* An exit is never a spring (§7), and it rides the exit reader of the row it
        reverses — `zoom`'s — so a recede cannot outlast the arrival it undoes. */
     --route-collapse-spring: var(--ease-in);
@@ -141,12 +146,12 @@
     --route-world-dim: 0.55;
     --route-world-travel: calc(var(--route-parallax) * 100lvb);
     /* The lateral card swap. The departing card recedes in place: it shrinks to
-       `--route-card-recede`, and that is its one motion. The arriving card travels
-       `--route-card-travel` from the destination's side and grows from
-       `--route-card-enter-scale`. Nothing fades. */
+       `--route-card-recede`, and that is its one motion. The arriving card is opaque and travels
+       `--route-card-travel` from the destination's side at its own size
+       (`--route-card-enter-scale`), its one motion. */
     --route-card-recede: 0.94;
     --route-card-travel: min(6rem, 24vw);
-    --route-card-enter-scale: 0.98;
+    --route-card-enter-scale: 1;
 
     /* ── Named exit clock ──
        The overlay register's recede reads the exit clock DERIVED from the row it
@@ -197,6 +202,13 @@
     --engage-control-engage-release: 180ms;
     --engage-signal-decay-attack: 40ms;
     --engage-signal-decay-release: 220ms;
+}
+
+/* Forward is the inline end, so a right-to-left page mirrors a lateral crossing. */
+@layer components {
+    :root:dir(rtl) {
+        --route-inline-sign: -1;
+    }
 }
 
 /* Under Reduce Motion a release is a fade like any other, so it runs 150 ms or less. The

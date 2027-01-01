@@ -2,16 +2,16 @@
 import { computed, useTemplateRef, watch } from "vue";
 import { type ConstellationProps } from "./constellationField";
 import { useConstellation } from "./composables/useConstellation";
-import { useRoutePointer } from "../../composables/motion/pointer/useRoutePointer";
 import { cn } from "../_shared/class-names";
 import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
 
 /**
  * Constellation — a slow, geometric proximity-graph lattice rendered on the
- * Canvas2D substrate. Nodes drift and bounce; near nodes link with distance-falloff
- * hairlines; the web leans toward the cursor and a flick fires a focal burst. It
+ * Canvas2D substrate. Nodes are laid evenly and turn slowly round their homes; near nodes
+ * link with distance-falloff hairlines, and lean a few px toward the pointer. It
  * composes `useCanvas2D` over the shared lifecycle leaf, inheriting offscreen and
  * tab-hidden parking plus the reduced-motion static frame without a local scheduler.
  *
@@ -41,8 +41,8 @@ const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
  * auto-derive needs.
  */
 const props = withDefaults(defineProps<ConstellationProps>(), {
-    count: 64,
-    link: 132,
+    fit: "meet",
+    degree: 3,
     pointerReactive: true,
     warpOnClick: false,
     wander: false,
@@ -59,22 +59,6 @@ const props = withDefaults(defineProps<ConstellationProps>(), {
 const hostRef = useTemplateRef<HTMLElement>("hostRef");
 const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 
-// Interactive-background behavior follows the FourierField
-// pattern). A full-bleed `pointer-events:none` background cannot listen for its own
-// pointer, so it reads the route chassis's ONE window broadcaster (provided by the route
-// chassis — `StoryHero`) and feeds a SUBTLE well over the shared field. The broadcaster is
-// reused when an ancestor already provided one (one listener per route). The route read is
-// built ONLY for a background (`backgroundInteractive`); a foreground demo owns its own host
-// listeners, so it stays undefined there and the field is host-driven as before.
-const route = useRoutePointer();
-const routePointer = props.backgroundInteractive
-    ? () => ({
-          x: route.pointer.value.x,
-          y: route.pointer.value.y,
-          active: route.active.value,
-      })
-    : undefined;
-
 const interactive = computed(
     () => !props.backgroundInteractive && (props.warpOnClick || !!props.gravityWell),
 );
@@ -86,16 +70,19 @@ const interactionLabel = computed(() =>
           : "Move the constellation focal point",
 );
 
-const expose = useConstellation(props, hostRef, canvasRef, { routePointer });
+const expose = useConstellation(props, hostRef, canvasRef);
 watch(expose.rendererStatus, (status) => emit("rendererStatus", status), {
     immediate: true,
     flush: "sync",
 });
 defineExpose(expose);
+
+installPress();
 </script>
 
 <template>
     <div
+        :data-engagement="interactive ? 'pressed' : 'ambient'"
         ref="hostRef"
         :class="cn('constellation', props.class)"
         :role="interactive ? 'button' : undefined"
@@ -149,6 +136,13 @@ defineExpose(expose);
         position: relative;
         inline-size: 100%;
         block-size: 100%;
+    }
+
+    /* Lines a reader asked for more contrast against, or whose colours the system sets. */
+    @media (forced-colors: active), (prefers-contrast: more) {
+        .constellation-canvas {
+            visibility: hidden;
+        }
     }
 
     .constellation-canvas {

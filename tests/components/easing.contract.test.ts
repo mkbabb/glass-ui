@@ -99,6 +99,27 @@ describe("EasingPicker product contract", () => {
         wrapper.unmount();
     });
 
+    it("answers its four props: initial, playback, label and surface", () => {
+        const wrapper = mount(EasingPicker, {
+            props: {
+                initial: { points: [0.3, 0.2, 0.4, 0.9] },
+                playback: false,
+                label: "Entrance curve",
+                surface: "bare",
+            },
+        });
+        expect(wrapper.get("code").text()).toBe("cubic-bezier(0.3, 0.2, 0.4, 0.9)");
+        expect(wrapper.html()).toContain("Entrance curve");
+        expect(wrapper.attributes("data-surface")).toBe("bare");
+        expect(wrapper.classes()).not.toContain("glass-resting");
+        expect(wrapper.text()).not.toContain("Preview");
+        const plain = mount(EasingPicker);
+        expect(plain.classes()).toContain("glass-resting");
+        expect(plain.text()).toContain("Preview");
+        wrapper.unmount();
+        plain.unmount();
+    });
+
     it("normalizes externally supplied authoring bounds before writing them back", () => {
         const updates: EasingPickerValue[] = [];
         const wrapper = mount(EasingPicker, {
@@ -705,17 +726,8 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
         expect(ink().classes()).toContain("[clip-path:inset(-60%_104%_-60%_-2%)]");
         // The UN-draw is instant; only the DRAW carries the clock.
         expect(ink().classes()).toContain("duration-0");
-        // The GHOST is the other reading held back; a ghost that swept itself in
-        // would be announcing something it is deliberately not saying.
-        const ghost = wrapper
-            .get('[data-slot="easing-curve-stroke"][data-tone="ghost"]')
-            .classes()
-            .join(" ");
-        expect(ghost).not.toContain("[clip-path:");
-        // …and it carries no CLOCK either: a transition-property on an element with
-        // nothing to interpolate is the dead declaration this lane refused a
-        // `container-type` for.
-        expect(ghost).not.toContain("transition-");
+        // One stroke: the mode being edited draws, and no second mode sits behind it.
+        expect(wrapper.findAll('[data-slot="easing-curve-stroke"]')).toHaveLength(1);
         // The dashoffset arm is REFUSED on measurement, not on taste: every stroke in
         // this lane carries `vector-effect`, and Chrome does not gate the paint by
         // `stroke-dashoffset` under it (§11). A dead mechanism is worse than none.

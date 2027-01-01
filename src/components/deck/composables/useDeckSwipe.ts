@@ -1,3 +1,4 @@
+import { isRtl } from "../../../composables/dom/useDirection";
 import { onBeforeUnmount, onMounted, toValue, type Ref } from "vue";
 import type { DeckMoves } from "./useDeckKeyboard";
 import type { DeckAxis } from "../types";
@@ -53,7 +54,8 @@ export function useDeckSwipe(
         const across = vertical ? dx : dy;
         if (Math.abs(along) < threshold) return;
         if (Math.abs(along) <= Math.abs(across)) return; // axis dominance
-        if (along < 0) deck.next();
+        const forward = vertical || !isRtl(host.value) ? along < 0 : along > 0;
+        if (forward) deck.next();
         else deck.prev();
     }
 

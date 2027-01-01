@@ -27,6 +27,7 @@ import {
     type LeadTrailEdges,
 } from "../../composables/motion/morph/useLeadTrail";
 import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
+import { useDirection } from "../../composables/dom/useDirection";
 import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 
 /** Fallback pip diameter (px) when the rail has not laid out yet. */
@@ -75,7 +76,7 @@ export interface UsePagerWormRefs {
 interface RailGeometry {
     /** The on-axis centre of the FIRST shown cell, relative to the worm layer. */
     origin: number;
-    /** The distance between adjacent cell centres. */
+    /** From one cell's centre to the next one's: negative where the row runs from the right. */
     pitch: number;
     /** The pip diameter — the worm body's D. */
     dot: number;
@@ -124,8 +125,10 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
 
         geometry.origin = centreOf(first);
 
-        const second = list.length > 1 ? bedDotEls.get(list[1]!) : undefined;
-        if (second) geometry.pitch = centreOf(second) - geometry.origin;
+        // Over the whole row: `offsetLeft` rounds, and one cell's rounding taken `n` times
+        // set the worm off its dot.
+        const last = list.length > 1 ? bedDotEls.get(list[list.length - 1]!) : undefined;
+        if (last) geometry.pitch = (centreOf(last) - geometry.origin) / (list.length - 1);
         if (!geometry.pitch) geometry.pitch = DEFAULT_PITCH_PX;
 
         // The pip diameter is measured in px off a worm body's own box, which
@@ -173,7 +176,7 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
     /** The live elongation ceiling — the band, off the hop actually in flight. */
     let span = 0;
     function ceil(): number {
-        return elongationCeil(span, geometry.pitch);
+        return elongationCeil(span, Math.abs(geometry.pitch));
     }
 
     // ENGAGE-ONLY COMPOSITOR HINT. A permanent `will-change` is a permanent layer
@@ -201,7 +204,7 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
         const cA = edges.lo;
         const cB = edges.hi;
 
-        liquidSquish.squish(geometry.pitch > 0 ? gap / geometry.pitch : 0);
+        liquidSquish.squish(gap / Math.abs(geometry.pitch));
         layer.style.setProperty("--stretch", liquidSquish.stretch.value.toFixed(4));
 
         bodyA.style.translate = translatePx(cA, vert);
@@ -260,6 +263,10 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
             measure();
             driveActive();
         });
+    });
+    // A rail that turns keeps its size, so no resize says its cells changed places.
+    watch(useDirection(() => rootEl.value), () => {
+        void nextTick(seatActive);
     });
     useResizeObserver(rootEl, () => {
         void nextTick(seatActive);

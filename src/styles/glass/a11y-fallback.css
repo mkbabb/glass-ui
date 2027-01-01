@@ -10,17 +10,17 @@
    glass surface — current and future — flattens with no per-rung enumeration. The
    grain kill stays (it sits off the level axis).
 
-   An edge is a border of the ink, so no white inset is left to kill here. */
+   THE RIM RIDES THE SAME KNOB, and that is why no white-inset kill is enumerated here.
+   `--glass-rim-top`/`--glass-rim-bottom` scale their alphas by `--glass-level`
+   (tokens/glass-fx.css, tokens/dark-arm.css), so the material's edge dies with the
+   material — including under `forced-colors`, which sets the same knob. Re-zeroing a
+   named shadow token in this bracket would work only for the tokens someone remembered
+   to list; the level term works for every surface that reads the rim, which is all of
+   them. */
 @media (prefers-reduced-transparency: reduce) {
     :root {
         --glass-level: 0;
         --glass-grain-opacity: 0;
-    }
-    /* The dock's level reaches the dock and a matching plate through its token, on every
-       element its dark line sets it (tokens/glass.css). */
-    :root,
-    .dark {
-        --glass-level-dock: 0;
     }
 }
 /* ── The level's clock ──────────
@@ -54,24 +54,24 @@
    bracket of their own answer the attribute with a twin of it, and the deep rung and
    the veil, which hold their blur at their own element, take `none` there by the same
    query (glass/deep.css). `data-surface="opaque"` is a different thing: it paints the
-   one element that carries it as a card. */
-:root[data-glass="opaque"] {
+   one element that carries it as a card.
+
+   `data-glass-power="low"` on `<html>` takes the same path, by the same rules. It is a
+   reading of the machine and not a choice: `glassPowerSyncScript()` (the `./dark`
+   subpath) writes it before first paint where the browser has no GPU to composite with,
+   and there one blurred full-bleed plate halves the frame rate. A site that never runs
+   the script never carries the mark. */
+:root[data-glass="opaque"],
+:root[data-glass-power="low"] {
     --glass-level: 0;
-    /* The dock's own level (tokens/glass.css), as in the bracket above. The dock eases it and
-       drops its blur at 0 (dock/styles/adaptive-legibility.css). */
-    --glass-level-dock: 0;
     --glass-grain-opacity: 0;
     --glass-under-shadow-quiet: 0 0 0 0 transparent;
     --glass-under-shadow-default: 0 0 0 0 transparent;
     --glass-under-shadow-vivid: 0 0 0 0 transparent;
 }
 @layer components {
-    /* A dock under a `.dark` of its own reads that element's level: it takes 0 itself. */
-    :root[data-glass="opaque"] .glass-dock {
-        --glass-level-dock: 0;
-    }
     @container style(--glass-level: 0) {
-        :where(:root[data-glass="opaque"]) > body {
+        :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) > body {
             --glass-blur-wash: none;
             --glass-blur-quiet: none;
             --glass-blur-resting: none;
@@ -93,10 +93,6 @@
    and the level IS the mix. The separate tint-darken this bracket used to add was a
    second writer pushing the same plate the same direction. */
 @media (prefers-contrast: more) {
-    :root,
-    .dark {
-        --glass-level-dock: 0.3;
-    }
     :root {
         --glass-level: 0.3;
         /* Definition is the MID rung of the SAME
@@ -160,8 +156,10 @@
             background: Canvas;
         }
 
-        /* The decorative catch-light (`::before` of a rung, dock control or glass Button) paints nothing
+        /* The decorative catch-light (`::before`: the opt-in `.glass-specular-track`,
+           and the state light on a rung, dock control or glass Button) paints nothing
            meaningful once chroma collapses — yield it entirely. */
+        .glass-specular-track::before,
         :is(
                 .glass-wash,
                 .glass-quiet,

@@ -13,6 +13,8 @@ export function useGrowHost(o: {
     open: () => boolean;
     trigger: () => HTMLElement | null | undefined;
     side: () => string;
+    /** The class of the rung it was opened on (`useRung`). */
+    rung: () => string;
 }): {
     on: ComputedRef<boolean>;
     lender: Readonly<ShallowRef<Lender | null>>;
@@ -27,7 +29,7 @@ export function useGrowHost(o: {
         o.open,
         (open) => {
             const trigger = o.trigger();
-            if (open) lender.value = grows() && trigger ? lenderOf(trigger) : null;
+            if (open) lender.value = trigger && grows(trigger) ? lenderOf(trigger) : null;
         },
         { immediate: true, flush: "sync" },
     );
@@ -39,7 +41,7 @@ export function useGrowHost(o: {
         host: ({ class: _class, "data-reveal": _reveal, ...rest }) => ({
             ...rest,
             "data-seats": undefined,
-            class: "grow-surface z-popover",
+            class: `grow-surface ${o.rung()}`,
             style: undefined,
         }),
         body: (attrs, style) => ({

@@ -53,14 +53,14 @@
 // C20. Suppression in neither direction; an allowlist only suppresses one way.
 //
 // ON `unbound`. [2026-08-08 · BK #65 — the figures are re-measured at the binding cut;
-// the prose stands, ~~51~~ **45** of 60 doc seats carry no executable of that name
+// the prose stands, ~~51~~ ~~45~~ **46** of 60 doc seats carry no executable of that name
 // (13 bound + 2 arm-only + 45 = 60), and #65's five cursor-named binds are what moved it
 // from 50.] That is a REPORTED FIGURE, not a failure: driving it to zero would mean
 // minting gate names into code, which is precisely the gates-abrogation mandate's
 // forbidden class. #65 RULED the strike-or-name question by MEASUREMENT rather than
 // argument: `nameIsLive` over `git ls-files tests scripts` finds a live-name executable
 // for 19 of the 50 that were unbound at HEAD, of which one (`AURORA`, a one-word seat
-// name matching `scripts/profile-bundle.mjs`) is a demonstrated false positive. Five were
+// name a script's prose matched) is a demonstrated false positive. Five were
 // bound here on a cursor route; the rest await a per-seat live-title read, and NONE is
 // bound on the scan alone.
 // What this script DOES fail on is a binding that was CLAIMED and is not there — a seat
@@ -144,12 +144,11 @@ export const ROSTER_MD_PATH =
 // is read off the shipped sheet by `tests/styles/spring-curves.test.ts`. The ids are kept,
 // so both semantic-class digests stand.
 //
-// [2026-12-31 · 12.0.0-dock.1, the room's corner] Moved `d7321c82…` → `5855101c…` by one row,
-// `radius.dialog.card-bind`: a dialog's corner is the surface's and the mark, 28 px, and no
-// longer the card's. The row names the test that holds it. Its id is kept, so both
-// semantic-class digests stand.
+// [2026-12-31 · 11.5.0, the corners] Moved `d7321c82…` → `42ab7bd3…` by one row:
+// `radius.dialog.card-bind`. A Dialog's corner is the surface and the mark, 28px, where it
+// was the card's own, and its check is named for that. The id is kept.
 export const PINNED_ROSTER_SHA256 =
-    "5855101c3bd9481c12b29c9d9b6957a2bb12293d4ca1b5bb6ac7805c7505047a";
+    "42ab7bd38c04e8c4bc32584bce415bc4ae512406c8a657511431d1c65a73b402";
 
 // The declared budget, now itself CHECKED against §B.5's heading, family table and sum
 // line rather than standing as the only independent record of the ceiling.

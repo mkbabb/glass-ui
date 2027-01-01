@@ -170,12 +170,30 @@ describe("the expanded view", () => {
         const a = mount(Slider, { props: { modelValue: [40], "aria-label": "A" }, attachTo: document.body });
         const b = mount(Slider, { props: { modelValue: [40], "aria-label": "B" }, attachTo: document.body });
         await nextTick();
-        const names = [a, b].map((w) => (w.element as HTMLElement).style.getPropertyValue("anchor-name"));
-        expect(names[0]).toMatch(/^--glass-slider-\d+$/);
+        const page = document as Document & { getAnimations?: () => Animation[] };
+        const listed = typeof page.getAnimations === "function";
+        if (!listed) page.getAnimations = () => [];
+        const names: string[] = [];
+        for (const w of [a, b]) {
+            const root = w.element as HTMLElement;
+            const body = root.querySelector<HTMLElement>(".slider-body")!;
+            const name = () => [root.style.getPropertyValue("anchor-name"), body.style.getPropertyValue("position-anchor")];
+            // At rest nothing is named: inside a fieldset Chromium drew no slider that was.
+            expect(name()).toEqual(["", ""]);
+            let open = false;
+            Object.assign(body, { showPopover: () => void (open = true), hidePopover: () => void (open = false) });
+            const matches = body.matches.bind(body);
+            body.matches = ((selector: string) => (selector === ":popover-open" ? open : matches(selector))) as typeof body.matches;
+            root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+            await new Promise((ok) => setTimeout(ok, 50));
+            expect(open).toBe(true);
+            expect(name()[0]).toMatch(/^--glass-slider-\d+$/);
+            expect(name()[1]).toBe(name()[0]);
+            names.push(name()[0]!);
+        }
+        if (!listed) delete (page as { getAnimations?: () => Animation[] }).getAnimations;
         expect(names[1]).not.toBe(names[0]);
-        for (const [i, w] of [a, b].entries()) {
-            const body = (w.element as HTMLElement).querySelector<HTMLElement>(".slider-body");
-            expect(body?.style.getPropertyValue("position-anchor")).toBe(names[i]);
+        for (const w of [a, b]) {
             w.unmount();
         }
     });

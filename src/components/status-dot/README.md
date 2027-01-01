@@ -11,6 +11,10 @@ former `Pulse` states — liveness is the `motion` axis, not a second component.
 <StatusDot state="active" size="lg" motion="off" /> <!-- static opt-down -->
 ```
 
+Good, waiting and active states are quiet: 35 % of the state's hue over the muted ink. An
+error keeps its full hue. `--feedback-state-strength: 100%`, on the mark or on any parent,
+paints every hue whole, and `--feedback-mark-color` sets a colour of your own.
+
 Omit `label` when adjacent text names the status; the dot is then explicitly decorative. A labelled
 dot emits `role="img"`. It never owns a live region — announcements belong to the enclosing
 `role="status"` line so a changing state never spawns a second live region.

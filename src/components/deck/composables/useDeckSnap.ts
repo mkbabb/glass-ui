@@ -1,5 +1,6 @@
 import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
 import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
+import { useDirection } from "../../../composables/dom/useDirection";
 import type { DeckCore } from "./useDeck";
 
 /* useDeckSnap — the substrate's INERTIAL TRAVEL arm, on the platform's own snap.
@@ -70,6 +71,17 @@ interface SnapChangeEvent extends Event {
 export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     const { strip, deck } = options;
     const feedContinuous = options.continuous !== false;
+    /** Where the strip scrolls from the right, `scrollLeft` runs from 0 down and a member's
+        start is its right edge. Every offset below is the distance from the strip's own
+        start, so the rest of this arm reads one axis in both directions. */
+    const direction = useDirection(() => strip.value);
+    const rtl = (): boolean => direction.value === "rtl" && deck.axis.value !== "vertical";
+    const lead = (el: HTMLElement): number =>
+        deck.axis.value === "vertical"
+            ? el.offsetTop
+            : rtl()
+              ? -(el.offsetLeft + el.offsetWidth)
+              : el.offsetLeft;
 
     /** The member pitch along the axis, in px, for the continuous channel only. */
     let extent = 0;
@@ -157,9 +169,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const vertical = deck.axis.value === "vertical";
         const second = kids[1];
         if (second) {
-            extent = vertical
-                ? second.offsetTop - first.offsetTop
-                : second.offsetLeft - first.offsetLeft;
+            extent = lead(second) - lead(first);
         }
         if (!extent) {
             const box = first.getBoundingClientRect();
@@ -170,7 +180,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
     function offset(): number {
         const el = strip.value;
         if (!el) return 0;
-        return deck.axis.value === "vertical" ? el.scrollTop : el.scrollLeft;
+        if (deck.axis.value === "vertical") return el.scrollTop;
+        return rtl() ? -el.scrollLeft : el.scrollLeft;
     }
 
     /** The offset that seats member `index` at the strip's start, from the members'
@@ -182,9 +193,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         const kid = kids[index];
         if (!el || !first || !kid) return 0;
         const vertical = deck.axis.value === "vertical";
-        const to = vertical ? kid.offsetTop - first.offsetTop : kid.offsetLeft - first.offsetLeft;
         const max = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
-        return Math.min(to, max);
+        return Math.min(lead(kid) - lead(first), max);
     }
 
     /** The member whose snap position the strip rests on; where the strip's end
@@ -415,7 +425,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         programmatic += 1;
         moving.value = true;
         el.scrollTo(
-            deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
+            deck.axis.value === "vertical" ? { top: to, behavior } : { left: rtl() ? -to : to, behavior },
         );
         // Release the hold once, on the platform's `scrollend` or on the floor for an
         // engine that never fires one, whichever comes first. A second release would drop
@@ -451,6 +461,11 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
         () => deck.index.value,
         (i) => i !== heading && scrollTo(i),
     );
+    // The strip turned: the same member, from the other side.
+    watch(direction, () => {
+        measure();
+        scrollTo(deck.index.value, "instant");
+    });
     watch(() => deck.total.value, () => {
         measure();
         observe();

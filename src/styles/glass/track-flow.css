@@ -53,6 +53,11 @@
         animation: track-flow var(--duration-shimmer-fast) linear infinite;
     }
 
+    /* The band runs the way the bar fills. */
+    .track-flow:dir(rtl):not([data-orientation="vertical"])::after {
+        animation-direction: reverse;
+    }
+
     /* Vertical hosts sweep the block axis; the same band, transposed. */
     .track-flow[data-orientation="vertical"]::after {
         background-image: linear-gradient(

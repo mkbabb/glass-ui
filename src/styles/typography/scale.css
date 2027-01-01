@@ -83,7 +83,7 @@
        references `"Fira Code"` first then the fallback chain. */
 
     /* Scale tokens */
-    --type-micro: 0.6875rem; /* 11px — fixed sub-control micro (NOT fluid) */
+    --type-micro: max(0.6875rem, var(--type-micro-floor)); /* 11px, 12px on touch — sub-control micro (NOT fluid) */
     /* BODY/CONTROL register (the desktop-fluid half of corpus #4):
        a GENTLE clamp() viewport base so the control/body register grows ~1-2 steps
        on a wide display (the 27" "font too small" the user flagged) WITHOUT a
@@ -100,7 +100,7 @@
         var(--type-caption-floor),
         0.71rem + 0.21vw,
         1rem
-    ); /* 12px floor, 14px on touch and below 768px (tokens/sizing.css) — --control-text-sm source */
+    ); /* 14px floor (tokens/sizing.css) — --control-text-sm source */
     --type-small: clamp(
         0.875rem,
         0.8rem + 0.25vw,
@@ -121,7 +121,8 @@
     --type-title: 2.058rem; /* 32.9px — φ^(3/2) */
     /* A Card's title: √φ above the body, off the one fluid value (23.67px at 1440). */
     --type-card-title: calc(var(--type-body) * 1.272);
-    --type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
+    /* Its floor is the title's rung, so a display line stands over a heading at every width. */
+    --type-display-1: clamp(2.058rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
     --type-display-2: clamp(2.058rem, 1.5rem + 2.2vw, 3.33rem); /* φ^(5/2) */
     /* A paired editorial interval. The kicker is derived from the headline's
        ONE fluid value, so 1/√φ holds at the clamp floor, throughout its
@@ -160,14 +161,14 @@
        The three emphatic registers each hard-coded their font-weight literal, so a
        consumer tuning the bold-letterform character (a lighter title, a heavier
        display) had to fork every @utility. These name the weight the way the size
-       ladder names --type-*: the semantic.css utilities read them; the literals are
-       byte-identical defaults (display 600, heading/title 700). The public
+       ladder names --type-*: the semantic.css utilities read them. All three rest at
+       regular: a title is told from its text by its size. The public
        --font-display-weight knob feeds the canonical internal display register so a
        consumer override reaches every display utility without a utility fork. */
-    --font-display-weight: 600;
+    --font-display-weight: 400;
     --type-weight-display: var(--font-display-weight);
-    --type-weight-heading: 700;
-    --type-weight-title: 700;
+    --type-weight-heading: 400;
+    --type-weight-title: 400;
 
     /* Line heights & letter spacing live at tokens.css §0 as the canonical
        --type-leading-* / --type-tracking-* rungs. theme.css bridges them

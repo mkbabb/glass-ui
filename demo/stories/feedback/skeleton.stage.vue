@@ -5,7 +5,7 @@ import { Skeleton } from "@glass/components/skeleton";
 </script>
 
 <template>
-    <div class="skeleton-stage" aria-busy="true" aria-label="Loading a post">
+    <div class="skeleton-stage" role="group" aria-busy="true" aria-label="Loading a post">
         <div class="skeleton-stage-author">
             <Skeleton shimmer class="size-12 shrink-0 rounded-full" />
             <div class="skeleton-stage-lines">

@@ -3,7 +3,7 @@
 // asks; the scrim weight sets the page's scrim token while this stage is mounted. The
 // page opens it on arrival, and a new dismissal or scrim opens it again, so each option
 // shows; a card mounts it closed.
-import { computed, onBeforeUnmount, ref, watch, watchEffect } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
     Dialog,
     DialogClose,
@@ -40,11 +40,13 @@ const SCRIM: Record<ScrimWeight, string | null> = {
 };
 
 // The scrim is portalled to the body, so the token is set there.
-watchEffect(() => {
+function setScrim(): void {
     const value = SCRIM[props.scrim];
     if (value) document.body.style.setProperty("--overlay-scrim", value);
     else document.body.style.removeProperty("--overlay-scrim");
-});
+}
+onMounted(setScrim);
+watch(() => props.scrim, setScrim);
 onBeforeUnmount(() => document.body.style.removeProperty("--overlay-scrim"));
 
 const trigger = computed(

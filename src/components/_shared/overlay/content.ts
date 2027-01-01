@@ -39,7 +39,9 @@ const ROLE_REVEAL: Record<OverlayRole, "tooltip" | "menu" | "overlay"> = {
  * all while the popover and the hint each spelled their own, so a dropdown
  * opened from a dock seat painted at `z-index: auto`, under `--z-dock` (atlas
  * G-2). A menu is an anchored materialization of the same register as the
- * popover panel, and it takes the same rung; a hint takes the tooltip rung.
+ * popover panel, and it takes the same rung; a hint takes the tooltip rung. A menu or a
+ * panel opened from inside a modal surface takes that surface's rung instead (`useRung`,
+ * modal-layers.ts), which its component passes as `rung`.
  */
 const ROLE_Z: Record<OverlayRole, "z-tooltip" | "z-popover"> = {
     hint: "z-tooltip",
@@ -64,6 +66,8 @@ export function overlayContentAttrs(o: {
     slot: string;
     /** The stamp pair from `useDockParticipation()`. Absent outside a dock. */
     dock?: DockPortalAttrs;
+    /** The class of the rung it was opened on (`useRung`). Absent: the role's own. */
+    rung?: string;
     /** Consumer classes, merged last so a consumer still wins. */
     class?: ClassValue;
 }): OverlayAttrs {
@@ -71,7 +75,7 @@ export function overlayContentAttrs(o: {
         class: cn(
             surfaceClass("floating"),
             "glass-overlay-plate glass-reveal",
-            ROLE_Z[o.role],
+            o.rung ?? ROLE_Z[o.role],
             o.class,
         ),
         "data-slot": o.slot,

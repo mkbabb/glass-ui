@@ -231,19 +231,13 @@
 
     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
-    --shadow-soft:     0 0 #0000;
-    --shadow-elevated: 0 0 #0000;
-    --shadow-modal:    -4px 4px 0px 0px var(--cartoon-ink-lead);
-    --glass-edge-floating: 16%;
-    --glass-edge-page: 14%;
+    --shadow-modal: -4px 4px 0px 0px var(--cartoon-ink-lead);
 
-    /* §5c CONSTELLATION — dark arm. The dark-mode lift: the node
-       tones step UP off the ink ground (the light arm's mid-grey would vanish on
-       L6 black), the hairline goes warm off-white, the field carries a touch more
-       presence to read at all. PLAIN-hsl literals, NEVER light-dark()/var(). */
-    --constellation-node:      hsl(42 9% 72%);
-    --constellation-node-dim:  hsl(42 8% 56%);
-    --constellation-line:      hsl(45 12% 86%);
+    /* §5c CONSTELLATION and GridPaper — dark arm: the ink light on a dark paper. */
+    --ground-ink: oklch(0.86 0.07 76);
+    --constellation-node:      var(--ground-ink);
+    --constellation-node-dim:  var(--ground-ink);
+    --constellation-line:      var(--ground-ink);
     /* Anomaly — brightened for the deep canvas (same neutral-default register;
        the consumer still overrides to its brand). */
     --constellation-accent:    hsl(20 70% 60%);
@@ -251,10 +245,7 @@
        run a touch lower than light to keep the field recessive. */
     --constellation-edge-alpha:          0.20;
     --constellation-edge-focus-alpha:  0.32;
-    /* §7 — the ink ground needs MORE field presence than cream to read at all, so
-       the dark alpha is modestly HIGHER than the light arm — but still BELOW the
-       slides 1.0 max-legibility reference (the recessive midpoint, not 1.0). */
-    --constellation-alpha:               0.88;
+    --constellation-alpha:               1;
     /* ACCENT-edge skin — dark arm. The floor stays 0 (the dark
        ground already lifts the hairlines, so no perceptual-floor lift is needed); the
        accent-incident multiplier runs a touch louder on the deeper ground so the
@@ -272,17 +263,20 @@
     --paper-grain-opacity: 0.16;
 
     /* ── The veil's DARK arm ────────────────────────────────────────────────────
-       Two lines carry the whole dark ladder. The INK goes DEEPER (not lighter): a dark
-       plate that lifts toward cream flattens its own silhouette into the page, and the
-       rung must DIM in both modes for the ladder to be one ladder. The BASE moves +1
-       step — the measured dark resting delta — and every rung follows it, because the
-       rungs are arithmetic on the base.
+       The dark veil is an INK, near-black and warm: a dark plate that lifts toward cream
+       flattens its own silhouette into the page. The BASE is the measured dark resting
+       rung, and every rung follows it, because the rungs are arithmetic on the base; the
+       step is the light arm's.
 
        (The state veils are the exception, and they are governed elsewhere: a grasp or
        selection veil moves AWAY from the plate, which in dark means lighter. That is a
        STATE law, not the medium's.) */
     --glass-veil-ink:  oklch(0.17 0.03 70);
     --glass-veil-base: 0.18;
+    /* The bound (tokens/glass.css): over white the muted ink reads 4.9:1 and the plate
+       OKLab L 0.40. A higher base is the bound. */
+    --glass-bound: max(0.77, var(--glass-veil-base));
+    --_glass-veil-floor: 0;
 
     /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
        per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a
@@ -291,11 +285,8 @@
        read the same de-emphasis over an already-dark page: 40% against light's 50%. */
     --glass-focus-veil-dim: color-mix(in oklab, var(--glass-plate-overlay) 40%, transparent);
 
-    /* The dock control's state fills, DARK arm (the light arm is tokens/sizing.css). A
-       hover, press or selected seat moves away from the plate, so in dark it lifts
-       toward the foreground instead of reading the deeper veil ink, which would draw the
-       seat darker than the plate it sits on. Hover, press and selected climb in that
-       order, as the light ladder does. */
+    /* A dock seat's hover, in per cent of the ink (the light arm is tokens/glass.css). */
+    --dock-hover-step: 5%;
 
     /* The surface-aware FOREGROUND register, DARK arm (the N13
        whisper collapse where it bites hardest). The dark page-muted --neutral-5 (L62,
@@ -312,7 +303,7 @@
        light arm lives in tokens/glass.css (the plain per-mode pair — the house idiom). */
     --on-glass-muted:        hsl(34 16% 72%);   /* brighter than the collapsed --neutral-5 L62 (WCAG 7.52:1 / APCA |Lc| 61.7 vs the luminous-dark composited quiet plate; subordinate to --foreground) */
     --on-glass-muted-strong: hsl(36 13% 81%);   /* the -strong rung, one step more present. Held at L81: at L78 the BRIGHTEST on-glass mid-tone plate (the configurator preset-label glass-capsule, composited [100,85,68] L≈0.10) drives the -strong caption to WCAG 4.33 — below AA. L81 clears the whole plate set (configurator 4.68 · shadow-stage 6.89 · texture-panel 6.47 · feedback-tone 6.74 · selected-chip 5.10) while STAYING subordinate to the L90 --foreground ink (L0.634 < L0.794). One register re-point lifts all -strong consumers in lockstep — the DRY register-level fix, NOT a per-site paste. */
-    --input-on-glass:        hsl(26 12% 22%);   /* the form-well fill — grounded warm-dark so the L90 input TEXT reads against a stable base (9.3:1) */
+    --input-on-glass:        color-mix(in oklab, var(--control-tint) 7%, var(--card));   /* a field's fill: the same step in dark */
     /* (the recessed meter track's dark arm RETIRED — `--track-well-recess` is one
        derivation off `--background`, declared on `.track-well`/`.track-ground`
        (styles/track-well.css) and NOT in this token layer, so the dark host's own
@@ -358,13 +349,19 @@
     --surface-tint-40: color-mix(in srgb, oklch(from var(--foreground) 0.975 c h) 40%, transparent);
     --surface-tint-70: color-mix(in srgb, oklch(from var(--foreground) 0.975 c h) 70%, transparent);
 
-    /* Hairline-accent dark mirror — see light counterpart at line ~404. */
-    --hairline-catch-light: inset 0 0.5px 0 0 rgb(255 255 255 / 0.05);
-    --hairline-under-shadow: 0 0.5px 0 0 rgb(0 0 0 / 0.06);
-
-    /* No `--glass-edge-light` re-point here. The name is a pure indirection onto
-       `--glass-material-rim`, whose legs are re-declared below — so the dark rim
-       reaches it without a second per-mode write to keep in sync. */
+    /* The hairlines, on the dark ink (light arm: tokens/glass-fx.css). Plain values, never a
+       `light-dark()` round an inset. */
+    --hairline-catch-light: inset 0 0 0 0.5px color-mix(in srgb, var(--foreground) 10%, transparent);
+    --glass-edge-plate: 14%;
+    --glass-edge-floating: 16%;
+    --glass-edge-dock: 16%;
+    --glass-border-wash: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
+    --glass-border-quiet: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
+    --glass-border-resting: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
+    --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
+    --glass-border-overlay: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
+    --glass-border-dock: rgb(from var(--foreground) r g b / var(--glass-edge-dock));
+    --glass-hairline: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent);
 
     /* The capsule's warm floor, DARK peer. The light arm's `oklch(0.88 0.1 75)` is a
        near-white cream: painted on a lozenge over a near-black page it is a lamp, not a
@@ -372,14 +369,7 @@
        The dark peer keeps the HUE and the chroma that make the floor a floor, at a
        lightness that belongs on the deep canvas. */
     --glass-capsule-warm: oklch(0.42 0.06 75);
-
-    /* The curvature sheen is genuinely SOFTER on the deep canvas (the
-       prior dark arm re-declared the overlay BYTE-IDENTICAL to light, so it read
-       HARDER over the dark substrate — an unsoftened-dark defect). The `:root`
-       `--glass-curvature-overlay` already reads `var(--glass-curvature-intensity)`,
-       so lowering just the intensity here re-resolves the SAME warm-cream recipe at
-       a softer alpha — no byte-identical re-declaration. */
-    --glass-curvature-intensity: 0.012;
+    --control-tint: oklch(from var(--glass-capsule-warm) 0.92 0.045 h);
 
     /* Gold — boosted for dark (oklch) */
     --gold: oklch(0.784 0.143 86.0);

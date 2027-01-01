@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import { useHydrating } from "../../composables/dom/useHydrating";
 import { springPreset } from "../../composables/motion/spring/springPresets";
 import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useSpring } from "../../composables/motion/spring/useSpring";
+import { isRtl } from "../../composables/dom/useDirection";
+import { HitArea } from "../_shared/hit/HitArea";
 import { accentFor, aggregate, fillFor, layout } from "./geometry";
 import type { TimelineProps, TimelineSegment } from "./types";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * <Timeline> — ONE normalized reporting axis.
@@ -148,8 +152,10 @@ const advancing = computed<boolean>(() => !travel.isSettled.value);
 // span holds the larger of that and its new progress, so a falling progress drains with
 // the front rather than clamping in one frame.
 let rested: number[] = [];
+const hydrating = useHydrating();
 const fills = computed<number[]>(() => {
-    let remaining = travel.value.value * ownedWidth.value;
+    // Under reduced motion the front starts at the value; a server drew it at 0.
+    let remaining = hydrating.value ? 0 : travel.value.value * ownedWidth.value;
     const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
     const resting = Math.abs(travel.value.value - value.value) < 1e-4;
     if (resting) rested = effs;
@@ -217,8 +223,11 @@ function focusMark(i: number): void {
 }
 
 function onMarkKeydown(event: KeyboardEvent, i: number): void {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") focusMark(i + 1);
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") focusMark(i - 1);
+    const [ahead, behind] = isRtl(rootRef.value)
+        ? ["ArrowLeft", "ArrowRight"]
+        : ["ArrowRight", "ArrowLeft"];
+    if (event.key === ahead || event.key === "ArrowDown") focusMark(i + 1);
+    else if (event.key === behind || event.key === "ArrowUp") focusMark(i - 1);
     else if (event.key === "Home") focusMark(0);
     else if (event.key === "End") focusMark(list.value.length - 1);
     else return;
@@ -288,6 +297,8 @@ function onMarkLeave(seg: TimelineSegment): void {
 }
 
 defineExpose({ value });
+
+installPress();
 </script>
 
 <template>
@@ -339,6 +350,7 @@ defineExpose({ value });
                 :style="{ '--tl-at': String(spans[i]?.at ?? 0), '--tl-accent': accentOf(seg, i) }"
             >
                 <button
+                    data-engagement="pressed"
                     :ref="(el) => { if (el) markRefs[i] = el as HTMLButtonElement; }"
                     type="button"
                     class="tl__mark"
@@ -373,6 +385,7 @@ defineExpose({ value });
                             <path d="M5 13l4 4L19 7" />
                         </svg>
                     </span>
+                    <HitArea />
                 </button>
             </li>
         </ul>
@@ -413,10 +426,14 @@ defineExpose({ value });
         position: relative;
         /* The end marks sit centred on the track's ends, so half a mark's target lies
            past each end. The plate reserves it on the inline axis as the marks row
-           reserves it on the block axis below: a target never overhangs the plate.
-           Half the fine target (`.tl__mark`, 1.5rem); the coarse arm below takes half
-           of `--touch-target`. */
+           reserves it on the block axis below: half a mark (`.tl__mark`, 1.5rem). */
         padding-inline: 0.75rem;
+        /* The axis runs the way the page reads: what travels along it takes this sign. */
+        --_tl-sign: 1;
+    }
+
+    .tl:dir(rtl) {
+        --_tl-sign: -1;
     }
 
     .tl__track,
@@ -446,18 +463,15 @@ defineExpose({ value });
         padding: 0;
         list-style: none;
         pointer-events: none;
-        /* The axis reserves the tallest REAL target, not a decorative floor: WCAG
-           2.5.8's 24px at fine. The 44px coarse reservation is one rule below, in
-           this component's own `(pointer: coarse)` arm — an unconditional 44 would
-           bank 20px of dead vertical on every desktop. */
+        /* The axis reserves the mark's own height, WCAG 2.5.8's 24px. */
         min-block-size: 1.5rem;
     }
 
     .tl__mark-seat {
         position: absolute;
         top: 50%;
-        left: calc(var(--tl-at) * 100%);
-        translate: -50% -50%;
+        inset-inline-start: calc(var(--tl-at) * 100%);
+        translate: calc(-50% * var(--_tl-sign)) -50%;
         display: flex;
         line-height: 0;
         pointer-events: none;
@@ -475,7 +489,7 @@ defineExpose({ value });
     .tl__span {
         position: absolute;
         inset-block: 0;
-        left: calc(var(--tl-l) * 100%);
+        inset-inline-start: calc(var(--tl-l) * 100%);
         width: calc(var(--tl-w) * 100%);
         overflow: hidden;
     }
@@ -488,7 +502,7 @@ defineExpose({ value });
         position: absolute;
         inset: 0;
         background: var(--tl-accent);
-        transform: translateX(calc((var(--tl-f) - 1) * 100%));
+        transform: translateX(calc((var(--tl-f) - 1) * 100% * var(--_tl-sign)));
     }
 
     .tl__track[data-advancing] .tl__fill {
@@ -502,7 +516,7 @@ defineExpose({ value });
     .tl__cap {
         position: absolute;
         inset-block: 0;
-        right: 0;
+        inset-inline-end: 0;
         inline-size: var(--timeline-track-h);
         border-radius: var(--radius-pill);
         background: var(--tl-accent);
@@ -547,15 +561,9 @@ defineExpose({ value });
     }
 
     /* ── MARKS ─────────────────────────────────────────────────────────────────────
-       The hit box inflates and the paint never does: the `<button>` carries the
-       target, an inner `<span>` carries the disc. `[data-control-target]` DECLARES
-       the mark a coarse-floor member — it is the census marker every interactive
-       face in the library carries — but it cannot deliver the floor here: the shared
-       rule in `utilities/responsive.css` is a bare attribute selector (0,1,0) and
-       Vue suffixes every scoped selector with `[data-v-*]`, so this rule ships as
-       (0,2,0) and out-specifies it on the very two properties it sets. The floor is
-       therefore re-declared at this component's own specificity, off the SAME
-       `--touch-target` token — see the `(pointer: coarse)` arm below. */
+       The `<button>` is the 24px mark and an inner `<span>` carries the disc. On a coarse
+       pointer its 44px target is an area around it (`HitArea`,
+       `utilities/responsive.css`), so the row and its reserves are the same on touch. */
     .tl__mark {
         display: grid;
         place-items: center;
@@ -571,25 +579,6 @@ defineExpose({ value });
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
         transition: outline-color var(--duration-instant) var(--ease-standard);
-    }
-
-    /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one
-       token at two declaration sites — never a second number typed beside it. The
-       row reserves the inflated box too, or a 44px mark overhangs a 24px list by
-       10px on both edges. */
-    @media (pointer: coarse) {
-        .tl {
-            padding-inline: calc(var(--touch-target) / 2);
-        }
-
-        .tl__marks {
-            min-block-size: var(--touch-target);
-        }
-
-        .tl__mark {
-            min-inline-size: var(--touch-target);
-            min-block-size: var(--touch-target);
-        }
     }
 
     .tl__mark:focus-visible {
@@ -734,7 +723,7 @@ defineExpose({ value });
 @keyframes tl-detail {
     from {
         opacity: 0;
-        translate: calc(var(--tl-dir) * var(--space-atom)) 0;
+        translate: calc(var(--tl-dir) * var(--_tl-sign) * var(--space-atom)) 0;
     }
     to {
         opacity: 1;

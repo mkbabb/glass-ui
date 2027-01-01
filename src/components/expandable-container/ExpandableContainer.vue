@@ -33,6 +33,7 @@
                 :aria-modal="open || undefined"
                 :style="stacked"
                 v-bind="$attrs"
+                @keydown="open && loopTab($event)"
             >
                 <div class="expandable-container__chrome" :hidden="placed">
                     <slot
@@ -41,6 +42,7 @@
                         :label="expandLabel"
                     >
                         <button
+                            data-engagement="disclosed"
                             type="button"
                             data-part="trigger"
                             data-control-target
@@ -50,6 +52,7 @@
                             @click="expand"
                         >
                             <Maximize2 class="expandable-container__icon" aria-hidden="true" />
+                            <HitArea />
                         </button>
                     </slot>
                 </div>
@@ -63,6 +66,7 @@
                             :fullscreen="true"
                         >
                             <button
+                                data-engagement="disclosed"
                                 type="button"
                                 data-part="trigger"
                                 data-control-target
@@ -72,6 +76,7 @@
                                 @click="collapse"
                             >
                                 <Minimize2 class="expandable-container__icon" aria-hidden="true" />
+                                <HitArea />
                             </button>
                         </slot>
                     </div>
@@ -84,17 +89,19 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onUnmounted, ref, watch, type StyleValue } from "vue";
+import { HitArea } from "../_shared/hit/HitArea";
 import { Maximize2, Minimize2 } from "@lucide/vue";
 import { FocusScope } from "reka-ui";
 import { registerShortcut } from "../../composables/keyboard";
 import type { Surface } from "../_shared/axes";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
-import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
+import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_shared/overlay";
 import { readOrigin, resolveOrigin, type OriginSource } from "../_shared/overlay/origin";
 import { alphaOf, FADE, solid } from "../_shared/overlay/grow";
 import { useAway } from "../_shared/overlay/grow-away";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ inheritAttrs: false });
 
@@ -521,6 +528,8 @@ onUnmounted(() => {
     unregEsc = null;
     syncRootOverflowLock(false);
 });
+
+installPress();
 </script>
 
 <style src="./styles.css"></style>

@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "@lucide/vue";
 import { cn } from "../_shared/class-names";
 import { Button } from "../button";
+import { useStepAnnouncer } from "../deck/announcer";
 import { useCarousel } from "./useCarousel";
 import type { WithClassAsProps } from "./types";
 
@@ -24,6 +25,10 @@ const props = withDefaults(
 );
 
 const { deck, orientation } = useCarousel();
+const announces = useStepAnnouncer(
+    () => ({ count: deck.total.value, index: deck.index.value }),
+    () => props.showCounter && deck.total.value > 0,
+);
 
 const PrevIcon = computed(() =>
     orientation === "vertical" ? ChevronUp : ChevronLeft,
@@ -54,16 +59,20 @@ const NextIcon = computed(() =>
             data-slot="carousel-pager-prev"
             @click="deck.prev()"
         >
-            <component :is="PrevIcon" class="size-4" aria-hidden="true" />
+            <component
+                :is="PrevIcon"
+                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
+                aria-hidden="true"
+            />
         </Button>
 
-        <!-- The counter announces. It shares the rail's glass pill chassis and adds
-             only the mono caption + tabular figures. -->
+        <!-- The counter announces, unless another part of the carousel does. It shares the
+             rail's glass pill chassis and adds only the mono caption + tabular figures. -->
         <span
             v-if="showCounter && deck.total.value > 0"
             data-slot="carousel-pager-counter"
-            role="status"
-            aria-live="polite"
+            :role="announces ? 'status' : undefined"
+            :aria-live="announces ? 'polite' : undefined"
             class="glass-pager-ring text-mono-caption tabular-nums"
         >
             {{ deck.index.value + 1 }} / {{ deck.total.value }}
@@ -79,7 +88,11 @@ const NextIcon = computed(() =>
             data-slot="carousel-pager-next"
             @click="deck.next()"
         >
-            <component :is="NextIcon" class="size-4" aria-hidden="true" />
+            <component
+                :is="NextIcon"
+                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
+                aria-hidden="true"
+            />
         </Button>
     </div>
 </template>

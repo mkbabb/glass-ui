@@ -130,14 +130,15 @@
        bright-backdrop lift and the contrast-color() flip in ladder.css still win
        where they engage. */
     [data-plate="firm"] {
-        --glass-veil-tier: var(--glass-veil-overlay);
+        /* The overlay rung, and never under the bound, so a row's words hold on it too. */
+        --glass-veil-tier: max(var(--glass-veil-overlay), var(--glass-bound));
         --glass-level: 0.25;
         backdrop-filter: var(--glass-blur-overlay);
     }
     /* The light glass Dialog seats the same ink (dialog/styles.css). */
     :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
         --muted-foreground: hsl(28 25% 22%);
-        --muted-foreground-strong: var(--muted-foreground);
+        --muted-foreground-strong: hsl(28 25% 22%);
     }
     /* So does a light glass sheet under the strong scrim (sheet/styles.css). The weight can
        change on an open sheet, so its two muted inks ride registered carriers, which the
@@ -160,6 +161,7 @@
     }
     :where(.dark [data-plate="firm"]) {
         --muted-foreground: var(--on-glass-muted-strong);
+        --muted-foreground-strong: var(--on-glass-muted-strong);
     }
     /* The firm plate and the light glass Dialog seat the error red beside their muted ink,
        no lighter than it, so a field's error line and a quiet destructive Button's words
@@ -183,7 +185,7 @@
        weight, so the twin ranks as the bracket above does. Its blur is the overlay
        rung's, which the switch thins and then sets to `none` from `<body>`; the level is
        its own, so it firms in the flip's frame. */
-    :where(:root[data-glass="opaque"]) [data-plate="firm"] {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) [data-plate="firm"] {
         --glass-level: 0;
     }
 
@@ -225,7 +227,7 @@
     /* ── .glass-well — the recessed SEATED field register ──────────────────────
        (value.js P3 WELL rung ADMIT). A field/track seated
        INTO the surface: the `--card` plate stepped a whisper darker toward the warm
-       `--foreground` ink, one flat tint, so a nested input/meter reads as
+       `--foreground` ink, one flat fill, so a nested input/meter reads as
        recessed. It is a FIELD register (like `.input-bar`), NOT a `[data-surface]`
        plate decoration — a well is a hole in the surface, not a floating plate. The
        fill composes AT the element off the local `--glass-well-tone` (default 8%,

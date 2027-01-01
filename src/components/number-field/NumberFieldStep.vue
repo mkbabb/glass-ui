@@ -49,6 +49,7 @@ const glyph = computed(() => (props.direction === "increment" ? Plus : Minus));
             emphasis="quiet"
             :size="context.size.value"
             iconOnly
+            @pointerdown="context.hold"
             :class="
                 cn(
                     'number-field__step',

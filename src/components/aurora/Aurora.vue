@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { computed, getCurrentInstance, ref, shallowRef, watch } from "vue";
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
+import { useHydrating } from "../../composables/dom/useHydrating";
 import { useAurora } from "./composables/useAurora";
 import {
     auroraFallbackGround,
+    auroraServerGround,
     auroraGroundKey,
     type AuroraFallbackGround,
 } from "./composables/auroraFallbackGround";
 import type { AuroraRuntimeOptions } from "./composables/runtime";
 import { DEFAULT_AURORA_CONFIG, type AuroraConfig } from "./constants/presets";
 import { resolveRenderMode, type AuroraRenderMode } from "./constants/renderMode";
+import { useRoutePointer } from "../../composables/motion/pointer/useRoutePointer";
+import { useGrounds } from "../grounds/useGrounds";
 import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
 
 const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
@@ -92,6 +96,12 @@ const props = withDefaults(
          * `[0, 1]` defensively.
          */
         opacityCeiling?: number;
+        /**
+         * The field answers the page's pointer over its box, behind content too, as
+         * `setCursor` does; `config.interactivity.swirl: false` still turns it off. Default
+         * `false`: a page that feeds `setCursor` itself changes nothing.
+         */
+        pointerReactive?: boolean;
     }>(),
     {
         opacityCeiling: 1,
@@ -184,25 +194,27 @@ const grounds = shallowRef<[AuroraFallbackGround | null, AuroraFallbackGround | 
 const activeGround = ref<0 | 1>(0);
 // 0 until the first key change; the first ground paints without a fade.
 const groundGeneration = ref(0);
-watch(
-    () => auroraGroundKey(props.config),
-    () => {
-        const ground = auroraFallbackGround(props.config);
-        if (!grounds.value[0]) {
-            grounds.value = [ground, null];
-            return;
-        }
-        const next = activeGround.value === 0 ? 1 : 0;
-        const layers: [AuroraFallbackGround | null, AuroraFallbackGround | null] = [
-            ...grounds.value,
-        ];
-        layers[next] = ground;
-        grounds.value = layers;
-        activeGround.value = next;
-        groundGeneration.value += 1;
-    },
-    { immediate: true },
-);
+function setGround(draw = auroraFallbackGround): void {
+    const ground = draw(props.config);
+    if (!grounds.value[0]) {
+        grounds.value = [ground, null];
+        return;
+    }
+    const next = activeGround.value === 0 ? 1 : 0;
+    const layers: [AuroraFallbackGround | null, AuroraFallbackGround | null] = [
+        ...grounds.value,
+    ];
+    layers[next] = ground;
+    grounds.value = layers;
+    activeGround.value = next;
+    groundGeneration.value += 1;
+}
+// A server draws the ground as gradients, for want of a canvas. The first render over its
+// markup draws the same, and the raster then fades in as any new ground does.
+const served = useHydrating().value;
+setGround(served ? auroraServerGround : undefined);
+watch(() => auroraGroundKey(props.config), () => setGround());
+if (served) onMounted(() => setGround());
 // One style object per encoded ground. The layers carry `v-memo` on the ground and
 // its active state, so a re-render for any other prop (a nucleus move) patches
 // nothing on them: Vue would otherwise re-set both custom properties every render.
@@ -220,6 +232,51 @@ const groundStyle = (ground: AuroraFallbackGround | null) => {
     return style;
 };
 
+// One switch for every ground on the page (`useGrounds`), over this one's own.
+const { paused: allPaused } = useGrounds();
+let paused = false;
+const pause = (): void => {
+    paused = true;
+    if (!allPaused.value) api.pause();
+};
+const resume = (): void => {
+    paused = false;
+    if (!allPaused.value) api.resume();
+};
+const holdAll = (): void => {
+    if (!paused) (allPaused.value ? api.pause : api.resume)();
+};
+watch(allPaused, holdAll);
+onMounted(() => {
+    if (allPaused.value) holdAll();
+});
+
+// The page's own pointer, over this field's box. The box is read when a pointer arrives and
+// after a scroll, never while it stays.
+if (props.pointerReactive) {
+    const route = useRoutePointer();
+    let box: DOMRect | undefined;
+    const moved = (): void => void (box = undefined);
+    const passive = { capture: true, passive: true };
+    onMounted(() => {
+        window.addEventListener("scroll", moved, passive);
+        window.addEventListener("resize", moved, passive);
+    });
+    onBeforeUnmount(() => {
+        window.removeEventListener("scroll", moved, { capture: true });
+        window.removeEventListener("resize", moved, { capture: true });
+    });
+    watch([route.pointer, route.active], () => {
+        if (!route.active.value) return (box = undefined), api.clearCursor();
+        box ??= canvasRef.value?.getBoundingClientRect();
+        if (!box?.width || !box.height) return;
+        const x = (route.pointer.value.x * window.innerWidth - box.left) / box.width;
+        const y = (route.pointer.value.y * window.innerHeight - box.top) / box.height;
+        if (x < 0 || y < 0 || x > 1 || y > 1) api.clearCursor();
+        else api.setCursor(x, y);
+    });
+}
+
 defineExpose({
     config: props.config,
     canvasRef,
@@ -227,8 +284,8 @@ defineExpose({
     clearCursor: api.clearCursor,
     setCursorRadius: api.setCursorRadius,
     renderAt: api.renderAt,
-    pause: api.pause,
-    resume: api.resume,
+    pause,
+    resume,
     isArmed: api.isArmed,
     isSettled: api.isSettled,
     rendererStatus: api.rendererStatus,
@@ -250,6 +307,7 @@ defineExpose({
       identical across every medium with no way to tell from the picture.
     -->
     <div
+        data-engagement="ambient"
         class="aurora-root h-full w-full overflow-hidden"
         :data-aurora-substrate="resolvedRenderMode"
         :data-aurora-settled="api.isSettled.value ? '' : undefined"

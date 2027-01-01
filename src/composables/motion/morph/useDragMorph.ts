@@ -5,7 +5,7 @@
 // PHYSICAL lozenge — it follows the finger ~1:1, STRETCHES along the travel axis by
 // drag VELOCITY (a volume-preserving gel-squish, capped LOW so it swells, never
 // taffy-pulls), and on release FLINGS velocity-continuously to the NEAREST slot,
-// settling with a small ζ<1 overshoot. The motion is grab → follow → squish →
+// landing on its rest without passing it. The motion is grab → follow → squish →
 // fling-snap.
 //
 // THE LOAD-BEARING REUSE (no second engine). glass-ui peer-depends on
@@ -59,6 +59,7 @@
 // target with zero in-between frames). The physics is off; the gesture works.
 
 import { Draggable, SpringProgress } from "@mkbabb/keyframes.js";
+import { LANDING_DAMPING, landingVelocity } from "../spring/landing";
 import {
     computed,
     onScopeDispose,
@@ -180,7 +181,7 @@ export function useDragMorph<V = string>(
     // The spring physics core uses the coordinated-travel `dock` row, read from
     // the table, never a new clock. `respectReducedMotion` snaps to
     // target with zero in-between frames under PRM (the instant-snap half).
-    const { response, dampingFraction } = springPreset("dock");
+    const { response } = springPreset("dock");
     // The gesture spring is LAZY — created on the first `reattach` that finds a real
     // element (the dock `ensureSpring` precedent). A `useDragMorph` host that never
     // mounts a draggable element (a `DockLayerGroup` with `draggable:false`/
@@ -286,7 +287,10 @@ export function useDragMorph<V = string>(
         if (spring) return spring;
         const s = new SpringProgress({
             response,
-            dampingFraction,
+            dampingFraction: LANDING_DAMPING,
+            // In px: a quarter of one, at a speed no eye follows, is landed.
+            settleThreshold: 0.25,
+            velocitySettleThreshold: 8,
             respectReducedMotion: respectPRM,
         });
         spring = s;
@@ -514,16 +518,28 @@ export function useDragMorph<V = string>(
         }
         // The kf Draggable already re-seated the spring from `(value,
         // releaseVelocity)` AND snapped it toward the nearest declared target on its
-        // own pointerup (the native `DragOptions.snap` fling). We only flip the flag
-        // so the settle watcher arms the single COMMIT-side `onSnap` (off the value
-        // the spring settles at — the nearest center the engine snapped to).
-        dragging.value = false;
-        if (!spring) return;
+        // own pointerup (the native `DragOptions.snap` fling). The settle watcher makes the
+        // single COMMIT-side `onSnap` (off the value the spring settles at — the nearest
+        // center the engine snapped to). Until the speed below is held, the drag stays on:
+        // `reset` marks the spring settled where the hand let go and tells the watcher, which
+        // would commit the target nearest the finger there and then.
+        if (!spring) {
+            dragging.value = false;
+            return;
+        }
         // A release on the snap centre it already sits on has no travel left. The
         // Draggable re-seats the spring there with the release velocity and aims it at
         // that same centre, which kf treats as an unchanged target: the spring is left
         // unsettled and never ticks, so the gesture would never finish. Settle it in place.
         if (!spring.settled && spring.value === spring.target) spring.snap();
+        // The Draggable seeds the hand's whole velocity: held to what lands without passing.
+        const { value, target, velocity } = spring;
+        const capped = landingVelocity(velocity, target - value, response);
+        if (capped !== velocity) {
+            spring.reset(value, capped);
+            spring.target = target;
+        }
+        dragging.value = false;
         const el = (params.surface ?? params.handle).value;
         if (el) {
             watcher ??= new MutationObserver(() => rebase());

@@ -41,6 +41,7 @@ function onSelect(event: Event): void {
 
 <template>
     <component
+        data-engagement="pressed"
         :is="ItemComp"
         v-bind="forwardedAttrs"
         as="div"

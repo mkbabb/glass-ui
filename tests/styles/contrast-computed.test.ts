@@ -744,14 +744,14 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // bracket's third column, the figure §3b floors.
             {
                 file: LIGHT_TOKENS,
-                claim: "over --card 3.30",
+                claim: "over --card 3.36",
                 ink: "var(--success)",
                 surface: "var(--card)",
                 arm: "light",
             },
             {
                 file: LIGHT_TOKENS,
-                claim: "over --card 3.27",
+                claim: "over --card 3.33",
                 ink: "var(--warning)",
                 surface: "var(--card)",
                 arm: "light",
@@ -856,7 +856,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             },
             {
                 file: LIGHT_DARK,
-                claim: "6.69 over `--card`",
+                claim: "6.82 over `--card`",
                 ink: "var(--destructive)",
                 surface: "var(--card)",
                 arm: "light",
@@ -868,7 +868,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // rungs state no figure at all now; §6 measures all thirteen directly.
             {
                 file: LIGHT_TOKENS,
-                claim: "O-20 B-7: 5.02:1",
+                claim: "O-20 B-7: 5.12:1",
                 ink: "var(--section-color-5)",
                 surface: "var(--card)",
                 arm: "light",
@@ -891,7 +891,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // could be held against, so it is struck and not enrolled.
             {
                 file: LIGHT_TOKENS,
-                claim: "computes 1.87:1 on --card",
+                claim: "computes 1.90:1 on --card",
                 ink: "var(--border)",
                 surface: "var(--card)",
                 arm: "light",
@@ -1168,19 +1168,19 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         };
 
         // A destructive glass Button's words sit on the tone's own plate, read by pixels:
-        // in light the page's ink, in dark the quiet arm's engaged ink, 30% toward it.
+        // in light the page's ink, in dark the red half of the way to it.
         it("a destructive glass Button's words take the ink set for its plate", () => {
             const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
             expect(css).toContain("--button-ink: var(--_button-plate-ink, var(--button-tone));");
             const tone = css.match(/\.button\[data-tone="destructive"\] \{([^}]*)\}/)![1];
-            expect(tone).toContain("--_button-plate-ink: var(--_button-tone-ink);");
+            expect(tone).toContain("--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);");
             expect(tone).toContain("--_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);");
             const light = css.match(/\.button\[data-tone="destructive"\]:not\(\.dark \*\) \{([^}]*)\}/)![1];
             expect(light).toContain("--_button-plate-ink: var(--foreground);");
         });
 
         // Under Reduce Motion a press steps the glass plate, and a destructive Button's words
-        // step with it, read by pixels on the held plate: in dark the red 60% toward the
+        // step with it, read by pixels on the held plate: in dark the red 85% toward the
         // page's ink, in light the page's ink 45% toward black.
         it("a held destructive glass Button's words take the ink set for the held plate", () => {
             const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
@@ -1192,11 +1192,33 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
                     ),
                 )?.[1];
             expect(held("")).toContain(
-                "--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);",
+                "--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);",
             );
             expect(held(":not\\(\\.dark \\*\\)")).toContain(
                 "--_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);",
             );
+        });
+
+        // The states that step a plate or lay a fill under the words, each read by pixels over
+        // the demo's grounds, a card and a glass pane.
+        it("a Button's words take an ink of their own where a state or the paper darkens the ratio", () => {
+            const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
+            const block = (selector: string) => css.split(`${selector} {`)[1]?.split("}")[0];
+            const toward = (share: number) =>
+                `color-mix(in oklab, var(--destructive), var(--foreground) ${share}%);`;
+            const dark = '.button[data-tone="destructive"]';
+            expect(block(".button:where(:not(.dark *))")).toContain(
+                "--button-quiet-ink: var(--muted-foreground-strong);",
+            );
+            expect(block(`${dark}:where(.dark *)`)).toContain(`--button-quiet-ink: ${toward(20)}`);
+            expect(block(`${dark}[aria-pressed="true"]:where(.dark *)`)).toContain(
+                `--_button-tone-ink: ${toward(50)}`,
+            );
+            expect(
+                block(
+                    `${dark}:is( [data-emphasis="primary"], [data-emphasis="secondary"] ):where(.dark *):hover:not(:disabled, [aria-disabled="true"], [data-loading])`,
+                ),
+            ).toContain(`--_button-plate-ink: ${toward(80)}`);
         });
 
         // A-1 · the inactive PILL label over its own quiet track, on --card.
@@ -1255,16 +1277,13 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         // since the plates under them sample a backdrop this arithmetic cannot see. These
         // rows hold each form, and the one figure the token table moves.
 
-        // The selected pill is a fill of the ink and draws no edge: its word takes the full ink
-        // where the others stand at 70 %, so the choice is not carried by the fill alone.
-        it("the selected pill is a fill of the ink, and its word the ink itself", () => {
-            const mark = stripComments(read("src/components/dock/styles/controls/mark.css")).replace(/\s+/g, " ");
-            expect(mark).toContain("--_mark-fill: color-mix(in oklab, var(--_mark) 17%, transparent);");
-            expect(mark).toContain("--_mark-fill: color-mix(in oklab, var(--_mark) 13%, transparent);");
-            expect(mark).toContain("--_quiet: color-mix(in srgb, var(--dock-ink, var(--foreground)) 70%, transparent);");
+        // The chosen tab is a flat mark with a heavier word; its 1 px edge is for more contrast.
+        it("the selected pill draws its edge under more contrast alone, and its word a stroke heavier", () => {
             const css = stripComments(read(SEGMENTED)).replace(/\s+/g, " ");
-            expect(css).toContain(".segmented-tabs[data-lens] .segmented-tab { color: var(--_quiet, var(--muted-foreground));");
-            expect(css).not.toMatch(/box-shadow: inset/);
+            expect(css).toContain(
+                "@media (prefers-contrast: more) { .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 72%, transparent); } }",
+            );
+            expect(css).toContain(".segmented-tabs:not(.segmented-tabs--underline) .segmented-tab[data-active] { -webkit-text-stroke-color: currentColor; }");
         });
         it("a chosen seat's tone is on its icon alone, 3:1 on the fill in any hue over any page", () => {
             const flat = (file: string) => stripComments(read(file)).replace(/\s+/g, " ");
@@ -1273,7 +1292,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // The tone reaches no other name, and the icon reads it.
             expect(mark.match(/var\(--seat-tone\)/g)).toHaveLength(2);
             expect(flat("src/components/dock/styles/controls/seat.css")).toMatch(/ svg \{ color: var\(--_mark-icon, inherit\); stroke-width: 2\.6; \}/);
-            expect(flat("src/styles/glass/lens.css")).toContain(".glass-lens svg { color: var(--_mark-icon, inherit); }");
+            expect(mark).toContain(".glass-dock .glass-lens svg { color: var(--_mark-icon, inherit); }");
             // The glass is the card's colour at its strength, over a page of black or of white, lit
             // or dimmed where it is clear (dock.css), and the fill is the ink over that.
             const grey = (v: number): Colour => ({ rgb: [v, v, v], a: 1 });

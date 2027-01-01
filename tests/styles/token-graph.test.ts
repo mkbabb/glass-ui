@@ -36,9 +36,15 @@ const disjoint = (a: string, b: string): boolean =>
         [...x.matchAll(/:not\((\.[\w-]+)\)/g)].some((m) => new RegExp(`\\${m[1]}(?![\\w-])`).test(y.replace(/:not\([^)]*\)/g, ""))),
     );
 
+// Two registers hand a parent's private colour down: a plate its error red, a row its two
+// inks. Each is written on the parent and read only by what stands in it, so the pair of
+// declarations sits on two elements and closes no cycle on either.
+const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|row-muted|row-red)\)/;
+
 // token -> referenced token -> the selectors of the rules that declare that edge.
 const declarations = new Map<string, Map<string, string[]>>();
 for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
+    if (HANDED_DOWN.test(match[2])) continue;
     const refs = declarations.get(match[1]) ?? new Map<string, string[]>();
     for (const ref of match[2].matchAll(/var\(\s*(--[\w-]+)/g)) refs.set(ref[1], [...(refs.get(ref[1]) ?? []), selectorAt(match.index!)]);
     declarations.set(match[1], refs);

@@ -2,9 +2,9 @@
    The INK-VEIL register — the plate paint, composed AT the element.
 
    The token home (tokens/glass.css) declares the ladder: one ink, one base, one step,
-   five derived rungs. This file declares the ONE recipe that turns a rung into paint,
-   plus the observer-driven refinement that lets a measured-bright backdrop earn more
-   ink than the rung's own.
+   five derived rungs. The veil is the card in light and a near-black ink in dark. This
+   file declares the ONE recipe that turns a rung into paint, plus the refinement that
+   lets a measured-bright backdrop earn more veil than the rung's own.
 
    WHY IT IS A UTILITY AND NOT A TOKEN. A `:root`-composed plate color bakes `:root`'s
    `--glass-level` and `--glass-backdrop-luma`, so an ancestor that re-points either one
@@ -34,13 +34,22 @@
    at step 7). The rungs are `--z-behind` / `--z-background` / `--z-content`
    (tokens/scheme-motion.css). Published prose: DESIGN.md §"Plate register".
 
-   THE EARNED DARKEN. `--glass-veil-rung` is the tier's own ink, clamped upward by the
+   THE EARNED VEIL. `--glass-veil-rung` is the tier's own alpha, clamped upward by the
    measured backdrop luminance: at or below the knee the clamp resolves EXACTLY the
-   rung's own ink (the calm identity — a plate over an unknown backdrop never falsely
-   darkens), and past the knee it earns up to TWO more rungs of ink, ceiling included.
+   rung's own alpha (the calm identity — a plate over an unknown backdrop never moves
+   falsely), and past the knee it earns up to TWO more rungs, ceiling included.
    Unsampled surfaces read the registered `--glass-backdrop-luma` initial 0 and sit on
    the floor. This is the ONE chromatic writer on the plate body: there is no second
    tint axis mixing the same plate toward the same ink.
+
+   THE PLATE'S CEILING. In dark a light backdrop shows through the ink, and two more
+   rungs leave the plate far too light for a light ink. So where the backdrop's
+   luminance is known, the rung also takes the alpha at which the plate reads no lighter
+   than `--_glass-plate-ceiling` (below, 0.215: OKLab L 0.40 at most, on a
+   saturated ground, and 0.34 on white): with the veil's tone
+   v (0.055), the ceiling c and the backdrop's tone g, `1 - (c - v) / (g - v)`. It is 0
+   where the backdrop is already under the ceiling, and in light the ceiling is unset and
+   reads 1, which asks for nothing. A dock keeps the clamp alone.
 
    `--glass-veil` is published as a nestable VALUE token so a consumer composing the
    plate INSIDE a bigger mix (the capsule's warm floor, a tone-tinted feedback panel)
@@ -55,21 +64,26 @@
    falsifier pins (0.6·tier < 0.6·rest whenever the clamp earned anything), and the
    attribute drop at the end of a release stepped the ink instead of landing on it. */
 @utility glass-plate {
-    --glass-veil-rest: clamp(
-        var(--glass-veil-tier, var(--glass-veil-resting)),
-        calc(
-            var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
-                var(--glass-veil-step) *
-                max(
-                    0,
-                    (var(--glass-backdrop-luma, 0) - var(--glass-backdrop-luma-knee)) /
-                        (1 - var(--glass-backdrop-luma-knee))
-                )
+    --_backdrop-tone: calc(1.055 * pow(var(--glass-backdrop-luma, 0), 0.4167) - 0.055);
+    --glass-veil-rest: max(
+        clamp(
+            var(--glass-veil-tier, var(--glass-veil-resting)),
+            calc(
+                var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
+                    var(--glass-veil-step) *
+                    max(
+                        0,
+                        (var(--glass-backdrop-luma, 0) - var(--glass-backdrop-luma-knee)) /
+                            (1 - var(--glass-backdrop-luma-knee))
+                    )
+            ),
+            calc(
+                var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
+                    var(--glass-veil-step)
+            )
         ),
-        calc(
-            var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
-                var(--glass-veil-step)
-        )
+        1 - (var(--_glass-plate-ceiling, 1) - 0.055) /
+            max(var(--_backdrop-tone) - 0.055, var(--_glass-plate-ceiling, 1) - 0.055)
     );
     --glass-veil-rung: var(--glass-veil-rest);
     --glass-veil: color-mix(
@@ -82,6 +96,11 @@
 }
 
 @layer components {
+    /* The plate's ceiling, in dark. */
+    .dark {
+        --_glass-plate-ceiling: 0.215;
+    }
+
     /* The five calm rungs name their tier here, in ONE table, so the ladder reads as a
        ladder in source. Each rung's own rule (ladder.css) applies `glass-plate` and
        carries its blur, border and shadow — the tier is the only thing that varies

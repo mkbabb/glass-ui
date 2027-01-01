@@ -118,7 +118,7 @@
        reaches 0. The root qualifier adds no weight, and the rule comes after both, in
        either scheme. */
     @container style(--glass-level: 0) {
-        :where(:root[data-glass="opaque"]) :is(.glass-deep, [data-surface="veil"]) {
+        :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) :is(.glass-deep, [data-surface="veil"]) {
             --glass-blur-wash: none;
             --glass-blur-quiet: none;
             --glass-blur-resting: none;

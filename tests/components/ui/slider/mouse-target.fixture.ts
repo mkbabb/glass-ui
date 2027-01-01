@@ -51,6 +51,16 @@ export function mount(dark: boolean, sliders: Record<string, Props> = SLIDERS): 
     ).mount(host);
 }
 
+/** A range for a mouse at rest and a finger at once. What it emits is kept on the page. */
+const said: string[] = [];
+Object.assign(window, { said });
+export const HANDS: Record<string, Props> = {
+    one: { modelValue: [20] },
+    range: { modelValue: [20, 80] },
+};
+for (const props of Object.values(HANDS))
+    Object.assign(props, { onGrab: () => said.push("grab"), onRelease: () => said.push("release"), onValueCommit: () => said.push("commit") });
+
 const One = {
     props: ["name", "options"],
     setup(own: { name: string; options: Props }) {

@@ -50,6 +50,13 @@
        0.28 → a 0.72 floor (the bar quiets but is NEVER invisible — the NN/g pale-fade
        trap forbidden). A consumer that wants no quiet sets it 0. */
     --chrome-fade-depth: 0.28;
+    /* The strength of the one line that parts the chrome from what has scrolled under it, at
+       full collapse: the plate's edge. */
+    --chrome-shadow-lift: 12%;
+}
+
+.dark {
+    --chrome-shadow-lift: 14%;
 }
 
 /* The shrink/quiet RAMP — the SPATIAL (transform) + the EFFECTS (opacity) channels. It
@@ -74,9 +81,15 @@
         }
     }
 
-    /* A bar that content has scrolled under shows its one edge, which comes with the fold. */
-    .scroll-chrome {
-        box-shadow: 0 1px 0 rgb(from var(--foreground) r g b / calc(var(--chrome-collapse-t) * var(--glass-edge-floating)));
+    /* THE EDGE — outside the PRM gate, since it is paint and not motion. Content that has
+       scrolled under the chrome is parted from it by one line, the plate's own edge
+       (tokens/glass.css), which comes in with the collapse and goes with it. The recipe paints
+       no plate. A bar on a glass tier draws its own border and takes no second line. */
+    .scroll-chrome:where(
+            :not(.glass-wash, .glass-quiet, .glass-resting, .glass-floating, .glass-overlay)
+        ) {
+        box-shadow: inset 0 0 0 1px
+            rgb(from var(--foreground) r g b / calc(var(--chrome-collapse-t) * var(--chrome-shadow-lift)));
     }
 }
 

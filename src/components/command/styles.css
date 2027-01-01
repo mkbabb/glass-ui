@@ -15,6 +15,15 @@
         --radius-inset: var(--overlay-pad);
     }
 
+    /* A palette with no plate shows its field flush with its column. It paints nothing, so it
+       clips nothing: a clip there cut the field's line at its corners and its focus ring on
+       every side. The list is a scroll container and clips itself. */
+    .command:where(:not(.glass-floating, .glass-overlay)):has(> .command__input-wrapper[data-register="field"]) {
+        overflow: visible;
+        min-block-size: 0;
+        min-inline-size: 0;
+    }
+
     /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
        the results shrank under the reader's typing; seated at 18dvh it stays put and the
        list grows and shrinks below it. The translate keeps the dialog's inline centring
@@ -49,7 +58,7 @@
         border-radius: min(var(--radius-control), var(--radius-pill));
         /* The ring at rest (`.focus-ring`). Its tween rides the control surface's list. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
-        outline-offset: 2px;
+        outline-offset: var(--field-ring-offset);
     }
 
     /* A field shows the Select trigger's ring (`.focus-ring`, utilities/base.css) on its own
@@ -57,7 +66,7 @@
        `:focus-visible` on any focus, as a browser's own field shows it. */
     .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible) {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: 2px;
+        outline-offset: var(--field-ring-offset);
     }
 
     /* A palette that composes a rung (`<Command class="glass-floating">`, the documented

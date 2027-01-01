@@ -86,13 +86,13 @@
        sub-pixel theatre nobody could name. The listbox VIEWPORT's inner 4 is a
        different measure (the list's corner less it bounds an option's corner:
        10 less 4 is 6, the control corner) and is stated at its own element. */
-    --overlay-pad: 12px;
+    --overlay-pad: var(--pad-plate);
     /* THE HINT'S PAD, declared ONCE. A hint is an annotation, not a body: it
        takes the tight rung, and it takes it from the register rather than from
        an inline `[--overlay-pad-inline:--spacing(2)]` mint on the component. 8 is
        on the same space series as the 12 above; the two are the only two plate
        pads in the family. */
-    --overlay-pad-hint: 8px;
+    --overlay-pad-hint: var(--pad-plate-sm);
     /* The tooltip type rung. Read as font-size by the tooltip arm of
        glass/overlay-plate.css, which pairs it with `--type-leading-caption`. It reads
        the house caption rung and never falls under 14 px, on any pointer and at any

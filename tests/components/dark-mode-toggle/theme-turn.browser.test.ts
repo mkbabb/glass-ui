@@ -2,14 +2,15 @@
 // (`GLASS_BROWSER=webkit` runs Playwright's WebKit). The page is built by Vite in memory with
 // glass's sheet (theme-turn.fixture.ts).
 //
-// THE FACE. The large toggle's glyph is read by pixels: in light a full amber sun with its
-// rays; in dark an indigo crescent, the bite and the rays showing the page. Under forced
+// THE FACE. The large toggle's glyph is read by pixels: in light a gold eight-point star with
+// its points; in dark a gold crescent, the bite and the points showing the page. Under forced
 // colours the night still carves, with a dark-text and a light-text system theme. The glyph's
-// colour is a step of the palette's section colour for its theme (the one that reads 3:1 on a
-// dock's glass), or `--toggle-tone`, at 3:1 or more against the page and against the plate. A tap runs three legs that start together and land
-// by 200 ms, the colour behind the shapes on every frame. A hover runs two, the plate's fade
-// and its growth from four fifths; under Reduce Motion the fade alone. In dark, at rest, the
-// toggle shows no fill, and More Contrast and forced colours draw no border on it.
+// colour is the gold of its theme, or `--toggle-tone`, at 3:1 or more against the page and
+// against the plate. A tap's legs start together, leave no frame without a piece and land on
+// their own clock, the colour by 200 ms; a second tap turns every leg round from where it is.
+// A hover runs two, the plate's fade and its growth from four fifths; under Reduce Motion the
+// fade alone. In dark, at rest, the toggle shows no fill, and More Contrast and forced colours
+// draw no border on it.
 //
 // THE TURN. One flip is filmed frame by frame: every animation the flip starts is paused as
 // it starts and stepped a 60 Hz frame at a time, and each step is a screenshot. The ground, the
@@ -215,10 +216,10 @@ async function places(page: Page) {
             ink: c("ink"),
             card: c("card"),
             hero: c("hero"),
-            amber: c("amber"),
-            indigo: c("indigo"),
+            dayGold: c("day-gold"),
+            nightGold: c("night-gold"),
             centre: g(12, 12),
-            ray: g(21.5, 12),
+            point: g(21.5, 12),
             bite: g(14, 10),
             crescent: g(8, 15),
             plate: g(3, 5),
@@ -320,6 +321,60 @@ const isDark = (page: Page) =>
     page.evaluate(() => document.documentElement.classList.contains("dark"));
 const click = (page: Page, id = "big") =>
     page.evaluate((i) => (document.getElementById(i) as HTMLElement).click(), id);
+
+/** A tap on the large toggle, read every frame for `ms`: each leg's value, and the reach of the
+ *  larger piece on the page against the smaller resting piece's (a piece always stands). With
+ *  `again`, a second tap that many milliseconds after the theme lands. */
+const legs = (page: Page, ms: number, again?: number) =>
+    page.evaluate(
+        async ([ms, again]) => {
+            const svg = document.querySelector("#big svg")!;
+            const of = (c: string) => getComputedStyle(svg.querySelector(`.toggle-${c}`)!);
+            const size = (s: string) => (s === "none" ? 1 : parseFloat(s));
+            const turn = (s: string) => (s === "none" ? 0 : parseFloat(s));
+            const read = () => {
+                const [star, disc, night, day, moon] = ["star", "disc", "night", "day", "crescent"].map(of) as CSSStyleDeclaration[];
+                const L = /[\d.]+/.exec(getComputedStyle(svg).color)!;
+                const v: Record<string, number> = {
+                    starTurn: turn(star!.rotate),
+                    starSize: size(star!.scale),
+                    discSize: size(disc!.scale),
+                    night: night!.translate === "none" ? 0 : parseFloat(night!.translate),
+                    day: +day!.opacity,
+                    crescent: +moon!.opacity,
+                    colour: +L[0],
+                };
+                return {
+                    t: performance.now(),
+                    v,
+                    reach: Math.max(v.day! * Math.max(10.18 * v.starSize!, 7.2 * v.discSize!), 7.2 * v.crescent!) / 7.2,
+                    pseudo: document
+                        .getAnimations()
+                        .filter((a) => ((a.effect as KeyframeEffect).pseudoElement ?? "").startsWith("::view-transition-old(root)"))
+                        .map((a) => (a.effect as KeyframeEffect).getTiming().duration),
+                };
+            };
+            const frames = [read()];
+            const tap = () => (document.getElementById("big") as HTMLElement).click();
+            tap();
+            const t0 = performance.now();
+            const dark = () => document.documentElement.classList.contains("dark");
+            const was = dark();
+            let landed = 0;
+            let second = again === undefined;
+            while (performance.now() - t0 < ms!) {
+                await new Promise((r) => requestAnimationFrame(r));
+                if (!landed && dark() !== was) landed = performance.now();
+                if (!second && landed && performance.now() - landed >= again!) {
+                    second = true;
+                    tap();
+                }
+                frames.push(read());
+            }
+            return frames;
+        },
+        [ms, again] as const,
+    );
 
 /** One flip, filmed. `turn` starts it; returns each channel's progress per frame. */
 async function film(page: Page, turn: () => Promise<void>, label = "") {
@@ -584,6 +639,121 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
         },
     );
 
+    // Playwright's WebKit draws the picture off by the page's scroll; Safari on iOS 26.5 does not.
+    it.runIf(ENGINE === "chromium")("on a scrolled page the old picture lies where the page was", async () => {
+        const css = "main { margin-block: 600px 1500px }";
+        await onPage({ scheme, css }, async (page) => {
+            await page.evaluate(() => scrollTo(0, 450));
+            await page.waitForTimeout(300);
+            const at = await places(page);
+            const before = await shoot(page, at);
+            await click(page);
+            await page.evaluate(`window.__w.catchFlip(${scheme === "dark"})`);
+            await page.evaluate("window.__w.seek(0)");
+            const held = await shoot(page, at);
+            const off = Object.fromEntries((["ground", "ink", "card", "crescent"] as const).map((k) => [k, Math.round(dist(before[k], held[k]))]));
+            readings[`scrolled ${scheme}`] = off;
+            for (const v of Object.values(off)) expect(v, JSON.stringify(off)).toBeLessThan(8);
+            await page.evaluate("window.__w.release()");
+        });
+    });
+
+    // Only WebKit on iOS turns the live ground, so the engine is made to answer as it does.
+    it("on an iPhone the page starts as it stood, and its live ground turns on the page's clock", async () => {
+        await onPage({ scheme, dock: true }, async (page) => {
+            await page.evaluate(() => {
+                const supports = CSS.supports.bind(CSS) as (...a: string[]) => boolean;
+                CSS.supports = (...a: string[]) =>
+                    a[0] === "-webkit-touch-callout" || supports(...a);
+            });
+            const at = await places(page);
+            const seek = (t: number) => page.evaluate(`window.__w.seek(${t})`);
+            const sheets = () => page.locator("[data-glass-theme-ground]").count();
+            const before = await shoot(page, at);
+            const [was] = await computedInks(page);
+            await click(page);
+            await page.evaluate(`window.__w.catchFlip(${scheme === "dark"})`);
+            await seek(1);
+            const first = await shoot(page, at);
+            for (const k of Object.keys(at) as (keyof Places)[])
+                expect(dist(first[k], before[k]), `${k} at 1 ms`).toBeLessThan(6);
+            expect(await sheets()).toBe(1);
+            await seek(400);
+            const end = await shoot(page, at);
+            const [will] = await computedInks(page);
+            expect(will).not.toBe(was);
+            for (const t of [60, 100, 150]) {
+                await seek(t);
+                const [now] = await computedInks(page);
+                const { ground } = await shoot(page, at);
+                const crossed = progress(ground, before.ground, end.ground);
+                const cleared = await page.evaluate(
+                    () => 1 - Number(getComputedStyle(document.documentElement, "::view-transition-old(root)").opacity),
+                );
+                const live = progress(oklab(now!) as RGB, oklab(was!) as RGB, oklab(will!) as RGB, 1e-8);
+                const why = `at ${t} ms: page ${crossed}, picture ${cleared}, live ${now} ${live}`;
+                expect(Math.abs(crossed - cleared), why).toBeLessThan(0.03);
+                expect(Math.abs(live - cleared), why).toBeLessThan(0.1);
+            }
+            // Turned back, the ground goes back with the picture, and nothing is left behind.
+            await click(page);
+            await page.evaluate("window.__w.release()");
+            await page.waitForTimeout(700);
+            expect(await sheets()).toBe(0);
+            expect((await computedInks(page))[0]).toBe(was);
+            expect(await isDark(page)).toBe(scheme === "dark");
+        });
+    });
+
+    // A page's own picture behind it, drawn as sites draw one, must cross and not be covered.
+    const stripes = (day: string, night: string, on: string) =>
+        `${on}{${day}} .dark ${on}{${night}}`;
+    const PICTURES = {
+        "a backdrop at -1": stripes("background:#e07a5f", "background:#6d2f20", "body::before") +
+            "body::before{content:'';position:fixed;inset:0;z-index:-1}",
+        "a backdrop at -10": stripes("background:#e07a5f", "background:#6d2f20", "body::before") +
+            "body::before{content:'';position:fixed;inset:0;z-index:-10}",
+        "an image on <body>": stripes(
+            "background-image:linear-gradient(#e07a5f,#e07a5f)",
+            "background-image:linear-gradient(#6d2f20,#6d2f20)",
+            "body",
+        ),
+    };
+    it.each(Object.keys(PICTURES) as (keyof typeof PICTURES)[])("on an iPhone %s crosses with the page", async (kind) => {
+        await onPage({ scheme, css: PICTURES[kind] }, async (page) => {
+            await page.evaluate(() => {
+                const supports = CSS.supports.bind(CSS) as (...a: string[]) => boolean;
+                CSS.supports = (...a: string[]) =>
+                    a[0] === "-webkit-touch-callout" || supports(...a);
+            });
+            const at = await places(page);
+            const before = await shoot(page, at);
+            await click(page);
+            await page.evaluate(`window.__w.catchFlip(${scheme === "dark"})`);
+            const seen: Record<number, RGB> = {};
+            for (const t of [1, 100, 199]) {
+                await page.evaluate(`window.__w.seek(${t})`);
+                seen[t] = (await shoot(page, at)).ground;
+            }
+            const cleared = await page.evaluate(async () => {
+                const w = (window as unknown as { __w: { seek: (t: number) => Promise<void> } }).__w;
+                await w.seek(100);
+                return 1 - Number(getComputedStyle(document.documentElement, "::view-transition-old(root)").opacity);
+            });
+            expect(await page.locator("[data-glass-theme-ground]").count()).toBe(kind === "an image on <body>" ? 0 : 1);
+            await page.evaluate("window.__w.release()");
+            await page.waitForTimeout(700);
+            const after = (await shoot(page, at)).ground;
+            const r = { before: before.ground, seen, after, cleared };
+            readings[`picture ${kind} ${scheme}`] = r;
+            const why = JSON.stringify(r);
+            expect(dist(before.ground, after), why).toBeGreaterThan(60);
+            expect(dist(seen[1]!, before.ground), why).toBeLessThan(6);
+            expect(Math.abs(progress(seen[100]!, before.ground, after) - cleared), why).toBeLessThan(0.03);
+            expect(dist(seen[199]!, after), `nothing jumps as the turn ends: ${why}`).toBeLessThan(6);
+        });
+    });
+
     it("a second tap 100 ms in turns the turn back from where it stands", async () => {
         await onPage({ scheme }, async (page) => {
             const at = await places(page);
@@ -741,7 +911,7 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
     });
 
     it.each([1440, 390])(
-        "the face: a full amber sun in light and an indigo crescent in dark, at %i px",
+        "the face: a gold star in light and a gold crescent in dark, at %i px",
         async (width) => {
             await onPage({ scheme, width }, async (page) => {
                 const s = await shoot(page, await places(page));
@@ -750,14 +920,14 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
                 readings[`face ${scheme} ${width}`] = r;
                 const why = JSON.stringify(r);
                 if (scheme === "light") {
-                    for (const k of ["centre", "ray", "bite", "crescent"] as const)
-                        expect(near(s[k], s.amber), `${k} is amber: ${why}`).toBe(true);
+                    for (const k of ["centre", "point", "bite", "crescent"] as const)
+                        expect(near(s[k], s.dayGold), `${k} is gold: ${why}`).toBe(true);
                 } else {
                     expect(
-                        near(s.crescent, s.indigo),
-                        `the crescent is indigo: ${why}`,
+                        near(s.crescent, s.nightGold),
+                        `the crescent is gold: ${why}`,
                     ).toBe(true);
-                    for (const k of ["centre", "ray", "bite"] as const)
+                    for (const k of ["centre", "point", "bite"] as const)
                         expect(
                             near(s[k], s.ground),
                             `${k} shows the page: ${why}`,
@@ -784,7 +954,7 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
                     `the glyph stands off the page: ${why}`,
                 ).toBeGreaterThanOrEqual(3);
                 if (scheme === "dark") {
-                    for (const k of ["bite", "ray", "centre"] as const)
+                    for (const k of ["bite", "point", "centre"] as const)
                         expect(
                             dist(s[k], s.ground),
                             `${k} shows the page: ${why}`,
@@ -793,7 +963,7 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
                     for (const k of ["bite", "centre"] as const)
                         expect(
                             contrast(s[k], s.ground),
-                            `${k} is the sun: ${why}`,
+                            `${k} is the star: ${why}`,
                         ).toBeGreaterThanOrEqual(3);
                 }
             });
@@ -813,9 +983,9 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
                 await page.waitForTimeout(400);
                 const colours = await page.evaluate(() => ({
                     glyph: getComputedStyle(document.querySelector("#big svg")!).color,
-                    amber: getComputedStyle(document.getElementById("amber")!)
+                    day: getComputedStyle(document.getElementById("day-gold")!)
                         .backgroundColor,
-                    indigo: getComputedStyle(document.getElementById("indigo")!)
+                    night: getComputedStyle(document.getElementById("night-gold")!)
                         .backgroundColor,
                     ink: getComputedStyle(document.getElementById("ink")!)
                         .backgroundColor,
@@ -835,8 +1005,8 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
                 const want = tone
                     ? colours.ink
                     : scheme === "light"
-                      ? colours.amber
-                      : colours.indigo;
+                      ? colours.day
+                      : colours.night;
                 expect(
                     Math.hypot(
                         ...oklab(colours.glyph).map((v, i) => v - oklab(want)[i]!),
@@ -849,122 +1019,67 @@ describe.each(["light", "dark"] as const)("from %s", (scheme) => {
         },
     );
 
+    it.each([false, true])("in a dark dock the gold is paler, unless the page sets the tone (tone %s)", async (tone) => {
+        const css = tone ? ":root{--toggle-tone:rgb(1, 2, 3)}" : "";
+        await onPage({ scheme, dock: true, css }, async (page) => {
+            const [onPaper, inDock] = await page.evaluate(() =>
+                ["#big svg", ".glass-dock .dark-mode-toggle-button svg"].map(
+                    (s) => getComputedStyle(document.querySelector(s)!).color,
+                ),
+            );
+            if (tone || scheme === "light") return expect(inDock).toBe(onPaper);
+            const [page$, dock] = [oklab(onPaper!), oklab(inDock!)];
+            const hue = ([, a, b]: number[]) => (Math.atan2(b!, a!) * 180) / Math.PI;
+            expect(dock[0] - page$[0]).toBeGreaterThan(0.1);
+            expect(Math.abs(hue(dock) - hue(page$))).toBeLessThan(1);
+        });
+    });
+
     describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
-        it("a tap runs three legs that start together and land by 200 ms, the colour behind the shapes", async () => {
+        it("a tap's legs start together and land on their clock", async () => {
             await onPage({ scheme, motion }, async (page) => {
-                const r = await page.evaluate(async () => {
-                    const svg = document.querySelector("#big svg")!;
-                    const rays = svg.querySelector(".toggle-rays");
-                    const night = svg.querySelector(".toggle-night");
-                    if (!rays || !night) return { missing: true as const };
-                    const read = () => ({
-                        t: performance.now(),
-                        scale: getComputedStyle(rays).scale,
-                        translate: getComputedStyle(night).translate,
-                        colour: getComputedStyle(svg).color,
-                        name: getComputedStyle(svg).viewTransitionName,
-                        pseudo: document
-                            .getAnimations()
-                            .filter((a) =>
-                                (
-                                    (a.effect as KeyframeEffect).pseudoElement ?? ""
-                                ).startsWith("::view-transition-old(root)"),
-                            )
-                            .map(
-                                (a) =>
-                                    (a.effect as KeyframeEffect).getTiming().duration,
-                            ),
-                    });
-                    const frames = [read()];
-                    (document.getElementById("big") as HTMLElement).click();
-                    const t0 = performance.now();
-                    while (performance.now() - t0 < 450) {
-                        await new Promise((r) => requestAnimationFrame(r));
-                        frames.push(read());
-                    }
-                    return { missing: false as const, frames };
-                });
-                if (r.missing) {
-                    readings[`legs ${scheme} ${motion}`] = r;
-                    expect(r.missing, "the glyph has rays and a night").toBe(false);
-                    return;
-                }
-                const f = r.frames;
-                const num = (s: string, i = 0) =>
-                    parseFloat(s.split(" ")[i] ?? "1") || (s === "none" ? 1 : 0);
-                const scale = f.map((x) => (x.scale === "none" ? 1 : num(x.scale)));
-                const tx = f.map((x) =>
-                    x.translate === "none" ? 0 : num(x.translate),
+                const f = await legs(page, 800);
+                const n = f.map((x) => x.v);
+                const moved = Object.keys(n[0]!).filter((k) => Math.abs(n.at(-1)![k]! - n[0]![k]!) > 1e-3);
+                const leg = Object.fromEntries(
+                    moved.map((k) => {
+                        const v = n.map((x) => (x[k]! - n[0]![k]!) / (n.at(-1)![k]! - n[0]![k]!));
+                        const first = v.findIndex((x) => Math.abs(x) > 1e-4);
+                        const landed = v.findIndex((_, i) => v.slice(i).every((y) => Math.abs(y - 1) < 0.005));
+                        const step = Math.max(...v.slice(1).map((x, i) => Math.abs(x - v[i]!) / Math.max(1, (f[i + 1]!.t - f[i]!.t) / FRAME)));
+                        return [k, { first, lands: Math.round(f[landed]!.t - f[first]!.t), step: +step.toFixed(3) }];
+                    }),
                 );
-                const norm = (xs: number[]) =>
-                    xs.map((x) => (x - xs[0]!) / (xs.at(-1)! - xs[0]! || 1));
-                const legs = {
-                    rays: norm(scale),
-                    night: norm(tx),
-                    colour: f.map((x) =>
-                        labProgress(x.colour, f[0]!.colour, f.at(-1)!.colour),
-                    ),
-                };
-                // A leg starts on the first frame its value leaves rest.
-                const firstMove = (xs: number[]) =>
-                    xs.findIndex((x) => Math.abs(x) > 1e-4);
-                const landed = (xs: number[]) =>
-                    xs.findIndex(
-                        (x, i) => i > 0 && xs.slice(i).every((y) => y > 0.995),
-                    );
-                const steps = (xs: number[]) =>
-                    Math.max(...xs.slice(1).map((x, i) => Math.abs(x - xs[i]!)));
-                const out = {
-                    starts: Object.fromEntries(
-                        Object.entries(legs).map(([k, v]) => [k, firstMove(v)]),
-                    ),
-                    lands: Object.fromEntries(
-                        Object.entries(legs).map(([k, v]) => [
-                            k,
-                            Math.round(f[landed(v)]!.t - f[firstMove(v)]!.t),
-                        ]),
-                    ),
-                    steps: Object.fromEntries(
-                        Object.entries(legs).map(([k, v]) => [k, +steps(v).toFixed(3)]),
-                    ),
-                    colourAhead: Math.max(
-                        ...legs.colour.map(
-                            (c, i) => c - Math.min(legs.rays[i]!, legs.night[i]!),
-                        ),
-                    ),
-                    named: [...new Set(f.map((x) => x.name))],
-                    crossfade: [...new Set(f.flatMap((x) => x.pseudo))],
-                    frames: f.length,
-                };
+                const least = Math.min(...f.map((x) => x.reach));
+                const out = { leg, least: +least.toFixed(3), crossfade: [...new Set(f.flatMap((x) => x.pseudo))], frames: f.length };
                 readings[`legs ${scheme} ${motion}`] = out;
                 const why = JSON.stringify(out);
-                // The glyph takes no name: its picture rides the page's crossfade.
-                expect(out.named, why).toEqual(["none"]);
-                if (motion === "reduce") {
-                    // It keeps still, its rays and night landing in one frame, and its change
-                    // is inside the 150 ms crossfade.
-                    expect([out.steps.rays, out.steps.night], why).toEqual([1, 1]);
-                    expect(out.crossfade, why).toEqual([150]);
-                    return;
+                expect(out.crossfade, why).toEqual([motion === "reduce" ? 150 : 200]);
+                const shapes = motion === "reduce" ? ["day", "crescent"] : ["starTurn", "starSize", "discSize", "night"];
+                expect(moved.sort(), why).toEqual([...shapes, "colour"].sort());
+                const firsts = shapes.map((k) => leg[k]!.first);
+                expect(f[Math.max(...firsts)]!.t - f[Math.min(...firsts)]!.t, `they start together: ${why}`).toBeLessThanOrEqual(2 * FRAME);
+                for (const [k, v] of Object.entries(leg)) {
+                    expect(v.lands, `${k} lands on its clock: ${why}`).toBeLessThanOrEqual((motion === "reduce" ? 150 : k === "colour" ? 200 : 450) + 2 * FRAME);
+                    expect(v.step, `${k} moves at most two fifths a frame: ${why}`).toBeLessThanOrEqual(0.4);
                 }
-                const s = Object.values(out.starts);
-                expect(
-                    Math.max(...s) - Math.min(...s),
-                    `the three legs start together: ${why}`,
-                ).toBeLessThanOrEqual(1);
-                for (const v of Object.values(out.lands))
-                    expect(v, `each lands by 200 ms: ${why}`).toBeLessThanOrEqual(
-                        200 + FRAME + 4,
-                    );
-                for (const v of Object.values(out.steps))
-                    expect(v, `at most two fifths a frame: ${why}`).toBeLessThanOrEqual(
-                        0.4,
-                    );
-                expect(
-                    out.colourAhead,
-                    `the colour trails the shapes: ${why}`,
-                ).toBeLessThanOrEqual(0.02);
-                expect(out.crossfade, why).toEqual([200]);
+                if (motion === "no-preference") expect(least, `a piece always stands: ${why}`).toBeGreaterThanOrEqual(0.55);
+            });
+        });
+
+        it.runIf(motion === "no-preference").each([100, 300])("a second tap turns the glyph round from where it is, %i ms in", async (after) => {
+            await onPage({ scheme, disableTransitions: true }, async (page) => {
+                const f = await legs(page, 1600, after);
+                const v = f.map((x) => x.v.starSize!);
+                const step = Math.max(...v.slice(1).map((x, i) => Math.abs(x - v[i]!) / Math.max(1, (f[i + 1]!.t - f[i]!.t) / FRAME)));
+                const out = { v: v.map((x) => +x.toFixed(3)), step: +step.toFixed(3), least: +Math.min(...f.map((x) => x.reach)).toFixed(3), dark: await isDark(page) };
+                readings[`legs back ${after} ${scheme}`] = out;
+                const why = JSON.stringify(out);
+                expect(out.dark, why).toBe(scheme === "dark");
+                expect(v.at(-1), `it rests where it began: ${why}`).toBeCloseTo(v[0]!, 3);
+                expect(Math.max(...v) - Math.min(...v), `it had left: ${why}`).toBeGreaterThan(0.02);
+                expect(step, `no jump: ${why}`).toBeLessThanOrEqual(0.15);
+                expect(out.least, `a piece always stands: ${why}`).toBeGreaterThanOrEqual(0.5);
             });
         });
 

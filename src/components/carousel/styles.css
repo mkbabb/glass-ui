@@ -19,8 +19,8 @@
         display: flex;
         gap: var(--carousel-gutter);
         overflow: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: inline mandatory;
         scrollbar-width: none;
     }
     .carousel-strip::-webkit-scrollbar {
@@ -28,9 +28,9 @@
     }
     .carousel-strip[data-orientation="vertical"] {
         flex-direction: column;
-        overscroll-behavior-x: auto;
-        overscroll-behavior-y: contain;
-        scroll-snap-type: y mandatory;
+        overscroll-behavior: auto;
+        overscroll-behavior-block: contain;
+        scroll-snap-type: block mandatory;
     }
 
     .carousel-item {

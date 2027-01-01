@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import type { FunctionalComponent, HTMLAttributes } from "vue";
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { isRtl } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
 import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+import { useStepAnnouncer } from "../deck/announcer";
 import { usePagerWorm } from "./worm";
+import { installPress, showPressOn } from "../../composables/motion/engage/engageMarks";
 
 /* PagerDots — the ONE position-dot rail, and the survivor of the fold.
    Both registers compose it: the carousel's dots and the deck's group pager are
@@ -68,7 +71,8 @@ export interface PagerDotsProps {
      * without it a dot is "Go to slide 3" and the rail announces "Slide 3 of 8".
      */
     slideLabel?: (index: number) => string;
-    /** Announce the step in an owned polite region. Default true. */
+    /** Announce the step in an owned polite region. Default true. Inside a Carousel or a
+     *  DeckStage one part announces for all, so the rail is quiet where another speaks. */
     announce?: boolean;
     /** Accessible name for the rail group. */
     ariaLabel?: string;
@@ -124,8 +128,10 @@ const neckEl = ref<HTMLElement | null>(null);
 // per-index dot element map (keyed by member index, NOT render position).
 const dotEls = new Map<number, HTMLButtonElement>();
 function setDot(i: number, el: Element | null): void {
-    if (el) dotEls.set(i, el as HTMLButtonElement);
-    else dotEls.delete(i);
+    if (!el) return void dotEls.delete(i);
+    dotEls.set(i, el as HTMLButtonElement);
+    // The button is a clear target; the pip is what the eye presses, so it takes the mark.
+    showPressOn(el, () => bedDotEls.get(i));
 }
 // the crisp bed pips — the worm's geometry memo measures this grid.
 const bedDotEls = new Map<number, HTMLElement>();
@@ -286,7 +292,6 @@ function cancelNamePress(): void {
     namePressFrom = null;
 }
 function onDotDown(i: number, event: PointerEvent): void {
-    pressIndex.value = i;
     pressNamed = false;
     cancelNamePress();
     if (!named.value || event.pointerType === "mouse") return;
@@ -303,7 +308,6 @@ function onDotMove(event: PointerEvent): void {
     if (moved > NAME_PRESS_SLOP_PX) cancelNamePress();
 }
 function onDotEnd(event: PointerEvent): void {
-    releasePress();
     cancelNamePress();
     if (pressNamed) nameIndex.value = null;
     if (event.type === "pointercancel") pressNamed = false;
@@ -315,13 +319,9 @@ onBeforeUnmount(cancelNamePress);
 
 // The hand's state, held where the paint is. The pips live in the bed layer and
 // the pointer is over a button in a different layer, so no CSS selector relates
-// them; two integers do. Before this, rest, hover and press computed
+// them: an integer does for the hover, and the press mark is shown on the pip. Before this, rest, hover and press computed
 // byte-identical on a rail whose own README promised a hover.
 const hoverIndex = ref<number | null>(null);
-const pressIndex = ref<number | null>(null);
-function releasePress(): void {
-    pressIndex.value = null;
-}
 
 // ── THE ROVING-TABINDEX CONTRACT — the library's ONE paging key table ────────
 // Exactly one tab stop; axis-derived arrows; Home/End; PageUp/PageDown; digit
@@ -375,8 +375,9 @@ function isEditable(target: EventTarget | null): boolean {
 function onKeydown(e: KeyboardEvent): void {
     if (isEditable(e.target)) return;
     const from = activeIndex.value;
-    const nextKey = vertical.value ? "ArrowDown" : "ArrowRight";
-    const prevKey = vertical.value ? "ArrowUp" : "ArrowLeft";
+    const rtl = isRtl(rootEl.value);
+    const nextKey = vertical.value ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prevKey = vertical.value ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     let handled = true;
     switch (e.key) {
         case nextKey:
@@ -409,11 +410,17 @@ function onKeydown(e: KeyboardEvent): void {
 // THE ANNOUNCER, rehomed. The deck's headless core computed this string and
 // nothing rendered it, while the carousel route's one live region sat empty. The
 // rail owns the count, the active index and the accessible name; it owns this.
+const announces = useStepAnnouncer(
+    () => ({ count: count.value, index: activeIndex.value }),
+    () => props.announce,
+);
 const liveMessage = computed(() => {
     const base = `Slide ${activeIndex.value + 1} of ${count.value}`;
     const name = props.slideLabel?.(activeIndex.value);
     return name ? `${base}: ${name}` : base;
 });
+
+installPress();
 </script>
 
 <template>
@@ -448,7 +455,6 @@ const liveMessage = computed(() => {
                     :style="{ '--pip-rank': pipRank(i) }"
                     :data-active="i === activeIndex ? '' : undefined"
                     :data-hover="i === hoverIndex ? '' : undefined"
-                    :data-press="i === pressIndex ? '' : undefined"
                     :data-edge="
                         (i === shown[0] && win.clippedStart) ||
                         (i === shown[shown.length - 1] && win.clippedEnd)
@@ -479,6 +485,7 @@ const liveMessage = computed(() => {
                 >
                     <component :is="named ? TooltipTrigger : Bare" as-child>
                         <button
+                            data-engagement="chosen"
                             :ref="(el) => setDot(i, el as Element | null)"
                             type="button"
                             :role="pattern === 'group' ? undefined : 'tab'"
@@ -529,14 +536,15 @@ const liveMessage = computed(() => {
             /></span>
         </span>
 
-        <!-- The step announcement's owned region. -->
+        <!-- The step announcement's owned region. It stays, empty, while another part
+             speaks, since a region that arrives with its words is not read. -->
         <span
             v-if="announce"
             class="sr-only"
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            >{{ liveMessage }}</span
+            ><template v-if="announces">{{ liveMessage }}</template></span
         >
     </div>
 </template>

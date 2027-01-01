@@ -114,6 +114,7 @@ describe("G-SM3 NAMESPACE-HONEST — the prefix promises a material", () => {
             "styles/glass/ladder.css",
             "styles/glass/rim.css",
             "styles/glass/a11y-fallback.css",
+            "styles/glass-specular-track.css",
         ]) {
             expect(stripComments(src(rel))).not.toMatch(/\.glass-material\b/);
         }

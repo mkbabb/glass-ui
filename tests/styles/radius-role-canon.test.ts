@@ -395,7 +395,7 @@ describe("5. residue flip — the two segmented raw radii are gone", () => {
 // Every corner reads one of three roles: mark 8 · control round · surface 20, with a field
 // bounded at 16 and a room at 28. The round values stay apart (the pill rung 16, the
 // circle, the stadium), and the ladder keeps its rungs (4, 6, 10, 12, 16, 24) for a site's
-// own use. The dock has no name here: its end is half of one row (dock/styles/dock.css).
+// own use. The dock has no name here: a row of it is a capsule (dock/styles/dock.css).
 // This suite enforces the invariant: every live rung belongs to exactly one role, a
 // ladder seat or a round value, and every member of a role resolves to that role's ONE
 // value. A rung that drifts off its role's value fails; a new rung with no seat fails.
@@ -676,14 +676,13 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", () 
         expect(cn("rounded", "rounded-full")).toBe("rounded-full");
     });
 
-    it("keeps per-corner longhands DISJOINT from the shorthand", () => {
-        // a side/corner utility writes different longhands — collapsing them into
-        // one bucket would eat the shorthand and square three corners
+    it("keeps a side beside the shorthand before it, and drops a corner the side covers", () => {
+        // a side after the shorthand writes two of its four corners, so both stay; a side
+        // after one of its own corners writes that corner again
         expect(cn("rounded-card", "rounded-t-none")).toBe("rounded-card rounded-t-none");
         expect(cn("rounded-t-card", "rounded-t-none")).toBe("rounded-t-none");
-        expect(cn("rounded-tl-card", "rounded-t-none")).toBe(
-            "rounded-tl-card rounded-t-none",
-        );
+        expect(cn("rounded-tl-card", "rounded-t-none")).toBe("rounded-t-none");
+        expect(cn("rounded-t-none", "rounded-tl-card")).toBe("rounded-t-none rounded-tl-card");
         expect(cn("rounded-b-dialog", "rounded-b-card")).toBe("rounded-b-card");
     });
 

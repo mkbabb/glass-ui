@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { mount } from "@vue/test-utils";
 import { defineComponent, nextTick, ref } from "vue";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
     Dialog,
@@ -146,6 +146,52 @@ describe("SheetContent graded edge", () => {
         }
 
         wrapper.unmount();
+    });
+
+    it("carries the plate's own flush mark, and takes the plate's box and corners where it stands clear", async () => {
+        const Harness = defineComponent({
+            components: { Dialog, SheetContent, DialogDescription, DialogTitle },
+            template: `
+                <Dialog :open="true">
+                    <SheetContent side="right" :detents="[0.4, 0.7]" style="right: 20px">
+                        <DialogTitle>Clear sheet</DialogTitle>
+                        <DialogDescription>Set in from its edge</DialogDescription>
+                    </SheetContent>
+                </Dialog>
+            `,
+        });
+        // The plate's box: 20 px clear of the right edge, then flush with it.
+        let right = document.documentElement.clientWidth - 20;
+        const rect = vi
+            .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+            .mockImplementation(() => new DOMRect(right - 400, 20, 400, 700));
+        const wrapper = mount(Harness, {
+            attachTo: document.body,
+            global: { stubs: { teleport: false } },
+        });
+        const read = async () => {
+            for (let i = 0; i < 4; i += 1) await nextTick();
+            const plate = document.querySelector<HTMLElement>('[data-slot="sheet-content"]')!;
+            const halo = document.querySelector<HTMLElement>('[data-slot="glass-graded-halo"]')!;
+            return [plate.hasAttribute("data-flush"), halo.hasAttribute("data-flush")];
+        };
+        try {
+            expect(await read()).toEqual([false, false]);
+            right = document.documentElement.clientWidth;
+            window.dispatchEvent(new Event("resize"));
+            await new Promise((done) => requestAnimationFrame(() => done(null)));
+            expect(await read()).toEqual([true, true]);
+        } finally {
+            wrapper.unmount();
+            rect.mockRestore();
+        }
+        // The surplus is the flush sheet's alone, and a clear one rounds all four corners.
+        const surplus = sheetStyles.match(/\[data-slot="glass-graded-halo"\][^{]*\{\s*(?:height: 100dvh|width: 100dvw)/g) ?? [];
+        expect(surplus).toHaveLength(4);
+        for (const rule of surplus) expect(rule).toContain("[data-flush]");
+        expect(sheetStyles).toMatch(
+            /\[data-slot="glass-graded-halo"\]:not\(\[data-flush\]\)\)\s*\{\s*border-radius:\s*var\(--radius-dialog\)/,
+        );
     });
 
     it("keeps the sampler beside the plate and delegates the scrolling", async () => {

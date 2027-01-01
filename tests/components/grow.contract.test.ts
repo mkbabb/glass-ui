@@ -7,14 +7,15 @@ import { DockControl, GlassDock } from "@glass/components/dock";
 import { DockTrigger } from "@glass/components/dock/trigger";
 import { growPlacement, lenderOf } from "@glass/components/_shared/overlay/grow";
 
+const Bare = defineComponent((_: { collapse?: boolean }, { slots }) => () => h("div", slots.default?.()), { props: ["collapse"] });
 let opens: () => void;
 let closes = 0;
-const page = (grow: boolean | undefined, kind: "popover" | "dropdown", more = false) =>
+const page = (grow: boolean | undefined, kind: "popover" | "dropdown", more = false, docked = true) =>
     defineComponent({
         setup: () => {
             const isOpen = ref(false);
             opens = () => (isOpen.value = true);
-            return () => h(GlassDock, { collapse: false }, () => [
+            return () => h(docked ? (GlassDock as never) : Bare, { collapse: false }, () => [
                 more ? h(DockControl, { "aria-label": "Find" }) : null,
                 kind === "popover"
                     ? h(Popover, { open: isOpen.value, ...(grow === undefined ? {} : { grow }) }, () => [
@@ -39,8 +40,19 @@ const open = async (...x: Parameters<typeof page>) => {
 afterEach(() => document.body.replaceChildren());
 
 describe("a plate that grows from what was pressed", () => {
-    it.each(["popover", "dropdown"] as const)("a %s with no `grow` keeps its one box", async (kind) => {
+    it.each(["popover", "dropdown"] as const)("a %s in a dock grows with nothing written", async (kind) => {
         const w = await open(undefined, kind);
+        expect(document.querySelector(".grow-plate")).not.toBeNull();
+        w.unmount();
+    });
+
+    it.each([
+        ["popover", false, true],
+        ["dropdown", false, true],
+        ["popover", undefined, false],
+        ["dropdown", undefined, false],
+    ] as const)("a %s with `grow` %s, in a dock: %s, keeps its one box", async (kind, grow, docked) => {
+        const w = await open(grow, kind, false, docked);
         const slot = kind === "popover" ? "popover-content" : "menu-content";
         const content = document.querySelector(`[data-slot="${slot}"]`)!;
         expect(content.classList.contains("site")).toBe(true);

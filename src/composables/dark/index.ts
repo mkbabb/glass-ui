@@ -19,3 +19,9 @@ export type {
 export { installDarkModeSync } from "./installDarkModeSync";
 export { darkModeSyncScript, DARK_MODE_STORAGE_KEY } from "./darkModeSyncScript";
 export type { DarkModeSyncScriptOptions } from "./darkModeSyncScript";
+// The low-power glass mark: a head script like the one above, and its check after mount.
+export {
+    glassPowerSyncScript,
+    confirmGlassPower,
+    GLASS_POWER_ATTRIBUTE,
+} from "./glassPowerSyncScript";

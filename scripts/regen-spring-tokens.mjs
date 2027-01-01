@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { SPRING_PRESETS } from "../src/composables/motion/spring/springPresets.ts";
 import { springBandSettleSeconds } from "../src/composables/motion/spring/springProjection.ts";
 
-// Resolved from the module's own path as a STRING (the profile-bundle.mjs idiom):
+// Resolved from the module's own path as a STRING:
 // `fileURLToPath` on a URL OBJECT reads the ambient `URL` constructor, which is the
 // DOM one under the jsdom test environment — so the mirror gate could not import this
 // module at all. The string form is runtime-invariant.

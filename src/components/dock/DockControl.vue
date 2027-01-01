@@ -28,9 +28,8 @@ import { DOCK_SEAT_ATTR } from "./constants";
  * control seated directly in a dock run is roved by it (atlas G-4, b-ii).
  *
  * Role rides the consumer: an `active` control stamps `aria-pressed` (the
- * AT-selectable semantic) + `data-active` (the CSS hook reading the
- * `--dock-control-active-bg` "selected reads as glass" tier — never a saturated
- * brand hue). A dock built on `useSelectionGroup` threads the
+ * AT-selectable semantic) + `data-active` (the CSS hook of the
+ * seat's soft fill, controls/mark.css — never a saturated brand hue). A dock built on `useSelectionGroup` threads the
  * role-per-mode (radio/tab/pressed) at the group level.
  */
 const props = withDefaults(

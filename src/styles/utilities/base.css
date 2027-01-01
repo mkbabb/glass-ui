@@ -150,7 +150,7 @@
        for sites that read it. */
     .focus-ring:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: 2px;
+        outline-offset: var(--focus-ring-offset);
     }
 
     /* THE RING AT REST. Every ring rests as a clear outline of its own width and place,
@@ -165,11 +165,12 @@
     @media (forced-colors: active) {
         :root {
             --_focus-ring-rest: none;
+            --field-ring-offset: 2px;
         }
     }
     .focus-ring {
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
-        outline-offset: 2px;
+        outline-offset: var(--focus-ring-offset);
     }
     :where(.focus-ring) {
         transition: outline-color var(--duration-instant) var(--ease-standard);
@@ -227,8 +228,8 @@
         /* A row is pressed like a control, so it reads the control role, bounded by the
            relay (theme/radius.css): never rounder than the plate that holds it less that
            plate's pad, so a theme that rounds its controls cannot round a row past its
-           menu. In a menu (10 px, a 12 px pad) that is the 4 px floor; with no plate it is
-           the control corner. A Select's options take the same rule, against their list's
+           menu. In a menu (20 px, a 12 px pad) that is 8 px; with no plate it is the
+           control corner. A Select's options take the same rule, against their list's
            corner and its 4 px inset (glass/overlay-plate.css). */
         border-radius: min(
             var(--radius-control),

@@ -58,8 +58,42 @@ describe("DarkModeToggle", () => {
         const page = mount({ components: { DarkModeToggle }, template: "<div><DarkModeToggle /><DarkModeToggle /></div>" });
         const masks = page.findAll("mask").map((m) => m.attributes("id"));
         expect(new Set(masks).size).toBe(2);
-        expect(page.findAll("g").map((g) => g.attributes("mask"))).toEqual(masks.map((id) => `url(#${id})`));
+        expect(page.findAll("g[mask]").map((g) => g.attributes("mask"))).toEqual(masks.map((id) => `url(#${id})`));
         page.unmount();
+    });
+
+    it("draws one star by day and one crescent by night, each part in motion kept through a flip", () => {
+        const wrapper = mount(DarkModeToggle);
+        for (const part of ["star", "disc", "night", "day", "crescent"])
+            expect(wrapper.get(`.toggle-${part}`).attributes("data-allow-motion"), part).toBe("");
+        expect(wrapper.findAll("path")).toHaveLength(2);
+        expect(wrapper.html()).not.toMatch(/gradient|filter|stroke/);
+        wrapper.unmount();
+    });
+
+    it("answers a press at once, by pointer and by key", async () => {
+        const wrapper = mount(DarkModeToggle, { attachTo: document.body });
+        const button = wrapper.get("button");
+        const down = (type: string, init: object) =>
+            button.element.dispatchEvent(new (type === "keydown" ? KeyboardEvent : PointerEvent)(type, { bubbles: true, composed: true, ...init }));
+        down("pointerdown", { isPrimary: true, button: 0 });
+        expect(button.attributes("data-press")).toBe("");
+        window.dispatchEvent(new Event("blur"));
+        expect(button.attributes("data-press")).toBeUndefined();
+        down("keydown", { key: "Enter" });
+        expect(button.attributes("data-press")).toBe("");
+        window.dispatchEvent(new Event("blur"));
+        wrapper.unmount();
+    });
+
+    it("turns once for an Enter held down", () => {
+        const wrapper = mount(DarkModeToggle, { attachTo: document.body });
+        const down = (repeat: boolean) =>
+            wrapper.get("button").element.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", repeat, cancelable: true, bubbles: true }));
+        expect(down(false)).toBe(true);
+        expect(down(true)).toBe(false);
+        window.dispatchEvent(new Event("blur"));
+        wrapper.unmount();
     });
 
     it("runs a wrapper's own handlers beside its click", async () => {

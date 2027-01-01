@@ -5,36 +5,28 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
-## 12.0.0-dock.5
+## 12.0.0-dock.6
 
-A prerelease under the npm tag `next`, over 11.4.2. Everything below is a clean break: a name
-marked gone has no alias, and nothing warns about one left behind. Coming from 12.0.0-dock.2,
-change nothing: no name moved between the two, and "A dock that opens into a panel" says what is new
-and what a Dialog with an `origin` now does. From 12.0.0-dock.1, read "Vertical docks" and "A corner
-dock" as well.
+A prerelease under the npm tag `next`: 11.6.1 with the new dock. Everything below is a clean break: a
+name marked gone has no alias, and nothing warns about one left behind. A page of
+11.6.1 with no dock changes nothing. Coming from an earlier 12.0.0-dock, no dock name moved but these:
 
-### What changes on your pages besides the dock
-
-- **Rounder controls.** Buttons, chips and toggles are capsules; fields have 16 px corners, cards 20,
-  dialogs 28. "Corners, pads and shadows" has the lines that keep 11.4.2's.
-- **No soft shadows.** `--shadow-sm` to `--shadow-2xl`, `--shadow-soft` and `--shadow-elevated` are
-  empty. A rule of yours that reads one draws nothing, and so does a name you point at one. For a
-  shadow of your own, write its value in the rule.
-- **Stronger edges.** The line round a card or a field is 12 % of the ink, and round a panel that
-  floats 14 %, where they were 4 and 5; in dark 14 and 16. `--glass-edge-page` and
-  `--glass-edge-floating` set them.
-- **The dark toggle is redrawn:** an amber sun and an indigo crescent, where 11.4.2 drew both in the
-  ink. `--toggle-tone: currentColor` on it, or on what holds it, gives the one ink back.
+- `--seat-tone` on a strip does nothing: a `SegmentedTabs` keeps 11.6.1's mark, in a dock too.
+- `--glass-edge-dock` and `--glass-border-dock` are back, and set the line round a dock, 14 % of the ink
+  in light and 16 % in dark.
+- `--glass-rim-*`, `--glass-specular-*` and `--glass-shadow-capsule` are back as 11.6.1 has them, clear
+  until you set them.
+- The rest of a page is 11.6.1's, so read the sections of 11.6.1, 11.6.0 and 11.5.0 below.
 
 ### Install
 
 ```sh
-npm install --save-exact @mkbabb/glass-ui@12.0.0-dock.5   # add -D if glass is a dev dependency
+npm install --save-exact @mkbabb/glass-ui@12.0.0-dock.6   # add -D if glass is a dev dependency
 rm -rf node_modules/.vite                                 # or the dev server serves the old one
 ```
 
-The peers are 11.4.2's: keyframes.js 6.6.1, value.js 4, reka-ui 2.10. If a package of yours asks for
-glass `^11`, npm refuses: widen its range or add an override. To go back, install 11.4.2 again.
+The peers are 11.6.1's: keyframes.js 6.6.1, value.js 4, reka-ui 2.10. If a package of yours asks for
+glass `^11`, npm refuses: widen its range or add an override. To go back, install 11.6.1 again.
 
 ### Do these first
 
@@ -43,19 +35,19 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 3. Take any `view-transition-name`, `opacity` under 1, `filter`, `mask` or `clip-path` off the dock and everything that holds it, at rest. Any of them stops the blur, and the page reads sharp through the dock. For a bar that two pages share, see "Page changes".
 4. Put `aria-current="page"` on the seat of the page you are on. `active` alone writes `aria-pressed`, and the lens and the gliding mark look for `aria-current`.
 5. Search for the names in the "gone" rows below, in CSS and in script. Nothing warns about them.
-6. Delete any build step that rewrites glass's files for a fault of 11.4.1 or before. Those faults are cured, and a step that checks for its old text stops the build.
+6. Look at each menu, popover and select in a dock. It now grows from its trigger with nothing written; see "What opens from a dock".
 
 ### A bottom dock, before and after
 
 ```vue
-<!-- 11.4.2 -->
+<!-- 11.6.1 -->
 <GlassDock shape="pill" class="site-dock">
   <template #persistent><DockControl aria-label="Home" /></template>
   <RouterLink v-for="p in pages" :key="p.to" :to="p.to">…</RouterLink>
   <template #capsule><DarkModeToggle /></template>
 </GlassDock>
 
-<!-- 12.0.0-dock.5 -->
+<!-- 12.0.0-dock.6 -->
 <GlassDock class="site-dock" data-route-chrome="site-dock">
   <template #persistent><DockControl aria-label="Home" /></template>
   <RouterLink v-for="p in pages" :key="p.to" :to="p.to" v-slot="{ href, navigate, isExactActive }" custom>
@@ -66,7 +58,7 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 ```
 
 ```css
-/* 11.4.2 */
+/* 11.6.1 */
 .site-dock > .dock-plate { background: …; box-shadow: …; }
 /* now: the glass is one layer, and these are what a site sets on it */
 .site-dock { --dock-strength: 0.85; --dock-capsule-gap: 0.75rem; }
@@ -76,7 +68,7 @@ glass `^11`, npm refuses: widen its range or add an override. To go back, instal
 ```
 
 Each page is a `DockControl`, since the chosen seat's fill, its heavier word and the quieter ink of
-the others are the control's. A bare link in the run took a mark from the dock in 11.4.2; now it
+the others are the control's. A bare link in the run took a mark from the dock in 11.6.1; now it
 takes none at rest. A `RouterLink` with `custom` writes no `aria-current`, so the control does.
 
 ### A menu in the dock
@@ -97,17 +89,25 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@mkbabb/gla
 
 `DockTrigger` is the menu's trigger itself: put no `DropdownMenuTrigger` round it. Write `for` every
 time: `"dropdown"` in a `DropdownMenu`, `"popover"` in a `Popover`, `"select"` in a `Select`. Without
-it the trigger is a select's, as in 11.4.2, and in a `DropdownMenu` it throws
+it the trigger is a select's, as in 11.6.1, and in a `DropdownMenu` it throws
 `Injection ... SelectRootContext ... not found` and the page stays blank.
+
+### What opens from a dock
+
+A `Popover`, a `DropdownMenu` or a `Select` whose trigger stands in a dock grows from it, and goes back
+into it, with nothing written. `side` is then the way it grows and `align` the corner it shares, and the
+offsets aren't read. `:grow="false"` opens it beside its trigger, as 11.6.1 did. Outside a dock nothing
+changes: `grow` is asked for. A phone's sheet of a `Select` doesn't grow.
+
+A `Dialog` grows by its `origin` or by `grow`, in a dock as anywhere.
 
 ### A dock that opens into a panel
 
-A round Menu button whose glass becomes the panel, and takes it back. Put the trigger alone in its dock and write
-`grow`; without it the panel opens beside its button, as before.
+A round Menu button whose glass becomes the panel, and takes it back. Put the trigger alone in its dock.
 
 ```vue
 <GlassDock :collapse="false" class="menu-dock">
-  <Popover v-model:open="open" grow>
+  <Popover v-model:open="open">
     <DockTrigger for="popover" aria-label="Menu"><Menu /></DockTrigger>
     <PopoverContent side="bottom" align="end" aria-label="Menu" class="panel">
       <header><h2>Menu</h2><Button variant="ghost" icon-only class="close" aria-label="Close menu" @click="open = false"><X /></Button></header>
@@ -130,14 +130,12 @@ A round Menu button whose glass becomes the panel, and takes it back. Put the tr
 
 - `side` is the way it grows and `align` the corner it shares: from a bottom corner `side="top"`, from a left one
   `align="start"`. The two offsets aren't read.
-- A list of commands alone is a `DropdownMenu`, which takes `grow` in the same place. It keeps a line with the button's
+- A list of commands alone is a `DropdownMenu`, which does the same. It keeps a line with the button's
   name and a close where the button was.
 - A mark beside the dock that the panel covers shows its colour through the glass. Fade it while the panel is open:
   `.corner:has([aria-expanded="true"]) > .mark { opacity: 0; }`.
-- A site that wrote its own opening for 11.4.2 (a `clip-path` on `.menu-panel[data-state]`, and `opacity` on
+- A site that wrote its own opening for 11.6.1 (a `clip-path` on `.menu-panel[data-state]`, and `opacity` on
   `.dock-plate`) deletes those rules.
-- `grow` is on `Select` and `Dialog` too, and a `Dialog` or an `ExpandableContainer` with an `origin` now opens as the
-  thing that was pressed and goes back into it, with nothing to write.
 
 ### A corner dock
 
@@ -162,7 +160,7 @@ the dock change the two.
 
 ### The parts
 
-| 11.4.2 | Now |
+| 11.6.1 | Now |
 |---|---|
 | `GlassDock` `shape` | gone; left on, it is written to the page as a stray attribute |
 | `GlassDock` `background-canvas` | still accepted, does nothing |
@@ -192,7 +190,7 @@ the dock change the two.
 
 ### What a site's CSS can reach
 
-| 11.4.2 | Now |
+| 11.6.1 | Now |
 |---|---|
 | `.glass-dock > .dock-plate`, `.dock-capsule-plate` | `.glass-dock > .dock-glass`, one for both |
 | `.dock-controls > .dock-persistent`, `.dock-controls > .dock-capsule` | `.glass-dock > .dock-persistent`, `.glass-dock > .dock-capsule` |
@@ -200,27 +198,27 @@ the dock change the two.
 | | the dock's own box lets a press through where no glass is |
 | `data-morphing` while it folds or opens | the same, always empty: the value `resize` is gone, and `data-fading` |
 | `--dock-expand-t`, `--dock-expanded-px`, `--dock-capsule-px`, `--dock-collapsed-px` | gone. What you scaled or faded by them stands at your fallback. Delete it: glass cuts and fades the row itself. To move a dock as it opens, write the place it should land (`.my-dock.expanded { translate: … }`) with no transition; its spring carries it |
-| `--glass-veil-dock`, `--glass-border-dock`, `--glass-edge-dock`, `--dock-surface-blur` | `--dock-strength`, on the dock (below) |
-| `--shadow-dock`, `--shadow-dock-override`, `--shadow-dock-collapsed` | gone: a dock has no shadow |
+| `--glass-veil-dock`, `--dock-plate-expanded-tier`, `--dock-plate-collapsed-tier`, `--dock-surface-blur` | `--dock-strength`, on the dock (below) |
+| `--shadow-dock`, `--shadow-dock-override`, `--shadow-dock-collapsed` | nothing in a dock reads them: its glass is cut to its outline, which cuts a shadow too |
 | `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone |
-| `--dock-plate-*` (border, width, inset, tier) | gone: one even line, `--glass-border-floating` |
-| `--dock-active-*`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat, a strip or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
+| `--dock-plate-*` (border, width, inset), `--glass-edge-dock-folded` | gone: one even line, `--glass-border-dock`, whose strength is `--glass-edge-dock` |
+| `--dock-active-*`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
 | `--dock-control-hover-bg`, `--dock-control-press-bg`, `--dock-icon-hover-bg` | gone. `--dock-hover-step`, a share of the ink, 6.5 %, 5 % in dark |
-| `--dock-fg-on-aurora` | `--dock-ink` |
+| `--dock-fg-on-aurora` | `--dock-ink`, for the chosen word and, at 70 %, for the others |
 | `--dock-control-radius` | gone: a seat's corner is half its height |
 | `--dock-tab-h`, `--dock-tab-min-height` | gone: a seat with words is as tall as `--dock-control-size` |
 | `--dock-trigger-padding-block`, `-inline` | `--dock-tab-padding-block`, `-inline` |
 | `--dock-icon-glyph`, half the seat | seven tenths: an icon alone in its seat. For the old size set `--dock-icon-glyph-ratio: 0.5`. Beside a word glass draws an icon 1.5em; if you size one there yourself, use that |
 | `--dock-open-seat`, `.dock-seat-label` | gone: the chosen seat no longer opens to its name |
-| `--glass-specular-*`, `--glass-rim-*`, `--dock-control-specular-size` | gone: no painted light |
+| `--dock-control-specular-size` | gone: a seat has no painted light |
 | `--dock-density-comfortable-*` (control-size, layer-height, padding, gap), `--dock-icon-padding`, `--dock-layer-gap` | the same. With no `-padding-inline` of yours, the ends take the block padding, 8 px, was 12 |
 
 ### The lens
 
 Press the chosen place, or press any place and slide 6 px. The mark lifts 6 px past the bar, shows what is under it 1.15 times larger, follows the hand, and presses the place it lands on, once.
 
-- **Where:** an open dock's row with a seat marked `aria-current` and one or more beside it of the same kind (links with links, buttons with buttons), up to the next separator. A seat that opens a menu is not a place. Every pill `SegmentedTabs` has it too.
-- **Off:** `:lens="false"` on the dock or the strip.
+- **Where:** an open dock's row with a seat marked `aria-current` and one or more beside it of the same kind (links with links, buttons with buttons), up to the next separator. A seat that opens a menu is not a place. A `SegmentedTabs` keeps the lens it has in 11.6.1.
+- **Off:** `:lens="false"` on the dock.
 - **A row that scrolls:** a finger on the chosen place lifts the lens and a finger on any other place still pans the row. Held at an end, the lens carries the row along.
 - **Your click handler** hears an ordinary click. If the page does not change within 1.5 s, the lens goes back.
 - **A throw:** let go while still moving, the lens goes where the hand would be 0.12 s later, so a quick slide can land one place further on. Stop, and it lands under the hand.
@@ -248,42 +246,266 @@ Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages thr
 
 ### Tokens that left
 
-| Gone | Now |
-|---|---|
-| `--radius-dock` | nothing: a dock of one line is a capsule |
-| `--radius-dock-card` | nothing: the `card` shape went with `shape` |
-| `--corner-shape-bigdock` | nothing, for the same reason |
-| `--glass-shadow-capsule` | nothing: `.glass-capsule` casts no shadow |
-| `--glass-rim-top`, `--glass-rim-bottom`, `--glass-specular-*` | nothing: no painted light. An edge is `--glass-border-*` |
-| `--chrome-shadow-lift`, `--scale-press-dock`, `--dock-resize-spring`, `--tab-track-recess-ink` | nothing |
-| `--field-h`, the hue behind an open Select's list | nothing: no colour is painted there |
-| `--btn-hover-color`, a dock seat's ink under the pointer | nothing: a hover fills the seat by `--dock-hover-step` and leaves its ink. `--dock-ink` sets the ink |
+Beside the rows above, nothing takes the place of these. Few sites set one, and a line that does can go:
 
-Nothing takes the place of these either. Few sites set one, and a line that does can go:
-
-- the dock's room, size and motion: `--dock-content-safe-inset`, `--dock-control-safe-inset`, `--dock-coarse-scale`, `--dock-size-scale`, `--dock-density-compact-padding-inline`, `--dock-density-compact-trigger-padding-*`, `--dock-trigger-gap`, `--dock-trigger-min-height`, `--dock-motion-resize`, `--dock-motion-standard`, `--dock-vertical-extend-length`;
-- its layers and its side marks: `--dock-layer-switcher-active`, `--dock-layer-switcher-hover`, `--dock-layer-switcher-glyph-active`, `--dock-layer-tab-radius`, `--dock-vertical-accent-*`;
+- a dock's corner and press: `--radius-dock`, `--radius-dock-card`, `--corner-shape-bigdock`,
+  `--scale-press-dock`, `--dock-resize-spring`;
+- a seat's ink under the pointer, `--btn-hover-color`: a hover fills the seat by `--dock-hover-step` and
+  leaves its ink;
+- the dock's room, size and motion: `--dock-content-safe-inset`, `--dock-control-safe-inset`,
+  `--dock-coarse-scale`, `--dock-size-scale`, `--dock-density-compact-padding-inline`,
+  `--dock-density-compact-trigger-padding-*`, `--dock-density-comfortable-trigger-padding-*`,
+  `--dock-trigger-gap`, `--dock-trigger-min-height`, `--dock-motion-resize`, `--dock-motion-standard`,
+  `--dock-vertical-extend-length`;
+- its layers: `--dock-layer-switcher-active`, `--dock-layer-switcher-hover`,
+  `--dock-layer-switcher-glyph-active`, `--dock-layer-tab-radius`;
 - its search and its call-to-action seat: `--dock-search-*`, `--cta-seat-*`;
-- what glass wrote for itself as a dock moved: `--dock-cap-*`, `--dock-capsule-clip`, `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-*`, `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`, `--dock-press-t`, `--dock-region-shift`, `--dock-run`, `--dock-run-*`, `--dock-seat`, `--dock-t`.
+- what glass wrote for itself as a dock moved: `--dock-cap-*`, `--dock-capsule-clip`,
+  `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-*`,
+  `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`, `--dock-press-t`, `--dock-region-shift`,
+  `--dock-run`, `--dock-run-*`, `--dock-seat`.
 
-### Corners, pads and shadows
+## 11.6.1
 
-| Token | 11.4.2 | Now | To keep 11.4.2 |
+A patch: nothing is removed or renamed.
+
+- **What you open in a Dialog stands over it.** If you raised `--z-popover` above `--z-modal` for that, take it out.
+- **A dark dock's glass is stronger.** For 11.6.0's thinner one, set `--dock-plate-expanded-tier:
+  var(--glass-veil-dock)` and `--dock-plate-collapsed-tier: var(--glass-veil-wash)` on the dock.
+- **A row of many icon Buttons** no longer shrinks to fit: add `flex-wrap` to the row, or `shrink` to the Buttons.
+- **A Button round a part taller than itself** takes the class `py-0`, as in 11.5.0 and 11.6.0.
+
+## 11.6.0
+
+A minor: nothing is removed or renamed, and no step below is needed to build.
+
+- **Words in a dock.** A tab that isn't chosen is drawn at `--opacity-icon-muted` (80%) of the dock's
+  `--muted-foreground`, and the chosen one in `--dock-fg-on-aurora`, where it was in `--foreground`. A
+  dock that set `--foreground` to colour its chosen word sets `--dock-fg-on-aurora` on the dock now.
+  To keep the other words as they were, give them a colour of their own by a class.
+- **Stops on a Slider** (`stops`, off by default). A Slider with stops sets its own length and never
+  outgrows its row, over a `width` or `max-width` class on it: put a narrower cap on the element round
+  it. 12.0.0 makes `"auto"` the default, and `:stops="false"` will keep a Slider as it is.
+- **The frost behind a Sheet** copies the corners you give the sheet. If you drew over it, or set its
+  corners by its slot (`glass-graded-halo`), yours still win.
+
+- **A `Dialog`, the Sheet in one, or an `ExpandableContainer` with an `origin`** opens as the thing that was pressed and goes back
+  into it, with nothing to write. What was pressed is out of sight meanwhile and its place is kept, so take
+  out code of your own that hid it or held its place. An `ExpandableContainer`'s scrim is an element of its own
+  (`.expandable-container__scrim`): move a `background-color` you set on the container there. Its `data-state` turns to
+  `expanded` about 50ms after `open` does. `:origin="null"` on a Dialog fades it in place. A Sheet that should go on sliding
+  from its edge sits in a Dialog with no `origin`.
+- **A live Constellation is another picture.** With no `count` it draws a node each 96px where it drew 64
+  in any size, and with no `link` its links follow that spacing: `:count="64"` and `:link="132"` set the old
+  numbers. A `seed` lays a different field and there is no setting for the old one, so take any picture of it
+  again.
+- **A Constellation in your own colours** is drawn paler, at the strength the page's words allow. Set
+  `--constellation-node` and `--constellation-line` for the hue and `--constellation-alpha`, 0 to 1, to
+  quiet it. The alphas glass had for its links, `--constellation-edge-alpha`, `-edge-focus-alpha` and
+  `-edge-floor`, and `--constellation-node-dim` no longer change what is drawn. `readPalette` still reads them.
+- **A `StillConstellation`** that sets no `--constellation-node` turns from grey to a warm brown, or cream in dark.
+  Set the token to keep your colour.
+- **Quiet words on a ground**, with no plate behind them, take `v-ground-clear` from
+  `@mkbabb/glass-ui/grounds`. A link is stronger than it was, and `--muted-foreground` over one can read under
+  4.5:1.
+
+## 11.5.0
+
+A minor: nothing is removed or renamed, and no step below is needed to build. Each line is a
+default that moved, with the line that keeps 11.4's. A line set on an unlayered `:root` rule beats
+glass's own. Pixel values are at a 16px root.
+
+### Light glass
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
 |---|---|---|---|
-| `--radius-control` | 6 px | round, bounded at half of one row | `--radius-control: 6px;` |
-| `--radius-surface` | 10 px | 20 px | `--radius-surface: 10px;` |
-| `--radius-mark` | 4 px | 8 px | `--radius-mark: 4px;` |
-| `--radius-dialog` | 10 px | 28 px | `--radius-dialog: 10px;` |
-| `--radius-badge` | 4 px | 16 px at most, a capsule on one line | `--radius-badge: 4px;` |
-| `--shadow-sm` to `--shadow-2xl`, `--shadow-soft`, `--shadow-elevated` | soft casts | `0 0 #0000` | set the token at your root |
+| `--glass-veil-ink`, in light | `oklch(0.28 0.035 70)` | `var(--card)` | `--glass-veil-ink: oklch(0.28 0.035 70);`, with the base below |
+| `--glass-veil-base`, in light | `0.14` | `0.972` | `--glass-veil-base: 0.14;` |
+| `--glass-bound` | (new) | `0.892` in light and `0.77` in dark, the least alpha at which glass's own words read over any ground | (new) |
+| `--card`, `--popover`, in light | `hsl(30 85% 96%)` | `hsl(30 85% 97%)` | set either |
+| `--ink-perimeter` | `0.48` | `0.55` | `--ink-perimeter: 0.48;`, and check a control's edge at 3:1 |
+| `--tier-featured`, `--tier-saved`, in light | `oklch(0.841 0.173 84.2)`, `oklch(0.676 0.176 252.3)` | `oklch(0.500 0.103 84.2)`, `oklch(0.500 0.150 252.3)` | set either |
+| `--control-checked-bg`, both themes | `--primary` at 88% over the floating plate | `--primary` at 90% | set it |
 
-`--pad-plate-sm`, `--pad-plate` and `--pad-room` are new: a plate's pad, 8, 12 and 20 px.
+Set the first two inside a light-only rule (`:root:not(.dark)`), since a `.dark` page has an ink and
+a base of its own. A page that already sets a thin base of its own keeps its five rungs, and takes
+the new ink unless it sets that too.
 
-### Dark mode
+- **In dark, menus, popovers, hints and a Select's list** stand at `.77`, where they stood at `.22` and
+  `.26`. For 11.4's, set `--glass-veil-tier: var(--glass-veil-floating)` on the surface and check its
+  words over your grounds.
+- **A field's fill** is 8% of `--control-tint` on `--card`, 7% in dark. For the old colour set
+  `--input-on-glass`: `hsl(36 40% 92%)`, and `hsl(26 12% 22%)` in dark. A Select trigger reads
+  `var(--control-surface-bg, var(--input-on-glass))` at the control. Glass gives `--control-surface-bg`
+  no value at the root now, so a rule of yours that reads it needs that fallback. A page that coloured
+  its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead. A ToggleGroup item that is off has no fill: set the same name
+  on the item for one.
+- **A primary Button's plate** is a honey in light, and in dark a brighter one with words in the page's colour. Your own
+  `--glass-capsule-fill`, on the Button or round it, replaces it.
+- **A quiet Button's words in light** read `--muted-foreground-strong`, and so do the words of a
+  ToggleGroup item that is off, in both themes. **Set `--muted-foreground-strong` wherever you set
+  `--muted-foreground`**, in each theme and on each surface: with the first left at glass's own, quiet
+  words and icons turn brown in light.
+- **Code that parses glass's plate.** `--glass-veil-ink` is `var(--card)` in light, and the rungs above
+  and beside the base are `min(…, var(--glass-bound))`. Resolve them on an element.
 
-`isDark` turns in the crossfade's update, a frame after you write it, and not in the same tick. Code
-that read the class straight after a toggle waits for `isDark` (a `watch`), or uses the settle hook.
-The page carries `data-glass-theme-turn` while it turns.
+### Corners
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--radius-control` | `var(--radius-md)`, 6px | `var(--radius-stadium)`, half of one row | `--radius-control: 6px;` |
+| `--radius-surface` | `var(--radius)`, 10px | `1.25rem`, 20px | `--radius-surface: 10px;` |
+| `--radius-mark` | `var(--radius-sm)`, 4px | `0.5rem`, 8px | `--radius-mark: 4px;` |
+| `--radius-dialog` | `var(--radius-card)`, 10px | `calc(var(--radius-surface) + var(--radius-mark))`, 28px | `--radius-dialog: 10px;` |
+| `--radius-badge` | `var(--radius-mark)`, 4px | `min(var(--radius-control), var(--radius-pill))` | `--radius-badge: 4px;` |
+| `--corner-shape-panel` | `superellipse(2)` | `round` | set it |
+| `--radius-button` | `var(--radius-control)` | the same, 22px at most | `--radius-button: 6px;` |
+| a Select's list, `--overlay-viewport-inset` | 4px | the plate's pad, 12px | set it to `4px` on the list |
+| a Card in dark | the veil, the page's own colour | `var(--card)` at 97% | `.dark .card { --glass-veil: var(--glass-plate-resting) }` |
+
+- **A `--radius-surface`, `--radius-control` or `--radius-stadium` of your own still wins.** One that you
+  wrote to match 11.4's 6 and 10px squares your controls and cards: delete it.
+- **Set the roles at your root.** A Dialog and a Sheet read `--radius-dialog`, which is worked out there, so
+  a `--radius-surface` set on a section no longer reaches a Dialog inside it. Set `--radius-dialog` too.
+- **To make one row taller, set the row and not the height:** `--button-size` on a Button,
+  `--toggle-group-item-size` on an item, `--chip-size` on a Chip. The corner is half of that. A Button of
+  size `md` set 56px tall by `height` draws 20px, and not a capsule.
+- **`--radius-control` and `--radius-tab` are for a box of one row.** They have no bound, so a box of your
+  own that can grow draws an ellipse with them. It reads `--radius-button` for something pressed,
+  `--radius-field` for something typed in and `--radius-card` for something that holds.
+- **A Card inside a Card, a menu, a Dialog or a Sheet is 16px.** One that lies against the padding on every
+  side takes the strict corner, 8, with `--radius-ctx: var(--radius-floor)`.
+
+### Shading
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--glass-rim-top` | a white line, 10% in light and 8% in dark | clear | `--glass-rim-top: inset 0 1px 0 rgb(255 255 255 / 0.1);` |
+| `--glass-rim-bottom` | a dark line on the foot and the left | clear | `--glass-rim-bottom: inset 0 -1px 0 rgb(0 0 0 / 0.06);` |
+| `--shadow-lg`, a Card | `0 4px 20px`, 12% | `0 0 #0000` | `--shadow-card: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);` |
+| `--shadow-xl`, a menu and a Popover | `0 8px 24px`, 14% | `0 0 #0000` | set `--glass-shadow-floating` |
+| `--shadow-2xl`, a Dialog | `0 25px 50px -12px`, 25% | `0 0 #0000` | set `--glass-shadow-overlay` |
+| `--shadow-dock`, `--shadow-dock-collapsed` | a glow of 20px and 12px | `0 0 #0000` | set them |
+| `--glass-shadow-capsule`, a Button and a Chip | `var(--glass-shadow-floating)` | `0 0 #0000` | set it |
+| `--glass-specular-intensity-hover`, `-active` | 0.1, 0.16 | 0 | set them |
+| `--glyph-stroke-on`, the line of a chosen icon | not declared | 2.75, whatever the icon's line at rest | the icon's own line, `--glyph-stroke-on: 1.75;` for one drawn at 1.25, say |
+| `--metal-glow-opacity-default` | 0.35 | 0 | set it |
+| `--field-ring-offset` | not declared; a field's ring stood 2px outside it | minus the ring's width | `--field-ring-offset: 2px;` |
+| `--control-tint` | not declared | a deep warm tone, a warm ivory in dark | `--control-tint: var(--foreground);` draws these shares in the ink |
+| `--dock-selected-accent` | the ink of a faint bar beside a vertical dock's chosen icon | read by nothing: the icon's fill is the mark | `--dock-control-active-bg` sets that fill |
+| `--glass-edge-floating`, `--glass-border-overlay` | 5% | 20%, 16% in dark | `--glass-edge-floating: 5%;` |
+| `--glass-border-wash`, `-quiet`, `-resting` | 4% | 12%, 14% in dark, by the new `--glass-edge-plate` | `--glass-edge-plate: 4%;` |
+| `--glass-focus-veil-bloom` | the width of a fade round a Dialog's frost | read by nothing: the frost is cut to the plate | no way back; mask a veil of your own |
+
+### Type
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--font-display-weight`, `--type-weight-display` | 600 | 400 | `--font-display-weight: 600;` |
+| `--type-weight-heading`, `--type-weight-title` | 700 | 400 | set either |
+| `--configurator-section-weight` | 600 | 400 | set it |
+| `--type-caption-floor` | `0.75rem` under a mouse, `0.875rem` on touch | `0.875rem` | `--type-caption-floor: 0.75rem;`, in a rule for a mouse above 768px |
+| `--dropdown-text-secondary` | `var(--control-text-sm)` | the same, 14px at least | `--dropdown-text-secondary: var(--control-text-sm);` |
+| `--type-micro` on touch | `0.6875rem`, 11px | 12px at least, by `--type-micro-floor` | `--type-micro-floor: 0px;` |
+| `--type-display-1`, the least it paints | `1.618rem`, 25.9px | `2.058rem`, 32.9px | `--type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem);` |
+
+### Sizes and padding
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--ui-base-size` | (new) | unset, `1rem` | (new) |
+| `--pad-plate-sm`, `--pad-plate`, `--pad-room` | (new) | 8, 12 and 20px at every width | a plate's padding stepped down under 768px: set these there, to 4, 8 and 12px |
+| `--overlay-pad`, `--overlay-pad-hint` | `12px`, `8px` | `var(--pad-plate)`, `var(--pad-plate-sm)`, the same lengths | no change in value |
+| `--spacing` | Tailwind's, `0.25rem` | glass's theme states it, the same length | don't restate it: glass's parts read it too |
+| `--focus-ring-offset`, `--focus-ring-reach` | (new) | `2px`; the ring's width and its offset, 4px | (new) |
+
+- **A size token's text is an expression**, `calc(2.058*1rem)` where it was `2.058rem`. Code that reads
+  the text as a number reads the property on an element instead.
+- **Content pulled out to a plate's edge** by a negative `--space-family` or `--space-body` margin takes
+  `--pad-room` or `--pad-plate`.
+- **A Select trigger is as wide as its value** outside a LabeledField: add `class="w-full"` where it should
+  fill.
+- **With a mouse a Select trigger takes no block padding from your CSS.** One whose CSS leaves its height to
+  the content (`height: auto`) and pads it takes the class `h-auto`, and keeps the padding.
+- **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem. It is a
+  flex row and no longer a grid, so `grid-template-columns` of your own needs `display: grid` beside it. In
+  11.5.0 and 11.6.0 a LabeledSwitch stacked too; from 11.6.1 a Switch or a Checkbox that is
+  all the field holds stays on its name's line, at the line's end under 36rem.
+- **A Button has a block padding**, 15% of its size: 6px above and below at 40px, where it had none. It
+  adds nothing to one row, and words that wrap stand clear of the edge. It is added to a line or a tile
+  of your own as well, 13px on a 44px Button: where a Button holds a part taller than itself, give the
+  Button the class `py-0`, or `padding-block: 0`. The same goes for an `as-child` Button.
+- **On touch an icon Button has no least width of 44px**, and in a full flex row 11.5.0 and 11.6.0 let it be
+  squeezed. From 11.6.1 it keeps its size there; before that, `flex: none` on it. A row of
+  many that counted on the squeeze takes `flex-wrap`, or `shrink` on the Buttons.
+- **A Sheet with `detents` draws a line under its head and over its foot**, 1px at 8% of the page's ink. In
+  light it had the veil's own colour and wasn't seen. To leave it out:
+  `[data-slot="sheet-content"] :is([data-slot="dialog-header"], [data-slot="dialog-footer"]) { border-color: transparent; }`.
+- **A Select trigger whose own CSS gives it a line over 30px grows with a long value**, as enlarged text does.
+  For one line, set `-webkit-line-clamp: 1` on the trigger's `span`, or use a class: glass's larger
+  type classes, `text-2xl` and up and `leading-8` and up keep the height and the one line.
+- **A Select trigger with a `min-height` of your own keeps one line** and cuts a long value when the text is
+  enlarged. Add `h-auto`, or `height: auto` in the same rule, and it grows. Under a finger
+  `h-auto min-h-[44px]` is 44px and not 50; `pointer-coarse:min-h-[50px]` keeps the 50.
+- **A box that scrolls counts a Slider's 24px target.** With a mouse, one that ends at a small slider's own edge
+  can scroll 6px, and at a medium one's 2px. 6px of padding round the slider stops it.
+- **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
+  target as an area around them. A `glass-hit` element after a Button's content carries it, so a rule on
+  a Button's `:last-child` or `space-x-*` finds one more child.
+
+### Motion
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--lq-stretch-x`, `--lq-stretch-y`, `--lq-enter-blur` | 1.06, 0.945, 4px | 1, 1, 0px | set them in a `.liquid-enter` rule of your own |
+| `--enter-overlay-blur`, `--enter-menu-blur` | 6px, 2px | 0px | set either |
+| `--route-lateral-clock`, `--route-lateral-spring` | 210ms on the dock's spring | 370ms on the entrance curve | `--route-lateral-clock: var(--spring-dock-duration); --route-lateral-spring: var(--spring-dock);` |
+| `--route-card-enter-scale` | 0.98 | 1 | set it |
+| `--route-page-clock`, `--route-page-exit-clock` | (new) | 370ms, 222ms | (new) |
+| `--feedback-state-strength` on a StatusDot | whole | 35% for a good, waiting or active mark | `--feedback-state-strength: 100%;` on the mark or round it |
+
+### The press mark
+
+- **Glass writes `data-press`** on any control of its own while it is pressed, and for 120 ms at least:
+  a Button, a Chip, a tab, a row. If your page has an attribute of that name, your rules for it land on
+  every held control: give yours another name. Glass leaves alone one that is on the element already.
+  12.0.0 calls it `data-glass-press`.
+
+### Direction, forms and find
+
+- **Parts read the page's direction** where they are mounted, and a `dir` you pass still wins. Under a
+  Slider, a track, a mark or a pointer reading of your own that counts from the left turns with it, or the
+  Slider takes `dir="ltr"`.
+- **A Slider's `aria-label` is on its thumbs only.** `.glass-slider[aria-label="…"]` becomes
+  `[role="slider"][aria-label="…"]`.
+- **`.tw-tail` and `.tw-cursor`** are gone from TypewriterText's markup, which draws both in CSS.
+- **Closed content is findable by an opt-in**, `:unmount-on-hide="false"` on a Collapsible, an Accordion, one
+  AccordionItem or a ConfiguratorLayer. Without it a closed part leaves the page, as in 11.4.
+- **A class that sets a whole family** (`p-4`, `border`, `flex-1`) replaces the part's own classes for its
+  sides, and an important class gives way only to a later important one.
+
+### The lens and a framed Select
+
+- **A SegmentedTabs' mark lifts as a lens** under a press on the selected tab or a slide along the row. For
+  11.4's drag, `:lens="false"`.
+- **A Select's list in an iframe** carries `data-form="framed"` where it carried `data-form="sheet"`, so a rule
+  of yours for the sheet doesn't reach it there. A list of seven options or fewer that fits on neither side of
+  its trigger below 30rem carries `data-form="sheet"`, where it carried none.
+
+### The dark toggle and the theme's crossfade
+
+| What moved | To keep 11.4's, or what to do |
+| --- | --- |
+| `DarkModeToggle` draws a gold star and a gold crescent in place of a black sun | For your text colour, set `--toggle-tone: var(--foreground)` at the root or on an ancestor. For the old drawing, use a button of your own that calls `toggleDark()` |
+| Its gold is `oklch(0.55 0.11 82)` in light, `oklch(0.8 0.13 88)` in dark | In a dark dock it is paler, `oklch(0.93 0.082 88)`. `--toggle-tone` takes one ink for both, in a dock too. For one a theme, `:root { --toggle-tone: … }` and `.dark { --toggle-tone: … }`. Yours to hold at 3:1 on your ground |
+| Its rest opacity goes from `0.8` to `1` | `.dark-mode-toggle-button { opacity: 0.8 }` |
+| Its hover fill goes from `--surface-tint-10` to `--dock-control-hover-bg`, on `::before` | Set `--dock-control-hover-bg` on the button |
+| `::before` on the button is that fill, clear and at four fifths of its size until a pointer, a press or the keyboard brings it up | A glyph of your own drawn there takes `position: static; z-index: auto; opacity: 1; scale: 1`, or moves to a child |
+| The classes `.toggle-sun` and `.toggle-circle` inside its `svg` are gone | A rule of yours on them does nothing now. Delete it |
+| The theme changes in one 200 ms crossfade | Remove a crossfade of your own round `toggleDark()`; if you keep it, glass's stays out of it and the theme lands inside yours |
+| `isDark`, the class on `<html>` and `color-scheme` change together, a frame after a write | Code that reads the class in the same task as the write now reads the old theme. Watch `isDark`, or use `onFlipSettled` |
+| On an iPhone the ground behind Safari's bars turns with the page | Paint the page's ground on `<body>`, not on a wrapper inside it, and leave `<html>` without a background of its own. Draw a picture behind the page as an element at a negative `z-index`, not as a `background-image` on `<body>`, if it is partly clear |
+| A toggle of your own whose icon shows its state | Put `data-glyph-mark` on it, so it takes no second edge under More Contrast and forced colours. Put `data-allow-motion` on each part that moves, so `disableTransitions` leaves it running |
 
 ## 11.4.0
 
@@ -3126,6 +3348,18 @@ same at every tier.
   `--type-weight-title` (700). The `text-display*` / `text-heading` / `text-title`
   utilities read them instead of fixed weights, so one override dials the letterform
   weight. Purely additive; the defaults are unchanged.
+
+### `useDockFission` and the critical stylesheet split
+
+4.2.0 is the last version that carries these. 5.0.0 removed them with no alias.
+
+| Retired (5.0.0) | Successor |
+|---|---|
+| `useDockFission` · `DOCK_SPLIT_SIGNATURES` · `DockSplitContext` · `DockSplitVector` · `DockSplitSquishPeak` · `DockSplitSignature` · `DockFissionPieceRegistration` · `DockFissionPieceHandle` · `UseDockFissionOptions` · `UseDockFissionReturn` (`./dock`) | None. |
+| `./styles/critical` · `./styles/deferred`, with the `dist/styles/critical-partition.mjs` that listed which sheet held each part | One import, `@mkbabb/glass-ui/styles`. |
+
+No published version carries `useLiquidSpine` or `docs/canon/primitives.json`, so nothing
+imports either.
 
 ## 4.1.0
 

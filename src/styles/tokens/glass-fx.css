@@ -4,10 +4,8 @@
    IMMEDIATELY AFTER glass.css, whose §8 ladder and control-REST register this partial
    continues — two adjacent same-selector :root{} blocks at the same cascade slot. */
 :root {
-    /* Grain is TEXTURE, not reading, so the glass grain sits at the perceptual floor.
-       The dark companion (dark-arm.css) keeps the soft-light blend alive without
-       stippling. */
-    --glass-grain-opacity: 0.025;
+    /* No grain on glass by default. A site that wants it sets a share, 0.025 as 11.4 drew. */
+    --glass-grain-opacity: 0;
     /* PAPER grain is its OWN register (8.4× the glass grain) because paper texture is
        MEANT to read. ONE token retunes paper grit library-wide without coarsening the
        subtle material grain — glass calm, paper tactile. Calibrated to the JND floor for
@@ -20,23 +18,20 @@
        PRESENT — never a none→image swap, which is a one-frame decode-and-pop. Collapses
        to 0ms under PRM. */
     --glass-grain-engage-duration: 120ms;
-    /* No white leg on a plate: its read comes from what passes through it, and its edge is
-       one even line. */
+    /* NO PAINTED LIGHT. No part draws a lit top edge, a shaded foot, a sheen or a glow: the
+       plate's read comes from what passes through it, and its edge from one even hairline
+       (`--glass-hairline`, below) where no border draws it. */
 
-    /* Hairline-accent — the canonical 2-stop 0.5px catch-light + under-shadow pair the
-       `.hairline-accent` utility (utilities.css) adopts via `box-shadow:`. */
-    --hairline-catch-light: inset 0 0.5px 0 0 rgb(255 255 255 / 0.06);
-    --hairline-under-shadow: 0 0.5px 0 0 rgb(0 0 0 / 0.04);
+    /* Hairline-accent: half a pixel, the same on all four sides, for the `.hairline-accent`
+       utility and a dock's secondary control. The second name is a clear layer. */
+    --hairline-catch-light: inset 0 0 0 0.5px color-mix(in srgb, var(--foreground) 8%, transparent);
+    --hairline-under-shadow: 0 0 #0000;
     --border-hairline: var(--hairline-catch-light), var(--hairline-under-shadow);
 
-    /* The brand-metal catch-light defaults — the consumer retune seam. The
-       metal-shimmer family (metal.css) halos the text-clip with a `drop-shadow` of the
-       metal's OWN base hue at this radius and strength, so the gold reads as LIT metal
-       rather than a flat fill. A halo proportional to the text at a low strength, NOT a
-       neon bloom: a garish glow is a consumer's preset choice, never the default, and a
-       consumer wanting none sets `--metal-glow-opacity: 0`. */
+    /* A metal ink draws no halo. A site that wants one sets `--metal-glow-opacity-default`,
+       a share of the metal's own hue, at this radius. */
     --metal-glow-blur-default: 0.5em;
-    --metal-glow-opacity-default: 0.35;
+    --metal-glow-opacity-default: 0;
 
     /* The rim SEAM for consumers that compose the rim as one layer of their own
        box-shadow list. A PURE INDIRECTION onto `--glass-material-rim`: it declares no
@@ -60,15 +55,21 @@
     --glass-key-lit-y: 1px; /* …and the TOP edge — the upper-right key */
     --glass-key-shade-x: 1px; /* the under-shadow grounds the LEFT edge */
     --glass-key-shade-y: -1px; /* …and the BOTTOM edge — opposite the key */
-    /* The under-shadow KEY-LIGHT LEAN. The rim's px tokens above SELECT which edge is
-       lit; this is the DISTINCT cast-RATIO knob for the non-inset under-shadow FILL
-       family (the three tiers below), and ONE write leans that register library-wide. It
-       is unitless, multiplied into each tier's Y magnitude to give the X:
-       −0.375 = tan 20.56° down-LEFT, so the cel cast (45° KEY) and the under-shadow
-       (20.56° FILL) are ONE light rather than a cast falling straight down under a rim
-       that leans. The spine rung is INTENTIONALLY omnidirectional — an edge-thickness
-       cue, not a cast — and is left unleaned. */
+    /* The lean of a site's own cast, X as a share of Y. Glass's own shadows fall straight
+       down and read nothing here. */
     --glass-key-direction: -0.375;
+    /* THE EDGE OF A PLATE WITH NO BORDER: one hairline, the same on all four sides, on a
+       capsule, a Badge, a table's card, a tab track and a pager's pill. A plate that draws a
+       border has its edge already and takes none. A plain value and not a `light-dark()`,
+       which computes a whole `box-shadow` to `none`; the dark arm re-declares it. */
+    --glass-hairline: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent);
+
+    /* The rim's two layers are clear. They were a white line on the top edge and a dark one
+       on the foot and the left, a light painted on the glass. The names stay, one whole
+       shadow layer each, for a site that sets its own. */
+    --glass-rim-top: inset 0 0 #0000;
+    --glass-rim-bottom: inset 0 0 #0000;
+
     /* The `.glass-capsule` warm floor. `--card` itself is too pale to clear the
        meanChroma ≥ 0.02 floor (its own OKLab chroma is ~0.015), so the capsule composes a
        SMALL fixed floor toward an explicitly WARM oklch source carrying real chroma — the
@@ -77,6 +78,17 @@
        the warm floor is a property of the LOZENGE, not the page. */
     --glass-capsule-warm: oklch(0.88 0.1 75);
     --glass-capsule-warm-floor: 16%;
+
+    /* THE WARM TINT. One deep tone of the capsule's warm, for what a control lays on its
+       ground: a secondary Button's fill, a field's, a tab's track, the mark of a chosen toggle
+       or tab. The page's ink is close to neutral, and a share of it drew them grey beside a
+       cream Chip. A thin share of the warm's own hue reads khaki on white, so it leans 8 degrees
+       to the red. In dark it is a warm ivory (dark-arm.css). Words never take it. */
+    --control-tint: oklch(from var(--glass-capsule-warm) 0.44 0.09 calc(h - 8));
+
+    /* The `.glass-capsule-track` recess ink, clear: a track is one flat fill and its
+       hairline, and no shade gathers along its top. */
+    --tab-track-recess-ink: transparent;
 
     /* THE BACKDROP-LUMINANCE SIGNAL is two things and never one, because there is NO web
        API that reads the pixels painted BEHIND a `backdrop-filter` element:
@@ -107,12 +119,17 @@
        the field's own chroma through the plate, so a painted fringe is a second,
        fictional source. */
 
-    /* Chassis curvature illusion — a subtle radial gradient at a plate's top centre that
-       lifts the surface without committing to literal 3D. Built on the warm-cream house
-       identity (L < 100% so the warm hue survives, mirroring the moving gleam), the alpha
-       routed through the single overridable intensity knob, and the ellipse held to
-       `transparent 38%` so it reads as a thin top-edge sheen, not a central wash. */
-    --glass-curvature-intensity: 0.02;
+    /* The `::before` light's radius (glass/material.css): the moving light on a surface
+       armed with `.glass-specular-track`, and the still state light on a rung or glass
+       Button that holds a state (the dock family sets its own, dock/styles/controls.css).
+       The ONE knob BOUNDING its geometry as a percentage of the plate so it can NEVER
+       become a whole-surface disc — an unbounded implicit `circle at …` runs its stops
+       to 55–75% of the half-diagonal, a wash on a small tile. 36% reads as a tracked
+       edge glint. */
+    --glass-specular-size: 36%;
+
+    /* A sheen at a plate's top centre. No part of glass draws it, and its strength is 0. */
+    --glass-curvature-intensity: 0;
     --glass-curvature-overlay: radial-gradient(
         ellipse at 50% -20%,
         hsl(40 30% 96% / var(--glass-curvature-intensity)),
@@ -132,22 +149,16 @@
     --glass-shadow-wash:     var(--shadow-sm);
     --glass-shadow-quiet:    var(--shadow-md);
     --glass-shadow-resting:  var(--shadow-lg);
-    --glass-shadow-floating: var(--shadow-sm);
-    --glass-shadow-overlay:  var(--shadow-sm);
-    /* The CAPSULE indirection. Chrome carrying a capsule footprint (dock controls, a
-       segmented pill) reads THIS name, defaulting to the floating rung — so a chrome
-       consumer never resolves a variant, and re-pointing the whole chrome band is one
-       declaration rather than N. */
+    --glass-shadow-floating: var(--shadow-xl);
+    --glass-shadow-overlay:  var(--shadow-2xl);
+    /* A capsule sits in the page and does not float, so it takes nothing from the floating
+       tier: a site that lifts its menus does not lift its Buttons. */
+    --glass-shadow-capsule:  0 0 #0000;
 
-    /* UNDER-SHADOW recipe rungs. A liquid-glass surface carries a 0.5px dark hairline
-       along the bottom edge, reading as under-shadow / glass thickness. Three rungs cover
-       the consumer landings without multiplying tokens per tier. Composes as a NON-INSET
-       box-shadow layer alongside `--glass-shadow-*`; the inset under-shadow stays at the
-       hand-rolled literal where it is load-bearing on chassis-internal surfaces. The X
-       cast leans off the ONE `--glass-key-direction` ratio (0 → a straight-down cast). */
-    --glass-under-shadow-quiet:   0 0 #0000;
+    /* Under a liquid fill or a chassis of a site's own: nothing, until a site sets one. */
+    --glass-under-shadow-quiet: 0 0 #0000;
     --glass-under-shadow-default: 0 0 #0000;
-    --glass-under-shadow-vivid:   0 0 #0000;
+    --glass-under-shadow-vivid: 0 0 #0000;
 
     /* Overlay scrim rungs — three weights covering dialog-scroll (subtle), canonical
        modal (default) and full-cover (strong).

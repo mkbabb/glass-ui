@@ -170,9 +170,11 @@ describe("the gate register binds (G-GATE-BUDGET)", () => {
         // `tests/styles/feedback-motion.test.ts:202`, which is a close-battery ARM naming
         // its seated host — it is deliberately NOT in `paths`, because binding a seat to
         // the arm that cites it is how a register inflates itself.]
-        expect(report.seats.bound).toBe(13);
+        // The package's byte total is no longer pinned (`scripts/payload.mjs` holds what an
+        // entry loads), so its seat is unbound: 12 / 46.
+        expect(report.seats.bound).toBe(12);
         expect(report.seats.armOnly).toBe(2);
-        expect(report.seats.unbound).toBe(45);
+        expect(report.seats.unbound).toBe(46);
         expect(report.seats.bound + report.seats.armOnly + report.seats.unbound).toBe(
             SEAT_BUDGET,
         );

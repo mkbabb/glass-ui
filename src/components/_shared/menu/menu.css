@@ -1,22 +1,43 @@
 /* Imported after utilities.css so menu state wins at equal specificity. */
+
+/* A row's quieter ink and its error red (below). Registered, so a change of either tweens
+   on the row's clock and carries every word and mark on the row that reads it. */
+@property --_row-muted {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+@property --_row-red {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
 @layer components {
     /* A menu ROW is not a lens. It carries a hover FILL and nothing else — no
        `backdrop-filter`, no rung — because the open menu's own plate is the one backdrop
        sample for that visual body, and a row-level filter inside it would be a plate
        nested in a plate for the width of one line of text. (The token home used to
-       describe the row as "the quiet tier"; it never resolved a tier.) The fill reads
-       the quiet rung's plate colour so the row still belongs to the ladder. */
+       describe the row as "the quiet tier"; it never resolved a tier.) The fill is an
+       ACCENT TINT, the warm amber at the selected fill's alpha: a plate colour over the
+       menu's own plate paints nothing in light and next to nothing in dark, and a plain
+       ink wash reads as a grey bar. A pressed row takes the tint at twice the alpha. */
     .glass-menu-row {
-        --menu-row-bg: var(--glass-plate-quiet);
+        --menu-row-bg: oklch(from var(--section-color-5) l c h / var(--fill-selected));
         --menu-row-lift: -1px;
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
         --_transition-reduced:
+            --_row-muted var(--duration-control) var(--ease-standard),
+            --_row-red var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
             box-shadow var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        min-block-size: max(2rem, var(--touch-target, 2.75rem));
+        /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
+           rows stand edge to edge, so a hit area around a shorter one would lie over its
+           neighbours and take their presses. */
+        min-block-size: max(2rem, var(--control-floor));
+        line-height: var(--type-leading-small);
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
            the same `@layer components` at the same 0-1-0 specificity as
@@ -35,6 +56,8 @@
            lift rides the dock spring it has always ridden, and `scale` rides the shared
            spatial vocabulary `.interactive-item:active` writes into. */
         transition:
+            --_row-muted var(--engage-control-engage-release) var(--ease-standard),
+            --_row-red var(--engage-control-engage-release) var(--ease-standard),
             background-color var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
@@ -54,6 +77,8 @@
         background: var(--menu-row-bg);
         color: var(--accent-foreground);
         transition:
+            --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
+            --_row-red var(--engage-control-engage-attack) var(--ease-standard),
             background-color var(--engage-control-engage-attack) var(--ease-standard),
             color var(--engage-control-engage-attack) var(--ease-standard),
             border-color var(--engage-control-engage-attack) var(--ease-standard),
@@ -61,6 +86,30 @@
             outline-color var(--duration-instant) var(--ease-standard),
             translate var(--spring-dock-duration) var(--spring-dock),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+    }
+
+    /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
+       shortcut, an option's description), so on a tinted row `--muted-foreground` is the
+       strong muted ink. What stands in the row reads it, and the error red, through two
+       registered colours that tween on the row's clock, so a word moves with the fill
+       whichever class set it, a site's own included. The row's own words tween as
+       `color`. */
+    .glass-menu-row {
+        --_row-muted: var(--muted-foreground);
+        --_row-red: var(--destructive);
+    }
+    :where(.glass-menu-row) > :where(:not(.glass-menu-row)) {
+        --muted-foreground: var(--_row-muted);
+        --destructive: var(--_row-red);
+    }
+    .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]),
+    .glass-menu-row[aria-current="page"] {
+        --muted-foreground: var(--muted-foreground-strong);
+    }
+    /* The red on a tinted row of a dark plate at the bound (glass/overlay-plate.css). */
+    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
+        .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]) {
+        --destructive: oklch(from var(--_plate-red) max(l, 0.87) min(c, 0.08) h);
     }
 
     /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
@@ -102,10 +151,13 @@
        highlight never moves the row. */
     @media (hover: hover) {
         .glass-menu-row:hover:not([data-disabled]) {
+            --muted-foreground: var(--muted-foreground-strong);
             background: var(--menu-row-bg);
             color: var(--accent-foreground);
             translate: 0 var(--menu-row-lift);
             transition:
+                --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
+                --_row-red var(--engage-control-engage-attack) var(--ease-standard),
                 background-color var(--engage-control-engage-attack)
                     var(--ease-standard),
                 color var(--engage-control-engage-attack) var(--ease-standard),
@@ -126,6 +178,8 @@
                neutralized by its token, so the spatial legs are simply not listed. */
             --menu-row-lift: 0px;
             transition:
+                --_row-muted var(--engage-control-engage-release) var(--ease-standard),
+                --_row-red var(--engage-control-engage-release) var(--ease-standard),
                 background-color var(--engage-control-engage-release) var(--ease-standard),
                 color var(--engage-control-engage-release) var(--ease-standard),
                 border-color var(--engage-control-engage-release) var(--ease-standard),
@@ -133,10 +187,13 @@
         }
 
         /* The press keeps the row's size here (`.interactive-item`), so it shows as a
-           fill step: the row takes the plate one rung above its highlight while pressed,
-           under a finger as under a pointer. */
+           fill step: the row takes twice its highlight's tint while pressed,
+           under a finger as under a pointer. Twice the tint leaves no room for a quieter
+           ink, so while pressed every word on the row takes the row's own. */
         .glass-menu-row:active:not([data-disabled]) {
-            background: var(--glass-plate-resting);
+            --muted-foreground: var(--accent-foreground);
+            --destructive: var(--accent-foreground);
+            background: oklch(from var(--section-color-5) l c h / calc(2 * var(--fill-selected)));
         }
     }
 }

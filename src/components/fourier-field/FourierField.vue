@@ -115,6 +115,8 @@ function resolveColorString(css: string): string {
 const resolvedPalette = shallowRef<OklchStop[]>(cfg.value.palette);
 function refreshPalette(): void {
     if (props.getPalette) {
+        // A page's reader may read the document; a server has none, and paints nothing.
+        if (typeof document === "undefined") return;
         resolvedPalette.value = props.getPalette();
     } else if (props.color) {
         void isDark.value; // the dark-flip retint trigger
@@ -234,6 +236,7 @@ defineExpose({
 
 <template>
     <div
+        :data-engagement="props.interactive ? 'held' : 'ambient'"
         ref="hostRef"
         class="fourier-field"
         :class="{ 'fourier-field--interactive': props.interactive }"

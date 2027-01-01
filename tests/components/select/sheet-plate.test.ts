@@ -117,7 +117,8 @@ describe("a dock menu at sheet width takes the firm plate", () => {
         const plate = await openMenu(true);
         expect(plate).not.toBeNull();
         expect(plate!.hasAttribute("data-glass-dock-portal")).toBe(true);
-        expect(plate!.getAttribute("data-plate")).toBe("firm");
+        // It grows from its trigger, so the glass is a layer of its own in it.
+        expect(plate!.querySelector(".grow-glass")!.getAttribute("data-plate")).toBe("firm");
         expect(plate!.hasAttribute("data-surface")).toBe(false);
     });
 
@@ -125,7 +126,7 @@ describe("a dock menu at sheet width takes the firm plate", () => {
         narrow(false);
         const plate = await openMenu(true);
         expect(plate).not.toBeNull();
-        expect(plate!.hasAttribute("data-plate")).toBe(false);
+        expect(plate!.querySelector(".grow-glass")!.hasAttribute("data-plate")).toBe(false);
     });
 
     it("below 30rem a menu outside a dock keeps the glass rung", async () => {

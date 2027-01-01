@@ -17,8 +17,8 @@ const props = defineProps<{
          not a ladder. Reading both steps off the content scale pins it at 1.143 at the
          floor and 1.134 at 1440 — the ≈1.13 content step — at BOTH pointer classes.
 
-         A direct size bind rather than the `text-body` utility, because that utility
-         also declares `font-weight: 400` and would collide with the weight below.
+         The title is regular weight: the content step above is what tells it from the
+         description.
 
          No `line-clamp-1`: a truncated title is a lost sentence on a surface whose whole
          job is to say one thing once. It was inherited, not designed, and it is struck —
@@ -28,7 +28,7 @@ const props = defineProps<{
         data-slot="alert-title"
         :class="
             cn(
-                'col-start-2 min-h-4 text-[length:var(--type-body)] font-semibold tracking-tight',
+                'col-start-2 min-h-4 text-[length:var(--type-body)] font-normal tracking-tight',
                 props.class,
             )
         "

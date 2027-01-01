@@ -165,7 +165,7 @@ describe("useGlobalDark without view transitions", () => {
         const style = Object.getOwnPropertyDescriptor(root.style, "colorScheme");
         Object.defineProperty(root.style, "colorScheme", { configurable: true, get: () => "", set: () => {} });
         const matches = vi.spyOn(root, "matches").mockReturnValue(false);
-        vi.stubGlobal("CSS", { ...globalThis.CSS, supports: () => true });
+        vi.stubGlobal("CSS", { ...globalThis.CSS, supports: (q: string) => q.startsWith("selector(") });
         const doc = document as unknown as Record<string, unknown>;
         const marks: unknown[] = [];
         let end = (): void => {};
@@ -190,6 +190,36 @@ describe("useGlobalDark without view transitions", () => {
         vi.unstubAllGlobals();
         if (style) Object.defineProperty(root.style, "colorScheme", style);
         else delete (root.style as unknown as Record<string, unknown>).colorScheme;
+    });
+
+    // A busy phone gives the script no frame while its screen crosses, and the crossfade's
+    // clock then reads 0 at a second press. Turned back from 0 it would end at once.
+    it("turns a crossing back from what its clock says a frame later, where it still reads 0", async () => {
+        const root = document.documentElement;
+        const matches = vi.spyOn(root, "matches").mockReturnValue(false);
+        vi.stubGlobal("CSS", { ...globalThis.CSS, supports: (q: string) => q.startsWith("selector(") });
+        const doc = document as unknown as Record<string, unknown>;
+        const effect = { target: root, pseudoElement: "::view-transition-old(root)", getTiming: () => ({}), getKeyframes: () => [] };
+        const fade = { effect, currentTime: 0, finished: new Promise(() => {}), updatePlaybackRate: vi.fn() };
+        doc.getAnimations = () => [fade];
+        doc.startViewTransition = (arg: { update: () => Promise<void> }) => ({ ready: arg.update(), finished: new Promise(() => {}) });
+        const frame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
+        const { toggleDark } = (await freshUseGlobalDark())();
+        await frame();
+        toggleDark();
+        await new Promise((r) => setTimeout(r, 0));
+        fade.updatePlaybackRate.mockClear();
+        toggleDark();
+        expect(fade.updatePlaybackRate).not.toHaveBeenCalled();
+        fade.currentTime = 90;
+        await frame();
+        expect(fade.updatePlaybackRate.mock.calls).toEqual([[-1]]);
+        toggleDark();
+        expect(fade.updatePlaybackRate).toHaveBeenLastCalledWith(1);
+        delete doc.startViewTransition;
+        delete doc.getAnimations;
+        matches.mockRestore();
+        vi.unstubAllGlobals();
     });
 
     it("drains onFlipSettled once per flip, after the class lands", async () => {

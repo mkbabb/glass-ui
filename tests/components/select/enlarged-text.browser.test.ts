@@ -1,12 +1,12 @@
 // A Select trigger is never shorter than its value. At the usual text size each trigger is
 // the height its rung, its class or its site's rule gives it, with the value on one line; at
 // twice the text size the value wraps and all of it shows, but for the triggers in HELD, which
-// keep the one line 11.4.1 draws and let it stand no further out. The text alone is enlarged,
-// as a browser's text size does it: rem lengths stay. A trigger in any type class glass
-// publishes, or Tailwind's own, is the rung's height too, on one line. A window turned from 844
-// to 390, or back, leaves every trigger as a fresh page at the new width draws it, and so does
-// one turned while the triggers' kept tab is off the page. Light and dark, at 1440 and at 390 under
-// a mouse and a finger, in the engine `GLASS_BROWSER` names.
+// keep one line and let it stand no further out. The text alone is enlarged, as a browser's
+// text size does it: rem lengths stay. A trigger in any type class glass publishes, or
+// Tailwind's own, is the rung's height too, on one line. A window turned from 844 to 390, or
+// back, leaves every trigger as a fresh page at the new width draws it, and so does one turned
+// while the triggers' kept tab is off the page. Light and dark, at 1440 and at 390 under a mouse
+// and a finger, in the engine `GLASS_BROWSER` names.
 
 import { readFileSync } from "node:fs";
 import type { Browser } from "playwright";
@@ -30,7 +30,7 @@ afterAll(async () => {
 const read = () =>
     Object.fromEntries(
         [...document.querySelectorAll<HTMLElement>('[data-slot="select-trigger"]')].map((trigger) => {
-            const value = trigger.querySelector("span")!;
+            const value = trigger.querySelector<HTMLElement>("span, div")!;
             const box = trigger.getBoundingClientRect();
             const own = value.getBoundingClientRect();
             return [
@@ -53,77 +53,73 @@ const enlarge = () => {
     }
 };
 
-/** The heights 11.4.1 draws, for a mouse at 1440 and at 390, and for a finger at 390. */
+/** Each trigger's height, for a mouse at 1440 and at 390, and for a finger at 390. Under a
+ *  finger one set lower than 44 px keeps its height, with the target an area around it. */
 const HEIGHTS: Record<string, readonly [number, number, number]> = {
     rung: [40, 40, 50],
     "small rung": [28, 28, 44],
-    "set by class": [32, 32, 44],
-    "set by class, padded": [32, 32, 44],
-    "set by rule": [32, 32, 44],
+    "set by class": [32, 32, 32],
+    "set by class, padded": [32, 32, 32],
+    "set by class, padded all round": [36, 36, 36],
+    "set by rule": [32, 32, 32],
+    "set by rule, padded": [32, 32, 32],
     "padded by rule": [40, 40, 50],
     "a least height": [44, 44, 50],
-    "its content's": [42.6, 39, 44],
-    "its content's, fit": [42.6, 39, 44],
+    "its content's": [42.6, 39, 42],
+    "its content's, fit": [42.6, 39, 42],
     "its content's, over a least": [42.6, 39, 42],
-    "its content's, unpadded": [42.6, 39, 44],
+    "its content's, unpadded": [26.6, 23, 26],
     "its content's, padded": [50.6, 47, 50],
-    "all of no height": [42.6, 39, 44],
-    "half of no height": [21.3, 19.5, 44],
-    "set by class, unpadded": [32, 32, 44],
-    "set by class, flat": [32, 32, 44],
+    "its content's, both ways": [42.6, 39, 42],
+    "all of no height": [42.6, 39, 42],
+    "half of no height": [21.3, 19.5, 21],
+    "set by class, unpadded": [32, 32, 32],
+    "set by class, flat": [32, 32, 32],
+    "less than a line": [26.6, 24, 26],
     "large type": [40, 40, 50],
     "larger type, set by class": [48, 48, 48],
     "large type, its content's": [50, 50, 50],
-    "set by class, over a size": [40, 40, 50],
     heading: [40, 40, 50],
     title: [40, 40, 50],
     "tall lines": [40, 40, 50],
-    "its content's, at least": [42.6, 40, 50],
-    "laid out as a block": [40, 40, 50],
-    "laid out in a column": [40, 40, 50],
-    "sized by its content box": [58, 58, 68],
-    "value at the top": [40, 40, 50],
-    "padded above": [40, 40, 50],
+    "large type by rule": [102, 102, 102],
+    "its content's by rule": [26.6, 23, 26],
+    "two lines of its own": [51.2, 44, 50],
     "a least height, by class": [44, 44, 50],
     "no least height": [40, 40, 50],
     "a least height over a set one": [44, 44, 44],
     "a least height, none by rule": [40, 40, 50],
     "its content's by rule, over a least": [44, 44, 44],
     "its content's, over a taller least": [44, 44, 44],
-    "its content's, at most": [32, 32, 44],
-    "at most, by rule": [40, 40, 44],
-    "all of a set height": [40, 40, 44],
-    "its content's in a wide window": [42.6, 32, 44],
-    "a least height in a wide window": [44, 40, 50],
+    "its content's, at most": [32, 32, 32],
+    "at most, by rule": [40, 40, 40],
+    "all of a set height": [40, 40, 40],
+    "laid out as a block": [40, 40, 50],
+    "value at the top": [40, 40, 50],
     "a least height in a narrow window": [40, 44, 50],
     "set by rule in a narrow window": [32, 40, 40],
 };
 
-/** The triggers that can't follow their text, or whose class names large type: how far 11.4.1's
- *  one line stands outside each at twice the size, at the same three. `null` where it grows. */
-const HELD: Record<string, readonly [number | null, number | null, number | null]> = {
+/** The triggers that can't follow their text, or whose class names large type: how far the one
+ *  line they keep stands outside each at twice the size, at the same three. `null` where it grows. */
+const HELD: Record<string, readonly [number | null, number, number]> = {
     "a least height": [2.6, 0, 0],
     "all of no height": [0, 0, 0],
-    "half of no height": [7.8, 6, 2],
+    "half of no height": [7.8, 6, 7.5],
     "large type": [12, 12, 7],
     "larger type, set by class": [12, 12, 12],
     "large type, its content's": [0, 0, 0],
     heading: [11.1, 11.1, 6.1],
     title: [19.5, 19.5, 14.5],
     "tall lines": [20, 20, 15],
-    "laid out as a block": [18.2, 11, 7],
-    "laid out in a column": [0, 0, 0],
-    "sized by its content box": [0, 0, 0],
-    "value at the top": [18.2, 11, 7],
-    "padded above": [6.6, 3, 1],
     "a least height, by class": [2.6, 0, 0],
     "no least height": [4.6, 1, 0],
     "a least height over a set one": [2.6, 0, 2],
     "a least height, none by rule": [4.6, 1, 0],
-    "its content's, at most": [8.6, 5, 2],
-    "all of a set height": [4.6, 1, 2],
-    "its content's in a wide window": [null, 5, 2],
-    "a least height in a wide window": [2.6, null, null],
+    "its content's, at most": [8.6, 5, 8],
+    "all of a set height": [4.6, 1, 4],
+    "laid out as a block": [18.2, 11, 7],
+    "value at the top": [18.2, 11, 7],
     "a least height in a narrow window": [null, 0, 0],
     "set by rule in a narrow window": [null, 1, 4],
 };
@@ -166,8 +162,7 @@ describe("a Select trigger grows with its text", () => {
                 expect(Object.keys(usual)).toEqual(Object.keys(HEIGHTS));
                 for (const [name, trigger] of Object.entries(usual)) {
                     expect(trigger.height, `${name}: its height`).toBeCloseTo(HEIGHTS[name]![touch ? 2 : width === 390 ? 1 : 0], 0);
-                    // In a column of a set height the value gives up its room to the chevron, as it did.
-                    if (name !== "laid out in a column") expect(trigger.lines, `${name}: its lines`).toBe(1);
+                    if (!/^(large type by rule|two lines of its own)$/.test(name)) expect(trigger.lines, `${name}: its lines`).toBe(1);
                 }
 
                 await page.evaluate(enlarge);

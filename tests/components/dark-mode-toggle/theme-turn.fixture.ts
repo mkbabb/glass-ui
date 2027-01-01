@@ -1,5 +1,5 @@
 // The page the theme-turn browser tests drive: the page's ground, a line of words, a swatch
-// in the words' ink, a glass card, the palette's amber token and the toggle's steps of its amber and indigo, and two toggles, the
+// in the words' ink, a glass card, the palette's amber token and the toggle's two golds, and two toggles, the
 // second drawn large so its glyph can be read by pixels. With `dock`, an open dock holds a
 // toggle in its capsule, pressed directly, so the theme turns in glass's own transition. With
 // `reads`, the page keeps what reads a token when the theme turns: a watcher on `isDark`,
@@ -104,12 +104,12 @@ export function mount(how: How): void {
                                     `width:48px;height:48px;background:var(--foreground);view-transition-name:${how.named ? "hero" : "none"}`,
                                 ),
                                 box(
-                                    "amber",
-                                    "width:24px;height:48px;background:oklch(from var(--section-color-5) 0.49 c h)",
+                                    "day-gold",
+                                    "width:24px;height:48px;background:oklch(0.55 0.11 82)",
                                 ),
                                 box(
-                                    "indigo",
-                                    "width:24px;height:48px;background:oklch(from var(--section-color-2) 0.76 c h)",
+                                    "night-gold",
+                                    "width:24px;height:48px;background:oklch(0.8 0.13 88)",
                                 ),
                                 h(DarkModeToggle, {
                                     id: "toggle",

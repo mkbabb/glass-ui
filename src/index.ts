@@ -379,6 +379,7 @@ export {
     ToggleGroupItem,
     type ToggleGroupItemProps,
     type ToggleGroupProps,
+    type ToggleGroupShape,
 } from "./components/toggle-group";
 export {
     Tooltip,

@@ -79,6 +79,15 @@ const darkArm =
 const dark = new Map(light);
 for (const [k, v] of declMap(darkArm)) dark.set(k, v);
 const deep = declMap(read("src/styles/tokens/glass-deep.css"));
+// Evaluate a veil rung off the declared base, step and bound: happy-dom runs no cascade,
+// so the arithmetic is done here the way the engine would do it.
+const veilAlpha = (map: Map<string, string>, rung: string): number => {
+    const raw = map.get(`--glass-veil-${rung}`);
+    if (raw === undefined) throw new Error(`no declaration for --glass-veil-${rung}`);
+    const flat = flatten(map, raw).replace(/calc/g, "");
+    if (!/^[\d\s.+*(),minax-]+$/.test(flat)) throw new Error(`--glass-veil-${rung}: ${flat}`);
+    return new Function("min", "max", `return ${flat}`)(Math.min, Math.max) as number;
+};
 // The INK half of the same five-rung ladder — its ORDERING invariant, and the
 // arithmetic that makes the ordering a property rather than a coincidence. Five hand
 // alphas can be re-typed out of order; `base ± n·step` cannot. (`tests-visual/
@@ -88,51 +97,40 @@ const deep = declMap(read("src/styles/tokens/glass-deep.css"));
 describe("glass ink ladder — the veil climbs wash → overlay", () => {
     const RUNGS = ["wash", "quiet", "resting", "floating", "overlay"] as const;
 
-    // Resolve `calc(base ± n * step)` off the declared base/step: happy-dom runs no
-    // cascade, so the arithmetic is done here the way the engine would do it.
-    const ink = (map: Map<string, string>, rung: string): number => {
-        const raw = map.get(`--glass-veil-${rung}`);
-        if (raw === undefined) throw new Error(`no declaration for --glass-veil-${rung}`);
-        const flat = flatten(map, raw);
-        if (!/calc\(/.test(flat)) {
-            const bare = Number.parseFloat(flat);
-            if (!Number.isFinite(bare)) throw new Error(`--glass-veil-${rung}: ${flat}`);
-            return bare;
-        }
-        const m = flat.match(/calc\(\s*([\d.]+)\s*([+-])\s*(\d+)\s*\*\s*([\d.]+)\s*\)/);
-        if (!m) throw new Error(`unparsed veil calc for ${rung}: ${flat}`);
-        return (
-            Number.parseFloat(m[1]) +
-            (m[2] === "-" ? -1 : 1) * Number(m[3]) * Number.parseFloat(m[4])
-        );
-    };
+    const ink = veilAlpha;
 
-    const inkL = (map: Map<string, string>): number =>
-        Number.parseFloat(map.get("--glass-veil-ink")!.match(/oklch\(\s*([\d.]+)/)![1]);
-
-    it("declares a STRICTLY increasing ink register in BOTH modes", () => {
-        for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
-            const band = RUNGS.map((rung) => ink(map, rung));
-            for (let i = 1; i < band.length; i += 1) {
-                expect(
-                    band[i],
-                    `${mode}: ${RUNGS[i]} (${band[i]}) must sit ABOVE ${RUNGS[i - 1]} (${band[i - 1]})`,
-                ).toBeGreaterThan(band[i - 1]);
-            }
-        }
+    it("rises rung by rung: all five in dark, the content three in light", () => {
+        const dk = RUNGS.map((rung) => ink(dark, rung));
+        for (let i = 1; i < dk.length; i += 1) expect(dk[i], RUNGS[i]).toBeGreaterThan(dk[i - 1]);
+        expect(ink(light, "quiet")).toBeGreaterThan(ink(light, "wash"));
+        expect(ink(light, "resting")).toBeGreaterThan(ink(light, "quiet"));
     });
 
-    it("keeps the CONTENT band under the transmission ceiling in both modes", () => {
-        // Occlusion is bought with radius, legibility with ink — never with alpha. The
-        // content band must leave the backdrop's structure legible through it, which
-        // caps its ink at 0.20. The chrome band may sit above: it claims occlusion, and
-        // buys it one rung further up the RADIUS axis.
-        for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
-            for (const rung of ["wash", "quiet", "resting"] as const) {
-                expect(ink(map, rung), `${mode} ${rung}`).toBeLessThanOrEqual(0.2);
-            }
-            expect(ink(map, "wash"), `${mode} wash`).toBeGreaterThan(0);
-            expect(ink(map, "overlay"), `${mode} overlay`).toBeLessThan(1);
+    it("keeps every light rung at the bound or over it, and the chrome on it", () => {
+        const bound = 0.892;
+        for (const rung of [...RUNGS, "crown", "chassis", "dialog", "sheet"])
+            expect(ink(light, rung), rung).toBeGreaterThanOrEqual(bound - 1e-9);
+        expect(ink(light, "floating")).toBeCloseTo(bound, 6);
+        expect(ink(light, "overlay")).toBeCloseTo(bound + 0.04, 6);
+    });
+
+    it("keeps the dark content band transmissive", () => {
+        for (const rung of ["wash", "quiet", "resting"] as const)
+            expect(ink(dark, rung), rung).toBeLessThanOrEqual(0.2);
+        expect(ink(dark, "wash")).toBeGreaterThan(0);
+    });
+
+    it("paints a base a site sets below the bound as the plain sums", () => {
+        // A theme that sets only its own thin base keeps the five rungs it had.
+        const site = new Map(light).set("--glass-veil-base", "0.18");
+        expect(RUNGS.map((rung) => Number(ink(site, rung).toFixed(4)))).toEqual([0.1, 0.14, 0.18, 0.22, 0.26]);
+    });
+
+    it("a base raised to solid takes the chrome rungs and the bound with it", () => {
+        for (const mode of [light, dark]) {
+            const solid = new Map(mode).set("--glass-veil-base", "1");
+            for (const rung of ["floating", "overlay", "crown", "dialog", "sheet"])
+                expect(ink(solid, rung), rung).toBeGreaterThanOrEqual(1);
         }
     });
 
@@ -148,28 +146,14 @@ describe("glass ink ladder — the veil climbs wash → overlay", () => {
         }
     });
 
-    it("moves the DARK arm by the base alone — one line, the whole ladder", () => {
-        // The dark register is not a second ladder. A dark re-declaration of any RUNG
-        // would fork the ordering into two sources that can drift apart.
+    it("declares no dark rung: the dark ladder is its own ink, base and bound", () => {
+        // A dark re-declaration of any RUNG would fork the ordering into two sources.
         expect(darkArm).not.toMatch(
             /--glass-veil-(?:wash|quiet|resting|floating|overlay)\s*:/,
         );
-        const step = Number.parseFloat(light.get("--glass-veil-step")!);
-        const delta =
-            Number.parseFloat(dark.get("--glass-veil-base")!) -
-            Number.parseFloat(light.get("--glass-veil-base")!);
-        expect(delta).toBeCloseTo(step, 6);
-    });
-
-    it("DIMS in both modes — the ink never inverts to a lightener", () => {
-        // The sign law: a rung darkens what is behind it, in light AND in dark. A dark
-        // arm that lifts toward cream flattens its own silhouette into the page, and
-        // the ladder stops being one ladder. Dark goes DEEPER, not lighter.
-        for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
-            expect(map.get("--glass-veil-ink"), `${mode}: no --glass-veil-ink`).toBeDefined();
-            expect(inkL(map), `${mode} ink lightness`).toBeLessThan(0.5);
-        }
-        expect(inkL(dark)).toBeLessThan(inkL(light));
+        expect(light.get("--glass-veil-ink")).toBe("var(--card)");
+        const L = Number.parseFloat(dark.get("--glass-veil-ink")!.match(/oklch\(\s*([\d.]+)/)![1]);
+        expect(L).toBeLessThan(0.28);
     });
 });
 
@@ -269,17 +253,10 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", () 
         // the difference between the two dispositions, and it is stated rather than
         // implied. Widening the ink leg to follow indirections would mean resolving the
         // cascade, which is π's job, not a source scan's.
-        const inkAlpha = (name: string): number => {
-            const raw = light.get(`--glass-veil-${name}`);
-            if (raw === undefined) throw new Error(`no --glass-veil-${name}`);
-            const m = flatten(light, raw).match(
-                /calc\(\s*([\d.]+)\s*([+-])\s*(\d+)\s*\*\s*([\d.]+)\s*\)/,
-            );
-            return m
-                ? Number.parseFloat(m[1]) +
-                      (m[2] === "-" ? -1 : 1) * Number(m[3]) * Number.parseFloat(m[4])
-                : Number.parseFloat(flatten(light, raw));
-        };
+        //
+        // Read in DARK, where the five alphas are five values; in light the chrome rungs
+        // stand on the bound and share the content rungs' alphas.
+        const inkAlpha = (name: string): number => Number(veilAlpha(dark, name).toFixed(4));
         const radiusAtAlpha = new Map(
             RUNGS.map((rung) => [inkAlpha(rung), blurRadius(light, `--glass-blur-${rung}`)]),
         );
@@ -382,10 +359,23 @@ describe("glass material — the structural invariants", () => {
         expect(declarations[0]).toContain("rim.css");
     });
 
-    it("carries no white leg on a plate, in light or dark", () => {
-        // The owner, 2026-12-30: no painted light. An edge is one even line.
-        for (const file of styleFiles())
-            expect(stripComments(readFileSync(file, "utf8")), `${file} paints a rim`).not.toMatch(/--glass-rim-(top|bottom)/);
+    it("paints no light on a plate: the rim is clear, the edge one even hairline, and no shadow", () => {
+        // The owner, 30 December 2026: a lit edge, a sheen, a glow and light pooled in a
+        // plate are struck. The names stay, so a site can set its own.
+        const fx = stripComments(read("src/styles/tokens/glass-fx.css"));
+        const dark = stripComments(read("src/styles/tokens/dark-arm.css"));
+        for (const leg of ["--glass-rim-top", "--glass-rim-bottom"]) {
+            expect(fx).toContain(`${leg}: inset 0 0 #0000;`);
+            expect(dark).not.toContain(`${leg}:`);
+        }
+        // One line, the same on every side, per theme.
+        for (const css of [fx, dark]) expect(css).toMatch(/--glass-hairline: inset 0 0 0 1px color-mix\(in srgb, var\(--foreground\) 1\d%, transparent\);/);
+        // Nothing casts a soft shadow: every name of the scale, the dock and the fills is clear.
+        const shadow = stripComments(read("src/styles/tokens/shadow.css"));
+        const cast = [...`${shadow}${fx}${dark}`.matchAll(/--(?:shadow-(?:sm|md|lg|xl|2xl|soft|elevated|dock)|glass-under-shadow-\w+|glass-shadow-capsule):\s*([^;]+);/g)];
+        expect(cast.length).toBeGreaterThanOrEqual(12);
+        for (const [, value] of cast) expect(value).toBe("0 0 #0000");
+        expect(stripComments(read("src/styles/tokens/property-regs-specular.css"))).not.toMatch(/--glass-specular-intensity-(?:hover|active): 0\./);
 
         // The struck legs stay struck. Each was a separate white source on the same box.
         for (const dead of [
@@ -690,7 +680,7 @@ describe("grasp register — the material answers the hand", () => {
         // plate over a bright backdrop lands BELOW its own floor — a falsifier that
         // fails by construction, which π would have misread as a mount defect.
         expect(graspCss.replace(/\s+/g, " ")).toContain(
-            "--glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);",
+            "--glass-veil-rung: max( var(--glass-veil-rest) * 0.6, min(var(--glass-veil-rest), var(--_glass-veil-floor)) );",
         );
         // …and the release lands on exactly that same token, so the carrier unmount is
         // value-identical and the ink does not step at the end of the fade.
@@ -699,7 +689,7 @@ describe("grasp register — the material answers the hand", () => {
         );
         // The token it reads is composed by the plate utility, at the element.
         expect(read("src/styles/glass/veil.css")).toMatch(
-            /--glass-veil-rest:\s*clamp\(/,
+            /--glass-veil-rest:\s*max\(\s*clamp\(/,
         );
         // brightness(0.96) is the STATE's measured leg; the calm ladder has none.
         expect(grasp).toContain("brightness(0.96)");
@@ -921,10 +911,12 @@ describe("grasp register — the material answers the hand", () => {
         // a host makes the engage shed EASE in the `[data-held]`-without-`:active`
         // window (the passive touchstart acquire suppresses activation) — the exact
         // two-clock defect the release-window arm below cannot see.
+        // A leg that is itself a step eases nothing: the glass a growing plate has borrowed
+        // (`grow.css`, `[data-grow-lent]`) tells of a theme's turn by one, out of sight.
         for (const host of graspHosts) {
             for (const { selector, body } of hostRules(host.classes)) {
                 expect(
-                    /transition[^;]*background/.test(body),
+                    /transition[^;]*background/.test(body.replace(/background-color 1ms step-start/g, "")),
                     `${host.file}: \`${selector.trim()}\` transitions the background channel — engage ink must step, never ease`,
                 ).toBe(false);
             }
@@ -1009,3 +1001,37 @@ describe("grasp register — the material answers the hand", () => {
     });
 });
 
+// NO SOFT SHADOW, over the library: no `box-shadow`, `text-shadow` or `drop-shadow()`, and no
+// name that holds one, blurs. A hard offset in the cartoon's ink has no blur and passes.
+describe("glass casts no soft shadow", () => {
+    const DRAWN: Record<string, string> = {
+        "tokens/shadow.css": "the Blob's two drop shadows, which are its drawing",
+        "theme/literals.css": "--text-shadow-xs to -lg, public names no part reads",
+        "glass/glass-capsule.css": "the tab track's inner shade, clear until a site sets --tab-track-recess-ink",
+        "utilities/metal.css": "a metal word's halo, at no strength until a site sets one",
+    };
+    /** The blur of each layer in a value: the third length of `x y blur`. */
+    const blurs = (value: string): number[] =>
+        [...value.trim().matchAll(/(?:^|,|drop-shadow\()\s*(?:inset\s+)?-?[\d.]+(?:px|rem|em)?\s+-?[\d.]+(?:px|rem|em)?\s+([\d.]+)(?:px|rem|em)?(?![\w.%])/g)].map((m) => Number(m[1]));
+
+    it("in no sheet and no part, outside the listed", () => {
+        const found: string[] = [];
+        for (const path of styleFiles()) {
+            const css = stripComments(readFileSync(path, "utf8"));
+            for (const [, name, value] of css.matchAll(/(?:^|[;{\s])((?:box|text)-shadow|--[\w-]*shadow[\w-]*|--control-edge-ring|filter)\s*:\s*([^;{}]+)/g)) {
+                if (name === "filter" && !value!.includes("drop-shadow")) continue;
+                if (!blurs(value!).some((b) => b > 0)) continue;
+                if (Object.keys(DRAWN).some((file) => path.endsWith(file))) continue;
+                found.push(`${path.split("/src/")[1]}: ${name}: ${value!.replace(/\s+/g, " ").trim()}`);
+            }
+        }
+        expect(found).toEqual([]);
+    });
+
+    it("and sees a planted one", () => {
+        expect(blurs("0 4px 20px rgb(0 0 0 / 0.1)")).toEqual([20]);
+        expect(blurs("-4px 4px 0px 0px var(--cartoon-ink-lead)")).toEqual([0]);
+        expect(blurs("0 0 0 1px red, 0 0 8px red")).toEqual([0, 8]);
+        expect(blurs("0 0 #0000")).toEqual([]);
+    });
+});

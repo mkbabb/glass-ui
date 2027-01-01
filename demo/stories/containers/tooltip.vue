@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ConfigProvider } from "reka-ui";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "@lucide/vue";
 import { Button } from "@glass/components/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@glass/components/tooltip";
@@ -30,7 +31,10 @@ const snippet = `<TooltipProvider>
     <StoryPage>
         <template #stage>
             <StoryStage size="fit">
-                <TooltipStage open-on-load />
+                <!-- Drawn inside the page's `<main>`, since it is open before anyone asks. -->
+                <ConfigProvider teleport-to="#demo-main">
+                    <TooltipStage open-on-load />
+                </ConfigProvider>
             </StoryStage>
         </template>
 

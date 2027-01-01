@@ -27,7 +27,6 @@ const require_ = createRequire(import.meta.url);
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
 const declarationPattern = /\.d\.(?:ts|mts|cts)$/;
-const canonicalRatchetPattern = /^(0|[1-9][0-9]*)\n$/;
 const packageRootFields = [
     "name",
     "version",
@@ -380,9 +379,9 @@ function validateCss({ artifactRoot, files, entries, failures, pkg }) {
 //
 // A-4-RIDER and B-3 are the same defect twice: thirteen `@theme` tokens and three
 // `@utility` classes left the published CSS at 8.0.0 and NOTHING noticed, because the
-// only artefact that tracks a published name is prose a human remembers to write. The
-// bundle ratchet pins the package's SIZE; this pins its NAMES. Same idiom, same repo
-// root, same "every movement is a deliberate rebind" law.
+// only artefact that tracks a published name is prose a human remembers to write. This
+// pins the NAMES a site reaches, and every movement of the datum is a deliberate rebind.
+// What the package WEIGHS is `scripts/payload.mjs`'s, by the entry a site imports.
 //
 // The roster is what the library DECLARES on the `./styles` surface, read off the same
 // closure `validateCss` already walked: `@theme` custom-property names and `@utility`
@@ -514,10 +513,9 @@ export function rosterDatumLines(raw) {
  *  silent on the very removals it exists to catch. The removal is fine; the silence is
  *  the defect.
  *
- *  A GROWTH is never excused here. It is the bundle ratchet's posture: a new published
- *  name is a deliberate act, so the datum moves deliberately with it.
+ *  A GROWTH is never excused here: a new published name is a deliberate act, so the datum moves deliberately with it.
  *
- *  A MISSING datum takes that same posture (`ratchetEvidence`): it throws unless the
+ *  A MISSING datum takes that same posture: it throws unless the
  *  caller says otherwise, because an armless ratchet is indistinguishable from a green
  *  one at the release path. */
 export function rosterRatchetFailures(repositoryRoot, roster, { allowMissingRatchet = false } = {}) {
@@ -976,61 +974,12 @@ function installedEvidence({ consumerRoot, installed, pkg, sourceSurface, codeSp
     };
 }
 
-// The ratchet's measured quantity is the UNPACKED CONTENT byte total (the sum of every
-// packed file's bytes), NOT the gzipped tarball size. Measured at the v8.0.0 tag: on
-// IDENTICAL content (854 files, per-file sizes equal), the .tgz differed 922,197 B
-// (macOS, node 26) vs 921,280 B (ubuntu, node 24) — a 917 B gzip-implementation drift —
-// so a tarball-byte pin can agree with at most one environment and REDs every other.
-// The unpacked total measured 2,633,353 in BOTH. (The same incident also caught a
-// working-tree-contaminated local pack at 922,657: parked uncommitted API in
-// darkModeSyncScript widened its d.ts 990 → 1,907 — the datum must only ever be bound
-// from a committed-tree build.)
-export function ratchetEvidence(repoRoot, unpackedBytes, { allowMissingRatchet = false, firstAdoption = false } = {}) {
-    const path = resolve(repoRoot, ".bundle-ratchet");
-    if (!existsSync(path)) {
-        if (firstAdoption || !allowMissingRatchet) throw new Error("G-BUNDLE-RATCHET: .bundle-ratchet is missing; first adoption must bind the immutable unpacked content byte count");
-        return { path, status: "MISSING", candidateBytes: unpackedBytes };
-    }
-    const raw = readFileSync(path, "utf8");
-    if (!canonicalRatchetPattern.test(raw)) throw new Error("G-BUNDLE-RATCHET: .bundle-ratchet is not canonical unsigned decimal plus one LF");
-    const datum = BigInt(raw.slice(0, -1));
-    const candidate = BigInt(unpackedBytes);
-    if (firstAdoption && candidate !== datum) {
-        throw new Error(`G-BUNDLE-RATCHET: first-adoption bundle ratchet requires exact equality: ${unpackedBytes} !== ${datum}`);
-    }
-    if (!firstAdoption && candidate > datum) throw new Error(`G-BUNDLE-RATCHET: bundle ratchet increase forbidden: ${unpackedBytes} > ${datum}`);
-    // A SHRINK is as much a rebind as a growth: silent headroom accumulates until
-    // the ceiling means nothing (the N-4 defect class). Every movement of the datum
-    // is deliberate and owner-worded, so a smaller candidate FAILS LOUD too.
-    if (!firstAdoption && candidate < datum) throw new Error(`G-BUNDLE-RATCHET: bundle ratchet shrink — rebind down deliberately: ${unpackedBytes} < ${datum}`);
-    return {
-        path,
-        status: "PRESENT",
-        mode: firstAdoption ? "first-adoption" : "later-coordinate",
-        raw,
-        datum: datum.toString(),
-        unpackedBytes,
-        equal: candidate === datum,
-        increase: false,
-    };
-}
-
-/** The unpacked content total: every regular file's bytes, concatenated and counted.
- *  `tar -xOzf` streams file contents only (directories contribute zero), so the count
- *  is gzip-independent and identical wherever the same content packs. */
-export function unpackedContentBytes(tarball) {
-    const result = spawnSync("tar", ["-xOzf", tarball], { maxBuffer: 1024 * 1024 * 256 });
-    if (result.status !== 0) throw new Error(`unpacked-content inspection failed: ${result.stderr?.toString() || "tar error"}`);
-    return result.stdout.length;
-}
-
 export function verifyExportTypes({
     repositoryRoot = root,
     artifactRoot = resolve(repositoryRoot, "dist"),
     pack = false,
     install = false,
     allowMissingRatchet = false,
-    firstAdoption = false,
 } = {}) {
     const pkg = JSON.parse(
         readFileSync(
@@ -1066,7 +1015,6 @@ export function verifyExportTypes({
 
     let packEvidence = null;
     let installEvidence = null;
-    let ratchet = null;
     const temporaryRoots = [];
     try {
         if (pack) {
@@ -1079,7 +1027,6 @@ export function verifyExportTypes({
             const packedCssFailures = packedCssSetFailures(cssClosure.files, packedFiles);
             const packedFailures = [...packedClaims.failures, ...packedCssFailures];
             if (packedFailures.length) throw new Error(`Invalid packed artifact:\n${packedFailures.join("\n")}`);
-            ratchet = ratchetEvidence(repositoryRoot, unpackedContentBytes(packEvidence.path), { allowMissingRatchet, firstAdoption });
             if (install) {
                 installEvidence = installTarball(packEvidence.path, pkg);
                 temporaryRoots.push(installEvidence.consumerRoot);
@@ -1106,7 +1053,6 @@ export function verifyExportTypes({
             roster: { status: roster.status, datum: roster.datum ?? null, emitted: roster.emitted ?? null },
             pack: packEvidence,
             install: installEvidence,
-            ratchet,
             artifactRoot,
         };
     } finally {
@@ -1116,12 +1062,10 @@ export function verifyExportTypes({
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const allowMissingRatchet = process.argv.includes("--allow-missing-ratchet");
-    const firstAdoption = process.argv.includes("--first-adoption");
     const evidence = verifyExportTypes({
         pack: true,
         install: true,
         allowMissingRatchet,
-        firstAdoption,
     });
     console.log(JSON.stringify({ schema: "glass-ui-package-verification/v2", terminal: "CLEAN", ...evidence }));
 }

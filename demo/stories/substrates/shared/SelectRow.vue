@@ -22,7 +22,7 @@ const id = useId();
 <template>
     <StoryEditorRow :label="label" :for="id">
         <Select v-model="model">
-            <SelectTrigger :id="id">
+            <SelectTrigger :id="id" class="w-full">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>

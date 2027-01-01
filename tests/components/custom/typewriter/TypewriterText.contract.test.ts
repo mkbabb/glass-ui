@@ -33,14 +33,14 @@ describe("TypewriterText contract", () => {
         });
         await vi.runAllTimersAsync();
 
-        expect(wrapper.get(".tw-visual").text()).toBe("plain text");
+        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("plain text");
         expect(wrapper.find(".tw-char--interactive").exists()).toBe(false);
         expect(wrapper.emitted("start")).toHaveLength(1);
         expect(wrapper.emitted("complete")).toHaveLength(1);
 
         await wrapper.get(".tw-root").trigger("click");
         await vi.runAllTimersAsync();
-        expect(wrapper.get(".tw-visual").text()).toBe("plain text");
+        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("plain text");
     });
 
     it("reveals and positions whole graphemes", async () => {

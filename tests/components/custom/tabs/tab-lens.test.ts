@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { nextTick } from "vue";
+import { nextTick, type Component } from "vue";
 import { mount, type VueWrapper } from "@vue/test-utils";
 import { SegmentedTabs } from "@glass/components/tabs";
 
@@ -12,7 +12,7 @@ const later = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 let w: VueWrapper;
 async function open(props: Record<string, unknown> = {}) {
-    w = mount(SegmentedTabs as never, { attachTo: document.body, props: { options: OPTIONS, modelValue: "a", ariaLabel: "Row", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }), ...props } as never });
+    w = mount(SegmentedTabs as Component, { attachTo: document.body, props: { options: OPTIONS, modelValue: "a", ariaLabel: "Row", "onUpdate:modelValue": (v: string) => w.setProps({ modelValue: v }), ...props } });
     await nextTick();
     const strip = w.element as HTMLElement;
     return { strip, tabs: [...strip.querySelectorAll<HTMLElement>(".segmented-tabs__port > .segmented-tab")] };
@@ -73,6 +73,17 @@ describe("the strip's lens", () => {
         expect(w.emitted("update:modelValue")).toBeUndefined();
     });
 
+    // A strip a site fades out as it unmounts keeps what it draws until it is gone.
+    it("stays in a strip that is unmounted under it", async () => {
+        const { strip, tabs } = await open();
+        send(tabs[0]!, "pointerdown", 54);
+        for (let x = 60; x <= 154; x += 10) send(window, "pointermove", x);
+        const row = strip.querySelector(".segmented-tabs")!;
+        w.unmount();
+        expect(row.querySelector(".glass-lens[data-drawn]")).not.toBeNull();
+        await open();
+    });
+
     it("hides its copy from assistive technology and from the keyboard", async () => {
         const { strip, tabs } = await open({ semantics: "tabs" });
         send(tabs[0]!, "pointerdown", 54);
@@ -102,7 +113,8 @@ describe("the strip's lens", () => {
     it("is off where the site writes lens=false", async () => {
         const { strip, tabs } = await open({ lens: false });
         send(tabs[0]!, "pointerdown", 54);
-        expect(strip.querySelector(".glass-lens[data-lifted]")).toBeNull();
+        expect(strip.querySelector(".glass-lens")).toBeNull();
+        expect(strip.hasAttribute("data-draggable")).toBe(false);
         send(window, "pointerup", 54);
     });
 

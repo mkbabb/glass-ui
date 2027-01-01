@@ -134,6 +134,29 @@ describe("routeTransition — one window at a time", () => {
     });
 });
 
+describe("routeTransition — a right-to-left page is mirrored once, in the sheet", () => {
+    it("writes the direction it was given in either writing direction", async () => {
+        stubNativeTransition();
+        const root = document.documentElement;
+        const written: string[] = [];
+        for (const dir of ["ltr", "rtl"]) {
+            root.dir = dir;
+            root.style.direction = dir;
+            await routeTransition({
+                nav: "lateral",
+                direction: 1,
+                mutate: () => {
+                    written.push(root.style.getPropertyValue(ROUTE_DIRECTION_PROP));
+                },
+            }).finished;
+        }
+        root.removeAttribute("dir");
+        root.style.removeProperty("direction");
+
+        expect(written).toEqual(["1", "1"]);
+    });
+});
+
 describe("routeTransition — an unmatched window degrades to the root cross-fade", () => {
     // A NAMED half with no partner is not a transition, it is an extra layer. The runtime
     // composites it over the root pair under `plus-lighter`, so an arrival reaching α=1 on
@@ -228,6 +251,150 @@ describe("routeTransition — the lateral push's sign", () => {
         }).finished;
 
         expect(during).toBe("");
+    });
+});
+
+describe("routeTransition — where a lateral crossing's cards stand", () => {
+    const root = document.documentElement;
+    const at = (el: Element, x: number, y: number, width: number) => {
+        el.getBoundingClientRect = () => new DOMRect(x, y, width, 100);
+    };
+    const read = () => ({
+        page: root.hasAttribute("data-route-page"),
+        dx: root.style.getPropertyValue("--route-window-dx"),
+        dy: root.style.getPropertyValue("--route-window-dy"),
+        share: root.style.getPropertyValue("--route-window-share"),
+    });
+    const CLEAR = { page: false, dx: "", dy: "", share: "" };
+
+    /** What the root carries when the update callback has run, and after the end. */
+    async function crossing(options: { page?: boolean; source: boolean; target: boolean }) {
+        let during = CLEAR;
+        docMut.startViewTransition = ((arg: unknown) => {
+            const update = typeof arg === "function" ? arg : (arg as { update: () => unknown }).update;
+            const done = Promise.resolve(update()).then(() => {
+                during = read();
+            });
+            return { finished: done, ready: done, updateCallbackDone: done, skipTransition() {} };
+        }) as typeof docMut.startViewTransition;
+        document.body.innerHTML = `<article id="a"></article><article id="b"></article>`;
+        const [a, b] = document.querySelectorAll<HTMLElement>("article");
+        at(a!, 10, 40, 300);
+        at(b!, 110, 20, 600);
+        await routeTransition({
+            nav: "lateral",
+            direction: 1,
+            page: options.page,
+            source: options.source ? a : null,
+            target: () => (options.target ? b! : null),
+            mutate: () => {},
+        }).finished;
+        return { during, after: read() };
+    }
+
+    it("writes the old window's place against the new one, and clears it", async () => {
+        const { during, after } = await crossing({ source: true, target: true });
+        expect(during).toEqual({ page: false, dx: "-100px", dy: "20px", share: "0.5" });
+        expect(after).toEqual(CLEAR);
+    });
+
+    it("moves the page where there is no window and the site asks", async () => {
+        const asked = await crossing({ page: true, source: false, target: false });
+        expect(asked.during.page).toBe(true);
+        expect(asked.after).toEqual(CLEAR);
+        const unasked = await crossing({ source: false, target: false });
+        expect(unasked.during).toEqual(CLEAR);
+    });
+
+    it("moves the page where the destination has no window", async () => {
+        const { during } = await crossing({ source: true, target: false });
+        expect(during.page).toBe(true);
+    });
+});
+
+describe("routeTransition — a crossing begun before the last one ends", () => {
+    const root = document.documentElement;
+    const nav = "lateral" as const;
+
+    /** The engine's shape: each update runs in its own task, and a crossing that a later one
+     *  skips finishes once its update has run. */
+    function stubEngine() {
+        const runs: { update: () => Promise<void>; end: () => void }[] = [];
+        docMut.startViewTransition = ((arg: unknown) => {
+            const update = typeof arg === "function" ? arg : (arg as { update: () => unknown }).update;
+            let end = () => {};
+            const finished = new Promise<void>((resolve) => (end = resolve));
+            runs.push({ update: async () => void (await update()), end });
+            return { finished };
+        }) as typeof docMut.startViewTransition;
+        return runs;
+    }
+    const cards = () => {
+        document.body.innerHTML = `<article id="a"></article><article id="b"></article>`;
+        const [a, b] = document.querySelectorAll<HTMLElement>("article");
+        for (const el of [a!, b!]) el.getBoundingClientRect = () => new DOMRect(0, 0, 300, 100);
+        return [a!, b!] as const;
+    };
+    const direction = () => root.style.getPropertyValue(ROUTE_DIRECTION_PROP);
+    const placed = () => root.hasAttribute("data-route-placed");
+
+    it("keeps its side, its names and its place when the first finishes under it", async () => {
+        const runs = stubEngine();
+        const [a, b] = cards();
+        const first = routeTransition({ nav, direction: 1, source: a, target: () => b, mutate: () => {} });
+        await runs[0]!.update();
+        expect([direction(), nameOf(b), placed()]).toEqual(["1", ROUTE_WINDOW_NAME, true]);
+
+        // The arriving card of the first is the leaving card of the second.
+        const second = routeTransition({ nav, direction: -1, source: b, target: () => a, mutate: () => {} });
+        expect([nameOf(a), nameOf(b), placed()]).toEqual(["", ROUTE_WINDOW_NAME, false]);
+        runs[0]!.end();
+        await first.finished;
+        expect([direction(), nameOf(b)]).toEqual(["-1", ROUTE_WINDOW_NAME]);
+
+        await runs[1]!.update();
+        expect([direction(), nameOf(a), placed()]).toEqual(["-1", ROUTE_WINDOW_NAME, true]);
+        runs[1]!.end();
+        await second.finished;
+        expect([direction(), nameOf(a), nameOf(b), placed()]).toEqual(["", "", "", false]);
+    });
+
+    it("writes nothing for the first when its update runs after the second began", async () => {
+        const runs = stubEngine();
+        const [a, b] = cards();
+        const mutate = vi.fn();
+        const first = routeTransition({ nav, direction: 1, source: a, target: () => b, mutate });
+        routeTransition({ nav, direction: -1, page: true, mutate: () => {} });
+        await runs[0]!.update();
+        expect(mutate).toHaveBeenCalledTimes(1);
+        expect([nameOf(a), nameOf(b), placed()]).toEqual(["", "", false]);
+        await runs[1]!.update();
+        runs[0]!.end();
+        await first.finished;
+        expect(root.hasAttribute("data-route-page")).toBe(true);
+        runs[1]!.end();
+        await new Promise((resolve) => setTimeout(resolve));
+        expect(root.hasAttribute("data-route-page")).toBe(false);
+    });
+
+    it("gives a site its own name back when it is interrupted, and leaves a later one alone", async () => {
+        const runs = stubEngine();
+        const [a, b] = cards();
+        a.style.setProperty("view-transition-name", "consumer-owned");
+        routeTransition({ nav, source: a, mutate: () => {} });
+        routeTransition({ nav, source: b, mutate: () => {} });
+        expect(nameOf(a)).toBe("consumer-owned");
+        b.style.setProperty("view-transition-name", "written-since");
+        runs[1]!.end();
+        await new Promise((resolve) => setTimeout(resolve));
+        expect(nameOf(b)).toBe("written-since");
+    });
+
+    it("clears a window that is both the source and the destination", async () => {
+        stubNativeTransition();
+        const [a] = cards();
+        await routeTransition({ nav, source: a, target: () => a, mutate: () => {} }).finished;
+        expect(nameOf(a)).toBe("");
     });
 });
 

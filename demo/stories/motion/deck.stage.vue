@@ -42,7 +42,7 @@ onMounted(() => {
                 class="deck-demo-slide glass-floating"
             >
                 <span class="deck-demo-count">{{ String(i + 1).padStart(2, "0") }}</span>
-                <h3 class="deck-demo-title">{{ s.title }}</h3>
+                <h2 class="deck-demo-title">{{ s.title }}</h2>
             </DeckSlide>
         </DeckStage>
 

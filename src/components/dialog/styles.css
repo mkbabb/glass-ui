@@ -129,7 +129,7 @@
         }
     }
     /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
-    :where(:root[data-glass="opaque"] [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
         --glass-level: 0;
     }
 

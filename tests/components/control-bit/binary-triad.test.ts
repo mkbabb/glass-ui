@@ -200,7 +200,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
      * (the switch re-listed `--glass-material-rim, --glass-shadow-wash` on three
      * separate focus rules purely to survive its own delivery mechanism). The
      * measured contrast cells are the π row's. */
-    it("reads the perimeter rung and paints no rim, at rest or under focus", () => {
+    it("reads the perimeter rung and keeps the resting rim under focus", () => {
         const register = code(REGISTER);
 
         expect(register).toContain("var(--ink-perimeter)");
@@ -215,8 +215,10 @@ describe("W-CONTROL-BIT — the binary triad", () => {
             /^\s*--control-ring:/m,
         );
 
-        // no light is painted on it, at rest or under focus (owner, 2026-12-30)
-        expect(register).not.toMatch(/--glass-rim-(top|bottom)/);
+        // the rim is listed once, at rest; focus leaves the shadow alone and adds no glow
+        const rims = [...register.matchAll(/var\(--glass-rim-top\),\s*\n?\s*var\(--glass-rim-bottom\)/g)];
+        expect(rims.length).toBe(1);
+        expect(register).not.toMatch(/0 0 8px/);
 
         // the ring lives on `outline`; no lane sheet delivers focus on box-shadow
         expect(register).not.toContain("--focus-ring-shadow");

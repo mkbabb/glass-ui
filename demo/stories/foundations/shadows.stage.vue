@@ -1,19 +1,20 @@
 <script setup lang="ts">
-// Shadows' stage: three real cards, one at each elevation.
+// Shadows' stage: four real cards, one with its edge alone and one on each hard stamp.
 import { Card, CardHeader, CardTitle } from "@glass/components/card";
 
-const LEVELS = [
-    { tier: "resting", title: "Resting" },
-    { tier: "floating", title: "Floating" },
-    { tier: "overlay", title: "Overlay" },
+const CASTS = [
+    { cast: undefined, title: "Edge" },
+    { cast: "var(--shadow-cartoon-sm)", title: "Small stamp" },
+    { cast: "var(--shadow-cartoon-md)", title: "Medium stamp" },
+    { cast: "var(--shadow-cartoon-lg)", title: "Large stamp" },
 ] as const;
 </script>
 
 <template>
     <div class="shadows-stage">
-        <Card v-for="l in LEVELS" :key="l.tier" :tier="l.tier" size="sm" class="shadows-card">
+        <Card v-for="c in CASTS" :key="c.title" size="sm" class="shadows-card" :style="{ '--shadow-card': c.cast }">
             <CardHeader>
-                <CardTitle as="h3">{{ l.title }}</CardTitle>
+                <CardTitle as="h2">{{ c.title }}</CardTitle>
             </CardHeader>
         </Card>
     </div>
@@ -22,7 +23,7 @@ const LEVELS = [
 <style scoped>
 .shadows-stage {
     display: grid;
-    grid-template-columns: repeat(3, auto);
+    grid-template-columns: repeat(2, auto);
     justify-content: center;
     gap: var(--sp-6);
     padding: var(--sp-4);
@@ -33,14 +34,11 @@ const LEVELS = [
     min-block-size: 9rem;
 }
 
-@container (inline-size < 52rem) {
+@container (inline-size < 36rem) {
     .shadows-stage {
         grid-template-columns: auto;
         gap: var(--sp-5);
     }
-}
-
-@container (inline-size < 26rem) {
     .shadows-card {
         inline-size: 17rem;
         min-block-size: 6rem;

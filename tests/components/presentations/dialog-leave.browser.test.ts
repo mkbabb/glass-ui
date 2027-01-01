@@ -1,14 +1,13 @@
-// A Dialog leaves by its fade where it stands. A centred dialog, and one grown from the
-// control that opened it, close by each route (Escape, a press on the scrim, its ✕), and
-// each frame of the leave is read: the plate keeps its place and its size (no shrink, no
-// drop, no return to its opener) while its opacity falls to nothing. Light and dark, at
-// 1440 and 390 (touch), with and without Reduce Motion, and at 1440 under forced colours
-// and more contrast, in the engine `GLASS_BROWSER` names.
+// A Dialog leaves by its fade where it stands. A centred dialog closes by each route (Escape,
+// a press on the scrim, its ✕), and each frame of the leave is read: the plate keeps its place
+// and its size (no shrink, no drop) while its opacity falls to nothing. One with an `origin`
+// goes back over the control that opened it instead, and under Reduce Motion fades in place as
+// the other does. Light and dark, at 1440 and 390 (touch), with and without Reduce Motion, and
+// at 1440 under forced colours and more contrast, in the engine `GLASS_BROWSER` names.
 //
-// Two turns as well. A Dialog closed while it is still growing fades from where it stands:
-// from the close's first frame its box does not move. A Dialog opened again while it fades
-// from rest turns round where it stands: its box never moves from its rest, and it ends
-// whole.
+// Two turns as well. A Dialog closed while it is still opening fades from where it stands:
+// from the close's first frame its box does not move. A Dialog opened again as it leaves turns
+// round, and ends whole at its rest.
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright";
@@ -28,6 +27,7 @@ import {
     record,
     startSampling,
     type Built,
+    type Cell,
     type Frame,
 } from "./harness";
 
@@ -47,6 +47,8 @@ afterAll(async () => {
 
 const SURFACE = '[data-testid="surface"]';
 type Route = "escape" | "scrim" | "close";
+/** Whether this one goes back into its opener, or fades where it stands. */
+const goesBack = (kind: string, cell: Cell) => kind === "dialog-origin" && cell.motion === "no-preference";
 
 describe("a Dialog leaves by its fade where it stands", () => {
     for (const cell of [...CELLS, ...ACCESS_CELLS])
@@ -58,6 +60,10 @@ describe("a Dialog leaves by its fade where it stands", () => {
                         await press(page, cell, '[data-testid="trigger"]');
                         await page.waitForSelector(SURFACE);
                         await page.waitForTimeout(1200);
+                        const opener = await page.evaluate(() => {
+                            const { x, y, width, height } = document.querySelector('[data-testid="trigger"]')!.getBoundingClientRect();
+                            return { x: x + width / 2, y: y + height / 2 };
+                        });
                         await startSampling(page, SURFACE);
                         if (route === "escape") await page.keyboard.press("Escape");
                         else if (route === "scrim") await pressAt(page, cell, 8, cell.width === 390 ? 830 : 880);
@@ -73,7 +79,13 @@ describe("a Dialog leaves by its fade where it stands", () => {
                         };
                         readings[`${kind} ${route} ${cellName(cell)}`] = reading;
                         expect(reading.gone).toBe(true);
-                        expect(reading.drift).toBeLessThanOrEqual(0.5);
+                        if (goesBack(kind, cell)) {
+                            const last = frames.filter((f) => f.on).at(-1)!;
+                            expect(last.x).toBeLessThan(opener.x);
+                            expect(last.x + last.w).toBeGreaterThan(opener.x);
+                            expect(last.y).toBeLessThan(opener.y);
+                            expect(last.y + last.h).toBeGreaterThan(opener.y);
+                        } else expect(reading.drift).toBeLessThanOrEqual(0.5);
                     } finally {
                         await context.close();
                     }
@@ -151,7 +163,10 @@ describe("a Dialog turns where it stands", () => {
                     expect(reading.stayed).toBe(true);
                     expect(reading.lowest).toBeLessThan(0.98);
                     expect(reading.endOpacity).toBeGreaterThan(0.98);
-                    expect(reading.drift).toBeLessThanOrEqual(0.5);
+                    if (goesBack(kind, cell)) {
+                        expect(Math.abs(last.x - frames[0].x)).toBeLessThanOrEqual(0.5);
+                        expect(Math.abs(last.y - frames[0].y)).toBeLessThanOrEqual(0.5);
+                    } else expect(reading.drift).toBeLessThanOrEqual(0.5);
                 } finally {
                     await context.close();
                 }

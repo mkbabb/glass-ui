@@ -288,6 +288,7 @@
            are BYTE-IDENTICAL under focus below — a focus indicator may not replace
            the resting material, which is exactly what `box-shadow` delivery did on
            all three members. */
+        box-shadow: var(--glass-rim-top), var(--glass-rim-bottom);
         /* The ring at rest (`.focus-ring`), on the face that carries it. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
@@ -296,9 +297,7 @@
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-fast) var(--ease-standard),
-            /* the focus glow below comes and goes with the ring */
-            box-shadow var(--duration-fast) var(--ease-standard);
+            outline-color var(--duration-fast) var(--ease-standard);
     }
 
     /* ENGAGEMENT (D8) — the lane shipped ZERO hover rules across all three members
@@ -330,12 +329,11 @@
     }
 
     /* FOCUS — PROPORTION A1, ON THE FACE: the house ring (`--focus-ring-color`) at
-       offset 2 PLUS the 8px @15% glow leg. `outline` is a channel nothing else in
+       offset 2, with no glow beside it. `outline` is a channel nothing else in
        this cascade competes for, so the ring sits BESIDE the material instead of
        replacing it — the switch used to re-list `--glass-material-rim,
        --glass-shadow-wash` on three separate focus rules purely because box-shadow
-       delivery forced it to. The two rim legs here are byte-identical to the resting
-       rule above; that identity is a gate clause, not a coincidence. */
+       delivery forced it to. The rule leaves the face's shadow alone. */
     .control-bit:focus-visible .control-bit__face {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;

@@ -76,6 +76,12 @@
  *                              it declares no backdrop-filter, which is why the
  *                              `glass-` prefix left with it when the register
  *                              moved up out of glass/ (BK #86+#88, C-1).
+ *  4b. glass-specular-track.css — the pointer-anchored moving specular rung.
+ *                              A `.glass-specular-track` opt-in paints
+ *                              a masked radial catch-light tracking the pointer
+ *                              (@property-animated, reduced-motion-static, var()
+ *                              fallback). Loads after glass.css so it composes
+ *                              over the glass tiers.
  *   5. paper.css             — paper underpaint + grain overlay utilities.
  *                              Pairs with (4) for paper-on-glass compositions.
  *   6. components/dock/styles/index.css — the dock CORE: the `@property --dock-morph-t`
@@ -200,6 +206,7 @@
 @import "./theme.css";
 @import "./glass.css";
 @import "./track-well.css";
+@import "./glass-specular-track.css";
 @import "./paper.css";
 @import "../components/dark-mode-toggle/dark-mode-toggle.css";
 @import "../components/dock/styles/index.css";

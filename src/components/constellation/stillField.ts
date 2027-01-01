@@ -13,7 +13,9 @@
 // reads as a mesh of near neighbours, at the density of the open country, and the
 // sparse places keep every link they had.
 
+import { hashString } from "../../composables/glass/procedural/prng";
 import { edgeAlpha } from "./constellationField";
+import { DEPTH_SIZE, depthOf, keptPlaces, linkHomes, linkReaches, linkWeight, type Fit } from "./groundField";
 
 /** A point in the unit square: `[x, y]`, both in [0, 1]. */
 export type StillPoint = readonly [number, number];
@@ -85,4 +87,32 @@ export function stillEdges(
         edges: [edges[0].join(""), edges[1].join(""), edges[2].join("")],
         weights: [1 / 6, 1 / 2, 5 / 6],
     };
+}
+
+/**
+ * The places thinned to `spacing` px in a box of `w × h`, as paths in its px: links in four
+ * weights, faintest first, and dots of three sizes, far to near. A place's size is its own at
+ * any width.
+ */
+export function spacedField(
+    points: readonly StillPoint[],
+    o: { w: number; h: number; dot: number; spacing: number; reach: number; degree: number; aspect: number; fit: Fit },
+): { links: string[]; dots: string[] } {
+    const places = keptPlaces(points, o.spacing, o.w, o.h, o.aspect, o.fit).map((p) => {
+        const depth = depthOf((hashString(p.key) % 997) / 997);
+        return { ...p, depth, r: (o.dot * DEPTH_SIZE[depth]) / 2 };
+    });
+    const links = ["", "", "", ""];
+    for (const [i, j, far] of linkHomes(places, linkReaches(places, o.reach), o.degree)) {
+        const [a, b] = [places[i]!, places[j]!];
+        const [dx, dy] = [b.x - a.x, b.y - a.y];
+        const d = Math.hypot(dx, dy);
+        const [s, e] = [a.r / d, 1 - b.r / d];
+        const k = Math.min(3, Math.floor(linkWeight(d, o.spacing, far) * 4));
+        links[k] += `M${fmt(a.x + dx * s)} ${fmt(a.y + dy * s)}L${fmt(a.x + dx * e)} ${fmt(a.y + dy * e)}`;
+    }
+    const dots = ["", "", ""];
+    for (const { x, y, r, depth } of places)
+        dots[depth] += `M${fmt(x - r)} ${fmt(y)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+    return { links, dots };
 }

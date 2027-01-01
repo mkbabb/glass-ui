@@ -151,6 +151,12 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
     });
 
+    it("gives the stroke and the fill the one cut their clips read", () => {
+        const rule = STYLES.match(/([^{}]*)\{\s*--_scroll-progress-rim-cut:/)?.[1] ?? "";
+        expect(rule).toContain(".scroll-progress-rim__stroke,");
+        expect(rule).toContain(".scroll-progress-rim__fill");
+    });
+
     it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
@@ -168,7 +174,7 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         expect(STYLES).toMatch(/@layer reduced-motion \{\s*@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.scroll-progress-rim \{\s*--_scroll-progress-rim-glide: var\(--duration-control\);\s*--_scroll-progress-rim-ease: var\(--exit-curve\);/);
     });
 
-    it("draws a stream in its frame whatever its step, glides a jump, and adds a change to a running glide", async () => {
+    it("draws a stream in its frame whatever its step, glides a jump and a wheel's notch, and adds a change to a running glide", async () => {
         // Let any frame count an earlier test started run out first.
         await new Promise((done) => setTimeout(done, 150));
         let now = 1000;
@@ -213,8 +219,24 @@ describe("ScrollProgressRim edge=\"border\"", () => {
                 await wrapper.setProps({ value });
             };
             // Twelve wheel notches 50 ms apart on a page whose notch is 4.8 % of the sweep:
-            // the reader's own scroll, each drawn in its frame, the first after a pause too.
+            // each glides, on six tenths of the clock, and none is dropped, so quick ones add up.
             for (let notch = 1; notch <= 12; notch++) await at(notch === 1 ? 30 : 3, notch * 0.048, true);
+            expect(glides).toHaveLength(12);
+            expect(glides.every((g) => Math.round(g.by * 10) === -48 && !g.cancelled)).toBe(true);
+            expect(glides[0].timing).toMatchObject({ easing: "ease-out", duration: 258 });
+            // A trackpad's wheel, a step a frame or every second frame: only the first glides,
+            // until the next step names it a stream.
+            for (const gap of [1, 2]) {
+                glides.length = 0;
+                for (let step = 0; step < 8; step++) await at(step ? gap : 30, value + 0.01, true);
+                expect(glides.map((g) => g.cancelled)).toEqual([true]);
+            }
+            // A finger's steps are drawn, however far apart, and a wheel's under Reduce Motion.
+            glides.length = 0;
+            window.dispatchEvent(new Event("touchmove"));
+            await at(0, value - 0.04);
+            const reduced = vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true } as MediaQueryList);
+            await at(30, 0.576, true);
             expect(glides).toHaveLength(0);
             // A stream the page writes itself, with no wheel or touch, 3 % a frame. Its first
             // step is not known from a jump and glides; the next frame's step names it a stream,
@@ -258,7 +280,7 @@ describe("ScrollProgressRim edge=\"border\"", () => {
             await at(30, 0.4);
             await at(0, 0.73);
             expect(glides.slice(-2).map((g) => [Math.round(g.by), g.cancelled])).toEqual([[-20, false], [-33, false]]);
-            // The reader's wheel inside those glides is drawn in its frame, step by step.
+            // Under reduced motion the wheel inside those glides is drawn step by step.
             const count = glides.length;
             for (let notch = 1; notch <= 6; notch++) await at(3, 0.73 + notch * 0.04, true);
             expect(glides).toHaveLength(count);
@@ -282,8 +304,7 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         } finally {
             HTMLElement.prototype.animate = had;
             vi.unstubAllGlobals();
-            style.mockRestore();
-            clock.mockRestore();
+            vi.restoreAllMocks();
         }
     });
 

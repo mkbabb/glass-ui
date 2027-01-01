@@ -200,8 +200,8 @@ const indicatorClass = computed(() => ({
         --liquid-fill-tint: var(--progress-fill, var(--primary));
     }
 
-    /* COMPLETION is variant-independent — one discharge glow when the quantity
-       lands, whatever paint the meter wears. It is a light-channel EFFECT, so it
+    /* COMPLETION is variant-independent — one flat step of light over the whole fill
+       when the quantity lands, whatever paint the meter wears. It is a light-channel EFFECT, so it
        rides `--ease-standard` (canon: `--spring-press` on the SPATIAL leg,
        `--ease-standard` on EFFECTS) and it is capped at the 0.12 specular ceiling;
        the retired crescendo reached 95-100% white. */
@@ -212,13 +212,13 @@ const indicatorClass = computed(() => ({
 
 @keyframes progress-discharge {
     from {
-        box-shadow: inset 0 0 0.5rem 0 oklch(1 0 0 / 0);
+        box-shadow: inset 0 0 0 2rem oklch(1 0 0 / 0);
     }
     50% {
-        box-shadow: inset 0 0 0.75rem 0 oklch(1 0 0 / 0.12);
+        box-shadow: inset 0 0 0 2rem oklch(1 0 0 / 0.12);
     }
     to {
-        box-shadow: inset 0 0 0.5rem 0 oklch(1 0 0 / 0);
+        box-shadow: inset 0 0 0 2rem oklch(1 0 0 / 0);
     }
 }
 

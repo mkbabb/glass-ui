@@ -43,6 +43,7 @@ const controls = computed(() =>
 
 <template>
     <RekaHoverCardTrigger
+        data-engagement="disclosed"
         v-if="usesHoverRoot"
         v-bind="forwardedAttrs"
         as="button"
@@ -53,6 +54,7 @@ const controls = computed(() =>
     </RekaHoverCardTrigger>
 
     <RekaPopoverTrigger
+        data-engagement="disclosed"
         v-else
         v-bind="forwardedAttrs"
         as="button"

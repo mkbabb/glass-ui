@@ -8,7 +8,7 @@
  * this file is where the classes that CONSUME them paint.
  *
  * ~~Cascade rung: imported AFTER utilities.css so the `.configurator-section-label`
- * size/weight wins over the base `text-small font-semibold` utility register, and
+ * size/weight wins over the base `text-small` utility register, and
  * the `.configurator-presets` block-padding override wins over the `py-2`
  * Tailwind utility on the preset-row wrapper.~~ [2026-09-22 · BK register wave
  * 10-1 — the sheet is in `@layer components` at 10.0.0, below `utilities`, so it
@@ -83,7 +83,7 @@
 
     /* 1. Section register — the <ConfiguratorLayer> header label reads as a SECTION
      *    (√φ subheading, 20.4px / 600), NOT a row. Replaces the flat
-     *    `text-small font-semibold text-foreground` span (D6-3: "section labels read
+     *    `text-small text-foreground` span (D6-3: "section labels read
      *    flat + undifferentiated"). The two tokens are retunable on the cascade so a
      *    host can scale the whole section register from one override. */
     .configurator-section-label {
@@ -264,6 +264,13 @@
      * zeroes it and draws the vertical seam instead. */
     .configurator-aside {
         border-block-start-width: 1px;
+    }
+
+    /* At the panel's foot the controls' port takes the panel's inner corner, so its focus ring
+       turns with the panel and is not cut there. */
+    .configurator-shell.rounded-panel .configurator-aside > .configurator-controls:last-child {
+        border-end-start-radius: calc(var(--radius-panel) - 1px);
+        border-end-end-radius: calc(var(--radius-panel) - 1px);
     }
 
     /* 4. The DESKTOP TWO-COLUMN LAYOUT — controls on the RIGHT.
@@ -509,9 +516,12 @@
         border-radius: min(var(--radius-control), var(--radius-pill));
     }
     .configurator-preset-chip.is-active {
-        /* the selected rung — re-point the capsule fill toward the quiet glass-tint
-         * selected register via the documented override hook (NO new composite). */
-        --glass-capsule-fill: var(--glass-plate-quiet);
+        /* the selected rung, in ink, via the documented override hook (NO new composite). */
+        --glass-capsule-fill: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--fill-selected) * 100%),
+            transparent
+        );
     }
 
     /* 5. The SIDE FLIP — a data-attr, default RIGHT.

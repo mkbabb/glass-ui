@@ -12,13 +12,14 @@
        properties resolve order-independently). */
     --shadow-cartoon:       -3px 3px 0px 0px var(--cartoon-ink-lead);
     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
-    --shadow-soft:          0 0 #0000;
-    --shadow-elevated:      0 0 #0000;
+    --shadow-soft: 0 0 #0000;
+    --shadow-elevated: 0 0 #0000;
     --shadow-modal:         -4px 4px 0px 0px var(--cartoon-ink-lead);
 
-    /* Nothing casts a soft shadow: a part is told from what it lies on by its fill and its one
-       edge. The names stay for a site that sets one; off is a clear layer and never `none`,
-       which would void a list it stands in. */
+    /* NO SOFT SHADOW. Nothing in glass casts one, at rest or in use: a plate stands off its
+       ground by its colour and its one edge (tokens/glass.css). Every part still reads these
+       names, so a site that wants a lift sets one. Off is `0 0 #0000` and never `none`, which
+       voids any list it stands in. The offset stamps below are drawn, not cast. */
     --shadow-sm: 0 0 #0000;
     --shadow-md: 0 0 #0000;
     --shadow-lg: 0 0 #0000;
@@ -29,10 +30,8 @@
        separate offset-stamp token. */
     --shadow-card: var(--glass-shadow-resting);
 
+    /* A dock casts none; an instance sets its own through the dock's local override seam. */
     --shadow-dock: 0 0 #0000;
-    /* The dock's one shadow colour, neutral, read by its one
-       outer shadow. */
-    --dock-shadow-color: color-mix(in srgb, var(--shadow-color) 12%, transparent);
 
     /* `--glass-material-rim` is NOT declared here. It was — as a non-inset dark 0.5px
        ring — while glass/rim.css declared the same name as the directional inset

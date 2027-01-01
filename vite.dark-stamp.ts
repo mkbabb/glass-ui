@@ -1,6 +1,7 @@
 import type { Plugin } from "vite";
 
 import { darkModeSyncScript } from "./src/composables/dark/darkModeSyncScript";
+import { glassPowerSyncScript } from "./src/composables/dark/glassPowerSyncScript";
 
 /**
  * The demo's parse-time theme stamp: glass-ui's own head script, plus the ground
@@ -29,6 +30,10 @@ export function darkModeStamp(): Plugin {
         transformIndexHtml: () => [
             { tag: "style", children: demoGroundStyle, injectTo: "head-prepend" },
             { tag: "script", children: darkModeSyncScript(), injectTo: "head-prepend" },
+            // Last in the body: the probe waits on the GPU process, and the boot shell above
+            // it has no glass to decide. The app's script runs after it, so no plate paints
+            // before the mark.
+            { tag: "script", children: glassPowerSyncScript(), injectTo: "body" },
         ],
     };
 }

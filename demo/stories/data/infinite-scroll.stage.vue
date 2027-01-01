@@ -46,6 +46,9 @@ void loadMore();
 <template>
     <InfiniteScroll
         class="infinite-scroll-stage"
+        role="region"
+        aria-label="Activity"
+        tabindex="0"
         :has-more="more"
         :is-loading="loading"
         :threshold="160"

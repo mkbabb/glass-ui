@@ -29,20 +29,21 @@ wins where the two differ. The shape copies daraksha's
    tag supersedes; daraksha keys its group by head_sha for the same reason.
    `TAG` is `workflow_run.head_branch` (a tag-push run's head_branch is the tag
    name) or `inputs.tag`. Checkout is `workflow_run.head_sha` or the tag.
-2. **Release line.** Each failure is a `::warning title=deploy SKIPPED::` plus
-   `go=false`, and the run exits 0:
+2. **Release line.** A tag that isn't meant for the site is a
+   `::warning title=deploy SKIPPED::` plus `go=false`, and the run exits 0. A release tag
+   that would deploy nothing is an `::error title=nothing DEPLOYED::`, and the run is red:
    - `TAG` must match `^v[0-9]+\.[0-9]+\.[0-9]+$`. A prerelease (`v12.0.0-rc.1`)
      skips, and so does an empty TAG (a release run with no head_branch).
-   - `v$(package.json version)` must equal `TAG`.
+   - `v$(package.json version)` must equal `TAG`; red otherwise.
    - `rollback=true` (dispatch only) passes here, without the npm check.
-   - Otherwise it polls `npm view @mkbabb/glass-ui dist-tags --json` 20 times at
+   - Otherwise it polls `npm view @mkbabb/glass-ui dist-tags --json` 60 times at
      15 s. It passes when `latest == version`. It skips at once when another
-     dist-tag holds the version: a `--tag v10` publish lands under `v10`. It also
-     skips when the version never appears within about 5 min (registry lag; re-run
+     dist-tag holds the version: a `--tag v10` publish lands under `v10`. It is
+     red when the version never appears within about 15 min (registry lag; re-run
      or dispatch later).
 3. `npm ci`, `npm run demo:dist:build`, and `test -s dist-demo/_headers`.
-4. **Credentials present?** If either secret is absent: `deploy SKIPPED`, green,
-   and nothing after this step runs (every later step is gated on `present`).
+4. **Credentials present?** If either secret is absent the run is red here, and nothing
+   after this step runs.
 5. `wrangler pages project create glass --production-branch=master`. "already
    exists" (or code 8000002) is success; any other failure is red.
 6. `npx --yes wrangler@4 pages deploy dist-demo --project-name=glass
@@ -184,12 +185,12 @@ Each path is traced through the release-line step:
 | release run concluded failure | any | job `if` false: the job is skipped |
 | tag `v12.0.0-rc.1` | `v12.0.0-rc.1` | the regex fails: `deploy SKIPPED`, green |
 | `--tag v10` publish of `10.1.5` | `v10.1.5` | `dist-tags.v10 == 10.1.5`, latest is 11.x: skips on the first poll |
-| `v11.1.0`, registry lagging | `v11.1.0` | polls until `latest == 11.1.0` (≤ 5 min), then deploys; if it never appears, a loud green skip |
-| tag ≠ package.json | e.g. `v11.1.0` vs `11.0.0` | `deploy SKIPPED` (release.yml already fails this case) |
+| `v11.1.0`, registry lagging | `v11.1.0` | polls until `latest == 11.1.0` (≤ 15 min), then deploys; if it never appears, red |
+| tag ≠ package.json | e.g. `v11.1.0` vs `11.0.0` | red (release.yml already fails this case) |
 | dispatch `tag=master` | `master` | the regex fails: skip |
 | dispatch `tag=<a release at or after the first one that carries this wave> rollback=true` | that tag | deploys the old tree, no npm check. An older tag (e.g. `v11.0.0`: `git ls-tree v11.0.0 -- demo/_headers scripts/check-served.mjs` lists nothing) fails red at the `_headers` test; a tag from before `asset-miss.md` fails red at the `assets/404.html` test. To deploy such a tag anyway, dispatch from its own ref (`gh workflow run deploy-demo.yml --ref <tag> -f tag=<tag> -f rollback=true`, `v11.0.1` or later), or revert on master and dispatch `ref=<the revert>` (`asset-miss.md`, "Rolling back this change") |
 | two release runs finish close together (a `v10` publish, then `latest`) | different tags | different concurrency groups: neither cancels the other; the `v10` one skips, the `latest` one deploys |
-| secrets absent | — | build runs, then `deploy SKIPPED`, green; project, deploy, domain and asserts are all gated off |
+| secrets absent | — | build runs, then red; project, deploy, domain and asserts don't run |
 | project already exists | — | create's "already exists" is accepted |
 | deploy lands as Preview | — | `--branch=master` prevents it; the lineage step fails red if no Production deployment carries the SHA |
 | project subdomain unreadable | — | the host step fails red; nothing runs against a guessed host |
@@ -216,8 +217,8 @@ The worktree's submodule is not initialized.
 2. After the first deploy: Pages → glass → Custom domains → add `glass.babb.dev`,
    unless step 7 reports it attached the domain and the CNAME itself.
 
-Until both secrets exist, every release run of deploy-demo is green with
-`deploy SKIPPED`.
+Until both secrets exist, every release run of deploy-demo is red with
+`nothing DEPLOYED`.
 
 ## Open
 

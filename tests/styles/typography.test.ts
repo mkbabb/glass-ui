@@ -129,7 +129,8 @@ describe("italic is notation — the caption is upright, the math keeps its slan
     });
 });
 
-/* The caption step's 14px floor has two arms in tokens/light-dark.css. The touch arm sits in
+/* The caption step's 14px floor stands in the base (tokens/sizing.css) and is said again in
+   two arms in tokens/light-dark.css, for a site that lowers the base. The touch arm sits in
    the coarse block with every other touch token, so a page that inlines that block ahead of
    the sheet (a critical-CSS slice that matches `@media (pointer: coarse)` exactly) still
    floors a phone's captions; a combined `(pointer: coarse), (width < 768px)` query left such a
@@ -138,6 +139,12 @@ describe("the caption floor's two arms", () => {
     const tokens = readFileSync("src/styles/tokens/light-dark.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     const rootIn = (prelude: string): string =>
         tokens.match(new RegExp(`@media ${prelude}\\s*\\{\\s*:root\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+
+    it("the base is 14px, and the menu family's second rung never reads below it", () => {
+        const sizing = readFileSync("src/styles/tokens/sizing.css", "utf8");
+        expect(sizing).toMatch(/--type-caption-floor:\s*0\.875rem/);
+        expect(sizing).toMatch(/--dropdown-text-secondary:\s*max\(0\.875rem,\s*var\(--control-text-sm\)\)/);
+    });
 
     it("the coarse block carries the touch floor", () => {
         expect(rootIn("\\(pointer: coarse\\)")).toMatch(/--type-caption-floor:\s*0\.875rem/);

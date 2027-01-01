@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { useAttrs } from "vue";
+import { computed, ref, useAttrs } from "vue";
 import { cn } from "../_shared/class-names";
 import { useFieldControlState } from "../_shared/field/control";
+import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
 import type { InputProps } from "./types";
 
 defineOptions({ inheritAttrs: false });
@@ -26,13 +27,29 @@ const props = withDefaults(defineProps<InputProps>(), {
 // pieces, one of which (`defaultValue`) had three demo callers and no other.
 const modelValue = defineModel<string | number>({ default: "" });
 const attrs = useAttrs();
-const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs);
+const hostRef = ref<HTMLElement | null>(null);
+const { given, change } = useGivenValue(() => modelValue.value);
+const typed = computed({
+    get: () => modelValue.value,
+    set: (value) => change(value, (next) => (modelValue.value = next)),
+});
+const { invalid } = useFormParticipation({
+    host: () => hostRef.value,
+    name: () => attrs.name as string | undefined,
+    value: () => modelValue.value,
+    initial: given,
+    reset: (value) => (modelValue.value = value),
+});
+const disabled = useFieldsetDisabled(() => hostRef.value);
+const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs, { disabled, invalid });
 </script>
 
 <template>
     <input
+        data-engagement="field"
         v-bind="forwardedAttrs"
-        v-model="modelValue"
+        ref="hostRef"
+        v-model="typed"
         :type="props.type"
         :disabled="props.disabled"
         :readonly="props.readonly"

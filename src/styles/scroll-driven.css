@@ -66,6 +66,10 @@
         transform-origin: 0 50%;
         transform: scaleX(0);
     }
+
+    .scroll-progress:dir(rtl) {
+        transform-origin: 100% 50%;
+    }
 }
 @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {

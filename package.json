@@ -1,6 +1,6 @@
 {
     "name": "@mkbabb/glass-ui",
-    "version": "12.0.0-dock.5",
+    "version": "12.0.0-dock.6",
     "description": "Glassmorphic design system — Vue 3.5 components, reka-ui primitives, Tailwind CSS v4 tokens",
     "license": "MIT",
     "repository": {
@@ -129,6 +129,9 @@
             ],
             "fourier-field": [
                 "dist/fourier-field.d.ts"
+            ],
+            "grounds": [
+                "dist/grounds.d.ts"
             ],
             "handmark": [
                 "dist/handmark.d.ts"
@@ -383,6 +386,10 @@
             "types": "./dist/fourier-field.d.ts",
             "import": "./dist/fourier-field.js"
         },
+        "./grounds": {
+            "types": "./dist/grounds.d.ts",
+            "import": "./dist/grounds.js"
+        },
         "./handmark": {
             "types": "./dist/handmark.d.ts",
             "import": "./dist/handmark.js"
@@ -526,9 +533,10 @@
         "iter-check": "vue-tsc --noEmit --project tsconfig.src.json",
         "iter-test": "vitest run --reporter=verbose",
         "iter-test-watch": "vitest --watch",
+        "perf:count": "node scripts/perf/count.mjs",
         "prepare": "npm run build",
         "prepublishOnly": "npm run typecheck && npm run build && npm test",
-        "profile:bundle": "node scripts/profile-bundle.mjs",
+        "payload": "node scripts/payload.mjs",
         "release": "bash scripts/release.sh",
         "test": "vitest run",
         "test:browser": "vitest run --config vitest.browser.config.ts",

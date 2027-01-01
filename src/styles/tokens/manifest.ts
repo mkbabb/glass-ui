@@ -19,7 +19,7 @@ export const semanticTokens = {
     ],
     material: [
         "--glass-level", "--glass-depth", "--glass-accent", "--glass-accent-strength",
-        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step",
+        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step", "--glass-bound",
         "--glass-saturate",
     ],
     type: [
@@ -49,7 +49,10 @@ export const semanticTokens = {
     ],
     interaction: [
         "--touch-target", "--focus-ring-width", "--focus-ring-color",
+        "--focus-ring-offset",
         "--opacity-disabled", "--scale-hover", "--scale-press",
+        "--glass-specular-intensity-rest", "--glass-specular-intensity-hover",
+        "--glass-specular-intensity-active",
     ],
 } as const satisfies Record<TokenDomain, readonly `--${string}`[]>;
 

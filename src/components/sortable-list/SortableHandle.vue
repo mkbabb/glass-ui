@@ -3,6 +3,7 @@ import "./styles.css";
 import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
 import { GripVertical } from "@lucide/vue";
 
+import { HitArea } from "../_shared/hit/HitArea";
 import { useSortableItemContext } from "./context";
 
 defineOptions({ inheritAttrs: false });
@@ -23,6 +24,7 @@ const accessibleLabel = computed(
          `touch-action: none`), composed here rather than forked — the register's home
          move out of `tabs/styles/` is W-TABS's, and this component only consumes it. -->
     <button
+        data-engagement="dragged"
         v-bind="attrs"
         :type="type"
         class="sortable-handle glass-drag-grabbable"
@@ -33,5 +35,6 @@ const accessibleLabel = computed(
     >
         <!-- A bare handle shows the grip; a slotted glyph takes its place. -->
         <slot><GripVertical class="sortable-handle__grip" aria-hidden="true" /></slot>
+        <HitArea />
     </button>
 </template>

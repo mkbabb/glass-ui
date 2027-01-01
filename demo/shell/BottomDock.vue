@@ -99,7 +99,7 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
             fit-content
             collapse="closed"
             :expand-on="coarse ? 'press' : 'hover'"
-            collapsed-label="Pages in this section"
+            :collapsed-label="`${pageTitle}, pages in this section`"
             class="demo-bottom-dock__shell"
             data-testid="bottom-dock-collapsible"
         >

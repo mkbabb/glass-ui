@@ -2,11 +2,8 @@
 // `<EasingPicker>` — the curve EDITOR: `<EasingCurve>` plus a handle overlay, one
 // control row, and a `v-model` carrying the authored curve.
 //
-// ONE EDITOR, TWO STROKES. The active mode is drawn in full ink and the other mode's
-// curve is held back as a ghost, so both readings sit in the SAME frame instead of in
-// two panels that used to render 9% apart while the page invited comparison. There is
-// exactly ONE plot, ONE print of the literal, and ONE column: the second panel was
-// where the void lived, and it no longer exists to hold one.
+// ONE EDITOR, ONE STROKE. The plot draws the mode being edited and nothing else: one
+// plot, one print of the literal, one column.
 //
 // The frame is constant (`VIEW_BOX`) and the overlay shares it, so the two SVGs map
 // pixel-for-pixel by construction — no measured sync, no CTM that moves under a
@@ -40,7 +37,7 @@ import { SegmentedTabs, type SegmentedTabOption } from "../tabs";
 import { useClipboard } from "../../composables/dom/useClipboard";
 import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
 import EasingCurve, { type EasingStroke } from "./EasingCurve.vue";
-import { useEasingPicker, type EasingPickerValue, type JumpTerm } from "./usePicker";
+import { presetPathD, useEasingPicker, type EasingPickerValue, type JumpTerm } from "./usePicker";
 import {
     COPY_ATTEMPT_TIMEOUT_MS,
     COPY_FEEDBACK_MS,
@@ -64,6 +61,8 @@ const props = withDefaults(
         initial?: Partial<EasingPickerValue>;
         /** Show the playback transport and its travelling dot (default true). */
         playback?: boolean;
+        /** Show the preset list (default true). Turn it off beside a gallery of your own. */
+        presets?: boolean;
         /** A11y label for the plot. */
         label?: string;
         /** The material the editor sits on. */
@@ -73,6 +72,7 @@ const props = withDefaults(
     {
         initial: undefined,
         playback: true,
+        presets: true,
         label: "Easing curve",
         surface: "card",
         class: undefined,
@@ -171,20 +171,10 @@ function applyModel(next: EasingPickerValue | undefined): void {
 watch(model, applyModel, { deep: true, immediate: true });
 
 // ── the plot ──────────────────────────────────────────────────────────────────
-// Both curves, always. The active one is the subject; the other is the same page's
-// other reading, held back — which is what a side-by-side comparison was for, minus
-// the second frame that never agreed with the first.
-const strokes = computed<EasingStroke[]>(() =>
-    mode.value === "steps"
-        ? [
-              { d: bezierPathD.value, tone: "ghost" },
-              { d: stepPathD.value, tone: "ink" },
-          ]
-        : [
-              { d: stepPathD.value, tone: "ghost" },
-              { d: bezierPathD.value, tone: "ink" },
-          ],
-);
+// The curve being edited, alone: a second mode's line is not part of this one.
+const strokes = computed<EasingStroke[]>(() => [
+    { d: mode.value === "steps" ? stepPathD.value : bezierPathD.value, tone: "ink" },
+]);
 
 const travel = computed<number | null>(() =>
     props.playback && playbackState.value !== "idle" ? easingFn.value(progress.value) : null,
@@ -495,6 +485,7 @@ onUnmounted(() => {
                     ]"
                     stroke-width="2"
                     vector-effect="non-scaling-stroke"
+                    data-engagement="dragged"
                     data-press-armed=""
                     :data-pressed="dragIndex === index ? '' : undefined"
                     role="slider"
@@ -527,7 +518,10 @@ onUnmounted(() => {
                 class="shrink-0"
             />
 
-            <div v-if="mode === 'bezier'" class="flex min-w-40 flex-1 items-center">
+            <div
+                v-if="mode === 'bezier' && props.presets"
+                class="flex min-w-40 flex-1 items-center"
+            >
                 <Select
                     :model-value="preset"
                     @update:model-value="(v) => selectPreset(String(v))"
@@ -544,7 +538,24 @@ onUnmounted(() => {
                             Custom
                         </SelectItem>
                         <SelectItem v-for="name in presetNames" :key="name" :value="name">
-                            {{ name }}
+                            <span class="inline-flex items-center gap-2">
+                                <svg
+                                    data-slot="easing-preview"
+                                    class="size-5 shrink-0 overflow-visible"
+                                    :viewBox="VIEW_BOX"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        :d="presetPathD(name)"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        vector-effect="non-scaling-stroke"
+                                    />
+                                </svg>
+                                {{ name }}
+                            </span>
                         </SelectItem>
                     </SelectContent>
                 </Select>
@@ -553,7 +564,7 @@ onUnmounted(() => {
             <!-- Once the Slider is at its floor, the term Select shrinks from its 9rem and
                  its value ends in the trigger's ellipsis, so the row fits its 10rem floor
                  on one line and the picker keeps one height in both modes. -->
-            <div v-else class="flex min-w-40 flex-1 items-center gap-2">
+            <div v-else-if="mode === 'steps'" class="flex min-w-40 flex-1 items-center gap-2">
                 <Slider
                     v-model="stepsModel"
                     :min="STEP_COUNT_MIN"

@@ -67,6 +67,7 @@ import {
     runExitClock,
     type ExitClock,
 } from "../../../composables/motion/spring/exitClock";
+import { LANDING_DAMPING, landingVelocity } from "../../../composables/motion/spring/landing";
 import { springPreset } from "../../../composables/motion/spring/springPresets";
 import { nearestRung, resolveRelease } from "./projection";
 import {
@@ -322,15 +323,26 @@ export function useSheetSlide(
     let leg: Leg | null = null;
     let tempo = 1;
 
-    /** The register a leg rides, tempo-scaled at construction (the CSS↔JS one clock). */
-    function seatSpring(next: Leg, value: number, velocity: number): SpringProgress {
-        const row = springPreset(LEG_PRESET[next]);
+    /** The register a leg rides, tempo-scaled at construction (the CSS↔JS one clock). A
+     *  speed toward `aim` is held to what lands there. A speed away from it is a turn
+     *  mid-way, by the model or a refused close, and carries on through; a release drops
+     *  its own before it gets here. */
+    function seatSpring(
+        next: Leg,
+        value: number,
+        velocity: number,
+        aim: number,
+    ): SpringProgress {
+        const response = springPreset(LEG_PRESET[next]).response * tempo;
         spring?.dispose();
         spring = new SpringProgress({
-            response: row.response * tempo,
-            dampingFraction: row.dampingFraction,
+            response,
+            dampingFraction: LANDING_DAMPING,
             initial: value,
-            initialVelocity: velocity,
+            initialVelocity:
+                velocity * (aim - value) < 0
+                    ? velocity
+                    : landingVelocity(velocity, aim - value, response),
             respectReducedMotion: true,
         });
         leg = next;
@@ -656,7 +668,7 @@ export function useSheetSlide(
         const s =
             spring && leg === nextLeg && handed === null
                 ? spring
-                : seatSpring(nextLeg, live, velocity);
+                : seatSpring(nextLeg, live, velocity, fraction);
         s.target = fraction;
         steps.run();
         if (fraction > 0) detent.value = fraction;
@@ -850,8 +862,10 @@ export function useSheetSlide(
         });
         // The drag wrote the scalar past the spring, so the spring is seated where the
         // finger left the sheet, moving as the finger moved: the settle, or the close,
-        // runs on from there instead of from the rung the drag started at.
-        seatSpring(target === 0 ? "travel" : "rung", t.value, velocity);
+        // runs on from there instead of from the rung the drag started at. A sheet let go at
+        // its last stop, or past the rung that takes it, carries none of that speed on.
+        const thrown = landingVelocity(velocity, target - t.value, row.response * tempo);
+        seatSpring(target === 0 ? "travel" : "rung", t.value, thrown, target);
         if (target === 0) {
             // The host answers the close: kept, the open edge runs the leave; refused, the
             // sheet springs back from where the finger left it to the rung it left.

@@ -1,8 +1,9 @@
-// Under a mouse a Slider takes a press at least 24 px across, on its band and on each
-// thumb, and nothing it draws is larger: the band, the thumb and the box keep their sizes.
-// Read by what the engine finds under a point, and by a press past the small band's edge. In
-// a range whose ends are close, a press on an end's disc drags that end and not the other.
-// Light and dark, at 1440 and 390, in the engine `GLASS_BROWSER` names.
+// A Slider takes a press at least 24 px across under a mouse and 44 under a finger, on its
+// band and on each thumb, and nothing it draws is larger: the band and the thumb keep their
+// sizes, and so does the box under a mouse. A mark a site draws in a thumb's `::after`
+// stands where the site put it under either. Read by what the engine finds under a point,
+// and by a press past the small band's edge. Light and dark, at 1440 and 390, and at 390
+// under a finger, in the engine `GLASS_BROWSER` names.
 
 import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -62,39 +63,47 @@ const read = (page: Page) =>
 
 const DRAWN: Record<string, number> = { medium: 20, large: 28, marked: 36 };
 
-describe("a Slider under a mouse", () => {
+const HANDS = [
+    [1440, false],
+    [390, false],
+    [390, true],
+] as const;
+
+describe("a Slider's target", () => {
     for (const scheme of ["light", "dark"] as const)
-        for (const width of [1440, 390] as const)
-            it(`takes a press 24 px across, ${engineName} ${scheme} ${width}`, async () => {
-                const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 } });
+        for (const [width, touch] of HANDS)
+            it(`${touch ? "44 px under a finger" : "24 px under a mouse"}, ${engineName} ${scheme} ${width}`, async () => {
+                const floor = touch ? 44 : 24;
+                const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 }, hasTouch: touch, isMobile: touch });
                 try {
                     const page = await context.newPage();
-                    await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
+                    await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>${built.sheet}</style></head><body></body></html>`);
                     await page.addScriptTag({ content: built.bundle });
                     await page.evaluate((dark) => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark), scheme === "dark");
                     await page.waitForTimeout(150);
-                    expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(false);
+                    expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(touch);
 
                     const all = await read(page);
                     expect(Object.keys(all)).toHaveLength(12);
                     for (const [name, slider] of Object.entries(all)) {
                         const drawn = DRAWN[name] ?? 12;
-                        expect(slider.box, `${name}: its box`).toBe(drawn);
-                        expect(slider.band, `${name}: its band's target`).toBeGreaterThanOrEqual(23.5);
+                        expect(slider.box, `${name}: its box`).toBe(touch ? Math.max(floor, drawn) : drawn);
+                        expect(slider.band, `${name}: its band's target`).toBeGreaterThanOrEqual(floor - 0.5);
                         // A site's own mark there is the thumb's reach.
                         if (name === "marked") continue;
                         for (const thumb of slider.thumbs) {
                             expect(thumb.drawn, `${name}: a thumb`).toBe(drawn);
-                            expect(Math.min(thumb.wide, thumb.tall), `${name}: a thumb's target`).toBeGreaterThanOrEqual(23.5);
+                            expect(Math.min(thumb.wide, thumb.tall), `${name}: a thumb's target`).toBeGreaterThanOrEqual(floor - 0.5);
                         }
                     }
 
                     // A site's mark in a thumb's pseudo-element stands where the site put it.
                     const mark = await page.evaluate(() => {
-                        const { left, top, width, height } = getComputedStyle(document.querySelector("#marked .slider-thumb")!, "::after");
-                        return [left, top, width, height].map(parseFloat);
+                        const { left, top, width, height, translate } = getComputedStyle(document.querySelector("#marked .slider-thumb")!, "::after");
+                        return [...[left, top, width, height].map(parseFloat), translate];
                     });
-                    expect(mark).toEqual([16, 16, 1, expect.closeTo(13.4, 0)]);
+                    expect(mark).toEqual([16, 16, 1, expect.closeTo(13.4, 0), "none"]);
+                    if (touch) return;
 
                     // A press 11 px from the small band's middle, 5 px past its edge, is the slider's.
                     const small = page.locator("#small .glass-slider");

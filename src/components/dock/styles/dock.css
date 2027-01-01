@@ -17,7 +17,6 @@
     .glass-dock {
         --dock-ink: var(--foreground);
         --_dock-fade: cubic-bezier(0.4, 0, 0.6, 1);
-        --glass-level: var(--glass-level-dock);
         --muted-foreground: var(--dock-ink);
         --dock-ring-color: var(--dock-ink);
         --focus-ring-color: var(--dock-ink);
@@ -54,7 +53,7 @@
         position: absolute;
         inset: 0;
         clip-path: var(--_dock-line);
-        background-color: var(--glass-border-floating);
+        background-color: var(--glass-border-dock);
         pointer-events: none;
     }
     /* Before its first read, on a server's page, the group is one capsule. */

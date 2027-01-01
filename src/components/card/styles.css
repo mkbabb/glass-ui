@@ -72,12 +72,12 @@
         --radius-ctx: min(var(--radius-card), var(--radius-pill)); /* 16 */
     }
 
-    /* ── EDGE — one even line, the page's own (`--glass-edge-page`), whether or not the card asks
-       for a shadow: no card casts one. The rung
-       ink is re-pointed, never the accent seam — `--glass-border-accent`
-       (glass/rim.css) still mixes a consumer's `--glass-accent` onto it. */
+    /* ── EDGE — one line, the plate's own, on every Card: 12 % of the ink in light and 14 in
+       dark (tokens/glass.css). `data-shadow` no longer changes it. The rung ink is re-pointed,
+       never the accent seam: `--glass-border-accent` (glass/rim.css) still mixes a site's
+       `--glass-accent` onto it. */
     .card {
-        --glass-border-rung: oklch(from var(--foreground) l c h / var(--glass-edge-page));
+        --glass-border-rung: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
     }
 
     /* ── CAST — the rim and ONE outer layer, `--card-cast-rung`, which reads
@@ -153,9 +153,8 @@
 
     /* The ring is an `outline`: a `box-shadow` ring loses to
        `button/styles.css`'s (0,4,0) rule on any card that contains a button, and
-       a ring that the thing it rings can delete is not a ring. The glow leg is
-       legal here because this rule owns the COMPLETE resting list (C-7) — it
-       appends to `--card-cast` instead of replacing it. */
+       a ring that the thing it rings can delete is not a ring. No glow stands
+       beside it. */
     .card[role="option"] {
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
@@ -237,7 +236,7 @@
     .card-title {
         min-width: 0;
         font-size: var(--type-card-title);
-        font-weight: var(--font-weight-semibold);
+        font-weight: 400;
         line-height: var(--type-leading-body);
         letter-spacing: var(--tracking-tight);
         overflow-wrap: anywhere;

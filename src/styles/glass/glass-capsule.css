@@ -18,7 +18,8 @@
    THREE states:
      · REST  = .glass-capsule           — the warm-glass lifted plate.
      · TRACK = .glass-capsule-track     — the recessed warm channel.
-     · HOVER = .glass-capsule-hover     — names a hover-answering capsule.
+     · HOVER = .glass-capsule-hover     — names a hover-answering capsule; in a dock
+                                          it joins the content-box clip below.
 
    Every channel is compositor-only + Safari-native by construction (the §7 floor):
    no `backdrop-filter: url()`, no SVG goo, no WebGL. The recess is a STATIC inset
@@ -47,26 +48,30 @@
            re-point the rung (quiet/loud/selected — the buttons' triplet, the dock
            selected pill) WITHOUT forking the register. The resolved fill is named once,
            `--glass-capsule-rest`, so a rule that derives from it (the glass Button's
-           dark hover) reads it instead of spelling it again inside a `color-mix()`. */
+           hover) reads it instead of spelling it again inside a `color-mix()`. A
+           component whose own default differs names it `--_glass-capsule-own`, which
+           leaves the hook unset: a host's fill, set on the capsule or above it, wins. */
         --glass-capsule-rest: var(
             --glass-capsule-fill,
-            color-mix(
-                in oklab,
-                var(--glass-veil),
-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+            var(
+                --_glass-capsule-own,
+                color-mix(
+                    in oklab,
+                    var(--glass-veil),
+                    var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+                )
             )
         );
         background: var(--glass-capsule-rest);
         backdrop-filter: var(--glass-blur-floating);
-        /* The lifted-plate composite: the directional rim (bright top catch-light +
-           warm bottom under-shadow — the iOS-27 top-light/bottom-shadow thickness)
-           PLUS a layered glass under-shadow lifting the plate ~2-3px off the quiet
-           track. */
-        /* The capsule reads the CAPSULE shadow name, which defaults to the floating
-           rung. That indirection is the point: chrome carrying a capsule footprint
-           re-points ONE token instead of each surface picking a variant, and a consumer
-           of the capsule never has to know which rung it resolves to. */
-        box-shadow: none;
+        /* One even hairline and no shadow. No light is painted on the capsule: the
+           rim's two layers are clear unless a site sets them. */
+        /* The capsule reads the CAPSULE shadow name, clear unless a site sets it. */
+        box-shadow:
+            var(--glass-rim-top),
+            var(--glass-rim-bottom),
+            var(--glass-hairline),
+            var(--glass-shadow-capsule);
         /* The law of one row: a control that knows its row sets `--_row-end`, half of it.
            One that does not is a capsule to 44 px tall and keeps 22 px past that. */
         border-radius: min(var(--radius-control), var(--_row-end, var(--touch-target, 2.75rem) / 2));
@@ -79,37 +84,39 @@
        recess is static (a sunken channel does not pulse — never a @keyframes
        target; `proof:no-layout-animation` holds). */
     .glass-capsule-track {
-        background: var(--glass-plate-quiet);
+        /* A well is drawn in the warm tint: the light plate is the card, and a card on a card sinks
+           nothing. In dark the quiet plate is an ink already. */
+        background: color-mix(in oklab, var(--control-tint) 9%, transparent);
         backdrop-filter: var(--glass-blur-quiet);
-        box-shadow: none;
-        /* One even line, inside the track's own box. */
-        outline: 1px solid color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
-        outline-offset: -1px;
+        box-shadow:
+            var(--glass-rim-top),
+            var(--glass-rim-bottom),
+            var(--glass-hairline),
+            inset 0 1px 2px var(--tab-track-recess-ink);
+    }
+
+    :where(.dark) .glass-capsule-track {
+        background: var(--glass-plate-quiet);
     }
 
     /* ── SEATED: a control in a plate draws no plate of its own ──
        A plate that hosts controls as its chrome publishes the seated context with
        `data-seats` (the Popover's content does; a site puts it on a plate of its own),
-       and a GlassDock's root is one by its class. Seated, a track draws no fill, rim, recess or backdrop: the plate
+       and a GlassDock's root is one too. Seated, a track draws no fill, rim, recess or backdrop: the plate
        around it is the one plate drawn. Each seated control answers the same context
        in its own sheet (the field, the control surface, the toggle item, the strip's
        indicator). */
     :is([data-seats], .glass-dock) .glass-capsule-track {
         background: transparent;
         backdrop-filter: none;
-        outline: none;
-    }
-    /* A capsule on another part's glass has no glass of its own: no blur, rim or lift. */
-    :is([data-seats], .glass-dock) .glass-capsule {
-        backdrop-filter: none;
         box-shadow: none;
     }
-    /* The seat moves the perimeter rung (tokens/color-radius.css): 0.48 holds 3:1 on
-       the page and reads under it against a light glass plate, so a seat carries 0.55,
-       and every edge in it that reads the rung moves with it: a field's, a Select
-       trigger's, a selected tab's or toggle item's, a checkbox's, a radio's, a
-       switch's. */
+    /* The seat states the perimeter rung it was measured at, 0.55 (3:1 against a
+       glass plate), so a theme that lowers the page's rung does not lower its edges: a
+       field's, a Select trigger's, a selected tab's or toggle item's, a checkbox's, a
+       radio's, a switch's. */
     :is([data-seats], .glass-dock) {
         --ink-perimeter: 0.55;
     }
+
 }

@@ -31,6 +31,7 @@ import { deepActive } from "../_shared/focus";
 import {
     holdsFocus,
     keepTriggerPress,
+    loopTab,
     returnFocusQuietly,
     useDockParticipation,
     useExitPress,
@@ -41,6 +42,7 @@ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import type { DismissableContentEmits } from "../_shared/interaction";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * The DISMISSAL GRAMMAR — one axis, three rungs, and every "confirm dialog" and "gate"
@@ -130,7 +132,7 @@ useOverlayOutside(
 // A dialog opened from a dock seat is part of that dock. While open it
 // holds the dock and its content carries the dock's mark, so focus moving into it and a
 // press inside it are not leaving the dock, however the dock was opened, and on close
-// focus returns to a live seat. It closes with the dock's fold, by its own exit (R-9).
+// focus returns to a live seat. It closes with the dock's fold, by its own exit.
 const dock = useDockParticipation({
     hold: () => dialogRoot.open.value,
     close: () => dialogRoot.onOpenChange(false),
@@ -304,13 +306,9 @@ const scrimAlpha = computed(() =>
 const scrimForceMount = computed(() =>
     live.value ? present.value || dialogRoot.open.value : undefined,
 );
-// A modal plate takes its place in the modal order for as long as its scrim is present,
+// The plate takes its place in the modal order while it is present, with a scrim or without,
 // so a dialog opened from another one stands above it wherever either was declared.
-const layer = useModalLayer(
-    () =>
-        dialogRoot.modal.value &&
-        (dialogRoot.open.value || (live.value && present.value)),
-);
+const layer = useModalLayer(() => dialogRoot.open.value || (live.value && present.value));
 
 // Focus handoff — the closing plate keeps a mounted-but-inert Presence beyond reka's
 // logical close, stranding focus on `<body>` for the exit window. Hand it to the trigger
@@ -479,10 +477,12 @@ const contentClass = computed(() =>
     cn(
         "fixed z-modal",
         surfaceClass("floating"),
-        props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
+        props.scroll ? "max-h-[calc(100dvh_-_--spacing(8))] overflow-y-auto" : "",
         props.class,
     ),
 );
+
+installPress();
 </script>
 
 <template>
@@ -500,6 +500,7 @@ const contentClass = computed(() =>
             :layer="layer.index.value"
         />
         <RekaDialogContent
+            data-engagement="presented"
             v-bind="{
                 ...forwardedToContent,
                 ...$attrs,
@@ -518,6 +519,7 @@ const contentClass = computed(() =>
             :data-origin="grown ? '' : undefined"
             :data-motion-count="motionCount"
             @close-auto-focus="onCloseAutoFocus"
+            @keydown="loopTab"
             :data-dismiss="props.dismiss"
             :data-rebuff="rebuffRung"
             :data-scroll="props.scroll ? '' : undefined"
@@ -539,7 +541,7 @@ const contentClass = computed(() =>
                  is this surface's only icon, and a static import put the whole icon module
                  in the boot graph of every consumer that mounts a Dialog — including the
                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
-            <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
+            <RekaDialogClose v-if="closeVisible" data-engagement="pressed" data-slot="dialog-close">
                 <svg
                     class="size-(--ui-glyph)"
                     viewBox="0 0 24 24"

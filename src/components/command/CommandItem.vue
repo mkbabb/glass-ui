@@ -110,6 +110,7 @@ function handleSelect(event: CommandSelectEvent) {
 
 <template>
     <RekaComboboxItem
+        data-engagement="pressed"
         v-show="!unmatched || row.leave.value"
         ref="itemRef"
         v-bind="forwardedAttrs"

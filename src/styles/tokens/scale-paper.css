@@ -15,7 +15,8 @@
        the button + slider recipes consume, and they read it by NAME. One name per
        rung: a per-component alias in front of a shared rung is a second name for one
        value, free to be re-pointed under a consumer who thinks it reads the rung.
- */
+
+       A dock seat's press is its fill (dock/styles/controls/seat.css), so it has no rung. */
     --scale-press-sm: 0.97;
 
     /* The indicator's OWN travel clock, re-pointed off the generic
@@ -28,10 +29,21 @@
     --opacity-icon-muted: 0.8;
 
     --focus-ring-width: 2px;
-    --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset, 2px));
+    /* How far a focus ring stands past its control: its width and its offset. A host that
+       clips (a scroll port, a `contain: paint` box) leaves this much room around the
+       controls it holds; a ToggleGroup with a `shape` leaves it itself. It is worked out
+       here, from the page's own offset: a host inside a part that sets another works it out
+       again. */
+    --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset));
     /* Reads the house `--focus-ring-color` (off the shadcn
        `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
     --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent);
+    /* The clear gap between a control's edge and its ring, read by `.focus-ring`. */
+    --focus-ring-offset: 2px;
+    /* A field has a line already, so its ring is drawn on that line and not round it: one
+       outline and not two, and nothing round the field can cut it. For the ring outside,
+       `--field-ring-offset: 2px`. */
+    --field-ring-offset: calc(-1 * var(--focus-ring-width));
 
     /* The destructive twin of --focus-ring-shadow. The
        aria-invalid ring is ONE register: every form control (Input/Textarea/
@@ -72,9 +84,10 @@
        • `--control-checked-bg` — the SELECTED glass-tinted fill. The recipe is minted
          ONCE here (the anti-paste bite: a second inline `color-mix(... --primary 88% ...)`
          literal on a checks atom reds — the recipe IS the token). Mirrors the
-         glass-`--primary` over the floating tier the Checkbox already speaks, so the ring
-         goes outline → filled glass disc (a real material step), warm-not-saturated. */
-    --control-checked-bg: color-mix(in srgb, var(--primary) 88%, var(--glass-plate-floating));
+         glass-`--primary` the Checkbox already speaks, so the ring goes outline → filled
+         glass disc (a real material step), warm-not-saturated. Its own alpha, 90%, is
+         what the mix with the floating plate gave it in both modes. */
+    --control-checked-bg: rgb(from var(--primary) r g b / 90%);
 
     /* ═══════════════════════════════════════════════
        §12 PAPER TEXTURES

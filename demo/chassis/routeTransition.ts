@@ -1,5 +1,5 @@
-import { nextTick } from "vue";
-import type { RouteLocationRaw, Router } from "vue-router";
+import { nextTick, shallowRef, type ShallowRef } from "vue";
+import { START_LOCATION, type RouteLocationNormalized, type Router } from "vue-router";
 import {
     ROUTE_WINDOW_ATTR,
     routeTransition,
@@ -87,27 +87,49 @@ const windowFor = (key: string | null): HTMLElement | null =>
               `[${ROUTE_WINDOW_ATTR}="${CSS.escape(key)}"]`,
           );
 
-/** Push a route under the typed grammar. */
-export function pushRoute(router: Router, to: RouteLocationRaw): Promise<void> {
-    const target = router.resolve(to);
-    const from = router.currentRoute.value.path;
-    if (target.fullPath === router.currentRoute.value.fullPath) {
-        return Promise.resolve();
-    }
+/** The page that has just arrived: written once its transition has finished. The shell
+ *  reads it to move focus and to announce, so each arrival does both once. */
+export const arrival: ShallowRef<RouteLocationNormalized | null> = shallowRef(null);
 
-    const plan = planNav(from, target.path);
+/**
+ * Run every arrival, a link's, a key's or the browser's Back and Forward, under the typed
+ * grammar. The navigation waits in its last guard until the browser holds the picture of
+ * the page it leaves; the change itself is the transition's update.
+ */
+export function installRouteArrivals(router: Router): void {
+    const landing = new Map<RouteLocationNormalized, () => void>();
+    let latest = 0;
 
-    return routeTransition({
-        nav: plan.nav,
-        source: windowFor(plan.sourceKey),
-        target: () => windowFor(plan.targetKey),
-        direction: plan.direction,
-        mutate: async () => {
-            await router.push(to);
-            // The destination must be RENDERED before the runtime snapshots the new
-            // state, otherwise `target()` resolves nothing and the window silently
-            // degrades to a root cross-fade.
-            await nextTick();
-        },
-    }).finished;
+    router.beforeResolve(async (to, from) => {
+        if (from === START_LOCATION || to.path === from.path) return;
+        const plan = planNav(from.path, to.path);
+        const landed = new Promise<void>((done) => landing.set(to, done));
+        const turn = ++latest;
+        await new Promise<void>((captured) => {
+            const { finished } = routeTransition({
+                nav: plan.nav,
+                source: windowFor(plan.sourceKey),
+                target: () => windowFor(plan.targetKey),
+                direction: plan.direction,
+                mutate: () => {
+                    captured();
+                    return landed;
+                },
+            });
+            void finished.then(() => {
+                // An arrival a later one replaced says nothing.
+                if (turn === latest && router.currentRoute.value.path === to.path) arrival.value = to;
+            });
+        });
+    });
+
+    // The destination must be rendered before the browser takes the new page's picture,
+    // else `target()` finds nothing and the window falls back to the page's cross-fade.
+    const land = async (to: RouteLocationNormalized) => {
+        await nextTick();
+        landing.get(to)?.();
+        landing.delete(to);
+    };
+    router.afterEach(land);
+    router.onError((_error, to) => void land(to));
 }

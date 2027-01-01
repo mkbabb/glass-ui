@@ -19,8 +19,8 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-/** The demo document title (demo/index.html) — the corroborating signal. */
-export const DEMO_TITLE = "glass-ui Feature Demo";
+/** The site name every demo page title ends with (demo/router.ts) — the corroborating signal. */
+export const DEMO_TITLE = "Glass UI";
 
 /**
  * Assert the served page IS the glass-ui demo aurora surface. Throws a distinct,
@@ -51,5 +51,5 @@ export async function assertServedDemoAurora(page: Page): Promise<void> {
         title,
         `served-app sentinel: the [data-aurora-atoms-surface] marker is present but the document ` +
             `title is "${title}" (expected "${DEMO_TITLE}") — an unexpected served page`,
-    ).toBe(DEMO_TITLE);
+    ).toContain(DEMO_TITLE);
 }

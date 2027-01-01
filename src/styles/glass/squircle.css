@@ -13,7 +13,7 @@
    no `corner-shape` rule on the card/button/pill surfaces at all: the CSS
    `corner-shape` INITIAL VALUE is `round`, so those surfaces are round by DEFAULT.
    The dead `--corner-shape-card`/`-pill` no-op tokens were SWEPT;
-   the SQUIRCLE members of the `--corner-shape-*` token axis (bigdock/sheet/
+   the SQUIRCLE members of the `--corner-shape-*` token axis (sheet/
    panel) live in `theme.css`. A consumer who WANTS a squircle card mints its
    own `--corner-shape-card` alias and adds the surface to the @supports block below.
    Do NOT re-add a squircle rule to the card/button/pill surfaces — they are round

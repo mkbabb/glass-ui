@@ -9,6 +9,7 @@ import { useBlobMood } from "./composables/useBlobMood";
 import { useBlobPointer } from "./composables/useBlobPointer";
 import { useBlobSatellites } from "./composables/useBlobSatellites";
 import { useMetaballRenderer } from "./composables/useMetaballRenderer";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * Blob — a gooey metaball creature on a WebGPU/WebGL2 canvas.
@@ -301,10 +302,12 @@ defineExpose({
     settledFrame: renderer.settledFrame,
     rendererStatus: renderer.rendererStatus,
 });
+
+installPress();
 </script>
 
 <template>
-    <div ref="wrapperRef" class="goo-blob-wrapper" :style="{ '--blob-color': color }">
+    <div data-engagement="ambient" ref="wrapperRef" class="goo-blob-wrapper" :style="{ '--blob-color': color }">
         <canvas
             ref="canvasRef"
             class="goo-blob-canvas"
@@ -317,6 +320,7 @@ defineExpose({
         <button
             v-if="hasPressSurface"
             ref="hitLayerRef"
+            data-engagement="pressed"
             type="button"
             class="goo-blob-hit"
             :aria-label="pressLabel"

@@ -78,4 +78,6 @@ jobs:
             # build FIRST: the dist byte gates (public-surface, backdrop-prefix arm (b))
             # are fail-loud and load-bearing — a test run without dist is not a pass.
             - run: npm run build
+            # What a site loads by each entry it can import, against scripts/data/payload.json.
+            - run: npm run payload
             - run: npm test

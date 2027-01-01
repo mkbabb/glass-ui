@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import { ComboboxRoot as RekaComboboxRoot } from "reka-ui";
+import { useDirection } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import type { ComboboxValue } from "../_shared/selection";
 import { isSelectionValue } from "../_shared/selection";
 import type { CommandEmits, CommandProps } from "./types";
 import { CommandRankScope } from "./rank";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /* TWO REPAIRS, ONE SHAPE.
  *
@@ -39,6 +41,7 @@ const props = withDefaults(defineProps<CommandProps>(), {
     surface: "glass",
 });
 const emit = defineEmits<CommandEmits>();
+const direction = useDirection();
 const attrs = useAttrs();
 
 /* A host that passes `ignore-filter` filters for itself; otherwise the palette filters
@@ -84,6 +87,8 @@ function updateModelValue(value: unknown): void {
     }
     emit("update:modelValue", value as ComboboxValue);
 }
+
+installPress();
 </script>
 
 <template>
@@ -94,6 +99,8 @@ function updateModelValue(value: unknown): void {
        The host owns the material now; a standalone `<Command>` composes a rung
        itself (`class="glass-floating"`), which is one word and one owner. -->
     <RekaComboboxRoot
+        data-engagement="field"
+        :dir="direction"
         v-bind="rootProps"
         data-slot="command"
         :data-surface="props.surface"

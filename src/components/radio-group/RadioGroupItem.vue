@@ -34,6 +34,7 @@ const forwardedProps = useForwardProps(delegatedProps);
          gap 0 the in-flow seat reproduces the shipped 44px pitch exactly — 18 + 26 =
          44 — so the group keeps its rhythm and the overlap becomes impossible. -->
     <RadioGroupItem
+        data-engagement="chosen"
         data-slot="radio-group-item"
         v-bind="forwardedProps"
         :class="cn('control-bit tap-squish', props.class)"

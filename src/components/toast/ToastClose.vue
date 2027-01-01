@@ -25,6 +25,7 @@ const ariaLabel = computed(
 
 <template>
     <RekaToastClose
+        data-engagement="pressed"
         :aria-label="ariaLabel"
         :class="
             cn(

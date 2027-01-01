@@ -280,53 +280,40 @@ const EAGER_SHELL_MODULES = [
 //    SO: the byte ceiling is rebound to 552 KiB = 565,248 B, 542 B over the graph; the
 //    count is unchanged.
 //
-// ── [2026-12-30 · 11.4.2, the mark on a sheet's hidden header] 552 -> 553 KiB.
+// ── [2026-12-24 · 11.5.0, the six lanes] 552 -> 564 KiB.
 //
-//    MEASURED on fresh `dist-demo/` builds of 11.4.1, of 11.4.2 before its last rows, and of
-//    11.4.2 joined: 564,706 B, 564,982 B and 565,658 B, 58 + 1 files each, 410 B past 552 KiB.
-//    All 952 B are in the entry chunk: 276 for the dock that announces a press once, and 676
-//    for the mark a bottom sheet keeps on its leading header, and a server writes, in place of
-//    four rules that tested the `style` attribute. The shell's navigation sheet mounts at
-//    boot, so its code can't leave. The resting rate of the Aurora and the Blob, and the
-//    Select's rows, add none: the shell loads neither at boot.
+//    MEASURED on fresh `dist-demo/` builds of 11.4.1 and of the branch as each lane left it:
+//    564,706 B in 59 files, then 577,025 B in 66, 11,777 B past 552 KiB. The 12,319 B are:
+//      · upkeep +2,240, the class merge by families, the theme a crossing keeps, and the one
+//        reader that lets a hydrating part repeat the server's render;
+//      · material +386, the boot shell's paint and the check for a page with no GPU;
+//      · accessibility +4,236, the demo's titles and its one owner of an arrival, and the Tab
+//        loop past what it can't reach, in three files more;
+//      · defaults +3,488, the mark a press leaves on a control and the part it says it is, in
+//        two files more;
+//      · parts +1,956, the page's direction, read where a part is mounted, in one file more;
+//      · tile +12, and the landing's own cures +1.
+//    The shell mounts two docks, a menu and a hint at boot, and all of it is how they answer
+//    from the first press, so it can't leave the boot.
 //
-//    SO: the byte ceiling is rebound to 553 KiB = 566,272 B, 614 B over the graph; the
-//    count is unchanged.
-//
-// ── [2026-12-31 · 12.0.0-dock.1, the new dock] 553 -> 554 KiB.
-//
-//    MEASURED on a fresh `dist-demo/` build of the branch: 566,857 B in 56 + 1 files, 1,199 B
-//    over 11.4.2 and two files fewer. The dock's script measuring and its spring loop left; its
-//    outline, its travel, the lens it shares with the tabs and the theme's crossfade came. The
-//    shell is a dock with a theme toggle in it, so all of them run from the first press.
-//
-//    SO: the byte ceiling is rebound to 554 KiB = 567,296 B, 439 B over the graph; the
-//    count is unchanged.
-//
-// ── [2026-12-31 · 12.0.0-dock.2, a side dock that stands still] 554 -> 561 KiB.
-//
-//    MEASURED on a fresh `dist-demo/` build of the branch: 574,393 B in 56 + 1 files, 7,536 B
-//    over 12.0.0-dock.1. By each changed script's own length about six tenths are the side dock
-//    that folds round its chosen place, and a third the lens that leaves with its row. The shell
-//    is a dock with a lens, so both run from the first press.
-//
-//    SO: the byte ceiling is rebound to 561 KiB = 574,464 B, 71 B over the graph; the
-//    count is unchanged.
-//
-//    The same day, 561 -> 562 KiB = 575,488 B: the chosen seat that has its mark in the frame the
-//    lens goes is 85 B more, and the graph 574,478 B, 14 B past.
-//
-// ── [2026-12-31 · 12.0.0-dock.3, what is pressed grows] 562 -> 588 KiB.
-//
-//    MEASURED on a fresh `dist-demo/` build at e38212cad: 601,175 B, 56 + 1 files, against 574,478 B
-//    before it. Of the 26,697 B, 11,949 are the chunk of a plate that rests away from
-//    what was pressed (`grow-away`), which the shell's Dialog and Sheet bring in; the plate over its
-//    trigger (`grow`) is eager with its menus. The Select's and the expanded card's stay lazy.
-//
-//    SO: the byte ceiling is rebound to 588 KiB = 602,112 B, 937 B over the graph; the
+//    SO: the byte ceiling is rebound to 564 KiB = 577,536 B, 511 B over the graph; the
 //    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 588 * 1024;
+// ── [2026-12-31 · 11.5.0, joined] 564 -> 570 KiB.
+//    Read on a fresh demo build of 2cf870eca: 583,372 B in 66 files, the same count. The
+//    critic of the sheet and resting-rate rows read 577,967 B with those alone. The 5,405 B
+//    after it are the rest of the release together, not split by part; one of them is the
+//    theme's crossfade, whose source (`useGlobalDark.ts`) goes from 13.9 to 30.4 KB.
+//    SO: the byte ceiling is rebound to 570 KiB = 583,680 B, 308 B over the graph.
+// ── [2026-12-31 · 11.6.0] 570 -> 572 KiB.
+//    584,299 B in the same 66 files, on a fresh demo build of 95b645d84. Two files grew: the
+//    index by 736 B, which holds the sheet and its copied corners, and the Dialog's by 127.
+//    SO: the byte ceiling is rebound to 572 KiB = 585,728 B, 1,429 B over the graph.
+// ── [2026-12-31 · 11.6.0, the growing] 572 -> 608 KiB.
+//    620,316 B in the same 66 files, on a fresh demo build of 515febfe9; 584,602 B before the
+//    growing went in. The shell's own menu, Select and Dialog load what they grow with.
+//    SO: the byte ceiling is rebound to 608 KiB = 622,592 B, 2,276 B over the graph.
+const MAX_EAGER_JS_BYTES = 608 * 1024;
 
 export interface BootGraphViolation {
     file: string;
@@ -659,7 +646,7 @@ describe("gate:boot-graph — source arm", () => {
         const source = readFileSync(APP_SHELL, "utf8");
         expect(scanFrame0Ground(source)).toEqual([]);
         const mutations = [
-            source.replace("import { auroraFallbackGround }", "import type { auroraFallbackGround }"),
+            source.replace("import { auroraFallbackGround,", "import type { auroraFallbackGround,"),
             source.replace("@glass/components/aurora/composables/auroraFallbackGround", "./wrong-ground"),
             source.replace("backgroundImage: ground.backgroundImage,", "backgroundImage: 'none',"),
             source.replace("backgroundColor: ground.backgroundColor,", "backgroundColor: 'transparent',"),

@@ -35,7 +35,7 @@ const points = (values: readonly number[]): string => {
             <!-- These docks stand on a card, so what can stand behind one stands in each card. -->
             <DockGround />
             <div class="figure-head">
-                <CardTitle as="h3" class="figure-title text-body">{{ f }}</CardTitle>
+                <CardTitle as="h2" class="figure-title text-body">{{ f }}</CardTitle>
                 <div class="figure-dock">
                     <GlassDock
                         collapse="closed"

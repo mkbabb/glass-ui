@@ -61,15 +61,15 @@ stops; everything else changes state without moving.
 | Channel | Behaviour |
 |---|---|
 | Indicator position and size | `translate` and `width` (`height` on the vertical axis) on `--spring-dock` over `--tab-indicator-duration` (zero overshoot). Its `scale` is 1 on every frame. |
-| Indicator paint | One rest paint in both themes, never transitioned: the capsule rim over the inset recess. |
+| Indicator paint | One flat share of the warm tint, 20% in light and 13% in dark, a step deeper under a pointer and a press. No rim but under `prefers-contrast: more`. |
 | Track | Static. Its background never changes. |
-| Labels | The leaving label fades to the muted ink and the arriving label to `--foreground` on `--duration-fast` with `--ease-standard` and no delay. |
-| Hover (inactive tab) | Colour only: the label moves toward `--foreground` by `--hover-ink-mix` (45%). No scale, no lift. |
+| Labels | The leaving label fades to the muted ink and the arriving label to `--foreground`, a stroke heavier in the same width, on `--duration-fast` with `--ease-standard` and no delay. |
+| Hover (inactive tab) | Colour only: the label goes to `--foreground`. No scale, no lift. |
 | Press | No squish. The indicator starting to move is the acknowledgement. |
 | Focus | The house focus ring, instant. |
 | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
 | Phone (`:responsive`) | The `<Select>` form, unchanged. |
-| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar`, the control corner bounded at 12px. A vertical strip reads `--radius-strip`, bounded the same way. |
+| Shape | On one row the track, each tab and the indicator are capsules (`--radius-tab`), at every width and pointer. A vertical strip reads `--radius-strip`, the control corner bounded at 16px, with the track that corner plus its trim. |
 
 The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
 reached through `useSelectionGroup`. It writes geometry only; nothing in the engine
@@ -183,10 +183,11 @@ src/components/tabs/
 │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
 │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
 │   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
-│   └── useStripLens.ts        # the mark: a lens that travels, stretches and can be lifted
+│   ├── useTabLens.ts          # the lens a hand lifts: `lens`, on by default
+│   └── useTabDragMorph.ts     # the indicator's own drag, where `lens` is false (useDragMorph)
 ├── styles/
-│   ├── segmented.css          # the strip, its lens and the rest paint
-│   └── drag.css               # the `.glass-drag-*` classes the sortable list uses
+│   ├── segmented.css          # the material grammar, the glide and the rest paint
+│   └── drag.css               # the liquid-tab drag affordance + travel occlusion
 └── index.ts                   # the package barrel
 ```
 
@@ -220,14 +221,14 @@ edit. A consumer row that wants the same colour-only hover writes
   colocation map.]
 - `useTabResponsive` — the below-breakpoint collapse to a `<Select>` (the
   `:responsive` axis). Do not re-fork the breakpoint/collapse logic in the SFC.
+- `useTabLens`: a press on the selected tab, or a slide of 6 px from any tab, lifts the pill's mark:
+  it stands 6 px past the strip, shows its words 1.15 times larger, follows the hand and lands on the
+  nearest tab. In a strip that pans, the selected tab alone gives it. `:lens="false"` turns it off.
 - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
   not hand-roll a second keyboard handler.
-- `useStripLens`: the soft mark over the row. A second row of words, in the chosen ink, shows
-  only where the lens lies. A hand lifts it by a press on the chosen tab or a slide from any tab
-  (`lens`, on by default): it stands 6 px past the strip, shows its words 1.15 times larger, follows,
-  and lands on the nearest option. In a strip that pans, the chosen tab alone gives it. The motion is
-  `composables/motion/morph/lens.ts`, which the dock's places share. Keys and ARIA are the strip's own.
+- `useTabDragMorph` — the `:draggable` pull/drag-to-morph liquid-tab gesture,
+  composing the shared `useDragMorph` primitive. Do not fork a second drag engine.
 
 ---
 

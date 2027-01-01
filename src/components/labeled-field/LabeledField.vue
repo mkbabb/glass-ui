@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useId } from "vue";
+import { computed, ref, useId } from "vue";
+import { useFieldsetDisabled } from "../_shared/field/participation";
 import { Label } from "../label";
 import type { LabeledFieldProps, LabeledFieldSlotProps } from "./types";
 
@@ -28,22 +29,27 @@ const describedBy = computed(() => [
     errorMessageId.value,
 ].filter(Boolean).join(" ") || undefined);
 const required = computed(() => props.requirement === "required");
+// A disabled `<fieldset>` dims the label with the control it names.
+const rootRef = ref<HTMLElement | null>(null);
+const fieldsetDisabled = useFieldsetDisabled(() => rootRef.value);
+const off = computed(() => props.disabled || fieldsetDisabled.value);
 </script>
 
 <template>
     <div
+        ref="rootRef"
         class="labeled-field"
         data-slot="labeled-field"
         :data-layout="layout"
         :data-invalid="invalid || undefined"
-        :data-disabled="disabled || undefined"
+        :data-disabled="off || undefined"
     >
         <div class="labeled-field-copy">
             <Label
                 :id="labelId"
                 :for="controlLabelable ? controlId : undefined"
                 :requirement="requirement"
-                :disabled="disabled"
+                :disabled="off"
             >
                 {{ label }}
             </Label>
@@ -58,7 +64,7 @@ const required = computed(() => props.requirement === "required");
                 :described-by="describedBy"
                 :error-id="errorMessageId"
                 :invalid="invalid"
-                :disabled="disabled"
+                :disabled="off"
                 :required="required"
             />
             <p
@@ -131,17 +137,63 @@ const required = computed(() => props.requirement === "required");
        above the stacked gap because a horizontal seam needs more air than a vertical one,
        and a rung below `--space-family`, which is what separates sibling FIELDS. */
     .labeled-field[data-layout="horizontal"] {
-        grid-template-columns: minmax(8rem, 0.382fr) minmax(0, 1fr);
-        gap: var(--space-body);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-atom) var(--space-body);
         align-items: start;
     }
 
-    @media (max-width: 36rem) {
-        .labeled-field[data-layout="horizontal"] {
-            grid-template-columns: minmax(0, 1fr);
-            /* Collapsed to the stacked layout, it returns to the stacked rung — the same
-               token the default arm declares, not a second decision about spacing. */
-            gap: var(--space-atom);
+    /* The field stacks by its own width, wherever it sits: under 36rem each column asks for
+       more than a line and takes one, and from 36rem up neither asks for any and the two
+       share the line. A container query would do the same and cost the field its content
+       width, so a popover sized to its fields would close on them. */
+    .labeled-field[data-layout="horizontal"] > * {
+        flex: 1 1 calc((36rem - 100%) * 999);
+        max-inline-size: 100%;
+    }
+
+    .labeled-field[data-layout="horizontal"] > .labeled-field-copy {
+        flex-grow: 0.382;
+        min-inline-size: 8rem;
+    }
+
+    /* A Switch or a Checkbox that is all the control holds is one mark, and needs no line to
+       itself; with a second mark, an Input or a line of the site's own beside it the control is a
+       column as any other. The error is glass's own, and the hidden input a form's. The name takes
+       the line and wraps beside the mark, which stands at the line's end; from 36rem up the mark
+       stands where the other fields' controls do. An error has the line under both, so the
+       mark a person has just pressed stays where it is. */
+    .labeled-field[data-layout="horizontal"]:has(
+            > .labeled-field-control > :is([data-slot="switch"], [data-slot="checkbox"])
+        ):not(
+            :has(
+                > .labeled-field-control
+                    > :not([data-slot="switch"], [data-slot="checkbox"], .labeled-field-error, input[aria-hidden="true"])
+            ),
+            :has(
+                > .labeled-field-control
+                    > :is([data-slot="switch"], [data-slot="checkbox"])
+                    ~ :is([data-slot="switch"], [data-slot="checkbox"])
+            )
+        ) {
+        --_copy: calc((100% - var(--space-body)) * 0.382 / 1.382);
+        row-gap: var(--space-residue);
+        align-items: center;
+
+        > .labeled-field-copy {
+            flex: 1 1 0;
+            min-inline-size: 0;
+            max-inline-size: max(var(--_copy), (36rem - 100%) * 999);
+        }
+
+        > .labeled-field-control {
+            display: contents;
+        }
+
+        > .labeled-field-control > .labeled-field-error {
+            --_under: clamp(0px, (100% - 36rem) * 999, var(--_copy) + var(--space-body));
+            flex: 0 0 calc(100% - var(--_under));
+            margin-inline-start: var(--_under);
         }
     }
 }

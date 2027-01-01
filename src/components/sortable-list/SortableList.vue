@@ -64,6 +64,7 @@ defineExpose({
 
 <template>
     <ul
+        data-engagement="dragged"
         :ref="sortable.container.ref"
         class="sortable-list"
         v-bind="{ ...attrs, ...sortable.container.dataAttrs }"

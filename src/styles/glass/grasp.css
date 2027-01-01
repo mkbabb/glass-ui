@@ -17,9 +17,9 @@
    THE OPT-IN IS THE CARRIERS, NOT A CLASS LIST. A consumer mounts the two filter-only
    carriers as DIRECT CHILDREN of the plate it wants graspable and flips `[data-held]`
    on that same plate. Every rule below is gated on `:has(> .glass-grasp-carrier[data-
-   grasp="grasp"])`, so it needs no rung class to reach a surface — so it can
-   reach a composed plate that carries none. No part of glass mounts them: the dock answers a
-   hold by its seat's fill. It is INERT on a
+   grasp="grasp"])`, so it needs no rung class to reach a surface — which is why it can
+   reach the SHIPPED consumer at all, the dock's `.dock-plate`, a composed plate
+   carrying no rung class. It is INERT on a
    surface that has not mounted the carriers: the host's filter is suppressed only
    where a carrier is actually there to carry it, so a bare `[data-held]` cannot
    flatten a naive binding.
@@ -115,9 +115,16 @@
        THE PAIR IS A RATIO, NOT AN ALPHA, so the band holds on a host that is not a
        plate: `@utility glass-plate` composes both names as the veil's alpha (the clamp
        in glass/veil.css), and a host that paints a tinted mix instead declares
-       `--glass-veil-rest: 1` and scales its strength by the rung. */
+       `--glass-veil-rest: 1` and scales its strength by the rung.
+
+       AND NEVER BELOW THE FLOOR, `--_glass-veil-floor` (tokens/glass.css): a held light
+       plate still carries words, so it keeps the bound, or its own rest alpha where a
+       site rests it lower. The dark arm sets no floor. */
     [data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
-        --glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);
+        --glass-veil-rung: max(
+            var(--glass-veil-rest) * 0.6,
+            min(var(--glass-veil-rest), var(--_glass-veil-floor))
+        );
     }
 
     /* ── THE CARRIERS — filter-only, mounted on engage, gone on release ────────────

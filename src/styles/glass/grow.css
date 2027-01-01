@@ -13,7 +13,7 @@
             transition: none !important;
         }
         /* Its glass says when the theme turns (`transitionrun`), and reads as the new one at once. */
-        & > :is(.dock-plate, .dock-glass) {
+        & > .dock-glass {
             transition: background-color 1ms step-start, backdrop-filter 1ms step-start, border-color 1ms step-start !important;
         }
     }
@@ -184,7 +184,8 @@
     }
     .grow-value {
         position: absolute;
-        z-index: calc(var(--z-popover) + 1);
+        /* Over the plate, on whichever rung the list stands. */
+        z-index: max(calc(var(--z-popover) + 1), calc(var(--z-modal) + 2));
         transform-origin: 0 0;
         overflow: hidden;
         white-space: nowrap;

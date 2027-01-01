@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createMemoryHistory, createRouter, createWebHistory } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 import {
     CATEGORIES,
@@ -7,6 +7,7 @@ import {
     firstStoryPath,
 } from "./stories/manifest";
 import { loadCodeFace } from "./chassis/code/code-face";
+import { installRouteArrivals } from "./chassis/routeTransition";
 
 /**
  * Routes are derived from the manifest: `/`, a `/:category` section page per category
@@ -64,6 +65,7 @@ function buildRoutes(): RouteRecordRaw[] {
                     categoryId: category.id,
                     storyId: story.id,
                     title: story.title,
+                    section: category.title,
                     ownsCanvas: Boolean(story.canvas),
                     codeFace: Boolean(story.codeFace),
                 },
@@ -77,17 +79,28 @@ function buildRoutes(): RouteRecordRaw[] {
         path: "/:pathMatch(.*)*",
         name: "not-found",
         component: () => import("./shell/NotFound.vue"),
+        meta: { title: "Page not found" },
     });
 
     return routes;
 }
 
 export const router = createRouter({
-    history: createWebHistory(),
+    // A server has no address bar: it renders the page it is asked for.
+    history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
     routes: buildRoutes(),
     // `<main>` owns route scroll, so a window scroll reset would duplicate the
     // AppShell `route.path` watch that scrolls `mainEl` to the top. The ONE scroll-reset
     // owner is the AppShell watch.
+});
+
+// The tab, the history list and a screen reader's page title name the page.
+const SITE = "Glass UI";
+router.afterEach((to, _from, failure) => {
+    // A server has no tab to name; the first navigation in the browser names it.
+    if (failure || import.meta.env.SSR) return;
+    // A story's title holds its section too: two sections have a page called Navigation.
+    document.title = [to.meta.title, to.meta.section, SITE].filter((part, i) => part && (i === 2 || part !== SITE)).join(" · ");
 });
 
 // A page whose first screen sets the code face starts the face's load as the navigation
@@ -98,9 +111,8 @@ router.beforeEach((to) => {
     if (to.meta.codeFace) void loadCodeFace();
 });
 
-// Pre-resolve each lazy route chunk before the View Transition update callback so
-// snapshot capture never includes an unresolved component. Warm chunks resolve
-// synchronously after the first visit.
+// Load each lazy route chunk before the arrival's transition starts, so the page keeps
+// drawing while it loads and the new page's picture never holds an unresolved component.
 router.beforeResolve(async (to) => {
     const comps = to.matched
         .map((r) => r.components?.default)
@@ -110,3 +122,6 @@ router.beforeResolve(async (to) => {
     await Promise.all(comps.map((c) => c().catch(() => undefined)));
     return true;
 });
+
+// A server draws one page and crosses to none.
+if (!import.meta.env.SSR) installRouteArrivals(router);

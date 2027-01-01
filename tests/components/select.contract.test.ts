@@ -44,8 +44,9 @@ describe("Select product contract", () => {
         const uncontrolled = shallowMount(Select, {
             props: { defaultValue: "alpha", defaultOpen: true },
         }).findComponent({ name: "SelectRoot" });
+        // The value a site leaves to the Select is kept by the Select, for a form's reset.
         expect(uncontrolled.props()).toMatchObject({
-            defaultValue: "alpha",
+            modelValue: "alpha",
             defaultOpen: true,
         });
     });

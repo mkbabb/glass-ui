@@ -105,9 +105,15 @@ useClickDelegate({
             </template>
         </nav>
 
-        <div ref="scrollContainer" class="toc-stage-doc glass-resting">
+        <div
+            ref="scrollContainer"
+            class="toc-stage-doc glass-resting"
+            role="region"
+            aria-label="Document"
+            tabindex="0"
+        >
             <section v-for="root in visibleSections" :id="root.id" :key="root.id" class="toc-stage-chapter">
-                <h3 class="toc-stage-heading">{{ root.title }}</h3>
+                <h2 class="toc-stage-heading">{{ root.title }}</h2>
                 <Skeleton class="toc-stage-figure" />
                 <section
                     v-for="(child, j) in root.children"
@@ -115,7 +121,7 @@ useClickDelegate({
                     :key="child.id"
                     class="toc-stage-part"
                 >
-                    <h4 class="toc-stage-subheading">{{ child.title }}</h4>
+                    <h3 class="toc-stage-subheading">{{ child.title }}</h3>
                     <Skeleton
                         v-for="(w, k) in LINES[j]"
                         :key="k"

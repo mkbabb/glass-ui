@@ -44,7 +44,7 @@ export { default as Badge } from "./Badge.vue";
 // afford. The request series is 4/8 · 6/12 · 8/12 on the spacing
 // series, off `--ui-scale`.
 const BASE =
-    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
+    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-medium whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
 const VARIANT = {
     default: "bg-primary text-primary-foreground",
     secondary: "bg-secondary text-secondary-foreground",

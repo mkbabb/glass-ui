@@ -35,6 +35,7 @@ const ItemIndicatorComp = useMenuPart("ItemIndicator");
 
 <template>
     <component
+        data-engagement="chosen"
         :is="CheckboxItemComp"
         v-bind="forwardedAttrs"
         as="div"

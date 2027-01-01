@@ -8,7 +8,8 @@ export const ARMS = {
 export type Arm = keyof typeof ARMS;
 
 const KEY = "dock-behind";
-const from = new URLSearchParams(location.search).get("behind");
+// The pages are read on a server too (tests/demo/server-render.test.ts), which has no address.
+const from = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("behind");
 let kept: string | null = null;
 try {
     kept = localStorage.getItem(KEY);

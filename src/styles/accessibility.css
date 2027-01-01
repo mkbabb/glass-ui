@@ -5,10 +5,12 @@
 @import "./utilities/a11y-overrides.css";
 
 /* Selection and validation keep a non-hue boundary when contrast is requested.
-   The system-color arm yields fully to the user's forced palette. A control whose glyph
-   is its on-mark (`data-glyph-mark`, the dark-mode toggle) already shows its state in
-   the glyph, so it takes no second mark and no border that would shrink the glyph in
-   the frame the state changes. */
+   The system-color arm yields fully to the user's forced palette. A tile draws its own
+   selected perimeter in both (glass/control-surfaces.css), and a wider border would move
+   its words, so it is left out. A control whose glyph
+   is its on-mark (`data-glyph-mark`, the dark-mode toggle) shows its state in the glyph,
+   so it takes no second mark and no border that would shrink the glyph as the state
+   changes. */
 @layer components {
     @media (prefers-contrast: more) {
         :is(
@@ -18,10 +20,21 @@
             [aria-checked="true"],
             [data-state="checked"],
             [data-state="on"]
-        ):not([data-glyph-mark]) {
+        ):not(.glass-menu-row, .toggle-group__item[data-shape="cell"], [data-glyph-mark]) {
             border-color: currentColor !important;
             border-style: solid !important;
             border-width: 2px !important;
+        }
+
+        /* A chosen row draws the same edge inside its own box: a border would make the row
+           taller, and the list would grow under a pick as it closes. */
+        .glass-menu-row:is(
+                [aria-current]:not([aria-current="false"]),
+                [aria-selected="true"],
+                [aria-checked="true"],
+                [data-state="checked"]
+            ) {
+            box-shadow: inset 0 0 0 2px currentColor !important;
         }
 
         :is([aria-invalid="true"], :user-invalid) {
@@ -31,18 +44,35 @@
         }
     }
 
+    /* UNDER FORCED COLOURS a selected part takes a 2px `Highlight` edge just inside its
+       own box. It is an outline, so nothing grows and no word moves when a selection
+       changes. With the keyboard on the part, one `double` outline of three widths draws
+       both lines, the edge and the focus ring, with a clear line between them: the ring
+       stands where the part's own ring stands, outside, or inside for a part whose host
+       clips it (a tab, a menu row, a table row). A checkbox, radio or switch marks its
+       face instead (glass/control-bit.css), and an indicator inside a marked part takes no
+       second mark. */
     @media (forced-colors: active) {
         :is(
             [aria-current]:not([aria-current="false"]),
             [aria-selected="true"],
             [aria-pressed="true"],
+            [aria-pressed="mixed"],
             [aria-checked="true"],
-            [data-state="checked"],
-            [data-state="on"]
-        ):not([data-glyph-mark]) {
-            border-color: Highlight !important;
-            border-style: solid !important;
-            border-width: 2px !important;
+            :is([data-state="checked"], [data-state="on"]):not(
+                :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) *
+            )
+        ):not(.control-bit, .toggle-group__item[data-shape="cell"], [data-glyph-mark]) {
+            outline: 2px solid Highlight !important;
+            outline-offset: -2px !important;
+
+            &:is(:focus-visible, [data-highlighted]) {
+                outline: 6px double Highlight !important;
+            }
+
+            &:is(.segmented-tab, .glass-menu-row, tr):is(:focus-visible, [data-highlighted]) {
+                outline-offset: -6px !important;
+            }
         }
 
         :is([aria-invalid="true"], :user-invalid) {

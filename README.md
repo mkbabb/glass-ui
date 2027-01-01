@@ -16,9 +16,10 @@ import { Button, Card, Dialog } from "@mkbabb/glass-ui";
 
 // vueuse-bearing surfaces ship as flat subpaths (the SCC-trap closure)
 import { useGlobalDark } from "@mkbabb/glass-ui/dark";
-import { useKeyboardShortcuts, registerShortcut } from "@mkbabb/glass-ui/keyboard";
+import { registerShortcut, useRegisteredShortcuts } from "@mkbabb/glass-ui/keyboard";
 import { useCarousel } from "@mkbabb/glass-ui/carousel";
-import { Input, Textarea, Combobox } from "@mkbabb/glass-ui/forms";
+import { Input } from "@mkbabb/glass-ui/input";
+import { Textarea } from "@mkbabb/glass-ui/textarea";
 
 // per-package subpaths — one component family per dist chunk
 import { GlassDock, DockLayerGroup, DockLayer } from "@mkbabb/glass-ui/dock";
@@ -53,17 +54,40 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 
 /* override tokens locally for your project */
 :root {
-    --glass-opacity-resting: 0.82;
-    /* the consumer-tunable radius primitive — the composed --glass-blur-resting
-       threads --glass-level + saturate, never override it directly. The shipped
-       resting/quiet default is 7px (the unified base material); re-pin here to retune. */
-    --glass-blur-resting-radius: 7px;
+    /* the resting blur's radius, 16px unless you set it. The composed --glass-blur-resting
+       reads it with --glass-level and the saturation, so set this one and not that. */
+    --glass-blur-resting-radius: 12px;
 }
 ```
 
 A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill and
 `--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
 single value draws only with `knob`. Set either on the Slider or on any ancestor.
+
+A Slider with few values can draw each as a dot: `stops`, or `stops="auto"` for 16 or fewer. Its `stop`
+slot puts a mark in a dot's seat and its `word` slot a word under it:
+
+```vue
+<Slider v-model="detail" :max="2" stops :value-text="(v) => LEVELS[v]" aria-label="Detail">
+    <template #word="{ value }">{{ LEVELS[value] }}</template>
+</Slider>
+```
+
+A page can lie on ruled paper, on a Constellation, or on both. `v-ground-clear` keeps the nodes and links
+out of bare words, and `useGrounds().paused` holds every ground still:
+
+```vue
+<script setup lang="ts">
+import { GridPaper, vGroundClear } from "@mkbabb/glass-ui/grounds";
+</script>
+
+<template>
+    <main class="relative">
+        <GridPaper class="absolute inset-0" />
+        <h1 v-ground-clear class="relative">A page on ruled paper</h1>
+    </main>
+</template>
+```
 
 The fonts come in two optional entries. `styles/font-files` declares Plus
 Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
@@ -129,7 +153,7 @@ Of that, only `MIGRATION.md` ships. `package.json` declares `files: ["dist", "MI
 npm run dev             # storybook demo (multi-page, dock + carousel navigation)
 npm run build           # library → dist/glass-ui.js + index.d.ts + per-subpath chunks
 npm run typecheck       # vue-tsc --noEmit
-npm run profile:bundle  # inspect bundle sizes and exact value.js capability imports
+npm run payload         # what each entry loads, against its bound (after a build)
 ```
 
 ## Storybook
@@ -143,7 +167,6 @@ The source tree follows the concise ownership map in [`docs/canon/structure.md`]
 ```
 src/
 ├── index.ts          # curated root barrel
-├── forms.ts          # input-family entry
 ├── components/       # flat, owner-colocated component families + _shared
 ├── composables/      # shared composable families
 ├── styles/           # global tokens, glass substrate, and utilities
@@ -162,17 +185,18 @@ exports; `scripts/verify-export-types.mjs` checks the emitted declaration paths.
 // vueuse-bearing subpaths (the SCC-trap closure — the root barrel does not
 // re-export these symbols)
 import { useGlobalDark } from "@mkbabb/glass-ui/dark";
-import { useKeyboardShortcuts, registerShortcut } from "@mkbabb/glass-ui/keyboard";
+import { registerShortcut, useRegisteredShortcuts } from "@mkbabb/glass-ui/keyboard";
 import { useCarousel } from "@mkbabb/glass-ui/carousel";
-import { Input, Textarea, Combobox } from "@mkbabb/glass-ui/forms";
+import { Input } from "@mkbabb/glass-ui/input";
+import { Textarea } from "@mkbabb/glass-ui/textarea";
 
 // per-package subpaths — substrate isolation
 import { GlassDock, DockLayerGroup, DockLayer } from "@mkbabb/glass-ui/dock";
 import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
 import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
+import { GridPaper, useGrounds, vGroundClear } from "@mkbabb/glass-ui/grounds";
 import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
 import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
-import { InstrumentChassis } from "@mkbabb/glass-ui/instrument-chassis";
 import { useSidebarState } from "@mkbabb/glass-ui/sidebar";
 ```
 
@@ -221,7 +245,17 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
 | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
 | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
 
-**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55 where the page carries 0.48, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab and a selected toggle item stand by their flat tint and a heavier word. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+
+**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, 13% in dark, and the words in the same hue, with a rim at 55% under `prefers-contrast: more`. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the warm tint, `--control-tint`, under words in the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
+
+**The dark toggle's colour.** `DarkModeToggle` draws a gold star by day and a gold crescent by night. `--toggle-tone` on it, or on anything round it, is its colour: `var(--foreground)` draws both in the page's ink.
+
+**The lens.** A SegmentedTabs' mark lifts as a small lens while it is dragged or pressed, and lands on the nearest tab. `:lens="false"` slides it flat.
+
+**Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host for solid cards inside one; set on the page round it, it stops at the host in some WebKit builds.
+
+**The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks and the error red, which menus, popovers, hints and a Select's list lift in dark to hold it. Those plates stand on the bound. An accent of your own is yours to check, and so is `--primary`: glass's violet reads 3.8:1 in a dark popover over pure white. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
 
 **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface solid, a dock included, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
 
@@ -243,7 +277,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
 }
 ```
 
-All five shadow rungs are bridged.
+Five of the six shadow rungs are bridged: `--glass-shadow-capsule` has no `--shadow-glass-capsule` and no utility, only the token.
 
 **Shadow tokens.** These are the shadow tokens you can set, and each is stable within a major version. Re-declare one on an unlayered `:root`, or on any element to scope it to that subtree. No tier casts a soft shadow by itself: each is clear (`0 0 #0000`) until you set it, and only the cartoon stamps draw. A dock has none to set.
 
@@ -251,12 +285,25 @@ All five shadow rungs are bridged.
 | --- | --- |
 | `--shadow-color` | the colour every elevation shadow mixes from |
 | `--glass-shadow-wash`, `--glass-shadow-quiet`, `--glass-shadow-resting`, `--glass-shadow-floating`, `--glass-shadow-overlay` | the five glass tiers, one complete `box-shadow` list each |
-| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
+| `--glass-shadow-capsule` | capsule chrome (segmented pills); it defaults to the floating tier |
+| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the small shadow under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
 | `--shadow-cartoon`, `--shadow-cartoon-hover`, `--shadow-cartoon-sm`, `--shadow-cartoon-md`, `--shadow-cartoon-lg` | the offset stamp of cartoon cards |
 
 Every other `--shadow-*` name in the stylesheets is internal and may change in a minor release.
 
 **The easing seam.** `<EasingCurve>` writes `--easing-curve-accent: var(--motion-accent, var(--viz-legendre))` on its own wrapper, so that name is already bound on the curve's subtree and an ancestor's `--easing-curve-accent` never reaches it. The one free arm is `--motion-accent`: set it on or above the curve to re-point the accent.
+
+**The plate pads.** A plate's padding belongs to its role and is the same at every width: `--pad-room` (20px) in a Dialog, a Sheet and a room Card, `--pad-plate` (12px) in a Card, a menu, a popover and a toast, `--pad-plate-sm` (8px) in a small Card and a hint. Both of the larger two follow `--radius-surface` once it passes them. The `--space-*` rungs are the gaps, and they step down under 768px, so content that bleeds to a plate's edge pulls out by the pad, `margin-inline: calc(-1 * var(--pad-room))`.
+
+**The base size.** `--ui-base-size` is the one length glass is drawn from: every size, gap, corner and type step glass states in `rem` ships as a multiple of it. Unset, it is `1rem`, so glass follows the page's root and the reader's own text size. A page whose root is not 16px sets one line and glass keeps its size there:
+
+```css
+:root {
+    --ui-base-size: 16px;
+}
+```
+
+Set it where the tokens resolve, on `:root`, or on `:host` in a shadow root that loads the sheet; on an element below that it reaches the parts' own rules and not the tokens. `14px` draws glass as a 14px root would. Write it as one `px` or `rem` length. Your own Tailwind spacing utilities follow it too, since they and glass's parts read one `--spacing` step: under a 14px root and a 16px base your `p-4` goes from 14px to 16. Leave `--spacing` alone, or glass's parts leave the base with yours; a length of your own that should stay on the root is written out, `p-[1rem]`. Three things don't follow it: a `@media` or `@container` width, the 44px touch target, which never goes under 44px, and what glass states in `px` (hairlines, and the 4, 6 and 12px corners). A base in `px` no longer follows the reader's text-size setting, so prefer `rem` wherever your root allows it.
 
 ## Typography
 
@@ -271,7 +318,18 @@ every `--control-h-xs|sm|md|lg` rung is a `max()` against it, so no `--ui-scale`
 below 1 can drop a control under the floor. `[data-control-target]` is the
 attribute opt-in — one shared rule in `styles/utilities/responsive.css` floors
 both axes of any element wearing it under coarse pointer, and you can put it on
-your own interactive faces. `.control-bit` is the binary-control register
+your own interactive faces. Glass's own controls (Button, the Select trigger,
+Timeline's marks, ExpandableContainer's toggle, SortableList's handle) take the target
+as a hit area around them instead. On touch each keeps the size its own tokens or your
+`height` give it, a finger lands on it up to 22px from its centre, and the area adds
+nothing to a scroller's width. Beside another control the area stops at that control's
+edge, so a press on what a control paints is always that control's; leave 44px between
+centres where each should have its full target. A scroller or an
+`overflow: hidden` box cuts the area where it cuts the control, and so does `overflow: hidden`
+on the control itself. A Button is never shorter than its `size`,
+on touch as with a mouse (50px and 40px at `md`), so `h-8` alone doesn't shrink one:
+take a smaller `size`, or set `min-h-8` with it. A Button drawn `as-child` holds nothing but your element,
+so it keeps the attribute's floor. `.control-bit` is the binary-control register
 (checkbox · switch · radio): the host itself is the ≥44 seat, in flow, and the
 paint sits on the smaller `.control-bit__face` child — so the rect the pointer
 hits is the rect `getBoundingClientRect` reads, and the paint stays small.

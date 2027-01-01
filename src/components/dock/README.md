@@ -180,8 +180,7 @@ scroll container in any posture, the glass keeps its resting corner, and a swipe
 starts on the dock moves the page. Use it for a dock that changes form instead of
 scrolling. Seats wider than the dock are cut at its edge, and nothing scrolls a cut seat
 into view when it takes focus, so give such a dock seats that fit.
-`backdropMode="static"` paints an opaque glass from the dock's veil ink with no backdrop
-sampling or filtering.
+`backdropMode="static"` paints solid card, with no backdrop sampling or filtering.
 
 All of a dock's glass is one layer, `.dock-glass`, cut to one outline drawn round every piece
 of the dock, so one blur serves the group and two pieces that join are one shape. Its card is
@@ -193,11 +192,15 @@ shadow, so a dock has none.
 The chosen seat has a soft fill and no line, ring or second edge. Its own word and icon say
 it: full ink against neighbours at 70 % of it, a heavier stroke in the same box, and a filled
 shape where the icon takes one. It answers a hover and a press with a deeper fill. Set
-`--seat-tone` on a seat, a strip or the dock to colour the chosen seat's icon, and that alone.
+`--seat-tone` on a seat or the dock to colour the chosen seat's icon, and that alone.
 
 A horizontal dock's end pad follows `--dock-density-comfortable-padding-inline` where a
 site sets it, and the block pad otherwise, so a dock with only a block pad keeps its ends
 concentric with its corners.
+
+A `Popover`, a `DropdownMenu` or a `Select` whose trigger stands in the dock grows from it: a dock
+whose one control is the trigger becomes the panel, and a trigger among other seats grows from its
+own box. `:grow="false"` on it opens it beside its trigger instead.
 
 ## Slots
 

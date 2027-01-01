@@ -6,6 +6,7 @@ import {
     overlayContentAttrs,
     useDockParticipation,
     useLayerEscape,
+    useRung,
     useSheetWidth,
 } from "../_shared/overlay";
 import { useMenuFamily, useMenuPart } from "./context";
@@ -55,6 +56,12 @@ const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock
    (`_shared/overlay/escape.ts`). The submenu's element exists only while it is
    open, so it takes the key only then. */
 const contentRef = ref();
+/* reka keeps a submenu's own open state to itself; it asks for focus once as each one mounts. */
+const openings = ref(0);
+const rung = useRung(
+    () => openings.value,
+    () => unrefElement(contentRef),
+);
 const onEscapeKeyDown = useLayerEscape({
     open: () => menuRoot?.open.value ?? false,
     element: () => unrefElement(contentRef),
@@ -65,6 +72,7 @@ const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
         slot: "menu-sub-content",
+        rung: rung.value.class,
         dock: dock.portalAttrs.value,
         class: props.class,
     }),
@@ -87,7 +95,7 @@ const contentAttrs = computed(() =>
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="emit('interactOutside', $event)"
-            @open-auto-focus="emit('openAutoFocus', $event)"
+            @open-auto-focus="openings++, emit('openAutoFocus', $event)"
             @close-auto-focus="emit('closeAutoFocus', $event)"
             @entry-focus="emit('entryFocus', $event)"
         >

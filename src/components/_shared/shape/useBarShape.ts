@@ -1,4 +1,5 @@
 import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+import { baseSizePx } from "./baseSize";
 
 /* THE BAR SHAPE (U/B7 G1-7). A control on its rung is a stadium. Past its rung it
  * is a bar, and a bar takes `--radius-bar` (the control corner, bounded at 12px): the
@@ -11,15 +12,14 @@ import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
  * it live, so a label that wraps at a narrow viewport and unwraps at a wide one
  * changes shape with it, and takes the first reading too. */
 
-/** The inline size past which a control reads as a bar, in rem. */
-const BAR_INLINE_REM = 20;
+/** The inline size past which a control reads as a bar, in base sizes (20rem). */
+const BAR_INLINE = 20;
 
 /** Whether `el` is past its rung. */
 function isPastRung(el: HTMLElement): boolean {
     const style = getComputedStyle(el);
     const rect = el.getBoundingClientRect();
-    const rem = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
-    if (rect.width > BAR_INLINE_REM * rem + 0.5) return true;
+    if (rect.width > BAR_INLINE * baseSizePx(el, style) + 0.5) return true;
     const rung = parseFloat(style.minBlockSize);
     return Number.isFinite(rung) && rung > 0 && rect.height > rung + 0.5;
 }

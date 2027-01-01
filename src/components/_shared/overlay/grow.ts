@@ -24,10 +24,15 @@ import { playSpring, type SpringPlayback, type SpringPlayProperty } from "../../
 import { restingAnchor } from "./anchor";
 import { readOrigin, type OriginBox } from "./origin";
 
-const GROW_KEY: InjectionKey<() => boolean> = Symbol("glass-grow");
+const GROW_KEY: InjectionKey<() => boolean | undefined> = Symbol("glass-grow");
 /** Each root says whether its own plate grows, so a menu inside a grown panel keeps its own. */
-export const provideGrow = (on: () => boolean): void => provide(GROW_KEY, on);
-export const useGrows = (): (() => boolean) => inject(GROW_KEY, () => false);
+export const provideGrow = (asked: () => boolean | undefined): void => provide(GROW_KEY, asked);
+/** Whether the plate a trigger opens grows: as its root was told, and where it was told nothing,
+ *  if the trigger stands in a dock. */
+export const useGrows = (): ((trigger: Element | null | undefined) => boolean) => {
+    const asked = inject(GROW_KEY, () => false);
+    return (trigger) => !!trigger && (asked() ?? trigger.closest(".glass-dock") !== null);
+};
 
 /** The glass a plate is drawn as first. */
 export interface Lender {
@@ -66,7 +71,7 @@ export function lenderOf(trigger: HTMLElement): Lender {
         ![...dock.querySelectorAll(OTHERS)].some(
             (c) => c !== trigger && !trigger.contains(c) && !c.closest("[inert]") && c.getClientRects().length > 0,
         );
-    const glass = alone ? ([...dock.children].find((c) => c.matches(".dock-plate, .dock-glass")) as HTMLElement | undefined) ?? null : null;
+    const glass = alone ? ([...dock.children].find((c) => c.matches(".dock-glass")) as HTMLElement | undefined) ?? null : null;
     const el = glass ? dock! : trigger;
     const box = restingAnchor(el)!.getBoundingClientRect();
     const end = Math.min(box.width, box.height) / 2;

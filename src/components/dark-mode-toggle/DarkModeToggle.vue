@@ -2,6 +2,7 @@
 import { computed, useAttrs, useId, watchEffect } from "vue";
 import { useGlobalDark } from "../../composables/dark";
 import { cn } from "../_shared/class-names";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ inheritAttrs: false });
 
@@ -33,25 +34,28 @@ const forwardedAttrs = computed(() => {
 });
 
 watchEffect(() => setDisableTransitions(props.disableTransitions));
+
+installPress();
 </script>
 
 <template>
-    <!-- The glyph is the toggle's on-mark and its press's answer (`data-glyph-mark`): the
-         button holds no on fill and no press of its own. A tap runs three legs, the rays,
-         the night and the colour. -->
+    <!-- The glyph is the toggle's on-mark (`data-glyph-mark`): the button holds no on fill. -->
     <button
+        data-engagement="chosen"
         type="button"
         :class="cn('dark-mode-toggle-button', attrs.class as string | undefined)"
         :data-size="props.size"
         data-glyph-mark
         data-motion-count="3"
         v-bind="forwardedAttrs"
+        @keydown.enter="$event.repeat && $event.preventDefault()"
         @click="toggleDark()"
     >
-        <!-- A sun: a disc and eight round rays. Going dark the rays draw in under the
-             disc and a night slides across inside the mask to carve the crescent. A
-             luminance mask cuts only under black, so the night is filled black. -->
-        <svg viewBox="0 0 24 24" aria-hidden="true" data-allow-motion>
+        <!-- By day an eight-point star of two squares, by night a crescent. A luminance
+             mask cuts only under black, so the night is filled black. Each part that moves
+             carries `data-allow-motion`, so a page that keeps its own transitions still in a
+             flip leaves these running. -->
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-allow-motion>
             <mask
                 :id="night"
                 maskUnits="userSpaceOnUse"
@@ -64,20 +68,27 @@ watchEffect(() => setDisableTransitions(props.disableTransitions));
                 <circle
                     class="toggle-night"
                     data-allow-motion
-                    cx="15.5"
-                    cy="8.5"
-                    r="5.75"
+                    cx="14.6"
+                    cy="9.6"
+                    r="6.2"
                     fill="#000"
                 />
             </mask>
-            <g :mask="`url(#${night})`">
-                <path
-                    class="toggle-rays"
-                    data-allow-motion
-                    d="M20.5 12h2M18 18l1.4 1.4M12 20.5v2M6 18l-1.4 1.4M3.5 12h-2M6 6 4.6 4.6M12 3.5v-2M18 6l1.4-1.4"
-                />
-                <circle cx="12" cy="12" r="6.5" />
+            <g class="toggle-day" data-allow-motion>
+                <g :mask="`url(#${night})`">
+                    <path
+                        class="toggle-star"
+                        data-allow-motion
+                        d="M12 1.82 14.98 4.8H19.2V9.02L22.18 12 19.2 14.98V19.2H14.98L12 22.18 9.02 19.2H4.8V14.98L1.82 12 4.8 9.02V4.8H9.02Z"
+                    />
+                    <circle class="toggle-disc" data-allow-motion cx="12" cy="12" r="7.2" />
+                </g>
             </g>
+            <path
+                class="toggle-crescent"
+                data-allow-motion
+                d="M18.9 14.07A7.2 7.2 0 1 1 10.49 4.96a6.2 6.2 0 1 0 8.41 9.11Z"
+            />
         </svg>
     </button>
 </template>

@@ -1,28 +1,15 @@
 /* glass/focus-veil.css
    The FOCUS VEIL — the gradient-blur focus primitive (MOTION-CANON §5).
 
-   ONE fixed full-viewport plate, `pointer-events: none`, sitting between the world and
-   the engaged control: uniform `backdrop-filter` under the INTERSECT product of an x
-   double-ramp and a y double-ramp centred on the engaged element. Content directly
-   behind the control is fully diffused; the bloom band restores legibility outward;
-   beyond it nothing is touched. The engaged control sits ABOVE the veil and stays
-   perfectly crisp.
+   ONE fixed plate, `pointer-events: none`, between the page and the engaged control: one
+   blur and one dim, cut to the control's own box and corner (`--veil-x`, `--veil-y`,
+   `--glass-focus-veil-core-x/-y`, `--radius-dialog`). It is the glass under the plate and
+   nothing beside it. The frost used to fade out over 7rem round the plate, a soft halo.
+   `--glass-focus-veil-bloom` was that fade's width and is read by nothing here; the name
+   stays for a site that masks a veil of its own.
 
-   IT WAS ALREADY BUILT, HIDDEN INSIDE THE DIALOG. `dialog/placement.css` FORM 2 was
-   this exact geometry, `data-backdrop="graded"`-private and hard-centred at 50%. This
-   file is that plate lifted out and generalised: the centre becomes `--veil-x`/`--veil-y`
-   (registered, so it interpolates; 50% default = the centred-modal case byte-for-byte),
-   the core becomes a per-axis half-extent a consumer writes from its own rect, and the
-   five values become the `--glass-focus-veil-*` cohort in tokens/glass.css. The Dialog
-   now BINDS this class instead of re-spelling the recipe.
-
-   UNIFORM BLUR UNDER A GRADED MASK — NEVER A GRADED RADIUS. The archive's pixel study
-   of the reference read the radius itself grading with distance and proposed N stacked
-   `backdrop-filter` bands to approximate it. That construction is REJECTED (NOVELTIES
-   §13): stacked full-viewport backdrop samples are the single most expensive thing this
-   library can paint, for a fidelity gain nobody has measured. ONE plate ships. If the
-   paired capture judges the single-plate read insufficient, ONE additional band is the
-   bounded escalation and the ceiling is two — an escalation, not a deliverable.
+   ONE PLATE. Two full-viewport backdrop samples are the most expensive thing this library
+   can paint.
 
    ONLY OPACITY ANIMATES. The blur radius field is STATIC. An animated `backdrop-filter`
    radius re-samples the whole viewport every frame; the veil's entire motion budget is
@@ -40,10 +27,7 @@
    already collapses every transition to instant, and a second local arm would be a
    parallel clock.
 
-   THE CROSS-ENGINE FLOOR. Plain `blur()` + `saturate()` under a `mask-image`; no `url()`
-   filter, no engine branch. The `-webkit-mask-*` arm is SOURCE-AUTHORED (only the
-   `backdrop-filter` pair is build-injected), and `-webkit-mask-composite: source-in` is
-   the legacy spelling of `mask-composite: intersect` — the same product, not a fallback.
+   Plain `blur()` and `saturate()`; no `url()` filter, no engine branch.
 
    A partial of the glass.css cascade; its own @layer components. */
 
@@ -73,76 +57,14 @@
             saturate(var(--glass-saturate));
         background: var(--glass-focus-veil-dim);
 
-        /* The box-following bloom-frame is the INTERSECT of an x double-ramp and a y
-           double-ramp — NOT four additive half-planes (which flood the viewport) and NOT
-           a radial ellipse (which cannot hug a rounded rect). Each axis holds full-black
-           out to its core from the centre and eases to transparent over the bloom band;
-           the product alpha is 1 over the control and 0 outside the bloom, its corner the
-           product of two ramps = a soft rounded pool concentric with the control. */
-        -webkit-mask-image:
-            linear-gradient(
-                to right,
-                transparent
-                    calc(
-                        var(--veil-x) - var(--glass-focus-veil-core-x) -
-                            var(--glass-focus-veil-bloom)
-                    ),
-                black calc(var(--veil-x) - var(--glass-focus-veil-core-x)),
-                black calc(var(--veil-x) + var(--glass-focus-veil-core-x)),
-                transparent
-                    calc(
-                        var(--veil-x) + var(--glass-focus-veil-core-x) +
-                            var(--glass-focus-veil-bloom)
-                    )
-            ),
-            linear-gradient(
-                to bottom,
-                transparent
-                    calc(
-                        var(--veil-y) - var(--glass-focus-veil-core-y) -
-                            var(--glass-focus-veil-bloom)
-                    ),
-                black calc(var(--veil-y) - var(--glass-focus-veil-core-y)),
-                black calc(var(--veil-y) + var(--glass-focus-veil-core-y)),
-                transparent
-                    calc(
-                        var(--veil-y) + var(--glass-focus-veil-core-y) +
-                            var(--glass-focus-veil-bloom)
-                    )
-            );
-        -webkit-mask-composite: source-in;
-        mask-image:
-            linear-gradient(
-                to right,
-                transparent
-                    calc(
-                        var(--veil-x) - var(--glass-focus-veil-core-x) -
-                            var(--glass-focus-veil-bloom)
-                    ),
-                black calc(var(--veil-x) - var(--glass-focus-veil-core-x)),
-                black calc(var(--veil-x) + var(--glass-focus-veil-core-x)),
-                transparent
-                    calc(
-                        var(--veil-x) + var(--glass-focus-veil-core-x) +
-                            var(--glass-focus-veil-bloom)
-                    )
-            ),
-            linear-gradient(
-                to bottom,
-                transparent
-                    calc(
-                        var(--veil-y) - var(--glass-focus-veil-core-y) -
-                            var(--glass-focus-veil-bloom)
-                    ),
-                black calc(var(--veil-y) - var(--glass-focus-veil-core-y)),
-                black calc(var(--veil-y) + var(--glass-focus-veil-core-y)),
-                transparent
-                    calc(
-                        var(--veil-y) + var(--glass-focus-veil-core-y) +
-                            var(--glass-focus-veil-bloom)
-                    )
-            );
-        mask-composite: intersect;
+        /* Cut to the plate, a hard edge on its own corner: nothing fades into the page. */
+        clip-path: inset(
+            calc(var(--veil-y) - var(--glass-focus-veil-core-y))
+                calc(100% - var(--veil-x) - var(--glass-focus-veil-core-x))
+                calc(100% - var(--veil-y) - var(--glass-focus-veil-core-y))
+                calc(var(--veil-x) - var(--glass-focus-veil-core-x)) round
+                var(--radius-dialog)
+        );
 
         /* THE OUT CLOCK — with the geometry, no lag. */
         opacity: 0;
@@ -181,8 +103,8 @@
        `transition: none` while the scrim moves; the opacity and the clock here are
        important, as the Sheet's halo's are, so a flip made while a modal opens or closes
        fades the veil from where it stands. */
-    :where(:root[data-glass="opaque"]) .glass-focus-veil,
-    :where(:root[data-glass="opaque"]) .glass-focus-veil[data-engaged] {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) .glass-focus-veil,
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) .glass-focus-veil[data-engaged] {
         opacity: 0 !important;
         display: none;
         transition:

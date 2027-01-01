@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { Circle, Sparkles } from "@lucide/vue";
 import { Chip } from "@glass/components/chip";
 import StoryPage from "../../chassis/page/StoryPage.vue";
@@ -18,6 +18,17 @@ function remove(): void {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => (removed.value = false), 1600);
 }
+
+const schools = ref({ Elementary: true, Middle: true, High: false });
+const allSchools = computed<boolean | "indeterminate">({
+    get: () => {
+        const on = Object.values(schools.value);
+        return on.every(Boolean) ? true : on.some(Boolean) ? "indeterminate" : false;
+    },
+    set: (on) => {
+        schools.value = { Elementary: on === true, Middle: on === true, High: on === true };
+    },
+});
 
 const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fourier)">
     Fourier
@@ -47,13 +58,19 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
                         </Chip>
                     </span>
                 </StoryVariantRow>
+                <StoryVariantRow label="A group">
+                    <Chip v-model="allSchools" mode="selectable" sign>Schools</Chip>
+                    <Chip v-for="(_, name) in schools" :key="name" v-model="schools[name]" mode="selectable">
+                        {{ name }}
+                    </Chip>
+                </StoryVariantRow>
                 <StoryVariantRow label="Shapes">
                     <Chip shape="pill">Pill</Chip>
                     <Chip shape="cell">
                         <Circle class="size-5" aria-hidden="true" />
                         <span>Cell</span>
                     </Chip>
-                    <Chip shape="icon" aria-label="Icon">
+                    <Chip shape="icon" role="img" aria-label="Icon">
                         <Sparkles class="size-4" aria-hidden="true" />
                     </Chip>
                 </StoryVariantRow>

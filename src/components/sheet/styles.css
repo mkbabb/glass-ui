@@ -272,12 +272,8 @@
      * warm ink at the two joins, and only on the detented arm — a plain sheet has nothing
      * pinned and earns no line.
      *
-     * THE INK IS α 0.08, the spec's own figure (CWT-2 §3.4), spelled as TWO veil steps.
-     * `--glass-veil-step` is 0.04 and it is the register the whole plate ladder is built
-     * from (`glass.css:58` — every rung is `base ± n·step`), so `calc(step * 2)` mints
-     * nothing and stays true if the register ever moves. A bare `var(--glass-veil-step)`
-     * halved the spec silently, which is a divergence with no record; parsimony never
-     * required it, because the doubling is as token-pure as the single. */
+     * THE INK is the in-content rule, `--ink-seam` (0.08), in the page's ink: the light
+     * veil is the card, which would draw a cream line on cream. */
     :where(
         [data-slot="sheet-content"][data-detents]
             > [data-slot="sheet-content-region"]
@@ -294,7 +290,7 @@
         overflow: hidden;
         padding-block-end: var(--space-body);
         border-block-end: var(--sheet-seam-width) solid
-            oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
     }
 
     :where(
@@ -304,7 +300,7 @@
     ) {
         padding-block-start: var(--space-body);
         border-block-start: var(--sheet-seam-width) solid
-            oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
     }
 
     /* THE ✕ GUTTER — the same reservation the plate makes, on the surface that is not the
@@ -553,11 +549,14 @@
         }
     }
     /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
-    :where(:root[data-glass="opaque"] [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
         --glass-level: 0;
     }
 
     :where([data-slot="glass-graded-halo"]) {
+        /* The shade under the plate: the scrim's ink at the overlay plate's weight in
+           light, whose plate is the card and would draw a glow, and that plate in dark. */
+        --_halo-ink: color-mix(in oklab, var(--overlay-scrim-ink) 22%, transparent);
         position: fixed;
         position-anchor: --glass-sheet-edge;
         top: anchor(top);
@@ -567,54 +566,54 @@
         /* one rung under the surface it grades, so the plate is never sampled through it */
         z-index: calc(var(--z-modal) - 1);
         pointer-events: none;
-        background: linear-gradient(
-            var(--sheet-edge-direction),
-            color-mix(in oklab, var(--glass-plate-overlay) 10%, transparent) 0,
-            color-mix(in oklab, var(--glass-plate-overlay) 16%, transparent) 40px,
-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 120px,
-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 100%
-        );
+        /* One frost and one shade over the whole plate. It ramped in over 120 px from the
+           sheet's edge, which drew a band of light there. */
+        background: color-mix(in oklab, var(--_halo-ink) 34%, transparent);
         backdrop-filter: blur(calc(34px * var(--glass-level)))
             saturate(var(--glass-saturate));
-        mask-image: linear-gradient(
-            var(--sheet-edge-direction),
-            rgb(0 0 0 / 0.325) 0,
-            rgb(0 0 0 / 0.45) 40px,
-            black 120px,
-            black 100%
-        );
     }
 
     /* The live-behind band, one rung under the surface — which is itself one under the dock. */
+    :where(.dark [data-slot="glass-graded-halo"]) {
+        --_halo-ink: var(--glass-plate-overlay);
+    }
     :where([data-slot="glass-graded-halo"][data-modal="false"]) {
         z-index: calc(var(--z-dock) - 2);
     }
 
-    /* The ramp's axis and the plate's own two inner corners, per edge. The radii are the
-     * SURFACE's — the sampler is its shape, so it takes the same logical longhands rather than
-     * a second set that could diverge from it under `direction: rtl`. */
+    /* The plate's corners: the two inner ones per edge, and all four
+     * where the plate stands clear of its edge (no `data-flush`, the plate's own mark), so no
+     * square corner of blur shows past a round one. A plate a site gives corners of its own is
+     * copied (`--_plate-corners`, SheetContent.vue). */
+    :where([data-slot="glass-graded-halo"]:not([data-flush])) {
+        border-radius: var(--radius-dialog);
+    }
     :where([data-slot="glass-graded-halo"][data-side="top"]) {
-        --sheet-edge-direction: to top;
         border-end-start-radius: var(--radius-dialog);
         border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
-        --sheet-edge-direction: to bottom;
         border-start-start-radius: var(--radius-dialog);
         border-start-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="left"]) {
-        --sheet-edge-direction: to left;
         border-start-end-radius: var(--radius-dialog);
         border-end-end-radius: var(--radius-dialog);
     }
     :where([data-slot="glass-graded-halo"][data-side="right"]) {
-        --sheet-edge-direction: to right;
         border-start-start-radius: var(--radius-dialog);
         border-end-start-radius: var(--radius-dialog);
     }
 
-    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
+    :where([data-slot="glass-graded-halo"][data-corners]) {
+        border-radius: var(--_plate-corners);
+    }
+
+    /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE — while the
+     * plate is flush with its edge. A plate that stands clear of its edge has page beyond
+     * it, where the surplus would show as a second, square blur, so there the sampler takes
+     * the plate's own box at every rung; and so it does under corners a site gives the plate,
+     * two of which would else lie at the surplus's far end, past the window.
      *
      * A backdrop sample is re-derived whenever the box it is taken over changes, and on this
      * arm that box IS the rung, so a drag re-filters a region of a new size on every frame of
@@ -637,19 +636,19 @@
      * PHYSICAL, per this file's lines 24-26: the side names, the ramp directions and the
      * placements are all physical, and releasing a LOGICAL inset among them anchored the ramp
      * ±865px off its own edge under `direction: rtl`. */
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="bottom"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="bottom"]) {
         height: 100dvh;
         bottom: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="top"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="top"]) {
         height: 100dvh;
         top: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="left"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="left"]) {
         width: 100dvw;
         left: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-detents][data-side="right"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="right"]) {
         width: 100dvw;
         right: auto;
     }
@@ -663,7 +662,7 @@
        brackets do, and a flip at run time fades it first: its opacity (over the inline
        fade glass writes on a detented or reduced sheet) on the effect clock, then
        `display: none`, so it leaves no backdrop filter at rest. */
-    :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="glass-graded-halo"]) {
         opacity: 0 !important;
         display: none;
         transition:
@@ -835,8 +834,8 @@
         height: 100%;
     }
 
-    /* The sheet plate's own proportion — the space rungs, so the mobile transposition
-     * (tokens/sizing.css §1.1) steps every one of them down for free — and the ROOM corner
+    /* The sheet plate's own proportion — the room pad, 20 at every width (tokens/sizing.css);
+     * the gaps inside it are the space rungs, which step down on a phone — and the ROOM corner
      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
      * name; the anchored edges are flush with the viewport and take no corner). */
     :where([data-slot="sheet-content"]) {

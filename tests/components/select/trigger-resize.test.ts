@@ -34,7 +34,7 @@ it("asks once a resize for each trigger, and stops when the triggers leave", asy
     });
     const wrapper = mount(Host, { attachTo: document.body });
     const triggers = wrapper.findAll('[data-slot="select-trigger"]');
-    const oneLine = () => triggers.filter((t) => t.classes().includes("[&>span]:line-clamp-1")).length;
+    const oneLine = () => triggers.filter((t) => !t.classes().some((name) => name.includes("-webkit-line-clamp"))).length;
     expect(triggers).toHaveLength(30);
     expect(oneLine()).toBe(0);
 
@@ -64,7 +64,7 @@ it("keeps its last answer while its tab is off the page, and asks when the tab i
     });
     const wrapper = mount(Host, { attachTo: document.body, props: { shown: true } });
     const trigger = wrapper.find('[data-slot="select-trigger"]').element;
-    const oneLine = () => trigger.classList.contains("[&>span]:line-clamp-1");
+    const oneLine = () => !trigger.className.includes("-webkit-line-clamp");
     expect(oneLine()).toBe(false);
 
     await wrapper.setProps({ shown: false });
