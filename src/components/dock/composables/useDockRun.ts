@@ -321,9 +321,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const rtl = !v && getComputedStyle(run).direction === "rtl";
         const [lo, hi] = rtl ? [-max, 0] : [0, max];
         const now = scrollPos(run);
-        // Less the translate the carrier holds the seat by mid-travel: the snap position is the
-        // seat's place in the layout, not where it paints on the way there.
-        const held = seatHolding(run, seat)?.style.getPropertyValue("translate").split(" ") ?? [];
+        // Less the translate the seat travels by (useDockGlass): the snap position is the seat's
+        // place in the layout, not where it paints on the way there.
+        const holder = seatHolding(run, seat);
+        const held = holder ? getComputedStyle(holder).getPropertyValue("translate").split(" ") : [];
         let to = now + offset / (k > 0 ? k : 1) - (Number.parseFloat(held[v ? 1 : 0] ?? "") || 0);
         // An even whole-seat window rests its seats at their starts (run.css), a
         // pitch apart from the run's start, so the current seat rests in the nearer middle slot.

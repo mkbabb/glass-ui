@@ -359,6 +359,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         }
         const piecesWas = new Map([...was.pieces].map(([key, b]) => [key, where(key, b)!]));
         const boxWas = new Map([...was.boxes].map(([el, b]) => [el, where(el, b)!]));
+        // A seat with no course of its own is drawn where its row has got to.
+        const row = port && was.boxes.get(port);
+        const rowNow = port && boxWas.get(port);
+        if (travel && row && rowNow)
+            for (const s of was.seats)
+                if (!travel.now(s)) boxWas.set(s, { at: was.boxes.get(s)!.map((x, i) => x + rowNow.at[i % 2]! - row[i % 2]!) as Box, v: rowNow.v && [0, 1, 0, 1].map((i) => rowNow.v![i]!) });
         const deepOf = (s: Scene) => (s.pieces.get("glass")![3 - axis()]! - s.pieces.get("glass")![1 - axis()]!) / 2;
         const cornerWas = travel?.now("corner")?.at ?? [was.corner === ROUND ? deepOf(was) : was.corner];
         const shown = armed;
@@ -469,6 +475,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 if (!swaps) parts.push({ el, at: (r) => shift(r(el)[0]! - end[0], r(el)[1]! - end[1]) });
             }
         }
+        // A side dock's run is where it is laid throughout, and its seats are drawn from there.
+        const laidRun = o.run.value && to.boxes.get(o.run.value);
+        if (laidRun && !courses.has(o.run.value)) courses.set(o.run.value, { from: laidRun, to: laidRun });
         // The seats of an open run: what stays glides, what joins or leaves fades where it stands.
         if (open && !swaps) changeSeats(was, to, boxWas, course, parts, reduced);
 
@@ -524,8 +533,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     function changeSeats(
         was: Scene,
         to: Scene,
-        boxWas: Map<HTMLElement, { at: Box }>,
-        course: (key: unknown, from: { at: readonly number[] }, end: readonly number[]) => void,
+        boxWas: Map<HTMLElement, { at: Box; v?: number[] }>,
+        course: (key: unknown, from: { at: readonly number[]; v?: readonly number[] }, end: readonly number[]) => void,
         parts: Part[],
         reduced: boolean,
     ): void {
@@ -545,8 +554,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 dip(s, at[0] - rel[0], at[1] - rel[1], 0.5);
                 continue;
             }
-            course(s, { at }, rel);
-            parts.push({ el: s, at: (r) => shift(r(s)[0]! - rel[0], r(s)[1]! - rel[1]) });
+            // In the dock's frame, as every length is: the next change reads it there (`where`).
+            course(s, from, end);
+            parts.push({ el: s, at: (r) => shift(r(s)[0]! - end[0] - r(run)[0]! + runTo[0], r(s)[1]! - end[1] - r(run)[1]! + runTo[1]) });
         }
         // What takes the place of what left changes in place.
         for (const s of joined) if (!left.some((l) => near(was.boxes.get(l)!, to.boxes.get(s)!))) fade(s, 0, 1, 0, 120);
