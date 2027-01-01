@@ -4,6 +4,7 @@ export { default as LabeledSlider } from "./LabeledSlider.vue";
 export { default as LabeledSwitch } from "./LabeledSwitch.vue";
 export type {
     LabeledFieldCommonProps,
+    LabeledFieldControlAlign,
     LabeledFieldErrorLive,
     LabeledFieldLayout,
     LabeledFieldProps,

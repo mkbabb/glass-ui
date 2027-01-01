@@ -5,6 +5,13 @@ import type { SwitchProps } from "../switch";
 
 export type LabeledFieldLayout = "default" | "horizontal";
 export type LabeledFieldErrorLive = "off" | "polite" | "assertive";
+/**
+ * Where a Switch or a Checkbox stands in a `horizontal` field 36rem wide or more: `"start"`,
+ * the default, at the start of the control's column, in line with the fields above and below
+ * it; `"end"`, at the end of the line. Under 36rem it stands at the line's end either way.
+ * No other control reads it.
+ */
+export type LabeledFieldControlAlign = "start" | "end";
 
 export interface LabeledFieldCommonProps {
     label: string;
@@ -25,6 +32,7 @@ export interface LabeledFieldProps extends LabeledFieldCommonProps {
      * through `aria-labelledby` (the slot's `labelledBy`) instead.
      */
     controlLabelable?: boolean;
+    controlAlign?: LabeledFieldControlAlign;
 }
 
 export interface LabeledFieldSlotProps {
@@ -57,4 +65,5 @@ export type LabeledSliderProps = Omit<SliderProps, "class" | "modelValue"> &
 export type LabeledSwitchProps = Omit<SwitchProps, "class" | "modelValue"> &
     LabeledFieldCommonProps & {
         modelValue?: boolean;
+        controlAlign?: LabeledFieldControlAlign;
     };

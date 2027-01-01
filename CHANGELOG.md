@@ -5,6 +5,39 @@
 A major on 11.8.1: the look is 11.8.1's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
 
+### Since 12.0.0-rc.1
+
+Nine sites were moved to rc.1 in copies. This is what they found, cured, and two names more that leave.
+
+- **Seats stay on the screen.** When an open dock's seats changed twice quickly, each set out from off the
+  screen and travelled back. A row that fits could scroll by up to 20 px meanwhile.
+- **A side dock whose rows hold words keeps one row's round corner.** It was drawn as an oval and cut the words.
+- **A side dock with a pad of its own at its sides shows its last place.** It hid it though there was room.
+- **A dock that mounts in a growing Dialog has its glass whole.** It was drawn short of its own box, and stayed so.
+- **A side dock of tools folds to the seat its face shows, or to its first.** It folded to whichever tool was on.
+- **A switch that is off looks available in a dock of buttons.** It was drawn at 70%. Only the pages beside the one
+  you are on are quieter now.
+- **A menu from a dock fits a phone.** A long button's name made it wider than the window. The name ends in an ellipsis.
+- **A quick second press on a dock's button chooses nothing in what has opened under it.** For half a second it is the
+  button's, and closes it.
+- **A menu, a Popover or a Select with a `reference` in its dock grows from that box.** It didn't grow.
+- **`--dock-icon-glyph` is 28 px outside a dock**, from 36: `--dock-icon-glyph-ratio` is 0.7 on `:root`, as in a dock,
+  and what a dock opens carries the dock's own. A `DarkModeToggle` with `size="dock"` outside a dock draws its icon that
+  size.
+- **A disabled primary Button reads in dark.** Its words were pale on honey.
+- **`--overlay-inline-cap` sets how wide a Popover may be.** rc.1 held one to 21rem whatever you set.
+- **One Escape closes a Sheet, a Dialog or a Popover with a `Command` standing in it.** The first used to close a list
+  that stayed in view. An `escapeKeyDown` listener on the list can still keep the key.
+- **`LabeledField` and `LabeledSwitch` take `controlAlign`.** With `"end"` a Switch or a Checkbox in a horizontal field
+  stands at the line's end at every width. Without it, it does so under 36rem, as before.
+- **A Sheet opens in jsdom**, which has no `IntersectionObserver`.
+- **`supportsScrollTimeline` and `supportsViewTimeline` are in `/motion-core`** as well as the root.
+- **A StatusDot with no hue, `idle` or `unknown`, takes the muted ink as it is.** Mixed with itself, a site's own
+  `color-mix` there ended the page in WebKit build 2311.
+- **`Constellation`'s `backgroundInteractive` is removed.** `pointerReactive`, on by default, does the same.
+- **The classes and tokens that thinned a held plate are removed**: `.glass-grasp-carrier` and the `--glass-grasp-*`
+  names. No part of glass used them.
+
 ### The dock
 
 The dock is drawn again. MIGRATION.md's _The dock_ moves a site, and lists every name that left.
@@ -48,6 +81,8 @@ The dock is drawn again. MIGRATION.md's _The dock_ moves a site, and lists every
   seats only. Opened by a key, it gives the focus to the chosen place. One with `#persistent` or
   `#persistent-end` folds to its own box.
 - **A folded dock with nothing to show shows three dots.** It was an empty circle.
+- **A dock with no `#collapsed` face stays open on a screen that can't hover**, since a tap could not open it.
+  It folded there before. With a `#collapsed` face it still does.
 - **A menu's trigger draws an arrow** in a dock's row, as a select's does: `DockTrigger` with
   `for="dropdown"`.
 - **A count on a seat takes no width:** put it in an element with `data-count`. It lies inside
@@ -80,7 +115,7 @@ Known faults:
 ### Stylesheets
 
 - **`@mkbabb/glass-ui/styles` is the foundation alone**, 31,781 bytes gzipped, from 60,833 in 11.7.0. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A Button brings 2,884 bytes more. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
-- **What each entry loads now counts its stylesheet**, so these grew since 11.7.0, in gzipped bytes: the package root by 12,897, `/easing` 10,273, `/dock-trigger` 8,939, `/select` 6,765, `/toast` 6,057, `/slider` 5,660, `/sheet` 5,311, `/labeled-field` 5,211, `/tabs` 4,059, `/dialog` 3,531, `/menu` 3,429, `/command` 3,293, `/chip` 3,136, `/tooltip` 2,935, `/configurator` 2,049, `/expandable-container` 1,546, `/card` 1,322, `/dark-mode-toggle` 1,129, `/popover` 1,087 and `/alert` 1,069; the rest by under 1,000, or they shrank. Of `/select`, `/toast` and `/tooltip`, 2,742, 4,349 and 2,935 bytes are script: how every overlay stacks, holds and closes, in one file they share.
+- **What each entry loads now counts its stylesheet**, so these grew since 11.7.0, in gzipped bytes: the package root by 12,897, `/easing` 10,273, `/dock-trigger` 8,939, `/select` 6,765, `/toast` 6,057, `/slider` 5,660, `/sheet` 5,311, `/labeled-field` 5,211, `/tabs` 4,059, `/dialog` 3,531, `/menu` 3,429, `/command` 3,293, `/chip` 3,136, `/tooltip` 2,935, `/configurator` 2,049, `/expandable-container` 1,546, `/card` 1,322, `/dark-mode-toggle` 1,129, `/popover` 1,087 and `/alert` 1,069; the rest by under 1,000, or they shrank. Of `/select`, `/toast` and `/tooltip`, 2,742, 4,349 and 2,935 bytes are script: how every overlay stacks, holds and closes, in one file they share. Two sites that moved from 11.4.2 load 2% and 4% more script in all, gzipped: 1,472 KB to 1,507, and 758 to 787.
 - **Your rules win over a part's stylesheet.** Every rule in it, and every component class of `styles`, is in `@layer components.glass`, so a rule of yours in `@layer components` or in no layer wins at any weight, before the part's sheet or after it. What a part sets with a utility class of its own, such as a Badge's weight, still beats `@layer components`, as it did: change it with a class on the part or a rule in no layer. The Slider's rules were outside every layer and are in it now, so a class you pass to a Slider takes effect.
 - **Tailwind has nothing to scan in glass.** Each part's sheet carries its own utilities, compiled. Take out every `@source` line that points into the package.
 - **Each part's sheet has an export**, `@mkbabb/glass-ui/styles/<part>`, for a shadow root or a sheet you build by hand.

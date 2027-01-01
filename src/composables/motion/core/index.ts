@@ -82,6 +82,8 @@ export * from "../pointer/pointerFieldMappings";
 // bearing `/motion` barrel; the dock-search consumer reaches it here. The CONTINUOUS
 // `useScrollProgress` + the ToC `useScrollTracker` remain separate consumers.
 export * from "../scroll/useScrollTrigger";
+// Whether the engine runs a scroll() or a view() timeline. No imports.
+export { supportsScrollTimeline, supportsViewTimeline } from "../scroll/supportsCssTimeline";
 // A floating bar's collapse, as a state: `data-collapsed`, set once per change of scroll
 // direction over useScrollTrigger, and played by `.scroll-chrome`. Off unless the page asks
 // for it (`collapseOnScroll`). It imports `vue` only.

@@ -52,6 +52,8 @@ interface Layer {
     role: OverlayRole;
     element: () => Element | null;
     modal: () => boolean;
+    /** Whether it leaves Escape to the overlay under it. */
+    passes: () => boolean;
     /** Whether the key is this overlay's to take. */
     claims: (event: KeyboardEvent) => boolean;
     ask: (event: KeyboardEvent) => void;
@@ -106,6 +108,11 @@ function onKeydown(event: KeyboardEvent): void {
         // A submenu that isn't drawn, or a surface on its way out, leaves the key to the next.
         if (!el?.isConnected || layerOf(el).matches('[data-state="closed"]')) continue;
         if (strangerAbove(layerOf(el)) || !layer.claims(event)) return;
+        if (layer.passes()) {
+            layer.ask(event);
+            if (event.defaultPrevented) return;
+            continue;
+        }
         const beside =
             OVERLAYS[layer.role].host === "top" &&
             !layer.modal() &&
@@ -264,6 +271,9 @@ export function useOverlayLayer(o: {
     /** What opened it, or what it is placed against. Where that says nothing, its place is
      *  read from where its component is written. */
     trigger?: () => unknown;
+    /** True for a part that stands in the page for as long as it is there, a palette's list:
+     *  Escape has nothing of it to close, so inside another overlay it closes that one. */
+    stands?: () => boolean;
     /** False for a key that isn't this overlay's to take. */
     claims?: (event: KeyboardEvent) => boolean;
     /** Whether it is round what it holds. Default always; an ExpandableContainer is only
@@ -364,6 +374,7 @@ export function useOverlayLayer(o: {
         role: o.role,
         element,
         modal: () => o.modal?.() ?? false,
+        passes: () => (o.stands?.() ?? false) && !!parent?.element(),
         claims: (event) => o.claims?.(event) ?? true,
         ask: (event) => {
             asked = event;

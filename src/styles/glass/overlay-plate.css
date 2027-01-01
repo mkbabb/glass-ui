@@ -169,11 +169,12 @@
         min-inline-size: var(--overlay-min-width);
     }
 
-    /* The PANEL role — a body. It is as wide as its content, up to 21rem and never past
-       the inline bound above. */
+    /* The PANEL role — a body. It is as wide as its content, up to 21rem, or to the
+       `--overlay-inline-cap` a site sets on it, and never past the room reka measured. */
     .glass-overlay-plate[data-glass-reveal="overlay"] {
+        --overlay-inline-cap: 21rem;
         inline-size: max-content;
-        max-inline-size: min(21rem, var(--overlay-inline-cap));
+        max-inline-size: min(var(--overlay-inline-cap), var(--reka-popper-available-width, 100dvw));
     }
 
     /* The HINT role — an annotation. Its pad is the register's

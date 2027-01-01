@@ -2,8 +2,8 @@
 // the focus a Sheet moves as it opens, as a dismissal, and the list left until a key was typed.
 import { mount } from "@vue/test-utils";
 import { expect, it } from "vitest";
-import { defineComponent, nextTick } from "vue";
-import { Command, CommandInput, CommandItem, CommandList } from "@glass/components/command";
+import { defineComponent, nextTick, ref } from "vue";
+import { Command, CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
 import { Dialog, DialogTitle } from "@glass/components/dialog";
 import { SheetContent } from "@glass/components/sheet";
 
@@ -58,4 +58,31 @@ it("opens in a Sheet with its list, whatever the Sheet focuses first", async () 
     await wait(30);
     expect(rows()).toBe(1);
     wrapper.unmount();
+});
+
+it.each(["Sheet", "CommandDialog with no open"])("one Escape closes the %s it stands in, and its own listener can keep it", async (where) => {
+    for (const keep of [false, true]) {
+        const inside = `<CommandInput /><CommandList @escape-key-down="asked"><CommandItem value="a">A</CommandItem></CommandList>`;
+        const open = ref(true);
+        const wrapper = mount(
+            defineComponent({
+                components: { ...parts, CommandDialog },
+                setup: () => ({ open, asked: (event: Event) => keep && event.preventDefault() }),
+                template:
+                    where === "Sheet"
+                        ? `<Dialog v-model:open="open"><SheetContent><DialogTitle>Find</DialogTitle><Command>${inside}</Command></SheetContent></Dialog>`
+                        : `<CommandDialog default-open title="Find" @update:open="open = $event">${inside}</CommandDialog>`,
+            }),
+            { attachTo: document.body, global: { stubs: { teleport: false } } },
+        );
+        await wait(30);
+        const field = document.querySelector<HTMLElement>("[role='combobox']")!;
+        field.focus();
+        field.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        await wait(5);
+        expect(open.value, `kept: ${keep}`).toBe(keep);
+        open.value = false;
+        await wait(5);
+        wrapper.unmount();
+    }
 });

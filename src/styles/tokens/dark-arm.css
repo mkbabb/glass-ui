@@ -268,7 +268,7 @@
        rung, and every rung follows it, because the rungs are arithmetic on the base; the
        step is the light arm's.
 
-       (The state veils are the exception, and they are governed elsewhere: a grasp or
+       (The state veils are the exception, and they are governed elsewhere: a
        selection veil moves AWAY from the plate, which in dark means lighter. That is a
        STATE law, not the medium's.) */
     --glass-veil-ink:  oklch(0.17 0.03 70);
@@ -276,7 +276,6 @@
     /* The bound (tokens/glass.css): over white the muted ink reads 4.9:1 and the plate
        OKLab L 0.40. A higher base is the bound. */
     --glass-bound: max(0.77, var(--glass-veil-base));
-    --_glass-veil-floor: 0;
 
     /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
        per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a

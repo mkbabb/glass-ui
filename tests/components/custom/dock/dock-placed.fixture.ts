@@ -1,9 +1,10 @@
 // The page the placed-dock witness reads: a folded bar in a wrapper as wide as the bar, which the
-// page centres, with a menu among the seats it keeps; and a dock of places with a strip.
+// page centres, with a menu among the seats it keeps; a dock of places with a strip; and docks
+// whose separator ends a region, or ends an element of the page's inside one.
 
 import "../../presentations/presentations.fixture.css";
 import { createApp, h, nextTick, ref } from "vue";
-import { DockControl, GlassDock } from "@glass/components/dock";
+import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
 import { DockTrigger } from "@glass/components/dock/trigger";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@glass/components/menu";
 import { SegmentedTabs } from "@glass/components/tabs";
@@ -49,6 +50,14 @@ export function mount(): void {
                 h(SegmentedTabs, { modelValue: "a", "aria-label": "Span", options: ["a", "b", "c"].map((value) => ({ value, label: value.toUpperCase() })) }),
             ]),
         ]),
+        ...["inner", "own"].map((id, i) =>
+            h("div", { style: `position: fixed; top: ${120 + i * 70}px; left: 16px` }, [
+                h(GlassDock, { id, collapse: false, "aria-label": id }, {
+                    persistent: () => (i ? [place("Lead", 0), h(DockSeparator)] : [h("span", { style: "display: flex; align-items: center" }, [place("Lead", 0), h(DockSeparator)]), place("Table", 0)]),
+                    default: () => ["Plan", "Maps"].map(place),
+                }),
+            ]),
+        ),
         h("div", { style: "height: 3000px; padding-top: 400px; padding-left: 40px" }, [
             h("div", { id: "stuck", style: "position: sticky; top: 200px; width: fit-content" }, [
                 h(GlassDock, { id: "rail", collapse: false, orientation: "vertical", "aria-label": "Rail" }, () => seats.value.map(place)),

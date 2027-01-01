@@ -62,6 +62,12 @@ it(`${engineName}: a Switch stays on its name's line`, async () => {
         expect(at("wide").start).toBeCloseTo(at("wideInput").start, 0);
         expect(at("wideError").start).toBeCloseTo(at("wideInput").start, 0);
         expect(at("wideError").error!.start).toBeCloseTo(at("wideInput").start, 0);
+        // `controlAlign="end"`: the line's end there too, with the error under both.
+        for (const id of ["atEnd", "atEndError"]) {
+            expect(at(id).beside, `${id}: beside its name`).toBe(true);
+            expect(at(id).end, `${id}: at the line's end`).toBeCloseTo(0, 0);
+        }
+        expect(at("atEndError").error).toMatchObject({ below: true, start: 0, width: 720 });
         // A control that holds more than the mark is a column, stacked under its name or beside it.
         for (const id of ["Input", "Text", "Marks"]) {
             expect(at(`more${id}`).beside, `${id}: stacks on a phone`).toBe(false);

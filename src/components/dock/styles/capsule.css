@@ -21,17 +21,17 @@
         --_dock-pad: var(--dock-pad-collapsed);
     }
     .dock-persistent-end > .dock-separator:first-child,
-    .dock-persistent-start .dock-separator:last-child {
+    .dock-persistent-start > .dock-separator:last-child {
         display: none;
     }
-    .glass-dock > :is(.dock-capsule, .dock-persistent-end:has(.dock-separator:first-child), .dock-persistent-start:has(.dock-separator:last-child)) {
+    .glass-dock > :is(.dock-capsule, .dock-persistent-end:has(> .dock-separator:first-child), .dock-persistent-start:has(> .dock-separator:last-child)) {
         padding: calc(var(--dock-pad-collapsed) * var(--_down)) calc(var(--dock-pad-collapsed) * var(--_across));
     }
-    .glass-dock.glass-dock.glass-dock > :is(.dock-capsule, .dock-persistent-end:has(.dock-separator:first-child)).dock-persistent {
+    .glass-dock.glass-dock.glass-dock > :is(.dock-capsule, .dock-persistent-end:has(> .dock-separator:first-child)).dock-persistent {
         margin-block-start: calc(var(--_dock-part) * var(--_down));
         margin-inline-start: calc(var(--_dock-part) * var(--_across));
     }
-    .glass-dock > .dock-persistent-start:has(.dock-separator:last-child) {
+    .glass-dock > .dock-persistent-start:has(> .dock-separator:last-child) {
         margin-block-end: calc(var(--_dock-part) * var(--_down));
         margin-inline-end: calc(var(--_dock-part) * var(--_across));
     }
@@ -39,7 +39,7 @@
         padding-block-end: calc(var(--dock-padding-block) * var(--_across));
         padding-inline-end: calc(var(--dock-padding-inline) * var(--_down));
     }
-    .glass-dock.glass-dock:has(> .dock-persistent-start .dock-separator:last-child) {
+    .glass-dock.glass-dock:has(> .dock-persistent-start > .dock-separator:last-child) {
         padding-block-start: calc(var(--dock-padding-block) * var(--_across));
         padding-inline-start: calc(var(--dock-padding-inline) * var(--_down));
     }
@@ -53,14 +53,14 @@
                 margin: 0;
             }
         }
-        &:not(:has(> .dock-persistent-end)):has(> .dock-persistent-start .dock-separator:last-child) {
+        &:not(:has(> .dock-persistent-end)):has(> .dock-persistent-start > .dock-separator:last-child) {
             padding-block-end: calc(var(--dock-padding-block) * var(--_across));
             padding-inline-end: calc(var(--dock-padding-inline) * var(--_down));
             & > .dock-persistent-start.dock-persistent {
                 margin: 0;
             }
         }
-        &:has(> .dock-persistent-start .dock-separator:last-child):has(> .dock-persistent-end > .dock-separator:first-child) {
+        &:has(> .dock-persistent-start > .dock-separator:last-child):has(> .dock-persistent-end > .dock-separator:first-child) {
             & > .dock-persistent-start.dock-persistent {
                 margin: 0;
             }
@@ -69,7 +69,7 @@
                 margin-inline: calc(var(--_dock-gap) * var(--_across)) 0;
             }
         }
-        &:has(> .dock-persistent-end > .dock-separator:first-child, > .dock-persistent-start .dock-separator:last-child) > .dock-controls {
+        &:has(> .dock-persistent-end > .dock-separator:first-child, > .dock-persistent-start > .dock-separator:last-child) > .dock-controls {
             margin: 0;
         }
     }
@@ -78,7 +78,7 @@
         margin-block-end: calc(max(0px, var(--dock-run-reserve-block) - var(--_dock-pad)) * var(--_down));
         margin-inline-end: calc(max(0px, var(--dock-run-reserve-inline) - var(--_dock-pad)) * var(--_across));
     }
-    .glass-dock.glass-dock > .dock-persistent-start:has(.dock-separator:last-child) + .dock-controls {
+    .glass-dock.glass-dock > .dock-persistent-start:has(> .dock-separator:last-child) + .dock-controls {
         margin-block-start: calc(max(0px, var(--dock-run-reserve-block) - var(--_dock-pad)) * var(--_down));
         margin-inline-start: calc(max(0px, var(--dock-run-reserve-inline) - var(--_dock-pad)) * var(--_across));
     }

@@ -207,7 +207,7 @@ table — every other `(response, ζ)` read derives via `springPreset(name)`:
 > STRUCK rather than corrected, because `dock/constants.ts:11-14` already derives it and a second
 > printed copy can only drift again.
 >
-> **Four entries adjacent to it are FALSIFIED on disk by this same seat, and are STRUCK here with
+> **Two entries adjacent to it are FALSIFIED on disk by this same seat, and are STRUCK here with
 > their detectors rather than left standing. They are not this wave's to re-author** — the
 > positive rewrite of this §P7 list belongs to **#61 W-DOC-TRUTH**, which already carries #46's
 > routed sweep:
@@ -218,9 +218,6 @@ table — every other `(response, ζ)` read derives via `springPreset(name)`:
 >   `ScrubberTimeline.vue`~~ · detector: `find src demo -name 'ScrubberTimeline*'` → empty;
 >   `grep -rn 'HEAD_SPRING\|TIMELINE_HEAD' src/` → empty. `springPresets.ts:128-131` records the
 >   legs as *"GONE with their SFC"*, the redesigned Timeline riding `springPreset("dock")`.
-> - ~~`useSpringPress (0.25, 0.7)`~~ · detector: `useSpringPress.ts:22,77-78` — the default is
->   `PRESS.response` / `PRESS.dampingFraction` where `const PRESS = springPreset("press")`
->   `= {0.20, 0.80}`. It is a DERIVED default, not a hand pair, and the printed one is neither.
 > - `useSpring (0.5, 0.86)` is the ONE entry that survives verification: `useSpring.ts:119-120`.
 >
 > One further finding, RECORDED not cured (it is #61's, and it is structural rather than a

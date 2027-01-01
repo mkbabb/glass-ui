@@ -74,7 +74,8 @@ const listName = computed(() => {
 /* A PALETTE THAT STANDS IN THE PAGE KEEPS ITS LIST. reka takes a press beside the list, and
  * the focus a Sheet moves as it opens, for a dismissal; the list then left the page and only
  * typing brought it back. The site's listeners hear both first. Escape and a pick do close
- * it, and `update:open` says so, but its rows stay where they stand. */
+ * it, and `update:open` says so, but its rows stay where they stand. Inside a Sheet, a Dialog
+ * or a Popover, Escape closes that one, and at the first press. */
 const stands = inject(COMMAND_STANDS, () => false);
 function onInteractOutside(event: PointerDownOutsideEvent | FocusOutsideEvent): void {
     emit("interactOutside", event);
@@ -83,6 +84,7 @@ function onInteractOutside(event: PointerDownOutsideEvent | FocusOutsideEvent): 
 const layer = useOverlayLayer({
     role: "menu",
     raised: () => false,
+    stands,
     open: () => comboboxRoot?.open.value ?? false,
     element: () => unrefElement(listRef),
     emit: (event) => emit("escapeKeyDown", event),

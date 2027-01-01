@@ -54,13 +54,9 @@
        `::before` inherits it: an element with no corner is clipped square. `overflow: hidden` stays FORBIDDEN (it would
        clip the focus ring).
 
-       IT IS ALSO A BACKDROP-ROOT FORMER, which is why these four rungs are not
-       graspable as they stand: a `backdrop-filter` samples only as far back as its
-       backdrop root, so a grasp carrier (glass/grasp.css) mounted inside a
-       `contain: paint` surface would blur exactly nothing, at full opacity, looking
-       like a mount defect. A rung that wants the register must stand this down under
-       the same carrier gate the register's other hosts use — the discovery arm in
-       tests/styles/glass-subtlety.test.ts reds on a mount that does not. */
+       IT IS ALSO A BACKDROP-ROOT FORMER: a `backdrop-filter` samples only as far back as
+       its backdrop root, so one inside a `contain: paint` surface blurs that surface and
+       not the page behind it. */
     .glass-wash,
     .glass-quiet,
     .glass-resting,
