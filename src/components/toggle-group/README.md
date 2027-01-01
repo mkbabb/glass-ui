@@ -18,6 +18,11 @@ you put there; text that a component of yours renders with no element round it i
 A label that is cut keeps its whole text for a screen reader; give the item a Tooltip if
 people need to read the rest.
 
+## Your own look for a chosen item
+
+Read `[aria-checked="true"]` (`type="single"`) or `[aria-pressed="true"]` (`type="multiple"`). A
+Tooltip or Popover trigger round an item writes its own `data-state` over the item's.
+
 ## Tiles
 
 ```vue

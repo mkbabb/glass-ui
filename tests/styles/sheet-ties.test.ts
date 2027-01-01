@@ -16,7 +16,7 @@ const HARMLESS: Record<string, string> = {
     ".glass-menu-row.glass-menu-row x .interactive-item:hover": "the row under a pointer is highlighted, and that rule weighs more",
     ".glass-menu-row[aria-current=page] x .interactive-item:hover": "as above",
     ".toggle-group__item x .control-surface": "nothing in an item reads --glass-floor-fill",
-    ".toggle-group__item[data-state=on]:hover:not(:disabled) x .control-surface:hover:not(:disabled,[data-disabled])": "an item draws no fill of the surface's",
+    ".toggle-group__item:is([aria-checked=true], [aria-pressed=true]):hover:not(:disabled) x .control-surface:hover:not(:disabled,[data-disabled])": "an item draws no fill of the surface's",
 };
 
 const LONGHANDS: Record<string, string[]> = {

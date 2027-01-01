@@ -112,11 +112,11 @@
         stroke-linejoin: round;
     }
 
-    .toggle-group__item[data-state="on"]:not([data-shape="cell"]) svg[stroke="currentColor"] {
+    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):not([data-shape="cell"]) svg[stroke="currentColor"] {
         stroke-width: var(--glyph-stroke-on);
     }
 
-    .toggle-group__item[data-state="on"]:not([data-shape="cell"]) svg[fill="currentColor"]:not([stroke]) {
+    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):not([data-shape="cell"]) svg[fill="currentColor"]:not([stroke]) {
         stroke-width: calc(var(--glyph-stroke-on) - 2);
     }
 
@@ -183,8 +183,11 @@
        THE FILL IS THE BACKGROUND COLOUR, so a site's own `background-color` on a pressed item
        replaces it. The register's hover wash, an image over the fill, stays clear on an item
        that is on. An item that is off takes that wash under a pointer
-       (glass/control-surfaces.css). */
-    .toggle-group__item[data-state="on"] {
+       (glass/control-surfaces.css).
+
+       THE CHOICE IS READ FROM THE ARIA the group writes, since a Tooltip or Popover trigger
+       around an item writes its own `data-state` over the item's. */
+    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
         --_on-fill: 20%;
         --_on-step: 0%;
         --_on-ink: oklch(
@@ -203,7 +206,7 @@
         color: var(--_on-ink);
     }
 
-    :where(.dark) .toggle-group__item[data-state="on"] {
+    :where(.dark) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
         --_on-fill: 13%;
         --_on-ink: oklch(
             from var(--toggle-tint, var(--foreground)) max(l, 0.9) min(c, 0.1) h / 1
@@ -213,28 +216,28 @@
 
     /* Seated in a dark plate over a bright ground the item stands on a mid tone, so the
        words go nearer white. */
-    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
+    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
         --_on-ink: oklch(
             from var(--toggle-tint, var(--foreground)) max(l, 0.94) min(c, 0.08) h / 1
         );
     }
 
-    .toggle-group__item[data-state="on"]:hover:not(:disabled) {
+    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
         --_on-step: var(--_on-hover, 4%);
         --control-surface-fill: transparent;
     }
 
-    .toggle-group__item.toggle-group__item[data-state="on"]:is(:active, [data-glass-press]):not(:disabled) {
+    .toggle-group__item.toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-glass-press]):not(:disabled) {
         --_on-step: var(--_on-hover, 4%);
         --control-surface-fill: transparent;
     }
 
     /* In dark the mark steps 1 % and no more: at 15 % its word falls under 4.5:1 over a white
        ground. Under a press, which goes further, the word is white. */
-    :where(.dark) .toggle-group__item[data-state="on"] {
+    :where(.dark) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
         --_on-hover: 1%;
     }
-    :where(.dark) .toggle-group__item[data-state="on"]:is(:active, [data-glass-press]):not(:disabled) {
+    :where(.dark) .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-glass-press]):not(:disabled) {
         --_on-ink: white;
     }
 
@@ -263,7 +266,7 @@
             box-shadow: none;
         }
 
-        .toggle-group__item[data-state="on"] {
+        .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
             border-color: Highlight;
             background: Highlight;
             color: HighlightText;

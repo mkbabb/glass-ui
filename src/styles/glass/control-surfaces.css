@@ -127,7 +127,7 @@
     }
     /* Under more contrast a control surface that is on (a selected toggle item) draws its rim
        at 55% ink, 3:1. The ink is the item's own (`--_on-rim`, toggle-group/styles.css). */
-    .control-surface[data-state="on"] {
+    .toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) {
         --control-surface-rim: color-mix(
             in oklab,
             var(--_on-rim, var(--foreground)) 55%,
@@ -137,7 +137,7 @@
     /* A field that is not a text box (a Select trigger, the Command field) draws the text
        field's own edge, the perimeter ink (_shared/field/control.css). A toggle item is
        not a field, and carries its on or off state here. */
-    .control-surface:not([data-state="on"], [data-state="off"]) {
+    .control-surface:not(.toggle-group__item) {
         --control-surface-rim: color-mix(
             in oklab,
             var(--foreground) calc(var(--ink-perimeter) * 100%),
@@ -158,7 +158,7 @@
     .toggle-group__item.control-surface {
         --_press: 6%;
     }
-    .toggle-group__item.control-surface:is(:active, [data-glass-press]):not(:disabled, [data-disabled], [data-state="on"]) {
+    .toggle-group__item.control-surface:is(:active, [data-glass-press]):not(:disabled, [data-disabled], [aria-checked="true"], [aria-pressed="true"]) {
         color: var(--foreground);
     }
     /* ONE MARK: an item draws no frame, on or off. The rim is back under more contrast, and
@@ -173,7 +173,7 @@
         }
     }
     @media (hover: hover) {
-        .toggle-group__item.control-surface[data-state="off"]:hover:not(:disabled) {
+        .toggle-group__item.control-surface:is([aria-checked="false"], [aria-pressed="false"]):hover:not(:disabled) {
             color: var(--foreground);
         }
     }
@@ -194,7 +194,7 @@
         --glass-rim-top: 0 0 #0000;
         --glass-rim-bottom: 0 0 #0000;
     }
-    :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
+    :is([data-seats], .glass-dock) .toggle-group__item:is([aria-checked="false"], [aria-pressed="false"]) {
         --control-surface-rim: transparent;
     }
 

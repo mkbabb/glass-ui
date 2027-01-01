@@ -395,7 +395,9 @@ describe("W-TOGGLE-ROW — the selection row", () => {
     // unselected chip is untouched.
     it("the selected chip carries its fill and its weight, and the register its on rim under more contrast", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
-        const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+        const on = css.match(/\.toggle-group__item:is\(\[aria-checked="true"\], \[aria-pressed="true"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
+        // the choice is the ARIA's: a trigger round an item writes its own `data-state` on it
+        expect(css).not.toContain("[data-state=");
         // the fill is the background colour, so a site's own replaces it; a site's
         // `--toggle-tint` stands in for the ink
         expect(on).toContain("--_on-fill: 20%;");
@@ -404,13 +406,14 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         expect(on).toContain("color: var(--_on-ink);");
         // the rim is the register's on rim, a registered colour (control-surfaces.css)
         const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
-        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
+        expect(register).toContain('.toggle-group__item:is([aria-checked="true"], [aria-pressed="true"]) { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
         expect(register).toContain("@media not (prefers-contrast: more) { .toggle-group__item.control-surface[data-state] { --control-surface-rim: transparent; } }");
+        expect(register).not.toMatch(/\[data-state="(?:on|off)"\]/);
         // the weight is a stroke, so a chosen word keeps its width
         expect(on).not.toContain("font-weight");
         expect(on).toContain("-webkit-text-stroke-color: var(--_on-ink);");
         // dark takes a lighter fill and lifts the inks
-        const dark = css.match(/\.dark\)[^{]*data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+        const dark = css.match(/\.dark\)[^{]*aria-pressed="true"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
         expect(dark.trim()).toMatch(/^--_on-fill: 13%;\s*--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
     });
 
