@@ -382,6 +382,7 @@ const subpathRuntimeExports = [
     // `constants` (DAMPING/SNAP_THRESHOLD) is duplicate-exported on both.
     { subpath: "motion-core", surface: MotionCore, name: "useScrollProgress" },
     { subpath: "motion-core", surface: MotionCore, name: "useRAFLoop" },
+    { subpath: "motion-core", surface: MotionCore, name: "supportsViewTimeline" },
     { subpath: "motion-core", surface: MotionCore, name: "useReducedMotion" },
     { subpath: "motion-core", surface: MotionCore, name: "readReducedMotion" },
     { subpath: "motion-core", surface: MotionCore, name: "useIntersectionPause" },
