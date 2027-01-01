@@ -313,7 +313,12 @@ const MAX_MODULEPRELOADS = 68;
 //    620,316 B in the same 66 files, on a fresh demo build of 515febfe9; 584,602 B before the
 //    growing went in. The shell's own menu, Select and Dialog load what they grow with.
 //    SO: the byte ceiling is rebound to 608 KiB = 622,592 B, 2,276 B over the graph.
-const MAX_EAGER_JS_BYTES = 608 * 1024;
+// ── [2026-12-31 · 12.0.0-dock.6, the new dock on 11.6.1] 608 -> 612 KiB.
+//    MEASURED on a fresh `dist-demo/`: 61 + 1 = 62 files / 624,694 B, 2,102 B past 608 KiB. The
+//    graph was 620,316 B at 11.6.0's growing. The demo's two docks mount at boot, and the new
+//    dock's outline, travel, still rail and lens load with them in the old one's place.
+//    SO: the byte ceiling is rebound to 612 KiB = 626,688 B, 1,994 B over the graph.
+const MAX_EAGER_JS_BYTES = 612 * 1024;
 
 export interface BootGraphViolation {
     file: string;
