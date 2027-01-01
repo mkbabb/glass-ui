@@ -125,7 +125,7 @@ async function remove(event: MouseEvent): Promise<void> {
 }
 
 watchEffect(() => {
-    if (props.removable && !props.removeLabel?.trim()) {
+    if (props.removable && !String(props.removeLabel ?? "").trim()) {
         throw new TypeError("[Chip] removable requires a non-empty removeLabel.");
     }
 });
