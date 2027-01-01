@@ -2,7 +2,7 @@
 // fade (an unlayered rule in the page, `transition: opacity 144ms`), a collapsible dock
 // that a press on its summary unfolds and Escape folds, and a navigation run of four
 // seats whose `aria-current` moves on a press, a Slider, and a Button, a dock of an icon
-// seat and a tab seat, a pressable Card, a SortableList's handle and a Dialog's close
+// seat and a tab seat, a SortableList's handle and a Dialog's close
 // button to hold a press on, all on the same quiet ground. Imports are relative to
 // `src/`, so the file mounts unchanged on an older tree.
 import "../../demo/demo.css";
@@ -10,7 +10,6 @@ import { createApp, h, ref } from "vue";
 import { DialogTrigger } from "reka-ui";
 
 import Button from "../../src/components/button/Button.vue";
-import Card from "../../src/components/card/Card.vue";
 import Dialog from "../../src/components/dialog/Dialog.vue";
 import DialogContent from "../../src/components/dialog/DialogContent.vue";
 import DialogTitle from "../../src/components/dialog/DialogTitle.vue";
@@ -81,7 +80,6 @@ createApp({
                 ),
             ]),
             h("div", { style: "display:flex;align-items:center;gap:24px" }, [
-                h(Card, { selected: false, "data-testid": "r-card", style: "padding:16px 20px" }, () => "Pick"),
                 h(
                     SortableList as never,
                     { items: rows, getId: (r: string) => r, style: "width:160px;padding:0;margin:0" },

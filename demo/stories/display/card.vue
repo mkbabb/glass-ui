@@ -9,7 +9,6 @@ import StoryCode from "../../chassis/code/StoryCode.vue";
 import CardStage from "./card.stage.vue";
 
 const size = ref<CardSize>("md");
-const selected = ref<"no" | "yes">("no");
 
 const snippet = `<script setup lang="ts">
 import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card";
@@ -29,11 +28,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card"
     <StoryPage>
         <template #stage>
             <StoryStage size="tall">
-                <CardStage
-                    :size="size"
-                    :selected="selected === 'yes'"
-                    @update:selected="(v: boolean) => (selected = v ? 'yes' : 'no')"
-                />
+                <CardStage :size="size" />
             </StoryStage>
         </template>
 
@@ -45,14 +40,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@mkbabb/glass-ui/card"
                     :options="[
                         { value: 'md', label: 'Comfortable' },
                         { value: 'sm', label: 'Compact' },
-                    ]"
-                />
-                <StoryVariantRow
-                    v-model="selected"
-                    label="Selected"
-                    :options="[
-                        { value: 'no', label: 'No' },
-                        { value: 'yes', label: 'Yes' },
                     ]"
                 />
             </StoryVariants>

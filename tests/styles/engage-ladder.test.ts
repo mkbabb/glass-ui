@@ -157,7 +157,7 @@ describe("every component declares what it is to a hand", () => {
 
     it("every directory stamps its class on what it renders, and a static one stamps nothing", () => {
         // The dock stamps with its own redesign. A static directory can hold a part of another
-        // class (a selectable Card, a timeline's marks), never the word itself.
+        // class (a tile, a timeline's marks), never the word itself.
         const text = (name: string) => readDirText(join(COMPONENTS, name)).join("\n");
         const bare = Object.entries(ENGAGE_MEMBERS)
             .filter(([name, cls]) => name !== "dock" && cls !== "static")

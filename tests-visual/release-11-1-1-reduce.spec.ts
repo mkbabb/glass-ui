@@ -19,7 +19,7 @@
 //   mark     a navigation run's selected plate moves to a new seat by a cross-fade:
 //            no painted plate travels, and the new seat's plate fades in
 //   press    a pressed control shows its press by colour, not by size: a Button, a dock's
-//            icon seat, a dock's tab seat, a pressable Card, a SortableList handle, a menu
+//            icon seat, a dock's tab seat, a SortableList handle, a menu
 //            row and the plate of a Dialog's close button, each held pressed by a finger at
 //            the phone form (Chromium, through CDP) and by the mouse at the desktop form,
 //            keep scale 1 and their width on every frame of the hold, and the held
@@ -451,7 +451,6 @@ test("press · a pressed control shows its press by colour, not by size, under r
         Button: '[data-testid="r-button"]',
         "icon seat": '[data-testid="r-press-icon"]',
         "tab seat": '[data-testid="r-press-tab"]',
-        "pressable Card": '[data-testid="r-card"]',
         "SortableList handle": '[data-testid="r-handle"]',
     };
     for (const [name, sel] of Object.entries(controls)) reads[name] = await holdPress(page, sel, cdp);

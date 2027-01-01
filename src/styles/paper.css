@@ -192,17 +192,7 @@
    IN THE LAYER, where it has always lived (`card/styles.css`'s own
    `@layer components` before the move). A decoration class does NOT escalate out
    of the cascade to win a fight: unlayered would put this above every component
-   register in the library, and the one register it actually collides with is
-   `<Card>`'s state fill — `.card[role="option"]` (0,2,0) writes the same
-   `background-image` slot to carry hover/selected. In-layer that collision
-   resolves by ordinary specificity (the state fill wins on a card that is BOTH
-   ruled and selectable); unlayered it would resolve by escalation, and the state
-   — the functional half — would be the one silently erased. No site combines
-   them today; the seam is latent and routed (#62, beside the `cartoon-surface`
-   re-home — the plate has exactly one `background-image` slot and both `::before`
-   and `::after` are already spoken for by glass/material.css and
-   glass/grain-overlay.css, so a decoration/state slot contract is that owner's
-   call, not a card-local `:not()`).
+   register in the library that writes the same `background-image` slot.
    ═══════════════════════════════════════════════════════════════════════ */
 @layer components.glass {
     .paper-grid {

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -72,21 +73,23 @@ describe("Card", () => {
         expect(wrapper.classes()).not.toContain("glass-press");
     });
 
-    it("is an OPTION exactly when `selected` is present — presence, not truth", () => {
-        const unselected = mount(Card, { props: { selected: false } });
-        expect(unselected.attributes("role")).toBe("option");
-        expect(unselected.attributes("tabindex")).toBe("0");
-        expect(unselected.attributes("aria-selected")).toBe("false");
-        expect(unselected.attributes("data-selected")).toBeUndefined();
+    it("is never an option: a list's own role, tabindex and state land as written", () => {
+        const attrs = { role: "option", tabindex: "-1", "aria-selected": "true", "data-state": "on" };
+        const option = mount(Card, { attrs });
+        expect(option.attributes()).toMatchObject(attrs);
 
-        const selected = mount(Card, { props: { selected: true } });
-        expect(selected.attributes("role")).toBe("option");
-        expect(selected.attributes("aria-selected")).toBe("true");
-        expect(selected.attributes("data-selected")).toBe("true");
+        const button = mount(Card, { attrs: { role: "button", tabindex: "0" } });
+        expect(button.attributes()).toMatchObject({ role: "button", tabindex: "0" });
 
-        const inert = mount(Card);
-        expect(inert.attributes("role")).toBeUndefined();
-        expect(inert.attributes("aria-selected")).toBeUndefined();
+        // `selected` is no prop, so it lands as any stray attribute does and does nothing.
+        expect(Object.keys(Card.props ?? {})).not.toContain("selected");
+        for (const selected of [true, false]) {
+            const stray = mount(Card, { attrs: { selected } });
+            for (const name of ["role", "tabindex", "aria-selected", "data-selected", "data-engagement"])
+                expect(stray.attributes(name), name).toBeUndefined();
+        }
+        const sheet = readFileSync("src/components/card/styles.css", "utf8");
+        expect(sheet).not.toMatch(/role=|data-selected|--card-fill/);
     });
 });
 

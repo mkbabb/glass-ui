@@ -41,13 +41,14 @@ type CardContract = [
     // [2026-08-09 · BK #66 CLOSE · RT-40-D] ~~`material` / `variant`~~ — both GONE. DAG-RULINGS §4.3 deleted
     // `material` as a re-minted `tier` (it breached the axes.ts membership fence)
     // and the variant axis went with it. Card inherits `tier`/`surface`/`deep`
-    // from `SurfaceProps` and owns `size`/`shadow`/`selected`. Asserted whole:
+    // from `SurfaceProps` and owns `size`/`shadow`. Asserted whole:
     // what it HAS and what it must never re-mint.
     Assert<Has<"tier", CardProps>>,
     Assert<Has<"surface", CardProps>>,
     Assert<Has<"size", CardProps>>,
     Assert<Has<"shadow", CardProps>>,
-    Assert<Has<"selected", CardProps>>,
+    // `selected` left in 12.0.0: a Card is never an option.
+    Assert<Lacks<"selected", CardProps>>,
     Assert<Lacks<"material", CardProps>>,
     Assert<Lacks<"variant", CardProps>>,
 ];

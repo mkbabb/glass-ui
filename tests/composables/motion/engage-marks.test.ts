@@ -139,9 +139,9 @@ describe("the press mark on glass's own parts", () => {
         expect(seen()).toEqual([button]);
     });
 
-    it("a press on a field in a selectable Card marks nothing, and its text the Card", () => {
+    it("a press on a field in a Card that is pressed marks nothing, and its text the Card", () => {
         const wrapper = show(Card, {
-            props: { selected: false },
+            attrs: { "data-engagement": "chosen" },
             slots: { default: () => [h("p", "Words"), h(Input, { "aria-label": "Name" })] },
         });
         point("pointerdown", wrapper.find("input").element);

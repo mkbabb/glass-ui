@@ -15,7 +15,7 @@ const PARTS = [
     'class="button" data-emphasis="secondary"', 'class="button" data-emphasis="quiet"', 'class="button" data-emphasis="text"',
     'class="control-surface"', 'class="interactive-item"', 'class="glass-menu-row"', 'class="glass-chip--interactive"',
     'class="glass-chip__remove"', 'class="glass-corner-affordance"', 'class="select-scroll-button"', 'class="disclosure-group-trigger"',
-    'class="toast-action"', 'class="card" role="option"', 'class="configurator-layer-trigger"',
+    'class="toast-action"', 'class="configurator-layer-trigger"',
     'class="configurator-preset-chip"', 'data-slot="configurator-reset"', 'class="data-table-sort"',
 ];
 const SITE = "button { background: rgb(200, 210, 220) !important; color: rgb(10, 20, 30); border: 3px solid red; border-radius: 9px }";

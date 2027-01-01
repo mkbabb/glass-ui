@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from "vue";
 import { cn } from "../_shared/class-names";
 import Surface, { type SurfaceProps } from "../surface/Surface.vue";
 
@@ -11,7 +10,9 @@ export type CardPad = "card" | "room";
 
 /**
  * A semantic content group. Material concerns are forwarded to Surface; the card
- * owns proportion, anatomy, and — when `selected` is present — engagement.
+ * owns proportion and anatomy. It is never an option: a set where one is chosen is a
+ * ToggleGroup of tiles, and a list of its own writes each card's `role`, `tabindex` and
+ * `aria-selected`, which land as written.
  *
  * `material` is SEVERED (DAG, via `_shared/surface`): the card is the elevated
  * role by construction, which is Surface's own default, so the axis added a knob
@@ -22,16 +23,14 @@ export type CardPad = "card" | "room";
  * (`styles/paper.css`), which a card that wants it takes on the element.
  * `cartoon` / `grid` / `metal` / `variant` / `dataHue` /
  * `dataHueStrength` are struck: three of them wrote a class a consumer can write
- * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue`+`selected` were one
- * state wearing three props. A per-instance rim hue is `--glass-accent`, written
+ * (`cartoon-surface`, `paper-grid`), and `variant`+`dataHue` were one state wearing
+ * two. A per-instance rim hue is `--glass-accent`, written
  * by the consumer on the element.
  */
 export interface CardProps extends SurfaceProps {
     size?: CardSize;
     /** The opt-in elevation. Card owns this axis; Surface no longer has one. */
     shadow?: boolean;
-    /** Presence makes the card an option: role, tabindex, aria-selected, states. */
-    selected?: boolean;
     /**
      * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
      * room's padding, 20 px (12 px on a narrow screen), as a Dialog and a Sheet have. Default
@@ -44,21 +43,11 @@ export interface CardProps extends SurfaceProps {
 const props = withDefaults(defineProps<CardProps>(), {
     size: "md",
     shadow: true,
-    /* Declared so Vue's BOOLEAN CASTING does not fire. An absent `Boolean` prop
-       resolves to `false`, not `undefined` — which would make every card in the
-       library an option with a tab stop. A declared `undefined` default wins over
-       the cast, and absence stays absence. */
-    selected: undefined,
 });
-
-/* PRESENCE, not truth, is the signal: `selected` unset leaves a card inert prose;
-   `selected="false"` is an unselected OPTION, which owes a role and a tab stop. */
-const selectable = computed(() => props.selected !== undefined);
 </script>
 
 <template>
     <Surface
-        :data-engagement="selectable ? 'chosen' : undefined"
         v-bind="$attrs"
         data-slot="card"
         :tier="tier"
@@ -69,10 +58,6 @@ const selectable = computed(() => props.selected !== undefined);
         :data-shadow="shadow || undefined"
         :data-size="size"
         :data-pad="pad === 'room' ? 'room' : undefined"
-        :data-selected="selected ? 'true' : undefined"
-        :role="selectable ? 'option' : undefined"
-        :tabindex="selectable ? 0 : undefined"
-        :aria-selected="selectable ? (selected ? 'true' : 'false') : undefined"
         :class="cn('card', props.class)"
     >
         <slot />

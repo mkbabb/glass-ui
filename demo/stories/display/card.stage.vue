@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// Card's stage: one card, an option the reader can press. Density cross-fades the
-// card; selection rides the card's own tween.
+// Card's stage: one card. Density cross-fades it.
 import {
     Card,
     CardContent,
@@ -12,21 +11,12 @@ import {
 import StageSwap from "../../chassis/variants/StageSwap.vue";
 
 withDefaults(defineProps<{ size?: CardSize }>(), { size: "md" });
-
-const selected = defineModel<boolean>("selected", { default: false });
 </script>
 
 <template>
-    <div class="card-stage" role="listbox" aria-label="Reports">
+    <div class="card-stage">
         <StageSwap :swap-key="size" class="card-stage-swap">
-            <Card
-                :size="size"
-                :selected="selected"
-                class="card-stage-card"
-                @click="selected = !selected"
-                @keydown.enter.prevent="selected = !selected"
-                @keydown.space.prevent="selected = !selected"
-            >
+            <Card :size="size" class="card-stage-card">
                 <CardHeader>
                     <CardTitle as="h2">Weekly report</CardTitle>
                     <CardDescription>Seven days of activity across the team.</CardDescription>

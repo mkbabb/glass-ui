@@ -23,6 +23,18 @@ at the Card's edge. The `tier="floating"` and `tier="overlay"` plates do not cli
 `CardTitle` reads `--type-card-title`, √φ above the body (`calc(var(--type-body) * 1.272)`,
 about 24 px at 1440). Set it on `:root` for every Card, or on one Card for its title alone.
 
+## A Card is not an option
+
+A Card has no selected state and no press of its own. Where a reader chooses one of a set,
+use a ToggleGroup of tiles (`<ToggleGroup type="single" shape="cell">`), which brings the
+roles, the arrow keys and the selected edge.
+
+Where the Cards sit in a list you drive yourself, such as search results under a field that
+keeps the focus, write the `role`, `tabindex` and `aria-selected` on each Card. They land as
+you write them, and glass adds none. In a list whose field keeps the focus
+(`aria-activedescendant`) the options take no `tabindex`; in one whose arrow keys move the
+focus, one option has `tabindex="0"` and the rest `-1`.
+
 ## The corner it publishes
 
 Every Card publishes its corner as `--radius-ctx` and its padding as `--radius-inset`, so
