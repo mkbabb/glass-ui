@@ -68,7 +68,7 @@
         transition-duration: var(--duration-instant);
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger):focus-visible {
-        outline-color: var(--_ink);
+        outline-color: var(--dock-ring-color);
     }
 
     /* A MARKED SEAT. */
@@ -88,9 +88,6 @@
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active):is(:active, [data-glass-press]):not([aria-disabled="true"], :disabled) {
         background-color: var(--_mark-press);
-    }
-    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active):focus-visible {
-        outline-color: var(--_mark-word);
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger) svg {
         transition:

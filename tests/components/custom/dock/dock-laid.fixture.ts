@@ -23,7 +23,7 @@ export function mount(): void {
         at("left:400px;top:200px", h(GlassDock, { id: "acts", collapse: false }, () => [h(DockControl, { "aria-label": "Find" }, () => icon()), h(DockControl, { "aria-label": "Table", active: false }, () => icon()), h(DockControl, { "aria-label": "Share" }, () => icon())])),
         at("left:400px;top:300px", h(GlassDock, { id: "set", collapse: false }, () => ["Map", "Table"].map((w) => h(DockControl, { key: w, "aria-label": w, active: w === "Map" }, () => icon())))),
         at("left:400px;top:400px", h(GlassDock, { id: "sizes", collapse: false, style: "--dock-icon-glyph-ratio:0.5" }, () => h(DropdownMenu, () => [h(DockTrigger, { for: "dropdown", "aria-label": "More" }, () => icon()), h(DropdownMenuContent, () => h(DropdownMenuItem, () => [icon({ "data-listed": "", style: "width:var(--dock-icon-glyph);height:var(--dock-icon-glyph)" }), "Share"]))]))),
-        at("left:400px;top:480px", h(GlassDock, { id: "tall", collapse: "closed" }, { default: () => ["Map", "Table"].map((w) => h(DockControl, { key: w, shape: "tab", style: "min-height:46px" }, () => h("span", w))), collapsed: () => icon({ style: "width:20px;height:20px" }) })),
+        at("left:400px;top:480px", h(GlassDock, { id: "tall", collapse: "closed", style: "--focus-ring-color:rgb(1, 2, 3)" }, { default: () => ["Map", "Table"].map((w) => h(DockControl, { key: w, shape: "tab", style: "min-height:46px" }, () => h("span", w))), collapsed: () => icon({ style: "width:20px;height:20px" }) })),
         h("i", { id: "outside", style: "position:fixed;width:var(--dock-icon-glyph)" }),
     ]).mount(document.body.appendChild(document.createElement("main")));
 }

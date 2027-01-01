@@ -619,7 +619,7 @@ describe("G-DOCK-MATERIAL — the focus ring composes instead of competing", () 
     it("the ring is an outline, and only the yield takes one away", () => {
         const seat = declarations(`${STYLES}/controls/seat.css`);
         expect(seat).toMatch(/outline:\s*var\(--focus-ring-width\) solid transparent;/);
-        expect(seat).toMatch(/:focus-visible\s*\{\s*outline-color:\s*var\(--_ink\);/);
+        expect(seat).toMatch(/:focus-visible\s*\{\s*outline-color:\s*var\(--dock-ring-color\);/);
         expect(seat).not.toMatch(/box-shadow/);
         // The recursion this arm's truth depends on: `controls/` is in the band.
         expect(bandCss().filter(({ file }) => file.includes("/controls/")).length).toBe(3);

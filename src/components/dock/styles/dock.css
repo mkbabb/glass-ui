@@ -18,8 +18,9 @@
         --dock-ink: var(--foreground);
         --_dock-fade: cubic-bezier(0.4, 0, 0.6, 1);
         --muted-foreground: var(--dock-ink);
-        --dock-ring-color: var(--dock-ink);
+        /* Every ring in the dock reads this one; a site's own colour for them goes here. */
         --focus-ring-color: var(--dock-ink);
+        --dock-ring-color: var(--focus-ring-color);
         --dock-strength: 0.8;
         --_dock-blur: blur(10px) saturate(1.5);
         --_dock-clear: calc(var(--glass-level) * (1 - var(--dock-strength)));

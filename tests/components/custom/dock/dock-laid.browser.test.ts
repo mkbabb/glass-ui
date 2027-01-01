@@ -77,6 +77,11 @@ it("a dock folds to a circle as tall as its open row, though the row is taller t
     await page.click("#tall .dock-layer--summary");
     await page.waitForTimeout(900);
     const open = await size();
+    // A seat's ring under the keyboard is the colour the page gave its dock.
+    await page.keyboard.press("Shift");
+    await page.evaluate(() => document.querySelector<HTMLElement>("#tall .dock-tab-button")!.focus());
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => [document.activeElement!.matches("#tall :focus-visible"), getComputedStyle(document.activeElement!).outlineColor])).toEqual([true, "rgb(1, 2, 3)"]);
     await page.mouse.click(1100, 600);
     await page.waitForTimeout(1500);
     const folded = await size();
