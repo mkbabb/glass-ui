@@ -7,7 +7,7 @@ write in its place, and there are no aliases.
 
 ### Stylesheets
 
-- **`@mkbabb/glass-ui/styles` is the foundation alone**, 32,246 bytes gzipped, from 60,665 in 11.6.0. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A Button brings 2,871 bytes more. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
+- **`@mkbabb/glass-ui/styles` is the foundation alone**, 32,161 bytes gzipped, from 60,665 in 11.6.0. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A Button brings 2,871 bytes more. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
 - **Your rules win over a part's stylesheet.** Every rule in it, and every component class of `styles`, is in `@layer components.glass`, so a rule of yours in `@layer components` or in no layer wins at any weight, before the part's sheet or after it. What a part sets with a utility class of its own, such as a Badge's weight, still beats `@layer components`, as it did: change it with a class on the part or a rule in no layer. The Slider's rules were outside every layer and are in it now, so a class you pass to a Slider takes effect.
 - **Tailwind has nothing to scan in glass.** Each part's sheet carries its own utilities, compiled. Take out every `@source` line that points into the package.
 - **Each part's sheet has an export**, `@mkbabb/glass-ui/styles/<part>`, for a shadow root or a sheet you build by hand.
@@ -63,7 +63,8 @@ write in its place, and there are no aliases.
   fill and under their words, and keep their size. In 11.6.1 a Button, a Card, a Checkbox, a Radio and
   a Switch shrank. The layer is glass's own, so a control whose background a site has set answers too.
   By pointer, finger or key it fades in and out, and it shows for at least 120 ms on a tap. Under Reduce Motion it
-  is the same. A dock's seats keep the press they had.
+  is the same. A dock's seats keep the press they had. In forced colours a press draws nothing; a
+  Button shrank there.
 - **Parts that showed nothing under a finger answer now**: a Select's button and its two scroll ends,
   a Toast's close, a Chip's remove button, a tab, a table's sort header and a row that can be chosen.
   A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
@@ -72,7 +73,7 @@ write in its place, and there are no aliases.
 - **Removed:** `useLiquidPress` with its two types, `tap-squish`, `--scale-press` and
   `--scale-press-sm`. `--scale-press-dock` is still declared, at 0.96, for the dock's seats, and
   `--scale-hover` is as it was.
-- A page that imports `/button` alone loads 9,594 bytes gzipped, from 13,607 before the press moved
+- A page that imports `/button` alone loads 9,688 bytes gzipped, from 13,607 before the press moved
   out of script.
 - **The light that followed the pointer is removed**: `vSpecular`, `createSpecularWriter`,
   `useSpecularTracking`, `.glass-specular-track`, the `--glass-specular-*` tokens and
