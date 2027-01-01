@@ -1,9 +1,23 @@
 # Changelog
 
-## 11.7.0 — the date is set at the tag
+## 11.7.0 — 2026-12-31
 
 A small minor on 11.6.1. Nothing is removed or renamed.
 
+- **A `Popover` or a `DropdownMenu` can grow from a box you name: `origin` is new.** Give it an element, a rect, or a
+  function that returns either, as a `Dialog` takes one. The plate grows out of that box and goes back into it, with
+  `grow` or without, and still opens where its trigger or its `reference` places it, so a panel placed by a whole tray
+  can grow from one button in the tray. An element the plate covers is kept away while it's out; one it rests beside
+  stays in its place, and the plate rises over it and leaves it there. An `origin` that's out of view when the plate
+  closes leaves it to fade where it stands. Make the button the `PopoverTrigger` and give the tray as the content's
+  `reference`, and a second press on the button closes the panel, in flight or at rest. `:origin="null"` fades it in place. A hover preview doesn't grow.
+- **`grow` opens and closes in a test that has no Web Animations.** In a DOM without `getAnimations()` (jsdom,
+  happy-dom) a `Popover`, a `DropdownMenu` or a `Select` with `grow` threw as it closed or stayed on the page, and threw
+  as it opened where `matchMedia` was missing too. They now open and close there at once, with no motion.
+- **A `Select` in an embedded figure uses the height there is.** With its button near the figure's top and low in the
+  reader's window, a long list had a couple of rows, 90px in one case. Where neither side of the button has 160px for a
+  list that needs it, the list now lies over the button and takes the height of the figure that's in the window, less 16px at
+  each end, 228px in that case. Where a side has the room it opens there, as before.
 - **A dock keeps its shape while its row scrolls.** Its ends turned squarer, 28px to 20 on a capsule, wherever the
   row had more to show. To have that back, set `--dock-cap-cut: var(--radius-card)` on the dock. A rule of your own
   that set it to `--dock-cap-rest` can go.
