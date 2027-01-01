@@ -94,6 +94,29 @@ it("gives a pager less room before the row scrolls: fewer dots, and both buttons
     expect(seen.dots).toBeLessThan(9);
 }, 60_000);
 
+it("keeps one dot of a pager where its row has room for none, clear of the seats beside it", async () => {
+    const seen = await on("crowded", (page) =>
+        page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>("[data-crowd]")].map((host) => {
+                const dots = [...host.querySelectorAll('[data-slot="pager-dot"]')].map((el) => el.getBoundingClientRect());
+                const seats = [...host.querySelectorAll(".dock-icon-button")].map((el) => el.getBoundingClientRect());
+                const run = host.querySelector<HTMLElement>(".dock-run");
+                return {
+                    dots: dots.length,
+                    across: Math.min(...dots.map((d) => Math.min(d.width, d.height))),
+                    under: dots.some((d) => seats.some((b) => d.right > b.left + 0.5 && d.left < b.right - 0.5)),
+                    scrolls: !run || run.scrollWidth > run.clientWidth,
+                };
+            }),
+        ),
+    );
+    expect(seen).toHaveLength(3);
+    for (const row of seen) {
+        expect(row).toMatchObject({ dots: 1, under: false, scrolls: true });
+        expect(row.across).toBeGreaterThanOrEqual(24);
+    }
+}, 60_000);
+
 it("counts the places in a wrapper with no box: in the fit, the keys and the mark", async () => {
     const seen = await on("wrapped", async (page) => {
         const read = () =>

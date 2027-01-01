@@ -600,15 +600,16 @@ installPress();
 
     /* THE RAIL IS NEVER LARGER THAN ITS SEAT. In a row that gives its members less than
        they ask for, the rail gives way and its neighbours keep their sizes: it can draw
-       fewer dots, and they can't. */
+       fewer dots, and they can't. It keeps the room of one: in a row with none left, the row
+       is what overflows, or scrolls. */
     .pager-dots {
         max-inline-size: 100%;
-        min-inline-size: 0;
+        min-inline-size: min-content;
         flex-shrink: 9999;
     }
     .pager-dots[data-orientation="vertical"] {
         max-block-size: 100%;
-        min-block-size: 0;
+        min-block-size: var(--pager-hit-cell);
     }
 
     /* THE TRACK — the dots' box: the bed, the worm and the buttons are inset to it. Its one
@@ -624,8 +625,8 @@ installPress();
         grid-template-columns: minmax(min(var(--pager-hit-cell), var(--_pager-room)), var(--_pager-room));
         grid-template-rows: var(--pager-hit-cell);
         row-gap: var(--pager-rail-gap);
-        min-inline-size: 0;
-        min-block-size: 0;
+        min-inline-size: min-content;
+        min-block-size: min(var(--pager-hit-cell), var(--_pager-room));
     }
     .pager-dots[data-orientation="vertical"] .pager-track {
         grid-template-columns: var(--pager-hit-cell);

@@ -43,6 +43,14 @@ const PAGES: Record<string, () => VNode[]> = {
             h(DockControl, { "aria-label": "Next" }, icon),
         ]),
     ],
+    // More seats than a phone's row holds, with a pager among them, alone and with its number; and a rail of them.
+    crowded: () => [false, true].map((number) =>
+        h(GlassDock, { key: String(number), collapse: false, "data-crowd": "" }, () => [
+            ...[1, 2, 3].map((i) => h(DockControl, { key: i, "aria-label": `Before ${i}` }, icon)),
+            h(PagerDots, { active: 1, count: 9, ring: false, "aria-label": "Pages" }, number ? { count: ({ active, count }: { active: number; count: number }) => `${active + 1}/${count}` } : undefined),
+            ...[4, 5, 6, 7].map((i) => h(DockControl, { key: i, "aria-label": `After ${i}` }, icon)),
+        ])).concat(h("div", { style: "height:60px;display:flex;flex-direction:column", "data-crowd": "", class: "column" }, [
+            h("div", { style: "flex:none;height:55px" }), h(PagerDots, { active: 1, count: 9, ring: false, orientation: "vertical", "aria-label": "Pages" })])),
     wrapped: () => [
         h(GlassDock, { collapse: false }, () =>
             h("div", { style: "display: contents" }, Array.from({ length: 12 }, (_, i) =>

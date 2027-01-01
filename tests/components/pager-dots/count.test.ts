@@ -48,14 +48,14 @@ describe("PagerDots #count", () => {
         expect(sfc).toMatch(/\.pager-count-room\s*\{[^}]*visibility:\s*hidden/);
     });
 
-    it("lets the track shrink with its cells, as the rail did before it had one", () => {
+    it("lets the track shrink to one cell, and no further", () => {
         const sfc = readFileSync(
             resolve(__dirname, "../../../src/components/pager-dots/PagerDots.vue"),
             "utf8",
         ).replace(/\/\*[\s\S]*?\*\//g, "");
         const track = sfc.match(/\.pager-track\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(track).toMatch(/min-inline-size:\s*0;/);
-        expect(track).toMatch(/min-block-size:\s*0;/);
+        expect(track).toMatch(/min-inline-size:\s*min-content;/);
+        expect(track).toMatch(/min-block-size:\s*min\(var\(--pager-hit-cell\), var\(--_pager-room\)\);/);
     });
 
     it("renders nothing of its own without the slot", () => {
