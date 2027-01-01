@@ -143,8 +143,8 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
                             />
                         </SheetContent>
                     </Dialog>
-                    <DockSeparator />
                 </div>
+                <DockSeparator />
             </template>
 
             <template #collapsed>

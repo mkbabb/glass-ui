@@ -101,3 +101,23 @@ it("a rail in a wrapper that sticks stays where it is as a seat joins after a sc
     expect(Math.abs((await first()) - before)).toBeLessThan(1);
     await page.evaluate(() => (window as unknown as Fixture).fixture.land());
 }, 30_000);
+
+it("a separator parts the dock where it ends the region itself, and is drawn anywhere else", async () => {
+    const read = (id: string, parts = true) =>
+        page.evaluate(([id, parts]) => {
+            const dock = document.getElementById(id as string)!;
+            const gap = (a: Element, b: Element) => b.getBoundingClientRect().left - a.getBoundingClientRect().right;
+            return {
+                line: dock.querySelector(".dock-separator")?.getClientRects().length,
+                // The outline is one path: a dock parted in two has more corners in it.
+                corners: getComputedStyle(dock.querySelector(".dock-glass")!).clipPath.match(/[ac]/gi)!.length,
+                gap: parts ? gap(dock.querySelector(".dock-persistent-start")!, dock.querySelector(".dock-controls")!) : 0,
+            };
+        }, [id, parts] as const);
+    const [inner, own] = [await read("inner"), await read("own")];
+    expect(inner.line).toBe(1);
+    expect(own.line).toBe(0);
+    expect(inner.corners).toBe((await read("both", false)).corners);
+    expect(own.corners).toBeGreaterThan(inner.corners);
+    expect(own.gap).toBeGreaterThan(inner.gap);
+}, 30_000);
