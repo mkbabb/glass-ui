@@ -10,7 +10,9 @@ describe("a side dock's fit", () => {
     const read = (port: number) => {
         const root = document.createElement("div");
         const run = document.createElement("div");
-        run.style.paddingInlineStart = "8px";
+        run.style.setProperty("scroll-padding-block-start", "8px");
+        // A pad of the run's own at its sides is no part of its length.
+        run.style.paddingInlineStart = "24px";
         set(run, { clientHeight: port });
         for (let i = 0; i < 7; i++) {
             const seat = document.createElement("button");

@@ -89,9 +89,17 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     /** A side dock folded where its chosen seat stands. */
     const standing = (): boolean => !posture && still.on();
 
+    /** How many px of the screen one px of the dock's layout is: its zoom, and the scale of a host
+     *  that grows as it opens (a dialog), which the glass must not be cut to. Under 1 px apart,
+     *  the two are `offsetWidth`'s rounding. */
+    function scaleOf(root: HTMLElement): number {
+        const zoom = (root as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+        const [seen, laid] = [root.getBoundingClientRect().width, root.offsetWidth * zoom];
+        return laid > 0 && Math.abs(seen - laid) > 1 ? (zoom * seen) / laid : zoom;
+    }
     /** A box in the frame the dock is placed in, so neither a scroll nor a zoom reads as a move. */
     function boxOf(el: Element, host: Element | null = o.root.value!.offsetParent): Box {
-        const z = (o.root.value as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+        const z = scaleOf(o.root.value!);
         const r = el.getBoundingClientRect();
         const at = host?.getBoundingClientRect();
         const [x, y] = at && host ? [at.left - host.scrollLeft * z, at.top - host.scrollTop * z] : [0, 0];
@@ -211,7 +219,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const { style } = o.root.value!;
         if (style.getPropertyValue(name) !== value) style.setProperty(name, value);
     }
-    /** The open row: more than one line keeps one row's end, and the folded face takes its size. */
+    /** The open row: more than one line, or a side dock of words, keeps one row's end, and the folded face takes its size. */
     function readRow(scene: Scene): void {
         const root = o.root.value!;
         const [near, far] = o.vertical() ? [0, 2] : [1, 3];
@@ -219,8 +227,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (leaves.length === 0) return;
         const pad = Number.parseFloat(getComputedStyle(root)[o.vertical() ? "paddingLeft" : "paddingTop"]) || 0;
         const glass = scene.pieces.get("glass")!;
-        if (Math.max(...leaves.map((b) => b[near]!)) >= Math.min(...leaves.map((b) => b[far]!)))
-            scene.corner = Math.max(...leaves.map((b) => b[far]! - b[near]!)) / 2 + pad;
+        // A side dock wider than a row is high holds words: half its width would draw an oval that cuts them.
+        const row = Math.max(...leaves.map((b) => b[3] - b[1]));
+        const lines = Math.max(...leaves.map((b) => b[near]!)) >= Math.min(...leaves.map((b) => b[far]!));
+        if (lines || (o.vertical() && glass[far]! - glass[near]! > row + 2 * pad + 1)) scene.corner = row / 2 + pad;
         else if (root.offsetParent) put("--_dock-row", `${glass[far]! - glass[near]! - 2 * pad}px`);
     }
     const sizeOf = (el: HTMLElement): string => `${el.offsetWidth} ${el.offsetHeight}`;

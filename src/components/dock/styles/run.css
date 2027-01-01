@@ -111,8 +111,8 @@
        room, or its seats would step by the difference as the dock folds. */
     .glass-dock.vertical:is(.expanded, [data-stands]),
     .glass-dock.vertical > .dock-controls > .dock-layers > .dock-run.is-leaving {
-        --dock-run-reserve-inline: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
-        --dock-run-reserve-block: min(var(--dock-run-gap), var(--dock-padding-inline) - 2px);
+        --dock-run-reserve-inline: clamp(0px, var(--dock-padding-inline) - 2px, var(--dock-run-gap));
+        --dock-run-reserve-block: clamp(0px, var(--dock-padding-inline) - 2px, var(--dock-run-gap));
     }
 
     /* ── THE BUDGET LAW ──────────────────────────────────────────────────────────

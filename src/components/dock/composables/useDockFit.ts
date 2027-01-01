@@ -65,7 +65,9 @@ export function readFit(root: HTMLElement, run: HTMLElement, vertical: boolean):
     run.removeAttribute("data-run-whole");
     delete run.dataset.runWindow;
     let port = vertical ? run.clientHeight : run.clientWidth;
-    const reserve = Number.parseFloat(getComputedStyle(run).paddingInlineStart) || 0;
+    // A side dock's pad yields to the room this reading leaves (run.css), so its scroll padding, which
+    // does not, says what the pad is.
+    const reserve = Number.parseFloat(getComputedStyle(run)[vertical ? "scrollPaddingBlockStart" : "paddingInlineStart"]) || 0;
     if (vertical && n >= 1 && size > 0 && port + 0.5 < size + 2 * reserve) {
         put(root, "--_dock-floor", `${Math.ceil(root.offsetHeight + size + 2 * reserve - port)}px`);
         port = run.clientHeight;
