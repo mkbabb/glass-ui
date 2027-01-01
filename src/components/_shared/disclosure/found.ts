@@ -39,9 +39,9 @@ function holdPlace(el: HTMLElement): void {
     const within = port ?? (el.getRootNode() as Document | ShadowRoot);
     let quiet = 0;
     const frame = () => {
-        const closing = [...within.querySelectorAll('.disclosure-content[data-armed][data-state="closed"]')]
+        const closing = [...within.querySelectorAll('.disclosure-region[data-armed][data-state="closed"]')]
             .flatMap((region) => region.getAnimations?.() ?? [])
-            .some((a) => (a as CSSAnimation).animationName === "disclosure-close" && a.playState === "running");
+            .some((a) => (a as CSSTransition).transitionProperty === "grid-template-rows" && a.playState === "running");
         quiet = closing ? 0 : quiet + 1;
         if (held) {
             const moved = el.getBoundingClientRect().top - at;
@@ -80,7 +80,7 @@ function handFocusOver(el: HTMLElement, trigger: HTMLElement | string | null): v
  */
 export function useFoundRegion(region: FoundRegion): {
     found: Readonly<Ref<boolean>>;
-    /** Whether the region should open; reka's own regions open themselves on it. */
+    /** Whether the region should open. */
     onBeforematch: (event: Event) => boolean;
     onInvalid: (event: Event) => void;
 } {
@@ -110,8 +110,6 @@ export function useFoundRegion(region: FoundRegion): {
     function onBeforematch(event: Event): boolean {
         const el = event.currentTarget as HTMLElement;
         const opens = event.target === el && !region.disabled?.();
-        // Ahead of reka's own listener on the same element, which would toggle the region.
-        if (!opens) event.stopImmediatePropagation();
         if (event.target === el) {
             // A link's target takes the focus next, and the region opens a frame later: the
             // focus is no longer one that stepped into a closing region.

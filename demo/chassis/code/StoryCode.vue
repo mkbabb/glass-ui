@@ -43,7 +43,7 @@ function setOpen(next: boolean): void {
                 <ChevronDown class="h-4 w-4" />
             </span>
         </CollapsibleTrigger>
-        <CollapsibleContent :style="faceIn ? undefined : FALLBACK" @animationend.self="colour = true">
+        <CollapsibleContent :style="faceIn ? undefined : FALLBACK" @transitionend.self="colour = true">
             <CodeBlock :code="code" :lang="lang ?? 'vue'" :colour="colour" />
         </CollapsibleContent>
     </Collapsible>

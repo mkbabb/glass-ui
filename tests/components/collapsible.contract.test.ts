@@ -83,9 +83,7 @@ describe("Collapsible product contract", () => {
 
         expect(root.attributes("data-state")).toBe("open");
         expect(trigger.attributes("aria-expanded")).toBe("true");
-        // reka stamps the region's own `data-state` only while it is CLOSED — an open
-        // force-mounted region carries none, so its ABSENCE is the open assertion here.
-        expect(content.attributes("data-state")).toBeUndefined();
+        expect(content.attributes("data-state")).toBe("open");
 
         wrapper.unmount();
     });
@@ -141,7 +139,10 @@ describe("Collapsible product contract", () => {
         expect(root.element.tagName).toBe("DIV");
         expect(trigger.element.tagName).toBe("BUTTON");
         expect(content.element.tagName).toBe("DIV");
-        expect(content.get(".body").element.parentElement).toBe(content.element);
+        // The class and the padding sit on the box round the slot, inside the region that clips.
+        const body = content.get(".disclosure-content-body").element;
+        expect(content.get(".body").element.parentElement).toBe(body);
+        expect(body.parentElement).toBe(content.element);
     });
 
     it("retains the consumed asChild trigger composition with one real button", () => {
@@ -166,47 +167,72 @@ describe("Collapsible product contract", () => {
     });
 });
 
-// A region mounted in either state does not animate; only a state change after mount
-// arms the keyframes. reka suppresses the mount animation of a region mounted open, but
-// not of a force-mounted closed one, which played its close on page load.
-describe("Collapsible — animates only on a change after mount", () => {
-    it("mounts closed and open un-armed, and arms on the first toggle", async () => {
-        for (const open of [false, true]) {
-            const wrapper = mountCollapsible(open);
-            await nextTick();
-            const content = () =>
-                document.querySelector<HTMLElement>('[data-slot="collapsible-content"]')!;
-            expect(content().hasAttribute("data-armed")).toBe(false);
-            await wrapper.get("button").trigger("click");
-            await nextTick();
-            expect(content().hasAttribute("data-armed")).toBe(true);
-            wrapper.unmount();
-            document.body.innerHTML = "";
-        }
+// A region moves only while its state changes: one mounted in either state is already where
+// it belongs.
+describe("Collapsible — the height engine", () => {
+    const content = () => document.querySelector<HTMLElement>('[data-slot="collapsible-content"]')!;
+    const mountPlain = () =>
+        mount(
+            {
+                components: { Collapsible, CollapsibleContent, CollapsibleTrigger },
+                template: `<Collapsible default-open><CollapsibleTrigger>Details</CollapsibleTrigger><CollapsibleContent>Disclosure body</CollapsibleContent></Collapsible>`,
+            },
+            { attachTo: document.body },
+        );
+
+    it("arms on a change, holds the content until its row has closed, then lets it go", async () => {
+        const wrapper = mountPlain();
+        await nextTick();
+        expect(content().hasAttribute("data-armed")).toBe(false);
+        let land!: () => void;
+        const finished = new Promise<void>((ok) => (land = ok));
+        content().getAnimations = () => [
+            { transitionProperty: "grid-template-rows", finished } as unknown as Animation,
+        ];
+        await wrapper.get("button").trigger("click");
+        await nextTick();
+        expect(content().getAttribute("data-armed")).toBe("true");
+        expect(content().getAttribute("data-state")).toBe("closed");
+        expect(content().hasAttribute("hidden")).toBe(false);
+        expect(content().textContent).not.toBe("");
+        land();
+        await new Promise((ok) => setTimeout(ok));
+        expect(content().hasAttribute("data-armed")).toBe(false);
+        expect(content().getAttribute("hidden")).toBe("");
+        expect(content().textContent).toBe("");
+        wrapper.unmount();
+        document.body.innerHTML = "";
     });
 
-    it("runs no disclosure keyframe on a region that is not armed, in either motion setting", async () => {
+    it("a press mid-close keeps the region, and the close it cut short never lands", async () => {
+        const wrapper = mountPlain();
+        await nextTick();
+        let cancel!: () => void;
+        const finished = new Promise<void>((_, no) => (cancel = no));
+        content().getAnimations = () => [
+            { transitionProperty: "grid-template-rows", finished } as unknown as Animation,
+        ];
+        await wrapper.get("button").trigger("click");
+        await nextTick();
+        content().getAnimations = () => [];
+        await wrapper.get("button").trigger("click");
+        cancel();
+        await new Promise((ok) => setTimeout(ok));
+        expect(content().getAttribute("data-state")).toBe("open");
+        expect(content().hasAttribute("hidden")).toBe(false);
+        expect(content().textContent).not.toBe("");
+        wrapper.unmount();
+        document.body.innerHTML = "";
+    });
+
+    it("measures nothing and writes no height", async () => {
+        const wrapper = mountCollapsible(true);
+        await nextTick();
+        expect(content().getAttribute("style") ?? "").not.toContain("--reka");
         const { readFileSync } = await import("node:fs");
-        const postcss = (await import("postcss")).default;
-        const root = postcss.parse(
-            readFileSync("src/components/_shared/disclosure/disclosure.css", "utf8"),
-        );
-        const gates: string[] = [];
-        const keyed: { selector: string; specificity: number }[] = [];
-        // Specificity in class/attribute/pseudo-class units; the sheet uses no ids.
-        const weight = (sel: string) => (sel.match(/\.[\w-]+|\[[^\]]+\]|:(?!not\()[\w-]+/g) ?? []).length;
-        root.walkRules((rule) => {
-            rule.walkDecls("animation-name", (d) => {
-                if (d.value === "none" && rule.selector.includes(":not([data-armed])"))
-                    gates.push(rule.selector);
-                else if (d.value.startsWith("disclosure"))
-                    keyed.push({ selector: rule.selector, specificity: weight(rule.selector) });
-            });
-        });
-        expect(gates).toHaveLength(1);
-        expect(keyed.length).toBeGreaterThan(0);
-        // The gate outranks every keyed rule, so source order and the media block
-        // cannot let a keyframe through.
-        for (const k of keyed) expect(weight(gates[0]!)).toBeGreaterThan(k.specificity);
+        const sheet = readFileSync("src/components/_shared/disclosure/disclosure.css", "utf8");
+        expect(sheet).not.toContain("--reka-");
+        wrapper.unmount();
+        document.body.innerHTML = "";
     });
 });

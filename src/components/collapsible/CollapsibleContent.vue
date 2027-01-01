@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { computed, ref, toRef, useAttrs, watch, type HTMLAttributes, type Ref } from "vue";
-import {
-    CollapsibleContent as RekaCollapsibleContent,
-    injectCollapsibleRootContext,
-} from "reka-ui";
-import { unrefElement } from "@vueuse/core";
+import { computed, useAttrs, type HTMLAttributes } from "vue";
+import { injectCollapsibleRootContext } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
-import { useFoundRegion } from "../_shared/disclosure/found";
+import { useDisclosureRegion } from "../_shared/disclosure/region";
+import { useScopeAttrs } from "../_shared/disclosure/scope";
 import { useInRowList } from "../_shared/menu/rowList";
 
 export interface CollapsibleContentProps {
-    /** Keep the region mounted while closed, for measurement or external animation. */
+    /** Keep the region mounted while closed: at no height, and out of reach. */
     forceMount?: boolean;
+    /** Lands on the box round the slot, inside the region that grows and shrinks. */
     class?: HTMLAttributes["class"];
 }
 
@@ -26,33 +24,18 @@ defineSlots<{ default?: () => unknown }>();
 const ids = useDisclosureIds();
 const rootContext = injectCollapsibleRootContext();
 rootContext.contentId = ids.content;
-// With `unmountOnHide` false a closed region rests hidden, out of the page's flow and off the
-// accessibility tree, force-mounted or not. A disabled one can't be opened by a find, nor by
-// a form that needs a field in it, so what it holds leaves the page unless it is force-mounted.
-const { unmountOnHide } = rootContext;
 const inRowList = useInRowList();
-const kept = computed(() => !unmountOnHide.value && !inRowList);
-rootContext.unmountOnHide = toRef(
-    () => !kept.value || (!props.forceMount && (rootContext.disabled?.value ?? false)),
-) as Ref<boolean>;
-
-// The disclosure animates only on a state change after mount (disclosure.css
-// `[data-armed]`): a region mounted in either state is already where it belongs.
-const armed = ref(false);
-watch(rootContext.open, () => {
-    armed.value = true;
-});
-
-const region = ref();
-const { found, onBeforematch, onInvalid } = useFoundRegion({
-    kept: () => kept.value,
-    el: () => unrefElement(region),
-    trigger: () => ids.trigger,
+const { region, rendered, bind } = useDisclosureRegion({
     open: () => rootContext.open.value,
+    kept: () => !rootContext.unmountOnHide.value && !inRowList,
+    forceMount: () => props.forceMount,
     disabled: () => rootContext.disabled?.value ?? false,
+    trigger: () => ids.trigger,
     show: () => rootContext.onOpenToggle(),
 });
 
+// The class goes to the box round the slot, and a scoped rule for it goes with it.
+const scope = useScopeAttrs();
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => {
     const {
@@ -66,22 +49,18 @@ const forwardedAttrs = computed(() => {
 </script>
 
 <template>
-    <RekaCollapsibleContent
-        v-bind="forwardedAttrs"
-        as="div"
+    <div
+        v-bind="{ ...forwardedAttrs, ...bind }"
+        :id="ids.content"
+        ref="region"
         data-slot="collapsible-content"
         data-disclosure="collapsible"
-        ref="region"
-        :force-mount="forceMount && !kept"
-        :id="ids.content"
         role="region"
         :aria-labelledby="ids.trigger"
-        :data-armed="armed || undefined"
-        :data-found="found || undefined"
-        @beforematch="onBeforematch"
-        @invalid.capture="onInvalid"
-        :class="cn('disclosure-content', props.class)"
+        class="disclosure-region disclosure-content"
     >
-        <slot />
-    </RekaCollapsibleContent>
+        <div v-bind="scope" :class="cn('disclosure-content-body', props.class)">
+            <slot v-if="rendered" />
+        </div>
+    </div>
 </template>

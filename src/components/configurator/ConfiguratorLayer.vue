@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, useId, useSlots, watch, type HTMLAttributes } from "vue";
+import { computed, ref, useId, useSlots, type HTMLAttributes } from "vue";
 import { cn } from "../_shared/class-names";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
-import { useFoundRegion } from "../_shared/disclosure/found";
+import { useDisclosureRegion } from "../_shared/disclosure/region";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
@@ -17,22 +17,8 @@ import { installPress } from "../../composables/motion/engage/engageMarks";
  * SegmentedTabs / DockLayerGroup at the parent governs which layer is
  * active).
  *
- * Recursion-free reveal
- *
- * The reveal is the canonical CSS-only animated-reveal pattern
- * (`grid-template-rows: minmax(0, 0fr) ↔ minmax(0, 1fr)`, transitioned by the
- * scoped rule below)
- * which requires no JS watchers and produces no reactive graph. A
- * JS-watcher collapsible (a reka-ui `<Collapsible>` + `<CollapsibleContent>`
- * height transition) is deliberately NOT used: under Lighthouse's strict cold-
- * load discipline (CPU throttle + network throttle + headless Chrome
- * stable layout gating) reka-ui's `<Presence>` + `<CollapsibleContent>`
- * height-measurement watchers — `getComputedStyle(node).animationName` +
- * `getBoundingClientRect()` reads inside a `watch([isOpen,
- * presentRef.value?.present])` callback — form a non-convergent loop that
- * trips Vue's 100-iteration recursion cap on `<Configurator>`. The
- * a11y surface (`role="button"` + `aria-expanded` + `aria-controls`) is the
- * standard collapsible shape.
+ * The body opens and closes on the Accordion's and the Collapsible's own height engine
+ * (`_shared/disclosure/region.ts`): a grid row, with nothing measured and no scroller.
  */
 const props = withDefaults(
     defineProps<{
@@ -101,34 +87,16 @@ function onToggle(): void {
 
 const stateAttr = computed(() => (open.value ? "open" : "closed"));
 
-/* CLOSED, THE BODY CAN BE THE BROWSER'S TO FIND (`unmountOnHide` false). Once the row has
-   closed the body rests as `hidden="until-found"`: no focus, no accessibility tree, and a
-   find or a text fragment inside it opens the layer. While the row closes, where the engine
-   cannot find hidden content, and by default, `inert` keeps the body out of reach. */
-const kept = () => props.unmountOnHide === false;
-const findable = ref(false);
-const bodyRef = ref<HTMLElement | null>(null);
-const resting = ref(!open.value);
-watch(open, async (next) => {
-    resting.value = false;
-    if (next) return;
-    await nextTick();
-    // The row's own travel: what the body holds may never come to rest (a spinner).
-    const running = bodyRef.value?.getAnimations?.() ?? [];
-    await Promise.allSettled(running.map((animation) => animation.finished));
-    if (!open.value) resting.value = true;
-});
-onMounted(() => (findable.value = "onbeforematch" in HTMLElement.prototype));
-const hidden = computed(() => (kept() && findable.value && resting.value ? "until-found" : undefined));
-
-const show = () => void (open.value = true);
+/* The closed body stays in the page. By default it is `inert`; with `unmountOnHide` false it
+   rests as `hidden="until-found"`, where a find or a text fragment inside it opens the layer. */
 const triggerRef = ref<HTMLElement | null>(null);
-const { found, onBeforematch, onInvalid } = useFoundRegion({
+const { region, bind } = useDisclosureRegion({
     open: () => !!open.value,
-    kept,
-    el: () => bodyRef.value,
+    kept: () => props.unmountOnHide === false,
+    forceMount: () => true,
+    disabled: () => false,
     trigger: () => triggerRef.value,
-    show,
+    show: () => void (open.value = true),
 });
 
 const showActions = computed(
@@ -175,12 +143,10 @@ installPress();
             :class="
                 cn(
                     'configurator-layer-trigger',
-                    // Glass-atoms section trigger: tap-squish press-spring +
-                    // transition-control surface cross-fade + the canonical
-                    // focus-ring under the full four-state contract. The press
-                    // springs on the same register every band atom uses.
+                    // The section trigger: the control family's colour cross-fade
+                    // (hover and press are fills, styles.css) and the focus ring.
                     'group w-full py-2',
-                    'tap-squish transition-control text-start focus-ring',
+                    'transition-control text-start focus-ring',
                 )
             "
             :aria-expanded="open"
@@ -221,45 +187,19 @@ installPress();
             <slot name="actions" :open="open" />
         </div>
         </div>
-        <!--
-            CSS-only animated reveal: the outer grid morphs its single row
-            from `minmax(0, 0fr)` to `minmax(0, 1fr)` (transitioned by the
-            scoped rule at the foot of this file); the inner wrapper is
-            `min-h-0` and clips, so the body collapses cleanly. The row's
-            floor is 0 rather than `auto`: WebKit keeps an `auto`-floored
-            `1fr` row at its old height when only the layer's width changes,
-            so a layer whose column narrows while open would cut off its
-            last rows, and a floor of 0 has the row sized again. With the
-            wrapper at `min-h-0` the two floors size the row alike. It clips
-            both axes: a layer that showed
-            what does not fit would give the scroller around it a sideways
-            range, so a row wider than the layer, or a part that moves or
-            grows past a body with no inline padding, is cut at the layer's
-            edge, at rest and in motion. `overflow: clip` makes no scroll
-            container, so neither a script nor focus can scroll the body
-            sideways inside the layer. Not being a scroll container, the
-            wrapper would floor at its content's min-content, and the grid's
-            `auto` column with it; `min-w-0` keeps its minimum width at 0,
-            so the body lays out at the layer's width and a row that shrinks
-            (a truncated label, a tab strip that pans its tabs) fits it. No
-            Vue watchers; no DOM-measurement race. Matches the reka-ui
-            `data-state` vocabulary so existing consumer CSS (chevron
-            rotate, etc.) keeps working.
-        -->
+        <!-- The body opens and closes on the one height engine (disclosure.css). The box between
+             the two fills the region and clips both axes: a layer that showed what does not fit
+             would give the scroller around it a sideways range, so a row wider than the layer
+             is cut at its edge, at rest and in motion, and the body lays out at the layer's
+             width. A site that grows the region past the body's own height makes this box a
+             column, and the body takes the room. -->
         <div
+            v-bind="bind"
             :id="bodyId"
+            ref="region"
             role="region"
             :aria-label="label"
-            ref="bodyRef"
-            :hidden="hidden"
-            :aria-hidden="!open && !kept()"
-            :inert="(!open && !hidden) || undefined"
-            :data-state="stateAttr"
-            class="configurator-layer-region grid"
-            :style="{ gridTemplateRows: open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)' }"
-            :data-found="found || undefined"
-            @beforematch="onBeforematch($event) && show()"
-            @invalid.capture="onInvalid"
+            class="configurator-layer-region disclosure-region"
         >
             <div class="min-h-0 min-w-0 overflow-clip">
                 <!-- The inter-row divider reads the
@@ -287,57 +227,4 @@ installPress();
     </div>
 </template>
 
-<style scoped>
-/*
- * Section-reveal MOTION. The `grid-template-rows`
- * `minmax(0, 0fr) ↔ minmax(0, 1fr)` reveal machinery is the
- * recursion-free CSS-only pattern. Its timing is the travel register —
- * `--spring-dock` on its OWN `--spring-dock-duration` clock (the clock fence: a
- * disclosure is coordinated extent under pointer intent, and a spring replayed over
- * a generic wall clock is the curve compressed). The height axis is a layout
- * property; the row lands dead, which reads as a quick settle rather than a
- * sluggish linear ramp. The
- * chevron rotation is owned by the shared `transition-disclosure` register
- * (`btn.css`); no scoped chevron transition survives here.
- *
- * Under reduced motion the row does not travel and the body does not cut. Opening,
- * the row takes its new height at once and the body fades in at it; closing, the body
- * fades where it stands and the row gives up its height when the fade has run. The
- * fade's clock is `!important`, so no other layered rule replaces it; the row's change
- * is a zero-length transition held by a delay.
- */
-@keyframes configurator-layer-found {
-    from {
-        opacity: 0;
-    }
-}
-@layer components.glass {
-    .configurator-layer-region {
-        transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
-    }
-    /* Opened by a find or a failed check: at its full height at once, and faded in
-       (`_shared/disclosure/found.ts`). */
-    .configurator-layer-region[data-found] {
-        grid-template-rows: minmax(0, 1fr) !important;
-        transition: none;
-    }
-    .configurator-layer-region[data-found] > * {
-        animation: configurator-layer-found var(--duration-control) var(--ease-standard);
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .configurator-layer-region {
-            transition: grid-template-rows 0s linear;
-        }
-        .configurator-layer-region[data-state="closed"] {
-            transition-delay: var(--duration-control);
-        }
-        .configurator-layer-region > * {
-            transition: opacity var(--duration-control) var(--ease-standard);
-            transition-duration: var(--duration-control) !important;
-        }
-        .configurator-layer-region[data-state="closed"] > * {
-            opacity: 0;
-        }
-    }
-}
-</style>
+<style src="../_shared/disclosure/disclosure.css"></style>
