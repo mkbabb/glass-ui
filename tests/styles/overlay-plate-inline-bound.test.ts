@@ -30,7 +30,7 @@ describe("overlay plate — one inline bound", () => {
         // `none` is the sheet form, which spans the screen and is not anchored. The
         // overlay arm, the tooltip arm and the Select plate each read the bound.
         const caps = (plate.match(/max-inline-size:\s*[^;]+;/g) ?? []).filter((c) => !c.endsWith("none;"));
-        // The panel arm holds its own 21rem inside it.
+        // The panel arm sets it to 21rem.
         expect(caps.length).toBe(4);
         for (const cap of caps) expect(cap).toContain("var(--overlay-inline-cap)");
         // A phone's list is laid out once before reka measures the room, and takes it from the
