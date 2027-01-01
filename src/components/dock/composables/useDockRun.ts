@@ -927,12 +927,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         holdSnap(run, false);
         // A side dock opens from its chosen seat, which does not move: its run stays where the
-        // fold left it, unless that hides the seat.
+        // fold left it, unless that hides the seat, and rests there, on the seat in its middle.
         const seat = stands ? currentSeatOf(run) : null;
         if (stands && !(seat && occluded(run, seat, false))) {
             declared = declaredSeatOf(run);
             strayed = false;
-            restSoon();
+            resting = nearestSeat(run);
+            if (resting) restAt = centreFor(run, resting);
+            readRestSoon();
             return;
         }
         centreCurrent(shown, true);

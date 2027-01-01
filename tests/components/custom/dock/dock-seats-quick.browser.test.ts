@@ -111,6 +111,18 @@ it.each<[string, Which, string[], string, Step[]]>([
     expect(threw).toEqual([]);
 }, 30_000);
 
+it.each<[string, Step[], Step[]]>([
+    ["another was chosen folded", [{ at: 0, chosen: "Files" }], [{ at: 0, open: true }]],
+])("a side dock that opens moves no seat in one frame: %s", async (_, folded, steps) => {
+    await follow([{ at: 0, seats: every, chosen: "Notes", called: {}, open: true }], "fold");
+    await follow([{ at: 0, open: false }, ...folded.map((step) => ({ ...step, at: 700 }))], "fold");
+    const { step, cut, scrolled } = await follow(steps, "fold");
+    console.log(_, Math.round(step), cut, scrolled.join(" "));
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(30);
+    expect(cut).toBeLessThan(1);
+    await follow([{ at: 0, open: false }], "fold");
+}, 30_000);
+
 const onRun = (which: Which) => page.locator(`#${which} .dock-run`).boundingBox().then((b) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const);
 
 it("a wheel just before the seats change throws no row", async () => {
