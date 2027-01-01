@@ -115,13 +115,13 @@
         fill: color-mix(in srgb, currentColor 60%, transparent);
     }
 
-    /* A SEAT THAT COULD BE CHOSEN and is not: a place beside the current one, a switch that is
-       off. A seat that only acts keeps the full ink. */
-    :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]) {
+    /* A PLACE THAT IS NOT THE CHOSEN ONE (dockPlaces.ts). A seat that acts keeps the full ink, and
+       so does a tool that is off. */
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[data-dock-place]:not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]) {
         color: var(--_quiet);
     }
     @media (hover: hover) {
-        :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]):hover {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[data-dock-place]:not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]):hover {
             color: var(--_ink);
         }
     }

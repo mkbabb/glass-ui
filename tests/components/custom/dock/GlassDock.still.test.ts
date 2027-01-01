@@ -49,7 +49,7 @@ describe("the seat a folded side dock stands at", () => {
     });
 
     it("keeps no seat where the face says something else, and stands at the chosen one", () => {
-        const { still, run, all } = lay("<span>3 of 9</span>", [seat("a"), seat("b", 'aria-pressed="true"')]);
+        const { still, run, all } = lay("<span>3 of 9</span>", [seat("a", 'aria-pressed="false"'), seat("b", 'aria-pressed="true"')]);
         still.choose();
         expect(still.kept()).toBeNull();
         expect(still.place()).toBe(all[1]);

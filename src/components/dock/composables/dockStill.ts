@@ -4,10 +4,7 @@
 // laid anywhere else: the glass closes round one of them and opens from it. Where the folded face
 // is that seat's own icon, the seat's is the one drawn, folded and open, and the face's copy is
 // not (`data-keeps`, `data-dock-kept`). Any other face stands at the seat's place and fades there.
-import { DOCK_SEAT_ATTR } from "../constants";
-
-const PLACES = `[${DOCK_SEAT_ATTR}], a[href], button`;
-const CHOSEN = ['[aria-current]:not([aria-current="false"])', '[aria-pressed="true"]'];
+import { chosenOf, SEATS } from "./dockPlaces";
 
 /** What an element's one icon draws, whatever its size and weight; null where it says more. */
 function drawingOf(el: Element): string | null {
@@ -43,7 +40,7 @@ export interface DockStill {
 export function createDockStill(root: () => HTMLElement | null, run: () => HTMLElement | null, summary: () => HTMLElement | null): DockStill {
     let seat: HTMLElement | null = null;
     let kept: HTMLElement | null = null;
-    const places = (): HTMLElement[] => [...(run()?.querySelectorAll<HTMLElement>(PLACES) ?? [])].filter((el) => el.getClientRects().length > 0);
+    const places = (): HTMLElement[] => [...(run()?.querySelectorAll<HTMLElement>(SEATS) ?? [])].filter((el) => el.getClientRects().length > 0);
 
     function place(): HTMLElement | null {
         const port = run();
@@ -59,8 +56,7 @@ export function createDockStill(root: () => HTMLElement | null, run: () => HTMLE
         if (!port || !face) return [null, null];
         const all = places();
         const drawn = drawingOf(face);
-        const chosen = CHOSEN.map((is) => all.find((el) => el.matches(is))).find(Boolean);
-        const to = chosen ?? (drawn ? all.find((el) => drawingOf(el) === drawn) : undefined) ?? all[0] ?? null;
+        const to = chosenOf(all) ?? (drawn ? all.find((el) => drawingOf(el) === drawn) : undefined) ?? all[0] ?? null;
         return [to, to && drawn && drawingOf(to) === drawn && outOf(port, to) === 0 ? to : null];
     }
     function mark(): void {

@@ -32,6 +32,7 @@ import { useDockClickIntegrity } from "./composables/useDockClickIntegrity";
 // the live-region announcement.
 import { useDockRun } from "./composables/useDockRun";
 import { useDockLens } from "./composables/useDockLens";
+import { chosenOf, useDockPlaces } from "./composables/dockPlaces";
 import { useDockRunMark } from "./composables/useDockRunMark";
 
 /* The attrs contract. Fall-through attrs (class, data-testid, aria-*, the container
@@ -255,6 +256,9 @@ onBeforeUnmount(() => {
     summaryObserver?.disconnect();
 });
 
+/* Before the readings below, so a place is never drawn in the full ink first. */
+useDockPlaces(dockEl);
+
 /* THE RUN. The full face IS the run — the box whose children are the seats, the box
    the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
    roving tabindex and the announcement all read the SAME seat list, so they live in
@@ -455,9 +459,7 @@ async function focusFirstSeat(): Promise<void> {
     const seats = [...(fullEl.value?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [])];
     // A side dock opens from its chosen seat, so the keyboard starts there: the first may be
     // scrolled away, and bringing it in would move the rest.
-    const chosen = dockEl.value?.hasAttribute("data-stands")
-        ? seats.find((el) => el.matches('[aria-current]:not([aria-current="false"]), [aria-pressed="true"]'))
-        : undefined;
+    const chosen = dockEl.value?.hasAttribute("data-stands") ? chosenOf(seats) : undefined;
     (chosen ?? seats[0] ?? fullEl.value)?.focus({
         preventScroll: true,
     });

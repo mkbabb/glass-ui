@@ -7,9 +7,8 @@
 // `aria-current`, and the seat takes its mark back; one that does not gets the lens back where it was.
 import { onBeforeUnmount, onMounted, type Ref } from "vue";
 import { copyOf, createLens, lensNode, type Lens } from "../../../composables/motion/morph/lens";
-import { DOCK_SEAT_ATTR } from "../constants";
+import { CURRENT, placesBeside, SEATS } from "./dockPlaces";
 
-const CURRENT = '[aria-current]:not([aria-current="false"])';
 /** How long a site may take to show the page it was asked for, ms. */
 const PATIENCE = 1500;
 
@@ -28,27 +27,17 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
     let copies: HTMLElement[] = [];
 
     const isPlace = (el: Element): el is HTMLElement =>
-        el instanceof HTMLElement && el.getClientRects().length > 0 && el.matches(`[${DOCK_SEAT_ATTR}], a[href], button`) && !el.matches("[aria-haspopup], [aria-expanded]");
+        el instanceof HTMLElement && el.getClientRects().length > 0 && el.matches(SEATS) && !el.matches("[aria-haspopup], [aria-expanded]");
     /** Not one of a layer the dock has put away. */
     const isOut = (el: Element): boolean => {
         const shut = el.closest("[inert]");
         return !!shut && shut !== o.run.value && !!o.run.value?.contains(shut);
     };
-    /** The current seat's row: the seats beside it, up to a separator, of its own kind. A dock set inside this one lifts its own. */
+    /** The current seat's row of places (dockPlaces.ts). A dock set inside this one lifts its own. */
     function places(): HTMLElement[] {
         const run = o.run.value;
-        current = run ? ([...run.querySelectorAll<HTMLElement>(`${CURRENT}`)].find((el) => isPlace(el) && !isOut(el) && !node?.contains(el) && el.closest(".glass-dock") === o.root.value) ?? null) : null;
-        if (!current) return [];
-        const row: HTMLElement[] = [];
-        // A seat a site also marks `active` says `aria-pressed`; beside one that does not, a toggle is no place.
-        const [link, pressed] = [current.matches("a"), current.matches("[aria-pressed]")];
-        for (const el of current.parentElement!.children) {
-            if (el.matches(".dock-separator")) {
-                if (row.includes(current)) break;
-                row.length = 0;
-            } else if (isPlace(el) && el.matches("a") === link && (pressed || !el.matches("[aria-pressed]"))) row.push(el);
-        }
-        return row;
+        current = run ? ([...run.querySelectorAll<HTMLElement>(CURRENT)].find((el) => isPlace(el) && !isOut(el) && !node?.contains(el) && el.closest(".glass-dock") === o.root.value) ?? null) : null;
+        return current ? placesBeside(current).filter(isPlace) : [];
     }
     /** Copy the row as a hand comes to it. */
     function make(): void {

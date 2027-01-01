@@ -82,7 +82,8 @@ run's fit, take the arrow keys and carry the mark. A wrapper with a box of its o
 `role="group"`.
 
 A vertical dock with a `#collapsed` face folds round its chosen seat, the one with
-`aria-current` (or `aria-pressed`), where that seat stands: the glass closes and nothing else
+`aria-current`, or the one that is on in a row of two or more seats that can all be pressed, where
+that seat stands: the glass closes and nothing else
 moves. Opened by a key, it gives the focus to that seat. Give it that seat's own icon as the
 face and the seat's icon is the one that stays. The folded dock keeps its open length in the
 layout, so what is laid under it does not move either, and the page beside its glass takes the
