@@ -32,19 +32,11 @@
        `tests/styles/backdrop-prefix-normalization.test.ts`
        (G-GLASS-HAS-FROST arm (b)): every `-webkit-backdrop-filter` in the
        built dist must have an unprefixed sibling in the same rule. */
-    /* EVERY RUNG NOW DECLARES A CORNER AND A CLOCK — the two things a material
-       must have and this one lacked.
-
-       THE CORNER: four rungs are clipped by `contain: paint` (material.css) and
-       NOT ONE declared a `border-radius`, so every clipped plate cut a sharp
-       rectangle out of the material it composed — the structural root of the
-       66-radius census, and the reason a live external consumer documents a
-       corner Surface does not have. `--radius-ctx` is the LAW-A relay channel
-       and it already ships (theme/radius.css, defaulting to `--radius-card`):
-       the rung reads the relay, a context overrides it by cascade, and nothing
-       is minted. Deliberately NOT a per-rung ROLE radius — that binds radius (a
-       role axis) to tier (a prominence axis), and a `quiet` used as a presented
-       card would then corner at control-10 against LAW B.
+    /* A RUNG DECLARES NO CORNER AND NO POSITION. Both are the geometry of the element
+       that wears it: a Surface takes the relay's corner (glass/surface-axis.css), an
+       overlay plate its own (glass/overlay-plate.css), every other part its sheet's, and a
+       site's element the site's. A rung that set them beat the geometry of the part or the
+       element under it.
 
        THE CLOCK: a material with no transition snaps between states. A rung's fill,
        edge, frost and shadow are effects drawn on the page's thread, so they ride the
@@ -63,9 +55,7 @@
        leg, so a ring drawn on a plate (`.focus-ring`) tweens in and out. */
 
     .glass-wash {
-        position: relative;
         @apply glass-plate;
-        border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
@@ -85,9 +75,7 @@
        (`--glass-under-shadow-*`) are no longer stacked under the lift: two outer
        layers read as a halo. */
     .glass-quiet {
-        position: relative;
         @apply glass-plate;
-        border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
@@ -101,9 +89,7 @@
     }
 
     .glass-resting {
-        position: relative;
         @apply glass-plate;
-        border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
@@ -129,9 +115,7 @@
            tokens.css) stays the explicit per-surface override a dark-substrate consumer
            dials in on an ancestor. */
         --glass-backdrop: light;
-        position: relative;
         @apply glass-plate;
-        border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
@@ -148,9 +132,7 @@
         /* The overlay band engages the bucket by default
            (see .glass-floating). */
         --glass-backdrop: light;
-        position: relative;
         @apply glass-plate;
-        border-radius: var(--radius-ctx);
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),

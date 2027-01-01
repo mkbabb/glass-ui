@@ -468,10 +468,8 @@ const exitPress = useExitPress(
 // `@utility glass-plate`), so there is no second plate recipe and no double-named token.
 // `surface="opaque"` still reaches `--glass-level: 0` — the same machinery, zeroed.
 //
-// The surface corner rides the relay, as the sheet's does: the floating rung paints
-// `var(--radius-ctx)`, which outranks the corner the stylesheet states at `:where()`
-// weight. Publishing the corner and the pad also lets a nested surface derive a corner
-// concentric with it, down to the relay's floor.
+// The plate publishes its corner (dialog/styles.css draws it) and its pad, as the sheet's
+// does, so a nested surface derives a corner concentric with it, down to the relay's floor.
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
     "--radius-ctx": "calc(var(--radius-surface) + var(--radius-mark))",

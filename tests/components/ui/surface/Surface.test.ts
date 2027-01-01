@@ -64,19 +64,24 @@ describe("G-SM1 ONE-AXIS — one axis, four emitted attributes", () => {
     });
 });
 
-describe("G-SM2 CLIP-HAS-CORNER — nothing clips without a corner", () => {
-    /* RED at HEAD: `grep -c border-radius src/styles/glass/ladder.css` → 0 while
-       four rungs sat under `contain: paint`, so every clipped plate cut a sharp
-       rectangle. Mutation: narrowing the clip to `.glass-card` alone still reds —
-       the rungs stay cornerless; only the radius ON the rung clears both arms. */
-    it("every ladder rung declares a resolvable radius", () => {
-        const ladder = stripComments(src("styles/glass/ladder.css"));
-        for (const tier of SURFACE_TIERS) {
-            const rule = ladder.slice(ladder.indexOf(`.glass-${tier} {`));
-            const body = rule.slice(0, rule.indexOf("}"));
-            expect(body).toMatch(/border-radius:\s*var\(--radius-ctx\)/);
+describe("G-SM2 CLIP-HAS-CORNER — a rung paints, and its element has the place and the corner", () => {
+    /* A rung that set `position` or a corner beat the geometry of whatever wore it: a
+       `fixed` sheet rendered in flow. A clip follows the corner of the element that has it. */
+    it("no rung sets a position or a corner", () => {
+        for (const sheet of ["ladder", "material", "surfaces"]) {
+            const css = stripComments(src(`styles/glass/${sheet}.css`));
+            for (const [, selector, body] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+                const rung = !selector!.includes("::") && selector!.split(",").some((one) => /^\s*\.glass-(wash|quiet|resting|floating|overlay|card)\s*$/.test(one));
+                if (rung) expect(body, selector).not.toMatch(/(?<![\w-])(position|border(-\w+)*-radius):/);
+            }
         }
-        // the relay channel is DECLARED, so the read resolves
+    });
+
+    it("Surface sets both, under any class of the site's", () => {
+        const axis = stripComments(src("styles/glass/surface-axis.css"));
+        const body = axis.match(/:where\(\.glass-surface\)\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(body).toMatch(/position:\s*relative/);
+        expect(body).toMatch(/border-radius:\s*var\(--radius-ctx\)/);
         expect(src("styles/theme/radius.css")).toMatch(/--radius-ctx:\s*var\(/);
     });
 

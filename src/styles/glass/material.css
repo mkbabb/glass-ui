@@ -5,14 +5,10 @@
    A partial of the glass.css cascade; @import-ed by glass.css in cascade order.
    See docs/precepts/design-idioms.md §cohesion-aware partials. */
 @layer components.glass {
-    /* The five ladder rungs, `.glass-card` and the dock's controls are positioned, so the
-       grain on a rung's `::after` and a part placed absolutely inside anchor to them. */
-    .glass-wash,
-    .glass-quiet,
-    .glass-resting,
-    .glass-floating,
-    .glass-overlay,
-    .glass-card,
+    /* The rungs and `.glass-card` set no `position` and no corner: both are the element's own, a
+       part's in its sheet and a site's in the site's. Until 12.0.0 each set the two, and beat
+       the geometry of whatever wore it. The
+       dock's controls are positioned: a part placed absolutely inside anchors to them. */
     .dock-icon-button,
     .dock-tab-button,
     .dock-select-trigger,
@@ -57,13 +53,8 @@
 
        `contain: paint` clips DESCENDANTS only — the surface's OWN rim / drop-
        shadow / focus-ring is NOT clipped (device-verified). It is PAINT-only
-       (never `layout`, which would make the box a containing block for
-       abs/fixed descendants — the pre-empt of the overlay-clip class the blast-
-       radius note names). Each clipped surface carries a `border-radius`
-       (`.glass-card` → `--radius-card`; the ladder rungs inherit the host's
-       rounded box; the `::after` carries `border-radius: inherit`) so the clip FOLLOWS the corner (a
-       clip with no radius trims to a SHARP RECT — the bug proof:glass-clip's
-       radius-alongside arm reds). `overflow: hidden` stays FORBIDDEN (it would
+       (never `layout`). The clip follows the element's own corner, and the
+       `::before` inherits it: an element with no corner is clipped square. `overflow: hidden` stays FORBIDDEN (it would
        clip the focus ring).
 
        IT IS ALSO A BACKDROP-ROOT FORMER, which is why these four rungs are not
@@ -99,7 +90,8 @@
 
     /* A rung of a site's own that holds a state (chosen, checked, on, pressed, expanded,
        current) takes one flat layer of ink over its fill, eased in and out. It pools nowhere.
-       A Card draws its own (`--card-fill`, card/styles.css). */
+       A Card has no state. The layer fills its rung whatever the rung's position: `contain: paint`
+       or the rung's own blur holds it. */
     :is(.glass-wash, .glass-quiet, .glass-resting, .glass-floating, .glass-overlay):where(:not(.card))::before {
         content: "";
         position: absolute;
@@ -123,5 +115,11 @@
             [aria-current="page"]
         ):not(:disabled, [data-disabled], [aria-disabled="true"])::before {
         opacity: 0.08;
+    }
+
+    /* Where the two overlay rungs are solid they have no blur, and nothing would hold the layer on
+       one with no position of its own: it would fill the box around it. So they draw none there. */
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) :is(.glass-floating, .glass-overlay)::before {
+        display: none;
     }
 }

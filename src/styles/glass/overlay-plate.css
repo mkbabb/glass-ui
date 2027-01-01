@@ -54,11 +54,9 @@
        "select-content"]` block carries its own `--ink-edge` border plus the
        cartoon under-stamp.
 
-       RADIUS THROUGH THE RELAY, not over it. The rung paints
-       `border-radius: var(--radius-ctx)`, so the register sets `--radius-ctx`
-       rather than a second `border-radius` — one declaration paints, and the
-       concentric relay (Law 1) still publishes the resolved corner + inset to
-       nested cards instead of being bypassed. */
+       RADIUS THROUGH THE RELAY. The register sets `--radius-ctx` and draws its corner
+       from it, so the concentric relay (Law 1) publishes the corner it draws, and the
+       inset, to nested cards. */
     /* THE TEXT FLOOR. These plates stand over content the page does not control, so they
        paint at the bound (tokens/glass.css) in both modes and their words, the muted
        ones included, hold 4.5:1 over any ground. The firm plate has its own recipe
@@ -94,7 +92,9 @@
     }
 
     .glass-overlay-plate {
+        position: relative;
         --radius-ctx: var(--radius-card);
+        border-radius: var(--radius-ctx);
         --radius-inset: var(--overlay-pad);
         padding: var(--overlay-pad);
         color: var(--popover-foreground);
@@ -151,8 +151,8 @@
 
     /* THE SIZING LAW (U/B7 D-1..D-3), one statement for DropdownMenu, Select and
        Popover. The plate's inline size answers to the inline bound above. Its height is the room reka measured on the side it opened, which
-       already excludes the 16px collision padding every one of the three passes
-       (`collisionPadding: 16`), so the plate ends 16px short of the viewport edge.
+       already excludes the collision padding each of the three passes (16px, and a Popover's
+       or a hint's own `collisionPadding`), so the plate ends that far short of the edge.
        There is no fixed ceiling under it: a list that fits the room shows whole,
        and a longer one scrolls inside the plate without scrolling the page. Before
        reka measures, the plate takes the dynamic viewport height. */

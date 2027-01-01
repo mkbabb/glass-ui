@@ -835,35 +835,17 @@
 
     /* The sheet plate's own proportion — the room pad, 20 at every width (tokens/sizing.css);
      * the gaps inside it are the space rungs, which step down on a phone — and the ROOM corner
-     * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
-     * name; the anchored edges are flush with the viewport and take no corner). */
+     * (PROPORTION:233 binds room to "dialog, sheet, drawer" by name). */
     :where([data-slot="sheet-content"]) {
         --_sheet-pad-end: var(--pad-room);
         padding-inline: var(--pad-room);
         padding-block: var(--pad-room) var(--_sheet-pad-end);
-    }
-
-    :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--_room-corner);
-        border-end-end-radius: var(--_room-corner);
-    }
-    :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--_room-corner);
-        border-start-end-radius: var(--_room-corner);
-    }
-    :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--_room-corner);
-        border-end-end-radius: var(--_room-corner);
-    }
-    :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--_room-corner);
-        border-end-start-radius: var(--_room-corner);
+        border-radius: var(--radius-ctx);
     }
 
     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens
      * and as the viewport moves it) squares the two corners on that edge. A plate set in
-     * from its edge keeps all four. A plate rung rounds every corner with a class, so these
-     * rules carry the attributes' weight rather than `:where()`'s. */
+     * from its edge keeps all four. */
     [data-slot="sheet-content"][data-flush][data-side="top"] {
         border-start-start-radius: 0;
         border-start-end-radius: 0;

@@ -7,9 +7,9 @@
    See docs/precepts/design-idioms.md §cohesion-aware partials. */
 
 @layer components.glass {
-    /* ── Convenience shorthands (tier + shape) ── */
+    /* ── Convenience shorthand ── */
 
-    /* Static surface utility — no hover lift, no transition.
+    /* Static surface utility — no hover lift, no position and no corner, as every rung.
        Interactive cards live in <Card> (which owns its own hover composition)
        or in components that explicitly opt into a hover variant. */
     .glass-card {
@@ -17,7 +17,6 @@
            redefines the border's. */
         --card-focus-shadow: var(--shadow-card);
         --card-focus-border: var(--glass-border-quiet);
-        position: relative;
         /* The card plate reads the ONE plate recipe (`@utility glass-plate`,
            glass/veil.css); its tier is declared beside every other rung's, in
            glass/veil.css. */
@@ -29,7 +28,6 @@
            border`, which flows through `--glass-border-rung`. */
         --glass-border-rung: var(--card-focus-border);
         border: 1px solid var(--glass-border-accent);
-        border-radius: var(--radius-card);
         box-shadow: var(--glass-material-rim), var(--card-focus-shadow);
         /* The `contain: paint` clip is RETIRED off this
            per-class dialect onto the ONE narrowed clip register in

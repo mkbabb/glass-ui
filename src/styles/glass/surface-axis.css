@@ -49,6 +49,15 @@
        every default mount and reached out of this file to kill any `::after` on
        any element in the document that happened to carry it.) */
 
+    /* ── the Surface's own box ────────────────────────────────────────────────
+       A Surface holds what is positioned in it and takes the corner of the box it stands
+       in (`--radius-ctx`, the card's at the root). A rung sets neither. No weight, so a
+       Card's sheet and a site's one class both win. */
+    :where(.glass-surface) {
+        position: relative;
+        border-radius: var(--radius-ctx);
+    }
+
     /* ── veil — the borderless text-legibility plate ──────────────────────────
        A text plate with the box border AND rim stripped (a boxed look reads as a
        dividing line under text). It is the quiet rung's own material — same ink, same

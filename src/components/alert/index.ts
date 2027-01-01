@@ -43,7 +43,7 @@ export { default as AlertTitle } from "./AlertTitle.vue";
    (which is what `currentcolor` already resolved to, so neutral paint is unchanged) and
    takes `--tone` on the four toned arms, where it is the whole colour event. */
 const BASE =
-    "glass-quiet liquid-enter w-full rounded-card px-4 py-3 grid has-[>svg]:grid-cols-[calc(var(--spacing)*6)_1fr] not-has-[>svg]:grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-6 [&>svg]:row-span-2";
+    "glass-quiet liquid-enter relative w-full rounded-card px-4 py-3 grid has-[>svg]:grid-cols-[calc(var(--spacing)*6)_1fr] not-has-[>svg]:grid-cols-[0_1fr] has-[>svg]:gap-x-3 gap-y-0.5 items-start [&>svg]:size-6 [&>svg]:row-span-2";
 
 /* THE TONE ARMS — neutral glass + status ink. The status-tinted PLATE is not built:
    colour arrives as the full-chroma glyph and the tone-keyed ink, over the same neutral

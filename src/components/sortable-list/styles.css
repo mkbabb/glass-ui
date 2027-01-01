@@ -151,6 +151,7 @@
        beneath it. `.glass-floating` is composed by the controller; the swell is here. */
     .sortable-item[data-sortable-lifted] {
         z-index: 1;
+        border-radius: var(--radius-card);
         background-color: oklch(from var(--foreground) l c h / var(--fill-selected));
         scale: var(--sortable-lift);
         transition:

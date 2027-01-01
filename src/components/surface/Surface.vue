@@ -66,7 +66,7 @@ const forwardedAttrs = computed(() => {
         :data-slot="attrs['data-slot'] ?? 'surface'"
         :data-surface="surface"
         :data-backdrop-mode="backdropMode === 'live' ? undefined : backdropMode"
-        :class="cn(surfaceClass(tier, deep), props.class)"
+        :class="cn('glass-surface', surfaceClass(tier, deep), props.class)"
     >
         <slot />
     </Primitive>

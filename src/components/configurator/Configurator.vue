@@ -209,7 +209,7 @@ const detached = computed(() => props.layout === "detached");
    `--radius-card` corner, clipped so the stage's content keeps the corner). */
 const regionSurface = computed(() =>
     detached.value
-        ? "glass-floating rounded-card border border-border/60 overflow-hidden"
+        ? "glass-floating relative rounded-card border border-border/60 overflow-hidden"
         : undefined,
 );
 
@@ -233,7 +233,7 @@ const shellClass = computed(() =>
         // `detached` paints no shell plate: each region carries its own surface
         // (`regionSurface` below) and the page ground shows between them.
         !detached.value &&
-            "glass-floating rounded-surface border border-border/60 overflow-hidden",
+            "glass-floating relative rounded-surface border border-border/60 overflow-hidden",
         props.class,
     ),
 );
