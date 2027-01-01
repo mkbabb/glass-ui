@@ -1368,6 +1368,8 @@ the dock change the two.
 | | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds; two or more fold, and `#collapsed` is the icon then (above) |
 | | `DockOutlet`, new: `<DockOutlet to="my-dock" region="run">` puts a page's controls in the `GlassDock` with that `id` |
 
+A wrapper with `display: contents` is looked through: the places in it take the arrow keys and one Tab stop between them, so take out a roving script of your own. For a number on a seat, write `<span data-count>3</span>` in it and drop the CSS that placed yours.
+
 #### What a site's CSS can reach
 
 | 11.7.0 | Now |
