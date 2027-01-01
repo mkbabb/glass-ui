@@ -64,11 +64,12 @@ const faded = () =>
         const el = (a.effect as KeyframeEffect).target as HTMLElement;
         return [el, Number(getComputedStyle(el).opacity)] as const;
     }));
-/** Turn the trip round `at` ms in: how far its edges step, px, its speed on either side, px per ms, and the most a fade steps. */
-async function turn(at: number): Promise<{ step: number; before: number; after: number; fade: number }> {
+/** Turn the trip round `at` ms in: how far its edges step, px, its speed on either side, px per ms, the most a fade
+ *  steps, and the speeds (least, most) the trip itself has in the 8 ms on either side of there. */
+async function turn(at: number): Promise<{ step: number; before: number; after: number; fade: number; own: number[] }> {
     const was = cut()!;
-    halt(at - 1);
-    const early = seen(was);
+    const way = Array.from({ length: 17 }, (_, i) => (halt(at - 8 + i), seen(was)));
+    const early = way[7]!;
     halt(at);
     const last = seen(was);
     const dim = faded();
@@ -83,6 +84,8 @@ async function turn(at: number): Promise<{ step: number; before: number; after: 
     const next = seen(now);
     running().forEach((x) => x.play());
     const edge = last.map((x, i) => Math.abs(x - early[i]!)).reduce((best, x, i, all) => (x > all[best]! ? i : best), 0);
-    return { step: farthest(last, first), before: last[edge]! - early[edge]!, after: next[edge]! - first[edge]!, fade };
+    const sign = Math.sign(last[edge]! - early[edge]!);
+    const own = way.slice(1).map((x, i) => (x[edge]! - way[i]![edge]!) * sign);
+    return { step: farthest(last, first), before: (last[edge]! - early[edge]!) * sign, after: (next[edge]! - first[edge]!) * sign, fade, own: [Math.min(...own), Math.max(...own)] };
 }
 (window as unknown as { fixture: unknown }).fixture = { mount, open, trip, turn, cut };

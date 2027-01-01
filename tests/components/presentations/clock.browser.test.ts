@@ -26,7 +26,7 @@ const CELLS: [Kind, number][] = [
 
 it("lands by the distance, and turns round with no step", async () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 2000 } });
-    const out: Record<string, { out: Trip; back: Trip; turn: { step: number; before: number; after: number; fade: number } }> = {};
+    const out: Record<string, { out: Trip; back: Trip; turn: { step: number; before: number; after: number; fade: number; own: [number, number] } }> = {};
     try {
         for (const [kind, size] of CELLS) {
             const page = await context.newPage();
@@ -59,10 +59,13 @@ it("lands by the distance, and turns round with no step", async () => {
         // The cut stands at its rest from the first keyframe past the landing, a few ms on.
         expect(Math.abs(there.lands - 267 * paceOf(there.travel)), name).toBeLessThan(14);
         expect(Math.abs(back.clock - there.clock), name).toBeLessThan(1);
-        // Less than the edge itself goes in a ms, and on at the same speed.
-        expect(turn.step, name).toBeLessThan(Math.abs(turn.before));
-        expect(Math.abs(turn.before), name).toBeGreaterThan(1);
-        expect(Math.abs(turn.after / turn.before - 1), name).toBeLessThan(0.2);
+        // Less than the edge itself goes in a ms, and on at a speed the trip has within half a frame of there.
+        // A trip is drawn as straight lines up to 8 ms long, and the line it is turned on has the mean of its
+        // speeds: an edge that gathers pace goes on faster than that, by where on the line it is turned.
+        expect(turn.step, name).toBeLessThan(turn.before);
+        expect(turn.before, name).toBeGreaterThan(1);
+        expect(turn.after, name).toBeGreaterThan(turn.own[0] * 0.9);
+        expect(turn.after, name).toBeLessThan(turn.own[1] * 1.1);
         expect(turn.fade, name).toBeLessThan(0.05);
     }
     expect(out["popover 1850"]!.out.lands - out["popover 300"]!.out.lands).toBeGreaterThan(95);
