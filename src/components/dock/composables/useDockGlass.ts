@@ -581,6 +581,14 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     let mo: MutationObserver | null = null;
     let choices: MutationObserver | null = null;
     let first = 0;
+    let again = 0;
+    /** As the run's (`watchAgain`, useDockRun.ts): `change` has read the dock's size itself, so the
+     *  observer is taken off it and begins once more in a task of its own. */
+    function watchAgain(): void {
+        ro?.disconnect();
+        window.clearTimeout(again);
+        again = window.setTimeout(() => o.root.value && ro?.observe(o.root.value));
+    }
     /** The dock as it mounts, a folded side dock at its chosen seat. */
     function place(): void {
         if (standing()) {
@@ -606,7 +614,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             });
             ro.observe(o.root.value);
             mo = new MutationObserver((records) => {
-                if (records.some((r) => !isMarkRecord(r) && ![...r.addedNodes, ...r.removedNodes].some((n) => ghosts.includes(n as HTMLElement)))) change();
+                if (records.some((r) => !isMarkRecord(r) && ![...r.addedNodes, ...r.removedNodes].some((n) => ghosts.includes(n as HTMLElement)))) {
+                    change();
+                    watchAgain();
+                }
             });
             if (o.run.value) mo.observe(o.run.value, { childList: true, subtree: true });
             // Folded, a side dock follows its chosen seat and what its face shows.
@@ -620,6 +631,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     });
     onBeforeUnmount(() => {
         cancelAnimationFrame(first);
+        window.clearTimeout(again);
         window.removeEventListener("resize", onWindowResize);
         ro?.disconnect();
         mo?.disconnect();

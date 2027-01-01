@@ -1185,6 +1185,27 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         watched = now;
     }
 
+    let again = 0;
+    /** The seats have changed, and a seat may have changed them inside an observer's delivery (a
+     *  strip that folds). A box whose size is news then, and that is no deeper than that seat,
+     *  waits for the next frame and raises the browser's "ResizeObserver loop" error, so nothing
+     *  is watched from here until a task of its own. */
+    function watchAgain(run: HTMLElement): void {
+        if (!sizes) return;
+        sizes.disconnect();
+        watched = [];
+        // A strip that folds as the page loads changes the seats before the first delivery.
+        if (!sized) {
+            sized = true;
+            readPosture();
+        }
+        window.clearTimeout(again);
+        again = window.setTimeout(() => {
+            sizes?.observe(run);
+            watchSeats(run);
+        });
+    }
+
     /** The measure wrote the run's reading or flipped its fit flag: the hold. */
     function onGeometry(): void {
         const root = runEl.value?.closest<HTMLElement>(".glass-dock");
@@ -1267,8 +1288,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             sizes.observe(run);
             watchSeats(run);
         });
-        // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
-        // `publishYield`) inside its own observer's delivery, after this frame's layout; a
+        // The measure writes the run's reading on the dock's root inside its own observer's delivery, after this frame's layout; a
         // record of it is read in that delivery's microtask, before the paint.
         const root = run.closest<HTMLElement>(".glass-dock");
         if (root && typeof MutationObserver !== "undefined") {
@@ -1286,9 +1306,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // current seat to the centre (`followCurrent`).
         mo = new MutationObserver((records) => {
             if (records.some((record) => feedsRun(run, record))) syncRoving();
-            if (records.some((r) => (r.type === "childList" && !isMarkRecord(r)) || r.attributeName === "aria-current")) {
+            const swapped = records.some((r) => r.type === "childList" && !isMarkRecord(r));
+            if (swapped || records.some((r) => r.attributeName === "aria-current")) {
                 followCurrent();
-                watchSeats(run);
+                (swapped ? watchAgain : watchSeats)(run);
             }
         });
         mo.observe(run, {
@@ -1312,6 +1333,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         window.clearTimeout(settleTimer);
         window.clearTimeout(restTimer);
         window.clearTimeout(nameTimer);
+        window.clearTimeout(again);
         run?.removeEventListener("touchend", onTouchEnd);
         run?.removeEventListener("touchcancel", onTouchEnd);
         cancelAnimationFrame(firstFrame);
