@@ -65,7 +65,7 @@
         color: color-mix(
             in srgb,
             var(--dock-fg-on-aurora, var(--foreground))
-                calc(var(--opacity-icon-muted) * 100%),
+                var(--_dock-word-rest, calc(var(--opacity-icon-muted) * 100%)),
             transparent
         );
         outline: none;

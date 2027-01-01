@@ -2,7 +2,7 @@
 
 ## 12.0.0 — the date is set at the tag
 
-A major on 11.6.0. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
+A major on 11.6.1. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
 
 ### Stylesheets
@@ -224,6 +224,40 @@ box holds it.
 - **Removed:** `--z-fullscreen` and `--z-index-fullscreen` (the `z-fullscreen` utility),
   `useSpringMount` with its types `SpringPreset`, `UseSpringMountOptions` and
   `SpringMountRef`, and the `vReveal` directive.
+## 11.6.1 — 2026-12-31
+
+A patch on 11.6.0: a list that opened under its Dialog, two things 11.5.0 broke in a site's own page, and a dark
+dock that reads over a pale one.
+Nothing is removed or renamed.
+
+- **What you open in a Dialog stands over the Dialog.** A `Select`, a `Popover`, a hover card, a `DropdownMenu`
+  with its submenu or a `ContextMenu` opened inside a `Dialog`, a Sheet or an enlarged `ExpandableContainer` was
+  drawn under it, and with `grow` a Select's field went out of sight too. Each now stands one step above a surface
+  on glass's own z-index, and on touch a tap beside it closes it without pressing the control underneath. A
+  Dialog opened from a menu or a popover in a Dialog still covers both, with `modal={false}` too, what the page
+  opened stays under the Dialog, and a hint and a toast stay above everything. A Dialog that opens over a
+  `modal={false}` one now dims it. A `z-*` class of your own on content without `grow`, and a `--z-popover` you raised above
+  `--z-modal`, still win, except while another Dialog covers the one they are in. You can take that raise out once
+  you're on this version.
+- **An icon Button keeps its size in a full row.** On touch it was squeezed, from 44px to 33 in one case.
+  It keeps its whole size, 55px at `lg` on touch, where 11.4 let it give way as far as 44. A row of
+  many no longer shrinks to fit: eight at `md`, 8px apart, need 456px on touch, and in 358 they ran 50px
+  over in 11.4 and run 98 over now. Add `flex-wrap` to such a row, or `shrink` to the Buttons.
+  A width or a `flex` of yours still sets it.
+- **A Switch or a Checkbox stays on its name's line.** In a LabeledField with `layout="horizontal"` under
+  36rem it stood under its name, and a `grid-template-columns` of your own that had kept it on one line
+  did nothing from 11.5.0. The name now takes the line and wraps beside the mark, which stands at
+  the line's end, level with the middle of the name. From 36rem up it starts where the other fields'
+  controls do, as before. No room is kept for a longer name, and an error has a line under both. A
+  control that holds more than the one mark, an Input or a line of text under a Switch or a column of
+  Checkboxes, is laid out as it was.
+- **A dark dock's words hold over a pale page.** Its glass let a white card light it, and the words on it read
+  1.3:1. The glass now stands at the strength a menu's does, and every word and icon reads 5:1 or better over white,
+  grey, brick, black and a photograph, open, folded, and while a Slider in it is held or let go. The glass keeps one
+  colour through that; over a white page it used to flash. A picture behind it shows as colour and soft light. The
+  places that aren't chosen are a little quieter in dark. Light is as it was. For the thinner glass, set
+  `--dock-plate-expanded-tier: var(--glass-veil-dock)` and `--dock-plate-collapsed-tier: var(--glass-veil-wash)` on
+  the dock; if you set `--glass-blur-resting` on a dark dock, set `--dock-surface-blur` instead.
 
 ## 11.6.0 — 2026-12-31
 
@@ -793,7 +827,8 @@ Changed:
   `space-x-*` on a Button, which then leaves its space after the last word, with a mouse too.
   Use `gap-*` there.
 - **A horizontal LabeledField stacks when the field is narrower than 36rem**, whatever the
-  window. LabeledInput, LabeledSwitch and LabeledSlider with `layout="horizontal"` do the same.
+  window. LabeledInput and LabeledSlider with `layout="horizontal"` do the same. LabeledSwitch did
+  too, which was a fault: 11.6.1 keeps a Switch and a Checkbox on their name's line.
 - **A Select trigger sizes to its content.** Add `class="w-full"` where it should fill. Inside a
   LabeledField it still does. A trigger with a width class of its own is as it was. An empty trigger
   is 50px wide, and one with only a `min-w-*` class shrinks to that width.
