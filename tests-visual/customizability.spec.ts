@@ -199,10 +199,10 @@ test.describe("customizability (the golden default + the prop/token retune casca
 
         // ── (4) BC.W-CONTROL-CUSTOM — the input-register size axis retunes the cohort directly ──
         // The control arm (Mechanism §39): a bare <Input> = the golden default; the size axis
-        // (controlSizeClass: sm→`--control-pill-h:var(--control-h-sm)` + `--control-pill-text:
-        // var(--control-text-sm)`, lg→`--control-pill-h:var(--control-h-lg)`) visibly retunes the
-        // height + font on the `.input-pill` recipe seam. We apply the SAME element-level token
-        // overrides the prop emits onto a real rendered input and read the resolved deltas — the
+        // (sm: `--control-h-md: var(--control-h-sm)` and `--control-pill-text:
+        // var(--control-text-sm)`; lg: `--control-h-md: var(--control-h-lg)`) visibly retunes the
+        // height + font on the `.input-pill` recipe seam. We apply those element-level token
+        // overrides to a real rendered input and read the resolved deltas — the
         // three rungs (sm < default < lg) are MEASURABLY distinct, all on the `--control-h-*` cohort.
         test(`${mode}: the input size axis (sm < default < lg) retunes the box height + font on the cohort — /forms/inputs`, async ({
             page,
@@ -213,7 +213,7 @@ test.describe("customizability (the golden default + the prop/token retune casca
             expect(await input.count(), `${mode}: no input matched`).toBeGreaterThan(0);
 
             // Read the bare (default) golden rung, then apply the sm / lg element-level token
-            // overrides (exactly what controlSizeClass(size) emits) and re-read.
+            // overrides and re-read.
             const read = async () => ({
                 h: await readPx(input, "height"),
                 f: await readPx(input, "font-size"),
@@ -222,8 +222,8 @@ test.describe("customizability (the golden default + the prop/token retune casca
                 await input.evaluate(
                     (node, { h, t }) => {
                         const el = node as HTMLElement;
-                        if (h) el.style.setProperty("--control-pill-h", h);
-                        else el.style.removeProperty("--control-pill-h");
+                        if (h) el.style.setProperty("--control-h-md", h);
+                        else el.style.removeProperty("--control-h-md");
                         if (t) el.style.setProperty("--control-pill-text", t);
                         else el.style.removeProperty("--control-pill-text");
                     },

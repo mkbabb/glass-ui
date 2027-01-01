@@ -31,14 +31,8 @@
            font reads `--control-text`, the inline padding scales — so ONE override
            grows the field's height + padding + font in lockstep. Desktop default is
            the identity. */
-        /* The height reads the `--control-pill-h` element-
-           override seam, DEFAULTING to the cohort `--control-h-md` so a bare
-           control keeps its default size. The shared `controlSizeClass(size)`
-           (_shared/control.ts) re-points the seam per rung
-           (sm→`--control-h-sm`, lg→`--control-h-lg`), so the `size` prop retunes
-           the field height WITHOUT a recipe fork — ONE substitution rung, the
-           cohort is still the source. */
-        height: var(--control-pill-h, var(--control-h-md));
+        /* One field at another height sets `--control-h-md` on itself. */
+        height: var(--control-h-md);
         /* A field: the control corner, bounded at the pill (_shared/field/control.css). */
         border-radius: min(var(--radius-control), var(--radius-pill));
         /* The resting field edge reads as an enclosed control at rest

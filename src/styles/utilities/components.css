@@ -22,14 +22,9 @@
         backdrop-filter: var(--glass-blur-floating);
 
         padding: 0 0.75rem;
-        /* The height reads the shared `--control-pill-h`
-           element-override seam (the SAME rung `.input-pill` reads), DEFAULTING to
-           `--control-h-sm` so a bare search bar is byte-identical to the
-           2.25rem pill. `controlSizeClass(size)` (_shared/control.ts) re-points
-           the seam per rung (sm→`--control-h-xs`-ish via the cohort, lg→`--control-h-lg`),
-           so the SearchBar/FuzzySearch `size` prop retunes the field height WITHOUT a
-           recipe fork — ONE substitution rung, the cohort is still the source. */
-        height: var(--control-pill-h, var(--control-h-sm));
+        /* A field's height, as `.input-pill` reads it. One bar at another height sets
+           `--control-h-md` on itself (`--control-h-md: var(--control-h-sm)` for 36 px). */
+        height: var(--control-h-md);
         max-width: var(--max-width-input);
         width: 100%;
         /* The ring at rest (`.focus-ring`). */
@@ -52,7 +47,7 @@
            seam so a consumer retunes the seated-field face in ONE write, defaulting
            to `var(--font-mono, monospace)`. The seat rung
            itself (`.input-bar`, above) is already the P3 "seated field-chrome rung"
-           — reading the shared `--control-pill-*` cohort + the floating glass rung;
+           — reading `--control-h-md`, `--control-pill-text` and the floating glass rung;
            this token completes the ask's `--input-bar-font` half. */
         font-family: var(--input-bar-font, var(--font-mono, monospace));
         /* The field font reads the shared `--control-pill-text`
