@@ -16,7 +16,7 @@ const HARMLESS: Record<string, string> = {
     ".glass-menu-row.glass-menu-row x .interactive-item:hover": "the row under a pointer is highlighted, and that rule weighs more",
     ".glass-menu-row[aria-current=page] x .interactive-item:hover": "as above",
     ".toggle-group__item x .control-surface": "nothing in an item reads --glass-floor-fill",
-    ".toggle-group__item:is([aria-checked=true], [aria-pressed=true]):hover:not(:disabled) x .control-surface:hover:not(:disabled,[data-disabled])": "an item draws no fill of the surface's",
+    ".toggle-group__item:is([aria-checked=true],[aria-pressed=true]):hover:not(:disabled) x .toggle-group__item.control-surface[data-shape=cell]:is([aria-checked=true],[aria-pressed=true])": "a tile under a pointer takes its own hover fill, and that rule weighs more",
 };
 
 const LONGHANDS: Record<string, string[]> = {
@@ -26,6 +26,17 @@ const LONGHANDS: Record<string, string[]> = {
 };
 
 type Sheet = { selector: string; pseudo: string; weight: number; classes: string[]; sets: Record<string, string> };
+
+/** How many classes, attributes and states a selector weighs: a list in `:is`, `:not` or `:has` weighs its heaviest. */
+function weigh(selector: string): number {
+    const list = /:(is|not|has|where)\(((?:[^()]|\([^()]*\))*)\)/g;
+    let weight = 0;
+    const bare = selector.replace(list, (_, name: string, inside: string) => {
+        if (name !== "where") weight += Math.max(...inside.split(/,(?![^(]*\))/).map(weigh));
+        return "";
+    });
+    return weight + (bare.replace(/::?(?:before|after)\b/g, "").match(/\.[\w-]+|\[[^\]]+\]|:[\w-]+/g) ?? []).length;
+}
 
 /** The rules of `components.glass` that name one element, with what each weighs and sets. */
 function rules(css: string): Sheet[] {
@@ -45,8 +56,7 @@ function rules(css: string): Sheet[] {
             const selector = raw.replace(/"/g, "");
             if (/[\s>+~]/.test(selector.replace(/\((?:[^()]|\([^()]*\))*\)/g, ""))) continue;
             const pseudo = selector.match(/::?(before|after)\b/)?.[1] ?? "";
-            const weighed = selector.replace(/:where\((?:[^()]|\([^()]*\))*\)/g, "").replace(/::?(?:before|after)\b/g, "").replace(/:(?:is|not|has)\(/g, "(");
-            const weight = (weighed.match(/\.[\w-]+|\[[^\]]+\]|:[\w-]+/g) ?? []).length;
+            const weight = weigh(selector);
             found.push({ selector, pseudo, weight, sets, classes: [...selector.matchAll(/\.([\w-]+)/g)].map(([, name]) => name) });
         }
     });
@@ -74,6 +84,10 @@ function ties(part: string, foundation: string, wearers: Set<string>[]): string[
             .map((shared) => `${own.selector} x ${shared.selector}`),
     );
 }
+
+it("weighs a list by its heaviest", () => {
+    expect(weigh(".a:is([b=c], [d=e]):not(:disabled, .f:hover):where(.g)")).toBe(4);
+});
 
 it("finds a tie, and none once the part's class is written twice", () => {
     const sheet = (rule: string): string => `@layer components.glass { ${rule} }`;

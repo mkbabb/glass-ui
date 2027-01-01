@@ -191,7 +191,7 @@ describe("gate:type-hygiene — off-ladder type utilities and declarations", () 
         ).toEqual([]);
     });
 
-    it("no `var(--text-sm)`/`var(--text-xs)` reference to a Tailwind theme key in src/**/*.css", () => {
+    it("no `var(--text-sm)`/`var(--text-xs)` reference to a cleared @theme key in src/**/*.css", () => {
         expect(fmtDecl(clearedVarViolations)).toBe("");
         expect(
             scanClearedVarRefs(
