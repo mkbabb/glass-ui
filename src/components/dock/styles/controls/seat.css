@@ -90,7 +90,9 @@
         background-color: var(--_mark-press);
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger) svg {
-        transition:
+        transition: var(--_icon-turns), var(--_sign-turns);
+        --_sign-turns: scale var(--spring-dock-duration) var(--spring-dock);
+        --_icon-turns:
             stroke-width var(--duration-control) var(--ease-standard),
             fill var(--duration-control) var(--ease-standard);
     }
@@ -102,10 +104,7 @@
        ink follows the seat, and a transition of its own would trail it. */
     @container style(--seat-tone) {
         :is(.dock-icon-button, .dock-tab-button, .dock-trigger) svg {
-            transition:
-                color var(--duration-control) var(--ease-standard),
-                stroke-width var(--duration-control) var(--ease-standard),
-                fill var(--duration-control) var(--ease-standard);
+            transition: color var(--duration-control) var(--ease-standard), var(--_icon-turns), var(--_sign-turns);
         }
     }
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) svg:is([data-fill], [data-fill] > *) {
@@ -121,6 +120,23 @@
         :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[data-dock-place]:not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]):hover {
             color: var(--_ink);
         }
+    }
+    /* THE SIGN of a place, its icon alone: the chosen one a little larger, the others a little back, and
+       one under a finger gives. It turns on the plate's own clock, in a box that stays as it is. */
+    .glass-dock {
+        --dock-sign-chosen: 1.06;
+        --dock-sign-rest: 0.9;
+        --dock-sign-press: 0.94;
+    }
+    .glass-dock .dock-icon-button[data-dock-place] > :is(svg, img, picture) {
+        scale: calc(var(--_sign) * var(--_sign-gives, 1));
+        --_sign: var(--dock-sign-rest);
+    }
+    .glass-dock .dock-icon-button[data-dock-place]:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) > :is(svg, img, picture) {
+        --_sign: var(--dock-sign-chosen);
+    }
+    .glass-dock .dock-icon-button[data-dock-place]:is(:active, [data-glass-press]):not([aria-disabled="true"], :disabled) > :is(svg, img, picture) {
+        --_sign-gives: var(--dock-sign-press);
     }
     @media (prefers-reduced-motion: reduce) {
         :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
