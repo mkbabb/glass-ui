@@ -47,7 +47,7 @@ collapse button is positioned over the panel's corner and stays above the conten
 - **`origin`** is what the panel grows from and goes back into: the card or the figure that
   was pressed, a rect in viewport coordinates, or a function that returns either, read at the
   open and again at the close. A plate on the card's own ground, with its corner, comes up
-  over the card and grows to the layer. Once it has covered the card (50 ms) the content
+  over the card and grows to the layer. Once it has covered the card (about 50 ms) the content
   moves into the layer, is laid out there once, and comes up in 90 ms; on the way back it
   goes home once, under the plate. Nothing is scaled. The place the content left is kept at
   its size, so the page behind does not move. The plate's ground stays behind the content; a

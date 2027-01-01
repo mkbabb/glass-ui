@@ -339,8 +339,10 @@ hits is the rect `getBoundingClientRect` reads, and the paint stays small.
 ## Growing from what was pressed
 
 What a press opens can start as the box that was pressed and go back into it. Nothing is scaled, a
-press in flight turns it round from where it is, and Reduce Motion fades it in place. It's off
-until you ask:
+press in flight turns it round from where it is, and Reduce Motion fades it in place. A bigger move
+takes longer: 227 ms up to 395px, by the edge that goes farthest, 267 at 756px, and 334 from 1846px on.
+The way back keeps the same clock, and a plate that rests away from what was pressed is home sooner on it.
+It's off until you ask:
 
 | Part | Write | It grows from |
 |---|---|---|
@@ -355,6 +357,22 @@ Dialog, a Popover or a menu to fade where it stands and a Sheet to slide to its 
 beside its `origin` leaves it in its place, and one that covers it keeps it away until the plate is back. A Select's phone sheet and a Sheet
 with `detents` keep their own opening. See the [Dialog](./src/components/dialog/README.md) and
 [ExpandableContainer](./src/components/expandable-container/README.md) pages.
+
+## Placing what opens
+
+`PopoverContent`, `DropdownMenuContent`, `SelectContent` and `TooltipContent` take the same props:
+
+| Prop | Default | What it says |
+|---|---|---|
+| `side` | `bottom`; a hint `top` | the side of the trigger it opens on |
+| `side-offset` | 4; a hint 8 | its gap to the trigger, in px |
+| `align`, `align-offset` | `start`, 0; a popover and a hint `center`, 0 | which edge of the trigger it lines up with, and how far off |
+| `:collision-padding` | 16 | how far it keeps from the window's edges, in px: one number, or one per side (`{ top: 8, bottom: 4 }`), where a side left out keeps none |
+
+With `grow` a `Popover` or a `DropdownMenu` lies over its trigger: `side` is the way it grows, `align` the
+corner it shares, and it keeps the trigger's own distance from the window's edge, up to 16px. An `origin`
+changes none of them. A `Select` with `grow` lays its chosen row over the value and keeps 16px from the
+window's edges; it reads none of these props, and neither does a Select's phone sheet.
 
 ## Closing a surface
 
