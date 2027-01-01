@@ -4,6 +4,26 @@
 // action until `ms` after it.
 import type { Page } from "@playwright/test";
 
+export type Box = { l: number; t: number; r: number; b: number };
+
+/** A plate that grows from what was pressed (`growth.ts`). The content element of a menu is
+ *  a bare box round it, and its glass, its rows and its edge are parts inside, under one cut. */
+export type Grown = {
+    /** The plate is painted: it is placed, and not yet hidden at the end of its way back. */
+    drawn: boolean;
+    /** The box that is seen, its glass's under the cut, and the one it is laid out as. */
+    seen: Box;
+    laid: Box;
+    /** Where the laid-out plate is carried to on this frame: its left and its top. */
+    at: [number, number];
+    /** How strong its glass is, its rows, and the picture of what was pressed it carries. */
+    glass: number;
+    rows: number;
+    ghost: number;
+    bf: string;
+    bg: string;
+};
+
 export type Frame = {
     t: number;
     present: boolean;
@@ -31,6 +51,13 @@ export type Frame = {
     also?: boolean;
     /** The companion's effective opacity, on every frame it is mounted, the surface's or not. */
     alsoOp?: number;
+    /** The plate inside, on a surface that grows from what was pressed. */
+    grown?: Grown;
+    /** A list's chosen words on their way: the copy that stands for them over the plate, and
+     *  the words in the field it goes home to. */
+    words?: { copy: Box; home: Box | null };
+    /** What was pressed, where the film was told of it: its box and its effective opacity. */
+    pressed?: { box: Box; op: number };
 };
 
 export type Film = {
@@ -73,9 +100,9 @@ function lostFilm(page: Page): Error {
     return new Error(`the page lost its film: it navigated or reloaded ${JSON.stringify(read)}`);
 }
 
-export async function startFilm(page: Page, selector: string, also = ""): Promise<void> {
+export async function startFilm(page: Page, selector: string, also = "", from = ""): Promise<void> {
     logPage(page);
-    await page.evaluate(({ selector, also }) => {
+    await page.evaluate(({ selector, also, from }) => {
         const w = window as unknown as { __film: { mark: number; frames: unknown[]; stop: boolean } };
         const film = { mark: -1, turn: -1, turnFrame: -1, armed: false, frames: [] as unknown[], stop: false };
         w.__film = film;
@@ -90,6 +117,31 @@ export async function startFilm(page: Page, selector: string, also = ""): Promis
             }
             return o;
         };
+        const boxOf = (r: DOMRect) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+        const px = (text: string) => (text.match(/-?[\d.]+(?=px)/g) ?? []).map(Number);
+        const grownOf = (el: HTMLElement) => {
+            if (!el.matches(".grow-surface")) return undefined;
+            const plate = el.querySelector<HTMLElement>(":scope > .grow-plate");
+            const glass = plate?.querySelector<HTMLElement>(":scope > .grow-glass") ?? el;
+            const rows = plate?.querySelector(".grow-held") ?? el.querySelector('[data-slot="select-viewport"]') ?? el;
+            const ghost = plate?.querySelector(":scope > .grow-ghost");
+            const [cs, r] = [getComputedStyle(glass), boxOf(glass.getBoundingClientRect())];
+            const clip = cs.clipPath.startsWith("inset(") ? px(cs.clipPath.split(" round ")[0]) : [0];
+            const [top, right = top, bottom = top, left = right] = clip;
+            const [dx = 0, dy = 0] = px(getComputedStyle(plate ?? el).translate);
+            const waits = el.hasAttribute("data-waits") || plate?.hasAttribute("data-waits");
+            return {
+                drawn: !waits && getComputedStyle(plate ?? el).visibility !== "hidden",
+                seen: { l: r.l + left, t: r.t + top, r: r.r - right, b: r.b - bottom },
+                at: [r.l, r.t],
+                laid: { l: r.l - dx, t: r.t - dy, r: r.r - dx, b: r.b - dy },
+                glass: effective(glass),
+                rows: effective(rows),
+                ghost: ghost ? effective(ghost) : 0,
+                bf: cs.backdropFilter || (cs as unknown as { webkitBackdropFilter?: string }).webkitBackdropFilter || "",
+                bg: cs.backgroundColor,
+            };
+        };
         // Each sample is stamped with its frame's own time, the time the engine paints it
         // for, so a late callback does not stretch or squeeze the frame it reads.
         const tick = (frameTime: number) => {
@@ -97,10 +149,21 @@ export async function startFilm(page: Page, selector: string, also = ""): Promis
             const el = document.querySelector(selector);
             const companion = also ? document.querySelector(also) : null;
             const alsoOp = companion ? effective(companion) : undefined;
-            if (!el) film.frames.push({ t, present: false, alsoOp });
+            const copy = document.querySelector<HTMLElement>(".grow-value");
+            const text = (el: Element) => {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                return boxOf(range.getBoundingClientRect());
+            };
+            const own = copy && from ? [...document.querySelectorAll<HTMLElement>(`${from} *`)].filter((n) => n.textContent?.trim() === copy.textContent?.trim() && n.offsetWidth > 1) : [];
+            const words = copy ? { copy: text(copy), home: own.length ? text(own[own.length - 1]) : null } : undefined;
+            const source = from ? document.querySelector(from) : null;
+            const pressed = source ? { box: boxOf(source.getBoundingClientRect()), op: effective(source) } : undefined;
+            if (!el) film.frames.push({ t, present: false, alsoOp, pressed });
             else {
                 const r = el.getBoundingClientRect();
                 const cs = getComputedStyle(el);
+                const grown = grownOf(el as HTMLElement);
                 film.frames.push({
                     t,
                     present: true,
@@ -110,7 +173,8 @@ export async function startFilm(page: Page, selector: string, also = ""): Promis
                     h: r.height,
                     lw: (el as HTMLElement).offsetWidth,
                     lh: (el as HTMLElement).offsetHeight,
-                    op: effective(el),
+                    // A menu's content element outlives the plate in it by the frame that hides it.
+                    op: grown && !grown.drawn ? 0 : effective(el),
                     state: el.getAttribute("data-state"),
                     form: el.getAttribute("data-form"),
                     surface: el.getAttribute("data-surface"),
@@ -123,6 +187,9 @@ export async function startFilm(page: Page, selector: string, also = ""): Promis
                     filter: cs.filter,
                     also: also ? !!companion : undefined,
                     alsoOp,
+                    grown,
+                    words,
+                    pressed,
                 });
             }
             if (!film.stop) requestAnimationFrame(tick);
@@ -144,7 +211,7 @@ export async function startFilm(page: Page, selector: string, also = ""): Promis
         };
         for (const type of ["pointerdown", "pointermove", "mousedown", "mousemove", "touchstart", "keydown", "click"])
             addEventListener(type, onInput, { capture: true });
-    }, { selector, also });
+    }, { selector, also, from });
     await firstFrame(page, "__film");
 }
 

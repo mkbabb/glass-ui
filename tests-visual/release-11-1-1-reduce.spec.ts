@@ -13,7 +13,8 @@
 //            as the plate does, it enters from 0.02 or less, on every frame it is
 //            mounted its opacity is within 0.02 of the plate's, and on the way out it
 //            is mounted on every frame the plate is, so it leaves at the plate's last
-//            painted value, neither before the plate nor after it
+//            painted value, neither before the plate nor after it; the rows of a menu a
+//            dock opened are read against its plate the same way
 //   fold     a collapsible dock unfolds and folds by cross-fading its two faces, the
 //            box landing at once
 //   mark     a navigation run's selected plate moves to a new seat by a cross-fade:
@@ -155,16 +156,26 @@ type Surface = {
     desktopOnly?: boolean;
     /** The surface says when its leave has finished (README, "leave-finished"). */
     says?: boolean;
-    /** A glass Sheet: its frost layer is filmed with its plate. */
-    frost?: boolean;
+    /** A layer filmed with the plate that fades as it does: a glass Sheet's frost, and the
+     *  rows of a menu a dock opened, whose glass is a plate of its own. */
+    with?: { layer: string; name: string };
 };
 
 const tap = (sel: string) => (page: Page, project: string) => pressOn(page, project, sel);
 const escape = async (page: Page) => page.keyboard.press("Escape");
 
+const frost = { layer: FROST, name: "frost layer" };
 const surfaces: Surface[] = [
     { name: "Popover", says: true, content: '[data-testid="x-popover-content"]', enter: tap('[data-testid="x-popover"]'), leave: escape },
-    { name: "DropdownMenu", says: true, content: '[data-testid="x-menu-content"]', enter: tap('[data-testid="x-menu"]'), leave: escape },
+    {
+        name: "DropdownMenu",
+        says: true,
+        content: '[data-testid="x-menu-content"]',
+        film: '[data-testid="x-menu-content"] .grow-glass',
+        with: { layer: '[data-testid="x-menu-content"] .grow-held', name: "rows" },
+        enter: tap('[data-testid="x-menu"]'),
+        leave: escape,
+    },
     { name: "dock Select", says: true, content: '[data-testid="x-select-content"]', enter: tap('[data-testid="x-select"]'), leave: escape },
     { name: "plain Select", says: true, content: '[data-testid="x-plain-select-content"]', enter: tap('[data-testid="x-plain-select"]'), leave: escape },
     {
@@ -176,9 +187,9 @@ const surfaces: Surface[] = [
         says: true,
     },
     { name: "Dialog", says: true, content: '[data-testid="x-dialog-content"]', enter: tap('[data-testid="x-dialog"]'), leave: escape },
-    { name: "Sheet right", says: true, frost: true, content: '[data-testid="x-sheet-end-content"]', enter: tap('[data-testid="x-sheet-end"]'), leave: escape },
-    { name: "Sheet bottom", says: true, frost: true, content: '[data-testid="x-sheet-bottom-content"]', enter: tap('[data-testid="x-sheet-bottom"]'), leave: escape },
-    { name: "detented Sheet", says: true, frost: true, content: '[data-testid="x-detent-content"]', enter: tap('[data-testid="x-detent"]'), leave: escape },
+    { name: "Sheet right", says: true, with: frost, content: '[data-testid="x-sheet-end-content"]', enter: tap('[data-testid="x-sheet-end"]'), leave: escape },
+    { name: "Sheet bottom", says: true, with: frost, content: '[data-testid="x-sheet-bottom-content"]', enter: tap('[data-testid="x-sheet-bottom"]'), leave: escape },
+    { name: "detented Sheet", says: true, with: frost, content: '[data-testid="x-detent-content"]', enter: tap('[data-testid="x-detent"]'), leave: escape },
     {
         name: "Toast",
         content: '[data-slot="toast"]',
@@ -203,7 +214,7 @@ for (const s of surfaces) {
         test.skip(Boolean(s.desktopOnly) && isPhone(project), "a Tooltip does not open on touch");
         await open(page, EXITS);
         const sel = s.film ?? s.content;
-        const companion = s.frost ? FROST : "";
+        const companion = s.with?.layer ?? "";
         await startFilm(page, sel, companion);
         await markFilm(page);
         await s.enter(page, project);
@@ -224,19 +235,19 @@ for (const s of surfaces) {
         const legOut = judgeLeg(outFilm, "out", opacity, boxOf);
         const lastSeen = Math.max(...outFilm.frames.filter((f) => f.t >= outFilm.mark && opacity(f) > 0.01).map((f) => f.t), outFilm.mark);
         const leave = said.map((t) => Math.round(t - outFilm.t0 - lastSeen));
-        const frost = s.frost ? { in: judgeFrost(inFilm, "in"), out: judgeFrost(outFilm, "out") } : undefined;
-        const at = JSON.stringify({ in: legIn, out: legOut, leave, frost });
+        const layer = s.with ? { in: judgeFrost(inFilm, "in"), out: judgeFrost(outFilm, "out") } : undefined;
+        const at = JSON.stringify({ in: legIn, out: legOut, leave, layer });
         await info.attach("fade", { body: at, contentType: "application/json" });
         expectFade(legIn, "in", at);
         expectFade(legOut, "out", at);
-        if (frost) {
+        if (layer) {
             for (const dir of ["in", "out"] as const) {
-                expect(frost[dir].frames, `${dir}: the frost layer is filmed ${at}`).toBeGreaterThan(0);
-                expect(frost[dir].gap, `${dir}: on every frame the frost layer is mounted, its opacity is within 0.02 of the plate's ${at}`).toBeLessThanOrEqual(0.02);
-                expectFade(frost[dir].leg, dir, `frost layer ${at}`);
+                expect(layer[dir].frames, `${dir}: the ${s.with!.name} is filmed ${at}`).toBeGreaterThan(0);
+                expect(layer[dir].gap, `${dir}: on every frame the ${s.with!.name} is mounted, its opacity is within 0.02 of the plate's ${at}`).toBeLessThanOrEqual(0.02);
+                expectFade(layer[dir].leg, dir, `${s.with!.name} ${at}`);
             }
-            expect(frost.in.first, `in: the frost layer enters from 0.02 or less ${at}`).toBeLessThanOrEqual(0.02);
-            expect(frost.out.bare, `out: the frost layer is mounted on every frame its plate is, so it leaves at the plate's last painted value ${at}`).toBe(0);
+            expect(layer.in.first, `in: the ${s.with!.name} enters from 0.02 or less ${at}`).toBeLessThanOrEqual(0.02);
+            expect(layer.out.bare, `out: the ${s.with!.name} is mounted on every frame its plate is, so it leaves at the plate's last painted value ${at}`).toBe(0);
         }
         if (s.says) {
             expect(leave.length, `one leave-finished event ${at}`).toBe(1);
@@ -306,7 +317,7 @@ test("fold · a dock unfolds and folds by cross-fading its faces, its box landin
 test("mark · a run's selected plate moves to a new seat by a cross-fade", async ({ page }, info) => {
     const project = info.project.name;
     await open(page, REDUCE);
-    await page.locator(".r-run .dock-run-mark").waitFor({ state: "attached" });
+    await page.locator('.r-run [data-testid="r-seat-0"][aria-current="page"]').waitFor();
     await page.waitForTimeout(300);
     await page.evaluate(() => {
         const w = window as unknown as { __run: { mark: number; frames: unknown[]; stop: boolean } };
@@ -326,13 +337,16 @@ test("mark · a run's selected plate moves to a new seat by a cross-fade", async
         const tick = (now: number) => {
             const mark = run.querySelector<HTMLElement>(".dock-run-mark");
             const cs = mark ? getComputedStyle(mark) : null;
+            // The mark is in the page only while it crosses; its fill is its `::before`.
+            const fill = mark ? getComputedStyle(mark, "::before").backgroundColor : "transparent";
             const r = mark?.getBoundingClientRect();
             film.frames.push({
                 t: now - film.t0,
-                mark: mark && cs!.display !== "none" && cs!.visibility !== "hidden" ? parseFloat(cs!.opacity) * alpha(cs!.backgroundColor) : 0,
+                mark: mark && cs!.display !== "none" && cs!.visibility !== "hidden" ? parseFloat(cs!.opacity) * alpha(fill) : 0,
                 x: r ? r.left : 0,
                 old: alpha(getComputedStyle(seat(0)).backgroundColor),
                 next: alpha(getComputedStyle(seat(3)).backgroundColor),
+                held: seat(3).matches(":active, [data-glass-press]"),
             });
             if (!film.stop) requestAnimationFrame(tick);
         };
@@ -344,7 +358,7 @@ test("mark · a run's selected plate moves to a new seat by a cross-fade", async
     await pressOn(page, project, '[data-testid="r-seat-3"]');
     await page.waitForTimeout(800);
     const film = await page.evaluate(() => {
-        const f = (window as unknown as { __run: { mark: number; frames: { t: number; mark: number; x: number; old: number; next: number }[]; stop: boolean } }).__run;
+        const f = (window as unknown as { __run: { mark: number; frames: { t: number; mark: number; x: number; old: number; next: number; held: boolean }[]; stop: boolean } }).__run;
         f.stop = true;
         return { mark: f.mark, frames: f.frames };
     });
@@ -358,12 +372,30 @@ test("mark · a run's selected plate moves to a new seat by a cross-fade", async
     // The plate on each seat: the seat's own fill (the mark, while it is drawn, paints
     // over seats that then fill nothing, and it is judged by its travel above).
     const seatFilm = (key: "old" | "next"): Film => ({ mark: film.mark, turn: -1, t0: 0, frames: film.frames.map((f) => ({ t: f.t, present: true, op: f[key] })) });
-    const legs = { in: judgeLeg(seatFilm("next"), "in", opacity, () => null), out: judgeLeg(seatFilm("old"), "out", opacity, () => null), travel: Math.round(travel) };
-    const at = JSON.stringify(legs);
+    // A seat that is chosen is still pressed for a moment, and its mark is deeper in the hand:
+    // it fades in to that, and from there to the mark at rest once it is let go. Each is a fade.
+    const held = film.frames.filter((f) => f.t >= film.mark && f.held);
+    const release = held.length ? held[held.length - 1].t : film.mark;
+    const next = seatFilm("next");
+    const press = { ...next, frames: next.frames.filter((f) => f.t <= release + 1000 / 60) };
+    const rest = { ...next, mark: release + 0.01 };
+    const settles = opacity(next.frames[next.frames.length - 1]) >= opacity(lastBefore(rest)) ? "in" : "out";
+    const legs = {
+        press: judgeLeg(press, "in", opacity, () => null),
+        rest: judgeLeg(rest, settles, opacity, () => null),
+        out: judgeLeg(seatFilm("old"), "out", opacity, () => null),
+        travel: Math.round(travel),
+    };
+    const seen = film.frames.filter((f) => f.t >= film.mark).map((f) => [Math.round(f.t - film.mark), +f.old.toFixed(3), +f.next.toFixed(3), f.held ? 1 : 0]);
+    const at = JSON.stringify({ release: Math.round(release - film.mark), ...legs, seen: seen.slice(0, 60) });
     await info.attach("mark", { body: at, contentType: "application/json" });
     expect(legs.travel, `no painted plate travels ${at}`).toBe(0);
-    expectFade(legs.in, "in", `new seat ${at}`);
+    expect(opacity(next.frames[next.frames.length - 1]), `the new seat holds the plate ${at}`).toBeGreaterThan(0.1);
+    if (legs.press.to > 0.01) expectFade(legs.press, "in", `new seat, pressed ${at}`);
+    if (Math.abs(legs.rest.to - legs.rest.from) > 0.01) expectFade(legs.rest, settles, `new seat, let go ${at}`);
     expectFade(legs.out, "out", `old seat ${at}`);
+    // Every leg of a seat runs 150 ms or less.
+    for (const leg of [legs.press, legs.rest, legs.out]) expect(leg.span, `a seat's fade is 150 ms ${at}`).toBeLessThanOrEqual(150 + SLACK);
 });
 
 /** The share of a crop's pixels whose colour moved by more than 12 (the sum of the three
@@ -385,7 +417,8 @@ type PressRead = { rest: number; active: number; scales: string[]; transforms: s
  *  the control at rest and held. With the mouse the pointer rests on the control first,
  *  so the held crop differs from a hovered one by the press alone. A control whose plate
  *  is its `::before` is read there (`pseudo`): its scale, transform and fill. The fill is
- *  the background colour and image, since a plate may paint its state as a gradient. */
+ *  the background colour and image, since a plate may paint its state as a gradient, and
+ *  the opacity of a layer laid over the control's own. */
 async function holdPress(page: Page, sel: string, cdp: CDPSession | null, pseudo = ""): Promise<PressRead> {
     await page.locator(sel).first().scrollIntoViewIfNeeded();
     const box = (await page.locator(sel).first().boundingBox())!;
@@ -397,7 +430,7 @@ async function holdPress(page: Page, sel: string, cdp: CDPSession | null, pseudo
     const restShot = await page.screenshot({ clip });
     const fillOf = (el: Element, pseudo: string) => {
         const cs = getComputedStyle(el, pseudo || null);
-        return `${cs.backgroundColor} ${cs.backgroundImage}`;
+        return `${cs.backgroundColor} ${cs.backgroundImage} ${pseudo ? cs.opacity : ""}`;
     };
     const restFill = await page.locator(sel).first().evaluate(fillOf, pseudo);
     // Every frame of the hold: the computed scale and transform, the painted width,
@@ -409,7 +442,8 @@ async function holdPress(page: Page, sel: string, cdp: CDPSession | null, pseudo
         (window as unknown as { __hold: typeof film }).__hold = film;
         const tick = (now: number) => {
             const cs = getComputedStyle(el, pseudo || null);
-            film.frames.push({ t: now - film.t0, read: [cs.scale, cs.transform, el.getBoundingClientRect().width, el.matches(":active")] });
+            const own = pseudo ? getComputedStyle(el) : null;
+            film.frames.push({ t: now - film.t0, read: [own && own.scale !== "none" ? own.scale : cs.scale, own && own.transform !== "none" ? own.transform : cs.transform, el.getBoundingClientRect().width, el.matches(":active")] });
             if (!film.stop) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -447,19 +481,21 @@ test("press · a pressed control shows its press by colour, not by size, under r
     await open(page, REDUCE);
     const cdp = isPhone(project) ? await page.context().newCDPSession(page) : null;
     const reads: Record<string, PressRead> = {};
-    const controls = {
-        Button: '[data-testid="r-button"]',
-        "icon seat": '[data-testid="r-press-icon"]',
-        "tab seat": '[data-testid="r-press-tab"]',
-        "SortableList handle": '[data-testid="r-handle"]',
+    // A Button, a dock's seats and a menu's rows answer a press by a layer of tone, their
+    // `::before`; the control's own box is read with it.
+    const controls: Record<string, [string, string?]> = {
+        Button: ['[data-testid="r-button"]', "::before"],
+        "icon seat": ['[data-testid="r-press-icon"]', "::before"],
+        "tab seat": ['[data-testid="r-press-tab"]', "::before"],
+        "SortableList handle": ['[data-testid="r-handle"]'],
     };
-    for (const [name, sel] of Object.entries(controls)) reads[name] = await holdPress(page, sel, cdp);
+    for (const [name, [sel, pseudo]] of Object.entries(controls)) reads[name] = await holdPress(page, sel, cdp, pseudo);
     // A menu row, in the dock's DropdownMenu.
     await open(page, EXITS);
     await pressOn(page, project, '[data-testid="x-menu"]');
     await page.locator('[data-testid="x-menu-content"][data-state="open"]').waitFor();
     await page.waitForTimeout(500);
-    reads["menu row"] = await holdPress(page, '[data-testid="x-item-Share"]', cdp);
+    reads["menu row"] = await holdPress(page, '[data-testid="x-item-Share"]', cdp, "::before");
     // The Dialog's close button, whose plate is its `::before`, on the same quiet ground.
     await open(page, REDUCE);
     await pressOn(page, project, '[data-testid="r-dialog"]');

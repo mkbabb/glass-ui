@@ -7,12 +7,14 @@
 //   form   a Select seated in a GlassDock, closed by a pick of another item, a press
 //          outside, Escape, a press on its trigger and a press on the item already
 //          chosen, leaves in the form it opened in, its material (attribute, backdrop and
-//          fill) on every frame of the exit: a short list (five options) at its field at
-//          both widths, holding its place; on the phone a long list (eight) as a sheet
+//          fill) on every frame of the exit: a short list (five options) opens over its
+//          field at both widths and, since 12.0.0, goes back into it: what is seen of it
+//          only comes nearer the field, lies on it in its last painted frame, and the field
+//          is whole on the next; on the phone a long list (eight) as a sheet
 //          that keeps its full width, its side and its place, and moves only downward, no
 //          further in one frame than its own height; a DropdownMenu seated in the dock,
 //          closed by the same paths but the chosen item, keeps its material on every frame
-//          of its exit
+//          of its exit, on the plate inside that wears it, and goes back into its button
 //   glass  on the phone a Select's list and a dock's DropdownMenu are glass (a backdrop
 //          blur, a fill that lets the ground through, no blur nested inside), and the
 //          highlighted row and a plain row read at 4.5:1 against every painted pixel
@@ -23,6 +25,7 @@
 //          the contrast is recorded, not judged
 import { expect, test, type Page } from "@playwright/test";
 import { exitOf, firstFrame, gotoReady, isPhone, lastBefore, markFilm, markTurn, press, pressOn, startFilm, stopFilm, worstFrameShare, type Film, type Frame } from "./release-11-1-1/film";
+import { apart, tripOf, type Growth } from "./release-11-1-1/growth";
 
 const HARNESS = "/tests-visual/release-11-1-1/exits-harness.html";
 
@@ -60,11 +63,37 @@ async function filmClose(page: Page, project: string, popup: Popup, route: Route
     await pressOn(page, project, popup.trigger);
     await page.locator(`${popup.content}[data-state="open"]`).waitFor();
     await page.waitForTimeout(700);
-    await startFilm(page, popup.content);
+    await startFilm(page, popup.content, "", popup.trigger);
     await markFilm(page);
     await closeBy(page, project, route, popup, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
     return stopFilm(page, 900);
 }
+
+/** A plate that grew from what was pressed goes back into it: what is seen of it only comes
+ *  nearer, its last painted box lies on what was pressed, and that is there again, whole, on
+ *  the first frame without the plate. No frame is without the glass of one or the other. */
+function expectHome(film: Film, kind: Growth): void {
+    const { home } = tripOf(film, kind);
+    const after = film.frames.filter((f) => f.t >= film.mark);
+    const on = after.filter((f) => f.grown?.drawn);
+    const next = after[after.indexOf(on[on.length - 1]) + 1];
+    const cover = (f: Frame) => 1 - (1 - f.grown!.glass) * (1 - f.grown!.ghost) * (1 - (f.pressed?.op ?? 0));
+    const read = on.map((f) => [Math.round(f.t - film.mark), +apart(f.grown!.seen, home).toFixed(1), +cover(f).toFixed(3)]);
+    const at = JSON.stringify({ home, last: on[on.length - 1]?.grown, next: next?.pressed, read });
+    for (let i = 1; i < read.length; i++) expect(read[i][1], `it only comes nearer ${at}`).toBeLessThanOrEqual(read[i - 1][1] + 1);
+    expect(read[read.length - 1][1], `its last painted box lies on what was pressed ${at}`).toBeLessThanOrEqual(HOME);
+    expect(Math.min(...read.map((r) => r[2])), `the glass is there on every frame ${at}`).toBeGreaterThanOrEqual(0.8);
+    const words = on[on.length - 1]?.words;
+    if (kind === "away") {
+        // The chosen words stand for themselves all the way, and land on the field's own.
+        expect(words?.home, `the field's words are seen ${at}`).toBeTruthy();
+        expect(apart(words!.copy, words!.home!), `the chosen words land on the field's ${JSON.stringify(words)}`).toBeLessThanOrEqual(1);
+    }
+    expect(next?.pressed?.op, `what was pressed is whole on the next frame ${at}`).toBe(1);
+}
+
+/** How far, px, a plate's last painted box may lie from what was pressed. */
+const HOME = 6;
 
 const routes: Route[] = ["pick", "outside", "escape", "trigger", "current"];
 
@@ -95,24 +124,24 @@ for (const route of routes) {
             expect(gone, "the surface unmounts after its exit").toBe(true);
             const sheet = isPhone(project) && list === "long";
             expect(rest.form, sheet ? "a long phone Select opens as a sheet" : "a short Select opens at its field").toBe(sheet ? "sheet" : null);
-            const report = exit.map((f) => ({ t: Math.round(f.t - film.mark), x: f.x, y: f.y, w: f.w, op: f.op, form: f.form, bf: f.bf, bg: f.bg }));
-            await info.attach("film", { body: JSON.stringify(report), contentType: "application/json" });
-            let prevY = rest.y!;
+            const report = exit.map((f) => ({ t: Math.round(f.t - film.mark), x: f.x, y: f.y, w: f.w, lw: f.lw, op: f.op, form: f.form, bf: f.bf, bg: f.bg, seen: f.grown?.seen }));
+            await info.attach("film", { body: JSON.stringify({ report, home: film.frames[film.frames.length - 1].pressed }), contentType: "application/json" });
             for (const f of exit) {
                 expect(f.form, `form on every exit frame ${JSON.stringify(report)}`).toBe(rest.form);
                 expect(f.surface, `material attribute on every exit frame`).toBe(rest.surface);
                 expect(f.bf, `backdrop on every exit frame ${JSON.stringify(report)}`).toBe(rest.bf);
                 expect(f.bg, `fill on every exit frame ${JSON.stringify(report)}`).toBe(rest.bg);
-                // The anchored form follows its trigger, whose label a pick rewrites; the sheet
-                // holds the screen's edge.
-                expect(Math.abs(f.x! - rest.x!), `x holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(sheet ? 1 : 12);
+                expect(Math.abs(f.lw! - rest.lw!), `width holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(1);
+            }
+            // The sheet holds the screen's edge and goes down past it; a list at its field goes
+            // back into the field.
+            if (!sheet) return expectHome(film, "away");
+            let prevY = rest.y!;
+            for (const f of exit) {
+                expect(Math.abs(f.x! - rest.x!), `x holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(1);
                 expect(Math.abs(f.w! - rest.w!), `width holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(1);
-                if (sheet) {
-                    expect(f.y!, `the sheet never rises ${JSON.stringify(report)}`).toBeGreaterThanOrEqual(rest.y! - 1);
-                    expect(f.y! - prevY, `one frame moves the sheet no further than its height ${JSON.stringify(report)}`).toBeLessThanOrEqual(rest.h!);
-                } else {
-                    expect(Math.abs(f.y! - rest.y!), `the anchored plate stays at its trigger ${JSON.stringify(report)}`).toBeLessThanOrEqual(12);
-                }
+                expect(f.y!, `the sheet never rises ${JSON.stringify(report)}`).toBeGreaterThanOrEqual(rest.y! - 1);
+                expect(f.y! - prevY, `one frame moves the sheet no further than its height ${JSON.stringify(report)}`).toBeLessThanOrEqual(rest.h!);
                 prevY = f.y!;
             }
         });
@@ -130,15 +159,18 @@ for (const route of routes) {
         const { rest, exit, gone } = exitOf(film);
         expect(gone).toBe(true);
         await info.attach("film", {
-            body: JSON.stringify(exit.map((f) => ({ t: Math.round(f.t - film.mark), op: f.op, surface: f.surface, bf: f.bf }))),
+            body: JSON.stringify(exit.map((f) => ({ t: Math.round(f.t - film.mark), op: f.op, surface: f.surface, ...f.grown }))),
             contentType: "application/json",
         });
         for (const f of exit) {
             const at = `+${Math.round(f.t - film.mark)} ms`;
             expect(f.surface, `material attribute ${at}`).toBe(rest.surface);
-            expect(f.bf, `backdrop ${at}`).toBe(rest.bf);
-            expect(f.bg, `fill ${at}`).toBe(rest.bg);
+            // The plate inside wears the glass.
+            expect(f.grown!.bf, `backdrop ${at}`).toBe(rest.grown!.bf);
+            expect(f.grown!.bg, `fill ${at}`).toBe(rest.grown!.bg);
         }
+        expect(rest.grown!.bf, "the plate that leaves is glass").toMatch(/blur\((?!0px)/);
+        expectHome(film, "over");
     });
 }
 
@@ -158,7 +190,10 @@ type Plate = { bf: string; alpha: number; nested: string[]; plate: string | null
 
 async function readPlate(page: Page, content: string): Promise<Plate> {
     return page.evaluate((content) => {
-        const el = document.querySelector(content)!;
+        const host = document.querySelector(content)!;
+        // What a dock opens wears its glass on a plate inside, with a wash that firms it.
+        const el = host.querySelector(":scope > .grow-plate > .grow-glass") ?? host;
+        const wash = host.querySelector(":scope > .grow-plate > .grow-wash");
         const rgba = (c: string) => {
             const cv = document.createElement("canvas");
             cv.width = cv.height = 1;
@@ -171,14 +206,16 @@ async function readPlate(page: Page, content: string): Promise<Plate> {
         const cs = getComputedStyle(el);
         const bf = cs.backdropFilter || (cs as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter;
         const nested: string[] = [];
-        for (const n of el.querySelectorAll("*")) {
+        for (const n of host.querySelectorAll("*")) {
+            if (n === el) continue;
             for (const pseudo of [null, "::before", "::after"]) {
                 const s = getComputedStyle(n, pseudo);
                 const b = s.backdropFilter || (s as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter;
                 if (b && b !== "none") nested.push(`${n.tagName.toLowerCase()}${pseudo ?? ""} ${b}`);
             }
         }
-        return { bf, alpha: rgba(cs.backgroundColor)[3] / 255, nested, plate: el.getAttribute("data-plate") };
+        const over = wash ? (rgba(getComputedStyle(wash).backgroundColor)[3] / 255) * Number(getComputedStyle(wash).opacity) : 0;
+        return { bf, alpha: 1 - (1 - rgba(cs.backgroundColor)[3] / 255) * (1 - over), nested, plate: el.getAttribute("data-plate") };
     }, content);
 }
 
@@ -330,9 +367,9 @@ test("glass · a phone plain Select opens at its field on the firm plate", async
 });
 
 // ── exit ───────────────────────────────────────────────────────────────────────────
-const exitCases = [
-    { name: "Select", trigger: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]' },
-    { name: "DropdownMenu", trigger: '[data-testid="x-menu"]', content: '[data-testid="x-menu-content"]' },
+const exitCases: { name: string; trigger: string; content: string; hover?: boolean; grows?: Growth }[] = [
+    { name: "Select", trigger: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]', grows: "away" },
+    { name: "DropdownMenu", trigger: '[data-testid="x-menu"]', content: '[data-testid="x-menu-content"]', grows: "over" },
     { name: "Popover", trigger: '[data-testid="x-popover"]', content: '[data-testid="x-popover-content"]' },
     { name: "Tooltip", trigger: '[data-testid="x-tooltip"]', content: '[data-testid="x-tooltip-content"]', hover: true },
     { name: "Dialog", trigger: '[data-testid="x-dialog"]', content: '[data-testid="x-dialog-content"]' },
@@ -383,12 +420,42 @@ const settledAt = (frames: Frame[], mark: number): number => {
     return end - mark;
 };
 
+/** How a grown plate left, on the one number its way back runs on: how far out it stands. */
+function judgeGrown(film: Film, kind: Growth) {
+    const trip = tripOf(film, kind);
+    const after = film.frames.filter((f) => f.t >= film.mark);
+    const goneIdx = after.findIndex((f) => !f.grown?.drawn);
+    const leaving = [lastBefore(film), ...after.slice(0, goneIdx < 0 ? after.length : goneIdx + 1)];
+    const series: [number, number][] = leaving.map((f) => [f.t, trip.out(f)]);
+    return {
+        gone: goneIdx >= 0,
+        painted: goneIdx < 0 ? after.length : goneIdx,
+        exit: goneIdx < 0 ? Infinity : Math.round(after[goneIdx].t - film.mark),
+        share: +worstFrameShare(series, 1).toFixed(3),
+        fastest: trip.fastest,
+        landing: trip.landing,
+        stray: +trip.stray(series.map(([t, v]) => [t - film.mark, v] as [number, number]).filter(([t]) => t >= 0)).toFixed(3),
+        frames: series.map(([t, v]) => [Math.round(t - film.mark), +v.toFixed(3)]).slice(0, 40),
+    };
+}
+
+/** What every way back of a grown plate is held to. */
+function expectGrown(read: ReturnType<typeof judgeGrown>): void {
+    const at = JSON.stringify(read);
+    expect(read.gone, `it leaves ${at}`).toBe(true);
+    expect(read.painted, `painted for more than two frames ${at}`).toBeGreaterThan(2);
+    expect(read.share, `no frame carries more than the growth's own clock does at its fastest ${at}`).toBeLessThanOrEqual(read.fastest + CLOCK_READ);
+    expect(read.stray, `it goes back on the growth's clock ${at}`).toBeLessThanOrEqual(0.12);
+}
+/** What a film's stamps add to a frame's share of a trip: the page's clock is a millisecond's. */
+const CLOCK_READ = 0.02;
+
 for (const c of exitCases) {
     test(`exit · ${c.name} leaves on the exit curve, shorter than it entered`, async ({ page }, info) => {
         const project = info.project.name;
         test.skip(Boolean(c.hover) && isPhone(project), "a Tooltip does not open on touch");
         await openHarness(page);
-        await startFilm(page, c.content);
+        await startFilm(page, c.content, "", c.grows ? c.trigger : "");
         await markFilm(page);
         if (c.hover) await page.locator(c.trigger).hover();
         else await pressOn(page, project, c.trigger);
@@ -402,10 +469,23 @@ for (const c of exitCases) {
         }, c.content);
         const entrance = Math.max(settledAt(enter.frames, enter.mark), declared);
 
-        await startFilm(page, c.content);
+        await startFilm(page, c.content, "", c.grows ? c.trigger : "");
         await markFilm(page);
         await page.keyboard.press("Escape");
         const film = await stopFilm(page, 1200);
+        if (c.grows) {
+            // Out and back on one clock: the way back takes no longer than the way out.
+            const trip = tripOf(enter, c.grows);
+            const from = enter.frames.find((f) => f.grown?.drawn)!.t;
+            const there = enter.frames.find((f) => f.t >= from && trip.out(f) > 0.995)!.t;
+            const read = { entrance: Math.round(there - from), ...judgeGrown(film, c.grows) };
+            await info.attach("exit", { body: JSON.stringify(read), contentType: "application/json" });
+            expectGrown(read);
+            const at = JSON.stringify(read);
+            expect(read.exit, `it is home within the growth's clock ${at}`).toBeLessThanOrEqual(read.landing + HOLE);
+            expect(read.entrance, `it is out within the same clock ${at}`).toBeLessThanOrEqual(read.landing + HOLE);
+            return;
+        }
         const { rest } = exitOf(film);
         const vw = page.viewportSize()!;
         const after = film.frames.filter((f) => f.t >= film.mark);
@@ -1107,6 +1187,8 @@ type Turn = {
     /** A disclosure is read by its height. */
     height?: boolean;
     desktopOnly?: boolean;
+    /** It grows from this, so it is read by how far out it stands. */
+    grows?: { kind: Growth; from: string };
     /** Only one of the two turns is read (a dismissed Toast is not reopened). */
     only?: "close" | "reopen";
 };
@@ -1129,7 +1211,7 @@ type Attach = { attach: (n: string, o: { body: string; contentType: string }) =>
  *  stepped, so the film is not read either way. */
 const HOLE = 2 * (1000 / 60);
 
-type TurnRead = { atTurn: number; turnedAt: number; share: number; end: number; hole: number; frames: number[][] };
+type TurnRead = { atTurn: number; turnedAt: number; share: number; most?: number; end: number; hole: number; frames: number[][] };
 
 /** A turn film read on the frame clock, from the last frame painted before the page took
  *  the second input (`turnFrame`) to the end of the film; the frames are ms from that
@@ -1160,7 +1242,14 @@ function readTurn(film: Film, channel: Channel, ends: "gone" | "open"): TurnRead
     };
 }
 
-type Shoot = (page: Page) => Promise<{ film: Film; channel: Channel }>;
+type Shot = { film: Film; channel: Channel; most?: number };
+type Shoot = (page: Page) => Promise<Shot>;
+
+function readOf(page: Page, c: Turn, film: Film, full: number): Shot {
+    if (!c.grows) return { film, channel: turnChannel(page, c, full) };
+    const trip = tripOf(film, c.grows.kind);
+    return { film, channel: trip.out, most: trip.fastest + CLOCK_READ };
+}
 
 /** Films a turn and reads it. A film with a hole is not read: it is attached as unread
  *  and the cell films once more from a freshly loaded page, and a second film with a
@@ -1173,6 +1262,7 @@ async function filmAndReadTurn(page: Page, info: Attach, shoot: Shoot, ends: "go
         shot = await shoot(page);
         read = readTurn(shot.film, shot.channel, ends);
     }
+    read.most = shot.most;
     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
     return read;
@@ -1186,7 +1276,7 @@ function expectTurn(read: TurnRead, ends: "gone" | "open"): void {
     const at = JSON.stringify({ ...read, frames: read.frames.slice(0, 45) });
     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeGreaterThan(0.04);
     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeLessThan(0.96);
-    expect(read.share, `no frame after the turn moves more than a fifth ${at}`).toBeLessThanOrEqual(0.2);
+    expect(read.share, `no frame after the turn moves more than a fifth, or what its growth's clock does at its fastest ${at}`).toBeLessThanOrEqual(read.most ?? 0.2);
     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeGreaterThan(0.02);
     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeLessThan(0.98);
     if (ends === "gone") expect(read.end, `it ends closed ${at}`).toBeLessThan(0.02);
@@ -1194,8 +1284,8 @@ function expectTurn(read: TurnRead, ends: "gone" | "open"): void {
 }
 
 const turns: Turn[] = [
-    { name: "Select", content: '[data-testid="x-select-content"]', open: tap('[data-testid="x-select"]'), close: escape, at: 70 },
-    { name: "DropdownMenu", content: '[data-testid="x-menu-content"]', open: tap('[data-testid="x-menu"]'), close: escape, at: 70 },
+    { name: "Select", content: '[data-testid="x-select-content"]', open: tap('[data-testid="x-select"]'), close: escape, at: 70, grows: { kind: "away", from: '[data-testid="x-select"]' } },
+    { name: "DropdownMenu", content: '[data-testid="x-menu-content"]', open: tap('[data-testid="x-menu"]'), close: escape, at: 70, grows: { kind: "over", from: '[data-testid="x-menu"]' } },
     { name: "Popover", content: '[data-testid="x-popover-content"]', open: tap('[data-testid="x-popover"]'), close: escape, at: 110 },
     {
         name: "Toast",
@@ -1243,7 +1333,7 @@ async function markTurnAtClock(page: Page, content: string, share: number): Prom
 }
 
 async function filmTurn(page: Page, project: string, c: Turn, first: "open" | "close", wait: Turn["at"]): Promise<Film> {
-    await startFilm(page, c.film ?? c.content);
+    await startFilm(page, c.film ?? c.content, "", c.grows?.from);
     await markFilm(page);
     await (first === "open" ? c.open : c.close)(page, project);
     if (typeof wait === "number") {
@@ -1273,7 +1363,7 @@ for (const c of turns) {
             const read = await filmAndReadTurn(page, info, async (page) => {
                 await openHarness(page);
                 const full = await openHeight(page, project, c);
-                return { film: await filmTurn(page, project, c, "open", c.at), channel: turnChannel(page, c, full) };
+                return readOf(page, c, await filmTurn(page, project, c, "open", c.at), full);
             }, "gone");
             expectTurn(read, "gone");
         });
@@ -1288,7 +1378,7 @@ for (const c of turns) {
                 await c.open(page, project);
                 await page.locator(`${c.content}[data-state$="open"]`).waitFor();
                 await page.waitForTimeout(900);
-                return { film: await filmTurn(page, project, c, "close", c.height ? 50 : 40), channel: turnChannel(page, c, full) };
+                return readOf(page, c, await filmTurn(page, project, c, "close", c.height ? 50 : 40), full);
             }, "open");
             expectTurn(read, "open");
         });
@@ -1917,7 +2007,10 @@ test("leave · a Dialog unmounted mid-exit says so once, at the unmount", async 
 //             painted for more than two frames, and no frame carries more than a fifth
 //             of what is seen of it (its opacity, times its area on screen and the share
 //             of its box its clip uncovers, against its area on screen at rest), nor
-//             (where it moves 16 px or more) of its travel.
+//             (where it moves 16 px or more) of its travel. What a dock opens grows from
+//             its button and goes back into it on the growth's own clock: it is read by
+//             how far out its farthest edge still stands, and no frame carries more of
+//             that than the clock does at its fastest (`growth.ts`).
 //             A route Playwright cannot drive in a form is skipped with its reason:
 //             WebKit's touchscreen.tap reaches no outside-press listener (so the outside
 //             route, and a trigger press that closes through that listener), and a
@@ -1932,6 +2025,8 @@ type StandingCase = {
     height?: boolean;
     desktopOnly?: boolean;
     path?: string;
+    /** It grows from this and goes back into it. */
+    grows?: { kind: Growth; from: string };
     /** What is filmed, when it is not the content itself: a Toast leaves by releasing
      *  its paint with its root at full opacity, so its ink is what is seen. */
     film?: string;
@@ -1946,12 +2041,14 @@ const farPress = (page: Page, project: string) => {
 const standing: StandingCase[] = [
     {
         name: "Select",
+        grows: { kind: "away", from: '[data-testid="x-select"]' },
         content: '[data-testid="x-select-content"]',
         open: tap('[data-testid="x-select"]'),
         routes: { pick: tap('[data-testid="x-opt-Gradient"]'), outside: outsidePress, escape, trigger: tap('[data-testid="x-select"]') },
     },
     {
         name: "DropdownMenu",
+        grows: { kind: "over", from: '[data-testid="x-menu"]' },
         content: '[data-testid="x-menu-content"]',
         open: tap('[data-testid="x-menu"]'),
         routes: { pick: tap('[data-testid="x-item-Share"]'), outside: outsidePress, escape, trigger: tap('[data-testid="x-menu"]') },
@@ -1983,13 +2080,13 @@ const standing: StandingCase[] = [
         open: tap('[data-testid="x-toast-brief"]'),
         routes: { timeout: async () => {} },
     },
-    ...(["dialog", "sheet-right", "sheet-bottom", "sheet-top", "sheet-left"] as const).map((id) => ({
+    ...(["dialog", "sheet-end", "sheet-bottom", "sheet-top", "sheet-start"] as const).map((id) => ({
         name: id === "dialog" ? "Dialog" : `Sheet ${id.slice(6)}`,
         content: `[data-testid="x-${id}-content"]`,
         open: tap(`[data-testid="x-${id}"]`),
         routes: {
             close: tap(`[data-testid="x-${id}-content"] [data-slot="dialog-close"], [data-testid="x-${id}-content"] button[aria-label="Close"]`),
-            outside: id === "sheet-top" || id === "sheet-left" ? farPress : outsidePress,
+            outside: id === "sheet-top" || id === "sheet-start" ? farPress : outsidePress,
             escape,
         },
     })),
@@ -2054,10 +2151,15 @@ for (const c of standing) {
             await page.locator(`${c.content}[data-state$="open"], ${c.content}`).first().waitFor();
             await page.waitForTimeout(1000);
             const rest = (await page.locator(c.content).first().boundingBox())!;
-            await startFilm(page, c.film ?? c.content);
+            await startFilm(page, c.film ?? c.content, "", c.grows?.from);
             await markFilm(page);
             await act(page, project);
             const film = await stopFilm(page, 1400);
+            if (c.grows) {
+                const read = judgeGrown(film, c.grows.kind);
+                await info.attach("standing", { body: JSON.stringify(read), contentType: "application/json" });
+                return expectGrown(read);
+            }
             const vw = page.viewportSize()!;
             const start = lastBefore(film);
             const fromRest = seenFrom(vw, start);
