@@ -524,7 +524,7 @@ Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dar
 
 `@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), clamps it upward by the measured backdrop luminance into `--glass-veil-rest` → `--glass-veil-rung`, mixes that into `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
 
-It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining.
+It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining. The tier classes keep the same rule: they set no position and no corner. `<Surface>` sets both (`.glass-surface`, `surface-axis.css`), under any class of the site's.
 
 That omission is the stacking contract. A plate sharing a box with an `absolute inset-0` decorative layer — a canvas, an aurora, an atmosphere — takes its own positioning **plus** a `--z-content` rung, or the positioned sibling paints over it: a positioned `z-auto` element paints at CSS 2.1 Appendix E step 8, static in-flow content at step 7. The rungs are `--z-behind` / `--z-background` / `--z-content` in `tokens/scheme-motion.css`; see [Z-Index Stack](#z-index-stack).
 
@@ -582,7 +582,7 @@ content/footer regions contribute one intentional gap without a default divider.
 
 ### Convenience shorthands
 
-- `.glass-card`—**static surface utility**: `.glass-resting` + `border-radius: var(--radius-card)` + offset card shadow. Card remains a static content group; explicit Button or Link descendants own commands.
+- `.glass-card`—**static surface utility**: `.glass-resting` + offset card shadow, with the corner the element's own. Card remains a static content group; explicit Button or Link descendants own commands.
 - `.glass-pill`—`.glass-resting` + pill radius + press feedback (scale 0.97 on active)
 - `.cartoon-surface`—**the static cartoon decoration utility** (`src/styles/utilities/components.css`), composed by `<Card cartoon>`: a 2px inked bezel and layered-offset cel-shadow stamp. It composes over the Surface-owned material and is not a surface-axis member.
 

@@ -221,6 +221,17 @@ write in its place, and there are no aliases.
 - **A Chip's props are checked in a template.** They were typed as anything, so a page may see new
   errors.
 
+### Strips, pagers, sliders and plates
+
+- **SegmentedTabs' `responsive` reads the strip's own box and not the window.** With it, a strip is a Select while its box is narrower than its tabs on one line, so one in a narrow panel folds on a wide screen, and it is a strip again once the box is that wide. In a row the strip gives way first. The change is made before anything is drawn, the form that arrives fades in, and the keyboard's focus stays on the control. The two forms stand in one box of the strip's own size, so a fold moves nothing round it. A box sized by its content (`max-content`, a grid track of that size, a box of yours in a dock) never makes it fold, until the strip has a `max-inline-size`. The `breakpoint` option is gone, and `desktopOptions` goes with the strip and not with a window's width. `responsive` is still off unless you ask, and a strip without it pans as it did.
+- **PagerDots draws the dots its seat holds**, windowed round the active one. A rail sized by its content (`max-content`) still draws them all, until it has a `max-inline-size`. A rail that ran out of room used to shrink every dot. `windowFit` is gone. Each dot's name carries the count: "Go to slide 3 of 20".
+- **A Slider takes the same room on a touch screen as under a mouse.** Its 44px target lies round the band, as every other control's does, and ends at a neighbour's edge. A label that names a control no longer cuts its target, and `LabeledField` keeps a 44px line for a slider on touch. It used to be the slider's own box, so a slider was 44px tall on a phone and 12, 20 or 28 on a desk. `--slider-touch-target` is gone.
+- **The rung classes paint and place nothing.** `glass-wash`, `glass-quiet`, `glass-resting`, `glass-floating`, `glass-overlay` and `glass-card` no longer set `position: relative` or a corner, so a `fixed`, `absolute` or `sticky` element of yours can wear one, with its own radius. `Surface` and glass's own parts have the position and the corner they had.
+- **`text-sm` and `text-xs` are Tailwind's again**, 14px and 12px. Glass's theme cleared both, so the classes did nothing and the text kept its parent's size.
+- **`--control-pill-h` is `--control-h-md`**, beside `--control-h-sm` and `--control-h-lg`. An element that wears `input-bar` is 40px tall, from 36.
+- **The scroll latch takes a `foot`**: the height of a bar stuck at the foot of the page, as `inset` is the top bar's. A unit under that bar is out of view. It is 0 by default.
+- **`PopoverContent` takes `collisionPadding`**, as `TooltipContent` does: how far it keeps from the screen's edges, one number or one a side. It is 16 by default, which is what it kept.
+
 ### Corner and Chip names that leave
 
 - `--radius`, `--radius-button`, `--radius-tab`, `--radius-badge`, `--radius-dialog`,

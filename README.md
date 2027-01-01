@@ -256,6 +256,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
 | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
 | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
 
+A tier class paints. It sets no position and no corner, so an element of yours that is `fixed`, `absolute` or `sticky` wears one as it is, with its own radius (`rounded-card` is the corner a plate takes). `Surface` is the same plate with both: the card's corner, and a box that holds a positioned child.
+
 **Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab and a selected toggle item stand by their flat tint and a heavier word. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
 
 **A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, 13% in dark, and the words in the same hue, with a rim at 55% under `prefers-contrast: more`. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the warm tint, `--control-tint`, under words in the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
@@ -270,7 +272,7 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
 
 **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
 
-Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radius-card` + offset card shadow) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
+Convenience classes bundle a tier with a shape: `.glass-card` (resting + offset card shadow, with your own corner) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
 
 ## Design Tokens
 
@@ -320,7 +322,7 @@ Set it where the tokens resolve, on `:root`, or on `:host` in a shadow root that
 
 ## Typography
 
-Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. The `@theme` block in `theme.css` maps these to Tailwind's `--font-size-*` tokens, so `text-sm` / `text-lg` adopt the golden-ratio scale.
+Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. `text-xs`, `text-sm`, `text-base` and the rest of Tailwind's own steps keep Tailwind's sizes in your site (`text-sm` is 14px on a 20px line); glass's parts use none of them, so your theme's `--text-*` never resizes a part.
 
 ## Target size
 
@@ -332,12 +334,15 @@ below 1 can drop a control under the floor. `[data-control-target]` is the
 attribute opt-in — one shared rule in `styles/utilities/responsive.css` floors
 both axes of any element wearing it under coarse pointer, and you can put it on
 your own interactive faces. Glass's own controls (Button, the Select trigger,
-Timeline's marks, ExpandableContainer's toggle, SortableList's handle) take the target
+Timeline's marks, ExpandableContainer's toggle, SortableList's handle, the Slider) take the target
 as a hit area around them instead. On touch each keeps the size its own tokens or your
 `height` give it, a finger lands on it up to 22px from its centre, and the area adds
 nothing to a scroller's width. Beside another control the area stops at that control's
 edge, so a press on what a control paints is always that control's; leave 44px between
-centres where each should have its full target. A scroller or an
+centres where each should have its full target. A `label` that names the control doesn't stop it.
+A Slider at `sm` is 12px tall, so its area is most of its target: give a slider's row
+`min-block-size: var(--touch-target)` where a button or a link stands closer than that, or where
+the row clips. `LabeledField` holds that room for you. A scroller or an
 `overflow: hidden` box cuts the area where it cuts the control, and so does `overflow: hidden`
 on the control itself. A Button is never shorter than its `size`,
 on touch as with a mouse (50px and 40px at `md`), so `h-8` alone doesn't shrink one:

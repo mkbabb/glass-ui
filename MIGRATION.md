@@ -897,6 +897,104 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   `aria-checked` or `aria-pressed`. A rule of yours on `[data-state="on"]` still misses such an item:
   write `:is([aria-checked="true"], [aria-pressed="true"])`.
 
+### Strips, pagers, sliders and plates
+
+- **`breakpoint`**, of SegmentedTabs' `responsive`, is removed. With `responsive` the strip
+  is a Select while its own box is narrower than its tabs on one line, whatever the window's
+  width. Take the option out and keep `responsive`. A strip that never had it is as it was.
+
+  ```diff
+  - <SegmentedTabs v-model="view" :options="views" :responsive="{ breakpoint: '900px' }" />
+  + <SegmentedTabs v-model="view" :options="views" responsive />
+  ```
+
+  Such a strip now stands in a box of its own, `.segmented-tabs__seat`, with its Select. Your
+  `class` and `style` go on that box, and every other attribute on the strip or the Select in
+  it. So a rule that names your class and glass's on one element (`.mine.segmented-tabs`), or
+  the strip as a child (`.row > .segmented-tabs`), needs the new box in it.
+
+  That box is a grid, and its columns are where its width comes from. Take a class that sets
+  `display` (`flex`, `inline-flex`, `block`) off such a strip, and `min-w-0`. With the first it is
+  always a Select, and with either the Select can lie over what stands beside it. `hidden` is
+  fine: to hide the strip at some widths write `max-md:hidden`, not `hidden md:flex`.
+
+  `desktopOptions` no longer goes with a window's width. The strip shows wherever it fits, on a
+  phone too, and an option only the Select has can't be reached there. If a panel of yours opens
+  by such an option under a width, change `options` by your own query and drop `desktopOptions`:
+
+  ```diff
+  - <SegmentedTabs v-model="tab" :options="all" :responsive="{ desktopOptions: some }" />
+  + <SegmentedTabs v-model="tab" :options="wide ? some : all" responsive />
+  ```
+
+  In a flex row the strip gives way before what stands beside it. Next to a paragraph or a
+  title longer than the row it would always be a Select, so give the text `flex-1 min-w-0`,
+  and it wraps or is cut in what the strip leaves.
+
+  A box sized by its content (`max-content`, a grid track of that size, an `absolute` box with
+  no width, a box of yours in a dock) gives the strip all the room it asks for, so nothing folds
+  there: set a `max-inline-size` on the strip. A strip straight in a dock folds with the dock's
+  own room.
+
+  A folded strip with `semantics="tabs"` has no tablist and no tabs. Your `role="tabpanel"`
+  elements still show, named by whatever you gave them, so give each an `aria-label` if its
+  name came from its tab.
+
+- **`windowFit`**, of PagerDots, is removed. The rail draws the dots its seat holds. Delete the
+  prop, with whatever worked out its number. To show fewer dots than would fit, narrow the
+  rail. A seat that takes its size from the rail (`max-content`, `fit-content`, an `absolute`
+  box with no width) holds every dot, so a rail there needs the bound, or it can run off a
+  phone's screen:
+
+  ```diff
+  - <PagerDots class="pager" :window-fit="5" … />
+  + <PagerDots class="pager" … />
+  + .pager {
+  +     max-inline-size: calc(5 * (var(--pager-hit-cell) + var(--pager-rail-gap)) - var(--pager-rail-gap) + 2 * var(--space-atom));
+  + }
+  ```
+
+  The last term is the plate's padding, and a rail with `:ring="false"` has none. A dot with no `slideLabel` is named "Go to slide 3 of 20", where it
+  was "Go to slide 3": change a test that finds one by its name.
+
+- **`--slider-touch-target`** is removed. On a touch screen a slider's target is 44px round its
+  band and takes no room, so the slider is as tall there as under a mouse: 12, 20 or 28px, from
+  44. The target ends at a button, a link or another slider beside it, and at the edge of a box
+  that clips. Delete a rule that sets the token, and one that gave the 44px box back (a negative
+  margin, a smaller token). `LabeledSlider` and a Slider in `LabeledField` keep a 44px line and
+  need nothing. A row of your own holds the room itself where something to press stands within
+  16px of the band, where the row clips, or where the page relied on the box for its spacing:
+
+  ```diff
+  - .row { --slider-touch-target: 2.75rem; }
+  + .row { min-block-size: var(--touch-target); align-items: center; }
+  ```
+
+- **`.glass-wash`, `.glass-quiet`, `.glass-resting`, `.glass-floating`, `.glass-overlay` and
+  `.glass-card`** set no `position` and no corner. An element of yours that wears one and holds
+  a positioned child, or counted on the plate's corner, says so itself:
+
+  ```diff
+  - <aside class="glass-floating p-4">
+  + <aside class="glass-floating relative rounded-card p-4">
+  ```
+
+  `rounded-card` is the corner they gave. A `z-index` or an offset (`top`, `inset`) on such an
+  element needs the `relative` too. A rule that undid theirs (`position: fixed !important`
+  on a plate) can lose its `!important`. `Surface`, `Card` and the other parts are as they were.
+  Under `data-glass="opaque"` and low power a `glass-floating` or `glass-overlay` of yours no longer
+  darkens as it is chosen or opened, since nothing would hold that layer to it: show the state yourself there.
+
+- **`--control-pill-h`** is renamed `--control-h-md`. The value is the same, 40px. `input-bar`
+  read `--control-h-sm`, 36px, and reads this now; set `--control-h-md: var(--control-h-sm)` on
+  a bar to keep its height.
+
+- **`text-sm` and `text-xs`** are no longer cleared by glass's theme, so `text-sm` is
+  Tailwind's 14px on a 20px line and `text-xs` its 12px on 16. Each did nothing before, and the
+  text was its parent's size. Look at every element that wears one: keep it if you want that
+  size, delete it if you liked the page as it was, or write `text-small` or `text-caption` for
+  glass's own step.
+
 ### Chip
 
 - **`Chip` takes booleans in place of `mode`.** `selectable`, `removable` and `action`; a
@@ -1102,6 +1200,8 @@ above say more.
 | `--radius-tab` | `--radius-control` |
 | `--radius-dialog` | `calc(var(--radius-surface) + var(--radius-mark))` |
 | `--radius-panel` | `--radius-surface` |
+| `--text-sm` | your Tailwind has its own, 14 px; or `text-small` |
+| `--text-xs` | your Tailwind has its own, 12 px; or `text-caption` |
 | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
 | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
 ## 11.6.1
