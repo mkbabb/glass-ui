@@ -90,8 +90,8 @@ write in its place, and there are no aliases.
 - **`fadeStart` and `fadeEnd` keep their names and what a reader sees.** With one on, content
   fades at that end once it has scrolled past it. With one off, that end is a hard edge and
   the port takes no room there. A port that comes to rest with a whole row at an edge sets
-  `--fade-start` or `--fade-end` to `0px` in place of switching the prop: the feather goes, its
-  room stays and nothing moves.
+  `--fade-start` or `--fade-end` to `0px` in place of switching the prop: the feather eases off,
+  its room stays and nothing moves.
 - **A FadingScroll's width, height and cap measure its content.** `max-h-80` is 80 of content
   with the feathers outside it. Where a port fills a plate from edge to edge, give it a margin
   of 0 on that side, and `box-sizing: border-box` if its size is 100% of the plate.

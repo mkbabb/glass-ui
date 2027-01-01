@@ -85,14 +85,16 @@ A feather lies over empty padding only while the port rests at that end. Anywher
 fades what stands at the edge: at the top, the end feather lies over the row there, since more
 is below. That is the cue that the content goes on. Where your script brings the port to rest
 with a whole row at an edge and you want that row whole, keep the prop on and set the width the
-mask reads to 0 on the port itself, for as long as it rests there. The feather goes, its room
+mask reads to 0 on the port itself, for as long as it rests there. The feather eases off, its room
 stays, and nothing moves:
 
 ```vue
 <FadingScroll axis="y" :style="{ '--fade-end': landed ? '0px' : undefined }">…</FadingScroll>
 ```
 
-`--fade-start` does the same at the other end.
+`--fade-start` does the same at the other end. The width is a transition of the port's, so a
+`transitionend` listener on the port or round it hears `--fade-start` and `--fade-end` too: test
+`event.propertyName`.
 
 ### Margins, sizes and padding of your own
 

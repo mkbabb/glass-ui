@@ -42,7 +42,7 @@
        feather's width, `--fade-scroll-width`, and reaches out of its place by as much, so
        at rest the feather covers empty padding and the content keeps its place, whole.
        Scrolled content passes under it. Native scroll alone: no timeline, no script, and
-       nothing to animate.
+       nothing to animate as it scrolls.
 
        A port that feathers measures its content (`content-box`), so a width, height or cap
        set on it leaves the content the room it names, whatever the feather adds outside.
@@ -51,8 +51,8 @@
        closer than the feather is wide), take the reach back with a margin of 0 on that
        side; the feather then lies over the port's own padding, inside its place. A port
        brought to rest with a whole row at an edge takes that side's feather off with
-       `--fade-start: 0px` or `--fade-end: 0px`: the room is the attribute's, so it stays
-       and nothing moves. A part
+       `--fade-start: 0px` or `--fade-end: 0px`: the room is the attribute's, so it stays,
+       nothing moves, and the feather eases off and on. A part
        whose list pads itself (the Select's, the Command's) wears the class without the two
        attributes and sets the internal widths to its own pad.
 
@@ -130,10 +130,14 @@
         /* Its legs under reduced motion too (utilities/a11y-overrides.css). */
         --_transition-reduced:
             outline-color var(--duration-instant) var(--ease-standard),
-            mask-size var(--duration-instant) var(--ease-standard);
+            mask-size var(--duration-instant) var(--ease-standard),
+            --fade-start var(--duration-instant) var(--ease-standard),
+            --fade-end var(--duration-instant) var(--ease-standard);
         transition:
             outline-color var(--duration-instant) var(--ease-standard),
-            mask-size var(--duration-instant) var(--ease-standard);
+            mask-size var(--duration-instant) var(--ease-standard),
+            --fade-start var(--duration-control) var(--ease-standard),
+            --fade-end var(--duration-control) var(--ease-standard);
     }
     .fading-scroll:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);

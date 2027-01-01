@@ -479,6 +479,9 @@ name.
   <ul class="fading-scroll fading-scroll--x" data-fade-start data-fade-end>…</ul>
   ```
 
+  The width of a feather eases when it changes, so a `transitionend` listener on a port, or on
+  what holds it, also hears `--fade-start` and `--fade-end`: test `event.propertyName`.
+
   Nothing writes `--fade-start` and `--fade-end` as a port scrolls. A script or test that read
   them to learn whether content is hidden reads `scrollLeft` and `scrollWidth`, or
   `scrollTop` and `scrollHeight`.
