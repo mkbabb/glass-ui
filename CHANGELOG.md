@@ -1,6 +1,6 @@
 # Changelog
 
-## 12.0.0 — not yet dated; 12.0.0-rc.1 on 2027-01-01
+## 12.0.0 — not yet dated; 12.0.0-rc.1 and rc.2 on 2027-01-01
 
 A major on 11.8.1: the look is 11.8.1's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
