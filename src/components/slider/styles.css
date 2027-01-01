@@ -447,10 +447,10 @@
     outline: none;
 }
 
-/* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
-   `:focus-within`: the latter matches pointer focus too, so grabbing the track with a
-   mouse painted the keyboard ring. No `:focus-within` fallback pairs with it — that
-   would paint back the very ring this predicate removes. */
+/* Keyboard focus rings the TRACK, not the thumb, unless a range draws its knobs (below).
+   `:focus-visible` and not `:focus-within`: the latter matches pointer focus too, so
+   grabbing the track with a mouse painted the keyboard ring. No `:focus-within` fallback
+   pairs with it — that would paint back the very ring this predicate removes. */
 /* Each ring rests clear at its place (`.focus-ring`), so focus tweens its ink: the
    track's, a range's ends' and the spectrum thumb's. */
 .glass-slider:not([data-variant="spectrum"]) .slider-track,
@@ -460,15 +460,18 @@
     outline-offset: 2px;
 }
 
-.glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track {
+.glass-slider:not([data-variant="spectrum"]):where(:not([data-range]), [data-thumbless]):has(:focus-visible)
+    .slider-track {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
 }
 
-/* A RANGE RINGS ITS FOCUSED END TOO. With two thumbs the track's ring cannot say which
-   end the keys move, so focus passing from one end to the other changed nothing on
-   screen. The focused end takes the house ring (`.focus-ring`, utilities/base.css)
-   beside the track's; a single thumb keeps the track's ring alone. */
+/* A RANGE RINGS ITS FOCUSED KNOB, and nothing else: the knob is what the keys move, and a
+   ring round the track as well was a second mark for one focus. It is the house ring
+   (`.focus-ring`, utilities/base.css). A range with `knob` false draws no knob, so its
+   track keeps the ring and the focused end takes one too, to say which end the keys move;
+   a single value keeps the track's ring alone. The condition is under `:where()`, so a
+   site's rule over either ring wins as it did. */
 .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
@@ -693,7 +696,7 @@
     translate: -50% -50%;
 }
 
-.glass-slider[data-disabled] :is(.slider-stops, .slider-words) {
+.glass-slider[data-disabled] :is(.slider-stops, .slider-words, .slider-plot) {
     opacity: var(--opacity-disabled);
 }
 
@@ -701,8 +704,11 @@
    padding: the floating body lies on the content box, so they never move. */
 .glass-slider[data-stops][data-worded] {
     --slider-word-line: 1.25rem;
-    padding-block-end: calc(0.875rem + var(--slider-word-line));
-    min-block-size: calc(var(--slider-track-height) + 0.875rem + var(--slider-word-line));
+    --slider-word-room: calc(0.875rem + var(--slider-word-line));
+    padding-block-end: var(--slider-word-room);
+    min-block-size: calc(
+        var(--slider-track-height) + var(--slider-word-room) + var(--slider-plot-room, 0px)
+    );
 }
 
 .slider-words {
@@ -815,6 +821,96 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════
+   THE PLOT (`#plot`, a horizontal scrubber's). What a site draws over the band: a
+   distribution's bars. With no slot there is no element, no room and no rule here.
+   · ITS EDGES ARE THE END KNOBS' CENTRES. It starts half a band in and is as long as the
+     travel, so a place at 50% of it is over a knob at 50%.
+   · ITS HEIGHT is `--slider-plot-height` (2.5rem). The root holds the room in its own
+     padding, as it holds the words'.
+   · IT STAYS IN THE PAGE while the body floats, so it is drawn once. It stands 2px clear of
+     the grown ground (`--slider-g`), which a grown knob and the focus ring never pass, so
+     nothing the expanded view draws lies over it. The readout stands above it.
+   · IT TAKES NO PRESS. The root's box now holds the plot, so the root gives up the pointer
+     and its `::before` takes it, from the plot's foot down, with the track and the knobs.
+     A target taller than the band reaches over it as far as the plot's foot and no
+     further (`--slider-plot-over`), and the rest of its height is under the band
+     (`--slider-plot-under`), in the root's box on touch.
+   · IT IS DRAWN FROM THE LEFT, the least value first, in any direction: its own direction is
+     `ltr`, and it is mirrored where the track runs from the right.
+   ════════════════════════════════════════════════════════════════════════ */
+.glass-slider[data-plotted] {
+    --slider-plot-gap: calc(var(--slider-g, 4px) + 2px);
+    --slider-plot-over: min(var(--slider-end-slop) / 2, var(--slider-plot-gap));
+    --slider-plot-under: calc(var(--slider-end-slop) - var(--slider-plot-over));
+    /* On touch the body's box is taller than the band by `over` on both sides, and the root
+       holds what is left of the target under it (`drop`). */
+    --slider-plot-slop: 0px;
+    --slider-plot-drop: 0px;
+    --slider-plot-room: calc(
+        var(--slider-plot-height, 2.5rem) + var(--slider-plot-gap) - var(--slider-plot-slop)
+    );
+    /* From the box's middle to the plot's foot: the band is centred between the two rooms. */
+    --slider-plot-foot: calc(
+        (var(--slider-word-room, 0px) + var(--slider-plot-drop) - var(--slider-plot-room)) / 2 +
+            var(--slider-half) + var(--slider-plot-gap)
+    );
+    padding-block-start: var(--slider-plot-room);
+    min-block-size: calc(var(--slider-plot-room) + var(--slider-track-height, 0.375rem));
+    pointer-events: none;
+}
+
+@media (pointer: coarse) {
+    .glass-slider[data-plotted]:not([data-worded]) {
+        --slider-plot-slop: var(--slider-plot-over);
+        --slider-plot-drop: calc(var(--slider-plot-under) - var(--slider-plot-over));
+        padding-block-end: var(--slider-plot-drop);
+        min-block-size: calc(var(--slider-plot-room) + var(--slider-target-floor));
+    }
+}
+
+:where(.glass-slider[data-plotted])::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(50% - var(--slider-plot-foot)) calc(-1 * var(--slider-plot-under));
+    inset-inline: 0;
+    pointer-events: auto;
+}
+
+@media (pointer: coarse) {
+    :where(.glass-slider[data-plotted])::before {
+        inset-block-end: 0;
+    }
+}
+
+/* The body's own box takes none: where a row stretches the Slider it is as tall as the row. */
+:where(.glass-slider[data-plotted] .slider-body:not(:popover-open)) > :is(.slider-track, .slider-thumb) {
+    pointer-events: auto;
+}
+
+:where(.glass-slider[data-plotted] .slider-thumb)::after {
+    inset-block: calc(-1 * var(--slider-plot-over) - var(--slider-thumb-edge, 0px))
+        calc(-1 * var(--slider-plot-under) - var(--slider-thumb-edge, 0px));
+}
+
+/* Left where it falls along the row, which is the content box the body lies on. */
+.slider-plot {
+    position: absolute;
+    inset-block-end: calc(50% + var(--slider-plot-foot));
+    display: flex;
+    align-items: flex-end;
+    inline-size: var(--slider-travel);
+    block-size: var(--slider-plot-height, 2.5rem);
+    margin-inline: var(--slider-half);
+    scale: var(--slider-sign) 1;
+    color: color-mix(in oklab, currentColor 50%, oklch(0 0 0 / 0));
+    pointer-events: none;
+}
+
+.glass-slider[data-plotted] .slider-body:popover-open > .slider-readout {
+    bottom: calc(50% + var(--slider-half) + var(--slider-plot-gap) + var(--slider-plot-height, 2.5rem) + 0.25rem);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
    THE EXPANDED VIEW (`expand`, on by default). While a slider is in use (a press, Tab,
    or a resting mouse after 120 ms), its body, the track and the thumbs, floats above the
    page in the top layer, on the root's content box (Slider.vue), and the
@@ -846,7 +942,8 @@
      it folds. Over the root's own box the page's hit test answers, so a layer of the
      page over the slider keeps its presses.
    · THE FOCUS RING is the track's outline at offset g, the grown ground's edge, so as
-     Tab arrives and leaves it fades where it stands and never moves.
+     Tab arrives and leaves it fades where it stands and never moves. A range's is its
+     focused knob's alone.
    · A masked group's mask is carried onto the floating body, mapped from the group's
      box, as its opacity and filters are. A blend cannot be carried, so a slider inside a
      blended group stays in the page and its ground does not grow there.
@@ -1241,16 +1338,18 @@
         forced-color-adjust: none;
         background: Highlight;
     }
-    /* Under forced colours each ring is the system's `Highlight`: the focused track,
-       the focused spectrum thumb and a range's focused end. The thumbs opt out of
-       forced colours, so their ink is not swapped for a system colour on its own. Each
-       ring stands where the rules above place it, so a grown knob never covers one. */
-    .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
+    /* Under forced colours each ring is the system's `Highlight`: the focused track (not a
+       range's with knobs), the focused spectrum thumb and a range's focused end. The thumbs
+       opt out of forced colours, so their ink is not swapped for a system colour on its own.
+       Each ring stands where the rules above place it, so a grown knob never covers one. */
+    .glass-slider:not([data-variant="spectrum"]):where(:not([data-range]), [data-thumbless]):has(:focus-visible)
+        .slider-track,
     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
     }
-    .slider-stop {
+    .slider-stop,
+    .slider-plot {
         forced-color-adjust: none;
         color: CanvasText;
     }

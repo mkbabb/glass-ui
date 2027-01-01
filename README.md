@@ -73,6 +73,18 @@ slot puts a mark in a dot's seat and its `word` slot a word under it:
 </Slider>
 ```
 
+A horizontal Slider's `plot` slot draws over its track, from the centre of the knob at one end to the centre
+of the knob at the other, `--slider-plot-height` tall (2.5rem). It gets the current `values`:
+
+```vue
+<Slider v-model="range" aria-label="Students">
+    <template #plot="{ values: [from, to] }">
+        <i v-for="bar in bars" :key="bar.at" :style="{ flex: 1, height: bar.share, background: 'currentColor',
+            opacity: bar.at >= from && bar.at <= to ? 1 : 0.3 }" />
+    </template>
+</Slider>
+```
+
 A page can lie on ruled paper, on a Constellation, or on both. `v-ground-clear` keeps the nodes and links
 out of bare words, and `useGrounds().paused` holds every ground still:
 

@@ -81,6 +81,13 @@ const slots = defineSlots<{
     stop?(props: { value: number; index: number; passed: boolean; current: boolean }): unknown;
     /** The word under a stop. */
     word?(props: { value: number; index: number; current: boolean }): unknown;
+    /**
+     * What stands over the band of a horizontal scrubber: a distribution's bars. Its left and
+     * right edges are the centres of the knobs at the track's two ends, and its height is
+     * `--slider-plot-height` (2.5rem). Draw the least value at the left: glass mirrors it
+     * with the track. `values` are the Slider's own, on every frame of a drag.
+     */
+    plot?(props: { values: readonly number[] }): unknown;
 }>();
 
 const attrs = useAttrs();
@@ -345,6 +352,15 @@ function onPress(event: PointerEvent): void {
         event.preventDefault();
         return;
     }
+    // Chromium hands a finger's press near a knob to the knob. One on the plot sets nothing, and
+    // neither does its slide, which that knob still hears.
+    if (!replaying && onPlot(event)) {
+        if (event.pointerType !== "mouse") stopped.add(event.pointerId);
+        leftToPage = true;
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        return;
+    }
     touched.value = event.pointerType === "touch";
     stopped.delete(event.pointerId);
     leftToPage = false;
@@ -388,6 +404,13 @@ function onPress(event: PointerEvent): void {
     pressHold.acquire();
     fingerDown.value = true;
     fingerId = event.pointerId;
+}
+
+/** Whether a press is on the plot, whatever element it was given to. */
+function onPlot(event: PointerEvent): boolean {
+    const plot = getRootEl()?.querySelector(".slider-plot")?.getBoundingClientRect();
+    const { clientX: x, clientY: y } = event;
+    return !!plot && x >= plot.left && x <= plot.right && y >= plot.top && y < plot.bottom;
 }
 
 /** Whether an element is an open popover. An element with no `showPopover` never is, and is
@@ -1601,6 +1624,8 @@ const stopList = computed<SliderStop[]>(() =>
 const worded = computed(
     () => stopList.value.length > 0 && !!slots.word && props.orientation !== "vertical",
 );
+/** A plot is a horizontal scrubber's. Asked at each render, since a slot can come and go. */
+const plotted = (): boolean => !!slots.plot && v.value !== "spectrum" && props.orientation !== "vertical";
 /** The end of the band a word stands flush with: the first and the last word's. */
 function edgeOf(stop: SliderStop): "start" | "end" | undefined {
     if (stop.position > 0 && stop.position < 1) return undefined;
@@ -2000,6 +2025,7 @@ try {
         :data-stops="stopList.length ? (props.stops === 'fill' ? 'fill' : '') : undefined"
         :data-marked="(stopList.length && $slots.stop) ? '' : undefined"
         :data-worded="worded ? '' : undefined"
+        :data-plotted="plotted() ? '' : undefined"
         :data-recut="recut !== null ? '' : undefined"
         :data-invalid="props.invalid || undefined"
         :data-held="heldMark(isHeld)"
@@ -2124,6 +2150,10 @@ try {
             :style="readoutStyle"
             >{{ readoutText }}</span
         >
+        </span>
+        <!-- The plot keeps the page's place too, over the band, while the body floats. -->
+        <span v-if="plotted()" class="slider-plot" dir="ltr" aria-hidden="true">
+            <slot name="plot" :values="own" />
         </span>
         <!-- The words keep the page's place: the root holds their row under the band. -->
         <span
