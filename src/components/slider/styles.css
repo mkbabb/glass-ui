@@ -7,6 +7,7 @@
  * a site's own rule wins wherever its sheet loads. The track also wears `track-well`
  * and an invalid thumb meets the forced-colours edge (accessibility.css), both of one
  * class in the same layer: a rule here that sets what they set names `.glass-slider` too.
+ * So do a stop's rules: a stop wears `glass-value-mark` (value-marks.css).
  */
 
 /* The slider's ONE public paint input, DECLARED rather than described. It takes a full
@@ -659,25 +660,25 @@
     block-size: var(--slider-stops-length);
 }
 
-.slider-stop {
+.glass-slider .slider-stop {
     color: var(--value-mark-color, var(--foreground));
     transition:
         color var(--slider-fade) var(--ease-standard),
         opacity var(--slider-fade) var(--ease-standard);
 }
 
-.slider-stop[data-passed] {
+.glass-slider .slider-stop[data-passed] {
     color: var(--slider-stop-passed, color-mix(in srgb, var(--background) 64%, transparent));
 }
 
-.slider-stop::before {
+.glass-slider .slider-stop::before {
     inline-size: clamp(0px, var(--slider-dot-room), var(--slider-dot));
     block-size: clamp(0px, var(--slider-dot-room), var(--slider-dot));
     background: currentColor;
 }
 
 /* A mark in the seat takes the dot's place; a slot that draws nothing leaves the dot. */
-.slider-stop:has(> .slider-seat:not(:empty))::before {
+.glass-slider .slider-stop:has(> .slider-seat:not(:empty))::before {
     content: none;
 }
 
@@ -804,7 +805,7 @@
     }
 }
 
-.slider-stop[data-gone] {
+.glass-slider .slider-stop[data-gone] {
     opacity: 0;
 }
 
@@ -1250,11 +1251,11 @@
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
     }
-    .slider-stop {
+    .glass-slider .slider-stop {
         forced-color-adjust: none;
         color: CanvasText;
     }
-    .slider-stop[data-passed] {
+    .glass-slider .slider-stop[data-passed] {
         color: HighlightText;
     }
     .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
