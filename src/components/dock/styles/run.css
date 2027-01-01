@@ -240,6 +240,9 @@
         touch-action: pan-x;
         overscroll-behavior-x: contain;
         overscroll-behavior-y: auto;
+        /* The run's rest is its script's (useDockRun.ts). WebKit's scroll anchoring follows a
+           seat as it travels, and took a side dock's offset along with it. */
+        overflow-anchor: none;
         scrollbar-width: none;
         /* Release the flex/grid `min-content` floor on the port itself; without it the
            run's own children hold it open and `overflow: auto` never engages. */

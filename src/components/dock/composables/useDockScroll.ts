@@ -48,7 +48,10 @@ export function useDockScroll(run: Ref<HTMLElement | null>, vertical: () => bool
             if (stop) put(at(), "instant");
             end();
         },
-        seat: (to) => (end(), put(to, "instant")),
+        seat(to) {
+            end();
+            put(to, "instant");
+        },
         travels: () => stop !== null,
     };
 }

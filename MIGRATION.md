@@ -1342,8 +1342,8 @@ changes: `grow` is asked for. A phone's sheet of a `Select` doesn't grow, and a 
   a `reference` anywhere else, or to the dock itself, it does not grow: it opens beside that box, and reads
   your offsets.
 - **For its first half second a press on the button's own place is the button's**, since what grew lies over
-  it. It closes a menu, a popover or a select, and chooses nothing in it. On a Dialog, a Sheet or an enlarged
-  card that grew, it does nothing. A press elsewhere in the plate, a slide from the press that opened it, and a
+  it. It closes a menu, a popover or a select, and chooses nothing in it. On a Dialog or a Sheet that grew, or an
+  enlarged card, it does nothing. A press elsewhere in the plate, a slide from the press that opened it, and a
   key all count from the start. Delete a wait of your own; a test that presses there waits as long.
 
 #### A dock that opens into a panel

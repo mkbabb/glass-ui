@@ -2,9 +2,11 @@
 
 import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { buildPage, launch } from "../../presentations/harness";
+import { buildPage, engineName, launch } from "../../presentations/harness";
 
-type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]> } };
+type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string> };
+type Which = "short" | "rtl" | "tall";
+type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]>; follow(steps: Step[], which?: Which): Promise<{ step: number; off: number; cut: number; mark: number; scrolled: number[] }> } };
 
 let browser: Browser;
 let page: Page;
@@ -72,4 +74,68 @@ it("a row that scrolls moves no seat as its seats change, and comes to rest on i
         return seat!.left + seat!.width / 2 - run!.left - run!.width / 2;
     });
     expect(Math.abs(off)).toBeLessThan(1.5);
+}, 30_000);
+
+const every = ["Inbox", "Drafts", "Plan", "Maps", "Notes", "Team", "Files", "People"];
+const but = (...names: string[]) => every.filter((name) => !names.includes(name));
+const follow = (steps: Step[], which: Which) => page.evaluate(([steps, which]) => (window as unknown as Fixture).fixture.follow(steps, which), [steps, which] as const);
+const longer = { Drafts: "Drafts and more" };
+const turned = [{ at: 0, chosen: "Team" }, { at: 90, seats: every }, { at: 90, chosen: "Inbox" }];
+it.each<[string, Which, string[], string, Step[]]>([
+    ["the last is chosen as two leave", "short", every, "Plan", [{ at: 0, seats: but("Notes", "Team"), chosen: "People" }]],
+    ["one is chosen 60 ms before two join", "short", but("Inbox", "Drafts"), "Plan", [{ at: 0, chosen: "Team" }, { at: 60, seats: every }]],
+    ["two join 60 ms before one is chosen", "short", but("Inbox", "Drafts"), "Plan", [{ at: 0, seats: every }, { at: 60, chosen: "Team" }]],
+    ["the last is chosen 60 ms before two leave", "short", every, "Plan", [{ at: 0, chosen: "People" }, { at: 60, seats: but("Notes", "Team") }]],
+    ["two leave 60 ms before the last is chosen", "short", every, "Plan", [{ at: 0, seats: but("Notes", "Team") }, { at: 60, chosen: "People" }]],
+    ["another is chosen in the frame two join, on a glide", "short", but("Plan", "Maps"), "Inbox", turned],
+    ["the same, right to left", "rtl", but("Plan", "Maps"), "Inbox", turned],
+    ["the last is chosen and nothing else", "short", every, "Notes", [{ at: 0, chosen: "People" }]],
+    ["a seat is renamed 100 ms after two join", "short", but("Plan", "Maps"), "Team", [{ at: 0, seats: every }, { at: 100, called: longer }]],
+    ["a seat is renamed 100 ms after one is chosen", "rtl", every, "Inbox", [{ at: 0, chosen: "Team" }, { at: 100, called: longer }]],
+    ["two join well after a seat is renamed", "short", but("Plan", "Maps"), "Team", [{ at: 0, called: longer }, { at: 700, seats: every }]],
+    ["three leave 40 ms after one is chosen, in a side dock", "tall", but("Maps"), "Notes", [{ at: 0, chosen: "Files" }, { at: 40, seats: ["Notes", "Team", "Files", "People"] }]],
+])("a row that scrolls goes to its new seat in one travel: %s", async (_, which, from, first, steps) => {
+    await follow([{ at: 0, seats: from, chosen: first, called: {} }], which);
+    const { step, off, cut, mark, scrolled } = await follow(steps, which);
+    console.log(_, Math.round(step), off, cut, mark, scrolled.map(Math.round).join(" "));
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : 50);
+    // A side dock that shows two places has no middle one: its chosen place rests half a place from it.
+    expect(off).toBeLessThan(which === "tall" ? 24.5 : 1.5);
+    expect(cut).toBeLessThan(1);
+    // The chosen mark goes with its seat, and is on it as it lands.
+    if (steps.some((step) => step.chosen)) expect(mark).toBeLessThan(2);
+    expect(threw).toEqual([]);
+}, 30_000);
+
+const onRun = (which: Which) => page.locator(`#${which} .dock-run`).boundingBox().then((b) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const);
+
+it("a wheel just before the seats change throws no row", async () => {
+    const steps: [Which, string[], string, Step[]][] = [
+        ["short", but("Inbox", "Drafts"), "Notes", [{ at: 120, chosen: "Files" }, { at: 180, seats: every }]],
+        ["rtl", every, "Notes", [{ at: 120, seats: but("Inbox", "Drafts") }]],
+    ];
+    for (const [which, seats, chosen, plan] of steps) {
+        await follow([{ at: 0, seats, chosen, called: {} }], which);
+        await page.mouse.move(...(await onRun(which)));
+        const done = follow(plan, which);
+        await page.waitForTimeout(60);
+        await page.mouse.wheel(20, 0);
+        const { step, scrolled } = await done;
+        expect(step, `${which} ${JSON.stringify(scrolled)}`).toBeLessThan(50);
+    }
+    await page.mouse.move(700, 800);
+}, 30_000);
+
+it.runIf(engineName === "chromium")("a finger that lifts as the seats travel sends the row to its chosen seat from there", async () => {
+    await follow([{ at: 0, seats: but("Inbox", "Drafts"), chosen: "Notes", called: {} }], "short");
+    const [x, y] = await onRun("short");
+    const cdp = await page.context().newCDPSession(page);
+    const finger = (type: "touchStart" | "touchMove" | "touchEnd", dx: number) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: x - dx, y }] });
+    const done = follow([{ at: 120, chosen: "Files" }, { at: 180, seats: every }], "short");
+    await finger("touchStart", 0);
+    for (let i = 1; i <= 20; i++) await finger("touchMove", i < 6 ? i * 8 : 40).then(() => page.waitForTimeout(8));
+    await finger("touchEnd", 0);
+    const { step, off, scrolled } = await done;
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(50);
+    expect(off).toBeLessThan(1.5);
 }, 30_000);

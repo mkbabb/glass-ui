@@ -70,9 +70,8 @@ export interface UseDockStateReturn {
     isHeld: ComputedRef<boolean>;
     /**
      * `true` while at least one `keepOpen("grasp")` token is live — an actual
-     * POINTER hold on a descendant control. The dock's `data-held` edge and the
-     * grasp register (glass/grasp.css) read THIS, never `isHeld`: the material
-     * answers a hand, and "a popover is open" is not one.
+     * POINTER hold on a descendant control. The dock's `data-held` reads
+     * THIS, never `isHeld`: it says a hand, and "a popover is open" is not one.
      */
     graspHeld: ComputedRef<boolean>;
     /** Mouseenter handler — cancels a pending fold, and arms the hover intent when the root's own `pointerenter` did not (an enter that sent only this event). The root's `pointerenter` starts the hover, or arms it for the first pointer move inside; the intent dwell runs only while the pointer is off a folded dock's persistent regions. */
@@ -279,11 +278,9 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
        kind, suppresses timer-based collapse and click-away. `graspCount` is the
        HAND — only a live pointer hold takes one (`keepOpen("grasp")`, acquired by
        `useDockHold` off a native `pointerdown`/`touchstart` on the resolved host).
-       The split exists because the grasp register (glass/grasp.css) is a
-       direct-manipulation answer to a finger: sourced from the posture count it
-       engaged the held optic — 0.6× ink, 1.625× blur, the plate's clip and grain
-       stood down — for the entire time a search field or a popover was open, which
-       is a state, not a touch. A grasp is also a posture hold (a finger down must
+       The split exists because `data-held` says a finger is down: read from the
+       posture count it would hold for as long as a search field or a popover was
+       open, which is a state, not a touch. A grasp is also a posture hold (a finger down must
        hold the dock open), so it takes both counts and releases both. */
     const keepOpenCount = ref(0);
     const graspCount = ref(0);

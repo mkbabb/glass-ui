@@ -18,12 +18,12 @@ export type DockOrientation = "horizontal" | "vertical";
  *  - `"morph"` (the default) — POSTURE only. "Something is open and the dock must
  *    not idle-collapse under it": an armed search field, an open popover, a
  *    focused switcher tab. It suppresses the collapse timer and nothing else. It is
- *    NOT a hand, and it never engages the grasp optic (glass/grasp.css) — a
- *    search field left open for a minute is not a minute-long touch.
+ *    NOT a hand, and the dock is not marked `data-held` for it: a search field
+ *    left open for a minute is not a minute-long touch.
  *  - `"grasp"` — a live POINTER HOLD on a descendant control (`useDockHold`'s
  *    acquire, driven by native `pointerdown`/`touchstart` on the resolved host).
  *    A grasp IMPLIES a morph hold (a finger down must also hold the dock open),
- *    so it takes both counts; it is the edge the material answers.
+ *    so it takes both counts; it is what `data-held` says.
  */
 export type DockHoldKind = "morph" | "grasp";
 
@@ -53,9 +53,8 @@ export interface DockContext {
     release: (kind?: DockHoldKind) => void;
     /**
      * Reactive GRASP edge — `true` while ≥1 pointer hold is live on a descendant.
-     * This is what the dock root reflects as `data-held` and what the grasp
-     * register answers; it is deliberately NOT the morph-hold count (an open
-     * popover is not a finger).
+     * This is what the dock root reflects as `data-held`; it is deliberately NOT
+     * the morph-hold count (an open popover is not a finger).
      */
     held: ComputedRef<boolean>;
     /**

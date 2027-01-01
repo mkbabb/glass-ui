@@ -53,12 +53,17 @@ export interface UseDockGlassOptions {
     moving: Ref<boolean>;
     /** The run's offset, which rests anew where its seats change (useDockRun.ts). */
     port: DockPort;
+    /** The seats have set out: what glides between them goes with them. */
+    sent: () => void;
 }
 export interface DockGlass {
     /** Before the posture's patch: where everything is drawn now. */
     arm(): void;
     /** After it: travel there. */
     go(): void;
+    /** The run goes to another seat, or a seat's length changed (`sized`): true where the seats
+     *  travel, and now travel there. */
+    again(sized?: boolean): boolean;
     onSettle(cb: () => void): void;
     /** Land now: the reader asked for less motion while it travelled. */
     finish(): void;
@@ -84,6 +89,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     let rest: Scene | null = null;
     let travel: Travel | null = null;
     let fades: Animation[] = [];
+    /** The fades of seats that join or leave, which play through another change of the seats. */
+    let passing: Animation[] = [];
     /** Undo for each inline style written for the travel. */
     let undo: Array<() => void> = [];
     let ghosts: HTMLElement[] = [];
@@ -262,16 +269,16 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         put("--_dock-at", `${((at[1] + at[3] - own[3] + own[1]) / 2 - frame[1]).toFixed(3)}px`);
     }
     /** Read the dock as it is laid, and draw its glass there. */
-    function read(): Scene {
+    function read(sets = false): Scene {
         const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
         // The readings lay the run at its full length, which would lose where it was scrolled to.
-        const scrolled = still.on() ? run?.scrollTop : undefined;
+        const scrolled = o.vertical() ? run?.scrollTop : undefined;
         if (o.vertical()) readRoom(root, run);
         if ((posture || still.on()) && run && run.offsetParent !== null) readFit(root, run, o.vertical());
         if (scrolled !== undefined && run!.scrollTop !== scrolled) run!.scrollTop = scrolled;
         if (standing()) stand();
         // The seats are read at the offset their row rests at, so they travel over it with the rest.
-        if (posture) o.port.rest();
+        if (posture) o.port.rest(sets);
         rootSize = sizeOf(root);
         const scene = measure();
         put("--_dock-corner", scene.corner === ROUND ? "" : `${scene.corner}px`);
@@ -302,8 +309,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         for (const u of undo.reverse()) u();
         undo = [];
     }
-    function fade(el: HTMLElement, from: number, to: number, delay: number, duration: number, pseudoElement?: string): void {
-        fades.push(el.animate([{ opacity: from }, { opacity: to }], { delay, duration, easing: o.reduced() ? REDUCED.easing : FADE, fill: "both", pseudoElement }));
+    function fade(el: HTMLElement, from: number, to: number, delay: number, duration: number, list = fades): void {
+        list.push(el.animate([{ opacity: from }, { opacity: to }], { delay, duration, easing: o.reduced() ? REDUCED.easing : FADE, fill: "both" }));
     }
     /** Reduce Motion: what would travel goes out where it was and comes in where it lands. */
     function dip(el: HTMLElement, dx: number, dy: number, offset: number): void {
@@ -398,8 +405,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const shown = armed;
         armed = null;
         release();
-        const to = (rest = read());
+        const to = (rest = read(true));
         o.port.taken();
+        // What fades where it stood keeps its place on the screen over the new offset.
+        for (const g of ghosts) g.style[axis() ? "top" : "left"] = `${Number.parseFloat(g.style[axis() ? "top" : "left"]) + to.port - shownAt}px`;
         // From here on everything is in the frame as it is now.
         const moved = carried(was, to);
         if (moved.some((n) => n !== 0)) {
@@ -514,6 +523,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         root.setAttribute("data-carried", "");
         o.moving.value = true;
         travel = playTravel(courses, parts, share);
+        o.sent();
 
         if (swaps) {
             // The trade: at once as the dock opens, and when the fold is half done.
@@ -588,7 +598,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             parts.push({ el: s, at: (r) => shift(r(s)[0]! - end[0] - r(run)[0]! + runTo[0], r(s)[1]! - end[1] - r(run)[1]! + runTo[1]) });
         }
         // What takes the place of what left changes in place.
-        for (const s of joined) if (!left.some((l) => near(was.boxes.get(l)!, to.boxes.get(s)!))) fade(s, 0, 1, 0, 120);
+        for (const s of joined) if (!left.some((l) => near(was.boxes.get(l)!, to.boxes.get(s)!))) fade(s, 0, 1, 0, 120, passing);
         for (const s of left) {
             const b = was.boxes.get(s)!;
             if (joined.some((j) => near(b, to.boxes.get(j)!))) continue;
@@ -598,17 +608,18 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             Object.assign(s.style, { position: "absolute", margin: "0", left: `${b[0] - runFrom[0] + run.scrollLeft}px`, top: `${b[1] - runFrom[1] + run.scrollTop}px` });
             ghosts.push(s);
             run.appendChild(s);
-            fade(s, 1, 0, 0, 120);
+            fade(s, 1, 0, 0, 120, passing);
         }
     }
 
     /** The landing: every style comes off, and the glass is drawn where the dock is laid. */
     function land(): void {
         const mine = travel!;
-        void Promise.all([...mine.animations, ...fades].map((a) => a.finished)).then(
+        void Promise.all([...mine.animations, ...fades, ...passing].map((a) => a.finished)).then(
             () => {
                 if (travel !== mine) return;
                 release();
+                for (const f of passing.splice(0)) f.cancel();
                 for (const g of ghosts.splice(0)) g.remove();
                 o.root.value?.removeAttribute("data-morphing");
                 o.root.value?.removeAttribute("data-carried");
@@ -653,17 +664,31 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (rest === was) go();
     }
 
+    /** The run goes to another seat while its seats travel: they set out from where they are drawn for
+     *  where that leaves them, with a change of theirs made in the same patch. Under Reduce Motion the
+     *  run goes there itself. `sized`: a seat's length may have changed, at rest or not, and where it
+     *  has they set out the same way. Neither while the dock opens or folds. */
+    function again(sized = false): boolean {
+        if (!rest || !posture || !o.expanded() || o.root.value!.hasAttribute("data-morphing")) return false;
+        if (sized ? signature(measure()) === signature(rest) : !travel || o.reduced()) return false;
+        const changed = mo?.takeRecords().length;
+        shownAt = o.port.shown();
+        go();
+        if (changed) watchAgain();
+        return true;
+    }
+
     let ro: ResizeObserver | null = null;
     let mo: MutationObserver | null = null;
     let choices: MutationObserver | null = null;
     let first = 0;
-    let again = 0;
+    let watching = 0;
     /** As the run's (`watchAgain`, useDockRun.ts): `change` has read the dock's size itself, so the
      *  observer is taken off it and begins once more in a task of its own. */
     function watchAgain(): void {
         ro?.disconnect();
-        window.clearTimeout(again);
-        again = window.setTimeout(() => o.root.value && ro?.observe(o.root.value));
+        window.clearTimeout(watching);
+        watching = window.setTimeout(() => o.root.value && ro?.observe(o.root.value));
     }
     /** The dock as it mounts, a folded side dock at its chosen seat. */
     function place(): void {
@@ -707,7 +732,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     });
     onBeforeUnmount(() => {
         cancelAnimationFrame(first);
-        window.clearTimeout(again);
+        window.clearTimeout(watching);
         window.removeEventListener("resize", onWindowResize);
         ro?.disconnect();
         mo?.disconnect();
@@ -716,7 +741,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         travel = null;
     });
 
-    const finish = (): void => [...(travel?.animations ?? []), ...fades].forEach((a) => a.finish());
+    const finish = (): void => [...(travel?.animations ?? []), ...fades, ...passing].forEach((a) => a.finish());
 
-    return { arm, go, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
+    return { arm, go, again, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
 }

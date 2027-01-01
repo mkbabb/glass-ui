@@ -141,6 +141,15 @@
     .glass-dock :is(.dark-mode-toggle-button, .segmented-tab, .button, .dock-layer-tab):focus-visible {
         outline-offset: 0;
     }
+    /* A strip that has folded is a seat as the menus and Selects beside it are: no field's fill, and a
+       field's edge only for a reader who asked for more contrast. */
+    .glass-dock .segmented-tabs__trigger.control-surface {
+        --control-surface-bg: transparent;
+        --control-surface-bg-hover: color-mix(in oklab, currentColor var(--dock-hover-step), transparent);
+        @media (prefers-contrast: no-preference) and (forced-colors: none) {
+            --control-surface-rim: transparent;
+        }
+    }
     .glass-dock .segmented-tab {
         min-block-size: var(--dock-control-size);
     }

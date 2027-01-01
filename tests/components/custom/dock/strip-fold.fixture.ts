@@ -7,6 +7,7 @@
 import "../../presentations/presentations.fixture.css";
 import { createApp, defineComponent, h, onMounted, ref } from "vue";
 import { DockControl, GlassDock } from "@glass/components/dock";
+import { SegmentedTabs } from "@glass/components/tabs";
 
 const Strip = defineComponent(() => {
     const word = ref<HTMLElement>();
@@ -35,4 +36,11 @@ export function mount(): void {
     addEventListener("error", (e) => /ResizeObserver loop/.test(e.message) && page.loops++);
     const host = document.body.appendChild(document.createElement("main"));
     createApp(() => h(GlassDock, { collapse: false }, () => [h(DockControl, { "aria-label": "Home" }, () => "H"), h(Strip)])).mount(host);
+}
+
+/** glass's own strip in a dock too narrow for it. */
+export function mountTabs(): void {
+    const options = ["Overview", "Plans", "Rooms", "Notes", "Budget", "People"].map((name) => ({ label: name, value: name }));
+    createApp(() => h("div", { style: "display: flex; inline-size: 320px" }, h(GlassDock, { collapse: false }, () => [h(SegmentedTabs, { options, modelValue: "Overview", responsive: true, ariaLabel: "Views" }), h(DockControl, { "aria-label": "Home" }, () => "H")])))
+        .mount(document.body.appendChild(document.createElement("main")));
 }

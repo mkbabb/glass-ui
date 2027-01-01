@@ -17,8 +17,8 @@ afterAll(() => browser?.close());
 
 const PLATE = ':is([data-slot="select-content"], [data-slot="popover-content"], [data-slot="menu-content"], [data-slot="dialog-content"], [data-slot="sheet-content"])[data-state="open"]';
 const chosen = (page: Page) => page.evaluate(() => [...(window as any).fixture.said.chosen] as string[]);
-async function on(kind: Kind, touch: boolean, body: (page: Page, at: { x: number; y: number }) => Promise<void>): Promise<void> {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: touch });
+async function on(kind: Kind, touch: boolean, body: (page: Page, at: { x: number; y: number }) => Promise<void>, reducedMotion: "reduce" | "no-preference" = "no-preference"): Promise<void> {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: touch, reducedMotion });
     try {
         const page = await context.newPage();
         await page.setContent(`<!doctype html><style>${built.sheet}</style><body></body>`);
@@ -63,6 +63,18 @@ it.each(["select", "popover", "menu", "dialog", "sheet"] as const)("%s", async (
             });
     }
 }, 90_000);
+
+it.each([["card", "no-preference"], ["card", "reduce"], ["card-in-place", "no-preference"], ["card-in-place", "reduce"]] as const)("an enlarged %s, motion %s", async (kind, motion) => {
+    for (const [gap, count] of [[120, 0], [300, 0], [700, 1]] as const)
+        await on(kind, true, async (page, { x, y }) => {
+            await page.touchscreen.tap(x, y);
+            await page.waitForTimeout(gap);
+            await page.touchscreen.tap(x, y);
+            await page.waitForTimeout(600);
+            expect(await chosen(page), `${gap}`).toHaveLength(count);
+            expect(await page.locator('#card[data-state="expanded"]').count(), `${gap}, open`).toBe(1);
+        }, motion);
+}, 60_000);
 
 it("a slide from the press that opens a list, and a key, choose at once", async () => {
     await on("select", false, async (page, { x, y }) => {

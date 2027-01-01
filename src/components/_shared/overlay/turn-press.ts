@@ -70,8 +70,8 @@ export function useTurnPress(o: { open: () => boolean; box: () => OriginBox | nu
 }
 
 /**
- * The same second press where what opens is no toggle: a Dialog, a Sheet or an enlarged card that
- * grew from `box`. It does nothing at all, on the plate or beside it.
+ * The same second press where what opens is no toggle: a Dialog or a Sheet that grew from `box`,
+ * or a card enlarged from a press there, grown or not. It does nothing at all, on the plate or beside it.
  */
 export function useSecondPress(o: { open: () => boolean; box: () => OriginBox | null | undefined }): void {
     const fresh = freshly(o.open);

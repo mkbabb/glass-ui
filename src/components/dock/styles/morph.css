@@ -2,8 +2,7 @@
  *
  * This partial owns the dock's posture chrome: the `--dock-expand-t` rest values, the
  * plate ink between its two postures, the collapsed/summary state (the proportioned pill
- * and the summary glyph), and the held / open-descendant RIM response (the held BODY
- * response is the grasp register's, glass/grasp.css). The static structural surface
+ * and the summary glyph). The static structural surface
  * (root, variants, persistent) lives in dock/shell.css; the dock's foreground legibility
  * lives in dock/adaptive-legibility.css. Every size and its travel are the carrier's
  * (useDockBody).
@@ -257,16 +256,4 @@
     }
 
     /* Nothing in the dock scales on hover. */
-
-    /* Held-state substrate response.
-     *
-     * `data-held` on the root is the GRASP edge — `useDockState.graspHeld`, written by
-     * a live pointer hold on a descendant control (`useDockHold`'s
-     * `keepOpen("grasp")`), not by the posture count that an open popover or an armed
-     * search field also takes. The border quiets to the floating ring on
-     * `--duration-fast` so it reads as a held-cursor cue tracking the pointer, not as
-     * a state change. Descendants that want to answer the same hand read
-     * `useOptionalDockContext().held`; a control that owns its own gesture (the
-     * Slider) answers its OWN, so a sibling's drag never lights it.
-     */
 }

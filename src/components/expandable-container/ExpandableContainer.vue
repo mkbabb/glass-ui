@@ -104,7 +104,7 @@ import {
     useOverlayLayer,
 } from "../_shared/overlay";
 import { holds, OVERLAY_HOST } from "../_shared/overlay/contract";
-import { readOrigin, resolveOrigin, type OriginSource } from "../_shared/overlay/origin";
+import { readOrigin, resolveOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
 import { alphaOf, FADE, solid } from "../_shared/overlay/grow";
 import { useAway } from "../_shared/overlay/grow-away";
 import { useSecondPress } from "../_shared/overlay/turn-press";
@@ -293,8 +293,17 @@ const away = useAway({
     },
 });
 
-// A second press on what was pressed, as it opens, is the hand that opened it (`turn-press.ts`).
-useSecondPress({ open: () => open.value && grown.value, box: () => readOrigin(pressed) });
+/** Where the press that opened it was, read before the content leaves. */
+let from: OriginBox | null = null;
+/** The origin; else the button outside it that holds focus, or its own. */
+function readPress(): OriginBox | null {
+    const own = getContainer();
+    const active = own?.ownerDocument.activeElement;
+    const button = active && active !== document.body && !own.contains(active) ? active : own?.querySelector(CHROME_RESTORE_SELECTOR);
+    return readOrigin(props.origin) ?? button?.getBoundingClientRect() ?? null;
+}
+// A second press there, as it opens, is the hand that opened it, whether or not it grew (`turn-press.ts`).
+useSecondPress({ open: () => open.value, box: () => from });
 
 /** The plate wears the card's ground, its line and its corner. */
 function dressPlate(): void {
@@ -453,6 +462,7 @@ watch(
     (isOpen, wasOpen) => {
         if (isOpen && wasOpen === false && !placed.value) {
             // Read before the render that moves the content, where the reader saw it.
+            from = readPress();
             if (!grown.value) grown.value = !readReducedMotion() && readOrigin(props.origin) !== null;
             holding.value = !!props.moved && !grown.value;
         }
