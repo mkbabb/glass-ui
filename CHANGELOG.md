@@ -211,8 +211,8 @@ write in its place, and there are no aliases.
 
 - **A strip that chooses a value is a radio group.** A `SegmentedTabs` with no panels is read out as
   a set of radio buttons, with each option's place in the set, and all four arrow keys move and
-  choose. It was a group of pressed buttons. A strip whose options each name their panel in
-  `controls` is a tablist, as before, if it asks to be one.
+  choose. With `activation="manual"` they move, and Enter or Space chooses. It was a group
+  of pressed buttons. A strip whose options each name their panel in `controls` is a tablist, as before, if it asks to be one.
 - **A Card is never an option.** `selected` is removed, with the role, the tab stop and the fills it
   brought. A set where one is chosen is a ToggleGroup of tiles.
 - **A Card keeps the `role` and `tabindex` you give it.** Glass dropped both.

@@ -863,8 +863,9 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
 
 - **A `SegmentedTabs` with no panels is a radio group.** It was `role="group"` with
   `aria-pressed` on each button. It is `role="radiogroup"`, with `role="radio"` and
-  `aria-checked` on each option, and all four arrow keys move and choose. The markup you
-  write is the same. `[data-active]` still marks the chosen option for your styles.
+  `aria-checked` on each option, and all four arrow keys move and choose; with
+  `activation="manual"` they move, and Enter or Space chooses. The markup you write is the
+  same. `[data-active]` still marks the chosen option for your styles.
 
   | In a stylesheet or a test | 12.0.0 |
   |---|---|
@@ -1186,7 +1187,8 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
 
 - **`SheetContent`'s `side` takes `start` and `end`** in place of `left` and `right`. `top` and
   `bottom` are unchanged and the default is `end`. vue-tsc names each `side="left"` and
-  `side="right"`; at run time neither is an edge, and the sheet has no place.
+  `side="right"`. At run time an old value still puts the sheet at that edge of the window,
+  whatever the page's direction.
 
   | 11 | 12.0.0 |
   |---|---|
