@@ -11,6 +11,7 @@ const chosen = ref("Maps");
 const called = ref<Record<string, string>>({});
 /** The dock `follow` reads: a row, the same right to left, a side dock, or one that folds, each with less room than its seats need. */
 type Which = "short" | "rtl" | "tall" | "fold";
+const room = ref(260);
 const folds = ref<InstanceType<typeof GlassDock>>();
 /** Changes the seats, and says how far that moved the seats that stay, in the same frame, on the
  *  screen: the row's, the short row's, whose scroll offset changes with them, and the side dock's. */
@@ -28,8 +29,8 @@ export async function turn(next: string[]): Promise<number[]> {
     }
     return far;
 }
-/** `open` folds or opens the one that folds. `lands`: what still moves in the dock lands as the change is made. */
-type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string>; open?: boolean; lands?: boolean };
+/** `open` folds or opens the one that folds. `room` is the most height it may take. `lands`: what still moves in the dock lands as the change is made. */
+type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string>; open?: boolean; lands?: boolean; room?: number };
 /** Makes each change at its moment, one after another, and reads the dock in every painted frame until well after it
  *  lands: the longest step of a seat that stays, in a 60th of a second, its offsets, how far off its rest the chosen one ends and
  *  how much of it is cut, how far off its seat the mark is in the last frame it is drawn, and how much longer than at rest
@@ -57,6 +58,7 @@ export async function follow(steps: Step[], which: Which = "short"): Promise<{ s
             if (next.chosen) chosen.value = next.chosen;
             if (next.called) called.value = next.called;
             if (next.open !== undefined) next.open ? folds.value!.expand() : folds.value!.collapse();
+            if (next.room) room.value = next.room;
             await nextTick();
             // What watches the page is told before the next change, in the same frame.
             await nextTick();
@@ -95,6 +97,6 @@ export function mount(): void {
         h("div", { style: "position: fixed; top: 160px; right: 24px" }, [h(GlassDock, { id: "side", collapse: "open", orientation: "vertical", "aria-label": "Side" }, { default: () => seats.value.map(place(true)), collapsed: icon })]),
         h("div", { dir: "rtl", style: "position: fixed; top: 260px; left: 24px; display: flex; width: 230px" }, [h(GlassDock, { id: "rtl", collapse: false, "aria-label": "Right to left" }, { default: () => seats.value.map(place(false)), collapsed: icon })]),
         h("div", { style: "position: fixed; top: 320px; left: 24px; display: flex; height: 300px" }, [h(GlassDock, { id: "tall", collapse: false, orientation: "vertical", style: "max-height: 260px", "aria-label": "Tall" }, { default: () => seats.value.map(place(true)), persistent: end("First"), "persistent-end": end("Last"), collapsed: icon })]),
-        h("div", { style: "position: fixed; top: 320px; left: 120px; display: flex; height: 300px" }, [h(GlassDock, { ref: folds, id: "fold", collapse: "closed", orientation: "vertical", style: "max-height: 260px", "aria-label": "Folds" }, { default: () => seats.value.map(place(true)), collapsed: icon })]),
+        h("div", { style: "position: fixed; top: 320px; left: 120px; display: flex; height: 300px" }, [h(GlassDock, { ref: folds, id: "fold", collapse: "closed", orientation: "vertical", style: `max-height: ${room.value}px`, "aria-label": "Folds" }, { default: () => seats.value.map(place(true)), collapsed: icon })]),
     ]).mount(document.body.appendChild(document.createElement("main")));
 }

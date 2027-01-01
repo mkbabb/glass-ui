@@ -4,7 +4,7 @@ import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildPage, engineName, launch } from "../../presentations/harness";
 
-type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string>; open?: boolean; lands?: boolean };
+type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string>; open?: boolean; lands?: boolean; room?: number };
 type Which = "short" | "rtl" | "tall" | "fold";
 type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]>; follow(steps: Step[], which?: Which): Promise<{ step: number; off: number; cut: number; mark: number; longer: number; scrolled: number[] }> } };
 
@@ -127,6 +127,22 @@ it.each<[string, Step[], Step[]]>([
     expect(step, JSON.stringify(scrolled)).toBeLessThan(30);
     expect(cut).toBeLessThan(1);
     await follow([{ at: 0, open: false }], "fold");
+}, 30_000);
+
+it.each<[string, Step]>([
+    ["one seat joins first", { at: 0, seats: ["Budget", ...every] }],
+    ["it has less height", { at: 0, room: 200 }],
+])("a side dock that has opened keeps its chosen seat whole: %s", async (_, change) => {
+    await follow([{ at: 0, seats: every, chosen: "Inbox", called: {}, room: 260, open: true }], "fold");
+    // Folded on its first seats, it opens with the chosen one at its foot, and rests there.
+    await follow([{ at: 0, open: false }, { at: 700, chosen: "Notes" }], "fold");
+    const before = await follow([{ at: 0, open: true }], "fold");
+    const { step, cut, scrolled } = await follow([change], "fold");
+    console.log(_, before.scrolled.join(" "), Math.round(step), cut, scrolled.join(" "));
+    expect(before.cut).toBeLessThan(1);
+    expect(cut).toBeLessThan(1);
+    expect(threw).toEqual([]);
+    await follow([{ at: 0, open: false, room: 260 }], "fold");
 }, 30_000);
 
 const onRun = (which: Which) => page.locator(`#${which} .dock-run`).boundingBox().then((b) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const);
