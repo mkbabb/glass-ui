@@ -26,3 +26,23 @@ it("a strip that folds in a dock raises no ResizeObserver loop", async () => {
         await browser.close();
     }
 }, 180_000);
+
+it("a folded strip in a dock has no field's line or fill, and its line back with more contrast", async () => {
+    const built = await buildPage(false, "../custom/dock/strip-fold.fixture.ts");
+    const browser = await launch();
+    try {
+        for (const contrast of ["no-preference", "more"] as const) {
+            const page = await browser.newPage({ viewport: { width: 390, height: 300 }, contrast });
+            await page.setContent(`<!doctype html><html><head><style>${built.sheet}</style></head><body></body></html>`);
+            await page.addScriptTag({ content: built.bundle });
+            await page.evaluate(() => (window as unknown as { fixture: { mountTabs(): void } }).fixture.mountTabs());
+            await page.waitForSelector(".segmented-tabs__trigger");
+            const [line, fill] = await page.locator(".segmented-tabs__trigger").evaluate((el) => [getComputedStyle(el).borderTopColor, getComputedStyle(el).backgroundColor]);
+            expect(line === "rgba(0, 0, 0, 0)", `${contrast}: ${line}`).toBe(contrast === "no-preference");
+            expect(fill).toBe("rgba(0, 0, 0, 0)");
+            await page.close();
+        }
+    } finally {
+        await browser.close();
+    }
+}, 180_000);
