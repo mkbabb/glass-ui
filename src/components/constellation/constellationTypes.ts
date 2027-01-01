@@ -418,8 +418,6 @@ export interface ConstellationProps {
      * path (`freeze || reducedMotion` is the single static-frame predicate).
      */
     freeze?: boolean;
-    /** The same as `pointerReactive`, which reads the page's pointer now. Kept until 12.0.0. */
-    backgroundInteractive?: boolean;
     class?: string;
     /** The skin seam — paints the consumer's focal mark on the live field. */
     drawOverlay?: (

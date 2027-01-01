@@ -52,7 +52,6 @@ const props = withDefaults(defineProps<ConstellationProps>(), {
     accentEdges: false,
     pinnedDrift: false,
     warpAutoRelease: false,
-    backgroundInteractive: false,
     freeze: undefined,
 });
 
@@ -60,7 +59,7 @@ const hostRef = useTemplateRef<HTMLElement>("hostRef");
 const canvasRef = useTemplateRef<HTMLCanvasElement>("canvasRef");
 
 const interactive = computed(
-    () => !props.backgroundInteractive && (props.warpOnClick || !!props.gravityWell),
+    () => props.warpOnClick || !!props.gravityWell,
 );
 const interactionLabel = computed(() =>
     props.warpOnClick && props.gravityWell

@@ -84,7 +84,7 @@ function moved(f: ConstellationField, n: number, x: number, y: number) {
 it.each(["pointerup", "pointercancel"])("behind the page, answers a tap that never moves, and %s ends it", (end) => {
     vi.stubGlobal("innerWidth", 1440);
     vi.stubGlobal("innerHeight", 900);
-    const { field: f } = field({ backgroundInteractive: true });
+    const { field: f } = field();
     frames(600); // on their turns
     const p = f.nodes.reduce((a, b) => (Math.hypot(a.x - 720, a.y - 450) + -3 * a.z! < Math.hypot(b.x - 720, b.y - 450) - 3 * b.z! ? a : b));
     const [x, y] = [Math.round(p.x) + 54, Math.round(p.y)];
@@ -97,7 +97,7 @@ it.each(["pointerup", "pointercancel"])("behind the page, answers a tap that nev
     vi.unstubAllGlobals();
 });
 
-it("backgroundInteractive turns on and off while the field runs", async () => {
+it("pointerReactive turns on and off while the field runs", async () => {
     vi.stubGlobal("innerWidth", 1440);
     vi.stubGlobal("innerHeight", 900);
     const w = field({ pointerReactive: false });
@@ -106,7 +106,7 @@ it("backgroundInteractive turns on and off while the field runs", async () => {
     frames(60);
     send("pointermove", x, y);
     expect(moved(w.field, 6, x, y)).toBeLessThan(1);
-    await w.setProps({ backgroundInteractive: true });
+    await w.setProps({ pointerReactive: true });
     send("pointermove", x + 1, y);
     expect(moved(w.field, 6, x, y)).toBeGreaterThan(1);
     vi.unstubAllGlobals();
@@ -115,7 +115,7 @@ it("backgroundInteractive turns on and off while the field runs", async () => {
 it("a frame reads no style and no box, but once when a pointer arrives, and strokes once a weight", () => {
     vi.stubGlobal("innerWidth", 1440);
     vi.stubGlobal("innerHeight", 900);
-    field({ backgroundInteractive: true, count: 256 });
+    field({ count: 256 });
     const style = vi.spyOn(window, "getComputedStyle");
     const box = vi.mocked(Element.prototype.getBoundingClientRect);
     box.mockClear();
@@ -140,7 +140,7 @@ it("a frame reads no style and no box, but once when a pointer arrives, and stro
 it("a hand that comes back is met where the page now stands, though nothing scrolled", () => {
     vi.stubGlobal("innerWidth", 1440);
     vi.stubGlobal("innerHeight", 900);
-    field({ backgroundInteractive: true });
+    field();
     /** Whether a line leaves the place `y` px down the field. */
     const from = (y: number) => lines.some(([a, b]) => Math.hypot(a - 700, b - y) < 3);
     const hold = () => {

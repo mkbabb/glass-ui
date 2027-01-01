@@ -143,8 +143,7 @@ export function useConstellation(
     const { field } = state;
     let { wanderOverride, wellOverride } = state;
     const pointerReactive = (): boolean =>
-        (props.pointerReactive !== false || !!props.backgroundInteractive) &&
-        !isFrozen.value && !held();
+        props.pointerReactive !== false && !isFrozen.value && !held();
     // The palette is read when the theme changes and when a hand arrives.
     let paletteDirty = true;
     const ground = useGroundHand(
@@ -367,7 +366,7 @@ export function useConstellation(
             }) as EventListener);
             listen("pointerleave", releaseWell as EventListener);
             listen("pointerdown", ((event: PointerEvent) => {
-                if (props.backgroundInteractive || reducedMotionNow() || still()) return;
+                if (reducedMotionNow() || still()) return;
                 const local = toLocal(event);
                 if (!local) return;
                 if (warpOnClick()) warpFieldTo(field, local.x, local.y);
