@@ -108,6 +108,8 @@ it("is taken by a finger while it grows, with no step, and thrown past its last 
         await page.mouse.move(250, 843);
         await page.evaluate(() => document.getAnimations().forEach((a) => a.play()));
         await still(page);
+        // Held where it is: however fast its last move was, letting go from still throws nothing.
+        await page.waitForTimeout(150);
         await page.mouse.up();
         await page.waitForTimeout(700);
         const back = await rest(page);

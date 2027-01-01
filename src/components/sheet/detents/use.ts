@@ -222,6 +222,8 @@ function onSelect(event: Event, sheet: EventTarget | null): boolean {
  *  of it the press is a tap: the sheet holds its rung and takes no pointer capture, so the
  *  click reaches what was pressed (a label, a row, a cell) under a mouse, a pen or a finger. */
 const DRAG_SLOP_PX = 6;
+/** A release this long after the finger's last move is one from still, ms. */
+const HELD_MS = 80;
 
 /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
 function axisCoord(side: SidePlacement, event: PointerEvent): number {
@@ -911,6 +913,8 @@ export function useSheetSlide(
         releaseDrag();
         // A press that never moved past the slop was a tap: the sheet stays where it was.
         if (!dragged) return;
+        // A finger that stopped and was held there throws nothing: its last move's speed is old.
+        if (event.timeStamp - lastTime > HELD_MS) velocity = 0;
         // The throw coasts on the register that will catch it, tempo-scaled with it —
         // so a consumer who slows the library slows the fling by the same factor.
         const row = springPreset(LEG_PRESET.rung);

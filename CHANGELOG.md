@@ -17,6 +17,8 @@ A minor on 11.7.0. Nothing is removed or renamed.
   the scrim are as they were, and a finger can take it while it's still growing. A drag down past the last stop still
   leaves by the foot, at the finger's speed. If the origin is gone at the close, the sheet slides to its edge. In 11.7
   `origin` and `grow` did nothing on a Sheet with `detents`: if you set either and want the slide, take it off.
+- **A Sheet held still and let go stays.** A finger that moved fast, stopped and then lifted still threw a Sheet with
+  `detents` at its last speed, in some browsers right off the screen. After 80 ms without a move it goes to the nearest stop.
 - **Words don't jump when a panel is turned round in flight.** Pressed again on its way, a growing panel's fades
   stepped by up to a fifth of their strength in one frame. They go on from where they are.
 - **A range rings one thing.** Reached with Tab, a range drew a ring round the handle and a second round the whole track,
