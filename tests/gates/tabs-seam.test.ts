@@ -16,7 +16,7 @@
 //   (c) NODE COUNT. The underline rendered ZERO indicator elements (`v-if="!isUnderline"`)
 //       and drew a `::before` instead — two engines, one of which produced no indicator
 //       at all under `semantics="toggle"`. Exactly one node, always, with the
-//       responsive collapse CARVED because zero is correct there: that branch renders a
+//       fold to a Select CARVED because zero is correct there: that branch renders a
 //       `<Select>` and no strip at all.
 //   (d) NO ANCHOR PATH. The second engine was CSS anchor positioning behind an
 //       `@supports not` arm that substituted a static border — a fallback hiding a dead
@@ -160,19 +160,18 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
             );
         });
 
-        it("CARVED: the responsive collapse renders zero, because it renders a Select instead", () => {
+        it("CARVED: the fold renders zero, because it renders a Select instead", () => {
             const wrapper = mount(SegmentedTabs, {
-                props: { options: OPTIONS, modelValue: "one", responsive: true },
+                props: { options: OPTIONS, modelValue: "one" },
             });
-            // jsdom `matchMedia` reports no match, so the strip branch renders; the
-            // carve is asserted as a STRUCTURAL fact about the two branches rather
-            // than by faking a viewport: the mobile branch has no indicator in it.
+            // There is no layout here, so the strip renders; the carve is a STRUCTURAL
+            // fact about the two branches: the Select's has no indicator in it.
             const source = readFileSync(
                 join(process.cwd(), "src/components/tabs/SegmentedTabs.vue"),
                 "utf8",
             );
             const mobile = source.slice(
-                source.indexOf("v-if=\"showMobileSelect\""),
+                source.indexOf("v-if=\"folded\""),
                 source.indexOf("v-else"),
             );
             expect(mobile).not.toContain("segmented-indicator");

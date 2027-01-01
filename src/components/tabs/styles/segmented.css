@@ -88,7 +88,65 @@
         flex-shrink: 0;
     }
 
-    /* A STRIP WHOSE TABS RUN PAST IT PANS THEM, as the dock run does, and only then
+    /* THE SEAT (`responsive`): the one box the strip and its Select stand in. Its size is the
+       strip's own, from the two numbers useStripFold.ts reads, and says nothing of the form
+       drawn in it. The first column is what the seat asks for: the tabs on one line, down to
+       the Select's least width where the box around it has less, since a track of
+       `minmax(least, most)` is `least` wide at min-content. The second takes what a site's
+       `w-full` or `flex-1` gives past that. In a row the seat gives way before its
+       neighbours. It is laid out as the strip is: in line, or a block for the underline. */
+    .segmented-tabs__seat {
+        display: inline-grid;
+        grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+        max-inline-size: 100%;
+        flex-shrink: 9999;
+    }
+
+    .segmented-tabs__seat--underline {
+        display: grid;
+    }
+
+    .segmented-tabs__seat[data-read] {
+        grid-template-columns:
+            minmax(min(var(--input-min-width-sm), var(--_strip-inline)), var(--_strip-inline))
+            minmax(0, 1fr);
+    }
+
+    .segmented-tabs__seat[data-folded] {
+        grid-template-rows: var(--_strip-block);
+    }
+
+    .segmented-tabs__seat > * {
+        grid-column: 1 / -1;
+    }
+
+    /* Each form fills the seat and asks it for nothing. */
+    .segmented-tabs__seat[data-read] > * {
+        box-sizing: border-box;
+        inline-size: 0;
+        min-inline-size: 100%;
+    }
+
+    /* The Select is as wide as its choice, up to the seat, and no taller than the strip. */
+    .segmented-tabs__mobile {
+        display: flex;
+        align-items: center;
+    }
+
+    .segmented-tabs__mobile > .segmented-tabs__trigger {
+        max-inline-size: 100%;
+        max-block-size: 100%;
+    }
+
+    /* The strip and its Select each fade in as they take the other's place. */
+    @media (prefers-reduced-motion: no-preference) {
+        :is(.segmented-tabs, .segmented-tabs__mobile)[data-arriving] {
+            animation: segmented-tabs-arrive var(--duration-fast) var(--ease-standard);
+        }
+    }
+
+    /* A STRIP THAT DOES NOT FOLD AND WHOSE TABS RUN PAST IT PANS THEM, as the dock run
+       does, and only then
        (`data-overflow`, `useStripOverflow`). Every tab keeps its whole label, the strip
        keeps its selected tab in view (`useStripOverflow`: there from the first frame,
        and gliding there when the choice changes or the strip or one of its tabs
@@ -667,5 +725,11 @@
     }
     .segmented-tabs--underline .segmented-tab:is(:active, [data-glass-press]) {
         color: var(--foreground);
+    }
+}
+
+@keyframes segmented-tabs-arrive {
+    from {
+        opacity: 0;
     }
 }

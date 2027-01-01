@@ -92,6 +92,8 @@ export function useStripReading(
     rtl: Readonly<Ref<boolean>>;
     feather: Readonly<Ref<boolean>>;
     readDirection: () => void;
+    /** Whether the strip has been in layout since a frame before this one. */
+    seen: () => boolean;
 } {
     const overflow = shallowRef<"" | undefined>(undefined);
     const width = shallowRef(0);
@@ -106,6 +108,9 @@ export function useStripReading(
     let observed: HTMLElement[] = [];
     // The strip's width at the last reading: 0 before the first and while it has no layout.
     let laidOut = 0;
+    // The frame of its first one. The document's clock stands still within a frame.
+    let since: unknown;
+    const clock = () => document.timeline?.currentTime;
 
     const readDirection = (el: HTMLElement, style = getComputedStyle(el)) =>
         (rtl.value = style.direction === "rtl");
@@ -149,6 +154,7 @@ export function useStripReading(
         // The feather lands with the first overflowing reading; it leaves below.
         if (overflow.value === "") feather.value = true;
         const behavior: ScrollBehavior = laidOut > 0 ? "auto" : "instant";
+        if (laidOut === 0) since = clock();
         laidOut = el.clientWidth;
         width.value = laidOut;
         readDirection(el, style);
@@ -265,6 +271,7 @@ export function useStripReading(
         readDirection: () => {
             if (strip.value) readDirection(strip.value);
         },
+        seen: () => laidOut > 0 && since !== clock(),
         pan,
     };
 }

@@ -32,9 +32,36 @@ Unset, `pill` is `toggle` and `underline` is `tabs`. The material is independent
 `activation="manual"` moves focus independently and selects only on Enter,
 Space, or click. The active indicator always follows selection, never focus.
 
-`:responsive` (`true` or
-`{ breakpoint, desktopOptions, ariaLabel, triggerClass }`) collapses the strip to
-a `<Select>` below the breakpoint.
+With `responsive`, a horizontal strip whose own box is narrower than its tabs on one line is a
+`<Select>`, in the same place and with the same model, and a strip again once the box is that
+wide. The window's width has no say, so a strip in a narrow panel of a wide window folds. The
+change is made before anything is drawn, and the form that arrives fades in. Without
+`responsive` the strip pans its tabs (below), and so does a vertical one, which never folds.
+
+The two forms stand in one box, `.segmented-tabs__seat`, whose size is the strip's own in either
+form, so a fold moves nothing round it. Your `class` and `style` go on that box, and every other
+attribute on the form in it. In a flex row the strip gives way first and folds before the row
+runs past its box. Beside text longer than the row it would always be a Select: give the text
+`flex-1 min-w-0`. A box sized by its content (`max-content`, a grid track of that size, a
+box of yours in a dock, an `absolute` box with no width) gives the strip all it asks for, so
+nothing folds there until the strip has a `max-inline-size`. A strip straight in a dock folds
+with the dock's own room.
+
+The box is a grid, and its columns are where its width comes from. A class of yours that sets
+`display` (`flex`, `inline-flex`, `block`) takes the width away and the control is always a
+Select, lying over what stands beside it. `min-w-0` lets it go under the Select's 80px and do the
+same. Leave both off the strip. `hidden` is fine: to hide the strip at some widths write
+`max-md:hidden`, not `hidden md:flex`.
+
+A Select whose list is open waits for it to close. One that is folded doesn't read its tabs, so
+after the page's text size changes it goes by the old width until its options change, a font
+lands or the page loads again.
+`:responsive="{ desktopOptions, ariaLabel, triggerClass }"` gives the strip fewer options than
+the Select, and names and classes the Select's trigger. The strip shows wherever it fits, on a
+phone too, and an option only the Select has can't be reached there: where one must go with the
+window's width, change `options` by your own query. With `semantics="tabs"` the Select has no
+tablist, so your panels show without one while it is folded. The Select shows each option's
+`label`, not the `option` slot, and takes the strip's `aria-label` or `aria-labelledby`.
 
 ### ARIA semantics (load-bearing)
 
@@ -77,7 +104,7 @@ stops; everything else changes state without moving.
 | Press | No squish. An inactive tab's label takes `--foreground` in full, and the indicator starts to move. |
 | Focus | The house focus ring, instant. |
 | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
-| Phone (`:responsive`) | The `<Select>` form, unchanged. |
+| Folded (`responsive`) | The `<Select>` form. Each form fades in on `--duration-fast` as it takes the other's place, not on the first paint and not under reduced motion. |
 | Shape | On one row the track, each tab and the indicator are capsules (`--radius-control`), at every width and pointer. A vertical strip bounds the control corner at the pill (`--radius-pill`, 16px), as a field does, with the track that corner plus its trim. |
 
 The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
@@ -92,7 +119,7 @@ dead on the other.
 
 ## A strip that pans
 
-A strip is no wider than its container. Past it, the strip scrolls its tabs and keeps
+A strip with no `responsive` is no wider than its container. Past it, the strip scrolls its tabs and keeps
 the selected one in view. Its edge feathers on each side that hides tabs, and only
 there: at the start only the end feathers, midway both, at the end only the start. A
 side's feather widens over 120 ms when that side starts to hide tabs and narrows when
@@ -185,9 +212,10 @@ The feature-dir convention (see `docs/precepts/design-idioms.md` §7):
 
 ```
 src/components/tabs/
-├── SegmentedTabs.vue          # the single component shell (variant axis + responsive collapse)
+├── SegmentedTabs.vue          # the single component shell (variant axis, strip or Select)
 ├── composables/
-│   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
+│   ├── useStripFold.ts        # when the strip is its Select, by its own box
+│   ├── useTabResponsive.ts    # what `:responsive` says of the strip and its Select
 │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
 │   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
 │   ├── useTabLens.ts          # the lens a hand lifts: `lens`, on by default
@@ -205,7 +233,7 @@ neither did when the map was written. The engine is the library-wide
 `useSelectionIndicator`, not a tabs-local leaf. The `styles/` pair was on disk and
 absent from the map, so the map understated the dir in both directions.]
 
-The SFC is the carved shell: the responsive-collapse, roving-focus and overflow concerns
+The SFC is the carved shell: the fold, roving-focus and overflow concerns
 live in their colocated `composables/` leaves, which the SFC IMPORTS back — it does
 not inline them.
 
@@ -226,8 +254,7 @@ edit. A consumer row that wants the same colour-only hover writes
   hand-roll a per-segment highlight, and do not fork the writer per material. ~~`useTabIndicator` — the active-indicator position + the
   volume-preserving squish.~~ [2026-08-08 · BK #32: struck, phantom — see the
   colocation map.]
-- `useTabResponsive` — the below-breakpoint collapse to a `<Select>` (the
-  `:responsive` axis). Do not re-fork the breakpoint/collapse logic in the SFC.
+- `useStripFold` — the fold to a `<Select>` by the strip's own box.
 - `useTabLens`: a press on the selected tab, or a slide of 6 px from any tab, lifts the pill's mark:
   it stands 6 px past the strip, shows its words 1.15 times larger, follows the hand and lands on the
   nearest tab. In a strip that pans, the selected tab alone gives it. `:lens="false"` leaves a strip

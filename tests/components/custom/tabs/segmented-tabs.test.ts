@@ -362,12 +362,7 @@ describe("SegmentedTabs semantics=tabs with pill material", () => {
         expect(tabIndexes()).toEqual(["0", "-1"]);
     });
 
-    it("projects a responsive desktop fallback through ARIA and roving focus", () => {
-        vi.spyOn(window, "matchMedia").mockReturnValue({
-            matches: true,
-            addEventListener: vi.fn(),
-            removeEventListener: vi.fn(),
-        } as unknown as MediaQueryList);
+    it("projects the strip's own subset through ARIA and roving focus", () => {
         const wrapper = mount(SegmentedTabs, {
             props: {
                 options: PANES,

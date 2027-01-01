@@ -37,26 +37,18 @@ export type SegmentedTabsActivation = TabActivation;
 export type SegmentedTabsOrientation = "horizontal" | "vertical";
 
 export interface SegmentedTabsResponsive<V extends string = string> {
-    /**
-     * CSS length consumed inside `(min-width: <breakpoint>)`. BELOW it the
-     * strip collapses to a `<Select>`; at/above it renders the tab strip.
-     * Defaults to `"640px"` (Tailwind `sm:`).
-     */
-    breakpoint?: string;
-    /**
-     * Optional subset shown in the desktop strip (the mobile Select keeps the
-     * full option list). Falls back to `options`.
-     */
+    /** The options the strip shows, where it shows fewer than its Select, which keeps
+     *  every one. Falls back to `options`. */
     desktopOptions?: SegmentedTabOption<V>[] | null;
-    /** Accessible name for the mobile `<SelectTrigger>`. */
+    /** Accessible name for the Select's trigger. */
     ariaLabel?: string;
-    /** Class merged onto the mobile `<SelectTrigger>` only. */
+    /** Class merged onto the Select's trigger only. */
     triggerClass?: HTMLAttributes["class"];
 }
 
 export interface SegmentedTabsProps<V extends string = string> {
     options: SegmentedTabOption<V>[];
-    /** Accessible name shared by the desktop strip and responsive Select. */
+    /** Accessible name shared by the strip and its Select. */
     ariaLabel?: string;
     /**
      * The material — `pill` (DEFAULT, the glass capsule) or `underline` (the paper
@@ -78,9 +70,10 @@ export interface SegmentedTabsProps<V extends string = string> {
      */
     orientation?: SegmentedTabsOrientation;
     /**
-     * Responsive collapse — below the breakpoint the strip becomes a `<Select>`.
-     * `true` uses defaults; an object tunes the breakpoint, desktop subset, and
-     * accessible name.
+     * Off by default: a strip that does not fit pans its tabs. `true`, or an object, makes
+     * it a Select while its box is narrower than its tabs on one line, at any window width.
+     * An object tunes the strip's options and the Select's name and class. A vertical strip
+     * stays a strip.
      */
     responsive?: boolean | SegmentedTabsResponsive<V>;
     /**
