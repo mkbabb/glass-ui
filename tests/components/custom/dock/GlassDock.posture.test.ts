@@ -7,7 +7,6 @@ import {
     useDockState,
     type UseDockStateReturn,
 } from "@glass/components/dock/composables/useDockState";
-import { useDockSearch } from "@glass/components/dock/composables/useDockSearch";
 import { useDockShellProps } from "@glass/components/dock/composables/useDockShellProps";
 import { HOVER_INTENT_MS } from "@glass/components/dock/constants";
 
@@ -77,9 +76,8 @@ describe("useDockState — the auto FSM floor", () => {
     it("hover-expand fires after the intent dwell, counted from the first move", () => {
         const { handle } = mountState();
         handle.onMouseEnter();
-        document
-            .querySelector(".state-root")!
-            .dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
+        // W-I.8 R-2 (RU-3), restated: the dwell counts from the first real move.
+        document.querySelector(".state-root")!.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
         vi.advanceTimersByTime(HOVER_INTENT_MS + 20);
         expect(handle.state.value).toBe("hover");
     });
@@ -154,6 +152,48 @@ describe("useDockState — a press that ends without a release", () => {
     });
 });
 
+// W-I.8 RU-42: G-1 (f) on the unit, where WebKit's finger was only ever dispatched pointer
+// events. A tap opens by the clock; a finger then held down on a seat holds the dock past any
+// linger; at the lift the linger runs from the lift and starts when the lift's task ends, so the
+// tap's own focus on the seat (in that task) cannot cancel it.
+// W-I.8 RU-73 (MEASURE-8 H3): the tap's focus is modelled as the tap gives it, a FocusEvent with the
+// seat as its target, and the witness runs both with it and with no event (RU-62's quiet return
+// reads the event's target). Its two plants (MEASURE-8 m8/plants8.py): the press hold removed (a held
+// finger no longer holds: RED at 9 s), and the linger timed from the press (RED: the dock folds at
+// the lift). RULINGS-4's plant, the linger scheduled in the pointerup itself, no longer bites under
+// RU-62's quiet return and is retired.
+describe("useDockState — G-1 (f): a held finger holds, the linger runs from the lift", () => {
+    for (const tapFocus of [true, false]) it(`holds while the finger is down and folds one linger after the lift, past the tap's focus (${tapFocus ? "the tap's FocusEvent on the seat" : "no event"})`, () => {
+        const { handle } = mountState({ collapseDelay: 1000 });
+        const root = document.querySelector<HTMLElement>(".state-root")!;
+        const seat = document.createElement("button");
+        root.appendChild(seat);
+        // The tap that opens: a touch press and lift on the folded face, then its click.
+        root.dispatchEvent(pointer("pointerdown", { pointerType: "touch" }));
+        root.dispatchEvent(pointer("pointerup", { pointerType: "touch" }));
+        handle.onClickCollapsed();
+        window.dispatchEvent(new Event("click"));
+        vi.advanceTimersByTime(0);
+        expect(handle.state.value).toBe("hover");
+        // A finger held down on a seat for nine lingers: no fold.
+        seat.dispatchEvent(pointer("pointerdown", { pointerType: "touch" }));
+        vi.advanceTimersByTime(9000);
+        expect(handle.state.value, "a held finger holds").toBe("hover");
+        // The lift: its pointerup, the tap's focus in the same task, then its click.
+        seat.dispatchEvent(pointer("pointerup", { pointerType: "touch" }));
+        if (tapFocus) {
+            seat.addEventListener("focusin", (ev) => handle.onFocusIn(ev as FocusEvent), { once: true });
+            seat.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+        } else handle.onFocusIn();
+        window.dispatchEvent(new Event("click"));
+        vi.advanceTimersByTime(0);
+        vi.advanceTimersByTime(900);
+        expect(handle.state.value, "not before one linger from the lift").toBe("hover");
+        vi.advanceTimersByTime(400);
+        expect(handle.state.value, "one linger after the lift").toBe("collapsed");
+    });
+});
+
 describe("useDockShellProps — `collapse` folds the two retired posture props", () => {
     it("`false` is the force-pinned pole and never starts collapsed", () => {
         const shell = useDockShellProps({ collapse: false });
@@ -211,10 +251,9 @@ describe("GlassDock — the W1 six-prop surface is what the root emits", () => {
         expect(classes).not.toContain("dock-overflow-wrap");
     });
 
-    it("keeps the six survivors observable on the root", () => {
+    it("keeps orientation, fit, posture and backdrop observable on the root", () => {
         const root = mountDock({
             collapse: false,
-            shape: "card",
             orientation: "vertical",
             fitContent: true,
             backdropMode: "static",
@@ -222,7 +261,6 @@ describe("GlassDock — the W1 six-prop surface is what the root emits", () => {
         expect(root.classes()).toEqual(
             expect.arrayContaining([
                 "vertical",
-                "shape-card",
                 "fit-content",
                 "always-expanded",
                 "pinned",
@@ -244,15 +282,7 @@ describe("GlassDock — the W1 six-prop surface is what the root emits", () => {
         expect(bare.classes()).not.toContain("pinned");
     });
 
-    it("the `#search` aperture IS the opt-in — authored renders it, absent does not", () => {
-        expect(mountDock({}).find(".dock-search-field").exists()).toBe(false);
-        const withSlot = mountDock(
-            { collapse: false },
-            { search: () => h("input", { "data-testid": "field" }) },
-        );
-        expect(withSlot.find(".dock-search-field").exists()).toBe(true);
-        expect(withSlot.find("[data-testid='field']").exists()).toBe(true);
-    });
+    // [W-I.8, RULINGS-6] The `#search` aperture's test is deleted with the slot: no app used it.
 });
 
 describe("GlassDock — collapsed-face disclosure contract", () => {
@@ -473,39 +503,4 @@ describe("GlassDock — collapsed-face disclosure contract", () => {
     });
 });
 
-// ── useDockSearch: the armSearch reroute ───────────────────────────────────────
-function mountSearch() {
-    let dock!: UseDockStateReturn;
-    let search!: ReturnType<typeof useDockSearch>;
-    const Host = defineComponent({
-        setup() {
-            const rootEl = ref<HTMLElement | null>(null);
-            dock = useDockState({ rootEl });
-            search = useDockSearch({ dockState: dock, items: () => [] });
-            return () => h("div", { ref: rootEl });
-        },
-    });
-    const wrapper = mount(Host, { attachTo: document.body });
-    mounted.push({ unmount: () => wrapper.unmount() });
-    return { dock, search };
-}
-
-describe("useDockSearch — armSearch opens via the imperative expand() (H5)", () => {
-    it("armSearch writes the FREE hover pole, not the pinned collapsed-tap pole", () => {
-        const { dock, search } = mountSearch();
-        search.armSearch();
-        expect(dock.expanded.value).toBe(true);
-        expect(dock.state.value).toBe("hover");
-    });
-
-    it("disarmSearch grace-collapses back to the pill (the latent-bug fix)", () => {
-        const { dock, search } = mountSearch();
-        search.armSearch();
-        expect(dock.state.value).toBe("hover");
-        search.disarmSearch();
-        // The grace-collapse guards state==="hover"; expand() (not onClickCollapsed→
-        // "pinned") makes the documented "returns to a compact PERSISTENT bar" fire.
-        vi.runAllTimers();
-        expect(dock.expanded.value).toBe(false);
-    });
-});
+// [W-I.8, RULINGS-6] useDockSearch's armSearch tests are deleted with the composable: no app used it.

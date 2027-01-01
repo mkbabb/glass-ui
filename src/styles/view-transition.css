@@ -367,8 +367,10 @@
     /* ── PERSISTENT CHROME. A rail, a footer dock, a shell header — anything present in BOTH
        states and replaced by neither. Left unnamed it rides the root snapshot and therefore
        recedes, blurs and dims against its own unmoved copy; named without this class it
-       cross-fades on the UA's own quarter-second while its contents swap. A consumer adds
-       `view-transition-class: gl-route-chrome` beside its unique name and gets the grammar's
+       cross-fades on the UA's own quarter-second while its contents swap. A consumer gives it
+       `view-transition-class: gl-route-chrome` and `data-route-chrome="<its unique name>"`,
+       which routeTransition() makes its name for the flight alone (a name held at rest shuts the
+       page out of a frosted bar's blur), and gets the grammar's
        own handover clock: resolve fast, then hold still. It is the continuity object, and
        continuity is the whole of its job. */
     ::view-transition-group(.gl-route-chrome),

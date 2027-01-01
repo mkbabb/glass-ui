@@ -38,7 +38,7 @@
        per-instance cap at BK #47 W3 LATTICE (shell.css), and the horizontal run
        scrolls whenever it overflows. The block cap below is the survivor; it bounds
        the vertical dock's run. */
-    --dock-max-block-size: min(80vh, 48rem);
+    --dock-max-block-size: min(100dvh - 2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px), 48rem);
 
     --max-width-input: 24rem;
     --input-min-width-sm: 5rem;

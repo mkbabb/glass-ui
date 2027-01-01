@@ -118,7 +118,7 @@ export function useSpring(
     // keeps CSS_t90 == JS_t90 at any tempo (P7, G2). Read once at construction off
     // `:root` (this base primitive is element-agnostic; the element-bearing engines —
     // the sheet's detent engine — read off their own scope). At the 1.0 identity this is
-    // `response * 1`, byte-identical. `useSpringPress` composes this, so it inherits
+    // `response * 1`, byte-identical. A press that composes this inherits
     // the tempo through the ONE construction site (no double-application).
     const spring = shallowRef(
         new SpringProgress({

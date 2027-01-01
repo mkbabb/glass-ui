@@ -30,6 +30,7 @@ import {
     keepTriggerPress,
     loopTab,
     returnFocusQuietly,
+    useDockParticipation,
     useOpener,
     useExitPress,
     useOverlayLayer,
@@ -134,6 +135,15 @@ useOverlayOutside(
     () => dialogRoot.open.value,
     () => dialogRoot.modal.value,
 );
+
+// A dialog opened from a dock seat is part of that dock. While open it
+// holds the dock and its content carries the dock's mark, so focus moving into it and a
+// press inside it are not leaving the dock, however the dock was opened, and on close
+// focus returns to a live seat. It closes with the dock's fold, by its own exit.
+const dock = useDockParticipation({
+    hold: () => dialogRoot.open.value,
+    close: () => dialogRoot.onOpenChange(false),
+});
 
 // THE ORIGIN. With one, or under `grow` with a trigger, the plate grows out of what was
 // pressed and goes back into it (`_shared/overlay/grow-away.ts`); without, it presents in
@@ -508,6 +518,7 @@ installPress();
              veil's frost is centred and sized on the plate, wherever it is seated.
              `sheet/SheetContent.vue` composes the same scrim and passes none. -->
         <ModalOverlay
+            v-bind="dock.portalAttrs.value"
             :veil="!grown"
             :veil-box="rest"
             :weight="props.scrim"
@@ -519,6 +530,7 @@ installPress();
             v-bind="{
                 ...forwardedToContent,
                 ...$attrs,
+                ...dock.portalAttrs.value,
                 inert: closingInert,
                 disableOutsidePointerEvents: exitPress.blockOutside.value,
                 ...leave.attrs,

@@ -87,7 +87,7 @@ const SELECTED = ANCHORS[1];
 
                     <Tooltip v-for="t in TOOLS" :key="t.id">
                         <TooltipTrigger as-child>
-                            <DockControl
+                            <DockControl :data-fill="t.id === 'grid' || t.id === 'layers' ? '' : undefined"
                                 :aria-label="t.label"
                                 :active="t.id === 'grid' && grid ? true : undefined"
                                 @click="t.id === 'grid' && (grid = !grid)"
@@ -100,7 +100,7 @@ const SELECTED = ANCHORS[1];
 
                     <template #persistent-end>
                         <DockSeparator />
-                        <DockControl
+                        <DockControl data-fill
                             aria-label="Draw"
                             :active="drawing ? true : undefined"
                             :aria-pressed="drawing"

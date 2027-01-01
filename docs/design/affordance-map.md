@@ -35,14 +35,8 @@ PRM behavior.
    0.16, `glass/material.css`) so the gleam WAKES on hover and ILLUMINATES under the
    touch-point on press (the touch-illumination coupling). The position-tracked leg rides
    `--ease-standard`. PRM: the gleam pins to the centred 50% rest (no live tracking).
-3. **PRESS-SQUISH** — *"I activated it"* + touch-illumination (apple-ios27.md §2.5). The
-   iOS interruptible coupled spring-press: `--scale-press` 0.96 on the `press` register
-   (response 0.15 / ζ 0.86, minted by `BC.W-SPRING-EASE`, the `--spring-press` twin), the
-   coupled `--*-press-t` brightness/gleam-illumination leg on the SAME spring scalar
-   (`useSpringPress.ts` → `useLiquidPress.ts` → the `useLiquidFlex` reciprocal X/Y
-   squish, capped LOW). The CSS `.tap-squish:active` is the no-JS floor. PRM:
-   `SpringProgress.respectReducedMotion` snaps the value (the gesture confirms, physics
-   off).
+3. **PRESS** — *"I activated it"*. One layer of tone over the control's fill, under `data-glass-press`
+   (`engageMarks.ts`, `styles/utilities/base.css`), at one size and under both motion preferences.
 4. **DRAG-MORPH** — *grab → follow ~1:1 → gel-squish → fling-to-nearest* (`useDragMorph.ts`
    — kf `Draggable` + `SpringProgress` (eased `snappy`) + `useLiquidFlex` capped by
    the `maxStretch` getter, default 1.08 + `decayRest` nearest-snap), for elements that EARN a
@@ -119,8 +113,7 @@ it is NOT counted against the "no inert pointer-element" floor.
   eased `snappy` drag / `--ease-standard` gleam-track), never a raw `linear`/`ease-in`
   accelerating bezier or a `--spring-*` on a generic `--duration-*` (the affordance-scoped
   restatement of `BC.W-SPRING-EASE` S6).
-- **The closed five-primitive vocabulary.** The affordances compose `vSpecular` /
-  `useSpecularTracking` / `useLiquidPress` / `useSpringPress` / `useDragMorph` /
+- **The closed five-primitive vocabulary.** The affordances compose `data-glass-press` / `useDragMorph` /
   `--scale-hover-*` / `.focus-ring` — no sixth hand-rolled affordance engine.
 - **The reka stale-binding e2e check** (MEMORY feedback_glass_ui_binding_verification): the
   affordance is verified LIVE (a real pointer hover/press/click in the π), not a source

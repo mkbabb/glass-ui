@@ -41,6 +41,12 @@ export const ROUTE_LABEL_NAME = "gl-route-label";
 export const ROUTE_WINDOW_ATTR = "data-route-window";
 /** The attribute a source marks its label with, read before the mutation. */
 export const ROUTE_LABEL_ATTR = "data-route-label";
+/** The attribute a bar that both pages share carries, its value the name it takes in flight.
+ *  A name held at rest shuts the page out of any `backdrop-filter` inside it, so a frosted bar
+ *  would show the page sharp through it: it is named for the transition and no longer. */
+export const ROUTE_CHROME_ATTR = "data-route-chrome";
+/** On such a bar while it is named. */
+const ROUTE_HELD_ATTR = "data-route-held";
 /** The root property the `lateral` class reads its swap direction from. */
 export const ROUTE_DIRECTION_PROP = "--route-direction";
 /** On the root while a `lateral` crossing moves the page itself. */
@@ -109,6 +115,20 @@ function labelOf(source: HTMLElement | null | undefined): HTMLElement | null {
     return source?.querySelector<HTMLElement>(`[${ROUTE_LABEL_ATTR}]`) ?? null;
 }
 
+/** Name the bars both pages share, for as long as one crossing runs. */
+function nameChrome(): void {
+    for (const el of document.querySelectorAll<HTMLElement>(`[${ROUTE_CHROME_ATTR}]`)) {
+        el.style.setProperty(VT_NAME_PROP, el.getAttribute(ROUTE_CHROME_ATTR)!);
+        el.setAttribute(ROUTE_HELD_ATTR, "");
+    }
+}
+function unnameChrome(): void {
+    for (const el of document.querySelectorAll<HTMLElement>(`[${ROUTE_HELD_ATTR}]`)) {
+        el.style.removeProperty(VT_NAME_PROP);
+        el.removeAttribute(ROUTE_HELD_ATTR);
+    }
+}
+
 function prefersReducedMotion(): boolean {
     return (
         typeof window !== "undefined" &&
@@ -157,6 +177,7 @@ export function routeTransition(options: RouteTransitionOptions): {
         }
         root?.removeAttribute(ROUTE_PAGE_ATTR);
         root?.removeAttribute(ROUTE_PLACED_ATTR);
+        if (root) unnameChrome();
     };
     takeBack = release;
     let sourceNamed = false;
@@ -170,6 +191,8 @@ export function routeTransition(options: RouteTransitionOptions): {
         named.push(...sourceMark);
         named.push(...nameElement(labelOf(source), ROUTE_LABEL_NAME));
     }
+    // Under Reduce Motion the page crosses in place, so its bars need no picture of their own.
+    if (root && !prefersReducedMotion()) nameChrome();
     if (root && direction !== undefined) {
         root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction)));
     }

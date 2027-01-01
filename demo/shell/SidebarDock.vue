@@ -3,7 +3,7 @@
 // first frame; it folds to the current section's icon once the pointer and focus have
 // left it, and opens again on hover or focus. Inside the phone's Sheet it never folds.
 import { computed } from "vue";
-import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
+import { DockControl, GlassDock } from "@glass/components/dock";
 import {
     Tooltip,
     TooltipContent,
@@ -72,7 +72,7 @@ function openConfigurator(): void {
             <div class="contents" role="group" aria-label="Categories">
                 <Tooltip v-for="category in CATEGORIES" :key="category.id">
                     <TooltipTrigger as-child>
-                        <DockControl
+                        <DockControl data-fill
                             type="button"
                             :active="category.id === activeCategoryId ? true : undefined"
                             :aria-current="
@@ -94,29 +94,31 @@ function openConfigurator(): void {
                     </TooltipContent>
                 </Tooltip>
             </div>
-
-            <DockSeparator />
-
-            <div class="contents" role="group" aria-label="Settings">
-                <DarkModeToggle size="dock" />
-                <Tooltip>
-                    <TooltipTrigger as-child>
-                        <DockControl
-                            type="button"
-                            class="demo-sidebar-gear"
-                            aria-label="Open the configurator"
-                            :aria-expanded="configOpen"
-                            @click="openConfigurator"
-                        >
-                            <Settings2 class="h-4 w-4" aria-hidden="true" />
-                        </DockControl>
-                    </TooltipTrigger>
-                    <TooltipContent v-if="showTooltips" side="right" :side-offset="10">
-                        Configurator
-                    </TooltipContent>
-                </Tooltip>
-            </div>
         </TooltipProvider>
+
+        <template #capsule>
+            <TooltipProvider :delay-duration="250">
+                <div class="contents" role="group" aria-label="Settings">
+                    <DarkModeToggle size="dock" />
+                    <Tooltip>
+                        <TooltipTrigger as-child>
+                            <DockControl
+                                type="button"
+                                class="demo-sidebar-gear"
+                                aria-label="Open the configurator"
+                                :aria-expanded="configOpen"
+                                @click="openConfigurator"
+                            >
+                                <Settings2 class="h-4 w-4" aria-hidden="true" />
+                            </DockControl>
+                        </TooltipTrigger>
+                        <TooltipContent v-if="showTooltips" side="right" :side-offset="10">
+                            Configurator
+                        </TooltipContent>
+                    </Tooltip>
+                </div>
+            </TooltipProvider>
+        </template>
     </GlassDock>
 </template>
 

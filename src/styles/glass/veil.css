@@ -25,9 +25,8 @@
    default for a surface that asked for glass without saying which.
 
    WHAT IT DOES NOT SUPPLY. One declaration lands: `background: var(--glass-veil)`. No
-   position, no z-index, no radius, no size — a plate is paint, not a box. `.dock-plate`
-   composes this utility and declares `position: absolute; inset: 0; z-index: -1` itself,
-   because only the surface knows which box it is lining. That omission is the whole
+   position, no z-index, no radius, no size — a plate is paint, not a box. A surface
+   that composes this utility places it, because only the surface knows which box it is lining. That omission is the whole
    stacking contract: a plate sharing a box with an `absolute inset-0` decorative layer
    takes its own positioning PLUS a `--z-content` rung, or the positioned sibling paints
    over it (positioned z-auto paints at CSS 2.1 Appendix E step 8, static in-flow content
@@ -96,14 +95,9 @@
 }
 
 @layer components.glass {
-    /* The plate's ceiling, in dark. A dock samples its own backdrop and asks for none.
-       The two rules have one weight and the dock's comes second, because a dock can carry
-       `dark` itself. */
+    /* The plate's ceiling, in dark. */
     .dark {
         --_glass-plate-ceiling: 0.215;
-    }
-    .glass-dock {
-        --_glass-plate-ceiling: 1;
     }
 
     /* The five calm rungs name their tier here, in ONE table, so the ladder reads as a

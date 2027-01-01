@@ -1,5 +1,6 @@
 // A scrolling run rests a seat centred wherever it can scroll to centre it, and flush on
-// its end seat at either end, and its open seat leaves its neighbours a peek.
+// its end seat at either end. (W-I.8 RU-28, RU-239: every seat is one seat long, the
+// current one included, so 11.2.2's open-seat cases are out.)
 //
 // The run is the engine's snap scroller (run.css), so where a seat can rest is the
 // engine's reading of the stylesheet: each seat's snap position puts its centre on the
@@ -150,16 +151,6 @@ describe.each(["ltr", "rtl"] as const)("a run that scrolls, %s", (dir) => {
         expect(Math.min(nearest, flush), `offsets ${r.offsets.map((o) => o.toFixed(1))}, pos ${r.pos}`).toBeLessThanOrEqual(1);
     });
 
-    // The open seat is the port less a pitch, so a centred open seat shows half a pitch
-    // less the gap of each neighbour, on a 390 px phone's port and a 360 px one's.
-    it.each([167, 137])("in a %i px port the open seat leaves its neighbours a peek", async (port) => {
-        await lay(dir, port);
-        const r = await restAt(OPEN);
-        expect(r.open).toBeCloseTo(port - PITCH, 0);
-        expect(Math.abs(r.offsets[OPEN]!)).toBeLessThanOrEqual(1);
-        expect(r.shows[OPEN - 1]!).toBeGreaterThanOrEqual(PITCH / 2 - GAP - 1);
-        expect(r.shows[OPEN + 1]!).toBeGreaterThanOrEqual(PITCH / 2 - GAP - 1);
-    });
 });
 
 // The run's two end boxes are the reserve whether its seats scroll or fit.
@@ -175,19 +166,3 @@ it.each([
     expect(ends).toEqual([`${RESERVE}px`, `${RESERVE}px`]);
 });
 
-// A plain run (`run="plain"`) scrolls nothing: whatever the measure wrote, its open seat
-// keeps its three pitches.
-it("a plain run keeps its open seat whole", async () => {
-    await lay("ltr");
-    const open = await page.evaluate(() => {
-        const dock = document.querySelector<HTMLElement>(".glass-dock")!;
-        const run = dock.querySelector<HTMLElement>(".dock-run")!;
-        dock.dataset.run = "plain";
-        try {
-            return run.children[3]!.getBoundingClientRect().width;
-        } finally {
-            delete dock.dataset.run;
-        }
-    });
-    expect(open).toBeCloseTo(3 * PITCH - GAP, 0);
-});

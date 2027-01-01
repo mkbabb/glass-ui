@@ -13,7 +13,8 @@ export interface SelectProps extends FormFieldProps {
     disabled?: boolean;
     /**
      * Grow from the field: the list lies over it with the chosen option where the value stood,
-     * and goes back into it. A phone's sheet does not grow.
+     * and goes back into it. A phone's sheet does not grow. A field in a dock grows with
+     * nothing written, unless this is `false`.
      */
     grow?: boolean;
 }
@@ -36,7 +37,7 @@ import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "Select", inheritAttrs: false });
 
-const props = defineProps<SelectProps>();
+const props = withDefaults(defineProps<SelectProps>(), { grow: undefined });
 const emit = defineEmits<SelectEmits>();
 const delegatedProps = computed(() => {
     const {
@@ -50,7 +51,7 @@ const delegatedProps = computed(() => {
 });
 const forwarded = useForwardProps(delegatedProps);
 const field = provideSelectOpenInput();
-provideGrow(() => props.grow ?? false);
+provideGrow(() => props.grow);
 
 const host = () => field.trigger.value;
 const { value: chosen, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));

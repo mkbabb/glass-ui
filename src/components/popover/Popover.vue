@@ -25,8 +25,6 @@ export interface PopoverProps {
     openDelay?: number;
     /** Delay before a fine-pointer hover preview closes, in milliseconds. */
     closeDelay?: number;
-    /** Hold an ancestor GlassDock open while this surface is visible. */
-    keepDockOpen?: boolean;
     /**
      * THE A11Y AXIS — one fact, and the consequences that actually derive from
      * it.
@@ -55,7 +53,8 @@ export interface PopoverProps {
      * Grow from what was pressed: the plate lies over the glass that holds its trigger, corner
      * on corner, and that glass is the plate; closed, it goes back into it. `side` on the
      * content is the way it grows and `align` the corner it shares; the two offsets are not
-     * read, and a dock around the trigger is held open. A hover preview does not grow.
+     * read. A trigger in a dock grows with nothing written, unless this is `false`. A hover
+     * preview does not grow.
      */
     grow?: boolean;
     /**
@@ -81,9 +80,8 @@ const props = withDefaults(defineProps<PopoverProps>(), {
     trigger: "click",
     openDelay: 250,
     closeDelay: 150,
-    keepDockOpen: false,
     modal: false,
-    grow: false,
+    grow: undefined,
 });
 const emit = defineEmits<PopoverEmits>();
 defineSlots<{ default?: () => unknown }>();
@@ -112,7 +110,7 @@ const usesHoverRoot = computed(
 );
 
 provideGrow(
-    () => props.grow && !usesHoverRoot.value,
+    () => (usesHoverRoot.value ? false : props.grow),
     () => (usesHoverRoot.value ? undefined : props.origin),
 );
 providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
@@ -126,7 +124,8 @@ providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
    collapse owns the WHEN; the root owns the HOW, because the root is the one place
    that holds the open state for both arms, controlled and uncontrolled alike. */
 useDockParticipation({
-    hold: () => resolvedOpen.value && (props.keepDockOpen || props.grow || props.origin != null),
+    // What a dock's seat opens is part of the dock and holds it while open.
+    hold: () => resolvedOpen.value,
     close: () => {
         if (resolvedOpen.value) updateOpen(false);
     },

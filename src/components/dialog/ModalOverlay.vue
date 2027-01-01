@@ -60,6 +60,9 @@ interface ModalOverlayProps {
     weight?: DialogScrim;
 }
 
+// A surface's dock stamp (participation.ts) lands on the scrim element itself.
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(defineProps<ModalOverlayProps>(), {
     opacity: null,
     veil: false,
@@ -118,6 +121,7 @@ const veilStyle = computed(() => ({
         :force-mount="props.forceMount || !root.unmountOnHide.value"
     >
         <ModalScrim
+            v-bind="$attrs"
             v-show="root.unmountOnHide.value || present"
             :present="root.unmountOnHide.value || present"
             :class="

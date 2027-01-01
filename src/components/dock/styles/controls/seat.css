@@ -1,0 +1,223 @@
+/* A dock seat: an icon button, a tab, a trigger. One shape, its own capsule, and never a line:
+ *   the mark   the seat's own fill where it is current, on or selected, with its word and icon
+ *              in a colour that reads on it (mark.css);
+ *   the plate  its `::before`, the dock's ink, faint, for a pointer (a hover, a press, an open
+ *              menu, focus). A marked seat answers by its fill instead, which deepens.
+ * The keyboard's ring lies on the seat's own edge, in its word's colour. @import-ed in `@layer components.glass`. */
+@layer components.glass {
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
+        --_ink: var(--dock-ink, var(--foreground));
+        position: relative;
+        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 0;
+        border: 0;
+        /* The stadium, not the control role: a site that squares its controls keeps round seats. */
+        border-radius: var(--radius-stadium);
+        background: none;
+        color: var(--_ink);
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        outline: var(--focus-ring-width) solid transparent;
+        outline-offset: 0;
+        /* Every seat carries the stroke, so no word changes width as it is chosen. */
+        -webkit-text-stroke: var(--_stroke) transparent;
+        --_stroke: 0.7px;
+        transition: var(--_transition-reduced);
+        --_transition-reduced:
+            color var(--duration-control) var(--ease-standard),
+            -webkit-text-stroke-color var(--duration-control) var(--ease-standard),
+            background-color var(--_fill-clock, var(--duration-control)) var(--ease-standard),
+            opacity var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background-color: var(--_ink);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+            opacity var(--duration-control) var(--ease-standard),
+            scale var(--duration-control) var(--ease-standard);
+    }
+    /* A round seat's plate grows from four fifths; a wide one's is a fill alone. */
+    .dock-icon-button::before {
+        scale: 0.8;
+    }
+    @media (hover: hover) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger):hover:not([aria-disabled="true"], :disabled)::before {
+            opacity: var(--dock-hover-step, 6.5%);
+            scale: 1;
+        }
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):focus-visible::before {
+        opacity: var(--dock-hover-step, 6.5%);
+        scale: 1;
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is(:active, [data-glass-press], [aria-expanded="true"]):not([aria-disabled="true"], :disabled)::before {
+        opacity: 10%;
+        scale: 1;
+        transition-duration: var(--duration-instant);
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):focus-visible {
+        outline-color: var(--_ink);
+    }
+
+    /* A MARKED SEAT. */
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) {
+        color: var(--_mark-word);
+        -webkit-text-stroke-color: currentColor;
+        background-color: var(--_mark-fill);
+        --_fill-clock: 200ms;
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active)::before {
+        opacity: 0 !important;
+    }
+    @media (hover: hover) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active):hover:not([aria-disabled="true"], :disabled) {
+            background-color: var(--_mark-hover);
+        }
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active):is(:active, [data-glass-press]):not([aria-disabled="true"], :disabled) {
+        background-color: var(--_mark-press);
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active):focus-visible {
+        outline-color: var(--_mark-word);
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger) svg {
+        transition:
+            stroke-width var(--duration-control) var(--ease-standard),
+            fill var(--duration-control) var(--ease-standard);
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) svg {
+        color: var(--_mark-icon, inherit);
+        stroke-width: 2.6;
+    }
+    /* The icon's colour turns with its seat's. Only where there is a tone: an icon in the seat's
+       ink follows the seat, and a transition of its own would trail it. */
+    @container style(--seat-tone) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger) svg {
+            transition:
+                color var(--duration-control) var(--ease-standard),
+                stroke-width var(--duration-control) var(--ease-standard),
+                fill var(--duration-control) var(--ease-standard);
+        }
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) svg:is([data-fill], [data-fill] > *) {
+        fill: color-mix(in srgb, currentColor 60%, transparent);
+    }
+
+    /* A SEAT THAT COULD BE CHOSEN and is not: a place beside the current one, a switch that is
+       off. A seat that only acts keeps the full ink. */
+    :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]) {
+        color: var(--_quiet);
+    }
+    @media (hover: hover) {
+        :is(.glass-dock :has(> [aria-current]:not([aria-current="false"])) > :is(.dock-icon-button, .dock-tab-button, .dock-trigger), :is(.dock-icon-button, .dock-tab-button, .dock-trigger)[aria-pressed="false"]):not(:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active), :active, [data-glass-press], :focus-visible, [aria-expanded="true"]):hover {
+            color: var(--_ink);
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
+            --duration-control: 150ms;
+            --ease-standard: var(--exit-curve);
+        }
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger)::before {
+            scale: 1;
+            transition: opacity 150ms var(--exit-curve);
+        }
+    }
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is(:disabled, [aria-disabled="true"]) {
+        opacity: var(--opacity-disabled);
+        cursor: not-allowed;
+    }
+
+    /* A seat whose own content draws the focus ring yields its (tokens/sizing.css). */
+    .glass-dock [data-ring-yield]:focus-visible {
+        outline: none;
+    }
+
+    /* The three kinds: what each is laid by. */
+    .dock-icon-button {
+        width: var(--dock-control-size, var(--size-icon-btn));
+        height: var(--dock-control-size, var(--size-icon-btn));
+        padding: var(--dock-icon-padding, 0);
+    }
+    /* Seven tenths of the seat at most: a larger square crosses the round mark's edge. */
+    .dock-icon-button > :is(svg, img, picture) {
+        --_glyph: min(var(--dock-control-glyph-size, 1.25rem), 0.7 * var(--dock-control-size, 2.5rem));
+        width: var(--_glyph);
+        height: var(--_glyph);
+        flex-shrink: 0;
+        max-inline-size: none;
+    }
+    .dock-icon-button:has(> :not(svg, img, picture, [data-count])) > :is(svg, img, picture),
+    :is(.dock-tab-button, .dock-run .dock-trigger) > :is(svg, img, picture):not(.dock-select-trigger__chevron) {
+        width: 1.5em;
+        height: 1.5em;
+        flex-shrink: 0;
+    }
+    /* A COUNT worn on a seat (`data-count` on the element that holds it): out of the seat's row, so
+       the seat and its icon keep their sizes whatever the number. In the dock's two colours, turned
+       round. */
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger) > [data-count] {
+        position: absolute;
+        inset-block-start: -2px;
+        inset-inline-end: -2px;
+        box-sizing: border-box;
+        min-inline-size: 1rem;
+        block-size: 1rem;
+        padding-inline: 0.25rem;
+        border-radius: var(--radius-stadium);
+        background-color: var(--_ink);
+        color: var(--card);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        line-height: 1rem;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        -webkit-text-stroke: 0;
+        pointer-events: none;
+    }
+    .dock-icon-button--compact {
+        width: var(--dock-compact-control-size, auto);
+        height: var(--dock-compact-control-size, auto);
+        min-width: var(--dock-compact-control-min-width, 0);
+        padding: var(--dock-compact-control-padding, 0.25rem);
+    }
+    .dock-tab-button,
+    .dock-trigger {
+        gap: var(--icon-label-gap);
+        min-height: var(--dock-control-size, auto);
+        padding: var(--dock-tab-padding-block, 0.375rem) var(--dock-tab-padding-inline, 0.75rem);
+        font-size: var(--type-small);
+        line-height: 1;
+    }
+    .dock-tab-button[data-tier="primary"]:not(.glass-dock *) {
+        min-height: 4rem;
+        padding-inline: 1.5rem;
+    }
+    .glass-dock .dock-trigger {
+        min-inline-size: var(--dock-control-size);
+    }
+    .dock-select-trigger__chevron {
+        width: var(--dock-trigger-icon-size, 0.75rem);
+        height: var(--dock-trigger-icon-size, 0.75rem);
+        flex-shrink: 0;
+        transition: rotate var(--dock-press-spring);
+    }
+    .dock-dropdown-trigger:not(.dock-run *) > .dock-select-trigger__chevron {
+        display: none;
+    }
+    .dock-trigger[data-state="open"] .dock-select-trigger__chevron {
+        rotate: 180deg;
+    }
+}

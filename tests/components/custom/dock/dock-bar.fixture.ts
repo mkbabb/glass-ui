@@ -1,0 +1,53 @@
+// The pages `dock-bar.browser.test.ts` reads: a bar on a phone. `window.loops` counts the
+// browser's "ResizeObserver loop" errors, `window.said` what each dock's status line was set to.
+import "../../presentations/presentations.fixture.css";
+import { createApp, h, ref, type VNode } from "vue";
+import { DockControl, GlassDock } from "@glass/components/dock";
+import { SegmentedTabs } from "@glass/components/tabs";
+
+const icon = () => h("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, [h("circle", { cx: 12, cy: 12, r: 8 })]);
+const view = ref("Map");
+const seat = (name: string) =>
+    h(DockControl, { key: name, shape: "tab", "aria-current": view.value === name ? "page" : undefined, onClick: () => (view.value = name) }, () => name);
+const names = ref(["Overview", "Plans", "Rooms", "Notes"]);
+
+const PAGES: Record<string, () => VNode[]> = {
+    strip: () => [
+        h(GlassDock, { collapse: false }, () => [
+            h(DockControl, { "aria-label": "Home" }, icon),
+            h(SegmentedTabs, { modelValue: names.value[0], responsive: true, "aria-label": "Section", options: names.value.map((n) => ({ label: n, value: n })) }),
+        ]),
+    ],
+    count: () => [
+        h(GlassDock, { collapse: false }, () => [
+            h(DockControl, { id: "plain", "aria-label": "Filters" }, icon),
+            h(DockControl, { id: "one", "aria-label": "Filters, 3 on" }, () => [icon(), h("span", { "data-count": "" }, "3")]),
+            h(DockControl, { id: "many", "aria-label": "Filters, 128 on" }, () => [icon(), h("span", { "data-count": "" }, "128")]),
+        ]),
+    ],
+    wrapped: () => [
+        h(GlassDock, { collapse: false }, () =>
+            h("div", { style: "display: contents" }, Array.from({ length: 12 }, (_, i) =>
+                h(DockControl, { key: i, "aria-label": `Place ${i}`, "aria-current": view.value === String(i) || (i === 0 && view.value === "Map") ? "page" : undefined, onClick: () => (view.value = String(i)) }, icon))),
+        ),
+    ],
+    // One bar: a plate that is a dock, its two rows docks in it, and a third dock beside it. Each shows the view.
+    bar: () => [
+        h(GlassDock, { collapse: false, run: "plain" }, () =>
+            h("div", [1, 2].map((row) => h(GlassDock, { key: row, collapse: false, run: "plain", "data-row": row }, () => ["Map", "List"].map(seat)))),
+        ),
+        h(GlassDock, { collapse: false }, () => ["Map", "List"].map(seat)),
+    ],
+};
+
+export function mount(page: string): void {
+    const w = window as unknown as { loops: number; said: string[] };
+    w.loops = 0;
+    w.said = [];
+    addEventListener("error", (e) => /ResizeObserver loop/.test(e.message) && w.loops++);
+    createApp(() => PAGES[page]!()).mount(document.body.appendChild(document.createElement("main")));
+    for (const line of document.querySelectorAll(".dock-run-status"))
+        new MutationObserver(() => w.said.push(line.textContent ?? "")).observe(line, { childList: true, characterData: true, subtree: true });
+}
+/** A font lands as the page stands: every word of the strip is longer. */
+export const grow = (): void => void (names.value = names.value.map((n) => `${n} and more`));

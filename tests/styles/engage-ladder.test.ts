@@ -156,11 +156,11 @@ describe("every component declares what it is to a hand", () => {
     });
 
     it("every directory stamps its class on what it renders, and a static one stamps nothing", () => {
-        // The dock stamps with its own redesign. A static directory can hold a part of another
+        // A static directory can hold a part of another
         // class (a tile, a timeline's marks), never the word itself.
         const text = (name: string) => readDirText(join(COMPONENTS, name)).join("\n");
         const bare = Object.entries(ENGAGE_MEMBERS)
-            .filter(([name, cls]) => name !== "dock" && cls !== "static")
+            .filter(([name, cls]) => cls !== "static")
             .filter(([name, cls]) => !new RegExp(`data-engagement="[^"]*\\b${cls}\\b`).test(text(name)))
             .map(([name]) => name);
         expect(bare).toEqual([]);
@@ -170,7 +170,7 @@ describe("every component declares what it is to a hand", () => {
 
     it("every part a hand can press or drive says what it is", () => {
         const bare = walkVue(COMPONENTS).flatMap((file) =>
-            file.includes("/dock/") ? [] : unmarked(readFileSync(file, "utf8")).map((tag) => `${relative(COMPONENTS, file)} ${tag}`),
+            unmarked(readFileSync(file, "utf8")).map((tag) => `${relative(COMPONENTS, file)} ${tag}`),
         );
         // A hint's trigger marks its own button in the script, and leaves a site's alone.
         expect(bare).toEqual(["tooltip/TooltipTrigger.vue RekaTooltipTrigger"]);

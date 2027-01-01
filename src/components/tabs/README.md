@@ -221,8 +221,7 @@ src/components/tabs/
 │   ├── useTabLens.ts          # the lens a hand lifts: `lens`, on by default
 │   └── stripStage.ts          # the room a lens has on a strip that pans
 ├── styles/
-│   ├── segmented.css          # the material grammar, the glide and the rest paint
-│   └── lens.css               # the lens itself (motion/morph/lens.ts)
+│   └── segmented.css          # the material grammar, the glide and the rest paint; the lens is _shared/lens.css
 └── index.ts                   # the package barrel
 ```
 

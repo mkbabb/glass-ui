@@ -49,17 +49,11 @@ const DEAD_NAMES = ["--radius-input", "--corner-k-soft", "--corner-k-sharp"] as 
 // permits). Every live radius/corner rung, classified. A bijection with radius.css. ──
 type RadiusClass =
     | "primitive"
-    | "tailwind"
     | "semantic-role"
     | "context-relay"
     | "shape-axis";
 
 const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.freeze({
-    // tailwind — the four sizes the dock's sheets read, at Tailwind's own values
-    "--radius-xs": "tailwind",
-    "--radius-sm": "tailwind",
-    "--radius-lg": "tailwind",
-    "--radius-3xl": "tailwind",
     // primitive — the round values
     "--radius-pill": "primitive",
     "--radius-circle": "primitive",
@@ -71,15 +65,12 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
     "--radius-control": "semantic-role",
     "--radius-field": "semantic-role",
     "--radius-card": "semantic-role",
-    "--radius-dock": "semantic-role",
-    "--radius-dock-card": "semantic-role",
     // context-relay — the concentric-nesting channel (law 1)
     "--radius-ctx": "context-relay",
     "--radius-inset": "context-relay",
     "--radius-floor": "context-relay",
     // shape-axis — the corner-shape superellipse
     "--corner-k-squircle": "shape-axis",
-    "--corner-shape-bigdock": "shape-axis",
     "--corner-shape-sheet": "shape-axis",
     "--corner-shape-panel": "shape-axis",
     "--corner-shape-thumb": "shape-axis",
@@ -208,7 +199,7 @@ describe("3. exact W1 bindings", () => {
     it("Segmented tab buttons → the orientation-aware contextual seam, no raw literals", () => {
         const seg = strip(read("src/components/tabs/styles/segmented.css"));
         // both tab-button rules read the seam
-        expect(rule(seg, "\\.segmented-tab")).toContain(
+        expect(rule(seg, "\\n\\s*\\.segmented-tab")).toContain(
             "border-radius: var(--bouncy-slider-radius)",
         );
         expect(seg).toMatch(
@@ -359,12 +350,6 @@ describe("4. canon truth — the executable inventory and the DESIGN.md human ta
         );
         expect(missing).toEqual([]);
     });
-
-    it("explicitly carries the dock's two rungs", () => {
-        for (const t of ["--radius-dock", "--radius-dock-card"]) {
-            expect(hasToken(live, t)).toBe(true);
-        }
-    });
 });
 
 describe("5. residue flip — the two segmented raw radii are gone", () => {
@@ -381,6 +366,7 @@ describe("5. residue flip — the two segmented raw radii are gone", () => {
 // Every corner reads one of three roles: mark 8 · control round · surface 20, with a field
 // bounded at 16. A room is the surface and the mark, 28, written where it is drawn. The round
 // values stay apart (the pill rung 16, the circle, the stadium), and Tailwind keeps its scale.
+// The dock has no name here: a row of it is a capsule (dock/styles/dock.css).
 // This suite enforces the invariant: every live rung belongs to exactly one role, a
 // ladder seat or a round value, and every member of a role resolves to that role's ONE
 // value. A rung that drifts off its role's value fails; a new rung with no seat fails.
@@ -451,9 +437,6 @@ const CIRCLE = "--radius-circle";
 /** The stadium is its own value too: an unbounded radius the engine clamps to half the
  *  shorter side, so it has no px seat on the spine. */
 const STADIUM = "--radius-stadium";
-/** Roles that ARE the stadium: the dock rests as a capsule, its corner half its cross
- *  extent in every posture, so it has no px seat on the spine either. */
-const STADIUM_ALIASES = ["--radius-dock"] as const;
 
 /** The role values, verbatim from the settlement's terminal table. */
 const ROLE_PX: Readonly<Record<Exclude<RadiusRole, "relay">, number>> = Object.freeze({
@@ -467,10 +450,6 @@ const ROLE_PX: Readonly<Record<Exclude<RadiusRole, "relay">, number>> = Object.f
     pill: 16,
 });
 
-/** Tailwind's sizes the dock's sheets read, at Tailwind's own values, and the big dock's
- *  card shell, which reads the 24 rung until the dock redesign. Named, not hidden. */
-const TAILWIND = { "--radius-xs": 2, "--radius-sm": 4, "--radius-lg": 8, "--radius-3xl": 24 } as const;
-const LADDER_ONLY = [...Object.keys(TAILWIND), "--radius-dock-card"] as readonly string[];
 
 /** Every paintable source file under `src/`, repo-relative. A census, not a list —
  *  a fourth squircle fork added anywhere is found without editing this suite. */
@@ -508,17 +487,10 @@ describe("6. the role spine — every member of a role is ONE value", () => {
         const roleless = radiusRungs.filter(
             (t) =>
                 !(t in ROLE_OF) &&
-                !LADDER_ONLY.includes(t as never) &&
-                !STADIUM_ALIASES.includes(t as never) &&
                 t !== CIRCLE &&
                 t !== STADIUM,
         );
         expect(roleless).toEqual([]);
-    });
-
-    it("resolves the dock corner to the stadium (a capsule in every posture)", () => {
-        for (const t of STADIUM_ALIASES)
-            expect(resolveAlias(RADIUS_DECLS, t), t).toBe("calc(infinity * 1px)");
     });
 
     it("declares the circle as 50%, apart from the pill rung", () => {
@@ -545,18 +517,16 @@ describe("6. the role spine — every member of a role is ONE value", () => {
         });
     }
 
-    it("gives no Tailwind size a value of its own, a radius or a shadow", () => {
-        for (const [t, v] of Object.entries(TAILWIND)) expect(px(RADIUS_DECLS.get(t)!), t).toBe(v);
+    it("declares no Tailwind size, a radius or a shadow", () => {
         const sized = /(?:^|[{;\s])(--radius|--(?:radius|shadow)-(?:2xs|xs|sm|md|lg|xl|[234]xl))\s*:/g;
         const declared = srcFiles().flatMap((f) => [...strip(read(f)).matchAll(sized)].map((m) => m[1]!));
-        expect([...new Set(declared)].sort()).toEqual(Object.keys(TAILWIND).sort());
+        expect(declared).toEqual([]);
     });
 
-    it("reads no Tailwind size outside the dock", () => {
+    it("reads no Tailwind size", () => {
         const sized = /var\(\s*--(?:radius|(?:radius|shadow)-(?:2xs|xs|sm|md|lg|xl|[234]xl))\s*[,)]/;
-        const readers = srcFiles().filter((f) => !f.startsWith("src/components/dock/") && sized.test(strip(read(f))));
-        // `--radius-dock-card`, the dock's own token, is declared with the others.
-        expect(readers).toEqual(["src/styles/theme/radius.css"]);
+        const readers = srcFiles().filter((f) => sized.test(strip(read(f))));
+        expect(readers).toEqual([]);
     });
 
     // The 12 px rung sat between the control and the surface. Nothing declares it and no
@@ -624,23 +594,6 @@ describe("7. this wave's role bindings", () => {
         expect(plate![1]).toMatch(/padding-block:\s*var\(--pad-room\);/);
     });
 
-    it("dock shape=rounded is the CARD role, never the off-series 12px rung", () => {
-        const shell = strip(read("src/components/dock/styles/shell.css"));
-        for (const sel of [
-            "\\.glass-dock\\.vertical\\.shape-rounded",
-            "\\.glass-dock:not\\(\\.vertical\\)\\.shape-rounded",
-        ]) {
-            const body = rule(shell, sel);
-            expect(body).toBeDefined();
-            expect(body).toContain("border-radius: var(--radius-card)");
-            expect(body).not.toContain("--radius-xl");
-        }
-        // the prop doc moves with the paint — a doc that still says 12 is a lie
-        const props = read("src/components/dock/composables/useDockShellProps.ts");
-        expect(props).toContain("--radius-card");
-        expect(props).not.toContain("`--radius-xl`");
-    });
-
     it("Button reads the control role, never the pill rung", () => {
         const body = rule(read("src/components/button/styles.css"), "\\.button");
         expect(body).toBeDefined();
@@ -685,7 +638,7 @@ describe("7. this wave's role bindings", () => {
         const inventoried = Object.keys(RADIUS_ROLE_INVENTORY).filter((t) =>
             t.startsWith("--radius"),
         );
-        const spined = [...Object.keys(ROLE_OF), ...LADDER_ONLY, ...STADIUM_ALIASES, CIRCLE, STADIUM];
+        const spined = [...Object.keys(ROLE_OF), CIRCLE, STADIUM];
         expect([...spined].sort()).toEqual([...inventoried].sort());
     });
 });
@@ -738,17 +691,16 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", () 
 
 describe("9. U-29 — the squircle fork register (the Safari floor, accepted)", () => {
     // ACCEPTANCE, recorded executably: the superellipse is a PROGRESSIVE tier over a
-    // `border-radius` round CONTRACT, it exists at exactly two registered sites, and
+    // `border-radius` round CONTRACT, it exists at one registered site, and
     // every one states its round fallback. Safari/Firefox paint the round contract —
     // that IS the sanctioned floor, not a masked failure. A THIRD unregistered fork,
     // or a fork without a round arm underneath it, fails here. The Slider's spectrum
     // handle is a ring of the band's height, a circle, so it carries no squircle.
     const FORKS = [
         "src/styles/glass/squircle.css",
-        "src/components/dock/styles/shell.css",
     ] as const;
 
-    it("registers exactly two corner-shape forks across the whole of src", () => {
+    it("registers exactly one corner-shape fork across the whole of src", () => {
         const found = srcFiles().filter((rel) =>
             /@supports\s*\(\s*corner-shape:\s*superellipse\(2\)\s*\)/.test(strip(read(rel))),
         );
@@ -770,7 +722,7 @@ describe("9. U-29 — the squircle fork register (the Safari floor, accepted)", 
         }
     });
 
-    it("keeps ONE squircle exponent vocabulary across both", () => {
+    it("keeps ONE squircle exponent vocabulary", () => {
         for (const rel of FORKS) {
             const src = read(rel);
             if (!/corner-shape:\s*var\(/.test(src)) continue;

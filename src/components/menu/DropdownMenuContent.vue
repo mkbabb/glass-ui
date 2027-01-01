@@ -4,7 +4,6 @@ import { unrefElement } from "@vueuse/core";
 import { injectDropdownMenuRootContext } from "reka-ui";
 import { provideRowList } from "../_shared/menu/rowList";
 import GrowPlate from "../_shared/overlay/GrowPlate.vue";
-import { useGrowOrigin, useGrows } from "../_shared/overlay/grow";
 import { useGrowHost } from "../_shared/overlay/grow-host";
 import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
@@ -73,10 +72,9 @@ const menuRoot = family.injectRoot();
 
 /* A menu a dock seat opened closes when that dock collapses: the collapse owns the
    close, through the menu root's own open channel (O-102 (3)). */
-const grows = useGrows();
-const origin = useGrowOrigin();
 const dock = useDockParticipation({
-    hold: () => (grows() || origin() != null) && family.trigger === "click" && (menuRoot?.open.value ?? false),
+    // An open menu holds the dock it was opened from.
+    hold: () => menuRoot?.open.value ?? false,
     close: () => {
         if (menuRoot?.open.value) menuRoot.onOpenChange(false);
     },

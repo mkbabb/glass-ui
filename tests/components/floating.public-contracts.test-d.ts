@@ -32,7 +32,7 @@ type PopoverContract = [
     Assert<Has<"defaultOpen", PopoverProps>>,
     Assert<Has<"openDelay", PopoverProps>>,
     Assert<Has<"closeDelay", PopoverProps>>,
-    Assert<Has<"keepDockOpen", PopoverProps>>,
+    Assert<Lacks<"keepDockOpen", PopoverProps>>,
     // [2026-08-09 · BK #66 CLOSE · RT-40-D] ~~Assert<Lacks<"modal", PopoverProps>>~~ — `modal` EXISTS now. It is
     // THE A11Y AXIS (`Popover.vue:26-44`): there used to be no way to reach the
     // modal state at all, and the cure was to add the prop, not to keep asserting

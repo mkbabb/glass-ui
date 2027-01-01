@@ -16,6 +16,8 @@ const COMPONENTS = resolve(dirname(fileURLToPath(import.meta.url)), "../../src/c
 
 /** Part → its stylesheet files under `src/components/`, in the order the sheets cascade. */
 export const PART_SHEETS = {
+    // The lens of a strip or of a dock's places (composables/motion/morph/lens.ts).
+    lens: ["_shared/lens.css"],
     "dark-mode-toggle": ["dark-mode-toggle/dark-mode-toggle.css"],
     dock: ["dock/styles/index.css", "dock/styles/controls.css"],
     card: ["card/styles.css", "card/scroll.css"],
@@ -23,7 +25,7 @@ export const PART_SHEETS = {
     "dot-ring": ["_shared/feedback/dot-ring.css"],
     menu: ["_shared/menu/rows.css", "_shared/menu/menu.css"],
     button: ["button/styles.css"],
-    tabs: ["tabs/styles/lens.css", "tabs/styles/segmented.css"],
+    tabs: ["tabs/styles/segmented.css"],
     sheet: ["sheet/styles.css"],
     dialog: ["dialog/styles.css"],
     slider: ["slider/styles.css"],
@@ -86,7 +88,9 @@ const SHARED_OWNERS = {
 export const PART_NEEDS = {
     alert: ["feedback-tone"],
     command: ["menu"],
+    dock: ["lens"],
     select: ["menu"],
+    tabs: ["lens"],
     toast: ["feedback-tone"],
 };
 

@@ -15,6 +15,17 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { installPaintReads } from "./dock-paint";
+
+// W-I.8 (RU-22 (a)): a corner is read as it paints, its used value.
+test.beforeEach(({ page }) => installPaintReads(page));
+
+/* The tests of the stadium itself mount `shape="pill"` (RU-343): since the dock redesign a dock
+   that names no shape rests on the card's corner. */
+const pill = (page: Page) =>
+    page.addInitScript(() => {
+        (window as unknown as { __dockShape?: string }).__dockShape = "pill";
+    });
 
 const OUT = process.env.OWNER_OUT;
 
@@ -42,9 +53,8 @@ type Corners = { radii: string[]; w: number; h: number };
 async function corners(page: Page, sel: string): Promise<Corners> {
     return page.evaluate((s) => {
         const el = document.querySelector<HTMLElement>(s)!;
-        const cs = getComputedStyle(el);
         return {
-            radii: [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius],
+            radii: window.__usedRadii(el),
             w: el.offsetWidth,
             h: el.offsetHeight,
         };
@@ -68,6 +78,7 @@ const ROOT = ".witness-dock";
 
 test.describe("o1 the wide label seat", () => {
     test("o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse", async ({ page }, info) => {
+        await pill(page);
         await open(page, "scene=focus");
         const seat = page.locator("[data-witness='wide']");
         await seat.hover();
@@ -80,6 +91,7 @@ test.describe("o1 the wide label seat", () => {
     });
 
     test("o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule", async ({ page }, info) => {
+        await pill(page);
         await open(page, "scene=figure&collapse=open");
         const seat = page.locator("[data-witness='wide']");
         const rest = await corners(page, "[data-witness='wide']");
@@ -100,6 +112,7 @@ for (const radius of ["", "1.875rem"]) {
     const rq = radius ? `&radius-dock=${radius}` : "";
     test.describe(`o2 the dock's end, ${tag}`, () => {
         test(`o2 ${tag}: open at rest, the plate and the box are round`, async ({ page }, info) => {
+            await pill(page);
             await open(page, `scene=figure&collapse=open${rq}`);
             const plate = await corners(page, PLATE);
             const root = await corners(page, ROOT);
@@ -110,6 +123,7 @@ for (const radius of ["", "1.875rem"]) {
         });
 
         test(`o2 ${tag}: collapsed with a persistent seat beside the summary, the plate and the box are round`, async ({ page }, info) => {
+            await pill(page);
             await open(page, `scene=figure&collapse=closed${rq}`);
             await expect(page.locator(ROOT)).toHaveClass(/collapsed/);
             const plate = await corners(page, PLATE);
@@ -121,6 +135,7 @@ for (const radius of ["", "1.875rem"]) {
         });
 
         test(`o2 ${tag}: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round`, async ({ page }, info) => {
+            await pill(page);
             await open(page, `scene=figure&collapse=open&active=page&end=1${rq}`);
             const plate = await corners(page, PLATE);
             const root = await corners(page, ROOT);
@@ -137,6 +152,7 @@ for (const radius of ["", "1.875rem"]) {
 }
 
 test("o3 every frame of the expand and of the collapse paints a round end", async ({ page }, info) => {
+    await pill(page);
     await open(page, "scene=figure&collapse=closed&end=1");
     const sample = (ms: number) =>
         page.evaluate(
@@ -153,11 +169,10 @@ test("o3 every frame of the expand and of the collapse paints a round end", asyn
                         if (root.hasAttribute("data-morphing")) morphing += 1;
                         // In paint: each corner's computed radii times the box's painted
                         // scale on that axis (the morph scales the box on its inline axis).
-                        const cs = getComputedStyle(plate);
                         const box = plate.getBoundingClientRect();
                         const sx = box.width / plate.offsetWidth;
                         const sy = box.height / plate.offsetHeight;
-                        const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius];
+                        const r = window.__usedRadii(plate);
                         const half = box.height / 2;
                         const painted = r.map((x) => {
                             const [h, v = h] = x.split(" ");

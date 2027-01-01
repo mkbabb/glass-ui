@@ -16,7 +16,7 @@ export interface DropdownMenuProps {
     /** Grow from what was pressed: the plate lies over the glass that holds its trigger,
      *  corner on corner, and that glass is the plate; closed, it goes back into it. `side` on
      *  the content is the way it grows and `align` the corner it shares; the two offsets are
-     *  not read, and a dock around the trigger is held open. */
+     *  not read. A trigger in a dock grows with nothing written, unless this is `false`. */
     grow?: boolean;
     /**
      * What the menu grows from and goes back into, in place of its trigger and with `grow` or
@@ -56,6 +56,7 @@ const props = withDefaults(defineProps<DropdownMenuProps>(), {
        must make the page inert. */
     modal: false,
     open: undefined,
+    grow: undefined,
 });
 const emit = defineEmits<DropdownMenuEmits>();
 defineSlots<{ default?: () => unknown }>();

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-// Site navigation: page tabs, a separator, then the theme and Find at the end. Under
-// 30rem of stage the tabs become one menu naming the current page. The page above the
+// Site navigation: page tabs in one capsule, and beside it the theme and Find in glass of
+// their own, which join it as it folds to the current page's name. Under 30rem of stage the
+// tabs become one menu naming the current page. The page above the
 // dock is the current tab's: a press cross-fades its title and its rows together.
 import { ref } from "vue";
-import { BarChart3, ChevronDown, Home, Search, Settings, Users } from "@lucide/vue";
-import { DockControl, DockSeparator, GlassDock } from "@glass/components/dock";
+import { BarChart3, Home, Search, Settings, Users } from "@lucide/vue";
+import { DockControl, GlassDock } from "@glass/components/dock";
 import { DockTrigger } from "@glass/components/dock/trigger";
 import {
     DropdownMenu,
@@ -90,14 +91,17 @@ const label = (id: string) => PAGES.find((p) => p.id === id)?.label ?? "";
             <Transition name="fade" mode="out-in">
                 <div :key="`${narrow}-${icons}`" class="scene-swap">
                     <GlassDock
-                        :collapse="false"
+                        collapse="open"
                         fit-content
                         aria-label="Site"
+                        :collapsed-label="`Open the pages. This page: ${label(page)}`"
                     >
+                        <template #collapsed>
+                            <span class="nav-face text-small">{{ label(page) }}</span>
+                        </template>
                         <DropdownMenu v-if="narrow">
                             <DockTrigger for="dropdown" :aria-label="`Pages: ${label(page)}`">
                                 <span class="text-small">{{ label(page) }}</span>
-                                <ChevronDown class="h-3 w-3" aria-hidden="true" />
                             </DockTrigger>
                             <DropdownMenuContent align="center" class="w-40">
                                 <DropdownMenuRadioGroup v-model="page">
@@ -108,7 +112,7 @@ const label = (id: string) => PAGES.find((p) => p.id === id)?.label ?? "";
                             </DropdownMenuContent>
                         </DropdownMenu>
                         <div v-else class="contents" role="group" aria-label="Pages">
-                            <DockControl
+                            <DockControl :data-fill="p.id === 'reports' ? undefined : ''"
                                 v-for="p in PAGES"
                                 :key="p.id"
                                 shape="tab"
@@ -122,9 +126,8 @@ const label = (id: string) => PAGES.find((p) => p.id === id)?.label ?? "";
                             </DockControl>
                         </div>
 
-                        <template #persistent-end>
-                            <DockSeparator />
-                            <DarkModeToggle size="dock" />
+                        <template #capsule>
+                            <DarkModeToggle data-glass-dock-seat size="dock" />
                             <DockControl aria-label="Find">
                                 <Search class="h-4 w-4" aria-hidden="true" />
                             </DockControl>
@@ -158,6 +161,10 @@ const label = (id: string) => PAGES.find((p) => p.id === id)?.label ?? "";
 
 .nav-row--person {
     justify-content: flex-start;
+}
+
+.nav-face {
+    padding-inline: 0.75rem;
 }
 
 /* An icon and a word in one seat, a small gap between them. */

@@ -397,7 +397,7 @@ export {
 // Custom composites — instrument-cluster chassis
 // `custom/hover-popover` folded onto `<Popover trigger="hover">`
 // (the Kronecker fold). HoverPopover the NAME is retired; the mechanism (hover-open
-// timer + keepDockOpen watch) lives on the sealed Popover union. (clean break, no alias.)
+// timer) lives on the sealed Popover union. (clean break, no alias.)
 
 // Custom composites — configurator primitive
 export {

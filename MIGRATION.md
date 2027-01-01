@@ -7,7 +7,7 @@ rename or import re-point per call site.
 
 ## 12.0.0
 
-There are no aliases: each removed name is gone, and each renamed one answers only to its new
+From 11.7.0. There are no aliases: each removed name is gone, and each renamed one answers only to its new
 name.
 
 ### Stylesheets: each part brings its own
@@ -145,12 +145,13 @@ name.
   matches the text allows for the compiled form: an attribute's value has no quotes
   (`[data-side=bottom]`), and spaces may differ.
 
-  | 11.6 path under `dist/` | 12.0.0 |
+  | 11.7 path under `dist/` | 12.0.0 |
   | --- | --- |
   | `components/<part>/styles.css` | `styles/<part>.css` |
   | `components/card/scroll.css` | in `styles/card.css` |
   | `components/dock/styles/index.css`, `components/dock/styles/controls.css`, and each file under them | `styles/dock.css` |
-  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css`, `styles/glass/lens.css` | `styles/tabs.css`; the two `glass-drag-*` classes are in the foundation, `styles/utilities.css` |
+  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css` | `styles/tabs.css`; the two `glass-drag-*` classes are in the foundation, `styles/utilities.css` |
+  | `styles/glass/lens.css` | `styles/lens.css` |
   | `components/deck/styles/index.css`, and each file under it | `styles/deck.css` |
   | `components/chip/accent-tone.css`, `styles/glass/glass-chip.css` | `styles/chip.css` |
   | `styles/glass/liquid-fill.css` | `styles/progress.css` |
@@ -382,8 +383,7 @@ name.
   .mine[data-glass-press] > * { color: var(--foreground); }
   ```
 
-- **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
-  nothing. Delete it from your own class lists.
+- **`.glass-capsule-hover` is removed.** It paints nothing. Delete it from your own class lists.
 
 ### The press
 
@@ -392,7 +392,7 @@ name.
   layer is glass's own, so a Button, a Select or a Chip you have painted yourself still answers:
   your `background`, the shorthand too, leaves the press where it is, and there is nothing to
   write. While a part is pressed it carries `data-glass-press`, for at least 120 ms so a tap is seen.
-  A dock's seats keep their own press. The layer is the colour of the words, so a
+  A dock's seats answer by their own fill. The layer is the colour of the words, so a
   control under `color: transparent` or `display: contents` shows none.
 
 - **That layer is the part's `::before`.** If you draw something there, on a Button, a Select's
@@ -439,9 +439,6 @@ name.
   `UseLiquidPressOptions` and `UseLiquidPressReturn`. Delete the call, its `handlers` and its
   `pressStyle`, and give the element an `:active` fill as above.
 
-- **`--scale-press-dock` is still declared**, at `0.96`, for the dock's seats. It used to follow
-  `--scale-press`; set it by its own name.
-
 - **The light that followed the pointer is gone.** Its strength has been 0 since 11.5.0. Delete the
   directive, the calls and any rule that set one of its tokens:
 
@@ -456,6 +453,7 @@ name.
 | `tap-squish` | nothing; an `:active` fill where the element had no other answer |
 | `--scale-press` | nothing; the literal `0.96` where you mean to keep a press scale of your own |
 | `--scale-press-sm` | nothing; the literal `0.97`, as above |
+| `--scale-press-dock` | nothing |
 | `useLiquidPress` | an `:active` fill |
 | `vSpecular`, `createSpecularWriter`, `useSpecularTracking`, and the types `SpecularWriter` and `UseSpecularTracking` | nothing |
 | `.glass-specular-track`, `styles/glass-specular-track.css` | nothing |
@@ -475,9 +473,8 @@ their names.
 + .my-row [data-slot="button"][data-glass-press] { … }
 ```
 
-Find each with `rg 'data-press\b(?!-)' -P`: `data-press-armed` is another mark, and keeps its name
-on a dock's seat. A Button wrote that one and `data-pressing` as well, and writes neither now: read
-`data-glass-press` there. A `data-press` of your own needs no other name now.
+Find each with `rg 'data-press\b(?!-)' -P`. A Button and a dock's seat wrote `data-press-armed` as well, a Button
+`data-pressing`, and neither is written now: read `data-glass-press` there. A `data-press` of your own needs no other name now.
 
 ### Collapsible and Accordion
 
@@ -748,7 +745,7 @@ on a dock's seat. A Button wrote that one and `data-pressing` as well, and write
 
 ### Corners
 
-The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` and
+The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` and
 `--radius-surface` on its root reaches every control, mark and surface.
 
 - **The names for one part's corner are removed.** Each was a role, bounded or added to, and the
@@ -784,7 +781,7 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
 - **Tailwind's radius and shadow sizes are Tailwind's again.** Glass had its own values
   under these names, and a site that loads glass's styles now gets Tailwind's:
 
-  | Name | 11.6 | 12.0.0 | To keep 11.6 |
+  | Name | 11.7 | 12.0.0 | To keep 11.7 |
   |---|---|---|---|
   | `rounded` | 10 px | 4 px | `rounded-[10px]` |
   | `rounded-xs`, `--radius-xs` | 4 px | 2 px | `rounded-sm`, `4px` |
@@ -800,10 +797,9 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   one of these variables now draws a soft shadow where it drew none; glass's own five are clear
   until you set them. Tailwind writes a size's variable only where
   its build sees the size used, so a stylesheet outside that build that reads
-  `--radius-md`, `-xl` or `-2xl` or a `--shadow-*` size finds nothing: read a role there.
+  a `--radius-*` or a `--shadow-*` size finds nothing: read a role there, or write the length.
 
-  Setting one of these sizes no longer moves a glass part, but for the dock: it reads `--radius-xs`,
-  `-sm` and `-lg`, so a `rounded` dock's cut goes from 4 to 2 px and a `card` dock's from 10 to 8.
+  Setting one of these sizes no longer moves a glass part.
   `--shadow-md` on a `.switch` set
   its thumb's shadow; that line is `--glass-shadow-quiet` now. A `--shadow-lg`, `-xl` or `-2xl` that you
   set to give a Card, a menu or a Dialog its shadow back takes its name from the table.
@@ -1207,6 +1203,248 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   and the type `ProjectionRow`. A sheet of your own with stops is a `SheetContent` with `detents`.
   `scrimOpacity` and `scrimDetentOpacity` stay.
 
+### The dock
+
+The dock is drawn again, and most of what a site's CSS reached in it has a new name. A page with no dock
+skips this section. Nothing warns about a name left behind.
+
+#### Do these first
+
+1. Search your code for `dock-plate`. It is now `dock-glass`, one layer under the whole dock. A rule that hid, faded or coloured the old plate does nothing until you rename it.
+2. Take `shape` off every `GlassDock`. Every dock of one line is a capsule.
+3. Take any `view-transition-name`, `opacity` under 1, `filter`, `mask` or `clip-path` off the dock and everything that holds it, at rest. Any of them stops the blur, and the page reads sharp through the dock. For a bar that two pages share, see "Page changes".
+4. Put `aria-current="page"` on the seat of the page you are on. `active` alone writes `aria-pressed`, and the lens and the gliding mark look for `aria-current`.
+5. Search for the names in the "gone" rows below, in CSS and in script. Nothing warns about them.
+6. Look at each menu, popover and select in a dock. It now grows from its trigger with nothing written; see "What opens from a dock".
+
+#### A bottom dock, before and after
+
+```vue
+<!-- 11.7.0 -->
+<GlassDock shape="pill" class="site-dock">
+  <template #persistent><DockControl aria-label="Home" /></template>
+  <RouterLink v-for="p in pages" :key="p.to" :to="p.to">…</RouterLink>
+  <template #capsule><DarkModeToggle /></template>
+</GlassDock>
+
+<!-- 12.0.0 -->
+<GlassDock class="site-dock" data-route-chrome="site-dock">
+  <template #persistent><DockControl aria-label="Home" /></template>
+  <RouterLink v-for="p in pages" :key="p.to" :to="p.to" v-slot="{ href, navigate, isExactActive }" custom>
+    <DockControl as="a" shape="tab" :href="href" :aria-current="isExactActive ? 'page' : undefined" @click="navigate">…</DockControl>
+  </RouterLink>
+  <template #capsule><DarkModeToggle /></template>
+</GlassDock>
+```
+
+```css
+/* 11.7.0 */
+.site-dock > .dock-plate { background: …; box-shadow: …; }
+/* now: the glass is one layer, and these are what a site sets on it */
+.site-dock { --dock-strength: 0.85; --dock-capsule-gap: 0.75rem; }
+.dark .site-dock { --dock-strength: 0.8; }
+/* its place is yours: 16 px in from each side, or a long row takes a phone's whole width */
+.site-dock { position: fixed; inset-inline: 1rem; bottom: 1rem; margin-inline: auto; width: fit-content; }
+```
+
+Each page is a `DockControl`, since the chosen seat's fill, its heavier word and the quieter ink of
+the others are the control's. A bare link in the run took a mark from the dock in 11.7.0; now it
+takes none at rest. A `RouterLink` with `custom` writes no `aria-current`, so the control does.
+
+#### A menu in the dock
+
+```vue
+<script setup lang="ts">
+import { Ellipsis } from "@lucide/vue";
+import { DockTrigger } from "@mkbabb/glass-ui/dock-trigger";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@mkbabb/glass-ui/menu";
+</script>
+
+<!-- in the dock's row -->
+<DropdownMenu>
+  <DockTrigger for="dropdown" aria-label="More"><Ellipsis /></DockTrigger>
+  <DropdownMenuContent><DropdownMenuItem @select="share">Share</DropdownMenuItem></DropdownMenuContent>
+</DropdownMenu>
+```
+
+`DockTrigger` is the menu's trigger itself: put no `DropdownMenuTrigger` round it. Write `for` every
+time: `"dropdown"` in a `DropdownMenu`, `"popover"` in a `Popover`, `"select"` in a `Select`. Without
+it the trigger is a select's, as in 11.7.0, and in a `DropdownMenu` it throws
+`Injection ... SelectRootContext ... not found` and the page stays blank.
+
+#### What opens from a dock
+
+A `Popover`, a `DropdownMenu` or a `Select` whose trigger stands in a dock grows from it, and goes back
+into it, with nothing written. `side` is then the way it grows and `align` the corner it shares, and the
+offsets aren't read. `:grow="false"` opens it beside its trigger, as 11.7.0 did. Outside a dock nothing
+changes: `grow` is asked for. A phone's sheet of a `Select` doesn't grow.
+
+A `Dialog` grows by its `origin` or by `grow`, in a dock as anywhere.
+
+#### A dock that opens into a panel
+
+A round Menu button whose glass becomes the panel, and takes it back. Put the trigger alone in its dock.
+
+```vue
+<GlassDock :collapse="false" class="menu-dock">
+  <Popover v-model:open="open">
+    <DockTrigger for="popover" aria-label="Menu"><Menu /></DockTrigger>
+    <PopoverContent side="bottom" align="end" aria-label="Menu" class="panel">
+      <header><h2>Menu</h2><Button variant="ghost" icon-only class="close" aria-label="Close menu" @click="open = false"><X /></Button></header>
+      <nav class="list">…</nav>
+    </PopoverContent>
+  </Popover>
+</GlassDock>
+```
+
+```css
+/* One round 44 px seat with 8 px round it, 60 by 60. */
+.menu-dock.glass-dock { --dock-padding-block: 0.5rem; --dock-padding-inline: 0.5rem; margin: 0; }
+.menu-dock .dock-trigger { inline-size: 44px; block-size: 44px; padding: 0; border-radius: 50%; }
+/* The close is 44 px and 8 px in from the panel's top and end, so it stands where the bars were. */
+.panel { display: flex; flex-direction: column; inline-size: min(22.375rem, calc(100vw - 2rem)); max-inline-size: none; padding: 7px 0 0; overflow: hidden; }
+.panel > header { flex: none; display: flex; align-items: center; justify-content: space-between; block-size: 44px; padding-inline: 16px 8px; }
+.panel .close { min-inline-size: 0; min-block-size: 0; inline-size: 44px; block-size: 44px; padding: 0; border-radius: 50%; }
+.panel > .list { flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 8px; }
+```
+
+- `side` is the way it grows and `align` the corner it shares: from a bottom corner `side="top"`, from a left one
+  `align="start"`. The two offsets aren't read.
+- A list of commands alone is a `DropdownMenu`, which does the same. It keeps a line with the button's
+  name and a close where the button was.
+- A mark beside the dock that the panel covers shows its colour through the glass. Fade it while the panel is open:
+  `.corner:has([aria-expanded="true"]) > .mark { opacity: 0; }`.
+- A site that wrote its own opening for 11.7.0 (a `clip-path` on `.menu-panel[data-state]`, and `opacity` on
+  `.dock-plate`) deletes those rules.
+
+#### A corner dock
+
+```vue
+<script setup lang="ts">
+import { Pencil, Ruler, SlidersHorizontal } from "@lucide/vue";
+import { ControlsDock, DockControl } from "@mkbabb/glass-ui/dock";
+</script>
+
+<ControlsDock label="Page tools" corner="top-end">
+  <DockControl aria-label="Edit"><Pencil /></DockControl>
+  <DockControl aria-label="Measure"><Ruler /></DockControl>
+  <template #collapsed><SlidersHorizontal /></template>
+</ControlsDock>
+```
+
+With two controls or more it folds to a 52 px circle, and `#collapsed` is the icon in it. Leave the
+slot out and it shows three dots. With one control it never folds and needs no icon.
+A pointer has to rest on it for 120 ms before it opens, where a `GlassDock` takes 60. Opened by a
+finger's tap it folds after 3 s, where a `GlassDock` takes 6. `--dock-intent` and `--dock-linger` on
+the dock change the two.
+
+#### The parts
+
+| 11.7.0 | Now |
+|---|---|
+| `GlassDock` `shape` | gone; left on, it is written to the page as a stray attribute (`card` with one row too: a dock of more than one line keeps one row's round end) |
+| `GlassDock` `background-canvas` | still accepted, does nothing |
+| | `lens`, new, on by default |
+| `GlassDock` `hover-intent` unset | reads `--dock-intent`, 60 ms |
+| a dock a hover opened folds after half the time you spent in it, 0.4 to 6 s | a hover or keyboard focus opened it: 2.4 s after both have left. A finger's tap, `collapse="open"` or `expand()` opened it: 6 s, which `--dock-linger` on the dock changes |
+| a tap or a click opened a dock and pinned it | a click still does: it stays open until a press outside, Escape or `collapse()`. A tap no longer pins it, and it folds as above |
+| slots `default`, `collapsed`, `persistent`, `persistent-end`, `capsule` | the same. `capsule` stands 12 px off, was 8 (`--dock-capsule-gap`); set under 10 px, a neck of glass joins the two at rest |
+| slot `search` | gone, with `useDockSearch` |
+| | slot `rim`, new: drawn over the glass and under the places |
+| | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line. A dock that folds with no `#collapsed` is then that glass alone |
+| a folded dock with no `#collapsed`, `#persistent` or `#persistent-end` was an empty circle | it shows three dots |
+| `GlassDock` events | none, before or now. Its ref keeps eight: `expanded`, `isPinned`, `isHeld`, `isTransitioning`, `expand`, `collapse`, `keepOpen`, `release`. `graspHeld` is gone from it; `data-held` on the dock says the same |
+| `Popover` `keep-dock-open` | gone: a popover, menu, select or sheet opened inside a dock holds it open by itself. One opened by a control you teleport in still needs `keepOpen()` and `release()`, or `DockOutlet` |
+| a press outside waited while `keepOpen()` held the dock | the press folds it; `keepOpen()` holds off the wait after a leave alone |
+| a dock that keyboard focus opened, and that folded by itself under a resting pointer, stayed folded when the pointer moved inside it | the move opens it again after `--dock-intent`. After Escape or `collapse()` it stays folded until the pointer leaves and comes back, or presses |
+| while a dock opened by a press, its capsule took presses | it takes none until the opening ends or the pointer moves 6 px, as after a hover; the press lands on the dock. A finger's long press is the exception |
+| `DockControl` `as`, `as-child` | not props any more. `as="a"` with an `href` still works; `as-child` does not |
+| `DockTrigger` `for="dropdown"` drew no arrow | in the dock's row it draws one, as a select does; hide `.dock-select-trigger__chevron` to be without it. A trigger's words are `--type-small`, as a place's are; a size of yours in `@layer components` or in no layer wins |
+| `DockSeparator` `anchor` | gone |
+| `DockLayerGroup` `orientation`, `switcher-position`, `motion` | gone: it takes its dock's axis |
+| `DockBackgroundToggle` | gone: a `DockControl` with `:active` that calls your `pause()` and `resume()` |
+| `useDockContext`, `provideDockContext`, `DOCK_CONTEXT_KEY` | gone from `/dock`; `useOptionalDockContext` stays |
+| `useDockCtaReceive` from `/dock` | from `/motion` |
+| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds; two or more fold, and `#collapsed` is the icon then (above) |
+| | `DockOutlet`, new: `<DockOutlet to="my-dock" region="run">` puts a page's controls in the `GlassDock` with that `id` |
+
+#### What a site's CSS can reach
+
+| 11.7.0 | Now |
+|---|---|
+| `.glass-dock > .dock-plate`, `.dock-capsule-plate` | `.glass-dock > .dock-glass`, one for both |
+| `.dock-controls > .dock-persistent`, `.dock-controls > .dock-capsule` | `.glass-dock > .dock-persistent`, `.glass-dock > .dock-capsule` |
+| `.dock-controls > .dock-layers` | the same, but `.dock-controls` has a box now and is `position: relative` (it was `display: contents`). If you place the row against the dock yourself, make it `position: static` |
+| | the dock's own box lets a press through where no glass is |
+| `data-press-armed` on a seat under a press, and a seat that shrank to 0.96 | `data-glass-press`, as on every part; the seat deepens its fill and keeps its size |
+| `data-morphing` while it folds or opens | the same, always empty: the value `resize` is gone, and `data-fading` |
+| `--dock-expand-t`, `--dock-expanded-px`, `--dock-capsule-px`, `--dock-collapsed-px` | gone. What you scaled or faded by them stands at your fallback. Delete it: glass cuts and fades the row itself. To move a dock as it opens, write the place it should land (`.my-dock.expanded { translate: … }`) with no transition; its spring carries it |
+| `--glass-veil-dock`, `--dock-plate-expanded-tier`, `--dock-plate-collapsed-tier`, `--dock-surface-blur` | `--dock-strength`, on the dock (below) |
+| `--shadow-dock`, `--shadow-dock-override`, `--shadow-dock-collapsed` | nothing in a dock reads them: its glass is cut to its outline, which cuts a shadow too |
+| `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone |
+| `--dock-plate-*` (border, width, inset), `--glass-edge-dock-folded` | gone: one even line, `--glass-border-dock`, whose strength is `--glass-edge-dock` |
+| `--dock-active-*`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
+| `--dock-control-hover-bg`, `--dock-control-press-bg`, `--dock-icon-hover-bg` | gone. `--dock-hover-step`, a share of the ink, 6.5 %, 5 % in dark |
+| `--dock-fg-on-aurora` | `--dock-ink`, for the chosen word and, at 70 %, for the others |
+| `--dock-control-radius` | gone: a seat's corner is half its height |
+| `--dock-tab-h`, `--dock-tab-min-height` | gone: a seat with words is as tall as `--dock-control-size` |
+| `--dock-trigger-padding-block`, `-inline` | `--dock-tab-padding-block`, `-inline` |
+| `--dock-icon-glyph`, half the seat | seven tenths: an icon alone in its seat. For the old size set `--dock-icon-glyph-ratio: 0.5`. Beside a word glass draws an icon 1.5em; if you size one there yourself, use that |
+| `--dock-open-seat`, `.dock-seat-label` | gone: the chosen seat no longer opens to its name |
+| `--dock-density-comfortable-*` (control-size, layer-height, padding, gap), `--dock-icon-padding`, `--dock-layer-gap` | the same. With no `-padding-inline` of yours, the ends take the block padding, 8 px, was 12 |
+
+#### The lens
+
+Press the chosen place, or press any place and slide 6 px. The mark lifts 6 px past the bar, shows what is under it 1.15 times larger, follows the hand, and presses the place it lands on, once.
+
+- **Where:** an open dock's row with a seat marked `aria-current` and one or more beside it of the same kind (links with links, buttons with buttons), up to the next separator. A seat that opens a menu is not a place. A `SegmentedTabs` keeps the lens it has in 11.7.0.
+- **Off:** `:lens="false"` on the dock.
+- **A row that scrolls:** a finger on the chosen place lifts the lens and a finger on any other place still pans the row. Held at an end, the lens carries the row along.
+- **Your click handler** hears an ordinary click. If the page does not change within 1.5 s, the lens goes back.
+- **A throw:** let go while still moving, the lens goes where the hand would be 0.12 s later, so a quick slide can land one place further on. Stop, and it lands under the hand.
+- **If the choice takes the row away** (the page has tools of its own, or the dock folds), the lens goes with the row.
+- Reduce Motion: the mark follows the hand and nothing lifts or grows.
+
+#### Vertical docks
+
+`orientation="vertical"`, as before. The dock shows whole seats only, with a whole pad at each end. It is never longer than the window less 16 px at each end (less, if you stand it nearer), or than the box in the page that would cut it, and its row scrolls for the rest. `--dock-max-block-size` still caps it.
+
+With a `#collapsed` face and no `#persistent`, `#persistent-end` or `rim`, it folds round the chosen place, where that place stands, and opens from it; the other icons fade where they are. Give `#collapsed` the chosen place's own icon and that icon never changes. The folded dock keeps its open length in your layout, and the page beside its glass takes the pointer. Opened by a key, it gives the focus to the chosen place.
+
+#### The glass
+
+The page's card colour at 80 % in light and 78 % in dark, over a 10 px blur; what is left clear is lit a little in light and dimmed in dark. No colour, shadow or light of its own.
+
+- **A site may set, on the dock:** `--dock-strength` (0.8, 0.78; for dark, set it under `.dark`), `--dock-ink`, `--seat-tone`, `--dock-hover-step`, `--dock-capsule-gap`, the density names above. Glass's own rules are in `components.glass`, so a rule of yours in `components` or in no layer wins.
+- **Leave alone:** anything that starts `--_`.
+- **A slider or a progress bar in the dock:** the glass is near the card's own colour now, so an empty track you painted for the old grey dock may not show. Set `--glass-slider-track-background` on `.glass-dock` to about 14 % of the ink.
+- `backdrop-mode="static"` is solid card with no blur. For a dock that lies on a card of yours, hide its `.dock-glass` and set `--dock-ink` to the card's ink.
+
+#### Page changes
+
+Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages through `routeTransition()` from `/motion-core`. It names the bar for the change and takes the name off after. With your own `startViewTransition()`, set the name just before the call and remove it when `finished` settles.
+
+#### Tokens that left
+
+Beside the rows above, nothing takes the place of these. Few sites set one, and a line that does can go:
+
+- a dock's corner and press: `--radius-dock`, `--radius-dock-card`, `--corner-shape-bigdock`,
+  `--scale-press-dock`, `--dock-resize-spring`;
+- a seat's ink under the pointer, `--btn-hover-color`: a hover fills the seat by `--dock-hover-step` and
+  leaves its ink;
+- the dock's room, size and motion: `--dock-content-safe-inset`, `--dock-control-safe-inset`,
+  `--dock-coarse-scale`, `--dock-size-scale`, `--dock-density-compact-padding-inline`,
+  `--dock-density-compact-trigger-padding-*`, `--dock-density-comfortable-trigger-padding-*`,
+  `--dock-trigger-gap`, `--dock-trigger-min-height`, `--dock-motion-resize`, `--dock-motion-standard`,
+  `--dock-vertical-extend-length`;
+- its layers: `--dock-layer-switcher-active`, `--dock-layer-switcher-hover`,
+  `--dock-layer-switcher-glyph-active`, `--dock-layer-tab-radius`;
+- its search and its call-to-action seat: `--dock-search-*`, `--cta-seat-*`;
+- what glass wrote for itself as a dock moved: `--dock-cap-*`, `--dock-capsule-clip`,
+  `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-*`,
+  `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`, `--dock-press-t`, `--dock-region-shift`,
+  `--dock-run`, `--dock-run-*`, `--dock-seat`.
+
 ### Every theme name and utility that leaves
 
 One row a name: these are the names Tailwind knew from `@mkbabb/glass-ui/styles`. The sections
@@ -1215,9 +1453,16 @@ above say more.
 | Removed | Write |
 |---|---|
 | `--radius` | `10px`, or a role |
+| `--radius-xs` | your Tailwind's own, 2 px |
+| `--radius-sm` | your Tailwind's own, 4 px |
 | `--radius-md` | your Tailwind's own, 6 px |
+| `--radius-lg` | your Tailwind's own, 8 px |
 | `--radius-xl` | your Tailwind's own, 12 px |
 | `--radius-2xl` | your Tailwind's own, 16 px |
+| `--radius-3xl` | your Tailwind's own, 24 px |
+| `--radius-dock` | nothing; a dock's corner is half its height (_The dock_) |
+| `--radius-dock-card` | nothing, as above |
+| `--corner-shape-bigdock` | nothing |
 | `--radius-badge` | `min(var(--radius-control), var(--radius-pill))` |
 | `--radius-bar` | `min(var(--radius-control), 12px)` |
 | `--radius-button` | `min(var(--radius-control), calc(var(--touch-target) / 2))` |
@@ -1229,6 +1474,7 @@ above say more.
 | `--text-xs` | your Tailwind has its own, 12 px; or `text-caption` |
 | `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
 | `--z-index-fullscreen` | 150, or `var(--z-modal)` |
+
 ## 11.6.1
 
 A patch: nothing is removed or renamed.
@@ -1249,7 +1495,7 @@ A minor: nothing is removed or renamed, and no step below is needed to build.
   To keep the other words as they were, give them a colour of their own by a class.
 - **Stops on a Slider** (`stops`, off by default). A Slider with stops sets its own length and never
   outgrows its row, over a `width` or `max-width` class on it: put a narrower cap on the element round
-  it. 12.0.0 makes `"auto"` the default, and `:stops="false"` will keep a Slider as it is.
+  it.
 - **The frost behind a Sheet** copies the corners you give the sheet. If you drew over it, or set its
   corners by its slot (`glass-graded-halo`), yours still win.
 

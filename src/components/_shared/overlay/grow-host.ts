@@ -70,7 +70,7 @@ export function useGrowHost(o: {
             if (from.value && away.present.value) return away.begin();
             from.value = origin() !== undefined;
             const trigger = o.trigger();
-            lender.value = !from.value && grows() && trigger ? lenderOf(trigger) : null;
+            lender.value = !from.value && trigger && grows(trigger) ? lenderOf(trigger) : null;
             if (!from.value) return;
             press.listen();
             waits.value = true;

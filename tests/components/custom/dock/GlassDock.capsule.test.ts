@@ -46,7 +46,7 @@ function pointer(type: string, init: { pointerType?: string } = {}): Event {
 }
 
 const moveIn = (el: Element) =>
-    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, screenX: 5, screenY: 5 }));
+    el.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX: 1 + Math.random() * 999, clientY: 10 }));
 
 const declared = (name: string) =>
     h("button", { "data-glass-dock-seat": "", "data-seat": name, "aria-label": name }, name);
@@ -76,8 +76,7 @@ describe("unauthored", () => {
         await nextTick();
         expect(root.hasAttribute("data-capsule")).toBe(false);
         expect(root.querySelector(".dock-capsule")).toBeNull();
-        expect(root.querySelector(".dock-capsule-plate")).toBeNull();
-        expect(root.querySelectorAll(".dock-plate")).toHaveLength(1);
+        expect(root.querySelectorAll(".dock-glass")).toHaveLength(1);
         expect(root.getAttribute("role")).toBeNull();
         expect(root.querySelector(".dock-run")!.getAttribute("role")).toBe("toolbar");
         expect(root.style.getPropertyValue("--dock-capsule-px")).toBe("");
@@ -86,13 +85,14 @@ describe("unauthored", () => {
     it("keeps a trailing persistent region as it was", () => {
         const { root } = mountDock({ collapse: "open" }, { "persistent-end": () => declared("p") });
         const end = root.querySelector(".dock-persistent-end")!;
-        expect(end.parentElement!.classList.contains("dock-controls")).toBe(true);
-        expect(end.nextElementSibling).toBeNull();
+        expect(end.parentElement).toBe(root);
+        expect(end.previousElementSibling!.classList.contains("dock-controls")).toBe(true);
+        expect(end.nextElementSibling!.classList.contains("dock-run-status")).toBe(true);
     });
 });
 
 describe("authored", () => {
-    it("marks the root and renders the region and its plate", () => {
+    it("marks the root and renders the region over the dock's one glass", () => {
         const { root } = mountDock({ collapse: "open" }, { capsule });
         expect(root.getAttribute("data-capsule")).toBe("");
         // The capsule is no part of the folded face, so it is no persistent region of it.
@@ -100,14 +100,12 @@ describe("authored", () => {
         const region = root.querySelector(".dock-capsule")!;
         expect(region.classList.contains("dock-persistent")).toBe(true);
         expect(region.classList.contains("dock-persistent-end")).toBe(false);
-        const plates = root.querySelectorAll(".dock-plate");
-        expect(plates).toHaveLength(2);
-        // The dock's own plate is the root's child and the first match; the capsule's
-        // follows its region.
-        expect(plates[0]!.parentElement).toBe(root);
-        expect(plates[1]!.classList.contains("dock-capsule-plate")).toBe(true);
-        expect(plates[1]!.getAttribute("aria-hidden")).toBe("true");
-        expect(region.nextElementSibling).toBe(plates[1]);
+        // One layer of glass lies under the dock and its capsule, cut to both (outline.ts).
+        const glass = root.querySelectorAll(".dock-glass");
+        expect(glass).toHaveLength(1);
+        expect(glass[0]!.parentElement).toBe(root);
+        expect(glass[0]!.getAttribute("aria-hidden")).toBe("true");
+        expect(region.parentElement).toBe(root);
     });
 
     it("the pair is one toolbar under the dock's name", async () => {
@@ -242,13 +240,14 @@ describe("a press on the capsule is a press inside the dock", () => {
         };
         place(root, 100, 190);
         place(root.querySelector(".dock-capsule")!, 102, 190);
-        // The pointer stands above the dock, then moves onto the face.
+        // The pointer stands above the dock, then moves onto the face (RU-3's move test
+        // reads client coordinates against the page-wide record).
         const at = { clientX: 145, clientY: 526, screenX: 145, screenY: 526 };
-        document.body.dispatchEvent(new MouseEvent("pointermove", { ...at, screenY: 446 }));
+        document.body.dispatchEvent(new MouseEvent("pointermove", { ...at, clientY: 446, bubbles: true }));
         root.dispatchEvent(new MouseEvent("pointerenter", at));
         root.dispatchEvent(new MouseEvent("mouseover", { ...at, bubbles: true }));
         root.dispatchEvent(new MouseEvent("mouseenter", at));
-        root.dispatchEvent(new MouseEvent("mousemove", { ...at, bubbles: true }));
+        root.dispatchEvent(new MouseEvent("pointermove", { ...at, bubbles: true }));
         await wait(HOVER_INTENT_MS + 40);
         await nextTick();
         expect(root.classList.contains("expanded")).toBe(true);

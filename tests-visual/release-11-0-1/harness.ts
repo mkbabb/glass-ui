@@ -16,6 +16,13 @@ import DockLayer from "../../src/components/dock/DockLayer.vue";
 import DockLayerGroup from "../../src/components/dock/DockLayerGroup.vue";
 
 const q = new URLSearchParams(location.search);
+/* The docks' shape: `shape=` in the query, or a test's `__dockShape` (the tests of the stadium
+   itself take `shape="pill"`, the default being the rounded dock since the dock redesign). */
+const dockShape = (q.get("shape") ?? (window as unknown as { __dockShape?: string }).__dockShape) as
+    | "pill"
+    | "rounded"
+    | "card"
+    | undefined;
 const scene = q.get("scene") ?? "figure";
 const active = q.get("active") === "page" ? "page" : "pages";
 const end = q.get("end") === "1";
@@ -35,7 +42,7 @@ const figure = () =>
     stage(
         h(
             GlassDock,
-            { fitContent: true, collapse, collapsedLabel: "open the dock", class: "witness-dock" },
+            { shape: dockShape, fitContent: true, collapse, collapsedLabel: "open the dock", class: "witness-dock" },
             {
                 persistent: () => h(DockControl, { "aria-label": "Theme", "data-witness": "theme" }, glyph),
                 ...(end ? { "persistent-end": () => h(DockControl, { "aria-label": "Play" }, glyph) } : {}),
@@ -63,7 +70,7 @@ const focus = () =>
     stage(
         h(
             GlassDock,
-            { fitContent: true, collapse: false, class: "witness-dock" },
+            { shape: dockShape, fitContent: true, collapse: false, class: "witness-dock" },
             {
                 default: () => [
                     h(DockControl, { "aria-label": "Back" }, glyph),

@@ -75,11 +75,15 @@ export interface Lens {
     unmount(): void;
 }
 
-/** What a copy of a place may not carry: a name, a role, a target, an id. */
-const DROPPED = /^(id|name|href|for|role|tabindex|title|aria-.*|data-testid|data-state|data-glass-dock-seat|autofocus)$/;
+/** What a copy of a place may not carry: a name, a role, a link's target, an id, a press. */
+const DROPPED = /^(id|name|href|for|role|tabindex|title|aria-.*|data-testid|data-state|data-glass-dock-seat|data-engagement|data-glass-press|autofocus)$/;
 export function copyOf(place: HTMLElement): HTMLElement {
     const copy = place.cloneNode(true) as HTMLElement;
-    for (const el of [copy, ...copy.querySelectorAll("*")]) for (const { name } of [...el.attributes]) if (DROPPED.test(name)) el.removeAttribute(name);
+    for (const el of [copy, ...copy.querySelectorAll("*")]) {
+        // An icon drawn by reference (`<use href>`) is its `href`; only a link's is a target.
+        const draws = el instanceof SVGElement && el.localName !== "a";
+        for (const { name } of [...el.attributes]) if (DROPPED.test(name) && !(draws && name === "href")) el.removeAttribute(name);
+    }
     return copy;
 }
 /** A lens for a row that has none in its markup. */

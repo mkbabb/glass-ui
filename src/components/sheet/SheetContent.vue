@@ -23,6 +23,7 @@ import {
     keepTriggerPress,
     loopTab,
     returnFocusQuietly,
+    useDockParticipation,
     useOpener,
     useExitPress,
     useOverlayLayer,
@@ -195,6 +196,15 @@ watch(
     { flush: "sync", immediate: true },
 );
 const edge = computed(() => edgeOf(props.side, rtl.value));
+
+// A sheet opened from a dock seat is part of that dock. While open it
+// holds the dock and its content carries the dock's mark, so focus moving into it and a
+// press inside it are not leaving the dock, however the dock was opened, and on close
+// focus returns to a live seat. It closes with the dock's fold, by its own exit.
+const dock = useDockParticipation({
+    hold: () => dialogRoot.open.value,
+    close: () => dialogRoot.onOpenChange(false),
+});
 
 // THE THIRD ARRIVAL. A sheet with no ladder whose Dialog has an `origin`, or `grow` and a
 // trigger, grows out of what was pressed and goes back into it (`_shared/overlay/grow-away.ts`);
@@ -723,6 +733,7 @@ installPress();
              the viewport centre, and a sheet is anchored at an edge: the pool would
              frost the middle of the page with nothing engaged inside it. -->
         <ModalOverlay
+            v-bind="dock.portalAttrs.value"
             :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
@@ -735,6 +746,7 @@ installPress();
                 v-bind="{
                     ...forwardedToContent,
                     ...$attrs,
+                    ...dock.portalAttrs.value,
                     inert: closingInert,
                     disableOutsidePointerEvents: exitPress.blockOutside.value,
                     ...leave.attrs,

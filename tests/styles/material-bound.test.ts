@@ -69,26 +69,6 @@ describe("the glass bound holds the muted ink over any ground", () => {
     });
 });
 
-describe("a dark dock's words hold over white, and the chosen one is the strongest", () => {
-    const shell = readFileSync("src/components/dock/styles/shell.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    const ink = rgb(read(dark, "--foreground"));
-    const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
-    const seat = Number(/--dock-control-active-bg: [^;]*?(\d+)%/.exec(dark)![1]) / 100;
-    const rest = Number(/--_dock-word-rest: min\((\d+)%/.exec(shell)![1]) / 100;
-    it("stands at the bound, open and folded", () => {
-        expect(shell).toMatch(/--dock-plate-collapsed-tier: var\(--glass-bound\);\s*--dock-plate-expanded-tier: var\(--glass-bound\);/);
-    });
-    it("reads", () => {
-        const word = contrast(over(ink, rest, plate), plate);
-        expect(word).toBeGreaterThanOrEqual(4.5);
-        expect(contrast(ink, over(ink, seat, plate))).toBeGreaterThanOrEqual(word);
-    });
-    it("keeps the plate's own lens while held, with none over its ink", () => {
-        expect(shell).toMatch(/\.dock-plate:has\(> \.glass-grasp-carrier\[data-grasp="grasp"\]\) \{\s*backdrop-filter: var\(--dock-surface-blur\);/);
-        expect(shell).toMatch(/\.dock-plate\s*> \.glass-grasp-carrier\[data-grasp\] \{\s*backdrop-filter: none;/);
-    });
-});
-
 // In dark a plate lifts the coloured words that need it, and a menu's tinted row lifts all five,
 // whatever the list stands on. Each takes the words on a fill of it along.
 describe("the coloured words hold in dark, on a plate at the bound over white and on a card", () => {
@@ -209,12 +189,12 @@ describe("a dark section works its rungs out again", () => {
     });
     it("declares every rung and plate colour the root does, as the root does", () => {
         const root = sums(glass.slice(0, glass.indexOf(selector)));
-        expect(root).toHaveLength(17);
+        expect(root).toHaveLength(16);
         expect(sums(body)).toEqual(root);
     });
-    it("a dock asks for no ceiling, on an element that is `.dark` too", () => {
+    it("sets the plate's ceiling once, in dark", () => {
         const veil = readFileSync("src/styles/glass/veil.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
         const ceilings = [...veil.matchAll(/([^{}]+)\{\s*--_glass-plate-ceiling:\s*([\d.]+)/g)].map(([, s, v]) => [s.trim(), v]);
-        expect(ceilings).toEqual([[".dark", "0.215"], [".glass-dock", "1"]]);
+        expect(ceilings).toEqual([[".dark", "0.215"]]);
     });
 });

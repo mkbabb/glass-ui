@@ -96,11 +96,14 @@ function hit(root: HTMLElement, [x, y]: readonly [number, number]): Element {
     return root;
 }
 
-/** The pointer standing on the page 80 px above a point, then moving into the dock. */
+/** The pointer standing on the page 80 px above a point, then moving into the dock. W-I.8
+ *  R-2 (RU-3), restated at M0: the dock reads the move that carries the pointer in, a
+ *  pointermove whose client coordinates differ from the last the page saw. */
 function moveInTo(root: HTMLElement, at: readonly [number, number]) {
     const point = { clientX: at[0], clientY: at[1], screenX: at[0], screenY: at[1] };
-    document.body.dispatchEvent(new MouseEvent("pointermove", { ...point, screenY: at[1] - 80 }));
+    document.body.dispatchEvent(new MouseEvent("pointermove", { ...point, clientY: at[1] - 80, screenY: at[1] - 80, bubbles: true }));
     root.dispatchEvent(new MouseEvent("pointerenter", point));
+    hit(root, at).dispatchEvent(new MouseEvent("pointermove", { ...point, bubbles: true }));
 }
 
 /** The mouse arriving at a point from outside the dock, in Chromium's order: the
@@ -113,9 +116,10 @@ function enterAt(root: HTMLElement, at: readonly [number, number]) {
     hit(root, at).dispatchEvent(new MouseEvent("mousemove", init));
 }
 
-/** The mouse moving to a point inside the dock. */
+/** The mouse moving to a point inside the dock: the pointer's move, then the mouse's. */
 function moveTo(root: HTMLElement, at: readonly [number, number]) {
     const init = { clientX: at[0], clientY: at[1], bubbles: true };
+    hit(root, at).dispatchEvent(new MouseEvent("pointermove", init));
     hit(root, at).dispatchEvent(new MouseEvent("mouseover", init));
     hit(root, at).dispatchEvent(new MouseEvent("mousemove", init));
 }
@@ -288,6 +292,7 @@ describe("a vertical dock", () => {
         wait(HOVER_INTENT_MS * 3);
         await nextTick();
         expect(expanded(root), "opened under a pointer on the column's end").toBe(false);
+        root.dispatchEvent(new MouseEvent("pointermove", init(150)));
         root.dispatchEvent(new MouseEvent("mousemove", init(150)));
         wait(HOVER_INTENT_MS + 60);
         await nextTick();
@@ -307,7 +312,7 @@ describe("behind the move that starts the hover", () => {
     it("a dock come under a still pointer on the switch stays folded through its first move", async () => {
         const { root } = mountDock();
         const still = { clientX: 270, clientY: 526, screenX: 270, screenY: 526 };
-        document.body.dispatchEvent(new MouseEvent("pointermove", still));
+        document.body.dispatchEvent(new MouseEvent("pointermove", { ...still, bubbles: true }));
         root.dispatchEvent(new MouseEvent("pointerenter", still));
         hit(root, POINT.switch).dispatchEvent(new MouseEvent("mouseover", { ...still, bubbles: true }));
         root.dispatchEvent(new MouseEvent("mouseenter", still));
@@ -332,7 +337,7 @@ describe("behind the move that starts the hover", () => {
         const { root, sw } = mountDock({ onToggle });
         pastMount();
         const still = { clientX: 270, clientY: 526, screenX: 270, screenY: 526 };
-        document.body.dispatchEvent(new MouseEvent("pointermove", still));
+        document.body.dispatchEvent(new MouseEvent("pointermove", { ...still, bubbles: true }));
         root.dispatchEvent(new MouseEvent("pointerenter", still));
         hit(root, POINT.switch).dispatchEvent(new MouseEvent("mouseover", { ...still, bubbles: true }));
         root.dispatchEvent(new MouseEvent("mouseenter", still));
@@ -358,7 +363,7 @@ describe("behind the move that starts the hover", () => {
         const { root, sw } = mountDock({ collapsed: false, onToggle });
         pastMount();
         const still = { clientX: 270, clientY: 526, screenX: 270, screenY: 526 };
-        document.body.dispatchEvent(new MouseEvent("pointermove", still));
+        document.body.dispatchEvent(new MouseEvent("pointermove", { ...still, bubbles: true }));
         root.dispatchEvent(new MouseEvent("pointerenter", still));
         hit(root, POINT.switch).dispatchEvent(new MouseEvent("mouseover", { ...still, bubbles: true }));
         root.dispatchEvent(new MouseEvent("mouseenter", still));

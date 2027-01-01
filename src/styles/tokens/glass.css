@@ -135,14 +135,10 @@
        footprint differs from a card's declares its distance from the resting rung in
        STEPS, so the whole set re-tunes with base/step. Each also PAIRS a radius: an ink
        and a radius that disagree are two rungs pretending to be one, and any departure
-       is a RULED exemption with its ground on the surface. In light the dock and the
-       crown stop at the bound and the sheet one step over it, as the chrome rungs do; the
+       is a RULED exemption with its ground on the surface. In light the crown
+       stops at the bound and the sheet one step over it, as the chrome rungs do; the
        dialog is a room, solid in light, since a thinner plate over its own scrim passes
        the scrim through as grey.
-         dock     −1  the sharpest glass in the library — chrome over an unknown field
-                      must let that field through. RULED EXEMPTION on the radius: the
-                      dock plate holds resting's 16px because it is the grasp register's
-                      calibration host (the 26px held optic is 16 × 1.625)
          crown    +1  the detented sheet's CONGEAL FLOOR — a sheet at its peek rung is a
                       crown of glass over a page that must still read, and it thickens
                       ONE step to the sheet rung as it commits, so the lerp has two
@@ -151,7 +147,6 @@
                       pairs at floating's 20px
          sheet    +2  content-bearing over a busy grid; radius pairs at overlay's 22px */
     --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
-    --glass-veil-dock:    min(var(--glass-veil-base) - 1 * var(--glass-veil-step), var(--glass-bound));
     --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
     --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
     --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
@@ -161,16 +156,9 @@
        sheds the whole band (tokens/dark-arm.css). */
     --_glass-veil-floor:   var(--glass-bound);
 
-    /* The dock control's foreground base — a complete `hsl()` color consumed via
-       `var()`; for the muted icon weight the control mixes it down with
-       `--opacity-icon-muted`. A dock over an animated field sits on a shifting
-       mid-luminance backdrop where the muted default can drop below contrast, so a
-       consumer overrides this per-backdrop without touching library source. The dock
-       re-points it UNCONDITIONALLY on its own root (dock/styles/adaptive-legibility.css)
-       — a style query cannot self-match, so a `@container style(--glass-backdrop: …)`
-       bucket for it could only ever re-assert the unconditional value. An
-       `@supports (color: contrast-color(…))` block refines it natively where supported. */
-    --dock-fg-on-aurora: var(--foreground);
+    /* A dock seat's hover, in per cent of the ink: the weaker of 5 and 6.5 whose hover reads
+       1.1 against the dock in its scheme (tokens/dark-arm.css has dark's). */
+    --dock-hover-step: 6.5%;
 
     /* THE PLATE — one flat mix per rung, zero nested color-mix. The plate is the VEIL at
        the rung's alpha, lerped against the solid `--card` escape on the ONE
@@ -191,9 +179,7 @@
     --glass-plate-resting:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-resting))  calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-floating: color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-floating)) calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-overlay:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-overlay))  calc(var(--glass-level) * 100%), var(--card));
-    /* NO `--glass-plate-dock`, deliberately: the dock plate composes its colour AT THE
-       ELEMENT off a LERPED ink (dock/styles/dock.css), which is the only path a measured
-       luminance can reach. The ink rung `--glass-veil-dock` above is the live one. */
+    /* The dock has a colour of its own, from the card (dock/styles/dock.css). */
     --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
     --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
 
@@ -225,15 +211,12 @@
        arms are both translucent mixes kills the page in Playwright WebKit. */
     --glass-edge-plate:      12%;
     --glass-edge-floating:   20%;
-    --glass-edge-dock:       8%;
-    /* The most a dock's folded or held edge takes of the floating one. A number, since `min()`
-       reads it beside a colour's alpha. */
-    --glass-edge-dock-folded: 0.14;
+    --glass-edge-dock:       14%;
     --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
     --glass-border-overlay:  rgb(from var(--foreground) r g b / var(--glass-edge-floating));
     /* The dock is FLOATING chrome over an UNKNOWN backdrop, unlike a content card on
-       the page, so it earns a readable warm-INK hairline. 8% warm ink is still a
-       whisper (`--foreground` H≈56° → a WARM rim, never a gray line). */
+       the page, so it earns a readable warm-INK hairline, one even line all round
+       (dock/styles/dock.css). */
     --glass-border-dock:     rgb(from var(--foreground) r g b / var(--glass-edge-dock));
     --glass-border:          var(--glass-border-quiet);
 
@@ -285,7 +268,6 @@
         --glass-veil-floating: min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
         --glass-veil-overlay:  min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
         --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
-        --glass-veil-dock:    min(var(--glass-veil-base) - 1 * var(--glass-veil-step), var(--glass-bound));
         --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
         --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
         --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));

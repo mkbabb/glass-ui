@@ -336,11 +336,48 @@ for (const [label, viewport] of [
 // stale reservation there shows as the reserved size, not as document scroll.
 interface Frame {
     morphing: boolean;
+    expanded: boolean;
     changed: boolean;
-    reserved: number;
     size: number;
+    /** W-I.8 RU-112: the plate's painted extent on the dock's axis in this frame. */
+    plate: number;
+    /** RU-281 (i): what the glass sheds of the root at its start and its end, on the axis. */
+    shed: [number, number];
     scroll: number;
     client: number;
+}
+
+/**
+ * W-I.8 RU-112: the stale-endpoint clause on the painted plate. Under the carrier the root's
+ * box is the new rest from a travel's first row (RU-22 (a)), so a read of the root can fail
+ * only on a held root; the fault these cells were written for is a box that travels to the
+ * old endpoint after the pane or host changes, and under the carrier that box is the plate.
+ * After the change, the plate's painted extent on each sampled frame never steps by more than
+ * the travel's own largest step, and it lands on the root's rest within 0.5 px. A stale
+ * target shows as the snap at the landing (O-101a's round-1 cure: 586 px).
+ */
+function plateLanding(seq: Frame[]): { travel: number; landing: number; plate: number; size: number; shed: [number, number] } {
+    const rest = seq[seq.length - 1]!;
+    const after = seq.slice(Math.max(0, seq.findIndex((f) => f.changed)));
+    let travel = 0;
+    let landing = 0;
+    for (let i = 1; i < after.length; i++) {
+        const step = Math.abs(after[i]!.plate - after[i - 1]!.plate);
+        if (after[i - 1]!.morphing && after[i]!.morphing) travel = Math.max(travel, step);
+        else if (after[i - 1]!.morphing) landing = Math.max(landing, step);
+    }
+    return { travel, landing, plate: rest.plate, size: rest.size, shed: rest.shed };
+}
+
+function expectPlateLanding(seq: Frame[]): void {
+    const r = plateLanding(seq);
+    expect.soft(r.landing, `the plate lands by a step of ${r.landing.toFixed(1)} px, the travel's largest ${r.travel.toFixed(1)} px`).toBeLessThanOrEqual(r.travel + 0.5);
+    // RU-281 (i): the root keeps the host's room and the glass sheds the leftover, half at each
+    // outer end, so the plate rests at the root less the shed, equal at both ends.
+    const [a, b] = r.shed;
+    expect.soft(Math.min(a, b), `the plate rests inside the root (shed ${a.toFixed(1)}/${b.toFixed(1)} px)`).toBeGreaterThanOrEqual(-0.5);
+    expect.soft(Math.abs(a - b), `the plate rests at ${r.plate} px, the root at ${r.size} px, the shed ${a.toFixed(1)}/${b.toFixed(1)} px`).toBeLessThanOrEqual(0.5);
+    expect.soft(Math.abs(r.plate + a + b - r.size), `the plate is the root less the shed`).toBeLessThanOrEqual(0.5);
 }
 
 type Axis = "horizontal" | "vertical";
@@ -400,11 +437,18 @@ async function driveStaleEndpoint(
                 if (innerWidth !== e.data) return;
                 const el = document.querySelector<HTMLElement>(".glass-dock")!;
                 const root = document.documentElement;
+                const pb = el.querySelector(".dock-plate")!.getBoundingClientRect();
+                const rb = el.getBoundingClientRect();
                 w.__frames.push({
                     morphing: el.hasAttribute("data-morphing"),
+                    expanded: el.classList.contains("expanded"),
                     changed: e.data === to,
-                    reserved: Number.parseFloat(el.style.getPropertyValue("--dock-expanded-px")),
+                    // W-I.8 (RU-22 (a), RU-112): the reservation was `--dock-expanded-px`; under
+                    // the carrier the root's layout box is the new rest from the first row of a
+                    // travel, and the box that travels is the plate.
                     size: vertical ? el.offsetHeight : el.offsetWidth,
+                    plate: vertical ? pb.height : pb.width,
+                    shed: vertical ? [pb.top - rb.top, rb.bottom - pb.bottom] : [pb.left - rb.left, rb.right - pb.right],
                     scroll: vertical ? root.scrollHeight : root.scrollWidth,
                     client: vertical ? root.clientHeight : root.clientWidth,
                 });
@@ -456,25 +500,14 @@ for (const axis of ["horizontal", "vertical"] as const) {
                 const seq = await driveStaleEndpoint(page, axis, from, to, sequence);
                 const rest = seq[seq.length - 1];
                 expect(rest.morphing).toBe(false);
-                if (sequence === "pinned" || sequence === "collapsed") {
-                    const start = seq.find((f) => f.morphing)!;
-                    expect.soft(
-                        Math.abs(start.reserved - rest.size),
-                        `reserved ${start.reserved}px at morph start, settled at ${rest.size}px`,
-                    ).toBeLessThanOrEqual(1);
-                } else {
+                if (sequence === "reversal" || sequence === "mid-expand") {
                     expect(
                         seq.some((f) => f.morphing && f.changed),
                         "the pane changed while the morph ran",
                     ).toBe(true);
-                    const stale = seq.filter(
-                        (f) => f.morphing && f.changed && !(Math.abs(f.reserved - rest.size) <= 1),
-                    );
-                    expect.soft(
-                        stale.length,
-                        `morphing frames after the change reserving other than the settled ${rest.size}px (${[...new Set(stale.map((f) => f.reserved))].join(", ")})`,
-                    ).toBe(0);
                 }
+                // W-I.8 RU-112: the reservation read (the root's box) is restated to the plate.
+                expectPlateLanding(seq);
                 const over = seq.filter((f) => f.scroll > f.client);
                 expect
                     .soft(
@@ -485,6 +518,44 @@ for (const axis of ["horizontal", "vertical"] as const) {
             });
         }
     }
+}
+
+/*
+ * W-I.8 RU-35: master's names stay through 11.2.0 as outputs the carrier writes on the root on a
+ * trigger frame: after an unfold `--dock-expanded-px` is the root's layout extent on the dock's
+ * axis and `--dock-plate-cross-px` its cross extent; after a fold `--dock-collapsed-px` is the
+ * folded extent; each within 0.5 px.
+ */
+for (const axis of ["horizontal", "vertical"] as const) {
+    test(`RU-35 · ${axis} · the outputs read the root's extents after an unfold and after a fold`, async ({ page }) => {
+        await page.setViewportSize(viewport(1440));
+        await page.goto(`/tests-visual/release-10-1-2/harness.html?scene=stale-endpoint&pin=&axis=${axis}`);
+        await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
+        const settled = (p: string) =>
+            page.waitForFunction((q) => {
+                const el = document.querySelector(".glass-dock");
+                return !!el && el.classList.contains(q) && !el.hasAttribute("data-morphing");
+            }, p);
+        const read = () =>
+            page.evaluate((vertical) => {
+                const el = document.querySelector<HTMLElement>(".glass-dock")!;
+                const v = (k: string) => Number.parseFloat(el.style.getPropertyValue(k));
+                const r = el.getBoundingClientRect();
+                return { along: vertical ? r.height : r.width, cross: vertical ? r.width : r.height, expanded: v("--dock-expanded-px"), collapsed: v("--dock-collapsed-px"), plateCross: v("--dock-plate-cross-px") };
+            }, axis === "vertical");
+        const call = (name: string) => page.evaluate((n) => (window as unknown as Record<string, () => void>)[n](), name);
+        await settled("collapsed");
+        await call("__expand");
+        await settled("expanded");
+        const open = await read();
+        expect(Math.abs(open.expanded - open.along), JSON.stringify(open)).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(open.plateCross - open.cross), JSON.stringify(open)).toBeLessThanOrEqual(0.5);
+        await call("__collapse");
+        await settled("collapsed");
+        const folded = await read();
+        expect(Math.abs(folded.collapsed - folded.along), JSON.stringify(folded)).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(folded.plateCross - folded.cross), JSON.stringify(folded)).toBeLessThanOrEqual(0.5);
+    });
 }
 
 // O-101a, 10.1.2 critique b2 D-2. A constant pane wider than the narrow host (scene
@@ -503,17 +574,8 @@ for (const [from, to] of [
             const seq = await driveStaleEndpoint(page, "horizontal", from, to, sequence, "overflow");
             const rest = seq[seq.length - 1];
             expect(rest.morphing).toBe(false);
-            const stale = seq.filter(
-                (f) =>
-                    f.morphing &&
-                    f.changed &&
-                    (sequence !== "collapsed" || f === seq.find((g) => g.morphing)) &&
-                    !(Math.abs(f.reserved - rest.size) <= 1),
-            );
-            expect.soft(
-                stale.length,
-                `morphing frames after the change reserving other than the settled ${rest.size}px (${[...new Set(stale.map((f) => f.reserved))].join(", ")})`,
-            ).toBe(0);
+            // W-I.8 RU-112: the reservation read (the root's box) is restated to the plate.
+            expectPlateLanding(seq);
             const over = seq.filter((f) => f.scroll > f.client);
             expect
                 .soft(
@@ -583,7 +645,7 @@ async function scrollScene(page: Page, width: number, n: number, query = ""): Pr
     await page.waitForTimeout(900);
 }
 
-/** The run's offset, its end, and the seat nearest its centre. */
+/** The run's offset, its end, the seat nearest its centre and where that seat's start edge paints. */
 const restOf = (page: Page) =>
     run(page).evaluate((el) => {
         const port = el.getBoundingClientRect();
@@ -593,14 +655,18 @@ const restOf = (page: Page) =>
             const r = s.getBoundingClientRect();
             return r.width > 0 ? Math.abs((r.left + r.right) / 2 - centre) : Infinity;
         });
-        return { offset: el.scrollLeft, max: el.scrollWidth - el.clientWidth, centred: gaps.indexOf(Math.min(...gaps)) };
+        const centred = gaps.indexOf(Math.min(...gaps));
+        const r = seats[centred].getBoundingClientRect();
+        return { offset: el.scrollLeft, max: el.scrollWidth - el.clientWidth, centred, x: r.left };
     });
 
-/** Widen (or narrow again) or hide a seat of the scene, then read the run's offset in each
- *  of the next `count` frames, after the frame's paint. */
-const framesAfter = (page: Page, act: { grow: number } | { hide: number }, count = 12) =>
+/** Widen (or narrow again) or hide a seat of the scene, then read the run's offset, or where
+ *  the start edge of `seat` paints, in each of the next `count` frames, after the frame's paint.
+ *  The dock eases a change of its seats: the offset and the seats glide together, so what
+ *  holds still in every frame is the seat the run rests on, not the offset. */
+const framesAfter = (page: Page, act: { grow: number } | { hide: number }, count = 12, seat = -1) =>
     page.evaluate(
-        ({ act, count }) =>
+        ({ act, count, seat }) =>
             new Promise<number[]>((resolve) => {
                 const el = document.querySelector<HTMLElement>(".dock-run")!;
                 if ("grow" in act) (window as unknown as { __grow: (i: number) => void }).__grow(act.grow);
@@ -609,17 +675,21 @@ const framesAfter = (page: Page, act: { grow: number } | { hide: number }, count
                 const tick = () =>
                     requestAnimationFrame(() =>
                         setTimeout(() => {
-                            out.push(el.scrollLeft);
+                            const r = el.querySelector(`[data-witness="seat-${seat}"]`)?.getBoundingClientRect();
+                            out.push(r ? r.left : el.scrollLeft);
                             if (out.length < count) tick();
                             else resolve(out);
                         }, 0),
                     );
                 tick();
             }),
-        { act, count },
+        { act, count, seat },
     );
 
-const awayFrom = (frames: number[], offset: number) => frames.filter((f) => Math.abs(f - offset) > 0.5);
+const awayFrom = (frames: number[], at: number, to = at, slack = 0.5) => frames.filter((f) => f < Math.min(at, to) - slack || f > Math.max(at, to) + slack);
+/** Where the start edge of a seat paints. */
+const paintedAt = (page: Page, i: number) =>
+    page.locator(`[data-witness="seat-${i}"]`).evaluate((s) => s.getBoundingClientRect().left);
 
 for (const [width, n, current] of [
     [390, 20, 10],
@@ -639,12 +709,17 @@ for (const [width, n, current] of [
             const before = await restOf(page);
             if (rest === "its current seat") expect(before.centred, "the run rests on its current seat").toBe(current);
             else expect(before.offset, "the run rests at its end").toBe(before.max);
-            const frames = await framesAfter(page, { grow });
+            const held = rest === "its current seat";
+            const seat = held ? current : n - 1;
+            const from = await paintedAt(page, seat);
+            const frames = await framesAfter(page, { grow }, 12, seat);
             await page.waitForTimeout(200);
             const after = await restOf(page);
-            if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+            if (held) expect(after.centred, "after a seat resized").toBe(current);
             else expect(after.offset, "after a seat resized").toBe(after.max);
-            expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+            // At its end a run whose range shortens by 2 px (its window gives way to the plain run)
+            // cannot show the offset it had, so its first frame stands 2 px off.
+            expect(awayFrom(frames, from, held ? from : await paintedAt(page, seat), held ? 0.5 : 2.5), "frames that showed the seat elsewhere").toEqual([]);
         });
     }
 }
@@ -660,11 +735,11 @@ test("O-101 · a run keeps its seat through two resizes a beat apart (390)", asy
     await page.waitForTimeout(400);
     const before = await restOf(page);
     await framesAfter(page, { grow: 2 }, 3);
-    const frames = await framesAfter(page, { grow: 2 });
+    const frames = await framesAfter(page, { grow: 2 }, 12, before.centred);
     await page.waitForTimeout(200);
     const after = await restOf(page);
     expect(after.centred, "after the second resize").toBe(before.centred);
-    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+    expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
 });
 
 // The page hides the seat the run rests on. The run can no longer rest there and keeps its
@@ -684,7 +759,7 @@ test("O-101 · a run keeps its offset when the seat it rests on is hidden (390)"
 });
 
 // The run comes to rest by its own glide, then seat 2 widens: one arrow key on from the
-// seat it rests on, two, or a press on the seat the port cuts. An engine that keeps the
+// seat it rests on, two, or a press on the first seat past the port. An engine that keeps the
 // offset in whole pixels fires no scroll in the glide's last frames, so the rest is read
 // once the glide has landed. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
 // only a beat after a scroll: the run moved a seat back in one frame (365 -> 357 after one
@@ -698,10 +773,11 @@ for (const how of ["one key", "two keys", "a press"] as const) {
                 const port = el.getBoundingClientRect();
                 const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
                 const i = seats.findIndex((s) => s.getBoundingClientRect().right > port.right + 1);
-                return { i, x: port.right - 6, y: (port.top + port.bottom) / 2 };
+                // The run shows whole seats, so no pointer reaches the next one: its click does.
+                (seats[i] as HTMLElement).click();
+                return { i };
             });
             to = cut.i;
-            await page.mouse.click(cut.x, cut.y);
         } else {
             await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
             await page.waitForTimeout(500);
@@ -716,12 +792,13 @@ for (const how of ["one key", "two keys", "a press"] as const) {
             to = from + (how === "two keys" ? 2 : 1);
         }
         await page.waitForTimeout(1500);
-        expect((await restOf(page)).centred, `${how} glided the run to seat ${to}`).toBe(to);
-        const frames = await framesAfter(page, { grow: 2 });
+        const before = await restOf(page);
+        expect(before.centred, `${how} glided the run to seat ${to}`).toBe(to);
+        const frames = await framesAfter(page, { grow: 2 }, 12, to);
         await page.waitForTimeout(200);
         const after = await restOf(page);
         expect(after.centred, "after a seat resized").toBe(to);
-        expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+        expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
     });
 }
 
@@ -747,11 +824,11 @@ for (const width of [390, 393]) {
         await page.waitForTimeout(600);
         const before = await restOf(page);
         expect(before.centred, "the run rests a seat on").toBe(from + 1);
-        const frames = await framesAfter(page, { grow: 2 });
+        const frames = await framesAfter(page, { grow: 2 }, 12, before.centred);
         await page.waitForTimeout(200);
         const after = await restOf(page);
         expect(after.centred, "after a seat resized").toBe(before.centred);
-        expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+        expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
     });
 }
 
@@ -791,11 +868,11 @@ test("O-101 · a resize keeps a run resting where a wheel in a glide's tail left
     // A wheel that reached a landed run is taken by the engine's own snap, and the run still
     // rests on a seat.
     expect(before.centred, "the wheel took the run on").toBeGreaterThan(from + 1);
-    const frames = await framesAfter(page, { grow: 2 });
+    const frames = await framesAfter(page, { grow: 2 }, 12, before.centred);
     await page.waitForTimeout(200);
     const after = await restOf(page);
     expect(after.centred, "after a seat resized").toBe(before.centred);
-    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+    expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
 });
 
 // A phone turns upright under a run whose current seat shares the run's start or its end with

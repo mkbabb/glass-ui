@@ -2,6 +2,7 @@
     .dark-mode-toggle-button {
         --dark-mode-toggle-size: 2.25rem;
         --dark-mode-toggle-padding: 0.375rem;
+        --_toggle-hover: 12%;
         position: relative;
         isolation: isolate;
         appearance: none;
@@ -22,6 +23,15 @@
         transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
+    .dark .dark-mode-toggle-button {
+        --_toggle-hover: 8%;
+    }
+
+    /* In a dock it answers as the seats beside it do. */
+    .glass-dock .dark-mode-toggle-button.dark-mode-toggle-button {
+        --_toggle-hover: var(--dock-hover-step);
+    }
+
     /* The plate: one fill behind the glyph that answers hover, focus and a press, fading in
        as it grows from four fifths. The glyph marks the state, so the plate holds none. */
     .dark-mode-toggle-button::before {
@@ -30,7 +40,7 @@
         inset: 0;
         z-index: -1;
         border-radius: inherit;
-        background: var(--dock-control-hover-bg);
+        background: color-mix(in oklab, var(--foreground) var(--_toggle-hover), transparent);
         opacity: 0;
         scale: 0.8;
         pointer-events: none;

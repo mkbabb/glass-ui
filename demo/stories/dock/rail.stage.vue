@@ -133,7 +133,7 @@ const line = computed(() => {
                         <div class="contents" role="group" aria-label="Sections">
                             <Tooltip v-for="s in SECTIONS" :key="s.id">
                                 <TooltipTrigger as-child>
-                                    <DockControl
+                                    <DockControl data-fill
                                         :active="section === s.id ? true : undefined"
                                         :aria-current="section === s.id ? 'page' : undefined"
                                         :aria-label="s.label"
@@ -215,8 +215,8 @@ const line = computed(() => {
 .rail-crest {
     display: grid;
     place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
+    inline-size: var(--dock-control-size);
+    block-size: var(--dock-control-size);
     font-family: var(--font-display);
     font-size: var(--text-subheading, 1.25rem);
     color: var(--foreground);

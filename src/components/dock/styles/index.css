@@ -9,7 +9,7 @@
  *
  * The dock CSS is composed from src/styles/dock/ cohesive single-axis partials,
  * each under the 500-line bound, @import-ed below in cascade order into the
- * SAME `@layer components` (same layer, same source order → one deterministic
+ * SAME `@layer components.glass` (same layer, same source order → one deterministic
  * cascade):
  * - dock/shell.css — the `.glass-dock` structural skeleton (root,
  *                            morph-clip aperture, grain, vertical-root, shape /
@@ -18,7 +18,6 @@
  * - dock/morph.css — the single-scalar morph chrome + state response
  *                            (--dock-expand-t interp, collapsed/summary, held /
  *                            open).
- *   - dock/adaptive-legibility.css — the darken-over-light self-engage (the
  *                            continuous backdrop-luma tint clamp, the warm-chromatic
  *                            dock ink, the @container light bucket, contrast-color()
  *                            refinement, the frozen-backdrop static arm). Split from
@@ -37,26 +36,19 @@
 
 /* CSS `@import` rules must precede every other rule (a `@property`/`@layer`
    block after an `@import` would render it invalid + dropped). The six partials
-   @import in cascade order; each opens its own `@layer components` so the layered
+   @import in cascade order; each opens its own `@layer components.glass` so the layered
    cascade is preserved bit-for-bit (the carve-isomorphism gate is the witness). */
 @import "./shell.css";
 /* The `#persistent` region + vertical layer-stack body, a partial held
    under the no-god-module 500-line bound. @import-ed IMMEDIATELY
-   AFTER dock/shell.css and BEFORE dock/morph.css, in the SAME @layer components — the
+   AFTER dock/shell.css and BEFORE dock/morph.css, in the SAME @layer components.glass — the
    persistent-region block was the tail of shell.css (disjoint selectors), so the carve
    is isomorphic (same layer, same source order → ZERO visual delta). */
 @import "./shell-regions.css";
-/* The GREENFIELD three-z-layer plate SPINE (L0 `.dock-plate` clip-path
-   lens off `--dock-t` / L1 `.dock-controls` overflow:visible / L2 top-layer). @import-ed
-   AFTER the structural shell + BEFORE morph.css so the plate BASE surface lands first and
-   morph.css's collapsed↔expanded interp (retargeted onto `.dock-plate`) source-order-wins.
-   Splits `.glass-dock`'s triple identity (surface + clip aperture + item container) — the
-   dock-disease terminal cure. */
+/* The dock's shape, its glass and what stands on it. */
 @import "./dock.css";
 @import "./morph.css";
-@import "./adaptive-legibility.css";
 @import "./density.css";
-@import "./shape.css";
 @import "./layers.css";
 @import "./layer-group.css";
 /* The face-swap crossfade: one two-child opacity overlap on per-face `--dock-t`,
@@ -78,85 +70,6 @@
    DEFINITION-ABSENT (decided-terminal, clean break, no alias). The goo `filter:url()`
    stacked over `backdrop-filter` was the prime Safari suspect; it is gone. The V↔H
    swap is the crossfade (`crossfade.css`). */
-/* The [data-cta-pending] CTA-receive landing seat (the static
-   resting-geometry reserve + the plain transition:opacity FLIP reveal). Last in the
-   dock cascade — a net-new surface around the byte-untouched useDockCtaReceive morph. */
-@import "./cta-seat.css";
-/* The dock-as-native-dynamic-search-bar field surface (the
-   active-field tint legibility seam + the `.glass-menu-row` result rows). A net-new
-   surface on a dock that authors the `#search` slot ([2026-08-12 · BK #47 W1
-   SURFACE] ~~`[data-search]`~~); the pill→field morph is the dock's OWN `--dock-morph-t`
-   glide (box-inviolate); CONSUMES the tint seam + the menu-row recipe, re-authors neither. */
-@import "./search.css";
-
-/* The SINGLE morph scalar. The dock morph orchestrator writes it once per frame
-   to the `.glass-dock` root; EVERY morph axis (box size, padding, radius, scale,
-   background/border color, child stagger) is a pure `calc()` read off it — one
-   driver, one clock, on every engine (the View-Transitions collapse fork is
-   retired). `@property`-registered `<number>` so it interpolates COMPOSITED, not
-   discretely (an UNregistered custom property jumps + animates on the main
-   thread). `initial-value:0` = the collapsed-progress floor.
-
-   `inherits:true` (NOT false) — the SOTA inheritance-bomb guard is specifically
-   "never write the scalar to `:root`" (a whole-document subtree recalc per frame
-   over 1300+ elements). The scalar is written LOCALLY on the small `.glass-dock`
-   subtree, and its CONSUMERS are DESCENDANTS (`.dock-layers` sizing, the active
-   pane's child stagger, and `.dock-face-content` clipping) that read it via inheritance, so it MUST
-   inherit. Writing one inheriting var over a ~10–20-element dock subtree is the
-   established local-subtree scalar pattern (a `.dock-layers`-scoped write); the
-   bomb only fires from a `:root` write, which never happens here. The root-chrome
-   reads (padding/bg/border) sit on the same element it is written to. */
-@property --dock-morph-t {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
-}
-
-/* The morph's origin on its axis (O-110), written per element by `useDockExpandedSize`'s
-   `anchor` while `[data-morphing]` is set: on the root, each persistent region and the
-   layers, each in its own box. `inherits: false` because each element's value is in its
-   own coordinates, so a descendant must never read its parent's. Where none is written
-   (a dock with no layout) it is the centre. */
-@property --dock-morph-origin {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 50%;
-}
-
-/* A pane's shift on the morph axis (O-110), written per pane by `anchor`: from where the
-   reserved layout puts the pane to the box it paints, as a percentage of the pane's own
-   box (`translate` resolves it there, so it carries an ancestor `zoom` once in every
-   engine). Non-inheriting, `0px` where none is written. */
-@property --dock-pane-shift {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-/* A persistent region's shift on the morph axis, written by `anchor` for a morph that
-   starts unscaled (a collapse from rest): from where the new posture lays the region out
-   to the box it painted, as a percentage of its own box. The region carries it scaled by
-   `1 - --dock-morph-t`, so it paints that box at the first frame and its rest at the
-   end. Non-inheriting, `0px` where none is written. */
-@property --dock-region-shift {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-/* The plate scalar the `clip-path` visible-extent morph reads. `inherits: false` is
-   LOAD-BEARING (the opposite of `--dock-morph-t`, which MUST inherit to its descendant
-   readers): the plate scalar has NO descendant reader, so un-inherited is correct.
-   `initial-value: 0` = the collapsed-progress floor (the safe resting clip on a
-   non-supporting engine).
-
-   The per-frame writes land on the ROOT `--dock-morph-t`; the plate ALIASES this scalar
-   to it (`--dock-t: var(--dock-morph-t)`, styles/dock.css). */
-@property --dock-t {
-    syntax: "<number>";
-    inherits: false;
-    initial-value: 0;
-}
 
 /* The `@property`-registered dock-scale axis. The
    dock-scale cascade is `--dock-scale: calc(var(--ui-scale) * var(--dock-local-scale,
@@ -174,10 +87,9 @@
    derived axis) so its `calc()` re-resolves per-element when `--dock-local-scale`
    shifts. ADDITIVE ONLY: `initial-value: 1` is the identity, so at the default
    `--dock-local-scale: 1` the resolved `--dock-scale` is unchanged (no
-   rung re-tune); the `@media (pointer: coarse)` re-declare (~~overflow.css~~ —
-   [2026-08-24 · BK #47 W2 SCALE] `density.css`, and it is no longer the
-   `:root`-EQUIVALENT re-resolve: it now re-declares `--dock-scale` to the dock-local
-   IDENTITY `var(--dock-mobile-scale, 1)`, striking the ×1.17 coarse inflation) STAYS,
+   rung re-tune); the `@media (pointer: coarse)` re-declare (density.css, which
+   re-declares `--dock-scale` to the dock-local identity `var(--dock-mobile-scale, 1)`)
+   STAYS,
    and this registration is the complementary non-`:root`-scope thread — a consumer
    `--dock-local-scale` override on a dock scope still re-evaluates the `:root` calc at
    FINE pointer, which is the case this registration was minted for. DOCK_SPRING is
@@ -194,32 +106,7 @@
     initial-value: 1;
 }
 
-/* [2026-08-24 · BK #47 W3 LATTICE] The pitch pair, REGISTERED — and the registration
-   is load-bearing rather than idiomatic. A reader of P and m through
-   `getComputedStyle` gets an UNREGISTERED custom property's substituted but UNCOMPUTED
-   token stream: `--dock-pitch` would hand back the literal string
-   `"calc(var(--dock-seat) + var(--dock-run-gap))"` with nothing to parse a number out
-   of. Declaring the syntax makes the engine resolve the chain to an absolute length at
-   computed-value time, so a reader gets `"48px"` and the modular gate has a real number
-   to be modular about. `<number>` for the pitch COUNT for the same reason.
-
-   Both inherit: the run reads them off the dock root that declares them (run.css), and
-   the vertical dock's `--dock-open-pitches: 2` override must reach its own subtree. The
-   initial values are the safe degenerate case — a zero pitch rather than a NaN on an
-   engine or a test environment that never painted the dock. */
-@property --dock-pitch {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
-
-@property --dock-open-pitches {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 3;
-}
-
-@layer components {
+@layer components.glass {
     :where(
         .glass-dock,
         .dock-layer-tab,
@@ -229,16 +116,7 @@
         .dock-select-trigger,
         .dock-dropdown-trigger
     ) {
-        --dock-motion-fast: var(--duration-fast) var(--ease-standard);
-        --dock-motion-standard: var(--duration-normal) var(--ease-standard);
-        /* The FLIP-fallback timing. `--dock-resize-spring` (the
-           `--spring-dock` linear()) is the single source curve the native
-           View-Transition path ALSO consumes, so the morph is timing-identical
-           across engines. The duration leg re-times off the generic
-           `--duration-normal` onto `--spring-dock-duration`, the row's OWN settle
-           — the clock fence. */
-        --dock-motion-resize: var(--spring-dock-duration) var(--dock-resize-spring);
-
+        --dock-motion-fast: var(--duration-control) var(--ease-standard);
         /* [2026-08-24 · BK #47 W8 MATERIAL] THE RING REGISTER, as an outline's three
            terms. Declared on the same `:where()` group that carries the motion register
            so a dock control gets its ring wherever it is mounted — inside a
@@ -257,7 +135,7 @@
            two-stop `--focus-ring-shadow` this replaces spent its second stop on a
            spread halo the outline gets for free from `outline-offset`. */
         --dock-ring-width: var(--focus-ring-width);
-        --dock-ring-offset: var(--focus-ring-width);
+        --dock-ring-offset: 0px;
         --dock-ring-color: var(--focus-ring-color);
 
         /* [2026-08-28 · BK π-CURE · R2 · owner #47 W8 MATERIAL + W3 LATTICE] THE RING'S
@@ -290,71 +168,5 @@
             .dock-dropdown-trigger
         ) {
         --dock-motion-fast: 0s linear;
-    }
-
-    /* Shared four-state contract — the focus-visible ring + disabled paint are
-       identical across every dock control, so they are expressed ONCE here as a
-       comma group over the control family rather than copied per rule-set. The
-       group keeps full class+pseudo specificity (NOT `:where()`, which would
-       zero the class and let a per-control :hover box-shadow override the focus
-       ring). Per-control transition extensions (the box-shadow fade on
-       focus-visible) stay with their own selectors in dock-controls.css where
-       they differ.
-
-       [2026-08-24 · BK #47 W8 MATERIAL] THE RING LEAVES `box-shadow` FOR `outline`, and
-       the reason is a collision rather than a preference.
-
-       ~~`box-shadow: var(--dock-ring); outline: none;`~~ — `box-shadow` is ONE property
-       and the dock was asking it to carry two independent facts: this focus ring, and
-       every control's own hover/press/selected elevation. A single property cannot hold
-       two states, so whichever rule wins the cascade ERASES the other — which is why the
-       comment above has to explain that the group deliberately keeps class specificity
-       "NOT `:where()`, which would … let a per-control :hover box-shadow override the
-       focus ring". That paragraph is the defect describing its own workaround: the
-       specificity ladder exists to stop a hover from deleting a keyboard user's focus
-       ring, and it only holds until the next control ships a more specific hover.
-
-       `outline` is a DIFFERENT property. It composes with any elevation instead of
-       competing with it, it is what forced-colors mode actually honours (a `box-shadow`
-       ring vanishes entirely under a forced-colors palette — a total loss of focus
-       visibility, not a degraded one), and `outline-offset` seats it OUTSIDE the control
-       box so it never overlaps the glyph it surrounds. The old `outline: none` was
-       therefore not a tidy-up beside the shadow: it was the line that removed the only
-       channel a high-contrast user had.
-
-       THE REGISTER SURVIVES, RE-EXPRESSED. `--dock-ring` was a whole `box-shadow` LIST,
-       which is the only shape a shadow ring can take; an outline takes three separate
-       terms, so the one register becomes the `--dock-ring-{width,offset,color}` trio
-       declared above. A consumer still retunes every dock ring from one place and now
-       retunes each term independently instead of re-authoring a two-stop shadow string.
-       `--dock-ring` itself (`src/styles/tokens/sizing.css:255`) is left standing: it is
-       outside Lane α's fence and `dark-mode-toggle.css:31` still reads it as a fallback.
-       Its orphaning-or-retarget rides the marked addendum with the rest of W8's
-       tokens-file half. */
-    .dock-icon-button:focus-visible,
-    .dock-tab-button:focus-visible,
-    .dock-select-trigger:focus-visible,
-    .dock-dropdown-trigger:focus-visible {
-        outline: var(--dock-ring-width) solid var(--dock-ring-color);
-        outline-offset: var(--dock-ring-offset);
-    }
-
-    /* The ACTIVE SEAT yields to consumer indicator content — a control hosting the
-       consumer's own indicator suppresses the dock ring so that content reads.
-       [2026-08-24 · BK #47 W8 MATERIAL] Re-pointed with the ring: ~~`box-shadow:
-       none`~~ suppressed a ring that no longer rides `box-shadow`, so it would have
-       yielded nothing while still deleting whatever elevation the control carried. A
-       yield must name the property the ring is actually on. */
-    .glass-dock [data-ring-yield]:focus-visible {
-        outline: none;
-    }
-
-    .dock-icon-button:disabled,
-    .dock-tab-button:disabled,
-    .dock-icon-button[aria-disabled="true"],
-    .dock-tab-button[aria-disabled="true"],
-    .dock-trigger[aria-disabled="true"] {
-        opacity: var(--opacity-disabled);
-        cursor: not-allowed;
     }
 }

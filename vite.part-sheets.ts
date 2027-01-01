@@ -42,18 +42,6 @@ function layerOrderOf(foundation: string): string {
     return order[0];
 }
 
-/** The dock's files write their rules in `components` and its tokens on `:root`. This gives them
-    what every other part writes for itself: rules in `components.glass`, and tokens a site's own
-    `:root` beats in either order. The dock's own rename makes it a no-op, and then it goes. */
-function settled(css: string): string {
-    const sheet = postcss.parse(css);
-    sheet.walkAtRules("layer", (layer) => {
-        if (layer.nodes && layer.params.trim() === "components") layer.params = "components.glass";
-    });
-    for (const node of sheet.nodes) if (node.type === "rule" && node.selector === ":root") node.selector = ":where(:root)";
-    return sheet.toString();
-}
-
 /** A part's file with its own relative `@import`s written in place. */
 const flat = (path: string): string =>
     readFileSync(path, "utf8").replace(/^@import\s+["'](\.[^"']+)["'];/gm, (_match, ref: string) => flat(resolve(dirname(path), ref)));
@@ -86,7 +74,7 @@ export function partSheets(): Plugin[] {
             load(id) {
                 if (!isPartFile(id) || !isBare(id)) return null;
                 const path = id.split("?", 1)[0];
-                const css = filled(partOf(path) === "dock" ? settled(flat(path)) : flat(path), defaults);
+                const css = filled(flat(path), defaults);
                 return `${layerOrderOf(foundation)}\n@reference "${foundation}";\n${css}`;
             },
             // A template's `<style>` block, which Vue has read and nothing has compiled.

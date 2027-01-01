@@ -57,14 +57,13 @@
 
    ONE TEST FOR A PUBLIC VALUE NAMED FOR A SHAPE. A value whose name names a shape,
    and whose own documentation defines it by that shape, means that shape: it keeps
-   it, and a new shape for it waits for a major (the dock's `shape="pill"`, Avatar's `shape="circle"`). A value named for a material, a role or
+   it, and a new shape for it waits for a major (Avatar's `shape="circle"`). A value named for a material, a role or
    a content means that, and its corner is one of its looks, which a minor may move
    (`.glass-capsule`, SegmentedTabs' `variant="pill"`, the Chip's `icon` and `cell`,
    Avatar's `shape="square"`, which reads `--radius-media`).
 
-   DOCKS. A dock's corner is set by its `shape`, and each shape's rest reads its own
-   token: `pill` the stadium, bounded by `--radius-dock`; `rounded` `--radius-card`;
-   `card` `--radius-dock-card`. A pill dock's scrolled edge cuts to `--radius-card`.
+   DOCKS. A dock of one line is a capsule at whatever height it stands, and one of more lines
+   keeps one row's end (components/dock/styles/dock.css). No token sets it.
 
    `--radius-pill` is `1rem`. The engine clamps a radius to half the box's shorter
    side, so a box 32px tall or less renders a full stadium and a 44px box renders
@@ -93,17 +92,8 @@
    The canon DOCUMENTS the relay as the law; it does not re-mint it.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* TAILWIND'S SCALE IS TAILWIND'S. Glass gives no `--radius-*` size a value of its own, so a
-   site's `rounded-lg` is 0.5rem. The dock's sheets read four of the sizes, and a component's
-   sheet reaches a page without Tailwind scanning it, so Tailwind would leave those four off
-   the root. They are kept here as Tailwind declares them: its own values, `default`, so any
-   theme a site writes wins. */
-@theme default static {
-    --radius-xs: 0.125rem;
-    --radius-sm: 0.25rem;
-    --radius-lg: 0.5rem;
-    --radius-3xl: 1.5rem;
-}
+/* TAILWIND'S SCALE IS TAILWIND'S. Glass declares no `--radius-*` size and reads none, so a
+   site's `rounded-lg` is Tailwind's 0.5rem. */
 
 /* Radius primitives — leading plain @theme (declared before the inline aliases
    reference them; see the order note above).
@@ -145,14 +135,6 @@
     /* The field corner: the control corner, bounded at the pill, as glass's own fields
        draw it at their element (_shared/field/control.css). */
     --radius-field:   min(var(--radius-control), var(--radius-pill));
-    /* The dock rests as a capsule: its corner is half its cross extent in every
-       posture (a stadium open, a circle collapsed square, a capsule collapsed wide), so
-       the morph between postures changes no silhouette. A host that wants the bar
-       corner sets `--radius-dock: 1rem` on itself. */
-    --radius-dock:    var(--radius-stadium);
-    /* The big-dock card shell's default (comfortable-density) radius.
-       The density-scaled --dock-card-radius (dock.css) resolves through this. */
-    --radius-dock-card: var(--radius-3xl);
     /* `--radius-tooltip` IS DELETED — clean break, no alias (#89 W-OVERLAY,
        D-14). It aliased a raw 0.625rem root, so the family carried THREE corners: menu/panel 16, plate 12, hint
        10. A hint is a small plate, not a control: its corner is
@@ -218,7 +200,6 @@
        net-negative; the round policy is identical, expressed structurally not by a
        dead token). A consumer wanting a squircle card mints its own alias and adds
        the surface to squircle.css's @supports block. */
-    --corner-shape-bigdock: superellipse(var(--corner-k-squircle));
     /* `--corner-shape-dialog` RETIRED (F6 = A'): the centred dialog stays on the plain
        ROUND contract, on Chrome and Safari alike, so one modal silhouette ships to every
        engine rather than two. (The earlier "imperceptible at the 16px dialog radius"

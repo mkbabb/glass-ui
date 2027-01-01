@@ -24,16 +24,21 @@ import { playSpring, type SpringPlayback, type SpringPlayProperty } from "../../
 import { restingAnchor } from "./anchor";
 import { readOrigin, type OriginBox, type OriginSource } from "./origin";
 
-const GROW_KEY: InjectionKey<() => boolean> = Symbol("glass-grow");
+const GROW_KEY: InjectionKey<() => boolean | undefined> = Symbol("glass-grow");
 const ORIGIN_KEY: InjectionKey<() => OriginSource | undefined> = Symbol("glass-grow-origin");
 /** Each root says whether its own plate grows, so a menu inside a grown panel keeps its own. */
-export function provideGrow(on: () => boolean, origin: () => OriginSource | undefined = () => undefined): void {
-    provide(GROW_KEY, on);
+export function provideGrow(asked: () => boolean | undefined, origin: () => OriginSource | undefined = () => undefined): void {
+    provide(GROW_KEY, asked);
     provide(ORIGIN_KEY, origin);
 }
 /** What its site says it grows from, in place of its trigger. */
 export const useGrowOrigin = (): (() => OriginSource | undefined) => inject(ORIGIN_KEY, () => undefined);
-export const useGrows = (): (() => boolean) => inject(GROW_KEY, () => false);
+/** Whether the plate a trigger opens grows: as its root was told, and where it was told nothing,
+ *  if the trigger stands in a dock. */
+export const useGrows = (): ((trigger: Element | null | undefined) => boolean) => {
+    const asked = inject(GROW_KEY, () => false);
+    return (trigger) => !!trigger && (asked() ?? trigger.closest(".glass-dock") !== null);
+};
 
 /** The glass a plate is drawn as first. */
 export interface Lender {
@@ -72,7 +77,7 @@ export function lenderOf(trigger: HTMLElement): Lender {
         ![...dock.querySelectorAll(OTHERS)].some(
             (c) => c !== trigger && !trigger.contains(c) && !c.closest("[inert]") && c.getClientRects().length > 0,
         );
-    const glass = alone ? ([...dock.children].find((c) => c.matches(".dock-plate, .dock-glass")) as HTMLElement | undefined) ?? null : null;
+    const glass = alone ? ([...dock.children].find((c) => c.matches(".dock-glass")) as HTMLElement | undefined) ?? null : null;
     const el = glass ? dock! : trigger;
     const box = restingAnchor(el)!.getBoundingClientRect();
     const end = Math.min(box.width, box.height) / 2;
@@ -172,6 +177,9 @@ function picture(trigger: HTMLElement, rest: OriginBox, ground: boolean): Pictur
         for (const name of ["width", "height", "color", "stroke-width", "flex-shrink"])
             now[i]!.style.setProperty(name, style.getPropertyValue(name));
     });
+    // What the thing's own place keeps hidden, as a dock does a menu's arrow, no rule hides here.
+    const [parts, drawn] = [trigger, ghost].map((el) => el.querySelectorAll<HTMLElement>(":not(svg *)"));
+    parts!.forEach((part, i) => getComputedStyle(part).display === "none" && (drawn![base ? i + 1 : i]!.style.display = "none"));
     for (const el of ghost.querySelectorAll("[id]")) el.removeAttribute("id");
     const wear = ([ground, ink, deep, depth, ...inks]: Look) => {
         Object.assign(ghost.style, { backgroundColor: ground, color: ink });

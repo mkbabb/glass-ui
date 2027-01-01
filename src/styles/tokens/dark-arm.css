@@ -285,15 +285,8 @@
        read the same de-emphasis over an already-dark page: 40% against light's 50%. */
     --glass-focus-veil-dim: color-mix(in oklab, var(--glass-plate-overlay) 40%, transparent);
 
-    /* The dock control's state fills, DARK arm (the light arm is tokens/sizing.css). A
-       hover, press or selected seat moves away from the plate, so in dark it lifts
-       toward the foreground instead of reading the deeper veil ink, which would draw the
-       seat darker than the plate it sits on. Hover, press and selected climb in that
-       order, as the light ladder does. */
-    --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 8%, transparent);
-    --dock-control-press-bg: color-mix(in oklab, var(--foreground) 11%, transparent);
-    --dock-control-active-bg: color-mix(in oklab, var(--foreground) 14%, transparent);
-    --dock-layer-switcher-active: var(--glass-plate-floating);
+    /* A dock seat's hover, in per cent of the ink (the light arm is tokens/glass.css). */
+    --dock-hover-step: 5%;
 
     /* The surface-aware FOREGROUND register, DARK arm (the N13
        whisper collapse where it bites hardest). The dark page-muted --neutral-5 (L62,
@@ -361,12 +354,13 @@
     --hairline-catch-light: inset 0 0 0 0.5px color-mix(in srgb, var(--foreground) 10%, transparent);
     --glass-edge-plate: 14%;
     --glass-edge-floating: 16%;
-    --glass-edge-dock-folded: 0.16;
+    --glass-edge-dock: 16%;
     --glass-border-wash: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
     --glass-border-quiet: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
     --glass-border-resting: rgb(from var(--foreground) r g b / var(--glass-edge-plate));
     --glass-border-floating: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
     --glass-border-overlay: rgb(from var(--foreground) r g b / var(--glass-edge-floating));
+    --glass-border-dock: rgb(from var(--foreground) r g b / var(--glass-edge-dock));
     --glass-hairline: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent);
 
     /* The capsule's warm floor, DARK peer. The light arm's `oklch(0.88 0.1 75)` is a

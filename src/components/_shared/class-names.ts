@@ -225,7 +225,7 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
     // (`none|sm|md|lg|xl|2xl|3xl|full` + bare sides), which had two holes:
     //   1. every ROLE utility Tailwind emits from a `--radius-*` theme key
     //      (`rounded-card`, `rounded-pill`, `rounded-surface`, `rounded-control`,
-    //      `rounded-mark`, `rounded-dock-card`, `rounded-media`, `rounded-xs`, …)
+    //      `rounded-mark`, `rounded-media`, `rounded-xs`, …)
     //      matched nothing, so it never conflicted — a consumer's `rounded-card`
     //      and a recipe's `rounded-surface` BOTH survived `cn()` and the winner was
     //      decided by stylesheet order, not call order. That is the O-7 defect:

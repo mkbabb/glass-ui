@@ -45,11 +45,8 @@
          PopperArrow / submenu / Select-scroll that does NOT portal-to-body paints
          PAST the rounded corner and a clip would SEVER it (the Popper-arrow-
          survives cell).
-       • EXCLUDED — the 4 DOCK CONTROLS (`.dock-icon-button`/`.dock-tab-button`/
-         `.dock-select-trigger`/`.dock-dropdown-trigger`) carry NO clip: the
-         freed cross-axis + the 1.1× hover plate + the
-         `--dock-control-safe-inset` must stay un-clipped (proof:dock-plate-
-         clearance).
+       • EXCLUDED — a dock and its seats: a lens lifted from the row stands out past
+         the dock's edge.
 
        `contain: paint` clips DESCENDANTS only — the surface's OWN rim / drop-
        shadow / focus-ring is NOT clipped (device-verified). It is PAINT-only

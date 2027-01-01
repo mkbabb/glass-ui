@@ -1,9 +1,8 @@
 // The search engine's matching, as a site with a few hundred things to find reads it:
 // a floor, a word's start before scattered letters, a query across the fields, one
-// wrong letter forgiven in a long word, positions in every field, and the ghost text
-// completing a word.
+// wrong letter forgiven in a long word, and positions in every field. The ghost text
+// that completed a word was the dock's search, which is deleted with its slot.
 import { afterEach, describe, expect, it } from "vitest";
-import { nextTick, ref } from "vue";
 import {
     buildIndex,
     clearSearchCache,
@@ -12,9 +11,6 @@ import {
     searchIndex,
 } from "@glass/composables/search/match";
 import type { SearchableItem } from "@glass/composables/search/types";
-import { useDockSearch } from "@glass/components/dock/composables/useDockSearch";
-import { useDockState } from "@glass/components/dock/composables/useDockState";
-import { mountComposable } from "../../utils/mountComposable";
 
 afterEach(() => clearSearchCache());
 
@@ -128,32 +124,5 @@ describe("one wrong letter in a long word", () => {
 
     it("forgives nothing in a short word", () => {
         expect(matchText("caek", "cake")).toBeNull();
-    });
-});
-
-describe("the ghost text", () => {
-    it("completes the word the query begins", async () => {
-        const items = [item("ingress", "The Ingress", "", "venue")];
-        const { result, unmount } = mountComposable(() =>
-            useDockSearch({ dockState: useDockState({ rootEl: ref(null) }), items, debounceMs: 0 }),
-        );
-        result.fuzzy.query.value = "ing";
-        await nextTick();
-        await nextTick();
-        expect(result.autocompleteText.value).toBe("ress");
-        result.fuzzy.query.value = "the in";
-        await nextTick();
-        await nextTick();
-        expect(result.autocompleteText.value).toBe("gress");
-        // A word the query already holds is not completed again.
-        result.fuzzy.query.value = "the t";
-        await nextTick();
-        await nextTick();
-        expect(result.autocompleteText.value).toBe("");
-        result.fuzzy.query.value = "the i";
-        await nextTick();
-        await nextTick();
-        expect(result.autocompleteText.value).toBe("ngress");
-        unmount();
     });
 });

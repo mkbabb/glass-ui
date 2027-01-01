@@ -1,9 +1,81 @@
 # Changelog
 
-## 12.0.0 — the date is set at the tag
+## 12.0.0 — not yet dated
 
-A major on 11.6.1. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
+A major on 11.7.0: the look is 11.7.0's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
+
+### The dock
+
+The dock is drawn again. MIGRATION.md's _The dock_ moves a site, and lists every name that left.
+
+- **One layer of glass.** A dock's plate, its capsule's plate and the seam between them are one
+  `.dock-glass`, cut to one outline drawn round every piece, so one blur serves the group. It is
+  the card's colour at 80% in light and 78% in dark over a 10px blur, which `--dock-strength` sets,
+  with one even line inside its edge, 14% of the ink in light and 16% in dark (`--glass-edge-dock`).
+  It has no shadow, rim or highlight.
+- **A dock of one line is a capsule** in every state, and `shape` is gone. One of more lines keeps one
+  row's round end.
+- **It opens and folds as one shape.** The glass travels from the outline it has to the outline it
+  gets, on the browser's own animation clock; the dock's box takes its new size once. Turned round
+  part way, it goes on from where it is drawn. The capsule parts from the dock through a neck and
+  joins it the same way, and its icons fade where they stand.
+- **The lens.** Press the chosen place, or press any place and slide: the mark lifts 6px past the
+  bar, shows what it covers 1.15 times larger, follows the hand and presses the place it lands on,
+  once. It is on by default; `:lens="false"` turns it off. It needs `aria-current` on the seat of
+  the page you are on.
+- **The chosen seat** is a soft fill of the ink. Its word and icon take the full ink and a heavier
+  stroke, and the places beside it stand at 70%. It no longer opens to its name. `--seat-tone`, on a
+  seat or the dock, colours the chosen seat's icon alone.
+- **A seat answers a press by its fill**, as the rest of glass does, and keeps its size. It shrank to
+  96%. It carries `data-glass-press` while it is pressed.
+- **What a dock opens grows from it, with nothing written.** A `Popover`, a `DropdownMenu` or a `Select`
+  whose trigger stands in a dock opens from the glass that holds it and goes back into it.
+  `:grow="false"` opens it beside its trigger. Outside a dock `grow` is still asked for.
+- **What a dock opens holds it open** by itself: a menu, a select, a popover, a dialog or a sheet.
+  `Popover`'s `keep-dock-open` is gone.
+- **A dock a hover opened folds 2.4s after the pointer leaves it.** One a finger's tap opened folds
+  after 6s (`--dock-linger`), where a tap used to pin it open. One a mouse's click opened stays
+  open, as before, until a press outside, Escape or `collapse()`.
+- **A press outside folds the dock even while `keepOpen()` holds it.** A hold now answers the wait
+  after a leave, and nothing else.
+- **A dock that focus opened and that folded by itself** under a resting pointer opens again when the
+  pointer moves inside it.
+- **A capsule takes no press while its dock opens**, after a press as after a hover, until the
+  opening ends or the pointer moves 6px.
+- **A side dock folds round the chosen place**, where that place stands, and opens from it; the other
+  icons fade where they are, and the folded dock keeps its open length in your layout. It shows whole
+  seats only. Opened by a key, it gives the focus to the chosen place. One with `#persistent` or
+  `#persistent-end` folds to its own box.
+- **A folded dock with nothing to show shows three dots.** It was an empty circle.
+- **A menu's trigger draws an arrow** in a dock's row, as a select's does: `DockTrigger` with
+  `for="dropdown"`.
+- **A count on a seat takes no width:** put it in an element with `data-count`. It stands on the seat's
+  corner, and the seat and its icon keep their sizes.
+- **Places inside a wrapper with `display: contents` are the dock's.** They count in its fit, take its
+  arrow keys and one Tab stop, and carry the mark and the lens. The wrapper was one place before.
+- **A strip in a dock** has its mark and its words in the dock's ink, as the seats beside it do, and a
+  dark toggle there takes the dock's hover step.
+- **`ControlsDock`**, new: a corner dock for up to six controls. With two or more it folds, and
+  `#collapsed` is its icon. **`DockOutlet`**, new: it puts a page's controls in a dock elsewhere in the
+  tree, with the dock's context.
+- **`data-route-chrome`**, new, on a bar two pages share: `routeTransition()` names the bar for the
+  change and takes the name off after. A name held at rest shuts the page out of a frosted bar.
+- **The lens has a stylesheet of its own**, `@mkbabb/glass-ui/styles/lens`, which a strip and a dock
+  both load. A page that takes its CSS without the scripts adds it beside `styles/tabs` or `styles/dock`.
+
+Known faults:
+
+- A side dock with a `#persistent` or `#persistent-end` folds round that part, so its buttons travel
+  with the glass and come back. In a 440px window, with a divider as well, its last icon is cut.
+- A dock folded by your code as the lens lands, and opened again within about 0.1s, draws the lens
+  beside its place for some 70ms.
+- A drag of the lens works out styles in every frame: 3.5ms a frame on a dock.
+- A side dock in a 440px box shows one place at a time, so the lens lifts from that place alone.
+- A letter that crosses the lens's rim is cut there.
+- On a dark page the dock's glass goes a shade darker as its panel opens, in the first moving frame,
+  and comes back over the last 60px of the close.
+- The dock's parting from its capsule, and the growing, have not been read in Safari on a phone.
 
 ### Stylesheets
 
@@ -16,7 +88,6 @@ write in its place, and there are no aliases.
 - **Your `@theme` reaches the parts by the names Tailwind and glass's faces and radii use** (`--font-sans`, `--font-weight-medium`, `--radius-control`). For a name that glass maps to a token, such as `--color-primary`, set the token. MIGRATION.md has the list.
 - **Nineteen more entries need a CSS loader in plain Node**, `/button`, `/card`, `/dock` and `/menu` among them, because their scripts import their stylesheets. Bundlers need nothing. MIGRATION.md names them all and gives the loader.
 - A disclosure's text keeps its own leading (1.4) on every page. A page whose Tailwind had not met the theme value inherited its parent's.
-- A dock's dropdown trigger keeps its corner while it has the keyboard's focus. It took the control corner before.
 - With more contrast, an invalid control that is also chosen keeps its red edge. The chosen edge took it.
 - In forced colours a selected DataTable card draws its edge in the system's highlight colour. The focus ring's rule came later and took it.
 
@@ -60,19 +131,18 @@ write in its place, and there are no aliases.
 
 - **A press is tone.** A Button, a menu's row, a Chip, a toggle's item, a Select's button, a table's
   header, an Accordion's header and a Toast's action lay one thin layer over their
-  fill and under their words, and keep their size. In 11.6.1 a Button, a Card, a Checkbox, a Radio and
+  fill and under their words, and keep their size. In 11.7.0 a Button, a Card, a Checkbox, a Radio and
   a Switch shrank. The layer is glass's own, so a control whose background a site has set answers too.
   By pointer, finger or key it fades in and out, and it shows for at least 120 ms on a tap. Under Reduce Motion it
-  is the same. A dock's seats keep the press they had. In forced colours a press draws nothing; a
+  is the same. In forced colours a press draws nothing; a
   Button shrank there.
 - **Parts that showed nothing under a finger answer now**: a Select's button and its two scroll ends,
   a Toast's close, a Chip's remove button, a tab, a table's sort header and a row that can be chosen.
   A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
 - **A press lets go in WebKit when it turns into a drag.** A control whose words were part of a
   selection stayed pressed until the next press, since WebKit sends no release for a drag.
-- **Removed:** `useLiquidPress` with its two types, `tap-squish`, `--scale-press` and
-  `--scale-press-sm`. `--scale-press-dock` is still declared, at 0.96, for the dock's seats, and
-  `--scale-hover` is as it was.
+- **Removed:** `useLiquidPress` with its two types, `tap-squish`, `--scale-press`,
+  `--scale-press-sm` and `--scale-press-dock`. `--scale-hover` is as it was.
 - A page that imports `/button` alone loads 9,688 bytes gzipped, from 13,607 before the press moved
   out of script.
 - **The light that followed the pointer is removed**: `vSpecular`, `createSpecularWriter`,
@@ -103,7 +173,7 @@ write in its place, and there are no aliases.
 - **Coloured words hold on a menu's rows.** In dark, `--primary`, `--destructive`, `--info`, `--success`
   and `--warning` are lifted in their own hue on the row you are on, in a menu, a Select's list and a
   Command, whatever the list stands on. `--primary` and `--info` are lifted in a menu, a popover and a
-  hint as well, where only the red was. On 11.6.1 `--primary` read 3.9:1 in a dark menu over a white
+  hint as well, where only the red was. On 11.7.0 `--primary` read 3.9:1 in a dark menu over a white
   page and 3.1:1 on the row you were on. Each reads 4.5:1 or more now. In light they are as they were, and
   `--success`, `--warning` and `--info` are for marks there: they read 3.4:1 on a card.
 - **A Badge or a fill on a row takes its words with it.** Where a row moves one of the five colours it
@@ -195,6 +265,7 @@ write in its place, and there are no aliases.
   their own size to say `data-shape="bar"`, which has drawn nothing since 11.5.0.
 - **`rounded` is 4 px, `rounded-lg` 8 px and `rounded-xs` 2 px**, as Tailwind has them. Glass
   drew 10, 10 and 4. `--shadow-sm` to `--shadow-2xl` are Tailwind's too, where glass cleared them.
+  Glass declares none of these sizes.
 - **`Chip` says what it does with booleans**: `selectable`, `removable`, `action`. One Chip
   can now be both selected and removed, as two buttons side by side with one ring round the
   whole Chip when its label has focus. More contrast and forced colours mark it once too.
@@ -237,7 +308,7 @@ write in its place, and there are no aliases.
 
 - **`side` takes `start` and `end`** in place of `left` and `right`, so in a right-to-left page a
   Sheet comes from the other edge. The default is `end`, the right edge of a left-to-right page. A
-  Sheet opens, is dragged and closes as it did in 11.6.1.
+  Sheet opens, is dragged and closes as it did in 11.7.0.
 - **An overlay opened inside a web component keeps its look in a native popover or dialog.** Where
   the box is part of another component, or is the component itself, the overlay is drawn with the
   button that opened it, in the shadow tree where glass's stylesheet is. It lost its plate, or could
@@ -255,6 +326,11 @@ write in its place, and there are no aliases.
   `CardCorner`.
 
 MIGRATION.md has the line to write for each.
+
+### Stops on a Slider
+
+- **`stops` stays off by default.** 11.6.0's notes said 12.0.0 would make `"auto"` the default, and that
+  is withdrawn: a Slider with a `step` looks as it did. Ask for the dots with `stops="auto"`.
 
 ### Overlays
 
@@ -407,7 +483,6 @@ Both are off until you ask.
   stop to stop. `stops="auto"` does it where `step` cuts the range into 16 stops or fewer, `stops`
   whatever the count, and `stops="fill"` spreads the stops over the row. In a row too narrow for the dots
   the Slider draws none and still snaps. `marks` draws nothing beside them, and a spectrum takes no stops.
-  12.0.0 makes `"auto"` the default; `:stops="false"` will keep a Slider as it is.
 - **A stop can carry a mark or a word.** The `stop` slot (`value`, `index`, `passed`, `current`) puts a
   mark of up to 12, 16 or 20px in the dot's seat, and `currentColor` in it turns as a dot does. The `word`
   slot (`value`, `index`, `current`) sets a word under the stop of a horizontal Slider. Give `valueText`

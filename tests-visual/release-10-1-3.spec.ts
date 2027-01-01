@@ -16,6 +16,13 @@
 // rest itself.
 import { expect, test, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
+import { installPaintReads } from "./dock-paint";
+
+// W-I.8 (RU-22 (a)): the dock paints on its plate; the root is its layout box, from the
+// first row of a travel the new posture's. Every box read as "the dock" is the plate's, and
+// a seat's visible box is cut by its lane's inset clip as well as by overflow.
+test.beforeEach(({ page }) => installPaintReads(page));
+const PLATE = ".glass-dock > .dock-plate";
 
 type W = {
     __ready?: boolean;
@@ -26,6 +33,9 @@ type W = {
 type Box = { left: number; right: number; top: number; bottom: number };
 type Frame = {
     morphing: boolean;
+    /** The frame's time from the recording's start, and the root's box (RU-276). */
+    t: number;
+    root: Box;
     dock: Box;
     edit: Box;
     summary: Box;
@@ -91,6 +101,7 @@ async function record(page: Page, ms: number): Promise<void> {
             const w = window as unknown as W;
             w.__frames = [];
             const dock = document.querySelector<HTMLElement>(".glass-dock")!;
+            const plate = dock.querySelector<HTMLElement>(":scope > .dock-plate")!;
             const edit = document.querySelector<HTMLElement>(sel)!;
             const summary = document.querySelector<HTMLElement>('[data-witness="summary"]')!;
             const box = (el: Element): Box => {
@@ -101,7 +112,9 @@ async function record(page: Page, ms: number): Promise<void> {
             const tick = () => {
                 w.__frames.push({
                     morphing: dock.hasAttribute("data-morphing"),
-                    dock: box(dock),
+                    t: performance.now() - t0,
+                    root: box(dock),
+                    dock: box(plate),
                     edit: box(edit),
                     summary: box(summary),
                     collapsed: (w as unknown as { __collapsedAt?: number }).__collapsedAt !== undefined,
@@ -170,7 +183,7 @@ for (const [width, cell] of [
                 page,
             }) => {
                 await open(page, anchor);
-                const rest = await rect(page, ".glass-dock");
+                const rest = await rect(page, PLATE);
                 const seat = await rect(page, EDIT);
                 const x = (seat.left + seat.right) / 2;
                 const y = (seat.top + seat.bottom) / 2;
@@ -390,7 +403,7 @@ for (const anchor of ["right", "left", "bottom", "top"] as const) {
             await page.waitForTimeout(1300);
             await expect(page.locator(".glass-dock")).toHaveClass(/expanded/);
             await expect(page.locator(".glass-dock")).not.toHaveAttribute("data-morphing");
-            const expanded = await rect(page, ".glass-dock");
+            const expanded = await rect(page, PLATE);
             await record(page, 1600);
             // The click-away: a press outside the dock collapses it at once.
             await page.mouse.move(4, 700);
@@ -398,7 +411,7 @@ for (const anchor of ["right", "left", "bottom", "top"] as const) {
             await page.mouse.up();
             await page.waitForTimeout(1700);
             const all = await frames(page);
-            const settled = await rect(page, ".glass-dock");
+            const settled = await rect(page, PLATE);
             const morph = all.filter((f) => f.morphing);
             expect(morph.length, "the click-away armed a morph").toBeGreaterThan(3);
             expect(all.at(-1)!.morphing, "the morph settled").toBe(false);
@@ -480,6 +493,11 @@ for (const anchor of ["right", "left", "bottom"] as const) {
                     f.summary.top < f.dock.top - 1 ||
                     f.summary.bottom > f.dock.bottom + 1,
             );
+            // W-I.8 RU-110: a failing frame is kept with its numbers, the witness of its fault.
+            test.info().annotations.push({
+                type: "outside",
+                description: JSON.stringify(outside.map((f) => ({ frame: after.indexOf(f), of: after.length, summary: f.summary, dock: f.dock }))),
+            });
             expect(outside.length, "frames whose summary glyph paints outside the plate").toBe(0);
             expect(
                 boxDistance(after.at(-1)!.summary, settled),
@@ -489,31 +507,42 @@ for (const anchor of ["right", "left", "bottom"] as const) {
     });
 }
 
-// D-3: under `prefers-reduced-motion: reduce` the morph jumps (useDockSpring): no frame
-// paints a box between the two rests. `reducedMotion` is a context option, not a test
-// option: `test.use({ reducedMotion })` is ignored without a word and the page reads
-// no-preference, which is how critique-1 saw a 530 ms morph. Under a real reduce the
-// morph jumps on 10.1.2 and on 10.1.3; the cell guards that.
+// D-3: under `prefers-reduced-motion: reduce` nothing travels on the dock spring. Restated by the
+// dock redesign (RU-276, RU-278): the root's box lands in its new size at once, and the glass
+// eases to it over the reduced clock while the faces fade, so the plate's frames between the
+// two rests all fall within 150 ms and one frame of its first move. `reducedMotion` is a
+// context option, not a test option: `test.use({ reducedMotion })` is ignored without a word
+// and the page reads no-preference, which is how critique-1 saw a 530 ms morph.
 test.describe("10.1.3 · 390 · reduced motion", () => {
     test.use({ viewport: { width: 390, height: 844 }, contextOptions: { reducedMotion: "reduce" } });
-    test("D-3 · under reduced motion the expand jumps to its rest", async ({ page }) => {
+    test("D-3 · under reduced motion the expand's box lands at once and its glass eases on the reduced clock", async ({ page }) => {
         await open(page, "right");
         expect(
             await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
             "the page reads reduce",
         ).toBe(true);
-        const rest = await rect(page, ".glass-dock");
+        const rest = await rect(page, PLATE);
+        const restRoot = await rect(page, ".glass-dock");
         const { x, y } = mid(await rect(page, SUMMARY));
         await record(page, 900);
         await page.mouse.move(x, y);
         await page.waitForTimeout(1000);
         const all = await frames(page);
-        const settled = await rect(page, ".glass-dock");
+        const settled = await rect(page, PLATE);
+        const settledRoot = await rect(page, ".glass-dock");
         expect(boxDistance(rest, settled), "the hover expanded the dock").toBeGreaterThan(10);
+        const rootBetween = all.filter(
+            (f) => boxDistance(f.root, restRoot) > 0.5 && boxDistance(f.root, settledRoot) > 0.5,
+        );
+        expect(rootBetween.length, "frames whose root box lies between its two rests").toBe(0);
+        const gaps = all.slice(1).map((f, i) => f.t - all[i]!.t).sort((a, b) => a - b);
+        const frame = gaps[gaps.length >> 1] ?? 17;
+        const first = all.findIndex((f) => boxDistance(f.dock, rest) > 0.5);
         const between = all.filter(
             (f) => boxDistance(f.dock, rest) > 0.5 && boxDistance(f.dock, settled) > 0.5,
         );
-        expect(between.length, "frames that paint a box between the two rests").toBe(0);
+        const span = between.length ? between.at(-1)!.t - all[first]!.t : 0;
+        expect(span, `the glass eases between the rests for ${span.toFixed(1)} ms (frame ${frame.toFixed(1)} ms)`).toBeLessThanOrEqual(150 + frame);
     });
 });
 
@@ -678,17 +707,7 @@ async function recordSpill(page: Page, ms: number): Promise<void> {
         const dock = document.querySelector<HTMLElement>(".glass-dock")!;
         const plate = dock.querySelector<HTMLElement>(":scope > .dock-plate")!;
         const seen = [...dock.querySelectorAll<HTMLElement>("[data-witness]")];
-        const visible = (el: HTMLElement) => {
-            const r = el.getBoundingClientRect();
-            let [l, t, rr, b] = [r.left, r.top, r.right, r.bottom];
-            for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
-                const cs = getComputedStyle(a);
-                const box = a.getBoundingClientRect();
-                if (cs.overflowX !== "visible") [l, rr] = [Math.max(l, box.left), Math.min(rr, box.right)];
-                if (cs.overflowY !== "visible") [t, b] = [Math.max(t, box.top), Math.min(b, box.bottom)];
-            }
-            return { l, t, r: rr, b };
-        };
+        const visible = (el: HTMLElement) => window.__visibleBox(el);
         const opacity = (el: HTMLElement) => {
             let o = 1;
             for (let q: HTMLElement | null = el; q && q !== dock.parentElement; q = q.parentElement) {

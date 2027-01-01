@@ -1,156 +1,108 @@
+// What a dock says while it folds and opens: `isTransitioning` on its ref and `data-morphing`
+// on its root are up from the change to the landing, whatever else ends on the way. The travel
+// itself is the browser's (`Element.animate`, useDockGlass.ts); `travel.fixture.ts` plays it on
+// the test's clock.
 import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import GlassDock from "@glass/components/dock/GlassDock.vue";
+import { playsAnimations, type Played } from "./travel.fixture";
 
-/**
- * GlassDock `isTransitioning` — the spring-settle-driven busy flag (
- *). The CSS-transition-era `useDockMorphWindow` (a wrong-clock
- * `max(2×--duration-normal, 600ms)` settle TIMER + a DEAD `@transitionend` resolver
- * that could NEVER fire — the morph runs on the `--dock-morph-t` spring, NOT a CSS
- * width/padding transition) is EXCISED. `isTransitioning` now resolves from the morph
- * orchestrator's OWN spring settle: the orchestrator notifies `onMorphActiveChange(true)`
- * when the outer collapse/expand spring ARMS (alongside setting the single
- * `[data-morphing]` busy signal) and `(false)` when it SETTLES.
- *
- * Two contracts covered:
- *  1. NO transitionend LADDER — a stray `transitionend` on the root is INERT (the
- *     excised resolver cannot clear the flag); ONLY the spring's own settle does. This
- *     is the born-RED regression test the excision must keep GREEN.
- *  2. NO stale-clear on rapid re-trigger — a rapid A→B→A (collapse→expand→collapse
- *     faster than one morph completes) keeps the flag true across the whole chain; it
- *     resolves once the morph spring settles (the interruptible re-base + the single
- *     `[data-morphing]`/settle lifecycle).
- *
- * `isTransitioning` / `expand` / `collapse` are read off the proxied component
- * instance — @vue/test-utils auto-unwraps the `defineExpose`d ref, so
- * `wrapper.vm.isTransitioning` is the unwrapped boolean. Fake timers drive the real
- * `SpringProgress` rAF loop to settle deterministically.
- */
-
-function dispatchTransitionEnd(root: Element, propertyName: string): void {
-    // Synthesize a `transitionend` whose `target` is the root — the shape the retired
-    // resolver would have consumed. Post-excision it MUST be inert (no handler exists).
-    const event = new Event("transitionend", { bubbles: true });
-    Object.defineProperty(event, "propertyName", { value: propertyName });
-    root.dispatchEvent(event);
+/** Folded the dock is 52 wide, open 300, and 52 tall in both. */
+const boxes = (el: Element) => {
+    const root = el.closest(".glass-dock");
+    if (!root) return { left: 0, top: 0, width: 1440, height: 900 };
+    const width = root.classList.contains("collapsed") ? 52 : 300;
+    return { left: 720 - width / 2, top: 800, width, height: 52 };
+};
+/** The width of the glass's outline in a frame of its travel: `path("M… ")`, its leftmost x to its rightmost. */
+function outlineWidth(frame: Keyframe): number {
+    const xs = [...String(frame.clipPath).matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map((m) => Number(m[1]));
+    return Math.max(...xs) - Math.min(...xs);
 }
 
-// These specs drive the morph spring to settle with the unbounded `vi.runAllTimers()`.
-// The dock's `backdropMode: "live"` (default) backdrop sampler is
-// a PERPETUAL `useRAFLoop` monitor — never settling — so it spins `runAllTimers` past the
-// 10000-timer abort before the spring can settle. Luminance is ORTHOGONAL to the
-// isTransitioning spring-settle contract under test, so it is mounted with
-// `backdropMode: "static"` here (which wires no observer; the product default stays
-// "live" — this scopes the unit test to the mechanism it verifies, the same test-env
-// accommodation as the happy-dom `elementsFromPoint` stub, NOT a product change).
-describe("GlassDock isTransitioning — spring-settle source", () => {
-    beforeEach(() => vi.useFakeTimers());
-    afterEach(() => vi.useRealTimers());
-
-    it("a stray transitionend is INERT — only the spring's own settle clears the flag", async () => {
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "closed", backdropMode: "static" },
-        });
-        const vm = wrapper.vm as unknown as Record<string, unknown>;
-        const root = wrapper.get(".glass-dock").element;
-
-        (vm.expand as () => void)();
-        await wrapper.vm.$nextTick();
-        // The morph spring armed → the orchestrator notified onMorphActiveChange(true).
-        expect(vm.isTransitioning).toBe(true);
-
-        // The excised ladder is GONE: NO transitionend (decorative OR resize-morph
-        // property) can resolve the flag — the dock morph runs on a spring, not a CSS
-        // transition, so a stray transitionend must not skip-fast-forward the flag.
-        dispatchTransitionEnd(root, "box-shadow");
-        dispatchTransitionEnd(root, "background-color");
-        dispatchTransitionEnd(root, "width");
-        expect(vm.isTransitioning).toBe(true);
-
-        // The spring's OWN settle (its rAF loop, flushed here) resolves it — the single
-        // honest source, no legacy timer, no plausibly-settled transitionend fallback.
-        vi.runAllTimers();
-        expect(vm.isTransitioning).toBe(false);
+describe("GlassDock isTransitioning", () => {
+    let played: Played[];
+    let restore: () => void;
+    beforeEach(() => {
+        vi.useFakeTimers();
+        ({ played, restore } = playsAnimations(boxes));
+    });
+    afterEach(() => {
+        restore();
+        vi.useRealTimers();
+        document.body.innerHTML = "";
     });
 
-    it("rapid A→B→A never stale-clears: the flag stays true across the chain, false at settle", async () => {
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "closed", backdropMode: "static" },
-        });
-        const vm = wrapper.vm as unknown as Record<string, unknown>;
-        const root = wrapper.get(".glass-dock").element;
+    async function dock() {
+        const wrapper = mount(GlassDock, { attachTo: document.body, props: { collapse: "closed" } });
+        // The dock reads where it stands in its first frame; a change before that lands at once.
+        await vi.advanceTimersByTimeAsync(20);
+        const vm = wrapper.vm as unknown as { expand(): void; collapse(): void; isTransitioning: boolean };
+        const root = wrapper.get<HTMLElement>(".glass-dock").element;
+        const turn = async (to: "expand" | "collapse") => {
+            vm[to]();
+            await wrapper.vm.$nextTick();
+        };
+        const glass = () => played.filter((p) => p.el.matches(".dock-glass") && !p.pseudo && "clipPath" in p.frames[0]!);
+        return { wrapper, vm, root, turn, glass };
+    }
 
-        // A → B → A faster than one morph completes (collapse→expand→collapse). Each
-        // flip RE-BASES the ONE spring (interruptible), re-arming the busy signal.
-        (vm.expand as () => void)();
-        await wrapper.vm.$nextTick();
-        (vm.collapse as () => void)();
-        await wrapper.vm.$nextTick();
-        (vm.expand as () => void)();
-        await wrapper.vm.$nextTick();
+    it("is up from the change to the landing, and a stray transitionend does not end it", async () => {
+        const { wrapper, vm, root, turn } = await dock();
+        await turn("expand");
         expect(vm.isTransitioning).toBe(true);
-
-        // A stale transitionend mid-chain cannot reopen/clear it (the resolver is gone).
-        dispatchTransitionEnd(root, "width");
+        expect(root.getAttribute("data-morphing")).toBe("");
+        for (const name of ["box-shadow", "width"]) {
+            const event = new Event("transitionend", { bubbles: true });
+            Object.defineProperty(event, "propertyName", { value: name });
+            root.dispatchEvent(event);
+        }
+        await vi.advanceTimersByTimeAsync(50);
         expect(vm.isTransitioning).toBe(true);
-
-        // The final morph spring settles → the flag resolves exactly once.
-        vi.runAllTimers();
+        await vi.advanceTimersByTimeAsync(3000);
         expect(vm.isTransitioning).toBe(false);
+        expect(root.hasAttribute("data-morphing")).toBe(false);
+        expect(root.classList).toContain("expanded");
+        wrapper.unmount();
     });
 
-    it("an exact-origin reversal does not fabricate a busy window", async () => {
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "closed", backdropMode: "static" },
-        });
-        const vm = wrapper.vm as unknown as Record<string, unknown>;
-
-        (vm.expand as () => void)();
-        await wrapper.vm.$nextTick();
-        (vm.collapse as () => void)();
-        await wrapper.vm.$nextTick();
-        expect(vm.isTransitioning).toBe(false);
-
-        // No spring frame painted between the two commands, so the reversal is already
-        // back at its origin. A synthetic busy interval would describe motion that never
-        // existed; later frames must not resurrect one.
-        vi.runAllTimers();
-        expect(vm.isTransitioning).toBe(false);
-    });
-
-    it("reverses from the live plate position without reseating its expandedness", async () => {
-        const wrapper = mount(GlassDock, {
-            props: { collapse: "closed", backdropMode: "static" },
-        });
-        const vm = wrapper.vm as unknown as Record<string, unknown>;
-        const root = wrapper.get<HTMLElement>(".glass-dock");
-
-        (vm.expand as () => void)();
-        await wrapper.vm.$nextTick();
-        await vi.advanceTimersByTimeAsync(64);
-        const beforeReverse = Number.parseFloat(
-            root.element.style.getPropertyValue("--dock-morph-t"),
-        );
-        expect(beforeReverse).toBeGreaterThan(0);
-        expect(beforeReverse).toBeLessThan(1);
-
-        (vm.collapse as () => void)();
-        await wrapper.vm.$nextTick();
-        const afterReverse = Number.parseFloat(
-            root.element.style.getPropertyValue("--dock-morph-t"),
-        );
-        expect(afterReverse).toBeCloseTo(1 - beforeReverse, 8);
-        expect(1 - afterReverse).toBeCloseTo(beforeReverse, 8);
-
-        vi.runAllTimers();
-        expect(root.classes()).toContain("collapsed");
+    it("stays up across an open, a fold and an open, and comes down once", async () => {
+        const { wrapper, vm, turn } = await dock();
+        await turn("expand");
+        await vi.advanceTimersByTimeAsync(48);
+        await turn("collapse");
+        await vi.advanceTimersByTimeAsync(48);
+        await turn("expand");
+        expect(vm.isTransitioning).toBe(true);
+        await vi.advanceTimersByTimeAsync(3000);
         expect(vm.isTransitioning).toBe(false);
         wrapper.unmount();
     });
 
-    it("settles an active morph immediately when reduced motion becomes preferred", async () => {
-        const originalMatchMedia = window.matchMedia;
+    it("turns round from where the glass is drawn", async () => {
+        const { wrapper, turn, glass } = await dock();
+        await turn("expand");
+        const opening = glass().at(-1)!;
+        expect(outlineWidth(opening.frames[0]!)).toBeCloseTo(52, 0);
+        expect(outlineWidth(opening.frames.at(-1)!)).toBeCloseTo(300, 0);
+        await vi.advanceTimersByTimeAsync(100);
+        const due = opening.frames[Math.round((100 / opening.ms) * (opening.frames.length - 1))]!;
+        await turn("collapse");
+        const folding = glass().at(-1)!;
+        expect(folding).not.toBe(opening);
+        expect(opening.state).toBe("cancelled");
+        const from = outlineWidth(folding.frames[0]!);
+        expect(from).toBeGreaterThan(60);
+        expect(from).toBeLessThan(299);
+        // The nearest kept frame is up to half a sixtieth away: about 12 px at the spring's fastest.
+        expect(Math.abs(from - outlineWidth(due))).toBeLessThan(13);
+        expect(outlineWidth(folding.frames.at(-1)!)).toBeCloseTo(52, 0);
+        wrapper.unmount();
+    });
+
+    it("lands at once when the reader asks for less motion on the way", async () => {
+        const original = window.matchMedia;
         let reduced = false;
         const listeners = new Set<(event: MediaQueryListEvent) => void>();
         const media = {
@@ -158,54 +110,24 @@ describe("GlassDock isTransitioning — spring-settle source", () => {
                 return reduced;
             },
             media: "(prefers-reduced-motion: reduce)",
-            onchange: null,
-            addEventListener: (
-                _type: string,
-                listener: (event: MediaQueryListEvent) => void,
-            ) => listeners.add(listener),
-            removeEventListener: (
-                _type: string,
-                listener: (event: MediaQueryListEvent) => void,
-            ) => listeners.delete(listener),
-            addListener: (listener: (event: MediaQueryListEvent) => void) =>
-                listeners.add(listener),
-            removeListener: (listener: (event: MediaQueryListEvent) => void) =>
-                listeners.delete(listener),
-            dispatchEvent: () => true,
-        } as MediaQueryList;
-        Object.defineProperty(window, "matchMedia", {
-            configurable: true,
-            value: () => media,
-        });
-
+            addEventListener: (_: string, l: (event: MediaQueryListEvent) => void) => listeners.add(l),
+            removeEventListener: (_: string, l: (event: MediaQueryListEvent) => void) => listeners.delete(l),
+        } as unknown as MediaQueryList;
+        Object.defineProperty(window, "matchMedia", { configurable: true, value: () => media });
         try {
-            const wrapper = mount(GlassDock, {
-                props: { collapse: "closed", backdropMode: "static" },
-            });
-            const vm = wrapper.vm as unknown as Record<string, unknown>;
-            const root = wrapper.get(".glass-dock").element;
-
-            (vm.expand as () => void)();
-            await wrapper.vm.$nextTick();
+            const { wrapper, vm, root, turn } = await dock();
+            await turn("expand");
+            await vi.advanceTimersByTimeAsync(32);
             expect(vm.isTransitioning).toBe(true);
-            expect(root.hasAttribute("data-morphing")).toBe(true);
-
             reduced = true;
-            const event = { matches: true, media: media.media } as MediaQueryListEvent;
-            for (const listener of listeners) listener(event);
+            for (const l of listeners) l({ matches: true, media: media.media } as MediaQueryListEvent);
             await wrapper.vm.$nextTick();
-
+            await vi.advanceTimersByTimeAsync(1);
             expect(vm.isTransitioning).toBe(false);
             expect(root.hasAttribute("data-morphing")).toBe(false);
-            expect((root as HTMLElement).style.getPropertyValue("--dock-morph-t")).toBe(
-                "",
-            );
             wrapper.unmount();
         } finally {
-            Object.defineProperty(window, "matchMedia", {
-                configurable: true,
-                value: originalMatchMedia,
-            });
+            Object.defineProperty(window, "matchMedia", { configurable: true, value: original });
         }
     });
 });

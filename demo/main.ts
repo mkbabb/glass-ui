@@ -3,6 +3,7 @@ import "./demo.css";
 import { createApp, nextTick, type App } from "vue";
 import App_ from "./App.vue";
 import { router } from "./router";
+// The dock switches reach `<html>` before the first paint.
 
 declare global {
     interface Window {

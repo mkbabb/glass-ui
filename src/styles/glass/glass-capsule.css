@@ -103,8 +103,7 @@
     /* ── SEATED: a control in a plate draws no plate of its own ──
        A plate that hosts controls as its chrome publishes the seated context with
        `data-seats` (the Popover's content does; a site puts it on a plate of its own),
-       and the published GlassDock's root is one until its redesign publishes the
-       attribute. Seated, a track draws no fill, rim, recess or backdrop: the plate
+       and a GlassDock's root is one too. Seated, a track draws no fill, rim, recess or backdrop: the plate
        around it is the one plate drawn. Each seated control answers the same context
        in its own sheet (the field, the control surface, the toggle item, the strip's
        indicator). */
@@ -121,41 +120,4 @@
         --ink-perimeter: 0.55;
     }
 
-    /* ── The folded dock-control safe-inset (the face token) ──
-       The `--dock-control-safe-inset` 10% band-aid the user rejected FOLDS into the
-       FACE: the painted plate insets (`background-clip: content-box` over the inset
-       `padding`), while the HIT CELL stays the full `--dock-control-size` (the WCAG
-       2.5.5 ≥44px touch floor on the CELL, never the plate). Hit box ≠ paint box —
-       the clip fix (the L1 `overflow: visible`) and the touch floor are
-       now DECOUPLED: A11Y-5's 17×40px defect dies because the hit box reads the full
-       cell while the painted plate insets independently.
-
-       DOCK-SCOPED (`.glass-dock` descendant) so NO other `.glass-capsule` consumer
-       (a glass Button, Badge, or Chip OUTSIDE a dock) inherits the content-box
-       clip — `--dock-control-safe-inset` resolves to 0 outside a dock anyway, but the
-       scope keeps the content-box clip off the broad capsule family. This is the ONE
-       home of the safe-inset routing (the standalone `padding`/`background-clip`
-       sites in the dock-control recipe files collapsed onto it — proof:dock-controls
-       C3). Two legs, ONE token home:
-       • the fill-inset — the painted plate clips to the content box so the fill
-         insets within the safe-inset. It is the dock's OWN icon control's leg only
-         (the one dock control that composes the capsule classes). Read off the capsule
-         classes, it reached every capsule a consumer set in a dock — a ToggleGroupItem
-         or a glass Button — and their selected fill shrank to a rectangle the width of the label inside the pill.
-       • the ICON-SHAPE safe-inset padding — the ONE `--dock-control-safe-inset`
-         read. A fixed-square icon control needs `padding` to define a content box
-         SMALLER than the cell (the plate insets within the square); a text control
-         (tab/trigger) uses its OWN text padding as the inset, so the padding leg is
-         scoped to the icon shape (`.dock-icon-button`) — it never clobbers a text
-         control's or a nested strip's padding. */
-    /* The icon shape's second selector outranks every state rule that paints the
-       face with the `background` shorthand (`active`, the `--dock-active-*` cohort in
-       controls/icon-button.css), which would reset the clip to `border-box`: an icon
-       control's plate is one inset box at rest, hovered, pressed and selected. */
-    .glass-dock .dock-icon-button.glass-capsule-hover {
-        background-clip: content-box;
-    }
-    .glass-dock .dock-icon-button {
-        padding: var(--dock-icon-padding, var(--dock-control-safe-inset, 0));
-    }
 }

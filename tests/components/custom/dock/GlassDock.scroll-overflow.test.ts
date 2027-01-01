@@ -84,13 +84,4 @@ describe("GlassDock lattice port — one run, both axes", () => {
         // user can scroll to and land on, so it sits outside — asserted, not assumed.
         expect(wrapper.get(".dock-run").element.contains(status.element)).toBe(false);
     });
-
-    it("projects shape on the dock surface", () => {
-        const root = mount(GlassDock, {
-            props: { orientation: "vertical", shape: "rounded" },
-        }).get(".glass-dock");
-        expect(root.classes()).toEqual(
-            expect.arrayContaining(["vertical", "shape-rounded"]),
-        );
-    });
 });

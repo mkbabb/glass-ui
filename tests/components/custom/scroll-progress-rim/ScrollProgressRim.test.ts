@@ -346,10 +346,10 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         }
     });
 
-    it("strokes at the dock plate's own border width inside a GlassDock", () => {
-        const shell = readFileSync(resolve(process.cwd(), "src/components/dock/styles/shell.css"), "utf8");
+    it("strokes 1.5 px on the dock's own box inside a GlassDock", () => {
         const dock = readFileSync(resolve(process.cwd(), "src/components/dock/styles/dock.css"), "utf8");
-        expect(shell).toMatch(/--scroll-progress-rim-stroke:\s*var\(--dock-plate-border-width\)/);
-        expect(dock).toMatch(/border:\s*var\(--dock-plate-border-width\) solid/);
+        expect(dock).toMatch(
+            /\.glass-dock > \.scroll-progress-rim\[data-edge="border"\]\s*\{\s*--scroll-progress-rim-outset:\s*0px;\s*--scroll-progress-rim-stroke:\s*1\.5px;\s*border-radius:\s*inherit;/,
+        );
     });
 });

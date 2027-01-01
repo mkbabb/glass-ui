@@ -25,7 +25,7 @@ const read = () =>
         .map((f) => [f, strip(readFileSync(f, "utf8"))] as const);
 
 const GONE =
-    /vSpecular|v-specular|createSpecularWriter|useSpecularTracking|glass-specular|--specular-(x|y|intensity)|--scale-press(-sm)?\b(?!-dock)|tap-squish|--reka-(accordion|collapsible)-content/;
+    /vSpecular|v-specular|createSpecularWriter|useSpecularTracking|glass-specular|--specular-(x|y|intensity)|--scale-press|tap-squish|--reka-(accordion|collapsible)-content/;
 
 function shrinkOnPress(css: string): string[] {
     const out: string[] = [];
@@ -56,7 +56,6 @@ describe("the restraint rows", () => {
             'class="tap-squish"',
         ])
             expect(GONE.test(plant), plant).toBe(true);
-        expect(GONE.test("--scale-press-dock: 0.96")).toBe(false);
     });
 
     it("shrinks nothing on a press", () => {

@@ -164,18 +164,23 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             expect(await page.evaluate(() => (window as unknown as { put: number }).put)).toBe(0);
             const r = await read(page);
             expect(Math.abs(r.centres[OPEN + 1]!)).toBeLessThanOrEqual(1);
-        });
+            // Of seven seats the fifth is too near the end for the range to reach its centre.
+        }, { seats: 11 });
     });
 
     it(`a press held ${HOLD_MS} ms on a seat the run cuts chooses it, and the run brings it to the middle after`, async () => {
         await onRun(motion, async (page) => {
             const r0 = await read(page);
             expect(Math.abs(r0.centres[OPEN]!), "the open seat rests in the middle").toBeLessThanOrEqual(1);
-            // The first seat past the open one that the port cuts at its far end, pressed
-            // in the middle of the part of it that shows.
-            const cut = r0.boxes.findIndex(([l, r], k) => k > OPEN && r > r0.port.right + 0.5 && l < r0.port.right - 4);
-            expect(cut, `boxes ${JSON.stringify(r0.boxes)}, port ${JSON.stringify(r0.port)}`).toBeGreaterThan(OPEN);
-            const x = (r0.boxes[cut]![0] + r0.port.right) / 2;
+            // A seat the port cuts at either end, pressed in the middle of the part of it
+            // that shows. (W-I.8 RU-28: every seat is one seat long, the current one included,
+            // so the cut seat can lie before the current one as well as after it.)
+            const far = r0.boxes.findIndex(([l, r], k) => k > OPEN && r > r0.port.right + 0.5 && l < r0.port.right - 4);
+            const near = r0.boxes.findIndex(([l, r], k) => k < OPEN && l < r0.port.left - 0.5 && r > r0.port.left + 4);
+            const cut = far >= 0 ? far : near;
+            expect(cut, `boxes ${JSON.stringify(r0.boxes)}, port ${JSON.stringify(r0.port)}`).toBeGreaterThanOrEqual(0);
+            const [cl, cr] = r0.boxes[cut]!;
+            const x = cut > OPEN ? (cl + r0.port.right) / 2 : (r0.port.left + cr) / 2;
             await page.mouse.move(x, r0.port.mid);
             await page.mouse.down();
             await page.waitForTimeout(HOLD_MS);
@@ -188,7 +193,10 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             expect(clicks, "the click lands on the pressed seat").toEqual([cut]);
             expect(r.current).toBe(cut);
             expect(Math.abs(r.centres[cut]!), `seat ${cut} at ${r.centres[cut]}`).toBeLessThanOrEqual(1);
-        });
+            // A 180 px port: one-seat seats on the 32 px pitch leave the port's edge inside a
+            // seat (at 167 px it falls in a gap, and no seat is cut); eleven seats, so the
+            // cut seat is not an end seat and the range reaches its centre.
+        }, { layers: 172, seats: 11 });
     });
 
     it(`a press held ${HOLD_MS} ms while the run glides holds it, and chooses the seat it was made on`, async () => {

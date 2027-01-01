@@ -7,43 +7,60 @@ state machine, and one motion spine. Import the family from `@mkbabb/glass-ui/do
 <GlassDock orientation="horizontal" :collapse="false">
   <DockControl aria-label="Home"><Home /></DockControl>
   <DockSeparator />
-  <div class="contents" role="group" aria-label="View controls">
-    <DockControl v-for="view in views" :key="view.id" :active="view.id === active">
-      <component :is="view.icon" />
-    </DockControl>
-  </div>
+  <DockControl v-for="view in views" :key="view.id" :aria-label="view.name" :active="view.id === active">
+    <component :is="view.icon" />
+  </DockControl>
 </GlassDock>
 ```
 
 ## Public anatomy
 
-- `GlassDock` owns the plate, orientation, collapse state, overflow, and backdrop mode.
-- `DockControl` is the button face. Use `shape="icon"` or `shape="tab"`.
+- `GlassDock` owns the glass, orientation, collapse state, overflow, and backdrop mode.
+- `DockControl` is the button face. Use `shape="icon"` or `shape="tab"`. Its host is a
+  `button` with `type="button"`; a host tag passed through its attributes (`as="a"` with
+  an `href`) reaches the host, which then takes no `type`.
 - `DockTrigger` (from `@mkbabb/glass-ui/dock-trigger`) applies the same face to select, dropdown, or popover triggers.
 - `DockSeparator` follows the dock's orientation and layout.
 - `DockLayerGroup` and `DockLayer` compose consumer-owned selectable panes.
-- `DockCrossfade` is the thin controlled face-swap primitive.
-- `DockBackgroundToggle` is the pause/resume control for animated backgrounds.
+- `DockCrossfade` is the thin controlled face-swap primitive. Its `reserve` holds the
+  widest face's size only outside a dock; inside one the glass glides to each face.
+- An animated background's pause control is any button wired to its `pause()` and
+  `resume()`: in a dock, a `DockControl` with `aria-pressed` (the old
+  `DockBackgroundToggle` is deleted; no app used it).
+
+A dock's glass blurs the page under it, and it can only do that where nothing that holds the
+dock has a `view-transition-name`, an `opacity` under 1, a `filter`, a `mask` or a `clip-path`:
+the browser then keeps the page out of the blur and the text behind the dock reads through it
+sharp. Do not leave a `view-transition-name` on a dock or on its wrapper. For a bar that both
+pages of a route change share, put `data-route-chrome="my-bar"` on the wrapper and change the
+route through `routeTransition()`, which names it for the flight and takes the name off after
+it. With your own `startViewTransition()`, set the name just before the call and remove it when
+`finished` settles.
 
 Group related controls with ordinary DOM (`role="group"` and an accessible name) and
 place `DockSeparator` between groups. Menus and other transient surfaces should compose
 the existing Reka-backed menu, select, or popover families.
+
+A dock of many pages: put Home in `#persistent` with a `DockSeparator` after it, the
+pages in the run as seats of one size, and the day-and-night toggle and the music in
+`#capsule`. Keep the separator in `#persistent`, never in the run: a separator, a layer
+group or a `role="group"` frame in the run leaves it a plain scroll, with no carousel.
 
 ## GlassDock props
 
 | Prop | Values | Default |
 | --- | --- | --- |
 | `orientation` | `horizontal`, `vertical` | `horizontal` |
-| `shape` | `pill`, `rounded`, `card` | `pill` |
 | `collapse` | `"closed"`, `"open"`, `false` | `"closed"` |
 | `expandOn` | `hover`, `press` | `hover` |
 | `hoverIntent` | ms | `60` |
 | `anchor` | `center`, `start`, `end` | `center` |
 | `collapsedLabel` | string | `"Expand dock"` |
+| `lens` | boolean: a hand can lift the current place's mark, slide it along the row and press the place it lands on (`useDockLens`) | `true` |
 | `backdropMode` | `live`, `static` | `live` |
 | `fitContent` | boolean | `false` |
 | `run` | `scroll`, `plain` | `scroll` |
-| `backgroundCanvas` | canvas, getter, selector, or `null` | `null` |
+| `backgroundCanvas` | canvas, getter, selector, or `null`: accepted, and does nothing now | `null` |
 
 `collapse` is the one collapse member, on both orientations:
 
@@ -52,50 +69,85 @@ the existing Reka-backed menu, select, or popover families.
 - `false` never collapses: hover, focus, the idle window and outside clicks leave it
   open.
 
+**A count on a seat.** Put the number in an element with `data-count` inside the seat and say it in the
+seat's name: `<DockControl aria-label="Filters, 3 on"><Funnel /><span data-count>3</span></DockControl>`.
+It stands on the seat's top end corner and takes no width, so the seat and its icon keep their sizes.
+
+**Places in a wrapper.** A wrapper with `display: contents` is looked through: the places in it count in the
+run's fit, take the arrow keys and carry the mark. A wrapper with a box of its own is one place, unless it is a
+`role="group"`.
+
+A vertical dock with a `#collapsed` face folds round its chosen seat, the one with
+`aria-current` (or `aria-pressed`), where that seat stands: the glass closes and nothing else
+moves. Opened by a key, it gives the focus to that seat. Give it that seat's own icon as the
+face and the seat's icon is the one that stays. The folded dock keeps its open length in the
+layout, so what is laid under it does not move either, and the page beside its glass takes the
+pointer. With a `#persistent` or `#persistent-end` region, or a face wider than the dock, it
+folds to a box of its own, as a row does.
+
+`ControlsDock` is the corner preset for a few action seats: with one control it is that
+control and never folds; with two or more it folds at every width, to a circle that
+holds its `collapsed` slot: give it an icon there
+(`<template #collapsed><SlidersHorizontal /></template>`), or it shows three dots. A row of controls
+that must never fold stays a `GlassDock` with `:collapse="false"`. Its `corner` names the
+corner it sits in, and `within` what that corner belongs to: `"viewport"` (the default)
+is fixed to the window and never moves with a scroll, which is what a page's top-right
+bar takes; `"parent"` sits in the corner of its containing block and moves with it, for a
+figure's or a pane's own controls. Open, it is as wide as its seats, up to the window's
+width less its two corner insets, however narrow that block is. Folded, the preset is a
+52 px square (one 2.75rem seat and a 0.25rem edge each side) 16 px in from its corner, so
+a title beside it reserves 68 px from that edge, less the row's own padding on that side.
+
 A pointer opens a collapsed dock once it has moved into or inside it and stayed on the
-folded face, or the plate around the face, for `hoverIntent` (`HOVER_INTENT_MS`, 60 ms, by
-default); a pointer that leaves sooner opens nothing, and focus or a press opens the dock
-at once. A page scrolled under a still pointer carries a dock under it with no move, so
-that dock stays closed until the pointer moves. A pointer resting on the persistent seats,
-or the plate around them, leaves the dock folded, so the first click acts on the seat; a
-move from there onto the face starts the wait. A dock whose folded face is its persistent
-seats (an empty summary) opens on a hover anywhere on it.
-Once the pointer and focus have left a collapsible dock, it waits half the time they
-spent inside it since it opened, at least 400 ms and at most `DOCK_COLLAPSE_DELAY_MS`
-(6000 ms), then folds: a sweep past folds soon after, and a reader who worked in the
-dock finds it waiting. Coming back within the wait cancels it. A pointer resting on the
-dock holds it open, and so does keyboard focus in it or in a menu or popover of its own,
-which counts as time inside. A press in the dock counts as the pointer resting there. A
-leave the pointer did not make starts no wait: when a page lays a view transition's
-picture over the dock, or swaps a layer under a still pointer, the engine takes `:hover`
-away and sends the dock a leave where the pointer stands, and the dock stays open until
-the pointer moves off it. Focus is the keyboard's only where the keyboard put it
-since the dock last folded: where Tab, an arrow, Home or End moved it, where another key
-moved it on from focus the keyboard already had, or in a field a key has typed into (a
-modifier alone or a shortcut is no key here). A key pressed over the focus a click left
-holds nothing. Neither does the focus a menu, select or popover that a click opened
-hands back to its control when a pick or Escape closes it, unless a key moved focus in
-it, or typed in a field of it, first, nor the focus the dock hands its summary or first
-persistent seat as it folds, nor the focus the window gives back after an app or tab
-switch. A pointer's press ends the keyboard's hold. An open menu, select or popover of
-its own keeps the dock open too, however the pointer reached it, but the pointer's time
-on it is not counted: once it closes with the pointer off the dock, the dock folds
-within one wait. An inline `Command` list in the dock is open for as long as it is
-mounted, so it keeps the dock open throughout. A hint holds nothing, neither one the
-pointer leaves across nor one that focus handed back to its control opened. A press
-outside folds the dock at once, and so does Escape on its seats, the persistent ones
-included. A dock mounted `"open"` that no pointer or focus has reached folds on the idle
-window: six seconds after mount, or a short grace and six seconds after the `release()`
-that lets its last hold go.
-The exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the
-posture from outside.
+folded face, or the glass around the face, for `hoverIntent` (unset, the root's
+`--dock-intent` token, 60 ms); a pointer that leaves sooner opens nothing, and focus or a
+press opens the dock at once. A page scrolled under a still pointer carries a dock under
+it with no move, so that dock stays closed until the pointer moves. A pointer resting on
+the persistent seats, or the glass around them, leaves the dock folded, so the first
+click acts on the seat; a move from there onto the face starts the wait. A dock whose
+folded face is its persistent seats (an empty summary) opens on a hover anywhere on it.
+
+A collapsible dock waits by what opened it before it folds. One a hover or a focus opened
+folds `DOCK_HOVER_LINGER_MS` (2400 ms) after the pointer and focus have left it. One a
+finger's tap opened, one mounted `"open"` and one `expand()` opened folds after the idle
+window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms; `ControlsDock` 3000 ms), once the pointer and
+focus have left it: `--dock-linger` on the dock sets that window. One a mouse's click opened
+is pinned: it stays open until a press outside, Escape or `collapse()`. Coming back within
+the wait cancels it. A
+pointer resting on the dock holds it open, and so does keyboard focus in it or in a menu
+or popover of its own. A press in the dock counts as the pointer resting there. A leave
+the pointer did not make starts no wait: when a page lays a view transition's picture
+over the dock, or swaps a layer under a still pointer, the engine takes `:hover` away and
+sends the dock a leave where the pointer stands, and the dock stays open until the
+pointer moves off it. Focus is the keyboard's only where the keyboard put it since the
+dock last folded: where Tab, an arrow, Home or End moved it, where another key moved it
+on from focus the keyboard already had, or in a field a key has typed into (a modifier
+alone or a shortcut is no key here). A key pressed over the focus a click left holds
+nothing. Neither does the focus a menu, select or popover that a click opened hands back
+to its control when a pick or Escape closes it, unless a key moved focus in it, or typed
+in a field of it, first, nor the focus the dock hands its summary or first persistent
+seat as it folds, nor the focus the window gives back after an app or tab switch. A
+pointer's press ends the keyboard's hold. An open menu, select or popover of its own
+keeps the dock open too, however the pointer reached it: once it closes with the pointer
+off the dock, the dock folds within one wait. A hint holds nothing. A press outside folds
+the dock at once, and so does Escape on its seats, the persistent ones included, and a
+tap into a frame on the page. A dock mounted `"open"` arms the idle window at mount. The
+exposed `expand()`, `collapse()`, `keepOpen()` and `release()` drive the posture from
+outside. Give every dock that folds a `collapsed` face: on a pointer that cannot hover, a
+dock without one rests open and does not fold on its own (no hover, focus, idle window or
+press outside folds it), and `expand()` and `collapse()` still drive it.
 
 `expandOn="press"` opens only on a press or Enter/Space on the collapsed summary, pinned;
 hover and focus are inert, and Escape, a press outside or focus leaving the dock closes
 it. Use it where a page carries many docks (one per figure). Under it, a dock open
 without a press folds on the idle window only where the window is armed: one window after
 mount for a dock mounted `"open"`, and a short grace and one window after the `release()`
-that lets its last hold go. `expand()` arms no window, and `keepOpen()` holds the dock open.
+that lets its last hold go. `expand()` arms the idle window, and `keepOpen()` holds the dock open.
+
+An open dock takes its open width in its row, so something beside it on its line moves. To
+hold the row still, position the dock absolutely in a holder the size of its folded box,
+against the edge it grows from, or reserve its open width.
+
 `anchor` is a hook for your own CSS: a value other than `center` is written to the root as
 `data-anchor`, and that is all it does. It does not move the dock or change its morph.
 The morph grows from the edge your layout lays the dock at, because its origin is
@@ -106,60 +158,71 @@ the end of a row, say). `collapsedLabel` names the collapsed summary, e.g. "Tool
 Fund balance by year". A dock whose collapsed face is its persistent seats (below) has
 no summary to name.
 
-A run that exceeds its size cap scrolls natively, and the plate's end caps show which way
-more seats lie: the leading cap is off at the run's start and the trailing cap at its
-end. It rests the seat with `aria-current` in its middle, with the seats on either side
-showing, wherever the run can scroll to centre it, when the dock opens, when
-`aria-current` moves (a route change, a carousel on the page) and when the dock changes
-size, unless the reader has scrolled away from it. The run takes no room at its ends: at
-either end it rests flush on its end seat, whole, with no empty plate beside it. A key
-brings the seat it focuses to the middle, as does a press on a seat the run cuts, and a
-swipe or a wheel stops on the seat nearest the middle, or flush at an end. Its open seat
-is at most the run's window less one pitch, so its neighbours show. With no current seat
-it opens at its start. A run whose seats sit in one `DockLayerGroup` takes no limit on
-its open seat: the group is one child with no rest of its own. The run glides on the dock
-spring. A finger on it, or a mouse or pen button held down in it, stops a glide where it
-is, and the run waits for the lift, so the glide does not carry a pressed seat away. As
-`aria-current` moves, the seat leaving it and the seat taking it exchange lengths, and
-the seats between them slide as they do, so a press on one of those while they slide can
-choose nothing. A run whose seats all fit is unchanged. `run="plain"` lays the run out as
-a plain row instead: it clips on both axes and scrolls nothing, so no layer of the dock
-is a scroll container in any posture, the plate keeps its resting corner, and a swipe
-that starts on the dock moves the page. Use it for a dock that changes form instead of
+While the dock folds or opens its root carries `data-morphing`, and the attribute goes when
+it lands. That is the public signal for a page that waits on the dock's motion; the classes
+`collapsed` and `expanded` name the posture it is going to. A change of its seats glides
+too, and sets no mark, so a rule keyed on `data-morphing` doesn't run for it.
+
+A run that exceeds its size cap scrolls natively. It rests the seat with `aria-current`
+in its middle, with the seats on either side showing, wherever the run can scroll to
+centre it, when the dock opens, when `aria-current` moves (a route change, a carousel on
+the page) and when the dock changes size, unless the reader has scrolled away from it.
+The run takes no room at its ends: at either end it rests flush on its end seat, whole,
+with no empty glass beside it. A key brings the seat it focuses to the middle, as does a
+press on a seat the run cuts, and a swipe or a wheel stops on the seat nearest the
+middle, or flush at an end. With no current seat it opens at its start. The run glides on
+the dock spring.
+
+Where the run's seats are all one size and do not fit, it shows a whole number of them
+and the dock is only as long as what it shows, so no empty glass sits beside an end seat.
+It shows an odd number from three, with the current page in the middle; where three do
+not fit it shows two, and where two do not fit, the current page alone. The buttons stay
+44 px. A host that places the dock by its width reads the narrower dock. Below 390 px a
+dock carries at most two capsule buttons, so that a whole page fits beside them. A run
+whose seats differ in length (a run of words) keeps its scroll and is cut at its port's
+edge: give it icon seats where its words do not fit. A finger on it, or a mouse or pen button held down in it, stops a glide
+where it is, and the run waits for the lift, so the glide does not carry a pressed seat
+away. A run whose seats all fit is unchanged. `run="plain"` lays the run out as a plain
+row instead: it clips on both axes and scrolls nothing, so no layer of the dock is a
+scroll container in any posture, the glass keeps its resting corner, and a swipe that
+starts on the dock moves the page. Use it for a dock that changes form instead of
 scrolling. Seats wider than the dock are cut at its edge, and nothing scrolls a cut seat
 into view when it takes focus, so give such a dock seats that fit.
-`backdropMode="static"` paints an opaque plate from the dock's veil ink with no backdrop
-sampling or filtering (a `"live"` dock samples the painted backdrop by default).
+`backdropMode="static"` paints solid card, with no backdrop sampling or filtering.
 
-The plate's edge mixes two colours by how far the dock is open. The open colour is
-`--dock-plate-expanded-border`, or with it unset `--glass-border-dock`; the folded colour
-is `--dock-plate-collapsed-border`, or with it unset `--glass-border-floating`, at 14% at most
-in light and 16% in dark (`--glass-edge-dock-folded`). Set them
-on `.glass-dock` or an ancestor. A live dock that is held, with no open colour set, takes
-that folded colour as its open one, and a static dock with neither set draws
-`--glass-border-dock` alone. Glass writes both rings as relative colours of the root's
-`--foreground`, so a root `--foreground` that holds a `color-mix()`, as a mix or a
-`light-dark()` of mixes does, makes both of them hold one. The WebKit build that
-Playwright 1.61.0 and 1.61.1 install (build 2311) crashes the page when both colours the
-edge mixes hold a `color-mix()` or `currentcolor`. A colour holds one when it is one, or
-when it is a relative colour, a registered `<color>` or a `light-dark()` made from one, so
-`rgb(from currentcolor r g b / 0.5)` holds `currentcolor`, and a `light-dark()` holds one
-only in a scheme whose arm does; a `light-dark()` of plain colours holds neither. The
-builds of Playwright 1.60 and of 1.62 to 1.66 draw it.
+All of a dock's glass is one layer, `.dock-glass`, cut to one outline drawn round every piece
+of the dock, so one blur serves the group and two pieces that join are one shape. Its card is
+`--dock-strength` opaque (0.8 in light, 0.78 in dark) over `--_dock-blur`; under reduced
+transparency, forced colours, `data-glass="opaque"` or `backdropMode="static"` it is solid
+and samples nothing. Its edge, one even line of the ink, is 1 px inside the same outline. A cut layer casts no
+shadow, so a dock has none.
+
+The chosen seat has a soft fill and no line, ring or second edge. Its own word and icon say
+it: full ink against neighbours at 70 % of it, a heavier stroke in the same box, and a filled
+shape where the icon takes one. It answers a hover and a press with a deeper fill. Set
+`--seat-tone` on a seat or the dock to colour the chosen seat's icon, and that alone.
+
+A horizontal dock's end pad follows `--dock-density-comfortable-padding-inline` where a
+site sets it, and the block pad otherwise, so a dock with only a block pad keeps its ends
+concentric with its corners.
+
+A `Popover`, a `DropdownMenu` or a `Select` whose trigger stands in the dock grows from it: a dock
+whose one control is the trigger becomes the panel, and a trigger among other seats grows from its
+own box. `:grow="false"` on it opens it beside its trigger instead.
 
 ## Slots
 
 - `default`: the expanded controls (the run).
-- `collapsed`: the folded face's content. One glyph collapses to a circle; a glyph with
-  a short reading ("⌁ 12") collapses to a capsule sized to fit it. With no `collapsed`
+- `collapsed`: the folded face's content. One glyph collapses to a square at the dock's
+  corner (a circle on a pill); a glyph with a short reading ("⌁ 12") collapses to a box
+  sized to fit it. With no `collapsed`
   slot, the persistent seats are the whole collapsed face (leading, then trailing), with
-  no summary disclosure beside them.
+  no summary disclosure beside them. With neither, the folded dock shows three dots.
 - `persistent`: leading controls present in collapsed and expanded states.
 - `persistent-end`: trailing controls present in both states.
 - `capsule`: trailing seats, any number of them, that stand in a capsule of their own,
-  `--dock-capsule-gap` (0.5rem) off the dock's end, while the dock is open, and are hidden
+  `--dock-capsule-gap` (0.75rem) off the dock's end, while the dock is open, and are hidden
   in the dock while it is folded. A press on them is a press inside the dock.
-- `search`: a search field inside the dock's morph; authoring the slot enables it.
 
 ### The capsule
 
@@ -174,35 +237,25 @@ dock has, the run gives way and scrolls in what is left, as it does beside any o
 trailing region. At a phone's width six seats leave the run less than one seat, so keep a
 narrow dock's capsule to a few seats, or hold many people in one seat (a stack of faces).
 
-On an expand the capsule buds out of the folded dock's trailing end: the folded plate's
-end cap becomes the capsule's plate, the corners at the seam round over the first part of
-the dock spring, and the gap opens and the capsule's seats come in over its last part. A
-fold runs the same frames backwards, and the capsule merges into the dock and hides. Open,
-the root's box is the pair's box, so you lay out one element. Under reduced motion each
-body's glass fades out where it stood and in where it stands, held at full strength
-wherever the glass covers the same place before and after, its tint and a static dock's
-veil easing across, the pair's shadow fades from its old outline to its new one, and the
-capsule's seats fade in where they land and out where they stood. The capsule's seats
-are of the dock's face, as the run's are: a popover, a menu or a tooltip a capsule seat
-opened closes as the dock folds, and focus on a capsule seat, or inside what it opened,
-moves to the folded face as the capsule merges. A browser popover (`popovertarget`) is
-not the dock's to close: hold the dock open while it is up (`keepOpen()` on its open,
-`release()` on its close), or hide it when the dock folds.
+Open, the capsule stands one `--dock-capsule-gap` (0.75rem) from the dock in glass of its own.
+As the dock opens the two leave one shape: a waist forms between them, thins to a neck and
+lets go, on the dock spring; a fold runs it the other way, and either can turn round part way.
+Open, the root's box is the pair's box, so you lay out one element. Under reduced motion the
+glass eases from the one outline to the other in at most 150 ms. The capsule's seats are of
+the dock's face, as the run's are: a popover, a menu or a tooltip a capsule seat opened closes
+as the dock folds, and focus on a capsule seat, or inside what it opened, moves to the folded
+face as the capsule merges. A browser popover (`popovertarget`) is not the dock's to close:
+hold the dock open while it is up (`keepOpen()` on its open, `release()` on its close), or
+hide it when the dock folds.
+
+A persistent region whose inner edge is a `<DockSeparator>` stands apart the same way in every
+posture, folded too, and that separator draws nothing.
 
 - While the slot is authored the root carries `data-capsule`, so a host rule can tell a
   dock with a capsule from one without.
-- Both bodies are `.dock-plate`s, so a background or a backdrop filter a host writes on
-  `.glass-dock .dock-plate` paints both. The child form, `.glass-dock > .dock-plate`,
-  reaches the dock's own plate and not the capsule's, which sits in `.dock-controls`.
-  Written on `.glass-dock`, it would paint one pill across the pair, gap included.
-- The edge is the dock's own: colour it with `--dock-plate-expanded-border` and
-  `--dock-plate-collapsed-border`, and size it with `--dock-plate-border-width`, on
-  `.glass-dock`. The edges at the seam then fade in with the corners there as the dock
-  opens and out as it folds. A `border` or `border-color` on `.dock-plate` overrides
-  that fade, and the seam shows as a line at full strength from the first frame of an
-  expand to the last frame of a fold.
-- The root casts one shadow for the pair, so a host's `box-shadow` goes on
-  `.glass-dock`.
+- One `.dock-glass` lies under both, so a background or a backdrop filter a host writes on
+  `.glass-dock > .dock-glass` paints both. Written on `.glass-dock`, it would paint one pill
+  across the pair, gap included.
 - Where the pair sits is your CSS. Centred, the folded dock and the open pair share one
   centre and the capsule rides the pair's trailing edge out, with no width reserved for
   the open pair.
@@ -212,10 +265,10 @@ not the dock's to close: hold the dock open while it is up (`keepOpen()` on its 
   Escape on a capsule seat folds the dock and moves focus to the folded face.
 - A `ScrollProgressRim edge="border"` traces the root's box, which is the pair's.
 
-The dock rests as a capsule: its corner is half its cross extent in every posture, open,
-collapsed and vertical, and through the morph, bounded by `--radius-dock` (the stadium).
-A host sets `--radius-dock: 1rem` for the bar corner. Each persistent
-region keeps `--dock-layer-gap` toward the run, in both orientations.
+A dock of one line is a capsule at whatever height its row is laid; a taller one keeps one
+row's end. Seats, and parts set in a dock, are capsules. Each persistent region keeps `--dock-layer-gap` toward the run, in both
+orientations. To move a dock as it opens, write the place it lands on its `expanded` class
+(`.my-dock.expanded { translate: … }`) with no transition of yours: the dock's spring carries it.
 
 ## Interaction contracts
 
@@ -224,12 +277,14 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
 - A navigation run marks its destination with `aria-current` (a `RouterLink` sets it) on
   a seat: a child of the run, or a declared seat (`data-glass-dock-seat`, which
   `DockControl` carries) anywhere in the run, or an element inside one.
-  The dock then draws one selected plate for the run and glides it between controls on
-  the dock spring; a control inside its own scrolling strip keeps its own selected fill,
+  The dock then carries one soft mark between controls on the dock spring, a drop that
+  stretches along its way and settles; a control inside its own scrolling strip keeps its own selected fill,
   and a composite that is not a declared seat, such as `PagerDots`, keeps its own
   marker on its current item.
+- A word toggle, whose state shows in no glyph, passes `active` beside `aria-pressed`, so it
+  is marked while on.
 - A `ScrollProgressRim edge="border"` in the `persistent` slot draws progress on the
-  dock's own border, at the plate's border width and corner.
+  dock's own outline.
 - A press on a persistent seat is the seat's own act: it never expands the dock, by any
   pointer. A hover-opened dock the pointer leaves after a seat press collapses at once.
   On a coarse pointer a long press (500 ms, held still) on a
@@ -238,36 +293,13 @@ region keeps `--dock-layer-gap` toward the run, in both orientations.
 - Portaled dropdowns, selects, and popovers keep the dock open through the typed dock
   context and retain their own focus and dismissal semantics.
 - Collapse, resize, and layer transitions share the dock spring. Under reduced motion the
-  dock lands in its new posture at once and fades over 140 ms: the plate holds its glass
-  where its two boxes overlap, its tint (a static plate's veil too) easing across, and
-  cross-fades outside it, each box in its own tint, the faces, the persistent
-  regions and anything placed in the dock's box (a border rim) fade out where they were
-  and in where they are, the run's selected plate fades from the seat it leaves to the
-  seat it reaches, and the open seat's width eases on the same clock, as does a run that
-  gains its first current seat or loses it, and a run bringing its current seat to the
-  middle. The fade leaves the opacity of the plate and
-  of each seat to the host: its own strength is an `opacity()` filter after the element's
-  own, so a host's fade of the dock (a veil), running at the change or begun during it,
-  goes on under the fade, which ends on the host's value. Where a persistent region now
-  stands the fade is set on each box its content makes, through a `display: contents`
-  wrapper; the region's own background and pseudo-elements, and text placed in it bare,
-  show there at once. What fades out at its old place
-  is a deep clone, kept for the fade with its ids and names dropped, and taken away with
-  every animation set on it. In it glass's own animations
-  (a rim's glide) and any not running hold where they stood; the page's running ones run
-  on, on the page's clock. A `<canvas>` in it copies blank, an `<iframe>` or `<video>`
-  loads again, and a custom element runs its connected callback. Changed back before the
-  fade ends, a region back at its old place takes up glass's own animation in it from
-  what its copy there showed, or from its start if it began since. The page's own are
-  never paused, played, finished or set to a time; the region shows them where the
-  page's clock has them, as its copy did. A write the page makes meanwhile is not copied.
-  While the fade runs the root carries `data-fading`, and its own shadow stands down by
-  a rule (the glass copies carry it), so the dock's `style` is never written: a
-  `box-shadow` you give it there is the dock's again when the fade ends, its
-  `!important` kept, as is a seat's own `filter` with its `!important`. A `box-shadow`
-  given there with `!important` outranks the rule, so it paints on the dock through the
-  fade, beside the copies'. One a stylesheet gives the dock stands down with its own and
-  rides the copies, `!important` or not, unless its cascade layer comes before glass's.
+  dock's box lands in its new posture at once, and its glass eases from the old outline
+  to the new on the dock's reduced clock (`--spring-dock-exit-duration` and
+  `--exit-curve`, at most 150 ms). The faces cross-fade in place over 100 ms, a seat a
+  change of the run moves fades out where it was and in where it lands, and a run
+  bringing its current seat to the middle eases on the glass's clock. Where that clock
+  does not resolve in the dock's document or shadow root, the glass and the run land in
+  one frame and the dock warns once.
 - Interactive controls preserve a 44px coarse-pointer target floor and a complete
   focus-visible ring.
 
@@ -277,11 +309,20 @@ The dock reaches its overlays through a context it provides to the components re
 in its own slots. That context follows the component tree, not the DOM, so it does not
 cross a `Teleport` from another component. A control that a page or a route renders and
 teleports into an element inside the dock sits in the dock on screen but outside it in
-the component tree: a `Popover keep-dock-open` there does not hold the dock, and the
+the component tree: a popover or a menu it opens there does not hold the dock, and the
 dock does not close it when it folds.
 
-Until such controls have an outlet of their own, drive the dock from the component that
-renders them. Take a template ref to the `GlassDock`, call its exposed `keepOpen()`
+Render such controls through `DockOutlet`, which puts them in the dock whose `id` it names
+and gives them the dock's context:
+
+```vue
+<GlassDock id="app-dock"> … </GlassDock>
+<!-- in the page -->
+<DockOutlet to="app-dock" region="run"><DockControl aria-label="Filter"> … </DockControl></DockOutlet>
+```
+
+Where a control has to stay in a `Teleport` of your own, drive the dock from the component that
+renders it. Take a template ref to the `GlassDock`, call its exposed `keepOpen()`
 while your overlay is open and `release()` when it closes, and watch its exposed
 `expanded` to close the overlay when the dock folds:
 

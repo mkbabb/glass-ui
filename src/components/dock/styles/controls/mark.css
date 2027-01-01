@@ -1,0 +1,63 @@
+/* THE MARK: what tells a current, on or selected seat. It is a soft fill of the ink in the seat's
+ * own capsule, and the seat's word and icon in the full ink and drawn heavier, the icon filled
+ * where the site marks it `data-fill`. The seats beside it that could be chosen stand in a
+ * quieter ink. No line and no blur of its own. A strip in a dock is drawn in the same three.
+ *
+ * `--seat-tone`, on a seat or the dock, colours the chosen seat's icon and nothing else.
+ * Glass sets the lightness and caps the chroma, so the icon reads 3:1 on the fill in any hue; the
+ * hue is the site's. The seat reads these by its own rule, so a new colour or a new theme arrives
+ * by itself. */
+@layer components.glass {
+    :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .dock-run-mark),
+    .glass-dock .segmented-tabs {
+        --_mark: var(--dock-ink, var(--foreground));
+        --_mark-word: var(--_mark);
+        --_mark-fill: color-mix(in oklab, var(--_mark) 17%, transparent);
+        --_mark-hover: color-mix(in oklab, var(--_mark) 22%, transparent);
+        --_mark-press: color-mix(in oklab, var(--_mark) 27%, transparent);
+        --_quiet: color-mix(in srgb, var(--dock-ink, var(--foreground)) 70%, transparent);
+    }
+    .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .dock-run-mark),
+    .dark .glass-dock .segmented-tabs {
+        --_mark-fill: color-mix(in oklab, var(--_mark) 13%, transparent);
+        --_mark-hover: color-mix(in oklab, var(--_mark) 14%, transparent);
+        --_mark-press: color-mix(in oklab, var(--_mark) 14%, transparent);
+    }
+    /* A strip answers a hand as a seat does. Its mark is its own element, and its moves its own. */
+    @media (hover: hover) {
+        .glass-dock .segmented-tabs:has(:is(.segmented-tab[data-active], .segmented-indicator):hover) {
+            --_mark-fill: var(--_mark-hover);
+        }
+    }
+    .glass-dock .segmented-tabs:has(:is(.segmented-tab[data-active]:is(:active, [data-glass-press]), .segmented-indicator:active)) {
+        --_mark-fill: var(--_mark-press);
+    }
+    /* With no tone this is invalid, and the icon takes the seat's own ink. */
+    @supports (color: oklch(from red 0.5 min(c, 0.2) h)) {
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
+            --_mark-icon: oklch(from var(--seat-tone) 0.42 min(c, 0.2) h);
+        }
+        .dark :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
+            --_mark-icon: oklch(from var(--seat-tone) 0.78 min(c, 0.2) h);
+        }
+    }
+    /* A toned icon keeps its colour in the hand. */
+    .glass-dock .glass-lens svg {
+        color: var(--_mark-icon, inherit);
+    }
+    @media (forced-colors: active) {
+        /* As strong as the dark scheme's own rule above. */
+        :is(.dark, *) :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .dock-run-mark) {
+            --_mark: Highlight;
+            --_mark-fill: Highlight;
+            --_mark-hover: Highlight;
+            --_mark-press: Highlight;
+            --_mark-word: HighlightText;
+            --_mark-icon: HighlightText;
+            --_quiet: ButtonText;
+        }
+        :is(.dock-icon-button, .dock-tab-button, .dock-trigger):is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [data-active], .is-active, .active) {
+            forced-color-adjust: none;
+        }
+    }
+}

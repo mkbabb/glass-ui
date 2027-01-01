@@ -48,7 +48,7 @@ The substrate values live in `tokens.css §11..§14` and `glass.css`; the consum
 | **Resting**  | `.glass-resting`      | Canonical translucent + frosted plate; the default a primitive reaches for                             | Cards, sheets, the `<Surface>` default tier                                      | Sheet / Card           |
 | **Floating** | `.glass-floating`     | Elevated transient surface                                                                             | Popovers, tooltips, dropdowns, context menus                                     | Popover / ContextMenu  |
 | **Overlay**  | `.glass-overlay`      | Modal-over-modal; takeover surface                                                                     | Dialogs, command palette, action sheets                                          | Dialog / Action Sheet  |
-| **Dock**     | `.glass-dock`         | Translucent plate over backdrop motion; `blur(0)` floor by design so the backdrop's blur reads through | DynamicIsland / Dock / floating action bar                                       | DynamicIsland / Dock   |
+| **Dock**     | `.glass-dock`         | One layer of the card colour at `--dock-strength` (80 % light, 78 % dark) over a 10 px blur, under every piece of the dock | DynamicIsland / Dock / floating action bar                                       | DynamicIsland / Dock   |
 | **Chassis**  | `<InstrumentChassis>` | Physical sleeve for one stage, optional inspector, and optional action region                          | An application-level instrument workbench                                        | Instrument housing     |
 
 The table above is the **vocabulary**. When I describe a primitive's surface I name the tier ("popover content is `floating`"; "dock is `dock`"; "modal is `overlay`"), and the reader knows the entire substrate cascade those words invoke.
@@ -90,7 +90,7 @@ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the pat
 
 ### §L3 — The press is tone
 
-Hover, press and selection are three depths of one tint on one box. A press writes `data-glass-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. No press outside the dock shrinks or moves anything, and no highlight follows the pointer.
+Hover, press and selection are three depths of one tint on one box. A press writes `data-glass-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. No press shrinks or moves anything, and no highlight follows the pointer.
 
 - **It answers at once.** The mark lands on `pointerdown`, or on Enter and Space, and leaves when the pointer lifts, goes or is cancelled.
 - **It never cuts.** The tone crosses on the control's own colour clock, under both motion preferences.
@@ -98,7 +98,7 @@ Hover, press and selection are three depths of one tint on one box. A press writ
 - **On and pressed are told apart.** A control that is already on takes a deeper step again for hover and for press.
 - **A state that lasts is one step of the plate.** A glass Button holds it while it is on, is the current page or holds something open, and a pointer and a press step from there.
 
-The dock is the exception: its seats shrink to `--scale-press-dock` (0.96) on the press spring. A slider is held rather than pressed: its fill and its thumb take a wash of the page's text colour at `--fill-selected`, and the expanded track belongs to the slider's own contract below.
+A dock's seat answers with its fill too, in the same three depths. A slider is held rather than pressed: its fill and its thumb take a wash of the page's text colour at `--fill-selected`, and the expanded track belongs to the slider's own contract below.
 
 ### §L4 — Motion Tiers
 
@@ -110,7 +110,7 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
 
 | #   | Principle                    | iOS-27 embodiment                                                                          | Glass-ui substrate (live)                                                                                                      |
 | --- | ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | **Squash & stretch**         | a dock seat gives under the finger; a dragged drop stretches as it moves                    | `--scale-press-dock` (§L3); `useLiquidFlex` (X·Y≈1)                                                                            |
+| 1   | **Squash & stretch**         | a dragged drop stretches as it moves                                                       | `useLiquidFlex` (X·Y≈1)                                                                                                        |
 | 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
 | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
 | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
@@ -229,7 +229,7 @@ Timeline.vue (scoped)          ← reads var(--timeline-track-h); no literals
 The pre-Q3 dock was the violation:
 
 ```
-tokens.css     §10 DOCK GEOMETRY ← --dock-active-*, --dock-touch-target
+tokens.css     §10 DOCK GEOMETRY ← --dock-touch-target
 dock.css       (density rungs)   ← --dock-padding-*, --dock-control-size, …
 utilities.css  (density rungs)   ← --dock-tab-h-*, --dock-label-size  ← SPLIT-BRAIN
 ```
@@ -376,21 +376,15 @@ against the pad rounds at 8, on the same centre.
 --radius-mark: 4px`. A Dialog, a Sheet and a room card are then 14, and a Badge 6. Round stays round
 where the shape is the meaning: `--radius-pill`, `--radius-circle` and `--radius-stadium` keep their
 values for true capsules (the Slider's band, pager dots, the status dot, scrollbars, a sheet's grip,
-avatars with `shape="circle"`, the dock's `shape="pill"`).
+avatars with `shape="circle"`). A dock of one line is a capsule too, in every posture.
 
 ### Tailwind's scale, and the round values
 
 Tailwind's `--radius-xs` to `--radius-4xl` are Tailwind's: `rounded-lg` is 0.5rem. Glass gives no
-size a value of its own and no part of it reads one, but the dock, whose sheets read four
-(`--radius-xs`, `--radius-sm`, `--radius-lg`, `--radius-3xl`), so `radius.css` keeps those four on
-the root at Tailwind's values, under `@theme default`.
+size a value of its own, and no part of it reads one.
 
 | Token           | Value    | Pixel (16px base) | Note                          |
 | --------------- | -------- | ----------------- | ----------------------------- |
-| `--radius-xs`   | 0.125rem | 2 px              | Tailwind's; the dock reads it |
-| `--radius-sm`   | 0.25rem  | 4 px              | Tailwind's; the dock reads it |
-| `--radius-lg`   | 0.5rem   | 8 px              | Tailwind's; the dock reads it |
-| `--radius-3xl`  | 1.5rem   | 24 px             | Tailwind's; the big dock's card shell |
 | `--radius-pill` | 1rem     | 16 px             | Pill rung: a stadium up to 32 px tall, a 16 px corner above |
 | `--radius-circle` | 50%    | circle            | Icons, dots, thumbs, avatars |
 | `--radius-stadium` | unbounded | stadium        | Round ends at any width, a circle on a square box |
@@ -405,8 +399,6 @@ the root at Tailwind's values, under `@theme default`.
 | `--radius-media`    | var(--radius-surface) | 20 px | Media tile: a Skeleton alone; the most a square Avatar takes, a quarter of its side |
 | `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 16 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
 | `--radius-card`     | var(--radius-surface) | 20 px | Content card, menu, popover, toast                       |
-| `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |
-| `--radius-dock-card`| var(--radius-3xl)  | 24 px | Big-dock card shell (density-scaled)                       |
 
 ### Context relay — the concentric-nesting channel (law 1)
 
@@ -423,7 +415,6 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
 | Token                    | Value                              | Note                                    |
 | ------------------------ | ---------------------------------- | --------------------------------------- |
 | `--corner-k-squircle`    | 2                                  | The lone squircle exponent (superellipse(2), n=4) |
-| `--corner-shape-bigdock` | superellipse(var(--corner-k-squircle)) | Large glass overlay                 |
 | `--corner-shape-sheet`   | superellipse(var(--corner-k-squircle)) | Coarse-pointer side slide           |
 | `--corner-shape-panel`   | round                              | The Configurator                        |
 | `--corner-shape-thumb`   | superellipse(var(--corner-k-squircle)) | Spectrum slider knob                |
@@ -464,7 +455,7 @@ glass reads one.
 --shadow-uniform: 0 0 12px color-mix(in srgb, var(--shadow-color) 8%, transparent);
 ```
 
-Offset-0 elevation token, no directional Y bias. Use case: dock-hosted icons (rightmost child of a horizontal dock pill, where the dock's `--shadow-dock` `0 4px 20px` downward cast reads as a per-icon right-edge halo). Consumers compose via `--shadow-dock-override: var(--shadow-uniform)` per-instance, or attach to per-icon-button shadow stacks where directional cast is wrong-shape. Same color-mix recipe family as the sized rungs above; reads as a peer elevation. Added Z.W2.T3a per A2 §B7.
+Offset-0 elevation token, no directional Y bias. A dock casts no shadow and reads none.
 
 ### Cartoon shadows (offset, layered) — the Cartoon register
 
@@ -497,10 +488,7 @@ The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon
 
 ### Dock shadows
 
-```
---shadow-dock:           0 4px 20px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.15);
---shadow-dock-collapsed: 0 2px 12px rgba(0,0,0,0.20), 0 0 0 1px rgba(0,0,0,0.15);
-```
+None. A dock is one cut layer of glass with an even line inside its edge, and a cut layer casts no shadow.
 
 ### Glass-tier shadows
 
@@ -524,7 +512,7 @@ Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dar
 
 `@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), clamps it upward by the measured backdrop luminance into `--glass-veil-rest` → `--glass-veil-rung`, mixes that into `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
 
-It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining. The tier classes keep the same rule: they set no position and no corner. `<Surface>` sets both (`.glass-surface`, `surface-axis.css`), under any class of the site's.
+It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. A surface that composes `glass-plate` places it, because only the surface knows which box it is lining. The tier classes keep the same rule: they set no position and no corner. `<Surface>` sets both (`.glass-surface`, `surface-axis.css`), under any class of the site's.
 
 That omission is the stacking contract. A plate sharing a box with an `absolute inset-0` decorative layer — a canvas, an aurora, an atmosphere — takes its own positioning **plus** a `--z-content` rung, or the positioned sibling paints over it: a positioned `z-auto` element paints at CSS 2.1 Appendix E step 8, static in-flow content at step 7. The rungs are `--z-behind` / `--z-background` / `--z-content` in `tokens/scheme-motion.css`; see [Z-Index Stack](#z-index-stack).
 
@@ -535,7 +523,7 @@ For each tier, `--glass-bg-{tier}` (rgba), `--glass-blur-{tier}` (full filter st
 - Light mode: 3.5% opacity, blend `overlay`
 - Dark mode: 6% opacity, blend `soft-light`
 
-**Dock-specific blur**—`--glass-blur-dock` is its own token so floating and rail docks read as feather-light overlays rather than heavy blurred slabs. As of J.W3.C the radius is `0px` (compositor floor) + the `saturate()` channel is omitted; the dock's translucent register is carried by `--glass-bg-dock` (32 % card opacity) bleeding the backdrop through. `GlassDock` references `var(--glass-blur-dock, var(--glass-blur-wash))`; consumers can override the dock token at `:root` without touching the five tier blurs.
+**A dock's glass** is its own: one `.dock-glass` layer cut to the outline of every piece, `--dock-strength` of the card's colour (0.8 light, 0.78 dark, solid under reduced transparency) over `blur(10px) saturate(1.5)`. It reads none of the five tiers' tokens (`src/components/dock/styles/dock.css`).
 
 ### N7 dock-blur perceptual audit (N.W2 Lane B—NO-OP)
 
@@ -602,7 +590,7 @@ Every interactive element implements the four-state contract plus focus and togg
 | ----------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rest                          | Default appearance                 | —                                                                                                                                               |
 | Hover                         | Scale up, or bg tint               | `--scale-hover` (1.08) · `--scale-hover-dock` (1.1)                                                                                             |
-| Active / pressed              | A deeper step of the same tint     | `data-glass-press` on the control (§L3); `--scale-press-dock` (0.96) inside the dock |
+| Active / pressed              | A deeper step of the same tint     | `data-glass-press` on the control (§L3) |
 | Disabled                      | Reduced opacity, no pointer events | `--opacity-disabled` (0.50)                                                                                                                     |
 | Focus-visible                 | An outline outside the edge        | `--focus-ring-width` of `--focus-ring-color`, `--focus-ring-offset` clear of the edge                                                           |
 | `aria-pressed` / `.is-active` | Tinted bg, full-opacity text       | Component-scoped                                                                                                                                |
@@ -612,10 +600,6 @@ Every interactive element implements the four-state contract plus focus and togg
 - `.interactive-item`—bg-tint four-state (50% accent) + focus ring
 - `.disabled-base`—atomic `:disabled { opacity + pointer-events }`
 - `.focus-ring`—atomic `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color) }` at `--focus-ring-offset`
-
-### The press scale
-
-`--scale-press-dock` (0.96) is the one press scale, and the dock's seats are its only readers (§L3).
 
 ---
 
@@ -1269,7 +1253,7 @@ A `<Slider>` inside a `<GlassDock>` always holds its dock; it has no prop to tur
 
 The cross-substrate proof story WAS `demo/stories/compositions/dock-with-slider.vue` (K W7)—three cells exercising the contract: standard slider (Volume), `glass-pill` variant (Brightness), and a multi-slider mixer demonstrating multi-token reference-counting. That story has since been deleted; the contract below is the record.
 
-**Slider-only contract—Option B per K W7 decision**: `<NumberField>` is NOT a consumer of `keepDockOpen`. NumberField interactions are keyboard- and discrete-button (chevron tap)—they have no continuous-interaction window for which keep-open matters. The K plan originally floated an Option A where NumberField also acquired the token; W7 picked Option B (Slider-only) on the rationale that the contract's load-bearing semantics are pointer-drag + thumb-halo intensification—neither of which applies to NumberField. The contract is documented as Slider-only; future consumers must demonstrate a pointer-anchored continuous-interaction model before joining.
+**Slider-only contract—Option B per K W7 decision**: `<NumberField>` does not hold its dock. NumberField interactions are keyboard- and discrete-button (chevron tap)—they have no continuous-interaction window for which keep-open matters. The K plan originally floated an Option A where NumberField also acquired the token; W7 picked Option B (Slider-only) on the rationale that the contract's load-bearing semantics are pointer-drag + thumb-halo intensification—neither of which applies to NumberField. The contract is documented as Slider-only; future consumers must demonstrate a pointer-anchored continuous-interaction model before joining.
 
 ### Theming discipline
 

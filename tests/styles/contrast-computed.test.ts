@@ -1284,6 +1284,28 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             );
             expect(css).toContain(".segmented-tabs:not(.segmented-tabs--underline) .segmented-tab[data-active] { -webkit-text-stroke-color: currentColor; }");
         });
+        it("a chosen seat's tone is on its icon alone, 3:1 on the fill in any hue over any page", () => {
+            const flat = (file: string) => stripComments(read(file)).replace(/\s+/g, " ");
+            const mark = flat("src/components/dock/styles/controls/mark.css");
+            const [light, dark] = [...mark.matchAll(/--_mark-icon: oklch\(from var\(--seat-tone\) ([\d.]+) min\(c, 0\.2\) h\)/g)].map((m) => Number(m[1]));
+            // The tone reaches no other name, and the icon reads it.
+            expect(mark.match(/var\(--seat-tone\)/g)).toHaveLength(2);
+            expect(flat("src/components/dock/styles/controls/seat.css")).toMatch(/ svg \{ color: var\(--_mark-icon, inherit\); stroke-width: 2\.6; \}/);
+            expect(mark).toContain(".glass-dock .glass-lens svg { color: var(--_mark-icon, inherit); }");
+            // The glass is the card's colour at its strength, over a page of black or of white, lit
+            // or dimmed where it is clear (dock.css), and the fill is the ink over that.
+            const grey = (v: number): Colour => ({ rgb: [v, v, v], a: 1 });
+            for (const [L, card, under, ink, fill] of [
+                [light!, 0.96 * 0.8 + 0.05, 0.15, 0.1, 0.17],
+                [dark!, 0.17 * 0.78, 0.088, 0.9, 0.13],
+            ])
+                for (const page of [0, 1])
+                    for (let h = 0; h < 360; h += 15)
+                        for (const c of [0.02, 0.1, 0.2]) {
+                            const ground = (card! + under! * page) * (1 - fill!) + ink! * fill!;
+                            expect(contrast({ rgb: oklchToRgb(L!, c, h), a: 1 }, grey(ground)), `L ${L} C ${c} h ${h} over ${page}`).toBeGreaterThanOrEqual(3);
+                        }
+        });
 
         // A DataTable's header cells and its cards' field labels draw the strong muted rung.
         it("the DataTable header cells and card labels read the strong muted rung", () => {

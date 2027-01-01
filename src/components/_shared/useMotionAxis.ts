@@ -18,7 +18,7 @@
 //              Binds `data-motion="reduced"` (the F5.2 two-door calm selector hooks
 //              it; the attribute and CSS recipe form one contract).
 //   off      — `armed === false` AND `--motion-weight: 0` inline on the host (the
-//              live scalar useLiquidPress/useMorphField/useLiquidFlex already read —
+//              live scalar useMorphField/useLiquidFlex already read —
 //              a weight→0 zeroes the cartoon channels, ZERO new plumbing). The
 //              FUNCTIONAL interaction stays (click selects, a drag-handle still
 //              dismisses if `dragDismiss`) — motion off, meaning never off.

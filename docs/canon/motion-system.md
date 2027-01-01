@@ -26,14 +26,10 @@ so pairing it with a generic `--duration-*` clock re-timed every spring to one w
 `scripts/regen-spring-tokens.mjs` from the SAME `(response, ζ)` SPRING_PRESETS table (never a
 hand value): `t_s = -ln(0.02) / (ζ·ωₙ)`, ωₙ = 2π/response.
 
-## The ONE interruptible, coupled spring-press (BB.W-PRESS-UNIFY)
+## The press is tone
 
-`useSpringPress` (on `@mkbabb/glass-ui/motion`) is the driver wrapping `useSpring` → kf
-`SpringProgress`, whose target re-seat is velocity-continuous (a rapid re-press mid-release
-inherits the first's momentum — the iOS interruptible contract, NOT a CSS-transition restart).
-`useLiquidPress` factors the pattern ONCE (composes `useSpringPress` + `useLiquidFlex`,
-exposes one `pressStyle` + a `--*-press-t` drive scalar). Bound on two binary consumers —
-Button (direct `useSpringPress`) + Card (`:pressable`). Compositor-only + PRM-instant.
+A press writes `data-glass-press` on the control (`engageMarks.ts`) and deepens its fill by one layer
+(`styles/utilities/base.css`; a dock's seat, `dock/styles/controls/seat.css`). Nothing shrinks or moves.
 
 ## Compositor-safe keyframes — the reflow set is forbidden (BB.W-CARD-COMPOSITE)
 

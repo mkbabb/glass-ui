@@ -166,7 +166,11 @@ watch(
 const sheet = computed(() => form.value === "sheet");
 const grows = useGrows();
 const grow = useSelectGrow({
-    grows: () => grows() && form.value === undefined && !room.framed.value && !attrs.reference,
+    grows: () =>
+        form.value === undefined &&
+        !room.framed.value &&
+        !attrs.reference &&
+        grows(selectRoot?.triggerElement.value),
     list,
 });
 /* A phone's list in a frame has the reader's room and no more, three rows of it at the foot
@@ -324,6 +328,8 @@ const leaving = useLeavingPopper({
 });
 
 const dock = useDockParticipation({
+    // An open list holds the dock it was opened from.
+    hold: () => selectRoot?.open.value ?? false,
     close: () => {
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
     },

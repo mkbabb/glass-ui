@@ -20,7 +20,7 @@ const snippet = `<GlassDock ref="dock" collapse="closed" fit-content>
             <DropdownMenuItem>Export</DropdownMenuItem>
         </DropdownMenuContent>
     </DropdownMenu>
-    <DarkModeToggle size="dock" />
+    <template #capsule><DarkModeToggle size="dock" /></template>
 </GlassDock>`;
 </script>
 

@@ -270,7 +270,7 @@ A tier class paints. It sets no position and no corner, so an element of yours t
 
 **The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks, the error red, `--primary` and `--info`, which menus, popovers, hints and a Select's list lift in dark to hold it, in their own hue. Those plates stand on the bound. In light `--success`, `--warning` and `--info` are for a glyph or a rule, not for words: they read about 3.4:1 on a card. A text colour of your own is yours to check. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
 
-**The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+**The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface solid, a dock included, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
 
 Convenience classes bundle a tier with a shape: `.glass-card` (resting + offset card shadow, with your own corner) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
 
@@ -292,17 +292,15 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + offset 
 
 Five of the six shadow rungs are bridged: `--glass-shadow-capsule` has no `--shadow-glass-capsule` and no utility, only the token.
 
-**Shadow tokens.** These are the shadow tokens you can set, and each is stable within a major version. Re-declare one on an unlayered `:root`, or on any element to scope it to that subtree.
+**Shadow tokens.** These are the shadow tokens you can set, and each is stable within a major version. Re-declare one on an unlayered `:root`, or on any element to scope it to that subtree. No tier casts a soft shadow by itself: each is clear (`0 0 #0000`) until you set it, and only the cartoon stamps draw. A dock has none to set.
 
 | token | what it shadows |
 | --- | --- |
 | `--shadow-color` | the colour every elevation shadow mixes from |
 | `--glass-shadow-wash`, `--glass-shadow-quiet`, `--glass-shadow-resting`, `--glass-shadow-floating`, `--glass-shadow-overlay` | the five glass tiers, one complete `box-shadow` list each |
-| `--glass-shadow-capsule` | capsule chrome (dock controls, segmented pills); it defaults to the floating tier |
+| `--glass-shadow-capsule` | capsule chrome (segmented pills); it defaults to the floating tier |
 | `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the small shadow under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
 | `--shadow-cartoon`, `--shadow-cartoon-hover`, `--shadow-cartoon-sm`, `--shadow-cartoon-md`, `--shadow-cartoon-lg` | the offset stamp of cartoon cards |
-| `--shadow-dock`, `--shadow-dock-collapsed` | the dock's shadow, open and collapsed |
-| `--shadow-dock-override` | unset by default; set it on a dock to replace both dock shadows with one value |
 
 Every other `--shadow-*` name in the stylesheets is internal and may change in a minor release.
 
@@ -360,7 +358,7 @@ until you ask:
 
 | Part | Write | It grows from |
 |---|---|---|
-| `Popover`, `DropdownMenu`, `Select` | `grow` | its trigger; a Select lays the chosen option where the value stood |
+| `Popover`, `DropdownMenu`, `Select` | `grow`; from a dock, nothing | its trigger; a Select lays the chosen option where the value stood. `:grow="false"` turns it off in a dock |
 | `Popover`, `DropdownMenu` | `:origin="button"` | an element of yours, a rect, or a function that returns either; its trigger or its `reference` still places it |
 | `Dialog`, and a `SheetContent` in it | `grow` | its `DialogTrigger` |
 | | `:origin="row"` | a row, a card or a mark of yours; a rect; or a function that returns either |

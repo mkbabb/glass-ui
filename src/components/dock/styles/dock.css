@@ -1,315 +1,149 @@
-/* Dock three-layer plate spine.
+/* The dock's shape, its glass, and what stands on it. @import-ed in `@layer components.glass`.
  *
- * THE dock-disease terminal cure. The unanimous root
- * cause: `.glass-dock` was SIMULTANEOUSLY the glass surface, the morph clip aperture
- * (`overflow: clip` + `contain: layout style paint`, shell.css), AND the interactive
- * item container — every named clip/morph defect was a downstream
- * compensation for that triple identity. This partial SPLITS it into three z-layers so
- * the defects become UNREPRESENTABLE, not patched:
+ * THE SHAPE. A dock of one line is a capsule at whatever height its row is laid. A dock of more
+ * than one line keeps one row's end, `--_dock-corner`, which useDockGlass reads. A region that
+ * stands apart is a capsule of its own, 12 px away (capsule.css).
  *
- *   L0 — THE PLATE (`.dock-plate`).  ONE absolute element owning `backdrop-filter` + the
- *        visual clip, pointer absorption, and grain. It paints ONE surface layer whose
- *        INK lerps between the collapsed/expanded rungs on `--dock-expand-t` (never a
- *        two-layer opacity crossfade — that composites `a + b − ab` and sags mid-morph),
- *        composed through `@utility glass-plate` AT THE ELEMENT so the observer's
- *        measured backdrop luminance reaches it — the earned darken, one chromatic
- *        writer, no second tint layer. The shell + adaptive-legibility partials re-point
- *        the inheriting `--dock-surface-blur`/`--glass-veil-*` tokens on `.glass-dock`,
- *        so the dark-arm glow reaches the layers via inheritance, ZERO
- *        re-author. Its VISIBLE
- *        EXTENT morphs via `clip-path: inset(… )` off the ONE plate-scoped `@property
- *        --dock-t` (paint-only, compositor-composited, ZERO endpoint measurement — self-
- *        describing over the reserved box). It is a SIBLING of the control run, NEVER its
- *        ancestor — so a control hover plate overhangs the plate edge UN-CLIPPED
- *        (the clip defect is structurally unrepresentable). The drop-shadow ELEVATION stays
- *        on `.glass-dock` (box-shadow OUTSIDE the border box would be clipped by the plate's
- *        clip-path).
+ * THE GLASS is one layer for the whole group, `.dock-glass`, cut to one path that useDockGlass
+ * draws round every piece (outline.ts). So one blur serves them all, and two pieces that join
+ * are one shape. The layer reaches past the outline, so the blur near an end reads what lies
+ * past it. Its colour narrows the page's lightness (light: a quarter of white under the card;
+ * dark: two fifths of black), so the page's hue comes through and the words keep their
+ * contrast. `::before` is its edge, 1 px inside the same path: one even line of the ink. A cut layer casts no shadow, so the dock has none.
  *
- *   L1 — THE CONTROLS (`.dock-controls`).  A normal-flow flex run OVER the plate,
- *        `overflow: visible` BOTH axes ALWAYS. At rest no ancestor clips it — "afford
- *        enough room from first principles" IS this layer. While the dock morphs, the box
- *        clips on the morph axis only (shell.css, the morph clip).
- *
- * L2 — TRANSIENT SURFACES. Top-layer popovers — nothing to escape FROM.
- *
- * ONE ENGINE, ONE SCALAR. `--dock-t` is `@property`-registered `<number>`
- * (initial 0), `inherits: false` + scoped to the PLATE — the restyle-scope cure (a
- * per-frame write recomputes the plate clip only, not the 10-selector control subtree).
- *
- * TRANSITIONAL COEXISTENCE (the interlock, forbidden-at-close). Until SPRING-UNIFY
- * re-points `useDockSpring` to write `--dock-t` directly + deletes the scalar zoo, the
- * plate ALIASES `--dock-t` to the live `--dock-morph-t` progress (the honest bridge — a
- * registered scalar, never a masking fallback) and the collapse insets are gated behind
- * `--dock-plate-collapse-inset` (default `0px` → the clip is a corner-safe no-op, the box-
- * size morph still drives the visible extent). SPRING-UNIFY sets the collapse geometry +
- * `round`-radius tracking and the plate clip becomes the sole extent driver.
- *
- * @import-ed by dock.css AFTER shell.css/shell-regions.css and BEFORE morph.css, in the
- * SAME `@layer components` — the plate lens and its ONE lerped paint layer live here;
- * state rules retarget that layer's endpoint variables in morph.css (source-order +
- * specificity win). */
-
-@layer components {
-    /* ── L0 — THE PLATE (the lens) ─────────────────────────────────────────────── */
-    .dock-plate {
-        position: absolute;
-        inset: 0;
-        /* Paint BELOW the in-flow control run, ABOVE the box's (empty) bg/border +
-           drop-shadow: `.glass-dock` explicitly owns a local stacking context
-           (`z-index: 0`, shell.css), so a negative-z child stays WITHIN it — the plate seats
-           at the bottom (glass lens), the `display: contents` control run paints over it.
-           This keeps the control LAYOUT unchanged (the controls stay direct
-           flex children of `.glass-dock`) with the plate added behind. */
-        z-index: -1;
-        /* The pill IS a surface — clicks on the glass between controls are absorbed by
-           the dock, NOT passed through (the reserved-footprint pass-through is the
-           TRANSPARENT MARGIN's job below, never the plate's). */
+ * Nothing that holds the layer has an opacity, a filter or a name for a view transition: each
+ * would leave the blur nothing of the page to sample. */
+@layer components.glass {
+    .glass-dock {
+        --dock-ink: var(--foreground);
+        --_dock-fade: cubic-bezier(0.4, 0, 0.6, 1);
+        --muted-foreground: var(--dock-ink);
+        --dock-ring-color: var(--dock-ink);
+        --focus-ring-color: var(--dock-ink);
+        --dock-strength: 0.8;
+        --_dock-blur: blur(10px) saturate(1.5);
+        --_dock-clear: calc(var(--glass-level) * (1 - var(--dock-strength)));
+        --_dock-under: rgb(255 255 255) calc(25% * var(--_dock-clear));
+        border-radius: var(--_dock-corner, 9999px);
+        /* The root is laid out where the dock lands; only what is drawn takes a press. */
+        pointer-events: none;
+    }
+    :is(.dark .glass-dock, .glass-dock.dark) {
+        --dock-strength: 0.78;
+        --_dock-under: rgb(0 0 0) calc(40% * var(--_dock-clear));
+    }
+    .glass-dock > * {
         pointer-events: auto;
-        /* Corner rounding follows the box shape exactly (shell.css shape rules set the
-           `.glass-dock` border-radius; the plate inherits it) so the plate's bg/border/
-           backdrop round-clip to the same silhouette on every shape. */
-        border-radius: inherit;
-        /* The backdrop lens — reads the dock-scoped resolved blur the shell composes
-           (`--dock-surface-blur: var(--glass-blur-resting)`, the 16px calibration-host
-           radius + its saturate companion; the `.dark .glass-dock` glow arm + the
-           `prefers-reduced-transparency` → `--glass-level: 0` bracket both reach it via
-           the inheriting token). ONE backdrop-filter in the dock — the box no longer
-           carries it (no double-blur). */
-        backdrop-filter: var(--dock-surface-blur);
-        /* THE VISIBLE-EXTENT MORPH — paint-only clip off the ONE plate scalar. Reads
-           `--dock-t` (S2: the plate is the sole reader). Transitionally the collapse
-           insets are `0px` (the box-size morph drives the extent, shape.css) so this is a
-           corner-safe no-op that still tracks the scalar; SPRING-UNIFY sets the collapse
-           geometry + `round` radius. No `round` here yet: an inset(0) clip on the
-           border-radius-rounded plate keeps the rounded corners (they sit inside the
-           bounding box) on EVERY shape, so no fixed-radius over/under-round regression. */
-        --dock-t: var(--dock-morph-t);
-        --dock-plate-inset-inline: calc(
-            (1 - var(--dock-t)) * var(--dock-plate-collapse-inset, 0px)
-        );
-        --dock-plate-inset-block: calc(
-            (1 - var(--dock-t)) * var(--dock-plate-collapse-inset-block, 0px)
-        );
-        clip-path: inset(var(--dock-plate-inset-block) var(--dock-plate-inset-inline));
-
-        /* ── THE ONE-LAYER SURFACE INTERPOLATION, COMPOSED AT THE ELEMENT ──────────
-           The collapsed↔expanded surface is ONE painted layer, and what LERPS on
-           `--dock-expand-t` is the plate's INK — the rung's alpha — not two ready-made
-           colours. Two complementary-opacity layers crossfading composite `a + b − ab`,
-           so at t=0.5 the wash under the dock rung sagged −9.4% against the lerp,
-           invisible at both settled endpoints; lerping the ink is exact at t=0 and t=1
-           and monotone between, with one border and nothing stacked.
-
-           WHY THE INK AND NOT THE COLOUR — this is the dock's earned darken. The
-           `--glass-plate-{rung}` tokens are composed at `:root`, so they bake `:root`'s
-           `--glass-backdrop-luma`: a plate painted from them cannot see the luminance
-           THIS dock's own observer writes on THIS dock's root
-           (`useGlassBackdropLuminance`), and the G2 edict — "glass dock over VERY LIGHT
-           materials is unreadable, darken DYNAMICALLY like iOS 27" — resolves to a
-           constant. Composing through `@utility glass-plate` (glass/veil.css) at the
-           ELEMENT reads the inherited luma where the surface actually paints, so the
-           clamp earns up to two more rungs of ink over a measured-bright backdrop and
-           resolves EXACTLY the tier's own ink over a calm or unsampled one. ONE
-           chromatic writer, and the observer is wired to it.
-
-           NO SEPARATE TINT VEIL. A permanently-zero-alpha gradient layer painted over
-           the rung is a mechanism's name on an identity: it had exactly one writer, at
-           alpha 0, and the axis it was meant to carry IS the veil clamp above. */
-        --glass-veil-tier: calc(
-            var(--dock-plate-collapsed-tier) +
-                (
-                    var(--dock-plate-expanded-tier) -
-                        var(--dock-plate-collapsed-tier)
-                ) * var(--dock-expand-t)
-        );
-        @apply glass-plate;
-        /* The grasp register's host inputs (glass/grasp.css): the dock plate is one of
-           the two named consumers, and its 16px resting radius IS the calibration host
-           the 1.625× held optic derives from. */
-        --glass-grasp-rest-filter: var(--dock-surface-blur);
-        --glass-grasp-radius: var(--glass-blur-resting-radius);
-        /* The edge mixes the expanded end's colour (`--_dock-edge-expanded-ink`,
-           shell.css: `--glass-border-dock` at rest) toward the collapsed end's,
-           `--glass-border-floating`, by t (`--_dock-edge-lerp`). The library writes
-           both tokens as relative colours of `--foreground` (tokens/glass.css), since
-           a mix whose two arms are both translucent mixes kills the page in
-           Playwright WebKit. A held dock paints both ends in `--glass-border-floating`
-           (morph.css) and a static one in `--glass-border-dock`
-           (adaptive-legibility.css), each setting the lerp to that token alone, so a
-           host's translucent mix there is never mixed with itself.
-
-           A host colours either end with `--dock-plate-expanded-border` or
-           `--dock-plate-collapsed-border`. The library declares neither, so with
-           neither set both `--_dock-edge-by-*` below hold an unset reference, are
-           invalid at computed-value time, and the edge is the lerp of the two library
-           ends. With one set, the edge mixes the host's colour toward the other end's
-           library colour by t. */
-        --_dock-edge-floating: rgb(
-            from var(--glass-border-floating) r g b / min(alpha, var(--glass-edge-dock-folded))
-        );
-        --_dock-edge-lerp: color-mix(
-            in srgb,
-            var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
-            var(--_dock-edge-floating)
-        );
-        --_dock-edge-by-expanded: color-mix(
-            in srgb,
-            var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
-            var(--dock-plate-collapsed-border, var(--_dock-edge-floating))
-        );
-        --_dock-edge-by-collapsed: color-mix(
-            in srgb,
-            var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
-            var(--dock-plate-collapsed-border)
-        );
-        border: var(--dock-plate-border-width) solid
-            var(--_dock-edge-by-expanded, var(--_dock-edge-by-collapsed, var(--_dock-edge-lerp)));
     }
-
-    /* ── THE GRASP PRECONDITION — the plate stands down its two backdrop roots ──────
-       The grasp carriers (glass/grasp.css) are `backdrop-filter` boxes INSIDE this
-       plate, and a `backdrop-filter` samples only as far back as its BACKDROP ROOT.
-       This plate forms one TWICE over: the extent `clip-path`, and the grain `::after`,
-       whose `mix-blend-mode` makes its parent an isolated group. Captured on Chrome 148
-       (stripe field, blur(8px) carrier): with either present the carriers blur NOTHING
-       — not less, nothing — and with both cleared the blur lands. A register that
-       silently blurs nothing is the exact dead-mechanism shape this file's own history
-       is made of, so both stand down for the duration of a hold.
-
-       Neither costs anything to give up while held. The clip is `inset(0px 0px)` at
-       rest (the collapse insets default to `0px`, above) and a HELD dock is held OPEN,
-       so it clips nothing it would otherwise clip; the grain is a texture at
-       `--glass-grain-opacity` over a plate the hold has already opened. If a future
-       collapse geometry makes the clip load-bearing, the plate must move it to an
-       ancestor rather than re-take it here — the register cannot work under it. */
-    .dock-plate:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
-        clip-path: none;
+    .glass-dock > .dock-glass {
+        position: absolute;
+        /* In px, as the outline is drawn (useDockGlass.ts, ROOM): larger text must not move it. */
+        inset: -32px;
+        z-index: -1;
+        /* The gap between two pieces, which useDockGlass reads. */
+        scroll-margin-top: var(--_dock-gap);
+        background-color: color-mix(in srgb, var(--card) calc(100% * (1 - var(--_dock-clear))), var(--_dock-under));
+        backdrop-filter: var(--_dock-blur);
+        transition:
+            background-color 150ms var(--_dock-fade),
+            backdrop-filter 150ms var(--_dock-fade);
     }
-    .dock-plate:has(> .glass-grasp-carrier[data-grasp="grasp"])::after {
-        display: none;
-    }
-
-    /* The paper grain on the plate: a generated dot field of foreground ink, three
-       gradient dot lattices at co-prime pitches, so the pattern repeats only every few
-       hundred pixels. No `url()` image paints here. Browsers count a `url()` image as
-       page content (Chromium a background, WebKit a mask as well), so an SVG grain
-       became a page's Largest Contentful Paint entry, timed by the dock's late land.
-       Gradients are never LCP candidates in either engine. The ink darkens on light
-       and lifts on dark through the blend. */
-    .dock-plate::after {
+    .glass-dock > .dock-glass::before {
         content: "";
         position: absolute;
         inset: 0;
-        border-radius: inherit;
-        background-image:
-            radial-gradient(circle at 30% 40%, var(--foreground) 0 0.5px, transparent 0.9px),
-            radial-gradient(circle at 70% 25%, var(--foreground) 0 0.5px, transparent 0.9px),
-            radial-gradient(
-                circle at 45% 75%,
-                color-mix(in srgb, var(--foreground) 50%, transparent) 0 0.6px,
-                transparent 1px
-            );
-        background-size: 7px 7px, 11px 13px, 17px 19px;
-        background-repeat: repeat;
-        opacity: var(--glass-grain-opacity);
+        clip-path: var(--_dock-line);
+        background-color: var(--glass-border-dock);
         pointer-events: none;
-        mix-blend-mode: overlay;
     }
-
-    .dark .dock-plate::after {
-        mix-blend-mode: soft-light;
+    /* Before its first read, on a server's page, the group is one capsule. */
+    .glass-dock > .dock-glass:not([data-drawn]) {
+        inset: 0;
+        border-radius: inherit;
+        &::before {
+            content: none;
+        }
     }
-
-    /* ── L1 — THE CONTROLS ─────────────────────────────────────────────────────────
-       A normal-flow run OVER the plate, `overflow: visible` BOTH axes ALWAYS. At rest no
-       ancestor clips it, so a hover/press plate on an edge control overhangs the plate
-       edge freely. While `[data-morphing]` is set the box clips on the morph axis
-       (shell.css, the morph clip), which cuts only what lies past the plate's moving
-       edge, and the press keepalive lifts that clip. The control
-       run inherits the box's flex layout via `display: contents` (it groups the controls
-       the SFC places without interposing a flex context of its own — the dock's own
-       `display: inline-flex` on `.glass-dock` lays the controls out). */
-    .dock-controls {
-        display: contents;
-        overflow: visible;
-        pointer-events: auto;
+    /* Nothing to blur: a page that holds still, or a reader who asked for less transparency.
+       `--glass-level` is 0 in each, so the card stands solid (glass/a11y-fallback.css). */
+    .glass-dock[data-backdrop-mode="static"] {
+        --glass-level: 0;
+        /* `:root` works these out at its own level, 1, so a strip or a Select's trigger in the
+           dock would paint a second veil and sample a backdrop. */
+        --glass-plate-wash: var(--card);
+        --glass-plate-quiet: var(--card);
+        --glass-plate-resting: var(--card);
+        --glass-plate-floating: var(--card);
+        --glass-plate-overlay: var(--card);
+        --glass-plate-chassis: var(--card);
+        --glass-plate-dialog: var(--card);
+        --control-surface-bg: var(--card);
+        --glass-blur-wash: none;
+        --glass-blur-quiet: none;
+        --glass-blur-resting: none;
+        --glass-blur-floating: none;
+        --glass-blur-overlay: none;
+        --control-surface-blur: none;
     }
-
-    /* The dock's corner reaches a progress rim seated in a persistent region. The rim is
-       out of flow and fills the dock box, so on its border edge it traces the dock's
-       radius; neither wrapper paints, clips or draws a background, so passing the corner
-       through them changes nothing else. */
-    .glass-dock > .dock-controls,
-    .glass-dock > .dock-controls > .dock-persistent {
+    :is(.glass-dock[data-backdrop-mode="static"], :root[data-glass="opaque"] .glass-dock) > .dock-glass {
+        backdrop-filter: none;
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+        .glass-dock > .dock-glass {
+            backdrop-filter: none;
+        }
+    }
+    @media (forced-colors: active) {
+        .glass-dock.glass-dock {
+            --glass-level: 0;
+        }
+        .glass-dock > .dock-glass::before {
+            background: CanvasText;
+        }
+    }
+    /* A bar named for a route change samples nothing while it is (routeTransition), so its glass
+       stands nearly solid for the flight and clears again after it. */
+    :is([data-route-held] .glass-dock, .glass-dock[data-route-held]) {
+        --dock-strength: 0.94;
+        & > .dock-glass {
+            transition: none;
+        }
+    }
+    .glass-dock > .scroll-progress-rim[data-edge="border"] {
+        --scroll-progress-rim-outset: 0px;
+        --scroll-progress-rim-stroke: 1.5px;
         border-radius: inherit;
     }
 
-    /* When a consumer needs the control run to be a real box (a scroll port lands here at
-       ), it stays `overflow: visible` on the cross axis — never a clip. */
+    /* The run's frame: at rest it holds the two faces and cuts nothing. */
     .glass-dock > .dock-controls {
-        overflow-x: visible;
-        overflow-y: visible;
+        position: relative;
+        display: flex;
+        min-inline-size: 0;
+        min-block-size: 0;
     }
 
-    /* ── Reserved-footprint pass-through (G3) ──────────────────────────
-       A collapse-morphing dock that reserves its EXPANDED footprint out of flow (a
-       floating pill) must let click/wheel over the TRANSPARENT reserved margin fall
-       THROUGH to the page — `pointer-events: none` on the reserve wrapper, `auto` on the
-       plate + control run. Opt-in via a class-neutral `[data-reserve]` wrapper a genuine
-       reserved-footprint host (SPRING-UNIFY / OVERFLOW) sets. Retired the
-       `.glass-dock-frame` `display:contents` frame-escape (the fan/menu/search surfaces are
-       TOP-LAYER popovers now — nothing to escape from), so the reserve is a
-       plain `[data-reserve]` attribute, never the retired escape frame. Only a wrapper
-       that holds a dock passes presses through: the attribute's name is a plain word, and
-       a page's own `data-reserve` elsewhere keeps its presses. */
+    /* A host that reserves the open dock's room lets a press through where no glass is. */
     [data-reserve]:has(.glass-dock) {
         pointer-events: none;
     }
-
-    [data-reserve] > .glass-dock,
-    [data-reserve] .dock-plate,
-    [data-reserve] .dock-controls {
-        pointer-events: auto;
-    }
-
-    /* ── Transform-free centering (the landmine fence) ──────
-       The fixed floating dock centers `inset-inline: 0; margin-inline: auto; inline-size:
-       max-content` — NEVER `translateX(-50%)`. Load-bearing: the top-layer escape
-       mis-resolves native `anchor()` through ANY transformed ancestor
-       chain, so a transform-free dock keeps that door open. GlassDock.vue's fixed class
-       chain (`fixed bottom-(--dock-pos) inset-x-0 mx-auto w-max`) resolves to this; the
-       rule is the explicit CSS witness the gate reads. A fixed/absolute element is
-       blockified (its `inline-flex` computes to `flex`), so the auto inline-margins
-       center it over its `max-content` width with no transform. */
     .glass-dock.fixed {
         inset-inline: 0;
         margin-inline: auto;
         inline-size: max-content;
-        width: max-content;
     }
-}
 
-/* ── The desktop-PRM SNAP-TO-END-STATE ──────────────────────────────────────────────
-   Under `prefers-reduced-motion: reduce` the reduced-motion cure is SNAP-TO-END-STATE,
-   NEVER freeze-at-start (WCAG 2.4.3/2.4.7/1.4.13). The EXPANDED / always-expanded dock
-   resolves its EXPANDED plate geometry STATICALLY — the plate scalar pins to its END
-   state so the clip reveals the FULL plate (every control reachable, full-width desktop
-   viewport), never the collapsed-from sliver the frozen morph clock left (the
-   `--dock-expand-t = 0` freeze). The plate-scalar pin is the GREENFIELD guarantee: when
-   re-points the plate clip to be the sole extent driver, this arm
-   makes the PRM end-state correct BY CONSTRUCTION (independent of the JS morph seat). Not
-   inside the `@layer components` block (an `@media` at-rule sits at the stylesheet root;
-   it re-declares the `.dock-plate` scalar with the same class-specificity so it wins over
-   the transitional `--dock-t: var(--dock-morph-t)` alias under reduce). The oracle is REAL
-   GPU (2 headless false-reds on this surface distrusted — verified on Chromium+Metal). */
-@media (prefers-reduced-motion: reduce) {
-    @layer components {
-        .glass-dock.expanded .dock-plate,
-        .glass-dock.always-expanded .dock-plate {
-            --dock-t: 1;
-        }
-        .glass-dock.collapsed .dock-plate {
-            --dock-t: 0;
-        }
+    /* Another part set in a dock is a seat: a capsule, with no glass of its own. */
+    .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs, .segmented-tab, .dark-mode-toggle-button, .button, .dock-layer-tab, .dock-layer-tab-indicator, .dock-layer--summary) {
+        border-radius: var(--radius-stadium);
+    }
+    .glass-dock :is(.dark-mode-toggle-button, .segmented-tab, .button, .dock-layer-tab):focus-visible {
+        outline-offset: 0;
+    }
+    .glass-dock .segmented-tab {
+        min-block-size: var(--dock-control-size);
+    }
+    .glass-dock .segmented-tabs {
+        --bouncy-track-trim: 0px;
     }
 }

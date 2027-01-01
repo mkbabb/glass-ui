@@ -74,7 +74,7 @@ describe("the table of parts", () => {
         const styles = (file: string): string[] =>
             file.endsWith(".css") ? [readFileSync(file, "utf8")] : [...readFileSync(file, "utf8").matchAll(/^<style[^>]*>\n([\s\S]*?)^<\/style>/gm)].map((match) => match[1]);
         const bare = [...walk(join(ROOT, "src/styles")), ...walk(COMPONENTS)]
-            .filter((file) => /\.(?:css|vue)$/.test(file) && !file.startsWith(join(COMPONENTS, "dock")))
+            .filter((file) => /\.(?:css|vue)$/.test(file))
             .filter((file) => styles(file).some((css) => /@layer\s+components\s*\{/.test(css.replace(/\/\*[\s\S]*?\*\//g, ""))));
         expect(bare.map((file) => relative(ROOT, file))).toEqual([]);
     });

@@ -132,7 +132,6 @@ them is kind 1.
 |---|---|---|---|---|
 | cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver |
 | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
-| dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |
 | reveal blur | `--glass-reveal-blur` | per-register: overlay 6px / menu 2px / tooltip 0px / transient 8px | [0,8px] | per-instance |
 | latch rise | `--scroll-reveal-rise` | 6px | [0,8px]; 8px is P0a's ceiling, 0 a fade alone | override; `v-latch`'s rise |
 

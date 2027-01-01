@@ -13,7 +13,7 @@
             transition: none !important;
         }
         /* Its glass says when the theme turns (`transitionrun`), and reads as the new one at once. */
-        & > :is(.dock-plate, .dock-glass) {
+        & > .dock-glass {
             transition: background-color 1ms step-start, backdrop-filter 1ms step-start, border-color 1ms step-start !important;
         }
     }

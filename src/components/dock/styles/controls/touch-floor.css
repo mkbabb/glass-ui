@@ -1,15 +1,12 @@
 /* Dock control touch-floor overrides.
 
-   Two cohorts, both scoped overrides that MUST cascade AFTER the base control
-   families (so they @import last):
-     1. the coarse-pointer per-button touch-target floor on the STANDALONE
+   It cascades after the seats:
+     the coarse-pointer per-button touch-target floor on the STANDALONE
         `.dock-icon-button` (the in-dock floor is the `--dock-scale` × `max(…,44px)`
         clamp; this is the no-`.glass-dock`-ancestor half).
-     2. the vertical-dock SELECTED register (hoist +
-        the selected glyph reads warm-ink `--foreground` on the control's own fill).
-   Opens its OWN `@layer components`; @import-ed after triggers.css. */
+   Opens its OWN `@layer components.glass`; @import-ed after triggers.css. */
 
-@layer components {
+@layer components.glass {
     /* Coarse-pointer touch floor, button-level half. The IN-DOCK floor
        is subsumed into the `--dock-scale` multiplier + the `max(…, 44px)` clamp in
        the dock.css density cascade (the in-dock control-size grows ~1.5× past the
@@ -78,19 +75,5 @@
                 min(var(--dock-touch-target, 2.75rem), 100% + 2 * var(--dock-ring-reserve, 4px))
             );
         }
-    }
-
-    /* A VERTICAL DOCK'S CHOSEN ICON. One mark, as in every dock: the control's own fill,
-       `--dock-control-active-bg`, with the glyph in the full ink. No bar stands beside it and
-       no brand hue is on it. It is read from the four states the dock-control family carries
-       (`.is-active`, `aria-current="page"`, `[aria-pressed="true"]`). */
-    .glass-dock.vertical .dock-icon-button {
-        position: relative;
-    }
-
-    .glass-dock.vertical
-        .dock-icon-button:is(.is-active, [aria-current="page"], [aria-pressed="true"]) {
-        --dock-active-color: var(--dock-fg-on-aurora, var(--foreground));
-        color: var(--dock-fg-on-aurora, var(--foreground));
     }
 }

@@ -1,38 +1,32 @@
 <script setup lang="ts">
 import {
     computed,
+    useAttrs,
     type ButtonHTMLAttributes,
-    type Component,
-    type CSSProperties,
     type HTMLAttributes,
 } from "vue";
 import { Primitive } from "reka-ui";
 import { cn } from "../_shared/class-names";
-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 import { DOCK_SEAT_ATTR } from "./constants";
 
 /**
  * <DockControl> is the single dock control, with icon and tab geometry selected by
  * a `shape` discriminant:
  *
- *   • `shape="icon"` (default) — fixed-square icon control with glass hover,
- *     interruptible spring press, the selectable `active` glass-capsule seat.
- *   • `shape="tab"` — auto-sized text-tab control with
- *     the de-red'd glass hover register.
+ *   • `shape="icon"` (default) — a round icon seat, `--dock-control-size` square
+ *     (≥44px on coarse via the density clamp).
+ *   • `shape="tab"` — a text seat as wide as its words.
  *
- * ONE FACE, the folded safe-inset. Both shapes read the shared `.glass-capsule`
- * face (glass/glass-capsule.css): the painted plate insets via the dock-scoped
- * `--dock-control-safe-inset` fold, while the HIT CELL stays the full
- * `--dock-control-size` (≥44px on coarse via the density clamp) — hit box ≠ paint
- * box. `overflow: visible` keeps the painted inset unclipped.
+ * ONE FACE, controls/seat.css: a hover, a press and a chosen seat are three depths of one
+ * fill in the seat's own capsule, and nothing moves or changes size.
  *
  * A DECLARED SEAT. The host carries `data-glass-dock-seat` (`DOCK_SEAT_ATTR`), so a
  * control seated directly in a dock run is roved by it (atlas G-4, b-ii).
  *
  * Role rides the consumer: an `active` control stamps `aria-pressed` (the
- * AT-selectable semantic) + `data-active` (the CSS hook reading the
- * `--dock-control-active-bg` "selected reads as glass" tier — never a saturated
- * brand hue). A dock built on `useSelectionGroup` threads the
+ * AT-selectable semantic) + `data-active` (the CSS hook of the
+ * seat's soft fill, controls/mark.css — never a saturated brand hue). A dock built on `useSelectionGroup` threads the
  * role-per-mode (radio/tab/pressed) at the group level.
  */
 const props = withDefaults(
@@ -47,8 +41,7 @@ const props = withDefaults(
         /**
          * Toggle state — a THREE-state discriminant. Unset ⇒ nav mode (no
          * `aria-pressed`); `false` ⇒ off-state toggle (`aria-pressed="false"`);
-         * `true` ⇒ on (`aria-pressed="true"` + `data-active` + the `.glass-capsule`
-         * selected seat, both truthy-gated).
+         * `true` ⇒ on (`aria-pressed="true"` + `data-active`, the seat's soft fill).
          */
         active?: boolean;
         /** Button type (default "button" to prevent form submission). */
@@ -60,10 +53,9 @@ const props = withDefaults(
          * suppressed — so the row geometry holds and AT can still discover it.
          */
         disabled?: boolean;
-        /** Host tag/component (reka-ui Primitive `as`; default "button"). */
-        as?: string | Component;
-        /** Merge props onto a slotted child instead of rendering a host tag. */
-        asChild?: boolean;
+        // `as` and `asChild` are no props. The host is a button, and a host tag passed
+        // through the attributes (`as="a"` with an `href`) still reaches it. `type` stays:
+        // value.js passes `type="submit"` (SlugEditLayer.vue).
         class?: HTMLAttributes["class"];
     }>(),
     {
@@ -75,23 +67,16 @@ const props = withDefaults(
         active: undefined,
         type: "button",
         disabled: false,
-        as: "button",
-        asChild: false,
     },
 );
 
 const isTab = computed(() => props.shape === "tab");
 
-// The icon shape composes the full glass-capsule register (hover-lift + press +
-// the selected `.glass-capsule` seat); the tab shape reads its own de-red'd glass
-// hover register (`.dock-tab-button`, dock-controls/tab-button.css). No light follows
-// the pointer on either.
 const classes = computed(() =>
     isTab.value
         ? cn("dock-tab-button", props.class)
         : cn(
-              "dock-icon-button glass-capsule-hover",
-              { "glass-capsule": props.active },
+              "dock-icon-button",
               { "dock-icon-button--compact": props.compact },
               props.class,
           ),
@@ -118,29 +103,12 @@ const stateAttrs = computed(() => ({
     ...(props.disabled ? { "aria-disabled": "true" } : {}),
 }));
 
-// `type` is a <button>-only attribute; emit it only when the host is a button.
-const hostAttrs = computed(() =>
-    !props.asChild && props.as === "button" ? { type: props.type } : {},
-);
+// `type` is a <button>-only attribute: a seat whose host tag comes through its attributes
+// (`as="a"` with an `href`) keeps its anchor and takes none.
+const attrs = useAttrs();
+const hostAttrs = computed(() => (attrs.as === undefined || attrs.as === "button" ? { type: props.type } : {}));
 
-// The ONE interruptible spring-press (the icon shape). `useLiquidPress` composes
-// its private spring driver reaches kf `SpringProgress`, so a rapid re-press
-// re-seats the LIVE (position, velocity) — the iOS velocity-continuous contract.
-// It rides the `press` SPRING_PRESETS row (its default) on the squishy register (its
-// default) and writes `--dock-press-t` the dock-controls CSS reads to couple the
-// darken to the spring physics. The CSS `:active` register stays the no-JS floor;
-// `useLiquidPress` is compositor-only, and under reduced motion writes no scale. The
-// tab shape reads its own CSS press register.
-const press = useLiquidPress({
-    disabled: () => props.disabled || isTab.value,
-    pressVar: "--dock-press-t",
-    shrinkDepth: 0.04,
-    maxStretch: 1.03,
-});
-
-const hostStyle = computed<CSSProperties>(() =>
-    isTab.value ? {} : press.pressStyle.value,
-);
+installPress();
 
 function blockDisabledActivation(event: MouseEvent): void {
     if (!props.disabled) return;
@@ -148,27 +116,16 @@ function blockDisabledActivation(event: MouseEvent): void {
     event.stopImmediatePropagation();
 }
 
-// The icon shape wires the interruptible spring-press; the tab shape reads its own CSS
-// press/hover register. The template is SINGLE-ROOT (no leading comment node) so attr
+// The template is SINGLE-ROOT (no leading comment node) so attr
 // fall-through + VTU `.attributes()` behave exactly as the retired DockIconButton did.
 </script>
 
 <template>
     <Primitive
-        :as="as"
-        :as-child="asChild"
+        as="button"
+        :data-engagement="props.active === undefined ? 'pressed' : 'chosen'"
         v-bind="{ ...hostAttrs, ...stateAttrs }"
         :class="classes"
-        :style="hostStyle"
-        :data-press-armed="!isTab && press.armed ? '' : undefined"
-        @pointerdown="press.handlers.onPointerdown"
-        @pointerup="press.handlers.onPointerup"
-        @pointercancel="press.handlers.onPointercancel"
-        @pointerleave="press.handlers.onPointerleave"
-        @pointerenter="press.handlers.onPointerenter"
-        @keydown="press.handlers.onKeydown"
-        @keyup="press.handlers.onKeyup"
-        @blur="press.handlers.onBlur"
         @click.capture="blockDisabledActivation"
     >
         <slot />

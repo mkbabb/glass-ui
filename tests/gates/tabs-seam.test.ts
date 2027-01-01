@@ -251,7 +251,7 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
 
         it("hover on an inactive pill tab is colour only, to the full ink", () => {
             expect(css).toMatch(
-                /\.segmented-tab:not\(\[data-active\]\):hover\s*\{\s*color:\s*var\(--foreground\);\s*\}/,
+                /\.segmented-tab:not\(\[data-active\]\):hover\s*\{\s*color:\s*var\(--dock-ink, var\(--foreground\)\);\s*\}/,
             );
             const tokens = readFileSync(
                 join(process.cwd(), "src/styles/tokens/color-radius.css"),

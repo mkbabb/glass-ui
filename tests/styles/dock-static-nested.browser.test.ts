@@ -17,7 +17,7 @@ const ROOT = readFileSync("src/styles/tokens.css", "utf8");
 const TOKENS = [...ROOT.matchAll(/@import "\.\/(tokens\/[^"]+)";/g)]
     .map((m) => readFileSync(`src/styles/${m[1]}`, "utf8"))
     .join("\n");
-const DOCK = readFileSync("src/components/dock/styles/adaptive-legibility.css", "utf8");
+const DOCK = readFileSync("src/components/dock/styles/dock.css", "utf8");
 const PAPER =
     `.paper .glass-dock[data-backdrop-mode="static"] ` +
     `{ --glass-veil-ink: var(--card); }`;
