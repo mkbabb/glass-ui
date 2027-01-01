@@ -26,7 +26,7 @@ const CELLS: [Kind, number][] = [
 
 it("lands by the distance, and turns round with no step", async () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 2000 } });
-    const out: Record<string, { out: Trip; back: Trip; turn: { step: number; before: number; after: number } }> = {};
+    const out: Record<string, { out: Trip; back: Trip; turn: { step: number; before: number; after: number; fade: number } }> = {};
     try {
         for (const [kind, size] of CELLS) {
             const page = await context.newPage();
@@ -63,6 +63,7 @@ it("lands by the distance, and turns round with no step", async () => {
         expect(turn.step, name).toBeLessThan(Math.abs(turn.before));
         expect(Math.abs(turn.before), name).toBeGreaterThan(1);
         expect(Math.abs(turn.after / turn.before - 1), name).toBeLessThan(0.2);
+        expect(turn.fade, name).toBeLessThan(0.05);
     }
     expect(out["popover 1850"]!.out.lands - out["popover 300"]!.out.lands).toBeGreaterThan(95);
 }, 120_000);

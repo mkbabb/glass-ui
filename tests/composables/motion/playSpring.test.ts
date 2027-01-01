@@ -19,9 +19,11 @@ function stage(finishes = false) {
         const animation: { currentTime: number | null; [key: string]: unknown } = {
             currentTime: 0,
             startTime: 0,
+            playState: "running",
             finished: finishes ? Promise.resolve() : new Promise(() => {}),
             cancel: vi.fn(() => {
                 animation.currentTime = null;
+                animation.playState = "idle";
             }),
             commitStyles: vi.fn(),
         };
@@ -165,6 +167,15 @@ describe("playSpring", () => {
         const next = played.at(-1)!;
         expect(next.frames[0]!.translate).toBe("0px 0");
         expect(next.frames.at(-1)!.translate).toBe("200px 0");
+    });
+
+    it("writes nothing for a playback cancelled once its end was queued", async () => {
+        const { el, played } = stage(true);
+        playSpring(el, { property: "opacity", format: String, row: "dock", from: 1, to: 0 });
+        (played[0]!.animation as unknown as { cancel(): void }).cancel();
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(el.style.getPropertyValue("opacity")).toBe("");
     });
 
     // commitStyles() throws on a node that is not rendered, so the player writes the value.

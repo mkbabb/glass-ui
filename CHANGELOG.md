@@ -11,6 +11,14 @@ A minor on 11.7.0. Nothing is removed or renamed.
   `Dialog`, a Sheet in it and an `ExpandableContainer`. What fades on the way keeps time with it, and a press in flight
   still turns the plate round from where it is, at the speed it has. Reduce Motion is a fade of 150 ms, as before, and a
   dock's own fold is as it was. `playSpring` takes a `pace`, how many times its spring's own time it takes.
+- **A Sheet with `detents` can grow from what was pressed.** Give its `Dialog` an `origin`, or `grow`, as for a Sheet
+  without stops. It opens out of that box to the stop it opens at and goes back into it from any stop, by its close,
+  Escape, a press outside or `open` set to false, and it emits `settle`. At rest the stops, the drag, the keyboard and
+  the scrim are as they were, and a finger can take it while it's still growing. A drag down past the last stop still
+  leaves by the foot, at the finger's speed. If the origin is gone at the close, the sheet slides to its edge. In 11.7
+  `origin` and `grow` did nothing on a Sheet with `detents`: if you set either and want the slide, take it off.
+- **Words don't jump when a panel is turned round in flight.** Pressed again on its way, a growing panel's fades
+  stepped by up to a fifth of their strength in one frame. They go on from where they are.
 - **`collisionPadding` is a prop of `PopoverContent`, `DropdownMenuContent` and `SelectContent`**, as it was of
   `TooltipContent`: how far the panel keeps from the window's edges, in px, one number or one per side. The default is
   the 16 it was. A popover and a menu took it before, untyped; a Select dropped it. A popover or a menu with `grow`

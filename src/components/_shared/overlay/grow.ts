@@ -22,7 +22,7 @@
 import { inject, provide, type InjectionKey } from "vue";
 import { playSpring, type SpringPlayback, type SpringPlayProperty } from "../../../composables/motion/spring/playSpring";
 import { restingAnchor } from "./anchor";
-import { paceOf } from "./grow-clock";
+import { FADE_STEP, paceOf } from "./grow-clock";
 import { readOrigin, type OriginBox, type OriginSource } from "./origin";
 
 const GROW_KEY: InjectionKey<() => boolean> = Symbol("glass-grow");
@@ -381,7 +381,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
         };
         playing = [];
         const play = (el: HTMLElement, property: SpringPlayProperty, format: (n: number) => string) =>
-            playing.push(playSpring(el, { property, format, row: "dock", pace, from, to, velocity, clamp: true, ...(property === "opacity" ? {} : { tolerance: 0.05 }) }));
+            playing.push(playSpring(el, { property, format, row: "dock", pace, from, to, velocity, clamp: true, tolerance: property === "opacity" ? FADE_STEP : 0.05 }));
         const share = (n: number) => Math.min(1, Math.max(0, n / long));
         if (shift.some((x) => Math.abs(x) > 0.01))
             play(plate, "translate", (n) => shift.map((x) => `${(x * share(n)).toFixed(3)}px`).join(" "));

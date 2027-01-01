@@ -164,9 +164,11 @@ useOverlayOutside(
     () => dialogRoot.modal.value,
 );
 
-// THE THIRD ARRIVAL. A sheet with no ladder whose Dialog has an `origin`, or `grow` and a
-// trigger, grows out of what was pressed and goes back into it (`_shared/overlay/grow-away.ts`);
-// with that gone or out of view, it slides to its edge. A ladder keeps its own engine.
+// THE THIRD ARRIVAL. A sheet whose Dialog has an `origin`, or `grow` and a trigger, grows out
+// of what was pressed and goes back into it (`_shared/overlay/grow-away.ts`); with that gone or
+// out of view, it slides to its edge. With a ladder it stands at its stop from the first frame,
+// and the engine keeps the rungs and the drag. A drag past the last rung leaves by the edge, at
+// the finger's speed: what was pressed may lie the other way.
 const grown = shallowRef(false);
 const origin = useDialogOrigin(() => dialogRoot.triggerElement.value);
 
@@ -201,6 +203,8 @@ const away = useAway({
         const el = resolveContentEl()?.parentElement?.previousElementSibling;
         return [el?.getAttribute("data-slot") === "modal-scrim" ? el : null];
     },
+    sized: () => detented.value,
+    dim: () => (detented.value ? scrimDetentRamp(sheetDetents.t.value, 0) : null),
     heads: () => props.side === "left" || props.side === "right",
     edge: (el) => {
         const gap = sheetEdgeGap(el, props.side);
@@ -214,13 +218,25 @@ watch(
     () => dialogRoot.open.value,
     (open) => {
         if (open) {
-            if (!away.present.value) grown.value = live.value && !detented.value && origin() !== undefined;
+            if (!away.present.value) grown.value = live.value && origin() !== undefined;
+            else if (detented.value && sheetDetents.slides()) return away.hand(false);
             if (grown.value) away.begin();
-        } else if (grown.value) away.close();
+        } else if (grown.value) {
+            if (detented.value && sheetDetents.slides()) away.hand(true);
+            else away.close();
+        }
     },
     { flush: "sync", immediate: true },
 );
-watch(away.present, (present) => present || emits("settle", "closed"), { flush: "sync" });
+watch(
+    away.present,
+    (present) => {
+        if (present) return;
+        if (detented.value) sheetDetents.drop();
+        emits("settle", "closed");
+    },
+    { flush: "sync" },
+);
 const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
 const reducedMotion = useReducedMotion();
 
@@ -268,7 +284,17 @@ const sheetDetents = useSheetSlide(
         },
         scrim: scrimDetentRamp,
         within: drawnIn,
+        grows: () => detented.value && grown.value,
+        arrived: () => away.rested(),
     },
+);
+// One that a hand threw out has left by its edge.
+watch(
+    sheetDetents.present,
+    (present) => {
+        if (!present && detented.value && grown.value && away.present.value) away.end();
+    },
+    { flush: "sync" },
 );
 
 // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
@@ -277,8 +303,9 @@ const sheetDetents = useSheetSlide(
 // drag still moves it. Null when nothing fades.
 // Each paints it times the site's own fade of the sheet, `--sheet-fade` (`styles.css`).
 const fade = computed<number | null>(() => {
-    if (!live.value || grown.value) return null;
+    if (!live.value) return null;
     if (detented.value) return sheetDetents.opacity.value;
+    if (grown.value) return null;
     return reducedMotion.value && !springMount.isDragging.value
         ? 1 - springMount.position.value
         : null;
@@ -286,7 +313,7 @@ const fade = computed<number | null>(() => {
 const fadeOf = (value: number) => `calc(var(--sheet-fade) * ${value})`;
 
 const springStyle = computed<CSSProperties | undefined>(() => {
-    if (!live.value || grown.value) return undefined;
+    if (!live.value || (grown.value && !detented.value)) return undefined;
     const opacity = fade.value === null ? undefined : fadeOf(fade.value);
     // A detented sheet is SIZED by its rung, so it publishes the scalar and the size its
     // box takes: the stylesheet translates only the part of the box below the floor of its
@@ -333,10 +360,10 @@ const haloStyle = computed<CSSProperties | undefined>(() =>
 
 // Mount-hold — the spring, not a keyframe, owns unmount timing.
 const held = computed(() =>
-    detented.value
-        ? sheetDetents.present.value
-        : grown.value
-          ? away.present.value
+    grown.value
+        ? away.present.value
+        : detented.value
+          ? sheetDetents.present.value
           : springMount.present.value,
 );
 const contentForceMount = computed(() =>
@@ -360,7 +387,7 @@ const closingInert = computed(() =>
 // through an interrupt — the rung scalar when there is a ladder, the slide otherwise. A
 // detented sheet's is the slide's own while one runs, and takes the floor from it after.
 const scrimAlpha = computed(() => {
-    if (!live.value || grown.value) return null;
+    if (!live.value || (grown.value && !detented.value)) return null;
     return detented.value
         ? scrimDetentRamp(sheetDetents.t.value, sheetDetents.floor.value) *
               (sheetDetents.opacity.value ?? 1)

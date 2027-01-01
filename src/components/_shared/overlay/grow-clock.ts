@@ -9,3 +9,7 @@ const TRAVEL = 756;
 /** The share of the spring's own time a trip takes, from how far each edge that is seen travels, px. */
 export const paceOf = (...travels: readonly number[]): number =>
     Math.min(1.25, Math.max(0.85, (Math.max(...travels.map(Math.abs)) / TRAVEL) ** 0.25));
+
+/** How far a fade's drawn line may stray from the spring, px of the trip: drawn coarser, the words of a
+ *  plate turned in flight jump to where the spring has them. */
+export const FADE_STEP = 0.1;

@@ -58,23 +58,31 @@ function trip(): { travel: number; lands: number; clock: number } | null {
     running().forEach((x) => x.play());
     return { travel, lands: keys.find((k) => k.clipPath === keys.at(-1)!.clipPath)!.computedOffset * ms, clock: ms };
 }
-/** Turn the trip round `at` ms in: how far its edges step, px, and its speed on either side, px per ms. */
-async function turn(at: number): Promise<{ step: number; before: number; after: number }> {
+/** How strongly each thing that fades on the trip is drawn. */
+const faded = () =>
+    new Map(running().filter((a) => "opacity" in ((a.effect as KeyframeEffect).getKeyframes()[0] ?? {})).map((a) => {
+        const el = (a.effect as KeyframeEffect).target as HTMLElement;
+        return [el, Number(getComputedStyle(el).opacity)] as const;
+    }));
+/** Turn the trip round `at` ms in: how far its edges step, px, its speed on either side, px per ms, and the most a fade steps. */
+async function turn(at: number): Promise<{ step: number; before: number; after: number; fade: number }> {
     const was = cut()!;
     halt(at - 1);
     const early = seen(was);
     halt(at);
     const last = seen(was);
+    const dim = faded();
     open.it = !open.it;
     // No frame is drawn in between: the flush is this task's.
     for (let i = 0; i < 50 && (cut() === was || !cut()); i++) await Promise.resolve();
     const now = cut()!;
     halt(0);
     const first = seen(now);
+    const fade = Math.max(0, ...[...faded()].map(([el, x]) => Math.abs(x - (dim.get(el) ?? x))));
     halt(1);
     const next = seen(now);
     running().forEach((x) => x.play());
     const edge = last.map((x, i) => Math.abs(x - early[i]!)).reduce((best, x, i, all) => (x > all[best]! ? i : best), 0);
-    return { step: farthest(last, first), before: last[edge]! - early[edge]!, after: next[edge]! - first[edge]! };
+    return { step: farthest(last, first), before: last[edge]! - early[edge]!, after: next[edge]! - first[edge]!, fade };
 }
 (window as unknown as { fixture: unknown }).fixture = { mount, open, trip, turn, cut };

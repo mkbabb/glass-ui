@@ -98,6 +98,9 @@ function keep(el: HTMLElement, property: SpringPlayProperty, value: string, anim
         if ((own as CSSTransition).transitionProperty === property) own.cancel();
 }
 
+/** Cancelled after its end was queued, a playback writes nothing: whoever cancelled it has the property now. */
+const dropped = (animation: Animation): boolean => animation.playState === "idle";
+
 /**
  * Play `row`'s spring on `el` from `from` to `to`, leaving at `velocity`. The animation
  * starts in this frame; when it finishes, its end value is written to the node's own style
@@ -131,7 +134,11 @@ export function playSpring(el: HTMLElement, options: PlaySpringOptions): SpringP
         keep(el, property, format(value), animation);
     };
     void animation.finished.then(
-        () => end(held(kf.values[kf.values.length - 1]!)),
+        () => {
+            const value = held(kf.values[kf.values.length - 1]!);
+            if (dropped(animation)) left ??= value;
+            else end(value);
+        },
         () => {},
     );
     // A control held at its rest is still: its speed reads zero there, so a retarget sets
@@ -180,7 +187,10 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
         keep(el, "opacity", format(value), animation);
     };
     void animation.finished.then(
-        () => end(to),
+        () => {
+            if (dropped(animation)) left ??= to;
+            else end(to);
+        },
         () => {},
     );
     const drawn = (): number =>
@@ -232,6 +242,7 @@ function dipReduced(
     const place = (): number => left ?? (Number(animation.currentTime ?? total) < out ? from : to);
     void animation.finished.then(
         () => {
+            if (dropped(animation)) return;
             left = to;
             keep(el, property, format(to), animation);
         },
