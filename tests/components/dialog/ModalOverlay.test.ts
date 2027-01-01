@@ -147,7 +147,7 @@ describe("ModalOverlay", () => {
 
     it.each([
         ["a Dialog", `<DialogContent motion="off"><DialogTitle>T</DialogTitle></DialogContent>`],
-        ["a side sheet", `<SheetContent side="right" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
+        ["a side sheet", `<SheetContent side="end" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
         ["a detented sheet", `<SheetContent side="bottom" :detents="[0.5, 1]" motion="off"><DialogTitle>T</DialogTitle></SheetContent>`],
     ])("under %s with motion off, stands whole and goes with the close", async (_name, inner) => {
         const open = ref(false);
@@ -177,7 +177,7 @@ describe("ModalOverlay", () => {
         const { CommandDialog } = await import("@glass/components/command");
         for (const inner of [
             `<Dialog :open="true"><DialogContent scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`,
-            `<Dialog :open="true"><SheetContent side="right" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
+            `<Dialog :open="true"><SheetContent side="end" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
             `<CommandDialog :open="true" scrim="${weight}"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></CommandDialog>`,
         ]) {
             const Host = defineComponent({
@@ -292,7 +292,7 @@ describe("ModalOverlay", () => {
         const { CommandDialog } = await import("@glass/components/command");
         for (const [inner, slot] of [
             [`<Dialog :open="true"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`, "dialog-content"],
-            [`<Dialog :open="true"><SheetContent side="right" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`, "sheet-content"],
+            [`<Dialog :open="true"><SheetContent side="end" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`, "sheet-content"],
             [`<CommandDialog :open="true" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></CommandDialog>`, "dialog-content"],
         ]) {
             const Host = defineComponent({
@@ -308,7 +308,7 @@ describe("ModalOverlay", () => {
         }
         for (const inner of [
             `<Dialog :open="true" :modal="false"><DialogContent scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></DialogContent></Dialog>`,
-            `<Dialog :open="true" :modal="false"><SheetContent side="right" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
+            `<Dialog :open="true" :modal="false"><SheetContent side="end" scrim="strong"><DialogTitle>T</DialogTitle><DialogDescription>D</DialogDescription></SheetContent></Dialog>`,
         ]) {
             const Host = defineComponent({
                 components: { Dialog, DialogContent, DialogDescription, DialogTitle, SheetContent },

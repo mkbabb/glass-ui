@@ -17,17 +17,11 @@
 //       shipped engine: `|v| >= DRAWER_FLING_VELOCITY` advanced exactly one index, so
 //       1493 px/s and 625 px/s both landed on 0.7 — 2.4× of measured energy discarded.
 //       Mutation: any fixed threshold → red.
-//
-// THE IMPORT IS THE BARREL, and that is deliberate. A dynamic import of a file that does
-// not exist yet still fails vite's static analysis at TRANSFORM time, which is one load
-// error and "no tests" — ABSENT under the ⊕²⁵ vocabulary, not RED. The barrel always
-// resolves, so a tree without the engine yields a namespace without the symbols, and each
-// clause reds on its own missing export.
 
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import * as SheetSurface from "@glass/components/sheet";
+import * as projectionModule from "@glass/components/sheet/detents/projection";
 import { springBandSettleSeconds } from "@glass/composables/motion/spring/springProjection";
 import { springPreset } from "@glass/composables/motion/spring/springPresets";
 
@@ -51,7 +45,7 @@ type ProjectionApi = {
 
 /** The projection surface, asserted present INSIDE the clause that needs it. */
 function projection(): ProjectionApi {
-    const api = SheetSurface as unknown as Partial<ProjectionApi>;
+    const api = projectionModule as unknown as Partial<ProjectionApi>;
     for (const name of [
         "resolveRelease",
         "projectRest",
@@ -59,7 +53,7 @@ function projection(): ProjectionApi {
         "throwDistance",
         "springOmega",
     ] as const) {
-        expect(typeof api[name], `the sheet surface must export ${name}`).toBe(
+        expect(typeof api[name], `the engine must export ${name}`).toBe(
             "function",
         );
     }

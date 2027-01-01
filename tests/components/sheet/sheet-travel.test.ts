@@ -20,7 +20,7 @@ import { defineComponent, effectScope, nextTick, ref, watch } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Dialog, DialogHeader, DialogTitle } from "@glass/components/dialog";
 import { SheetContent } from "@glass/components/sheet";
-import { useSheetDetents, useSheetSlide } from "@glass/components/sheet/detents/use";
+import { useSheetSlide } from "@glass/components/sheet/detents/use";
 import { peakOf, playTravel } from "@glass/components/sheet/detents/travel";
 
 type Played = {
@@ -237,7 +237,7 @@ describe("the detented sheet slides whole on the compositor", () => {
             setup: () => ({ open }),
             template: `
                 <Dialog v-model:open="open">
-                    <SheetContent side="right" data-sheet-test><DialogTitle>Plain</DialogTitle></SheetContent>
+                    <SheetContent side="end" data-sheet-test><DialogTitle>Plain</DialogTitle></SheetContent>
                 </Dialog>
             `,
         });
@@ -1006,7 +1006,7 @@ describe("the engine on its own runs its open and close through the scalar", () 
         const detent = ref<number | null>(0.5);
         const scope = effectScope();
         const api = scope.run(() =>
-            useSheetDetents({ open, side: () => "bottom", ladder: () => [0.5, 1], detent, requestClose: () => {} }),
+            useSheetSlide({ open, side: () => "bottom", ladder: () => [0.5, 1], detent, requestClose: () => {} }, null),
         )!;
         const seen: number[] = [];
         scope.run(() => watch(api.t, (v) => seen.push(v), { flush: "sync" }));

@@ -103,7 +103,7 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
                             </Tooltip>
                         </TooltipProvider>
                         <SheetContent
-                            side="left"
+                            side="start"
                             class="demo-bottom-dock__sheet w-fit max-w-[18rem]"
                         >
                             <DialogHeader class="sr-only">

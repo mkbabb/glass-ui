@@ -5,7 +5,7 @@
 // frames, and a rung change rides the spring.
 import { effectScope, nextTick, ref } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSheetDetents } from "@glass/components/sheet/detents/use";
+import { useSheetSlide } from "@glass/components/sheet/detents/use";
 
 // A frame clock the test runs by hand: each `frame(at)` fires the callbacks queued since the
 // last one at that timestamp. `performance.now()` reads 1000 ms.
@@ -40,13 +40,13 @@ async function opened(ladder: number[], rung: number) {
     const scope = effectScope();
     const engine = scope.run(() => {
         const open = ref(false);
-        const engine = useSheetDetents({
+        const engine = useSheetSlide({
             open,
             side: () => "bottom",
             ladder: () => ladder,
             detent: ref<number | null>(rung),
             requestClose: () => undefined,
-        });
+        }, null);
         open.value = true;
         return engine;
     })!;

@@ -7,16 +7,16 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
 import StoryCode from "../../chassis/code/StoryCode.vue";
 import SheetStage from "./sheet.stage.vue";
 
-type Side = "top" | "right" | "bottom" | "left";
+type Side = "top" | "end" | "bottom" | "start";
 
-const side = ref<Side>("right");
+const side = ref<Side>("end");
 const detents = ref<"off" | "on">("off");
 
 const SIDES: { value: Side; label: string }[] = [
     { value: "top", label: "Top" },
-    { value: "right", label: "Right" },
+    { value: "end", label: "End" },
     { value: "bottom", label: "Bottom" },
-    { value: "left", label: "Left" },
+    { value: "start", label: "Start" },
 ];
 const DETENTS: { value: "off" | "on"; label: string }[] = [
     { value: "off", label: "Off" },

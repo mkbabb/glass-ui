@@ -26,7 +26,7 @@ afterEach(() => {
     document.body.innerHTML = "";
 });
 
-it.each(["right", "bottom"] as const)("a %s Sheet mounted open under Reduce Motion renders", async (side) => {
+it.each(["end", "bottom"] as const)("a %s Sheet mounted open under Reduce Motion renders", async (side) => {
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     const warns = vi.spyOn(console, "warn").mockImplementation(() => {});
     const w = mount(

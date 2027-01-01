@@ -100,7 +100,7 @@ describe("SheetContent graded edge", () => {
     });
 
     it("belongs only to glass across all four sides", async () => {
-        const side = ref<SidePlacement>("right");
+        const side = ref<SidePlacement>("end");
         const surface = ref<Surface>("glass");
         const Harness = defineComponent({
             components: { Dialog, SheetContent, DialogDescription, DialogTitle },
@@ -121,7 +121,7 @@ describe("SheetContent graded edge", () => {
         await nextTick();
         await nextTick();
 
-        for (const edgeSide of ["top", "right", "bottom", "left"] as const) {
+        for (const edgeSide of ["top", "end", "bottom", "start"] as const) {
             side.value = edgeSide;
             for (const rung of ["glass", "veil", "opaque"] as const) {
                 surface.value = rung;
@@ -153,7 +153,7 @@ describe("SheetContent graded edge", () => {
             components: { Dialog, SheetContent, DialogDescription, DialogTitle },
             template: `
                 <Dialog :open="true">
-                    <SheetContent side="right" :detents="[0.4, 0.7]" style="right: 20px">
+                    <SheetContent side="end" :detents="[0.4, 0.7]" style="right: 20px">
                         <DialogTitle>Clear sheet</DialogTitle>
                         <DialogDescription>Set in from its edge</DialogDescription>
                     </SheetContent>
@@ -195,7 +195,7 @@ describe("SheetContent graded edge", () => {
     });
 
     it("keeps the sampler beside the plate and delegates the scrolling", async () => {
-        const side = ref<SidePlacement>("right");
+        const side = ref<SidePlacement>("end");
         const scroll = ref(false);
         const Harness = defineComponent({
             components: {
@@ -249,9 +249,9 @@ describe("SheetContent graded edge", () => {
             region,
         );
 
-        side.value = "left";
+        side.value = "start";
         await nextTick();
-        expect(plate.dataset.side).toBe("left");
+        expect(plate.dataset.side).toBe("start");
         expect(plate.querySelector(':scope > [data-slot="sheet-content-region"]')).toBe(
             region,
         );
@@ -263,10 +263,10 @@ describe("SheetContent graded edge", () => {
             /\[data-scroll\][\s\S]*?\[data-slot="sheet-content-region"\][\s\S]*?overflow-y:\s*auto/,
         );
         expect(sheetStyles).toMatch(
-            /\[data-side="left"\][\s\S]*?\[data-slot="sheet-content-region"\][\s\S]*?block-size:\s*100%/,
+            /\[data-edge="left"\][\s\S]*?\[data-slot="sheet-content-region"\][\s\S]*?block-size:\s*100%/,
         );
         expect(sheetStyles).toMatch(
-            /\[data-side="left"\][\s\S]*?\[data-side="right"\][\s\S]*?display:\s*flex;[\s\S]*?flex-direction:\s*column;[\s\S]*?min-block-size:\s*0/,
+            /\[data-edge="left"\][\s\S]*?\[data-edge="right"\][\s\S]*?display:\s*flex;[\s\S]*?flex-direction:\s*column;[\s\S]*?min-block-size:\s*0/,
         );
 
         wrapper.unmount();
@@ -279,15 +279,15 @@ describe("SheetContent graded edge", () => {
             /<div\s+class="configurator-sheet-body[^"]*"\s*>/,
         )?.[0];
         const boundedSideRegionRule = sheetStyles.match(
-            /:where\(\s*\[data-slot="sheet-content"\]\[data-side="left"\][\s\S]*?display:\s*flex;[\s\S]*?min-block-size:\s*0;\s*}/,
+            /:where\(\s*\[data-slot="sheet-content"\]\[data-edge="left"\][\s\S]*?display:\s*flex;[\s\S]*?min-block-size:\s*0;\s*}/,
         )?.[0];
 
         expect(content).not.toContain("overflow-y-auto");
         expect(frame).toContain("h-full");
         expect(body).toContain("min-h-0");
         expect(body).toContain("overflow-y-auto");
-        expect(boundedSideRegionRule).toContain('data-side="left"');
-        expect(boundedSideRegionRule).toContain('data-side="right"');
+        expect(boundedSideRegionRule).toContain('data-edge="left"');
+        expect(boundedSideRegionRule).toContain('data-edge="right"');
         expect(boundedSideRegionRule).not.toContain('data-side="top"');
         expect(boundedSideRegionRule).not.toContain('data-side="bottom"');
     });
@@ -300,7 +300,7 @@ describe("SheetContent graded edge", () => {
     // veil exactly the wrong one of the two. `DialogContent` passes `veil`; this passes
     // nothing, and the assertion is over all four sides.
     it("paints no focus veil behind an edge-anchored surface", async () => {
-        const side = ref<SidePlacement>("right");
+        const side = ref<SidePlacement>("end");
         const Harness = defineComponent({
             components: { Dialog, SheetContent, DialogDescription, DialogTitle },
             setup: () => ({ side }),
@@ -320,7 +320,7 @@ describe("SheetContent graded edge", () => {
         await nextTick();
         await nextTick();
 
-        for (const edgeSide of ["top", "right", "bottom", "left"] as const) {
+        for (const edgeSide of ["top", "end", "bottom", "start"] as const) {
             side.value = edgeSide;
             await nextTick();
             expect(

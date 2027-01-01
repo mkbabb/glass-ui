@@ -99,7 +99,7 @@ describe("a bottom sheet's leading header, shown or hidden", () => {
         s.open = false;
         await settle();
         expect(live.size, "closed again").toBe(0);
-        for (const props of [{ detents: undefined }, { side: "right" }]) {
+        for (const props of [{ detents: undefined }, { side: "end" }]) {
             await sheet(props);
             expect(live.size, JSON.stringify(props)).toBe(0);
         }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type HTMLAttributes, computed, type CSSProperties, ref, shallowRef, watch } from "vue";
+import { type HTMLAttributes, computed, type CSSProperties, ref, shallowRef, useAttrs, watch } from "vue";
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
@@ -7,7 +7,7 @@ import {
     useForwardPropsEmits,
 } from "reka-ui";
 import { useResizeObserver } from "../../composables/dom";
-import { isRtl } from "../../composables/dom/useDirection";
+import { isRtl, useDirection } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
@@ -35,11 +35,13 @@ import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import {
     PLATE_FADE,
+    edgeOf,
     scrimDetentRamp,
     scrimOpacity,
     sheetEdgeGap,
     sheetEntryShear,
     sheetSlideTransform,
+    type SheetEdge,
     type SidePlacement,
 } from "./motion";
 import { useSheetSlide } from "./detents/use";
@@ -51,7 +53,11 @@ export interface SheetContentProps {
     disableOutsidePointerEvents?: boolean;
     class?: HTMLAttributes["class"];
     surface?: Surface;
-    /** The anchored edge. A sheet always slides; a centred surface is `DialogContent`. */
+    /**
+     * The anchored edge. `start` and `end` follow the page's direction; the default is `end`,
+     * the right edge of a left-to-right page. A sheet always slides; a centred surface is
+     * `DialogContent`.
+     */
     side?: SidePlacement;
     /**
      * The detent ladder — ascending fractions of the anchored axis the sheet may rest
@@ -59,7 +65,7 @@ export interface SheetContentProps {
      * instead of sliding whole, it grows a grip that carries the ladder, and it can be
      * dragged and flung between rungs or off the edge entirely.
      *
-     * A detent is a size, so `left`/`right` ladders are as legal as `bottom`/`top` ones
+     * A detent is a size, so `start`/`end` ladders are as legal as `bottom`/`top` ones
      * — the geometry is axis-agnostic and there is no side to fence off.
      */
     detents?: number[];
@@ -80,7 +86,7 @@ defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<SheetContentProps>(), {
     surface: "glass",
-    side: "right",
+    side: "end",
     scroll: false,
     detents: undefined,
     detent: undefined,
@@ -133,7 +139,7 @@ const detented = computed(() => ladder.value.length > 0);
 
 // Only the inner edge borders; the per-side room corners are `styles.css`'s, off the
 // ROOM rung (PROPORTION:233 binds room to "dialog, sheet, drawer" by name).
-const SIDE_BORDER: Record<SidePlacement, string> = {
+const SIDE_BORDER: Record<SheetEdge, string> = {
     top: "border-b",
     bottom: "border-t",
     left: "border-r",
@@ -147,7 +153,7 @@ const SIDE_BORDER: Record<SidePlacement, string> = {
 // flow, below the fold (atlas G-1). The `fixed` utility rides `@layer utilities`, which
 // outranks every material rule by layer, not by a specificity race.
 const contentClass = computed(() =>
-    cn("fixed", SIDE_BORDER[props.side], surfaceClass("floating"), props.class),
+    cn("fixed", SIDE_BORDER[edge.value], surfaceClass("floating"), props.class),
 );
 
 const dialogRoot = useDialogRoot();
@@ -171,6 +177,24 @@ useOverlayOutside(
     () => dialogRoot.open.value,
     () => dialogRoot.modal.value,
 );
+
+// THE EDGE. `start` and `end` are an edge of the window by the direction of the place the sheet
+// is drawn in, or by a `dir` on the sheet: read as it opens and when a `dir` changes, ahead of
+// everything below that asks for it. The stylesheet reads the same one (`data-edge`).
+const attrs = useAttrs();
+const teleportTarget = useTeleportTarget();
+const drawnBy = (): Element | null => {
+    if (typeof document === "undefined") return null;
+    const box = layer.to.value ?? teleportTarget();
+    return (box instanceof ShadowRoot ? box.host : (box as Element | null | undefined)) ?? document.body;
+};
+const rtl = shallowRef(false);
+watch(
+    [() => dialogRoot.open.value, useDirection(drawnBy), () => attrs.dir, () => layer.to.value],
+    () => (rtl.value = attrs.dir === "rtl" || (attrs.dir !== "ltr" && isRtl(drawnBy()))),
+    { flush: "sync", immediate: true },
+);
+const edge = computed(() => edgeOf(props.side, rtl.value));
 
 // THE THIRD ARRIVAL. A sheet with no ladder whose Dialog has an `origin`, or `grow` and a
 // trigger, grows out of what was pressed and goes back into it (`_shared/overlay/grow-away.ts`);
@@ -199,7 +223,6 @@ const resolveContentEl = (): HTMLElement | null =>
 // The sheet, or before it renders the layer it is drawn in: the tree its clock is read in. A
 // sheet opened by its `open` with no trigger, or mounted open (read during this setup), reads
 // it there from its first open.
-const teleportTarget = useTeleportTarget();
 const drawnIn = (): Node | null => contentAnchorEl.value ?? teleportTarget();
 const away = useAway({
     plate: resolveContentEl,
@@ -209,12 +232,12 @@ const away = useAway({
         const el = resolveContentEl()?.parentElement?.previousElementSibling;
         return [el?.getAttribute("data-slot") === "modal-scrim" ? el : null];
     },
-    heads: () => props.side === "left" || props.side === "right",
+    heads: () => edge.value === "left" || edge.value === "right",
     edge: (el) => {
-        const gap = sheetEdgeGap(el, props.side);
-        const across = (props.side === "left" ? -1 : 1) * (el.offsetWidth + gap);
+        const gap = sheetEdgeGap(el, edge.value);
+        const across = (edge.value === "left" ? -1 : 1) * (el.offsetWidth + gap);
         const down = (props.side === "top" ? -1 : 1) * (el.offsetHeight + gap);
-        return props.side === "left" || props.side === "right" ? [across, 0] : [0, down];
+        return edge.value === "left" || edge.value === "right" ? [across, 0] : [0, down];
     },
     landed: () => emits("settle", "open"),
 });
@@ -254,7 +277,7 @@ const sibling = (el: Element | null, slot: string): HTMLElement | null =>
 const sheetDetents = useSheetSlide(
     {
         open: dialogRoot.open,
-        side: () => props.side,
+        side: () => edge.value,
         // A sheet with no ladder still hands the engine a legal one; `detented` gates
         // every consumer of it, so the engine simply never runs.
         ladder: () => (ladder.value.length > 0 ? ladder.value : [1]),
@@ -315,9 +338,9 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // lies beyond (a sheet as tall as the screen has none).
     const p = Math.max(0, presence.position.value);
     return {
-        translate: sheetSlideTransform(props.side, fade.value === null ? p : 0, edgeGap.value),
+        translate: sheetSlideTransform(edge.value, fade.value === null ? p : 0, edgeGap.value),
         opacity,
-        transform: motionAxis.resolved.value === "full" ? sheetEntryShear(props.side, p) : "none",
+        transform: motionAxis.resolved.value === "full" ? sheetEntryShear(edge.value, p) : "none",
         animation: "none",
         transition: PLATE_FADE,
     };
@@ -537,7 +560,7 @@ function keepWheel(event: WheelEvent) {
 const edgeGap = ref(0);
 function readEdgeGap() {
     const el = resolveContentEl();
-    if (el) edgeGap.value = sheetEdgeGap(el, props.side);
+    if (el) edgeGap.value = sheetEdgeGap(el, edge.value);
 }
 watch(
     [() => dialogRoot.open.value, contentAnchorEl],
@@ -588,7 +611,7 @@ watch(
         haloPresent,
         edgeGap,
         () => props.class,
-        () => props.side,
+        edge,
     ],
     readCorners,
     { flush: "post", immediate: true },
@@ -601,13 +624,13 @@ watch(
 // set with no resize) is seen where the plate crosses its edge: an observer on a strip of
 // the viewport under a pixel deep along that edge reads the gap when the plate enters or
 // leaves it.
-const EDGE_STRIP: Record<SidePlacement, string> = {
+const EDGE_STRIP: Record<SheetEdge, string> = {
     bottom: "-99.9% 0px 0px 0px",
     top: "0px 0px -99.9% 0px",
     left: "0px -99.9% 0px 0px",
     right: "0px 0px 0px -99.9%",
 };
-watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
+watch([contentAnchorEl, edge], ([anchor, at], _, onCleanup) => {
     const el = resolveContentEl();
     if (!anchor || !el) return;
     const readOpen = () => {
@@ -626,14 +649,14 @@ watch([contentAnchorEl, () => props.side], ([anchor, side], _, onCleanup) => {
     window.addEventListener("resize", readNextFrame);
     view?.addEventListener("resize", readNextFrame);
     view?.addEventListener("scroll", readNextFrame);
-    const edge = new IntersectionObserver(readOpen, { rootMargin: EDGE_STRIP[side] });
-    edge.observe(el);
+    const crossing = new IntersectionObserver(readOpen, { rootMargin: EDGE_STRIP[at] });
+    crossing.observe(el);
     onCleanup(() => {
         cancelAnimationFrame(frame);
         window.removeEventListener("resize", readNextFrame);
         view?.removeEventListener("resize", readNextFrame);
         view?.removeEventListener("scroll", readNextFrame);
-        edge.disconnect();
+        crossing.disconnect();
     });
 });
 
@@ -731,6 +754,7 @@ installPress();
                 @focus-outside="shadow.focusOutside"
                 @interact-outside="onInteractOutside"
                 :data-side="props.side"
+                :data-edge="edge"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"
                 :data-origin="grown ? '' : undefined"
@@ -788,7 +812,7 @@ installPress();
                     tabindex="0"
                     aria-label="Sheet position"
                     :aria-orientation="
-                        props.side === 'left' || props.side === 'right'
+                        edge === 'left' || edge === 'right'
                             ? 'horizontal'
                             : 'vertical'
                     "
@@ -832,6 +856,7 @@ installPress();
                 :style="haloStyle"
                 data-slot="glass-graded-halo"
                 :data-side="props.side"
+                :data-edge="edge"
                 :data-flush="edgeGap < 0.5 ? '' : undefined"
                 :data-corners="plateCorners ? '' : undefined"
                 :data-detents="detented ? '' : undefined"

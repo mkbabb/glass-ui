@@ -126,7 +126,7 @@ createApp({
                     h(DialogTrigger, { "data-testid": "x-dialog", style: "padding:10px 14px;background:#fff;color:#000;border-radius:8px;font:14px sans-serif" }, () => "Dialog"),
                     h(DialogContent, { "data-testid": "x-dialog-content", ...onLeave("x-dialog-content") }, () => [h(DialogTitle, () => "A dialog"), h("p", "Its body.")]),
                 ]),
-                ...(["right", "bottom", "top", "left"] as const).map((side) =>
+                ...(["end", "bottom", "top", "start"] as const).map((side) =>
                     h(Dialog, null, () => [
                         h(DialogTrigger, { "data-testid": `x-sheet-${side}`, style: "padding:10px 14px;background:#fff;color:#000;border-radius:8px;font:14px sans-serif" }, () => `Sheet ${side}`),
                         h(SheetContent, { side, "data-testid": `x-sheet-${side}-content`, ...onLeave(`x-sheet-${side}-content`) }, () => [h(DialogTitle, () => "A sheet"), h("p", "Its body.")]),

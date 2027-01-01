@@ -62,7 +62,7 @@ const scenes: Record<string, Component> = {
         h("div", { style: "min-height:3000px" }, [
             h("p", "page"),
             h(Dialog, { open: true }, () =>
-                h(SheetContent, { side: "right", "data-witness": "sheet" }, () => [
+                h(SheetContent, { side: "end", "data-witness": "sheet" }, () => [
                     h(DialogTitle, () => "Sheet"),
                     h(DialogDescription, () => "The witness sheet."),
                 ]),

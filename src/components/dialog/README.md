@@ -11,7 +11,7 @@ by it. Render one or the other, never both: given both, the surface has two titl
 one id, and a site's development build warns.
 
 ```vue
-<SheetContent side="right" aria-label="Layers">
+<SheetContent side="end" aria-label="Layers">
     <LayerList />
 </SheetContent>
 ```
@@ -67,7 +67,7 @@ was pressed, or `grow` to use its own `DialogTrigger`:
 
 <Dialog grow>
     <DialogTrigger>Filters</DialogTrigger>
-    <SheetContent side="right">…</SheetContent>
+    <SheetContent side="end">…</SheetContent>
 </Dialog>
 ```
 

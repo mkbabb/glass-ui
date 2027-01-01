@@ -80,7 +80,7 @@ import {
     type Travel,
     type TravelParts,
 } from "./travel";
-import type { SidePlacement } from "../motion";
+import type { SheetEdge } from "../motion";
 
 /** The two legs, each naming the canon row it rides. */
 const LEG_PRESET = { travel: "bloom", rung: "dock" } as const;
@@ -121,7 +121,7 @@ export interface UseSheetDetentsOptions {
     /** The reka root's open state. */
     open: Readonly<Ref<boolean>>;
     /** The anchored edge — decides the drag axis and its toward-open sign. */
-    side: () => SidePlacement;
+    side: () => SheetEdge;
     /** The ascending, non-empty detent ladder. */
     ladder: () => readonly number[];
     /** The active rung (`v-model:detent`); the engine writes the settled rung back. */
@@ -211,7 +211,7 @@ function onSelect(event: Event, sheet: EventTarget | null): boolean {
 const DRAG_SLOP_PX = 6;
 
 /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
-function axisCoord(side: SidePlacement, event: PointerEvent): number {
+function axisCoord(side: SheetEdge, event: PointerEvent): number {
     switch (side) {
         case "bottom":
             return -event.clientY;
@@ -229,7 +229,7 @@ function axisCoord(side: SidePlacement, event: PointerEvent): number {
  * the viewport — constant for the gesture, identical at every rung, and never measured
  * off a box that the gesture is itself resizing.
  */
-function dragSpan(side: SidePlacement): number {
+function dragSpan(side: SheetEdge): number {
     if (typeof window === "undefined") return 1;
     const px = side === "left" || side === "right" ? window.innerWidth : window.innerHeight;
     return px || 1;
@@ -249,15 +249,7 @@ function scrollIsAtLeadingEdge(from: EventTarget | null, root: HTMLElement): boo
     return true;
 }
 
-export function useSheetDetents(
-    options: UseSheetDetentsOptions,
-): UseSheetDetentsReturn {
-    const { t, size, opacity, present, dragging, snapTo, onPointerdown } =
-        useSheetSlide(options, null);
-    return { t, size, opacity, present, dragging, snapTo, onPointerdown };
-}
-
-/** The engine as the sheet runs it: `useSheetDetents` with the slide, and the floor. */
+/** The engine the sheet runs. With no `sheet` it holds the rungs and plays no slide. */
 export function useSheetSlide(
     options: UseSheetDetentsOptions,
     sheet: SheetSlide | null,

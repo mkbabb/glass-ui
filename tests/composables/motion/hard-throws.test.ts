@@ -3,7 +3,7 @@
 // no further.
 import { effectScope, nextTick, ref, watch } from "vue";
 import { afterEach, describe, expect, it } from "vitest";
-import { useSheetDetents } from "@glass/components/sheet/detents/use";
+import { useSheetSlide } from "@glass/components/sheet/detents/use";
 import { flyProgress } from "@glass/components/sortable-list/motion";
 import { useDragMorph } from "@glass/composables/motion/morph/useDragMorph";
 
@@ -30,13 +30,13 @@ async function throwSheet(last: number) {
     const open = ref(false);
     const scope = effectScope();
     const api = scope.run(() =>
-        useSheetDetents({
+        useSheetSlide({
             open,
             side: () => "bottom",
             ladder: () => [0.5, 1],
             detent: ref<number | null>(0.5),
             requestClose: () => {},
-        }),
+        }, null),
     )!;
     const host = document.createElement("div");
     const handle = document.createElement("div");

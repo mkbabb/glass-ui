@@ -200,7 +200,7 @@ function part(kind: Kind) {
             return () =>
                 h(Dialog, null, () => [
                     h(DialogTrigger, { asChild: true }, () => trigger("Sheet")),
-                    h(SheetContent, { side: "right", "data-testid": "surface" }, () => [
+                    h(SheetContent, { side: "end", "data-testid": "surface" }, () => [
                         h(DialogTitle, null, () => "A sheet"),
                         h("p", null, "Its body."),
                     ]),

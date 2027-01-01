@@ -20,7 +20,7 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
         done = () => {};
     });
 
-    async function mountSheet(first: number, side: "bottom" | "right") {
+    async function mountSheet(first: number, side: "bottom" | "end") {
         const t = ref(0);
         const stand = {
             t,
@@ -60,7 +60,7 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
         return { open, at, dim, lowest };
     }
 
-    for (const side of ["bottom", "right"] as const)
+    for (const side of ["bottom", "end"] as const)
         it(`rests at the law at its new lowest rung (${side})`, async () => {
             const { open, at, dim, lowest } = await mountSheet(0.55, side);
             open.value = true;

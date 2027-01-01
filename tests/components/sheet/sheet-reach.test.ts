@@ -60,7 +60,7 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
         expect(block, "the block axis is the published size, else the scalar").toMatch(
             /--_sheet-size:\s*calc\([^;]*var\(--_detent-size, var\(--detent-t\)\)/,
         );
-        const inline = rules(css, /\[data-detents\]\[data-side="(left|right)"\]/).join(
+        const inline = rules(css, /\[data-detents\]\[data-edge="(left|right)"\]/).join(
             "\n",
         );
         expect(inline, "left/right detent arm must size its inline axis").toMatch(
@@ -397,7 +397,7 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
                 (selector) =>
                     // Only while the plate is flush: a plate that stands clear has page
                     // beyond it, where the surplus would show.
-                    selector.includes(`[data-flush]:not([data-corners])[data-detents][data-side="${side}"]`) &&
+                    selector.includes(`[data-flush]:not([data-corners])[data-detents][data-${/left|right/.test(side) ? "edge" : "side"}="${side}"]`) &&
                     selector.includes('[data-slot="glass-graded-halo"]'),
             ).join("\n");
 

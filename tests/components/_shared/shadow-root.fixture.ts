@@ -77,7 +77,7 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
                     : h(
                           SheetContent,
                           name === "sheet"
-                              ? { side: "right" }
+                              ? { side: "end" }
                               : { side: "bottom", detents: [0.4, 0.9], detent: 0.4 },
                           () => [h(DialogTitle, () => "People"), button("inside", "Inside")],
                       );

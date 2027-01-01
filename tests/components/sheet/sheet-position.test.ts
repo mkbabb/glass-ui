@@ -28,7 +28,7 @@ afterEach(() => {
     for (const wrapper of mounted.splice(0)) wrapper.unmount();
 });
 
-async function openSheet(side: "top" | "right" | "bottom" | "left") {
+async function openSheet(side: "top" | "end" | "bottom" | "start") {
     const Host = defineComponent(() => () =>
         h(Dialog, { open: true }, () =>
             h(SheetContent, { id: `sheet-${side}`, side, motion: "off" }, () => [
@@ -46,7 +46,7 @@ async function openSheet(side: "top" | "right" | "bottom" | "left") {
 }
 
 describe("SheetContent — G-1, the sheet is fixed, not in flow", () => {
-    for (const side of ["top", "right", "bottom", "left"] as const) {
+    for (const side of ["top", "end", "bottom", "start"] as const) {
         it(`side=${side}: the content carries the \`fixed\` utility beside its material`, async () => {
             const content = await openSheet(side);
             expect(content.classList.contains("fixed")).toBe(true);

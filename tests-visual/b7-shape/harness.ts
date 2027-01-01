@@ -170,7 +170,7 @@ const scenes: Record<string, () => Promise<Component>> = {
                 h("div", { style: "height:4000px;padding:32px" }, [
                     h("p", "Long page"),
                     h(Dialog, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
-                        h(SheetContent, { side: "right", "data-witness": "sheet" }, () => [
+                        h(SheetContent, { side: "end", "data-witness": "sheet" }, () => [
                             h(DialogTitle, () => "Filters"),
                             h(DialogDescription, () => "Narrow the map."),
                         ]),

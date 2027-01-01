@@ -146,7 +146,7 @@ function effectiveFont(slot: keyof FontSlots): string {
          `glass-ui-demo:toggle-configurator` window event — both still functional)
          + the dock gear, so there is no in-component DialogTrigger. -->
     <Dialog v-model:open="open">
-        <SheetContent side="right" class="glass-resting w-full sm:max-w-md p-0">
+        <SheetContent side="end" class="glass-resting w-full sm:max-w-md p-0">
             <div class="flex h-full flex-col">
                 <DialogHeader
                     class="px-(--configurator-pad-inline) pt-6 pb-4 border-b"

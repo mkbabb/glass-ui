@@ -31,8 +31,8 @@ function layOut(side: SidePlacement, gap: number) {
         const r = { left: 100, top: 100, right: w - 100, bottom: h - 100 };
         if (side === "bottom") r.bottom = h - gap;
         if (side === "top") r.top = gap;
-        if (side === "left") r.left = gap;
-        if (side === "right") r.right = w - gap;
+        if (side === "start") r.left = gap;
+        if (side === "end") r.right = w - gap;
         return { ...r, x: r.left, y: r.top, width: r.right - r.left, height: r.bottom - r.top, toJSON: () => r } as DOMRect;
     });
 }
@@ -62,7 +62,7 @@ async function nextFrame() {
 }
 
 describe("a sheet's flush edge", () => {
-    for (const side of ["bottom", "top", "left", "right"] as const)
+    for (const side of ["bottom", "top", "start", "end"] as const)
         for (const detents of [undefined, [0.5, 1]])
             it(`${side}${detents ? ", detented" : ""}: flush at its edge, not when set in from it`, async () => {
                 layOut(side, 0);

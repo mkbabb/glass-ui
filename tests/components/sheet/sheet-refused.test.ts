@@ -9,7 +9,7 @@ vi.mock("@glass/composables/motion/spring/exitClock", async (importOriginal) => 
     return { ...real, readExitClock: () => ({ ms: 80, ease: (k: number) => k }) };
 });
 
-import { useSheetDetents } from "@glass/components/sheet/detents/use";
+import { useSheetSlide } from "@glass/components/sheet/detents/use";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -35,13 +35,13 @@ async function flingRefused() {
     const asks: boolean[] = [];
     const scope = effectScope();
     const api = scope.run(() =>
-        useSheetDetents({
+        useSheetSlide({
             open,
             side: () => "bottom",
             ladder: () => [0.55, 1],
             detent,
             requestClose: () => asks.push(false),
-        }),
+        }, null),
     )!;
     const host = document.createElement("div");
     const handle = document.createElement("div");

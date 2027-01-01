@@ -64,7 +64,7 @@ describe("SheetContent detents — anatomy", () => {
             components: { Dialog, SheetContent, DialogTitle },
             template: `
                 <Dialog :open="true">
-                    <SheetContent side="right" :detents="[0.5, 1]" data-sheet-test>
+                    <SheetContent side="end" :detents="[0.5, 1]" data-sheet-test>
                         <DialogTitle>Side ladder</DialogTitle>
                     </SheetContent>
                 </Dialog>

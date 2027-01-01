@@ -23,7 +23,7 @@
 
 import { SpringProgress } from "@mkbabb/keyframes.js";
 import { frameStep } from "../../../composables/motion/spring/exitClock";
-import type { SidePlacement } from "../motion";
+import type { SheetEdge } from "../motion";
 
 /** The elements a leg moves: the plate, and its frost sampler and scrim where it has them. */
 export interface TravelParts {
@@ -33,7 +33,7 @@ export interface TravelParts {
 }
 
 export interface TravelLeg {
-    side: SidePlacement;
+    side: SheetEdge;
     /** Progress where the leg starts: 0 wholly past the edge, 1 at rest. */
     from: number;
     to: 0 | 1;
@@ -169,7 +169,7 @@ export function peakOf(
 }
 
 /** The distance from the box's inner edge to the viewport edge it leaves by. */
-function travelOf(plate: HTMLElement, side: SidePlacement): number {
+function travelOf(plate: HTMLElement, side: SheetEdge): number {
     const r = plate.getBoundingClientRect();
     const px =
         side === "bottom"
@@ -182,7 +182,7 @@ function travelOf(plate: HTMLElement, side: SidePlacement): number {
     return Math.max(0, px);
 }
 
-function offsetAt(side: SidePlacement, length: number): string {
+function offsetAt(side: SheetEdge, length: number): string {
     // A thousandth of a pixel: a sample at rest reads 0, never a float's remainder.
     const px = Math.round(length * 1000) / 1000 || 0;
     switch (side) {

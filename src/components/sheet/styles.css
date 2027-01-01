@@ -17,7 +17,8 @@
  *
  * PHYSICAL properties (width/height/top/right/bottom/left) on purpose: a consumer's
  * physical sizing override resolves cleanly by SPECIFICITY against the same property
- * name — no logical-vs-physical cascade ambiguity.
+ * name — no logical-vs-physical cascade ambiguity. `data-side` says `start` or `end`, which
+ * follow the page's direction; the rules here read `data-edge`, the window's edge that is.
  */
 @layer components.glass {
     /* `position: fixed` is NOT here. A `:where()` rule at 0,0,0 always lost to the
@@ -173,9 +174,9 @@
     }
 
     :where(
-        [data-slot="sheet-content"][data-side="left"]:not([data-detents])
+        [data-slot="sheet-content"][data-edge="left"]:not([data-detents])
             > [data-slot="sheet-content-region"],
-        [data-slot="sheet-content"][data-side="right"]:not([data-detents])
+        [data-slot="sheet-content"][data-edge="right"]:not([data-detents])
             > [data-slot="sheet-content-region"]
     ) {
         display: flex;
@@ -185,10 +186,10 @@
     }
 
     :where(
-        [data-slot="sheet-content"][data-side="left"]
+        [data-slot="sheet-content"][data-edge="left"]
             > [data-slot="sheet-content-region"]
             > :only-child,
-        [data-slot="sheet-content"][data-side="right"]
+        [data-slot="sheet-content"][data-edge="right"]
             > [data-slot="sheet-content-region"]
             > :only-child
     ) {
@@ -595,13 +596,13 @@
         border-start-start-radius: var(--_room-corner);
         border-start-end-radius: var(--_room-corner);
     }
-    :where([data-slot="glass-graded-halo"][data-side="left"]) {
-        border-start-end-radius: var(--_room-corner);
-        border-end-end-radius: var(--_room-corner);
+    :where([data-slot="glass-graded-halo"][data-edge="left"]) {
+        border-top-right-radius: var(--_room-corner);
+        border-bottom-right-radius: var(--_room-corner);
     }
-    :where([data-slot="glass-graded-halo"][data-side="right"]) {
-        border-start-start-radius: var(--_room-corner);
-        border-end-start-radius: var(--_room-corner);
+    :where([data-slot="glass-graded-halo"][data-edge="right"]) {
+        border-top-left-radius: var(--_room-corner);
+        border-bottom-left-radius: var(--_room-corner);
     }
 
     :where([data-slot="glass-graded-halo"][data-corners]) {
@@ -643,11 +644,11 @@
         height: 100dvh;
         top: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="left"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-edge="left"]) {
         width: 100dvw;
         left: auto;
     }
-    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-side="right"]) {
+    :where([data-slot="glass-graded-halo"][data-flush]:not([data-corners])[data-detents][data-edge="right"]) {
         width: 100dvw;
         right: auto;
     }
@@ -717,14 +718,14 @@
     }
 
     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
-    :where([data-slot="sheet-content"][data-side="left"]) {
+    :where([data-slot="sheet-content"][data-edge="left"]) {
         top: 0;
         bottom: 0;
         left: 0;
         height: 100%;
         width: 75%;
     }
-    :where([data-slot="sheet-content"][data-side="right"]) {
+    :where([data-slot="sheet-content"][data-edge="right"]) {
         top: 0;
         bottom: 0;
         right: 0;
@@ -732,8 +733,8 @@
         width: 75%;
     }
     @media (min-width: 40rem) {
-        :where([data-slot="sheet-content"][data-side="left"]),
-        :where([data-slot="sheet-content"][data-side="right"]) {
+        :where([data-slot="sheet-content"][data-edge="left"]),
+        :where([data-slot="sheet-content"][data-edge="right"]) {
             max-width: 24rem;
         }
     }
@@ -825,8 +826,8 @@
     }
 
     :where(
-        [data-slot="sheet-content"][data-detents][data-side="left"],
-        [data-slot="sheet-content"][data-detents][data-side="right"]
+        [data-slot="sheet-content"][data-detents][data-edge="left"],
+        [data-slot="sheet-content"][data-detents][data-edge="right"]
     ) {
         width: calc(clamp(0, var(--_detent-size, var(--detent-t)), 1) * 100dvw);
         max-width: 100dvw;
@@ -858,12 +859,12 @@
            the scrolled region's bound read the same foot, so a low rung keeps its head. */
         --_sheet-pad-end: calc(var(--pad-room) + env(safe-area-inset-bottom, 0px));
     }
-    [data-slot="sheet-content"][data-flush][data-side="left"] {
-        border-start-start-radius: 0;
-        border-end-start-radius: 0;
+    [data-slot="sheet-content"][data-flush][data-edge="left"] {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
     }
-    [data-slot="sheet-content"][data-flush][data-side="right"] {
-        border-start-end-radius: 0;
-        border-end-end-radius: 0;
+    [data-slot="sheet-content"][data-flush][data-edge="right"] {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
     }
 }

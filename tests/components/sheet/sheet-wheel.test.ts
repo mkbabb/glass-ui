@@ -60,7 +60,7 @@ function wheel(target: Element, deltaY: number, ctrlKey = false): boolean {
 const q = (selector: string) => document.querySelector(selector)!;
 
 describe.each([
-    ["a sliding side sheet", 'side="right"'],
+    ["a sliding side sheet", 'side="end"'],
     ["a detented bottom sheet", 'side="bottom" :detents="[0.5, 1]"'],
 ])("SheetContent wheel — %s", (_name, props) => {
     it("cancels a wheel nothing in the sheet can scroll", async () => {
@@ -121,7 +121,7 @@ describe.each([
 });
 
 describe.each([
-    ["a sliding side sheet", 'side="right"'],
+    ["a sliding side sheet", 'side="end"'],
     ["a detented bottom sheet", 'side="bottom" :detents="[0.5, 1]"'],
 ])("SheetContent wheel, modal — %s", (_name, props) => {
     it("binds no wheel listener: its root lock holds the page", async () => {

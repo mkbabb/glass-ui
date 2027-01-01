@@ -336,7 +336,7 @@ const exitCases = [
     { name: "Popover", trigger: '[data-testid="x-popover"]', content: '[data-testid="x-popover-content"]' },
     { name: "Tooltip", trigger: '[data-testid="x-tooltip"]', content: '[data-testid="x-tooltip-content"]', hover: true },
     { name: "Dialog", trigger: '[data-testid="x-dialog"]', content: '[data-testid="x-dialog-content"]' },
-    { name: "Sheet right", trigger: '[data-testid="x-sheet-right"]', content: '[data-testid="x-sheet-right-content"]' },
+    { name: "Sheet right", trigger: '[data-testid="x-sheet-end"]', content: '[data-testid="x-sheet-end-content"]' },
     { name: "Sheet bottom", trigger: '[data-testid="x-sheet-bottom"]', content: '[data-testid="x-sheet-bottom-content"]' },
 ];
 
@@ -1330,7 +1330,7 @@ test("reverse · a disclosure reopened while it closes finishes its reopen", asy
 
 const reopens = [
     { name: "Dialog", trigger: '[data-testid="x-dialog"]', content: '[data-testid="x-dialog-content"]' },
-    { name: "Sheet", trigger: '[data-testid="x-sheet-right"]', content: '[data-testid="x-sheet-right-content"]' },
+    { name: "Sheet", trigger: '[data-testid="x-sheet-end"]', content: '[data-testid="x-sheet-end-content"]' },
     { name: "Select", trigger: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]' },
 ];
 
@@ -1690,7 +1690,7 @@ test("expand · Escape is live from the entrance's first frame", async ({ page }
 
 const leaves = [
     { name: "Dialog", kind: "dialog", trigger: '[data-testid="x-dialog"]', content: '[data-testid="x-dialog-content"]' },
-    { name: "Sheet", kind: "sheet", trigger: '[data-testid="x-sheet-right"]', content: '[data-testid="x-sheet-right-content"]' },
+    { name: "Sheet", kind: "sheet", trigger: '[data-testid="x-sheet-end"]', content: '[data-testid="x-sheet-end-content"]' },
     { name: "Popover", kind: "popover", trigger: '[data-testid="x-popover"]', content: '[data-testid="x-popover-content"]' },
     { name: "DropdownMenu", kind: "menu", trigger: '[data-testid="x-menu"]', content: '[data-testid="x-menu-content"]' },
     { name: "Select", kind: "select", trigger: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]' },

@@ -110,7 +110,7 @@ describe("scrimDetentRamp (the law on the way in and out)", () => {
     });
 });
 
-function mountSheet(opts: { side?: "top" | "right" | "bottom" | "left"; motion?: "full" | "reduced" | "off" } = {}) {
+function mountSheet(opts: { side?: "top" | "end" | "bottom" | "start"; motion?: "full" | "reduced" | "off" } = {}) {
     const Host = defineComponent({
         setup() {
             return () =>
@@ -139,7 +139,7 @@ const scrim = () => document.querySelector(".bg-overlay-scrim") as HTMLElement |
 
 describe("SheetContent arming (SHEET-INTERRUPTIBLE-MOTION)", () => {
     it("slides via the spring translate longhand; the slide-*/sheet-animate keyframes are gone", async () => {
-        const wrapper = mountSheet({ side: "right" });
+        const wrapper = mountSheet({ side: "end" });
         await nextTick();
         await nextTick();
         const el = content();
@@ -167,7 +167,7 @@ describe("SheetContent arming (SHEET-INTERRUPTIBLE-MOTION)", () => {
     it("rides ONE curve — the spring mount takes the travel row, which lands dead, on every side", async () => {
         const spy = vi.spyOn(presenceModule, "usePresence");
         try {
-            for (const side of ["top", "right", "bottom", "left"] as const) {
+            for (const side of ["top", "end", "bottom", "start"] as const) {
                 spy.mockClear();
                 const wrapper = mountSheet({ side });
                 expect(spy).toHaveBeenCalledWith(
@@ -204,13 +204,13 @@ describe("sheetEntryShear — the opt-in entry shear on the slide's scalar", () 
     });
 
     it("writes the shear inline on the full register and none on the reduced one", async () => {
-        const full = mountSheet({ side: "right" });
+        const full = mountSheet({ side: "end" });
         await nextTick();
         await nextTick();
         expect(content()!.style.transform).toMatch(/^skewY\(calc\(var\(--sheet-enter-skew\) \* /);
         full.unmount();
 
-        const reduced = mountSheet({ side: "right", motion: "reduced" });
+        const reduced = mountSheet({ side: "end", motion: "reduced" });
         await nextTick();
         await nextTick();
         expect(content()!.style.transform).toBe("none");

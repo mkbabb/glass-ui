@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Sheet's stage: one trigger, one sheet, from the chosen edge; with detents on, it
-// rests at a rung and the grip throws it between them. The page opens it on arrival,
+// rests at a rung, and a finger or the grip takes it between them. The page opens it on arrival,
 // and a new edge or detent setting opens it again, so each option shows; a card mounts
 // it closed.
 import { ref, watch } from "vue";
@@ -18,11 +18,11 @@ import { Button } from "@glass/components/button";
 import { Input } from "@glass/components/input";
 import { Label } from "@glass/components/label";
 
-type Side = "top" | "right" | "bottom" | "left";
+type Side = "top" | "end" | "bottom" | "start";
 
 const props = withDefaults(
     defineProps<{ side?: Side; detented?: boolean; openOnLoad?: boolean }>(),
-    { side: "right", detented: false, openOnLoad: false },
+    { side: "end", detented: false, openOnLoad: false },
 );
 
 const RUNGS = [0.4, 0.7, 1];

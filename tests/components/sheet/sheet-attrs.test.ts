@@ -12,7 +12,7 @@ import { Dialog, DialogDescription, DialogTitle } from "@glass/components/dialog
 async function mountSheet(modal: boolean | undefined) {
     const Host = defineComponent(() => () =>
         h(Dialog, { open: true, ...(modal === undefined ? {} : { modal }) }, () =>
-            h(SheetContent, { id: "modal-sheet", side: "right" }, () => [
+            h(SheetContent, { id: "modal-sheet", side: "end" }, () => [
                 h(DialogTitle, { class: "sr-only" }, () => "Sheet"),
                 h(DialogDescription, { class: "sr-only" }, () => "Sheet attrs fixture."),
             ]),

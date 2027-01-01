@@ -28,7 +28,7 @@ export function mount(shape: Shape): void {
                     h(
                         SheetContent,
                         {
-                            side: detented ? "bottom" : "right",
+                            side: detented ? "bottom" : "end",
                             surface: "glass",
                             scrim: shape === "right-strong" ? "strong" : "default",
                             ...(detented ? { detents: [0.4, 0.9], detent: 0.4 } : {}),

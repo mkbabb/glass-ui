@@ -4,8 +4,17 @@
 
 import type { Placement } from "../_shared/axes";
 
-/** The four slide placements (a `center` modal is Dialog's non-slide path). */
-export type SidePlacement = Exclude<Placement, "center">;
+/** Where a sheet comes from. `start` and `end` follow the page's direction. */
+export type SidePlacement = "top" | "bottom" | "start" | "end";
+
+/** The edge of the window a side is, in the direction the sheet is drawn in. */
+export type SheetEdge = Exclude<Placement, "center">;
+
+export function edgeOf(side: SidePlacement, rtl: boolean): SheetEdge {
+    if (side === "start") return rtl ? "right" : "left";
+    if (side === "end") return rtl ? "left" : "right";
+    return side;
+}
 
 /**
  * The side sheet's slide as a CSS `translate` LONGHAND value ("<lp> <lp>").
@@ -15,7 +24,7 @@ export type SidePlacement = Exclude<Placement, "center">;
  * function — `translateX()`/`translateY()` are invalid as a `translate` value and paint
  * nothing (R1). `p` is left unclamped so the spring's overshoot IS the settle.
  */
-export function sheetSlideTransform(placement: SidePlacement, p: number, gap = 0): string {
+export function sheetSlideTransform(placement: SheetEdge, p: number, gap = 0): string {
     const off = gap > 0 ? `calc(${p} * (100% + ${gap}px))` : `${p * 100}%`;
     const back = gap > 0 ? `calc(${-p} * (100% + ${gap}px))` : `${-p * 100}%`;
     switch (placement) {
@@ -37,7 +46,7 @@ export function sheetSlideTransform(placement: SidePlacement, p: number, gap = 0
  * (`detents/travel.ts`), which no inline style lifts, taken off. The right edge is the page's, inside a
  * scrollbar that takes room, as a fixed box's `right: 0` is.
  */
-export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number {
+export function sheetEdgeGap(el: HTMLElement, placement: SheetEdge): number {
     const { translate, transform } = el.style;
     el.style.translate = "none";
     el.style.transform = "none";
@@ -66,7 +75,7 @@ export function sheetEdgeGap(el: HTMLElement, placement: SidePlacement): number 
  * surface the other way, so the sheet straightens once and stays straight. A sheet that slides along x shears along y, and the reverse. The
  * sign mirrors on the left and top edges, so one angle reads the same from any edge.
  */
-export function sheetEntryShear(placement: SidePlacement, p: number): string {
+export function sheetEntryShear(placement: SheetEdge, p: number): string {
     const sign = placement === "left" || placement === "top" ? -1 : 1;
     const axis = placement === "left" || placement === "right" ? "skewY" : "skewX";
     return `${axis}(calc(var(--sheet-enter-skew) * ${sign * Math.max(0, p)}))`;
