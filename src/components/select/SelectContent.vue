@@ -109,7 +109,8 @@ watch(
  * figure, and the reader's screen can end far above it. A long list opens at its trigger
  * there, as a short one does, on the same firm plate, no taller than 20rem
  * (`data-form="framed"`), and scrolls inside itself. Every list in a frame opens toward the
- * side with room on the reader's screen (`framedRoom.ts`). */
+ * side with room on the reader's screen (`framedRoom.ts`). Where neither side has any to speak
+ * of, it lies over its trigger with all the height the reader's strip of the frame has. */
 const list = () => document.getElementById(selectRoot?.contentId ?? "");
 const contentRef = ref();
 const rung = useRung(
@@ -219,6 +220,13 @@ const viewportFoot = {
     },
 };
 
+// One object for each strip, so the popper places the list again only when it changes.
+const framedPadding = computed(() => ({
+    top: EDGE + room.hidden.value.top,
+    right: EDGE,
+    bottom: EDGE + room.hidden.value.bottom,
+    left: EDGE,
+}));
 /* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
  * whose overflow is not `visible` that turns `body` into the scroll container and drops
  * every sticky ancestor, and the listbox with it, to its in-flow position. On touch the
@@ -252,14 +260,8 @@ const rootAttrs = computed(() => ({
               align: props.align,
               alignOffset: props.alignOffset,
               avoidCollisions: true,
-              collisionPadding: room.framed.value
-                  ? {
-                        top: EDGE + room.hidden.value.top,
-                        right: EDGE,
-                        bottom: EDGE + room.hidden.value.bottom,
-                        left: EDGE,
-                    }
-                  : EDGE,
+              prioritizePosition: room.tight.value,
+              collisionPadding: room.framed.value ? framedPadding.value : EDGE,
           }),
     reference: leaving.reference.value,
     inert: leaving.inert.value,

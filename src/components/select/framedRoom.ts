@@ -19,9 +19,18 @@ import { computed, nextTick, onBeforeUnmount, shallowRef, watch, type Ref } from
  * Until then the focus is on the trigger, and a key meant for the list would be lost on it. It
  * is held, and given to the list as soon as its row has the focus. */
 
-/** The room a list always has below its trigger: a row and a half, which shows the chosen
+/** The room a list beside its trigger always has below it: a row and a half, which shows the chosen
  * option and that there is more. A trigger at 85% of an 844px screen has 97px below it. */
 const LEAST = 96;
+
+/** A side with less room than this, three rows and a part of the next, is too short for a list that
+ * is longer: it lies over its trigger, with the whole height of the strip. */
+const ENOUGH = 160;
+/** What a list keeps clear of its trigger and of the strip's edge, together. */
+const CLEAR = 20;
+/** What a list over its trigger keeps clear of the strip's two ends, and the one row it must show. */
+const ENDS = 32;
+const ROW = 48;
 
 /** Until a report comes, or where none can, the whole of the frame. */
 const WHOLE = { top: 0, foot: Infinity };
@@ -32,6 +41,9 @@ export interface FramedRoom {
     /** What the frame's window has above and below the reader's screen, in px. */
     readonly hidden: Readonly<Ref<{ top: number; bottom: number }>>;
     readonly waiting: Readonly<Ref<boolean>>;
+    /** Neither side of the trigger has room for more than a few rows of a longer list: a button
+     * near the top of its figure, at the foot of the reader's screen. Held until it opens again. */
+    readonly tight: Readonly<Ref<boolean>>;
 }
 
 export function useFramedRoom(o: {
@@ -47,6 +59,7 @@ export function useFramedRoom(o: {
         bottom: Math.max(0, height.value - strip.value.foot),
     }));
     const waiting = shallowRef(false);
+    const tight = shallowRef(false);
     let stop = () => {};
     const keys = heldKeys();
     const measure = () => (height.value = window.innerHeight);
@@ -58,10 +71,19 @@ export function useFramedRoom(o: {
         const observer = new IntersectionObserver(([entry]) => {
             observer.disconnect();
             probe.remove();
-            if (entry?.isIntersecting) strip.value = seen(entry.intersectionRect, o.trigger());
+            let over = false;
+            if (entry?.isIntersecting) {
+                const { top, bottom: foot } = entry.intersectionRect;
+                over = isTight({ top, foot }, o.trigger(), o.list());
+                // A list over its trigger ends where the reader's strip does.
+                strip.value = { top, foot: over ? foot : Math.max(foot, least(o.trigger())) };
+            }
             // The list is placed again before the next frame is drawn. Its scroll buttons come
             // and go with that frame's scroll and change its room, so it shows a frame later.
             frame = requestAnimationFrame(() => {
+                // Said a frame after the strip: the popper starts one placement for each prop that
+                // changes, and of two at once the older can write its height last.
+                tight.value = over;
                 showChosen(o.list());
                 frame = requestAnimationFrame(async () => {
                     const row = showChosen(o.list());
@@ -100,6 +122,7 @@ export function useFramedRoom(o: {
             window.addEventListener("resize", measure);
             if (inPlace) return;
             strip.value = WHOLE;
+            tight.value = false;
             if (typeof IntersectionObserver === "function") ask();
         },
         { flush: "sync", immediate: true },
@@ -108,7 +131,7 @@ export function useFramedRoom(o: {
         stop();
         window.removeEventListener("resize", measure);
     });
-    return { framed, hidden, waiting };
+    return { framed, hidden, waiting, tight };
 }
 
 /** The keys a list answers, held while it waits and then pressed again on what has the focus, one
@@ -142,9 +165,15 @@ function heldKeys() {
     return { hold: () => document.addEventListener("keydown", take, true), give, drop };
 }
 
-function seen(rect: DOMRectReadOnly, trigger: HTMLElement | null | undefined) {
-    const least = (trigger?.getBoundingClientRect().bottom ?? 0) + LEAST;
-    return { top: rect.top, foot: Math.max(rect.bottom, least) };
+const least = (trigger: HTMLElement | null | undefined) => (trigger?.getBoundingClientRect().bottom ?? 0) + LEAST;
+
+function isTight(strip: typeof WHOLE, trigger: HTMLElement | null | undefined, list: HTMLElement | null): boolean {
+    const port = list?.querySelector<HTMLElement>('[data-slot="select-viewport"]');
+    if (!trigger || !list || !port) return false;
+    const at = trigger.getBoundingClientRect();
+    const room = Math.max(at.top - strip.top, Math.min(strip.foot, window.innerHeight) - at.bottom) - CLEAR;
+    if (strip.foot - strip.top - ENDS < Math.max(room, ROW)) return false;
+    return room < Math.min(ENOUGH, list.offsetHeight - port.clientHeight + port.scrollHeight);
 }
 
 /** The list took its height after its chosen row was scrolled to, so the row is seated again,
