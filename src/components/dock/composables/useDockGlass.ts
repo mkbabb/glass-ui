@@ -618,6 +618,11 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         void Promise.all([...mine.animations, ...fades, ...passing].map((a) => a.finished)).then(
             () => {
                 if (travel !== mine) return;
+                // A seat renamed in this frame sets the seats out again, from where they are.
+                if (posture && signature(measure()) !== signature(rest!)) {
+                    shownAt = o.port.shown();
+                    return go();
+                }
                 release();
                 for (const f of passing.splice(0)) f.cancel();
                 for (const g of ghosts.splice(0)) g.remove();

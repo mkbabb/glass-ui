@@ -471,8 +471,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /** The seat the running glide centres. */
     let glideSeat: HTMLElement | null = null;
     /** The offset the run last saw at rest or in its own travel (the engine's focus
-     *  scroll). */
+     *  scroll), and how far it could scroll then. */
     let seenPos = 0;
+    let seenMax = 0;
 
     /** The offset the seats travel over while the glass carries them: written as they set out, and
      *  kept until they land. Null where none is: no travel, or a hand has the run. */
@@ -662,6 +663,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             return;
         }
         const pos = scrollPos(run);
+        [seenPos, seenMax] = [pos, engineMax(run)];
         const max = lengthOf(run);
         const rests = (seat: HTMLElement | null): seat is HTMLElement =>
             seat !== null && Math.abs(centreFor(run, seat) - pos) < 1;
@@ -705,7 +707,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         // Every other scroll (the carrier's travel, a hand's, a wheel's) is where the run stands.
         const shown = seenPos;
-        if (run) seenPos = scrollPos(run);
+        if (run && engineMax(run) === seenMax) seenPos = scrollPos(run);
+        else if (run) {
+            // The run's length changed, and the engine moved the offset by it (its snap; right to left,
+            // its own glide): no reader has seen it there, and the glass is yet to carry the seats.
+            seenMax = engineMax(run);
+            readRestSoon();
+        }
         const seat = restingSeat();
         const at = run && seat ? centreFor(run, seat) : NaN;
         if (run && Math.abs(at - scrollPos(run)) < 1) restAt = at;
