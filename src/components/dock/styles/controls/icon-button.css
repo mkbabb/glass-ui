@@ -229,9 +229,12 @@
                source order, equal specificity) would otherwise win over
                `.glass-capsule`'s background; this `[data-active]` rule (specificity
                0,2,0 > the base 0,1,0) hands the selected pill its lifted-glass fill.
-               The capsule's rim/lift `box-shadow` + `backdrop-filter` already apply
-               (the base rule never sets those). */
+               The capsule's rim/lift `box-shadow` already applies (the base rule never
+               sets it). Its blur does not: the dock's plate has blurred the page, and a
+               second blur takes the whole control, 40px round a 32px fill, and draws a
+               ring outside the fill. */
             background: var(--glass-capsule-fill);
+            backdrop-filter: none;
             color: var(--dock-fg-on-aurora, var(--foreground));
         }
     }
