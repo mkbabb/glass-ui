@@ -14,11 +14,6 @@
  *   3. dock-controls/triggers.css         `.dock-select-trigger` / `.dock-dropdown-trigger` (base / states / __chevron)
  *   4. dock-controls/touch-floor.css      the coarse @media touch floor + the vertical-dock SELECTED register
  *
- * The shared cross-family `:where()` group (the small-tile specular sizing
- * re-point) stays at THIS root — exactly as the dock.css carve kept its shared
- * `:where()` four-state contract at ITS root — because it references every
- * control selector and nesting it under one control would change coverage.
- *
  * The per-family parent+state clusters use native `&`-nesting
  * (Baseline Widely available 2023; Lightning CSS down-compiles so the shipped
  * `dist` CSS is flat with IDENTICAL specificity). The cross-family comma-groups
@@ -27,12 +22,7 @@
  * Imported by index.css directly after dock.css in the same `@layer components`
  * (cascade rung 6b) — no new subpath; it ships inside `/styles`.
  *
- * CSS `@import` rules must precede every other rule (the dock.css precedent),
- * so the five family partials @import FIRST; the shared cross-family `:where()`
- * group follows in its own `@layer components`. The `:where()` group has ZERO
- * specificity and sets `--glass-specular-size` on the control family — no family
- * partial re-sets that property, so its source position (after the imports vs
- * before) is cascade-immaterial; the byte-isomorphism witness (§4) is the arbiter. */
+ * CSS `@import` rules must precede every other rule, so the family partials come first. */
 @import "./controls/icon-button.css";
 @import "./controls/tab-button.css";
 @import "./controls/triggers.css";
