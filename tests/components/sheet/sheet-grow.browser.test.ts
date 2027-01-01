@@ -95,13 +95,18 @@ it("is taken by a finger while it grows, with no step, and thrown past its last 
     onPage(async (page) => {
         await page.tap("#filters");
         await moving(page);
-        await page.evaluate(() => document.getAnimations().forEach((a) => (a.pause(), (a.currentTime = 90))));
+        await page.evaluate(() => {
+            const held = ((window as any).held = document.getAnimations());
+            held.forEach((a) => (a.pause(), (a.currentTime = 90)));
+        });
         const sides = () => page.evaluate((sel) => getComputedStyle(document.querySelector(sel)!).clipPath.split("round")[0]!.match(/-?[\d.]+(?=px)/g)!.map(Number), PLATE);
         const was = await sides();
         await page.mouse.move(250, 790);
         await page.mouse.down();
         await page.mouse.move(250, 760);
         await page.waitForFunction((sel) => document.querySelector(sel)!.getBoundingClientRect().height > 0.46 * 844 + 29, PLATE);
+        // The plate has its new size ahead of the cut that goes on over it, in the same frame.
+        await page.waitForFunction((sel) => document.querySelector(sel)!.getAnimations().some((a) => !(window as any).held.includes(a) && "clipPath" in ((a.effect as KeyframeEffect).getKeyframes()[0] ?? {})), PLATE);
         const next = await cut(page, 0);
         const plate = await page.evaluate((sel) => document.querySelector(sel)!.getBoundingClientRect().top, PLATE);
         await page.mouse.move(250, 840, { steps: 3 });
