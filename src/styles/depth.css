@@ -36,6 +36,22 @@
         view-timeline: --depth block;
     }
 
+    /* An unseen line as wide as the scene, in its own unit. The figure's travel only moves it,
+       and where nothing laid out reads the unit Chromium (149) can leave it at a width the
+       scene was only measured at (`components/slider/styles.css`, A LINE KEEPS THE UNIT). The
+       scene is positioned, so the line stays in it. */
+    :where(.depth) {
+        position: relative;
+    }
+
+    :where(.depth)::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        inline-size: 100cqi;
+    }
+
     /* A figure that trails whole keeps its travel's room inside its scene, above and
        below, so it never leaves the scene's box and its rate never changes on screen.
        The viewport term alone: it is never less than the travel. */
@@ -124,10 +140,7 @@
     :where(.depth[data-depth-scene="caption"]) > [data-depth="front"] {
         place-self: end start;
         margin: 0 0 -1.5rem 1rem;
-        /* In the unit the figure's travel reads, and not `70%`: this scene lays out nothing
-           else by it, and Chromium (149) can leave the travel at a width the scene was only
-           measured at (`components/slider/styles.css`, THE TRACK STATES THE UNIT). */
-        max-inline-size: 70cqi;
+        max-inline-size: 70%;
     }
 
     /* ── Placement 3: a stage, its name behind the instrument, its value on it ── */

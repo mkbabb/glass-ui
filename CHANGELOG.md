@@ -2,13 +2,15 @@
 
 ## 11.8.2 — not yet dated
 
-One cure on 11.8.1. Nothing is removed or renamed.
+Two cures on 11.8.1. Nothing is removed or renamed.
 
 - **A Slider's knob stays at its value when a text beside it changes.** In Chrome and Edge, a Slider in a grid whose
   column is as wide as its content, with a picture of a set shape (`aspect-ratio`) beside it, could draw its knob and
-  its fill as if the track were as short as the longest word there: a limit at 80% was drawn at 6%. The value
-  was right. A `Deck`'s turn and the figure of a `caption` depth scene that trails the page had the same fault and have
-  the same cure. 11.7.0 to 11.8.1 all have it; Safari doesn't.
+  its fill as if the track were as short as the longest word there: a limit at 80% was drawn at 6%. Dragged, with words
+  beside it that say its value, the knob left the hand. The value was right. A `Deck`'s turn and the figure of a `depth`
+  scene that trails the page had the same fault and have the same cure.
+  11.7.0 to 11.8.1 all have it; Safari doesn't.
+- **A vertical Slider with only a `min-height` draws its knob on its track.** In Chrome and Edge it stood below the foot.
 
 ## 11.8.1 — 2027-01-01
 
