@@ -66,7 +66,7 @@ name.
 - **A part's sheet comes whether or not your CSS names it.** A site that picked glass's
   stylesheets one by one and left out a part it renders now gets that part's sheet from the
   script. Look for a token of yours with the name of one the part declares on itself: the
-  Card's `--card-fill` is one, and yours takes another name.
+  Card's `--card-pad` is one, and yours takes another name.
 
 - **`@mkbabb/glass-ui/styles.css` is removed**, with the `dist/component-styles.css` file behind
   it. Delete the import; the scripts bring what it held.
@@ -816,6 +816,87 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   + <Card pad="room" tier="floating">
   ```
 
+### Options, tiles and strips
+
+| Removed | Write |
+|---|---|
+| `selected` on a `Card` | a `ToggleGroup` of tiles |
+| `--card-fill` | nothing; the tiles have their own fill |
+| `shape="cell"` on a `Chip` | `shape="cell"` on a `ToggleGroup` |
+| `glass-chip--cell` | nothing |
+
+- **`selected` is removed from `Card`**, with everything it brought: `role="option"`,
+  `tabindex="0"`, `aria-selected`, `data-selected`, the pointer, the fills and the press. A
+  Card is never an option. Where a reader chooses one of a set, use a ToggleGroup of tiles,
+  which has the roles, the arrow keys and the chosen look:
+
+  ```diff
+  - <div role="listbox" aria-label="Plan">
+  -     <Card v-for="p in plans" :key="p.id" :selected="plan === p.id" @click="plan = p.id">
+  -         {{ p.name }}
+  -     </Card>
+  - </div>
+  + <ToggleGroup v-model="plan" type="single" shape="cell" aria-label="Plan">
+  +     <ToggleGroupItem v-for="p in plans" :key="p.id" :value="p.id">{{ p.name }}</ToggleGroupItem>
+  + </ToggleGroup>
+  ```
+
+  A `:selected` left on a Card does nothing at run time: it lands on the element as an
+  attribute. vue-tsc says nothing about it by default, so search for it:
+
+  ```sh
+  rg -U '<Card\b[^>]*\bselected\b' --glob '*.vue'
+  ```
+
+  It stops at the first `>`, so read by hand a Card with an arrow function or a comparison in front of `selected`.
+
+- **A Card keeps the `role` and `tabindex` you give it.** Both used to be dropped, or
+  replaced where `selected` was set. A Card you gave a `role` to is now announced by it, so
+  read each one: `role="button"` needs a `tabindex` and a key handler, and `role="option"`
+  needs a listbox around it.
+
+  | Before | After | |
+  |---|---|---|
+  | `<Card selected>` added `tabindex="0"` | no `tabindex` | in a list whose arrow keys move the focus, set `tabindex="0"` on one option and `-1` on the rest; under a field that keeps the focus (`aria-activedescendant`), set none |
+  | `<Card selected role="…" tabindex="…">` dropped yours | yours land | |
+  | `<Card role="button" tabindex="0">` dropped both | both land | |
+
+- **A `SegmentedTabs` with no panels is a radio group.** It was `role="group"` with
+  `aria-pressed` on each button. It is `role="radiogroup"`, with `role="radio"` and
+  `aria-checked` on each option, and all four arrow keys move and choose. The markup you
+  write is the same. `[data-active]` still marks the chosen option for your styles.
+
+  | In a stylesheet or a test | 12.0.0 |
+  |---|---|
+  | `[role="group"]` on a strip | `[role="radiogroup"]` |
+  | `[aria-pressed="true"]` on an option | `[aria-checked="true"]`, or `[data-active]` in a stylesheet |
+  | `getByRole("button", { name })` for an option | `getByRole("radio", { name })` |
+  | `toHaveAttribute("aria-pressed", "true")` | `toBeChecked()` |
+
+- **A `SegmentedTabs` is a tablist only when each option names its panel.** `semantics="tabs"`
+  and the underline look were tablists with or without panels. An option takes its panel's
+  `id` in `controls`; options that share one panel name the same `id`. A strip that has
+  panels adds them, or it becomes a radio group and `[role="tab"]` finds nothing:
+
+  ```diff
+    const pages = [
+  -     { label: "Replies", value: "replies" },
+  -     { label: "Messages", value: "messages" },
+  +     { label: "Replies", value: "replies", controls: "page" },
+  +     { label: "Messages", value: "messages", controls: "page" },
+    ];
+  ```
+
+  ```diff
+  - <main>…</main>
+  + <main><div id="page" role="tabpanel" aria-label="Page">…</div></main>
+  ```
+
+- **A chosen `ToggleGroup` item keeps its look inside a Tooltip or Popover trigger.** The trigger writes
+  its own `data-state` over the item's, and the look went with it. Glass now reads the item's
+  `aria-checked` or `aria-pressed`. A rule of yours on `[data-state="on"]` still misses such an item:
+  write `:is([aria-checked="true"], [aria-pressed="true"])`.
+
 ### Chip
 
 - **`Chip` takes booleans in place of `mode`.** `selectable`, `removable` and `action`; a
@@ -868,6 +949,30 @@ The corners are 11.6.0's. A theme that sets `--radius-mark`, `--radius-control` 
   ```css
   .filters { --radius-control: var(--radius-stadium); }
   ```
+
+- **`shape="cell"` is removed from `Chip`**, with the `glass-chip--cell` class. A picture over
+  a name, or any option of more than one row, is a tile of a ToggleGroup, whether a reader
+  chooses one or several:
+
+  ```diff
+  - <Chip v-for="s in shapes" :key="s.id" selectable shape="cell" :model-value="picked.includes(s.id)" @update:model-value="toggle(s.id)">
+  -     <Icon :name="s.icon" /> <span>{{ s.name }}</span>
+  - </Chip>
+  + <ToggleGroup v-model="picked" type="multiple" shape="cell" aria-label="Shapes">
+  +     <ToggleGroupItem v-for="s in shapes" :key="s.id" :value="s.id">
+  +         <Icon :name="s.icon" /> <span>{{ s.name }}</span>
+  +     </ToggleGroupItem>
+  + </ToggleGroup>
+  ```
+
+  A Chip nobody presses that you want as a column takes the classes itself:
+  `<Chip class="flex-col">`.
+
+- **A Chip's props are type-checked in a template.** The published type was
+  `Record<string, any>`, so vue-tsc passed `<Chip shape="pill">` and anything else. It now
+  names the shape, the size and the kinds that go together, and refuses the rest. The kind
+  has to be known where the Chip is written, so `<Chip :selectable="flag">` with a plain
+  boolean is refused: write `<Chip v-if="flag" selectable>` and `<Chip v-else>`.
 
 - **`--glass-fill-tinted` is declared on the Chip and the glass Badge alone.** It never took
   your tint on the root. Set `--glass-fill-tint` and `--glass-fill-strength`, as before.

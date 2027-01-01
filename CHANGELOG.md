@@ -36,7 +36,6 @@ write in its place, and there are no aliases.
 
 - `cn` takes a border colour by any name (`border-border`, `border-(--edge)`), so the last one you give replaces the ones before it. It knew palette numbers only (`border-red-500`).
 - `text-small` and `text-caption` take a weight class, and `text-micro` a `leading-*`, in whichever order the rules load.
-- A cell Chip is one size whatever its `size`, from `chipVariants()` too. The function used to hand back both sizes' classes.
 - `TableHead` carries `data-slot="table-head"`, and its alignment sits in the Table's stylesheet. `data-align` works as before.
 - A ToastAction no longer answers to an ancestor with the class `destructive`. No toast has set one since tones came in.
 
@@ -60,7 +59,7 @@ write in its place, and there are no aliases.
 ### The press
 
 - **A press is tone.** A Button, a menu's row, a Chip, a toggle's item, a Select's button, a table's
-  header, an Accordion's header, a Toast's action and a selectable Card lay one thin layer over their
+  header, an Accordion's header and a Toast's action lay one thin layer over their
   fill and under their words, and keep their size. In 11.6.1 a Button, a Card, a Checkbox, a Radio and
   a Switch shrank. The layer is glass's own, so a control whose background a site has set answers too.
   By pointer, finger or key it fades in and out, and it shows for at least 120 ms on a tap. Under Reduce Motion it
@@ -203,10 +202,24 @@ write in its place, and there are no aliases.
   fades in place. A Chip your list keeps comes back.
 - **An icon Chip with a remove button is wide enough for both**, and its glyph is the size it
   is on any other icon Chip. It was squeezed to nothing on a touch screen, and kept its file's
-  own size elsewhere. A cell Chip's remove button stands under its label there, where
-  it used to lie over it.
+  own size elsewhere.
 - **`Card`'s `corner="room"` is `pad="room"`.** The corner follows from the padding, and the
   look is the same.
+
+### Options, tiles and strips
+
+- **A strip that chooses a value is a radio group.** A `SegmentedTabs` with no panels is read out as
+  a set of radio buttons, with each option's place in the set, and all four arrow keys move and
+  choose. It was a group of pressed buttons. A strip whose options each name their panel in
+  `controls` is a tablist, as before, if it asks to be one.
+- **A Card is never an option.** `selected` is removed, with the role, the tab stop and the fills it
+  brought. A set where one is chosen is a ToggleGroup of tiles.
+- **A Card keeps the `role` and `tabindex` you give it.** Glass dropped both.
+- **A chosen ToggleGroup item inside a Tooltip or Popover trigger keeps its look.** The trigger's own
+  state used to take it off.
+- **The Chip's `shape="cell"` is removed.** A picture over a name is a ToggleGroup's tile.
+- **A Chip's props are checked in a template.** They were typed as anything, so a page may see new
+  errors.
 
 ### Corner and Chip names that leave
 
