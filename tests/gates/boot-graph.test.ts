@@ -334,7 +334,11 @@ const MAX_MODULEPRELOADS = 68;
 //    MEASURED on a fresh `dist-demo/`: 62 + 1 = 63 files / 635,491 B, 611 B past 620 KiB. The run's
 //    range, its seats' retarget and the mark that rides with them are in the dock the shell loads.
 //    SO: the byte ceiling is rebound to 622 KiB = 636,928 B, 1,437 B over the graph.
-const MAX_EAGER_JS_BYTES = 622 * 1024;
+// ── [2027-01-01 · 12.0.0, the dock's row and plate as one, a Select's words] 622 -> 624 KiB.
+//    MEASURED on a fresh `dist-demo/`: 62 + 1 = 63 files / 637,174 B, 246 B past 622 KiB. The
+//    seats' one travel, the press that stops it and the overlays' focus rule load at boot.
+//    SO: the byte ceiling is rebound to 624 KiB = 638,976 B, 1,802 B over the graph.
+const MAX_EAGER_JS_BYTES = 624 * 1024;
 
 export interface BootGraphViolation {
     file: string;
