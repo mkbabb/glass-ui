@@ -1396,7 +1396,7 @@ import { ControlsDock, DockControl } from "@mkbabb/glass-ui/dock";
 ```
 
 With two controls or more it folds to a 52 px circle, and `#collapsed` is the icon in it. Leave the
-slot out and it shows three dots. With one control it never folds and needs no icon.
+slot out and it shows three dots, and on a touch screen it stays open. With one control it never folds and needs no icon.
 A pointer has to rest on it for 120 ms before it opens, where a `GlassDock` takes 60. Opened by a
 finger's tap it folds after 3 s, where a `GlassDock` takes 6. `--dock-intent` and `--dock-linger` on
 the dock change the two.
@@ -1416,6 +1416,7 @@ the dock change the two.
 | | slot `rim`, new: drawn over the glass and under the places |
 | | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line. To keep one glass, delete that separator. A dock that folds with no `#collapsed` is then that glass alone |
 | a folded dock with no `#collapsed`, `#persistent` or `#persistent-end` was an empty circle | it shows three dots |
+| a dock with no `#collapsed` folded on a touch screen too | it stays open on a screen that can't hover, since a tap could not open it. Give it a `#collapsed` face to have it fold there |
 | `GlassDock` events | none, before or now. Its ref keeps eight: `expanded`, `isPinned`, `isHeld`, `isTransitioning`, `expand`, `collapse`, `keepOpen`, `release`. `graspHeld` is gone from it; `data-held` on the dock says the same |
 | `isTransitioning` was true while the dock folded or opened | it is true through every travel: a fold, an open, a seat added or taken, a word that changes its seat's width. Code that waited for it to end to know that an open had landed asks `expanded` too. A word you change in the row to measure it moves the seats and starts a travel: measure a copy outside the dock |
 | `Popover` `keep-dock-open` | gone: a popover, menu, select or sheet opened inside a dock holds it open by itself. One opened by a control you teleport in still needs `keepOpen()` and `release()`, or `DockOutlet` |
@@ -1447,10 +1448,10 @@ A wrapper with `display: contents` is looked through: the places in it take the 
 | `--dock-expand-t`, `--dock-expanded-px`, `--dock-capsule-px`, `--dock-collapsed-px` | gone. What you scaled or faded by them stands at your fallback. Delete it: glass cuts and fades the row itself. To move a dock as it opens, write the place it should land (`.my-dock.expanded { translate: … }`) with no transition; its spring carries it. A percentage in that `translate` is the open dock's own width, so a landing that needed `--dock-expanded-px` takes `100%` |
 | `--glass-veil-dock`, `--dock-plate-expanded-tier`, `--dock-plate-collapsed-tier`, `--dock-surface-blur` | `--dock-strength`, on the dock (below) |
 | `--shadow-dock`, `--shadow-dock-override`, `--shadow-dock-collapsed` | nothing in a dock reads them: its glass is cut to its outline, which cuts a shadow too |
-| `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone: a dock's corner is half one row's height |
+| `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone: a dock's corner is half one row's height. On a box of your own round a dock of one row, `var(--radius-stadium)`, which is what `--radius-dock` was; with the old name its corners are square, and so is a `ScrollProgressRim` in it |
 | `--dock-plate-expanded-border`, `--dock-plate-collapsed-border`, `--dock-plate-border-width`, `--dock-plate-inset-block`, `--dock-plate-inset-inline`, `--glass-edge-dock-folded` | gone: one even line, `--glass-border-dock`, whose strength is `--glass-edge-dock` |
 | `--dock-active-bg`, `--dock-active-color`, `--dock-active-shadow`, `--dock-active-border`, `--dock-active-scale`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
-| `--dock-control-hover-bg`, `--dock-control-press-bg`, `--dock-icon-hover-bg` | gone. `--dock-hover-step`, a share of the ink, 6.5 %, 5 % in dark |
+| `--dock-control-hover-bg`, `--dock-control-press-bg`, `--dock-icon-hover-bg` | gone. `--dock-hover-step`, a share of the ink, 6.5 %, 5 % in dark. It is no colour: on a control of your own write `color-mix(in oklab, currentColor var(--dock-hover-step), transparent)` |
 | `--dock-fg-on-aurora` | `--dock-ink`, for the chosen word and, at 70 %, for the other places. A seat that acts, and a switch that is no place (_Vertical docks_), keep the full ink |
 | `--dock-control-radius` | gone: a seat's corner is half its height |
 | `--dock-tab-h`, `--dock-tab-min-height` | gone: a seat with words is as tall as `--dock-control-size` |

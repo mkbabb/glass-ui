@@ -81,6 +81,8 @@ The dock is drawn again. MIGRATION.md's _The dock_ moves a site, and lists every
   seats only. Opened by a key, it gives the focus to the chosen place. One with `#persistent` or
   `#persistent-end` folds to its own box.
 - **A folded dock with nothing to show shows three dots.** It was an empty circle.
+- **A dock with no `#collapsed` face stays open on a screen that can't hover**, since a tap could not open it.
+  It folded there before. With a `#collapsed` face it still does.
 - **A menu's trigger draws an arrow** in a dock's row, as a select's does: `DockTrigger` with
   `for="dropdown"`.
 - **A count on a seat takes no width:** put it in an element with `data-count`. It lies inside

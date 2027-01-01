@@ -95,9 +95,7 @@
     --glass-saturate: 1.5;
 
     /* The composed rung recipes. NO brightness leg — the ink is the single writer on
-       the L axis, and two writers on one axis is how a ladder stops being monotone.
-       (The grasp carrier keeps its measured `brightness(0.96)`: a STATE register, not a
-       rung.) */
+       the L axis, and two writers on one axis is how a ladder stops being monotone. */
     --glass-blur-wash:     blur(calc(var(--glass-blur-wash-radius) * var(--glass-level))) saturate(var(--glass-saturate));
     --glass-blur-quiet:    blur(calc(var(--glass-blur-quiet-radius) * var(--glass-level))) saturate(var(--glass-saturate));
     --glass-blur-resting:  blur(calc(var(--glass-blur-resting-radius) * var(--glass-level))) saturate(var(--glass-saturate));
