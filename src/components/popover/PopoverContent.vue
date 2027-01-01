@@ -17,6 +17,7 @@ import {
     loopTab,
     outsideAttrs,
     overlayContentAttrs,
+    OVERLAY_EDGE,
     placementOf,
     restingAnchor,
     useDockParticipation,
@@ -26,6 +27,7 @@ import {
     useOverlayOutside,
     useRootScrollLock,
     type FloatingPlacementProps,
+    type FloatingSide,
 } from "../_shared/overlay";
 import GrowPlate from "../_shared/overlay/GrowPlate.vue";
 import { useGrowHost } from "../_shared/overlay/grow-host";
@@ -53,6 +55,11 @@ export interface PopoverVirtualElement {
 
 export interface PopoverContentProps extends FloatingPlacementProps {
     class?: HTMLAttributes["class"];
+    /**
+     * How far the content keeps from the screen's edges, in px: one number for every edge,
+     * or one per side (a side left out is 0). Default 16, the edge every overlay keeps.
+     */
+    collisionPadding?: number | Partial<Record<FloatingSide, number>>;
     /**
      * Anchor the content to this instead of the trigger: an element, or a virtual
      * element whose `getBoundingClientRect()` gives the anchor's rect. Side, align,
@@ -86,6 +93,7 @@ const props = withDefaults(defineProps<PopoverContentProps>(), {
     side: "bottom",
     align: "center",
     alignOffset: 0,
+    collisionPadding: OVERLAY_EDGE,
     portal: true,
 });
 const emit = defineEmits<PopoverContentEmits>();
@@ -102,6 +110,7 @@ const attrs = useAttrs();
 
 const placementProps = computed(() => ({
     ...placementOf(props, layer.gap.value),
+    collisionPadding: props.collisionPadding,
     reference: props.reference ?? ownTrigger.value,
 }));
 

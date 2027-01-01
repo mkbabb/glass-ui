@@ -222,6 +222,30 @@ describe("Popover trigger contract", () => {
     });
 });
 
+describe("Popover's edge", () => {
+    it("keeps 16px from the screen's edges, or the edge a host gives it", async () => {
+        setCoarsePointer(false);
+        const Host = defineComponent({
+            components: { Popover, PopoverContent, PopoverTrigger },
+            props: { pad: { type: [Number, Object], default: undefined } },
+            template: `
+                <Popover :open="true">
+                    <PopoverTrigger>Open</PopoverTrigger>
+                    <PopoverContent :portal="false" :collision-padding="pad">Body</PopoverContent>
+                </Popover>
+            `,
+        });
+        const wrapper = mount(Host);
+        const pad = () => wrapper.getComponent(RekaPopoverContent).props("collisionPadding");
+        expect(pad()).toBe(16);
+        await wrapper.setProps({ pad: 8 });
+        expect(pad()).toBe(8);
+        await wrapper.setProps({ pad: { top: 16, bottom: 80 } });
+        expect(pad()).toEqual({ top: 16, bottom: 80 });
+        wrapper.unmount();
+    });
+});
+
 // A modal popover holds the page while it is open, and only then: the clear layer takes a
 // press beside the plate, the root lock holds the scroll and the rest of the page is
 // inert, but for a live region and reka's focus guards, and a focus that leaves the plate
