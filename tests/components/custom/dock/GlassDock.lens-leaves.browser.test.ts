@@ -49,6 +49,9 @@ async function held(page: Page, leaving: Leaving): Promise<void> {
     await page.waitForTimeout(500);
 }
 
+/** How strong the fill is that a seat's reading starts with. */
+const strength = (mark: string): number => Number(mark.match(/^[^)]*/)![0].match(/[\d.]+(?:e-?\d+)?/g)![3] ?? 1);
+
 describe("the lens lands on a place that stays", () => {
     // The seat's mark came back by the seat's own transition: gone in one frame, then a fade in.
     it.each(["no-preference", "reduce"] as const)("and that seat has its whole mark in the first frame after, motion %s", async (reducedMotion) => {
@@ -71,9 +74,19 @@ describe("the lens lands on a place that stays", () => {
             await page.mouse.up();
             await page.waitForTimeout(1200);
             const marks = await page.evaluate(() => (window as unknown as { marks: string[] }).marks);
+            await page.mouse.move(5, 5);
+            await page.waitForTimeout(400);
+            const bare = await page.evaluate(() => {
+                const { backgroundColor, color, webkitTextStrokeColor } = getComputedStyle(document.querySelector(".dock-run .place-3")!);
+                return [backgroundColor, color, webkitTextStrokeColor].join(" ");
+            });
             expect(marks.length).toBeGreaterThan(5);
             expect(marks.at(-1)).not.toMatch(/^(rgba\(0, 0, 0, 0\)|transparent)/);
-            expect([...new Set(marks)]).toEqual([marks.at(-1)]);
+            // Whole from the first frame: its own fill, or that with its answer to the pointer. WebKit
+            // finds the pointer over it some frames later, and the answer then comes in over the fill.
+            expect([bare, marks.at(-1)]).toContain(marks[0]);
+            expect(Math.min(...marks.map(strength))).toBeGreaterThanOrEqual(strength(bare));
+            expect(strength(bare)).toBeGreaterThan(0.1);
         } finally {
             await context.close();
         }
