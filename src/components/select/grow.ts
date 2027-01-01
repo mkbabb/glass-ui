@@ -3,6 +3,8 @@ import { injectSelectRootContext } from "reka-ui";
 import { restingAnchor } from "../_shared/overlay/anchor";
 import { useAway } from "../_shared/overlay/grow-away";
 import { endHold, FADE, type Point } from "../_shared/overlay/grow";
+import { readOrigin } from "../_shared/overlay/origin";
+import { useTurnPress } from "../_shared/overlay/turn-press";
 import type { AnchorBox } from "../_shared/overlay/leaving-popper";
 
 const EDGE = 16;
@@ -101,8 +103,14 @@ export function useSelectGrow(o: {
         words: () => o.list()?.children ?? [],
         riders: () => (copy ? [copy] : []),
         gap: () => gap,
-        landed: drop,
+        landed: () => {
+            moving = false;
+            drop();
+        },
     });
+    let moving = false;
+    // A second press on the field, as it opens, is the field's and no pick (`turn-press.ts`).
+    const press = useTurnPress({ open, box: () => readOrigin(field()), moving: () => moving, shut: () => root?.onOpenChange(false) });
 
     async function set(): Promise<void> {
         await nextTick();
@@ -154,12 +162,14 @@ export function useSelectGrow(o: {
         open,
         (is) => {
             if (!is) return;
+            moving = true;
             if (!away.present.value) {
                 on.value = !!field() && o.grows();
                 waits.value = true;
                 seat.value = null;
                 gap = null;
                 if (!on.value) return;
+                press.listen();
                 away.begin();
                 void set();
             } else if (on.value) away.begin();
@@ -190,7 +200,10 @@ export function useSelectGrow(o: {
         },
         { flush: "sync" },
     );
-    onBeforeUnmount(drop);
+    onBeforeUnmount(() => {
+        press.stop();
+        drop();
+    });
 
     const reference: AnchorBox = {
         get contextElement() {
@@ -206,7 +219,12 @@ export function useSelectGrow(o: {
         on,
         waits,
         /** The list has left the page: a trip that is not over by then ends with it. */
-        left: () => void (away.present.value && away.end()),
+        left: () => {
+            press.stop();
+            if (away.present.value) away.end();
+        },
+        /** The press that turned the list round picks nothing in it; the one that opened it may slide to an option. */
+        drop: (event: MouseEvent) => press.drop(event, false),
         /** One object for each seat, so the popper places the list again. */
         reference: computed(() => (seat.value ? { ...reference, contextElement: field() ?? undefined } : reference)),
     };

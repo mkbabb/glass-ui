@@ -8,9 +8,10 @@ import { useTurnPress } from "./turn-press";
  * The inside of a content element whose plate grows from what was pressed (`grow.ts`): the
  * glass, what the site puts in it, and the edge. None of it has a role, a name or a tab stop.
  *
- * A press on the button's own place while the plate is on its way turns it round (`shut`), so a
- * second press never lands on what came in under the hand. At rest a panel's site puts its close
- * there; a menu, whose rows are all commands, keeps the place for the button itself (`head`).
+ * A press on the button's own place while the plate is on its way, or in its first half second,
+ * turns it round (`shut`), so a second press never lands on what came in under the hand. Later a
+ * panel's site puts its close there; a menu, whose rows are all commands, keeps the place for the
+ * button itself (`head`).
  */
 const props = defineProps<{
     open: boolean;

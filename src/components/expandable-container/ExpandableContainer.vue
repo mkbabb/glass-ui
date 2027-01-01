@@ -107,6 +107,7 @@ import { holds, OVERLAY_HOST } from "../_shared/overlay/contract";
 import { readOrigin, resolveOrigin, type OriginSource } from "../_shared/overlay/origin";
 import { alphaOf, FADE, solid } from "../_shared/overlay/grow";
 import { useAway } from "../_shared/overlay/grow-away";
+import { useSecondPress } from "../_shared/overlay/turn-press";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import { installPress } from "../../composables/motion/engage/engageMarks";
@@ -291,6 +292,9 @@ const away = useAway({
         settleOpen();
     },
 });
+
+// A second press on what was pressed, as it opens, is the hand that opened it (`turn-press.ts`).
+useSecondPress({ open: () => open.value && grown.value, box: () => readOrigin(pressed) });
 
 /** The plate wears the card's ground, its line and its corner. */
 function dressPlate(): void {

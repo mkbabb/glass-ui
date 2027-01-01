@@ -89,6 +89,8 @@ describe("a plate that grows from what was pressed", () => {
         const click = () => item.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
         click();
         expect(picks).toBe(0);
+        // Nor does one on the same spot in the first half second (second-press.browser.test.ts).
+        await new Promise((r) => setTimeout(r, 500));
         item.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }));
         click();
         expect(picks).toBe(1);

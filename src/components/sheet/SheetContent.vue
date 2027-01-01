@@ -15,6 +15,8 @@ import ModalOverlay from "../dialog/ModalOverlay.vue";
 import type { DialogScrim } from "../dialog/DialogContent.vue";
 import { useDialogOrigin } from "../dialog/origin";
 import { useAway } from "../_shared/overlay/grow-away";
+import { readOrigin } from "../_shared/overlay/origin";
+import { useSecondPress } from "../_shared/overlay/turn-press";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
@@ -269,6 +271,8 @@ watch(
     },
     { flush: "sync", immediate: true },
 );
+// A second press where it grew from, as it opens, is the hand that opened it (`turn-press.ts`).
+useSecondPress({ open: () => dialogRoot.open.value && grown.value, box: () => readOrigin(origin()) });
 watch(
     away.present,
     (present) => {

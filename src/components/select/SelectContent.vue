@@ -385,6 +385,8 @@ const dock = useDockParticipation({
             @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
+            @pointerup.capture="grow.drop"
+            @click.capture="grow.drop"
         >
             <div
                 v-if="sheetName"

@@ -18,7 +18,8 @@ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion
 import ModalOverlay from "./ModalOverlay.vue";
 import { useDialogOrigin } from "./origin";
 import { useAway } from "../_shared/overlay/grow-away";
-import type { OriginBox } from "../_shared/overlay/origin";
+import { readOrigin, type OriginBox } from "../_shared/overlay/origin";
+import { useSecondPress } from "../_shared/overlay/turn-press";
 import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
@@ -210,6 +211,8 @@ watch(
     },
     { flush: "sync", immediate: true },
 );
+// A second press where it grew from, as it opens, is the hand that opened it (`turn-press.ts`).
+useSecondPress({ open: () => dialogRoot.open.value && grown.value, box: () => readOrigin(origin()) });
 watch(away.present, (present) => present || emits("settle", "closed"), { flush: "sync" });
 // In place, the plate's box is read in the flush of the open, before anything renders: on a
 // reopen it is still laid out.
