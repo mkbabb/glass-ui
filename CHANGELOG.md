@@ -36,6 +36,8 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
   stands at the line's end at every width. Without it, it does so under 36rem, as before.
 - **A Sheet opens in jsdom**, which has no `IntersectionObserver`.
 - **`supportsScrollTimeline` and `supportsViewTimeline` are in `/motion-core`** as well as the root.
+- **A dragged Slider lays the page out once for each move.** It measured its track at each value, which doubled the
+  layouts of a drag.
 - **A `PagerDots` your page caps asks no more room than the cap in WebKit.** In a grid or a box as wide as its content it
   asked for every dot, and a phone's page could scroll sideways.
 - **A StatusDot with no hue, `idle` or `unknown`, takes the muted ink as it is.** Mixed with itself, a site's own

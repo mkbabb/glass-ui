@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { Slider } from "@glass/components/slider";
 
@@ -116,5 +116,13 @@ describe("Slider value marks", () => {
         );
         expect(wrapper.attributes("data-inverted")).toBe(inverted);
         expect(markPositions(wrapper)).toEqual(["25%", "50%", "75%"]);
+    });
+
+    it("measures nothing when its value changes, though its stops are worked out again", async () => {
+        const wrapper = mount(Slider, { props: { modelValue: [1], max: 4, stops: true, "aria-label": "Level" } });
+        const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(200);
+        await wrapper.setProps({ modelValue: [2], min: 1, max: 5 });
+        expect(width).not.toHaveBeenCalled();
+        width.mockRestore();
     });
 });

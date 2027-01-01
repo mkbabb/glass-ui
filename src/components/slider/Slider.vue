@@ -1709,10 +1709,12 @@ const recut = ref<number | null>(null);
 const leaving = ref<SliderStop[]>([]);
 let recutTimer: ReturnType<typeof setTimeout> | undefined;
 watch(stopList, (next, last) => {
+    // The list is made again with any prop it reads; the same count, or none, measures nothing.
+    if (!next.length || !last.length || next.length === last.length) return;
+    if (props.stops === "fill" || props.orientation === "vertical") return;
     const root = getRootEl();
     const track = root?.querySelector<HTMLElement>(".slider-track");
-    if (!root || !track?.offsetWidth || !next.length || !last.length || next.length === last.length) return;
-    if (props.stops === "fill" || props.orientation === "vertical") return;
+    if (!root || !track?.offsetWidth) return;
     recut.value = track.offsetWidth;
     // Past the new end by the same pitch, so each fades where it stood.
     leaving.value = last
