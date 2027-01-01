@@ -9,6 +9,7 @@ rename or import re-point per call site.
 
 A patch: nothing is removed or renamed.
 
+- **What you open in a Dialog stands over it.** If you raised `--z-popover` above `--z-modal` for that, take it out.
 - **A dark dock's glass is stronger.** For 11.6.0's thinner one, set `--dock-plate-expanded-tier:
   var(--glass-veil-dock)` and `--dock-plate-collapsed-tier: var(--glass-veil-wash)` on the dock.
 - **A row of many icon Buttons** no longer shrinks to fit: add `flex-wrap` to the row, or `shrink` to the Buttons.

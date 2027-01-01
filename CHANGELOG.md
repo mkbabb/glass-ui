@@ -1,10 +1,20 @@
 # Changelog
 
-## 11.6.1 — the date is set at the tag
+## 11.6.1 — 2026-12-31
 
-A patch on 11.6.0: what 11.5.0 broke in a site's own page, and a dark dock that reads over a pale one.
+A patch on 11.6.0: a list that opened under its Dialog, two things 11.5.0 broke in a site's own page, and a dark
+dock that reads over a pale one.
 Nothing is removed or renamed.
 
+- **What you open in a Dialog stands over the Dialog.** A `Select`, a `Popover`, a hover card, a `DropdownMenu`
+  with its submenu or a `ContextMenu` opened inside a `Dialog`, a Sheet or an enlarged `ExpandableContainer` was
+  drawn under it, and with `grow` a Select's field went out of sight too. Each now stands one step above a surface
+  on glass's own z-index, and on touch a tap beside it closes it without pressing the control underneath. A
+  Dialog opened from a menu or a popover in a Dialog still covers both, with `modal={false}` too, what the page
+  opened stays under the Dialog, and a hint and a toast stay above everything. A Dialog that opens over a
+  `modal={false}` one now dims it. A `z-*` class of your own on content without `grow`, and a `--z-popover` you raised above
+  `--z-modal`, still win, except while another Dialog covers the one they are in. You can take that raise out once
+  you're on this version.
 - **An icon Button keeps its size in a full row.** On touch it was squeezed, from 44px to 33 in one case.
   It keeps its whole size, 55px at `lg` on touch, where 11.4 let it give way as far as 44. A row of
   many no longer shrinks to fit: eight at `md`, 8px apart, need 456px on touch, and in 358 they ran 50px
