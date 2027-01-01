@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.8.2 — not yet dated
+## 11.8.2 — 2027-01-01
 
 Two cures on 11.8.1. Nothing is removed or renamed.
 
