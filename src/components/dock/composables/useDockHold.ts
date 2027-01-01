@@ -13,7 +13,7 @@ import { useOptionalDockContext } from "./dockContext";
  * thumb-halo intensification.
  *
  * THIS ACQUIRE IS THE HAND. It is the only path in the library driven by an actual
- * pointer going down, so it is the one the GRASP register (glass/grasp.css) is
+ * pointer going down, so it is the one the dock's `data-held` is
  * sourced from: the token it takes is `keepOpen("grasp")`, which lights the dock's
  * `held` edge as well as holding posture. The returned `isHeld` is this host's OWN
  * live-hold flag — it flips with the finger whether or not a dock is present, so a

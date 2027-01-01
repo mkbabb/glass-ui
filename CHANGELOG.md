@@ -11,6 +11,9 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
 
 - **Seats stay on the screen.** When an open dock's seats changed twice quickly, each set out from off the
   screen and travelled back. A row that fits could scroll by up to 20 px meanwhile.
+- **A dock's row that scrolls goes to its new seat in one travel.** It jumped sideways as its seats changed, by up to
+  250 px, and again as they landed when the chosen seat changed with them. Its seats travel from where they were, the
+  chosen mark with its seat, and a side dock's do the same.
 - **A side dock whose rows hold words keeps one row's round corner.** It was drawn as an oval and cut the words.
 - **A side dock with a pad of its own at its sides shows its last place.** It hid it though there was room.
 - **A dock that mounts in a growing Dialog has its glass whole.** It was drawn short of its own box, and stayed so.
@@ -19,7 +22,9 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
   you are on are quieter now.
 - **A menu from a dock fits a phone.** A long button's name made it wider than the window. The name ends in an ellipsis.
 - **A quick second press on a dock's button chooses nothing in what has opened under it.** For half a second it is the
-  button's, and closes it.
+  button's, and closes it. On an enlarged card the second press does nothing, whether or not the card grew.
+- **A `SegmentedTabs` that folds in a dock has no line round it**, and no fill, as the menus beside it. More contrast
+  gives it a field's edge.
 - **A menu, a Popover or a Select with a `reference` in its dock grows from that box.** It didn't grow.
 - **`--dock-icon-glyph` is 28 px outside a dock**, from 36: `--dock-icon-glyph-ratio` is 0.7 on `:root`, as in a dock,
   and what a dock opens carries the dock's own. A `DarkModeToggle` with `size="dock"` outside a dock draws its icon that
