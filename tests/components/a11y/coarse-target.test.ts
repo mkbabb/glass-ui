@@ -139,7 +139,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         // pointers. They paint nothing, weigh nothing, so a rule of a site's own wins in
         // either order, and name no `translate`, which would move a mark that names none.
         const rules = [...live.matchAll(/([^{}]*\.slider-thumb[^{},]*::after)\s*\{([^}]*)\}/g)];
-        expect(rules).toHaveLength(4);
+        expect(rules).toHaveLength(5);
         for (const [, selector, body] of rules) {
             expect(selector!.trim()).toMatch(/^:where\(\.glass-slider\S* \.slider-thumb\)::after$/);
             expect(body).not.toMatch(/background|box-shadow|border|outline|translate:|transform:/);
