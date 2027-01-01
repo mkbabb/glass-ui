@@ -20,7 +20,8 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
   row travelled, it could leave the row up to 69 px off the chosen place.
 - **A dock's row and its chosen plate move as one.** Press a place two along in a row that scrolls and both go on the
   dock's spring and land together, in about a quarter of a second. The row used to be there in 0.1s with the plate behind it. A
-  finger, a wheel or a second choice on the way takes the row from where it is drawn.
+  finger, a wheel or a second choice on the way takes the row from where it is drawn, and a dock that folds lets it go on.
+- **A place pressed while its row moves is the one pressed**, as the dock opens too. A press could land on the place beside it, or on none.
 - **The plate is a circle all the way between two icons.** It stretched to a pill. Between words it goes from one's
   width to the other's.
 - **A row longer than its dock rolls in as the dock opens**, from further along it, so you see that there is more. Not

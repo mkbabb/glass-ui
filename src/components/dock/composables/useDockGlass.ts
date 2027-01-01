@@ -17,9 +17,9 @@ import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Sha
 import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
 import { createDockStill } from "./dockStill";
 import { outline, type Box } from "./outline";
-import { readFit, readRoom } from "./useDockFit";
+import { boxesOf, readFit, readRoom } from "./useDockFit";
 import type { DockPort } from "./useDockRun";
-import { isMarkRecord, isRunSeat } from "./useDockRunMark";
+import { isMarkRecord } from "./useDockRunMark";
 
 type Point = [number, number];
 type Region = "start" | "end" | "capsule";
@@ -152,16 +152,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         });
         return by;
     }
-    /** The run's seats, through any wrapper that has no box of its own. */
-    function seatsOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
-        for (const c of el.children) {
-            if (!(c instanceof HTMLElement) || !isRunSeat(c) || ghosts.includes(c)) continue;
-            if (getComputedStyle(c).display === "contents") seatsOf(c, out);
-            else if (c.getClientRects().length > 0) out.push(c);
-        }
-        return out;
-    }
     const axis = (): 0 | 1 => (o.vertical() ? 1 : 0);
+    const along = (): "scrollTop" | "scrollLeft" => (o.vertical() ? "scrollTop" : "scrollLeft");
     /** The pieces of the scenes, in order along the page. */
     function order(...scenes: Scene[]): Piece[] {
         const all: Piece[] = ["start", "glass", "end", "capsule"];
@@ -180,7 +172,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const root = o.root.value!;
         const k = axis();
         const glass = boxOf(root);
-        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf(), scrolled: scrolledTo(), port: (o.vertical() ? o.run.value?.scrollTop : o.run.value?.scrollLeft) ?? 0 };
+        const scene: Scene = { pieces: new Map([["glass", glass]]), corner: ROUND, boxes: new Map(), seats: new Set(), hosts: hostsOf(), scrolled: scrolledTo(), port: o.run.value?.[along()] ?? 0 };
         for (const el of [o.start.value, o.end.value, o.capsule.value, o.run.value, o.summary.value])
             if (el && el.getClientRects().length > 0) scene.boxes.set(el, boxOf(el));
         const shed = !posture ? 0 : Number.parseFloat(root.style.getPropertyValue("--_dock-shed")) || 0;
@@ -222,7 +214,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             scene.pieces.set(key, beside(scene, order(scene), key)!);
         }
         if (posture && o.run.value)
-            for (const s of seatsOf(o.run.value)) {
+            for (const s of boxesOf(o.run.value)) {
                 scene.boxes.set(s, boxOf(s));
                 scene.seats.add(s);
             }
@@ -277,10 +269,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     function read(sets = false): Scene {
         const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
         // The readings lay the run at its full length, which would lose where it was scrolled to.
-        const scrolled = o.vertical() ? run?.scrollTop : undefined;
+        const scrolled = run?.[along()];
         if (o.vertical()) readRoom(root, run);
         if ((posture || still.on()) && run && run.offsetParent !== null) readFit(root, run, o.vertical());
-        if (scrolled !== undefined && run!.scrollTop !== scrolled) run!.scrollTop = scrolled;
+        if (run && run[along()] !== scrolled) run[along()] = scrolled!;
         if (standing()) stand();
         // The seats are read at the offset their row rests at, so they travel over it with the rest.
         if (posture) o.port.rest(sets);
@@ -347,7 +339,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     };
     /** The run's seats but one, which a group may hold. */
     function leavesOf(el: Element, but: HTMLElement | null): HTMLElement[] {
-        return seatsOf(el).flatMap((s) => (s === but ? [] : but && s.contains(but) ? leavesOf(s, but) : [s]));
+        return boxesOf(el).flatMap((s) => (s === but ? [] : but && s.contains(but) ? leavesOf(s, but) : [s]));
     }
 
     function arm(): void {
@@ -526,13 +518,18 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         else write(layer, { inset: "auto", left: `${l - base[0]}px`, top: `${t - base[1]}px`, width: `${reach(2, Math.max) + ROOM - l}px`, height: `${reach(3, Math.max) + ROOM - t}px` });
         // The seats of an open run: what stays glides, what joins or leaves fades where it stands.
         if (open && !swaps) changeSeats(was, to, boxWas, course, parts, reduced);
-        // A row longer than its room comes in from further along it as the dock opens, and shows that it goes on.
-        const past = open && swaps && !reduced && !still.on() && !shown?.get(o.run.value!) ? o.port.further() : 0;
-        if (past)
-            for (const s of to.seats) {
-                const end = to.boxes.get(s)!;
-                course(s, { at: end.map((x, i) => (i % 2 === k ? x - past : x)) }, end);
-                ride(s, end);
+        // As the dock opens, a row longer than its room comes in from further along it, and shows that it goes
+        // on. One that can be seen as the dock folds, or as a fold turns back, goes on from where it is drawn.
+        const past = open && swaps && !reduced && !still.on() && !shown?.get(port!) ? o.port.further() : 0;
+        if (swaps && !reduced && port && courses.has(port))
+            for (const s of open ? to.seats : was.seats) {
+                const end = open ? to.boxes.get(s)! : (was.boxes.get(s)!.map((x, i) => x + courses.get(port)!.to[i % 2]! - was.boxes.get(port)![i % 2]!) as Box);
+                const from = past ? { at: end.map((x, i) => (i % 2 === k ? x - past : x)) } : boxWas.get(s);
+                if (!from || !s.isConnected) continue;
+                course(s, from, end);
+                to.boxes.set(s, end);
+                to.seats.add(s);
+                if (Math.hypot(from.at[0]! - end[0], from.at[1]! - end[1]) > 0.5) ride(s, end);
             }
 
         root.toggleAttribute("data-morphing", swaps || root.hasAttribute("data-morphing"));
@@ -705,17 +702,19 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     }
     function halt(): void {
         const run = o.run.value;
-        if (!alone || !travel || !rest?.seats.size || !run || passing.length) return;
+        if (!posture || !travel || !rest?.seats.size || !run || ghosts.length) return;
         const k = axis();
-        const ways = [...rest.seats].map((s) => {
-            const at = rest!.boxes.get(s)![k]!;
-            return (travel!.now(s)?.at[k] ?? at) - at;
-        });
+        const off = (el: HTMLElement) => travel!.now(el)!.at[k]! - rest!.boxes.get(el)![k]!;
+        // How far each is from its place in the row, which can be on its way itself.
+        const ways = [...rest.seats].map((s) => (travel!.now(s) ? off(s) - off(run) : 0));
         // Places that change their order go each its own way.
         if (ways.some((x) => Math.abs(x - ways[0]!) > 0.5)) return;
-        release();
-        run[k ? "scrollTop" : "scrollLeft"] = rest.port - ways[0]!;
-        landed();
+        // The glass, where it moves too, goes on.
+        const over = alone && !passing.length;
+        if (over) release();
+        else for (const s of rest.seats) travel.end(s);
+        run[along()] -= ways[0]!;
+        if (over) landed();
         o.port.taken();
         o.sent();
     }

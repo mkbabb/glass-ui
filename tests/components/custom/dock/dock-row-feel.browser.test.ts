@@ -52,6 +52,17 @@ it("a press on the row on its way stops it where it is drawn", async () => {
     for (const f of frames.slice(at)) expect(Math.abs(f.at.f! - after.at.f!)).toBeLessThan(1.5);
 }, 30_000);
 
+it("a press late on its way stops it there too, in a dock with room to spare beside its whole places", async () => {
+    const wide = (px: number) => page.evaluate((px) => (document.querySelector<HTMLElement>("#row")!.parentElement!.style.width = `${px}px`), px);
+    await wide(240);
+    await choose("a");
+    const frames = await film({ chosen: "f" }, 400, 150);
+    await wide(190);
+    const at = frames.findIndex((f) => f.pressed);
+    expect(at).toBeGreaterThan(0);
+    for (const f of frames.slice(at)) expect(Math.abs(f.at.f! - frames[at - 1]!.at.f!), `${f.t}`).toBeLessThan(6);
+}, 30_000);
+
 it("a row longer than its room comes in from further along as the dock opens; not under Reduce Motion, nor a row that fits", async () => {
     await choose("a");
     const off = (frames: Awaited<ReturnType<typeof film>>) => Math.min(...frames.slice(1).map((f) => f.at.a! - frames.at(-1)!.at.a!));
@@ -67,6 +78,51 @@ it("a row longer than its room comes in from further along as the dock opens; no
     await page.emulateMedia({ reducedMotion: "no-preference" });
     expect(off(await opens(["a", "b", "c"]))).toBeGreaterThan(-1);
     await film({ seats: ["a", "b", "c", "d", "e", "f", "g"] });
+}, 30_000);
+
+it("a place pressed as the dock opens is pressed, though its row was rolling in", async () => {
+    const hits: string[] = [];
+    for (const x of [75, 90]) {
+        await choose("a");
+        await film({ open: false });
+        // A pointer that stood on the dock as it opened never aimed at a place, and its press is held back.
+        await page.mouse.move(380, 690);
+        await page.evaluate(() => {
+            const { fixture } = window as unknown as Fixture;
+            fixture.pressed.length = 0;
+            addEventListener("pointerdown", (e) => ((window as unknown as { hit?: string }).hit = (e.target as Element).closest<HTMLElement>("[data-place]")?.dataset.place), { capture: true, once: true });
+            void fixture.film({ open: true }, 1);
+        });
+        await page.waitForTimeout(90);
+        await page.mouse.move(x, 86);
+        await page.mouse.down();
+        await page.waitForTimeout(70);
+        await page.mouse.up();
+        await page.waitForTimeout(500);
+        const [hit, pressed] = await page.evaluate(() => [(window as unknown as { hit?: string }).hit, (window as unknown as Fixture).fixture.pressed.join()]);
+        // A gap between two places is 8 px, so one of the two presses is on a place.
+        if (!hit) continue;
+        hits.push(hit);
+        expect(pressed).toBe(hit);
+    }
+    await page.mouse.move(380, 690);
+    expect(hits.length).toBeGreaterThan(0);
+}, 30_000);
+
+it("a dock folded while its row travels, or turned back as it opens, takes no place on in one step", async () => {
+    await choose("a");
+    /** The longest step of a place in a 60th of a second, while the row can be seen. */
+    const step = (frames: Awaited<ReturnType<typeof film>>) =>
+        Math.max(
+            ...frames.slice(1).flatMap((f, i) => {
+                const was = frames[i]!;
+                if (Math.min(f.seen, was.seen) < 0.05) return [0];
+                return Object.keys(f.at).map((name) => Math.abs(f.row + f.at[name]! - was.row - was.at[name]!) / Math.max(1, (f.t - was.t) / 16.7));
+            }),
+        );
+    expect(step(await film({ chosen: "d", folds: 40 })), "folded").toBeLessThan(30);
+    expect(step((await film({ open: true, folds: 120 })).slice(1)), "turned back").toBeLessThan(30);
+    await film({ open: true });
 }, 30_000);
 
 it("a lifted plate stays inside the dock, with no line round it", async () => {

@@ -272,6 +272,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         else run.scrollLeft = value;
     }
 
+    /** How far the glass has `seat` off its place on the scroll axis. */
+    function offOf(run: HTMLElement, seat: HTMLElement): number {
+        const holder = seatHolding(run, seat);
+        const held = holder ? getComputedStyle(holder).getPropertyValue("translate").split(" ") : [];
+        return Number.parseFloat(held[vertical() ? 1 : 0] ?? "") || 0;
+    }
+
     /**
      * Where `seat` is laid on the scroll axis, `[start, end]` from the port's start, to the
      * fraction: its box as it stands, so a seat whose width is still changing (the exchange) is
@@ -283,12 +290,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const [port, box] = [run.getBoundingClientRect(), seat.getBoundingClientRect()];
         const laid = laidLength(run, v);
         const k = (laid > 0 ? (v ? port.height : port.width) / laid : 1) || 1;
-        const holder = seatHolding(run, seat);
-        const held = holder ? getComputedStyle(holder).getPropertyValue("translate").split(" ") : [];
-        const off = Number.parseFloat(held[v ? 1 : 0] ?? "") || 0;
+        const off = offOf(run, seat);
         const [from, to] = v ? [box.top - port.top, box.bottom - port.top] : [box.left - port.left, box.right - port.left];
         return [from / k - off, to / k - off];
     }
+
+    /** How much of the run shows along the scroll axis. */
+    const portOf = (run: HTMLElement): number => (vertical() ? run.clientHeight : run.clientWidth);
 
     const engineMax = (run: HTMLElement): number =>
         vertical() ? run.scrollHeight - run.clientHeight : run.scrollWidth - run.clientWidth;
@@ -301,7 +309,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     function rangeOf(run: HTMLElement): [number, number] {
         const v = vertical();
-        const port = v ? run.clientHeight : run.clientWidth;
+        const port = portOf(run);
         let max = engineMax(run);
         const seats = seatsOf(run).filter((seat) => seat.getClientRects().length > 0);
         if (seats.length > 0) {
@@ -401,7 +409,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // A run that is no scroll port cuts no seat: a horizontal run whose seats all
         // show (run.css, A RUN WHOSE SEATS ALL SHOW IS NOT A SCROLL PORT).
         if (!isPort(run)) return false;
-        const port = vertical() ? run.clientHeight : run.clientWidth;
+        const port = portOf(run);
         const reserve = ring ? reserveOf(run) : 0;
         const [start, end] = extentOf(run, seat);
         // Sub-pixel tolerance: the scroll offset can be fractional while `offset*` rounds
@@ -505,6 +513,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function stopGlide(hand = true): void {
         carry?.halt();
         dropGlide();
+        stand = null;
         if (hand) holdSnap(runEl.value, false);
     }
 
@@ -563,6 +572,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     let settling = false;
     let settleTimer = 0;
+    /** The hand lifted without moving the run: it goes back to its current seat, once the click has had its turn. */
+    let homing = false;
     /** A hand, a settle, a glide or the carrier owns the run's travel: it is not at rest. */
     const owned = (): boolean => holding() || settling || glideSeat !== null || !!carry?.travels();
     /** The glass carries the seats (useDockGlass.ts). It rested the run before they set out (`setOut`),
@@ -577,12 +588,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return el.getClientRects().length > 0 && getComputedStyle(el).scrollSnapAlign !== "none";
     }
 
+    /** Every seat the run can rest on, in document order. */
+    const restsIn = (run: HTMLElement): HTMLElement[] => [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)].filter(restsOn);
+
     function nearestSeat(run: HTMLElement): HTMLElement | null {
         const pos = scrollPos(run);
         let best: HTMLElement | null = null;
         let gap = Infinity;
-        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
-            if (!restsOn(el)) continue;
+        for (const el of restsIn(run)) {
             const d = Math.abs(centreFor(run, el) - pos);
             if (d < gap) {
                 gap = d;
@@ -597,8 +610,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (!run || !settling || holding() || !open) return;
         settling = false;
         const seat = nearestSeat(run);
-        if (seat && Math.abs(centreFor(run, seat) - scrollPos(run)) >= 0.5) glideTowards(run, seat);
-        else handBack(run);
+        if (homing) centreCurrent(true);
+        else if (seat && Math.abs(centreFor(run, seat) - scrollPos(run)) >= 0.5) glideTowards(run, seat);
+        handBack(run);
     }
 
     let handing = false;
@@ -792,20 +806,18 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /** The run's first seat it rests on, in document order. */
     function firstSeatOf(run: HTMLElement): HTMLElement | null {
-        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) if (restsOn(el)) return el;
-        return null;
+        return restsIn(run)[0] ?? null;
     }
 
     /** The run's last seat it rests on, in document order. */
     function lastSeatOf(run: HTMLElement): HTMLElement | null {
-        return [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)].filter(restsOn).at(-1) ?? null;
+        return restsIn(run).at(-1) ?? null;
     }
 
     /** The seat the run rests on that holds focus, or null. */
     function focusedSeatOf(run: HTMLElement): HTMLElement | null {
         const focused = deepActive();
-        const seats = [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)];
-        return seats.find((seat) => seat.contains(focused) && restsOn(seat)) ?? null;
+        return restsIn(run).find((seat) => seat.contains(focused)) ?? null;
     }
 
     /**
@@ -831,9 +843,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             target = firstSeatOf(run);
             if (!target) return;
             const [start, end] = extentOf(run, target);
-            if (end - start > (vertical() ? run.clientHeight : run.clientWidth)) {
+            if (end - start > portOf(run)) {
                 if (!glides) {
-                    stopGlide();
+                    dropGlide();
                     seatAt(run, 0);
                 }
                 return;
@@ -844,7 +856,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             reach(target, false, true, true);
             return;
         }
-        stopGlide();
+        // The glass can have sent the seats to this rest already.
+        dropGlide();
         seatAt(run, centreFor(run, target));
     }
 
@@ -918,8 +931,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /**
      * The run's posture, from its classes. On the open the current seat centres. On the
-     * fold a glide stops where it is and keeps the snap held, so the leaving run fades
-     * out where it shows; the next open hands the snap back. A REOPENED RUN CENTRES ITS
+     * fold the snap stays held, so the leaving run goes on to its seat as it fades (useDockGlass.ts);
+     * the next open hands the snap back. A REOPENED RUN CENTRES ITS
      * CURRENT SEAT whatever the reader scrolled since, as the dock opens on where they
      * are; with no current seat it opens where the fold left it.
      */
@@ -934,16 +947,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (active === open) return;
         open = active;
         if (!active) {
-            const held = glideSeat !== null || settling;
             settling = false;
-            stand = null;
             window.clearTimeout(settleTimer);
             window.clearTimeout(restTimer);
             resting = null;
-            stopGlide(!held);
+            stopGlide(false);
             return;
         }
-        holdSnap(run, false);
+        // Seats that come in over the run's offset are snapped where they are drawn: the snap waits for them.
+        const first = firstSeatOf(run);
+        holdSnap(run, !!first && Math.abs(offOf(run, first)) > 0.5);
         // A side dock opens from its chosen seat, which does not move: its run stays where the
         // fold left it, unless that hides the seat, and rests there, on the seat in its middle.
         const seat = stands ? currentSeatOf(run) : null;
@@ -958,15 +971,29 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         centreCurrent(shown, true);
     }
 
+    /** A hand's first move on a run that travels: true where it stops. */
+    function takeOver(run: HTMLElement): boolean {
+        homing = false;
+        if (!glideSeat && !snapHeld(run)) return false;
+        settling = true;
+        stopGlide(false);
+        return true;
+    }
+
     /** A hand on the run takes it over: a running glide stops where it is, with the snap
      *  held, so the run neither fights the hand nor jumps to a snap under it, and a held
      *  press is never carried out from under its pointer. */
-    function grip(run: HTMLElement): void {
+    function grip(run: HTMLElement, press?: PointerEvent): void {
         const first = !holding();
-        if (glideSeat || snapHeld(run)) {
-            settling = true;
-            stopGlide(false);
-            stand = null;
+        if (takeOver(run)) {
+            // A browser can round the offset the run stopped at, and a press at a seat's edge stays on its seat.
+            const seat = press && seatHolding(run, press.target as Node);
+            if (seat) {
+                const box = seat.getBoundingClientRect();
+                const [at, from, to] = vertical() ? [press.clientY, box.top, box.bottom] : [press.clientX, box.left, box.right];
+                const by = Math.min(Math.max(at, from + 2), to - 2) - at;
+                if (by) writeScroll(run, scrollPos(run) + by);
+            }
         }
         // Read after the halt is written: the hand's start is where the run then shows.
         if (first) touchFrom = scrollPos(run);
@@ -986,13 +1013,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         // A hand that stopped a glide and lifted without moving the run rests
         // it on the seat it reached (above) or on its current seat's rest, never on a third
-        // seat; a swipe is the reader's scroll and settles on the nearest seat.
-        if (settling && !glideSeat && !moved && currentSeatOf(run)) {
-            settling = false;
-            window.clearTimeout(settleTimer);
-            centreCurrent(true);
-            handBack(run);
-        } else if (settling && !glideSeat) settleSoon();
+        // seat; a swipe is the reader's scroll and settles on the nearest seat. The run stands till the
+        // click has come: Chromium looks for what a tap hit without the travel a lift has just begun.
+        homing = !moved && !!currentSeatOf(run);
+        if (settling && !glideSeat) settleSoon();
         else handBack(run);
     }
 
@@ -1022,7 +1046,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function onPointerDown(event: PointerEvent): void {
         const run = runEl.value;
         if (!run || event.button !== 0 || pressing) return;
-        grip(run);
+        grip(run, event);
         // A finger holds it from its `touchstart`.
         if (event.pointerType === "touch") return;
         pressing = true;
@@ -1271,12 +1295,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (lo === hi) return;
         // A wheel on the run's own axis takes it over from a glide: the glide stops where it
         // is, the wheel travels, and the run settles on a seat once it is still.
-        if (glideSeat || snapHeld(run)) {
-            settling = true;
-            stopGlide(false);
-            stand = null;
-            settleSoon();
-        }
+        if (takeOver(run)) settleSoon();
         const pos = scrollPos(run);
         if ((delta > 0 && pos >= hi - 0.5) || (delta < 0 && pos <= lo + 0.5)) event.preventDefault();
         else strayed = true;
@@ -1497,7 +1516,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             const [to, [lo, hi]] = [centreFor(run, seat), rangeOf(run)];
             const ends = [hi - to, lo - to];
             const way = (lo < 0 ? ends.reverse() : ends).find((x) => Math.abs(x) >= 1) ?? 0;
-            const port = vertical() ? run.clientHeight : run.clientWidth;
+            const port = portOf(run);
             return Math.max(-port, Math.min(port, way));
         },
     };

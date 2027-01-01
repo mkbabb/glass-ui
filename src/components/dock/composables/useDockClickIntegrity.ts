@@ -114,7 +114,6 @@ export function useDockClickIntegrity(
     // The settle-window deadline (performance.now() ms). A collapsed→expanded flip
     // opens the window; a click after it (and after the morph settles) is genuine.
     let settleDeadline = 0;
-    let settleTimer: ReturnType<typeof setTimeout> | null = null;
     const pressKeepaliveLayer = ref<"full" | "capsule" | null>(null);
     // The pointer of the latest press while it is down. A fold then is a fold mid-press,
     // the one the keepalive is for. Once it lifts, the press's click may land on a layer
@@ -214,13 +213,6 @@ export function useDockClickIntegrity(
         }
     }
 
-    function clearSettleTimer() {
-        if (settleTimer !== null) {
-            clearTimeout(settleTimer);
-            settleTimer = null;
-        }
-    }
-
     /** The collapsed→expanded flip opens the settle window (called from the SFC's
         expand path — a tap-expand or a hover/focus expand). The window is the floor
         backstop; `[data-morphing]` is the live primary. */
@@ -231,13 +223,6 @@ export function useDockClickIntegrity(
         flipByPress = now() - lastClickAt < 100;
         markRace(!pointerAtTouch && rootEl.value?.hasAttribute("data-capsule") === true);
         settleDeadline = now() + MORPH_SETTLE_MS;
-        clearSettleTimer();
-        // A timer is NOT strictly needed for the decision (the click handler reads the
-        // deadline + the live attribute), but parking it on unmount keeps the closure
-        // honest; the timer simply lets the deadline lapse cleanly.
-        settleTimer = setTimeout(() => {
-            settleTimer = null;
-        }, MORPH_SETTLE_MS);
     }
 
     function now(): number {
@@ -248,15 +233,12 @@ export function useDockClickIntegrity(
         post-flip envelope? Either is the "a swap may have moved a control under the
         pointer" condition. */
     function inSettleWindow(): boolean {
-        const root = rootEl.value;
-        if (root && root.hasAttribute("data-morphing")) return true;
-        return now() < settleDeadline;
+        return morphInFlight() || now() < settleDeadline;
     }
 
     /** Is a morph ACTIVELY in flight right now (the box geometry is still moving)? */
     function morphInFlight(): boolean {
-        const root = rootEl.value;
-        return !!root && root.hasAttribute("data-morphing");
+        return !!rootEl.value?.hasAttribute("data-morphing");
     }
 
     function onPointerDownCapture(event: PointerEvent): void {
@@ -351,10 +333,7 @@ export function useDockClickIntegrity(
         pressTarget = null;
     }
 
-    onBeforeUnmount(() => {
-        clearSettleTimer();
-        clearPressKeepalive();
-    });
+    onBeforeUnmount(clearPressKeepalive);
 
     return {
         onPointerDownCapture,

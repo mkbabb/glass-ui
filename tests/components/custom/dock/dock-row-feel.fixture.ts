@@ -8,8 +8,10 @@ import { DockControl, GlassDock } from "@glass/components/dock";
 const icon = () => h("svg", { viewBox: "0 0 24 24", width: 20, height: 20 }, [h("circle", { cx: 12, cy: 12, r: 8 })]);
 const seats = ref(["a", "b", "c", "d", "e", "f", "g"]);
 const chosen = ref("a");
+/** The places pressed, in order. */
+export const pressed: string[] = [];
 const dock = ref<InstanceType<typeof GlassDock>>();
-const place = (name: string) => h(DockControl, { key: name, "aria-label": name, "data-place": name, "aria-current": name === chosen.value ? "page" : undefined, onClick: () => (chosen.value = name) }, icon);
+const place = (name: string) => h(DockControl, { key: name, "aria-label": name, "data-place": name, "aria-current": name === chosen.value ? "page" : undefined, onClick: () => (pressed.push(name), (chosen.value = name)) }, icon);
 
 /** One painted frame: the time, each place's start from the row's, the plate's start and length, the offset. */
 export interface Frame {
@@ -17,11 +19,14 @@ export interface Frame {
     at: Record<string, number>;
     plate: [number, number] | null;
     offset: number;
+    /** Where the row's box starts on the page, and how strongly the row is drawn. */
+    row: number;
+    seen: number;
     /** Read as the press is made, in the same frame as the one before it. */
     pressed?: boolean;
 }
-/** What is drawn in every frame for `ms`, the one before `change` first. `holds`: the moment the page presses the row, by a mouse. */
-export async function film(change: { chosen?: string; open?: boolean; seats?: string[] }, ms = 700, holds?: number): Promise<Frame[]> {
+/** What is drawn in every frame for `ms`, the one before `change` first. `folds`: the moment the dock folds. `holds`: the moment the page presses the row, by a mouse. */
+export async function film(change: { chosen?: string; open?: boolean; seats?: string[]; folds?: number }, ms = 700, holds?: number): Promise<Frame[]> {
     const run = document.querySelector<HTMLElement>("#row .dock-run")!;
     const frames: Frame[] = [];
     const t0 = performance.now();
@@ -36,12 +41,15 @@ export async function film(change: { chosen?: string; open?: boolean; seats?: st
             at: Object.fromEntries([...run.querySelectorAll<HTMLElement>("[data-place]")].map((el) => [el.dataset.place!, el.getBoundingClientRect().left - left])),
             plate: box ? [box.left - left, box.width - Math.abs(inner)] : null,
             offset: run.scrollLeft,
+            row: left,
+            seen: Number(getComputedStyle(run).opacity),
         });
     };
     look();
     if (change.chosen) chosen.value = change.chosen;
     if (change.seats) seats.value = change.seats;
     if (change.open !== undefined) change.open ? dock.value!.expand() : dock.value!.collapse();
+    if (change.folds !== undefined) setTimeout(() => dock.value!.collapse(), change.folds);
     await nextTick();
     while (performance.now() - t0 < ms) {
         await new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));
