@@ -313,7 +313,11 @@ const MAX_MODULEPRELOADS = 68;
 //    620,316 B in the same 66 files, on a fresh demo build of 515febfe9; 584,602 B before the
 //    growing went in. The shell's own menu, Select and Dialog load what they grow with.
 //    SO: the byte ceiling is rebound to 608 KiB = 622,592 B, 2,276 B over the graph.
-const MAX_EAGER_JS_BYTES = 608 * 1024;
+// ── [2027-01-01 · 11.8.1] 608 -> 610 KiB.
+//    MEASURED on a fresh `dist-demo/`: 63 + 1 = 64 files / 622,701 B, 109 B past 608 KiB, over
+//    11.8.0's clock, growing sheet and `collisionPadding` in parts the demo's shell loads at boot.
+//    SO: the byte ceiling is rebound to 610 KiB = 624,640 B, 1,939 B over the graph.
+const MAX_EAGER_JS_BYTES = 610 * 1024;
 
 export interface BootGraphViolation {
     file: string;
