@@ -15,7 +15,7 @@ export interface FitReading {
 export function boxesOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
     for (const c of el.children) {
         if (!(c instanceof HTMLElement) || !isRunSeat(c) || c.hasAttribute("data-dock-leaving")) continue;
-        if (c.getClientRects().length > 0) out.push(c);
+        if (c.offsetParent !== null) out.push(c);
         else if (getComputedStyle(c).display === "contents") boxesOf(c, out);
     }
     return out;
