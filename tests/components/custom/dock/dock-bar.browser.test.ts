@@ -117,6 +117,11 @@ it("keeps one dot of a pager where its row has room for none, clear of the seats
     }
 }, 60_000);
 
+it("asks no more of the box round it than the cap its page writes", async () => {
+    const wide = await on("capped", (page) => page.evaluate(() => ({ holds: document.getElementById("holds")!.getBoundingClientRect().width })));
+    expect(wide.holds).toBeLessThanOrEqual(160.5);
+}, 60_000);
+
 it("counts the places in a wrapper with no box: in the fit, the keys and the mark", async () => {
     const seen = await on("wrapped", async (page) => {
         const read = () =>

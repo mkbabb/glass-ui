@@ -604,7 +604,9 @@ installPress();
        is what overflows, or scrolls. */
     .pager-dots {
         max-inline-size: 100%;
-        min-inline-size: min-content;
+        /* A row's own least size is the same one dot. Written as `min-content`, WebKit sets a cap a
+           page writes aside when it sizes what holds the rail, and that box takes the room of every dot. */
+        min-inline-size: auto;
         flex-shrink: 9999;
     }
     .pager-dots[data-orientation="vertical"] {

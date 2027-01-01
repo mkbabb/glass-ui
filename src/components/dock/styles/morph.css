@@ -138,6 +138,12 @@
            (`--dock-cap-rest`, run.css), so its keyboard ring follows the pill. */
         
     }
+    /* A row's layers have a floor of their own (layers.css), one layer high, and it is the later
+       rule. A face that holds something takes the open row's height instead, or it is wider than
+       it is tall. An empty one keeps the layer's: the seats beside it are the folded dock. */
+    .glass-dock:not(.vertical) .dock-layer--summary:not(:empty) {
+        min-height: var(--_dock-face);
+    }
     /* A vertical dock's layers take no inline floor and stretch
        (shell-regions.css), which left its one-glyph face 36 by 40 (w-vert folded 60 by 64). Its
        folded face keeps the floor on both axes and centres its glyph, so it is square there too. */

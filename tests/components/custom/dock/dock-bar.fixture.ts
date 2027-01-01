@@ -51,6 +51,12 @@ const PAGES: Record<string, () => VNode[]> = {
             ...[4, 5, 6, 7].map((i) => h(DockControl, { key: i, "aria-label": `After ${i}` }, icon)),
         ])).concat(h("div", { style: "height:60px;display:flex;flex-direction:column", "data-crowd": "", class: "column" }, [
             h("div", { style: "flex:none;height:55px" }), h(PagerDots, { active: 1, count: 9, ring: false, orientation: "vertical", "aria-label": "Pages" })])),
+    // A pager its page holds to a few dots, in a box that is as wide as what it holds.
+    capped: () => [
+        h("div", { id: "holds", style: "display:grid;grid-template-columns:1fr auto 1fr;inline-size:max-content" }, [
+            h(PagerDots, { active: 1, count: 18, ring: false, "aria-label": "Pages", style: "grid-column:2;inline-size:max-content;max-inline-size:160px" }),
+        ]),
+    ],
     wrapped: () => [
         h(GlassDock, { collapse: false }, () =>
             h("div", { style: "display: contents" }, Array.from({ length: 12 }, (_, i) =>

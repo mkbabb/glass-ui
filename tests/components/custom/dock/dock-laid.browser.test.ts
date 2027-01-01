@@ -71,3 +71,15 @@ it("a menu's icons are the size its dock sets, and seven tenths of a seat where 
     expect(listed).toBe(20);
     expect(outside).toBe(28);
 });
+
+it("a dock folds to a circle as tall as its open row, though the row is taller than a layer", async () => {
+    const size = () => page.evaluate(() => [document.getElementById("tall")!.offsetWidth, document.getElementById("tall")!.offsetHeight]);
+    await page.click("#tall .dock-layer--summary");
+    await page.waitForTimeout(900);
+    const open = await size();
+    await page.mouse.click(1100, 600);
+    await page.waitForTimeout(1500);
+    const folded = await size();
+    expect(open[1]).toBeGreaterThan(56);
+    expect(folded).toEqual([open[1], open[1]]);
+});
