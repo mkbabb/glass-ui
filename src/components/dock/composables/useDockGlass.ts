@@ -61,8 +61,9 @@ export interface DockGlass {
     arm(): void;
     /** After it: travel there. */
     go(): void;
-    /** The run goes to another seat: true where the seats travel, and now travel there. */
-    again(): boolean;
+    /** The run goes to another seat, or a seat's length changed (`sized`): true where the seats
+     *  travel, and now travel there. */
+    again(sized?: boolean): boolean;
     onSettle(cb: () => void): void;
     /** Land now: the reader asked for less motion while it travelled. */
     finish(): void;
@@ -271,7 +272,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     function read(sets = false): Scene {
         const [root, run, glass] = [o.root.value!, o.run.value, o.glass.value!];
         // The readings lay the run at its full length, which would lose where it was scrolled to.
-        const scrolled = still.on() ? run?.scrollTop : undefined;
+        const scrolled = o.vertical() ? run?.scrollTop : undefined;
         if (o.vertical()) readRoom(root, run);
         if ((posture || still.on()) && run && run.offsetParent !== null) readFit(root, run, o.vertical());
         if (scrolled !== undefined && run!.scrollTop !== scrolled) run!.scrollTop = scrolled;
@@ -664,10 +665,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     }
 
     /** The run goes to another seat while its seats travel: they set out from where they are drawn for
-     *  where that leaves them, with a change of theirs made in the same patch. Under Reduce Motion, and
-     *  while the dock opens or folds, the run goes there itself. */
-    function again(): boolean {
-        if (!travel || !posture || !o.expanded() || o.reduced() || o.root.value!.hasAttribute("data-morphing")) return false;
+     *  where that leaves them, with a change of theirs made in the same patch. Under Reduce Motion the
+     *  run goes there itself. `sized`: a seat's length may have changed, at rest or not, and where it
+     *  has they set out the same way. Neither while the dock opens or folds. */
+    function again(sized = false): boolean {
+        if (!rest || !posture || !o.expanded() || o.root.value!.hasAttribute("data-morphing")) return false;
+        if (sized ? signature(measure()) === signature(rest) : !travel || o.reduced()) return false;
         const changed = mo?.takeRecords().length;
         shownAt = o.port.shown();
         go();

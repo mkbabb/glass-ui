@@ -273,7 +273,7 @@ const {
     statusEl,
     orientation,
     capsuleEl,
-    carry: { ...useDockScroll(fullEl, () => orientation.value === "vertical"), over: () => glass.again() },
+    carry: { ...useDockScroll(fullEl, () => orientation.value === "vertical"), over: (sized) => glass.again(sized) },
 });
 /* What crosses a navigation run as its `aria-current` moves (run.css). */
 const { travels: choosing, ride } = useDockRunMark(fullEl, markEl, () => lens.follow());

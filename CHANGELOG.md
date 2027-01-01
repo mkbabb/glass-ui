@@ -14,6 +14,12 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
 - **A dock's row that scrolls goes to its new seat in one travel.** It jumped sideways as its seats changed, by up to
   250 px, and again as they landed when the chosen seat changed with them. Its seats travel from where they were, the
   chosen mark with its seat, and a side dock's do the same.
+- **The last place of a row that scrolls is whole when it is chosen.** The row went to its end, then back by 25 px,
+  which cut it.
+- **A place that is renamed in a row that scrolls moves the ones beside it there, not in one frame.** Renamed as the
+  row travelled, it could leave the row up to 69 px off the chosen place.
+- **A wheel or a finger just before a dock's seats change throws no row.** It jumped by up to 236 px. Lifted, a finger
+  that held the row lets it go to the chosen place at once.
 - **A side dock whose rows hold words keeps one row's round corner.** It was drawn as an oval and cut the words.
 - **A side dock with a pad of its own at its sides shows its last place.** It hid it though there was room.
 - **A dock that mounts in a growing Dialog has its glass whole.** It was drawn short of its own box, and stayed so.
