@@ -207,6 +207,7 @@ describe.each([1440, 390])("at %i px", (width) => {
                 const largest = Math.max(...stepsOf(before));
                 const note = JSON.stringify({ before: stepsOf(before).slice(-4), after: after.slice(0, 8) });
                 expect(largest, "the pin moves on its leg before the hold").toBeGreaterThan(0);
+                expect(held.length, "frames read while held").toBeGreaterThan(5);
                 expect(travel(held), "the pin holds still while held").toBe(0);
                 expect(moving, "the pin moves again once let go").toBeGreaterThanOrEqual(0);
                 expect(Math.max(...firstThree), note).toBeLessThanOrEqual(3 * largest);

@@ -43,15 +43,24 @@ const COARSE_QUERY = "(pointer: coarse)";
 
 let lastPointerType = "";
 let noting = false;
+/** What the press that is down went through. */
+let pressed: readonly EventTarget[] = [];
 
 function notePointer(event: PointerEvent): void {
     lastPointerType = event.pointerType;
+    pressed = event.composedPath();
+}
+function noteRelease(): void {
+    pressed = [];
 }
 
-/** One passive listener for the document, laid by the first surface set up. */
+/** Passive listeners for the document, laid by the first surface set up. */
 function notePointers(): void {
     if (noting || typeof document === "undefined") return;
-    document.addEventListener("pointerdown", notePointer, { capture: true, passive: true });
+    const note = { capture: true, passive: true };
+    document.addEventListener("pointerdown", notePointer, note);
+    document.addEventListener("pointerup", noteRelease, note);
+    document.addEventListener("pointercancel", noteRelease, note);
     noting = true;
 }
 
@@ -131,9 +140,13 @@ export function outsideAttrs(
  * own, and its click toggles the surface. reka tests `trigger.contains(event.target)`
  * from a listener on the document, which sees a press inside a shadow root as a press
  * on the outermost host; the press's composed path holds every node it crossed.
+ * So is the focus that press moves: WebKit gives a pressed button none, and it goes to
+ * the nearest thing above it that takes some.
  */
 export function keepTriggerPress(event: Event, trigger?: Element | null): void {
     const { detail } = event as CustomEvent<{ originalEvent?: Event } | null>;
-    if (trigger && detail?.originalEvent?.composedPath().includes(trigger))
+    if (!trigger) return;
+    const source = detail?.originalEvent;
+    if (source?.composedPath().includes(trigger) || (source?.type === "focusin" && pressed.includes(trigger)))
         event.preventDefault();
 }
