@@ -774,7 +774,7 @@ installPress();
             scale: 1.14;
         }
     }
-    .goo-dot[data-press]::before {
+    .goo-dot[data-glass-press]::before {
         background: color-mix(in srgb, var(--foreground) 88%, transparent);
     }
 

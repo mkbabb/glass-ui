@@ -16,7 +16,7 @@ import {
     showPressOn,
 } from "@glass/composables/motion/engage/engageMarks";
 
-const marked = () => [...document.querySelectorAll("[data-press]")].map((e) => e.id);
+const marked = () => [...document.querySelectorAll("[data-glass-press]")].map((e) => e.id);
 const point = (type: string, target: Element, init: Record<string, unknown> = {}) => {
     const event = new MouseEvent(type, { bubbles: true, composed: true, button: 0, ...init });
     Object.defineProperty(event, "isPrimary", { value: init.isPrimary ?? true });
@@ -80,11 +80,11 @@ describe("the press mark", () => {
     });
 
     it("leaves a mark a site wrote on its own control", () => {
-        el("act").setAttribute("data-press", "own");
+        el("act").setAttribute("data-glass-press", "own");
         point("pointerdown", el("act"));
         point("pointerup", el("act"));
         vi.advanceTimersByTime(130);
-        expect(el("act").getAttribute("data-press")).toBe("own");
+        expect(el("act").getAttribute("data-glass-press")).toBe("own");
     });
 
     it("takes Space and Enter on the focused part alone", () => {
@@ -121,7 +121,7 @@ describe("the press mark on glass's own parts", () => {
         wrappers.push(wrapper);
         return wrapper;
     };
-    const seen = () => [...document.querySelectorAll("[data-press]")];
+    const seen = () => [...document.querySelectorAll("[data-glass-press]")];
     afterEach(() => {
         for (const wrapper of wrappers.splice(0)) wrapper.unmount();
     });

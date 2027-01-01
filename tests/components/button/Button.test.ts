@@ -65,7 +65,7 @@ describe("Button — the command contract", () => {
         const wrapper = mount(Button, { slots: { default: "Save" }, attachTo: document.body });
         const button = wrapper.get("button");
         await button.trigger("keydown", { key: "Enter" });
-        expect(button.attributes("data-press")).toBe("");
+        expect(button.attributes("data-glass-press")).toBe("");
         expect(button.attributes("style")).toBeUndefined();
         wrapper.unmount();
         // Each arm says how far the press layer steps (utilities/base.css).

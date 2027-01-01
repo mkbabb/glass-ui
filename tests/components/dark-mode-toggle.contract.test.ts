@@ -77,11 +77,11 @@ describe("DarkModeToggle", () => {
         const down = (type: string, init: object) =>
             button.element.dispatchEvent(new (type === "keydown" ? KeyboardEvent : PointerEvent)(type, { bubbles: true, composed: true, ...init }));
         down("pointerdown", { isPrimary: true, button: 0 });
-        expect(button.attributes("data-press")).toBe("");
+        expect(button.attributes("data-glass-press")).toBe("");
         window.dispatchEvent(new Event("blur"));
-        expect(button.attributes("data-press")).toBeUndefined();
+        expect(button.attributes("data-glass-press")).toBeUndefined();
         down("keydown", { key: "Enter" });
-        expect(button.attributes("data-press")).toBe("");
+        expect(button.attributes("data-glass-press")).toBe("");
         window.dispatchEvent(new Event("blur"));
         wrapper.unmount();
     });

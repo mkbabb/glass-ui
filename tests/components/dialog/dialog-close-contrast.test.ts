@@ -84,7 +84,7 @@ describe("DialogContent — close-✕ ink (W3-B)", () => {
             /:hover::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 5%/,
         );
         expect(dialogCss()).toMatch(
-            /:is\(:active, \[data-press\]\)::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 12%/,
+            /:is\(:active, \[data-glass-press\]\)::before\s*\{[^}]*background:\s*color-mix\(in oklab, var\(--foreground\) 12%/,
         );
     });
 });

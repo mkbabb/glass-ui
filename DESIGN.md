@@ -90,7 +90,7 @@ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the pat
 
 ### §L3 — The press is tone
 
-Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. No press outside the dock shrinks or moves anything, and no highlight follows the pointer.
+Hover, press and selection are three depths of one tint on one box. A press writes `data-glass-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. No press outside the dock shrinks or moves anything, and no highlight follows the pointer.
 
 - **It answers at once.** The mark lands on `pointerdown`, or on Enter and Space, and leaves when the pointer lifts, goes or is cancelled.
 - **It never cuts.** The tone crosses on the control's own colour clock, under both motion preferences.
@@ -602,7 +602,7 @@ Every interactive element implements the four-state contract plus focus and togg
 | ----------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rest                          | Default appearance                 | —                                                                                                                                               |
 | Hover                         | Scale up, or bg tint               | `--scale-hover` (1.08) · `--scale-hover-dock` (1.1)                                                                                             |
-| Active / pressed              | A deeper step of the same tint     | `data-press` on the control (§L3); `--scale-press-dock` (0.96) inside the dock |
+| Active / pressed              | A deeper step of the same tint     | `data-glass-press` on the control (§L3); `--scale-press-dock` (0.96) inside the dock |
 | Disabled                      | Reduced opacity, no pointer events | `--opacity-disabled` (0.50)                                                                                                                     |
 | Focus-visible                 | An outline outside the edge        | `--focus-ring-width` of `--focus-ring-color`, `--focus-ring-offset` clear of the edge                                                           |
 | `aria-pressed` / `.is-active` | Tinted bg, full-opacity text       | Component-scoped                                                                                                                                |

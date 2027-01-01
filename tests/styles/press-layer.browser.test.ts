@@ -55,7 +55,7 @@ it.each(["no-preference", "reduce"] as const)("a press shows on a site's own gro
             );
         const layer = { tint: true, under: "-1", wide: true, corner: true, transition: "opacity", scale: "none" };
         expect(await layers()).toEqual(PARTS.map(() => ({ shown: false, ...layer })));
-        await tab.locator("button").evaluateAll((all) => all.forEach((control) => control.setAttribute("data-press", "")));
+        await tab.locator("button").evaluateAll((all) => all.forEach((control) => control.setAttribute("data-glass-press", "")));
         await tab.waitForTimeout(260);
         expect(await layers()).toEqual(PARTS.map(() => ({ shown: true, ...layer })));
         await tab.locator("button").evaluateAll((all) => all.forEach((control) => ((control as HTMLButtonElement).disabled = true)));

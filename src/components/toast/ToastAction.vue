@@ -41,7 +41,7 @@ const props = defineProps<ToastActionProps>();
         --_press: 13%;
     }
 
-    .toast-action:is(:active, [data-press]) {
+    .toast-action:is(:active, [data-glass-press]) {
         background-color: var(--secondary);
     }
 }

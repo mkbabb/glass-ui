@@ -428,7 +428,7 @@
     }
 
     /* A press is a layer over the fill (`--_press`, utilities/base.css), by pointer or by key
-       (`data-press`, composables/motion/engage/engageMarks.ts), and under it a Button holds
+       (`data-glass-press`, composables/motion/engage/engageMarks.ts), and under it a Button holds
        its hover's fill and ink, which a touch has no hover to set. A site that paints a Button
        itself keeps the press. The layer takes a glass plate as far again as its hover did, a
        quiet Button from the transient fill to the persistent one, and a text one to the
@@ -443,7 +443,7 @@
         --_press-ink: var(--button-accent);
     }
 
-    .button[data-emphasis="quiet"]:is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
+    .button[data-emphasis="quiet"]:is(:active, [data-glass-press]):not(:disabled, [aria-disabled="true"]) {
         --button-ink: var(--_button-tone-ink, var(--button-tone));
         background: color-mix(
             in oklab,
@@ -490,7 +490,7 @@
         }
     }
 
-    .button[data-emphasis="quiet"][aria-pressed="true"]:is(:active, [data-press]):not(
+    .button[data-emphasis="quiet"][aria-pressed="true"]:is(:active, [data-glass-press]):not(
             :disabled,
             [aria-disabled="true"],
             [data-loading]
@@ -505,7 +505,7 @@
 
     /* The glass arms hold the hover's step under a press, and the layer takes as much again: a
        smaller step reads 1.6 to 2.4 in oklab past a hover, under what an eye takes for a press. */
-    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is(:active, [data-press]):not(
+    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is(:active, [data-glass-press]):not(
             :disabled,
             [aria-disabled="true"]
         ) {
@@ -527,14 +527,14 @@
     .button[data-tone="destructive"]:is(
             [data-emphasis="primary"],
             [data-emphasis="secondary"]
-        ):is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
+        ):is(:active, [data-glass-press]):not(:disabled, [aria-disabled="true"]) {
         --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);
     }
 
     .button[data-tone="destructive"]:is(
             [data-emphasis="primary"],
             [data-emphasis="secondary"]
-        ):not(.dark *):is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
+        ):not(.dark *):is(:active, [data-glass-press]):not(:disabled, [aria-disabled="true"]) {
         --_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);
     }
 

@@ -253,7 +253,7 @@
     }
 
     /* The press of both, outside the hover's guard: it is the answer on touch. */
-    :is([data-slot="configurator-reset"], .configurator-layer-trigger):is(:active, [data-press]) {
+    :is([data-slot="configurator-reset"], .configurator-layer-trigger):is(:active, [data-glass-press]) {
         background: color-mix(
             in oklab,
             var(--foreground) calc(var(--fill-hover) * 100%),

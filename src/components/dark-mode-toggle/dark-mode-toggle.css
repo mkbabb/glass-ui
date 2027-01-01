@@ -40,7 +40,7 @@
             scale var(--duration-control) var(--ease-out);
     }
 
-    .dark-mode-toggle-button:is(:focus-visible, :active, [data-press])::before {
+    .dark-mode-toggle-button:is(:focus-visible, :active, [data-glass-press])::before {
         opacity: 1;
         scale: 1;
     }
@@ -53,7 +53,7 @@
     }
 
     /* A press takes the plate a step past the hover's. */
-    .dark-mode-toggle-button:is(:active, [data-press])::before {
+    .dark-mode-toggle-button:is(:active, [data-glass-press])::before {
         background: color-mix(in oklab, currentColor 20%, transparent);
     }
 

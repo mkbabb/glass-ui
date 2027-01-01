@@ -677,7 +677,7 @@ installPress();
     }
 
     /* A press steps the disc's fill past the hover's, by pointer or by key. */
-    .tl__mark:is(:active, [data-press]) .tl__disc {
+    .tl__mark:is(:active, [data-glass-press]) .tl__disc {
         background: color-mix(
             in oklab,
             var(--tl-accent) calc(2 * var(--fill-selected) * 100%),
@@ -685,7 +685,7 @@ installPress();
         );
     }
 
-    .tl__mark[data-state="completed"]:is(:active, [data-press]) .tl__disc {
+    .tl__mark[data-state="completed"]:is(:active, [data-glass-press]) .tl__disc {
         background: color-mix(in oklab, var(--tl-accent), var(--foreground) 20%);
     }
 

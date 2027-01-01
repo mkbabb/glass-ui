@@ -239,7 +239,7 @@
         opacity: 0;
         transition: opacity var(--engage-control-engage-release) var(--ease-standard);
     }
-    .glass-chip__toggle:is(:active, [data-press]):not(:disabled)::before {
+    .glass-chip__toggle:is(:active, [data-glass-press]):not(:disabled)::before {
         opacity: 1;
     }
 
@@ -309,10 +309,10 @@
             color: var(--muted-foreground-strong);
         }
     }
-    .glass-chip.glass-chip--interactive:is(:active, [data-press], :has(> .glass-chip__toggle[data-press])):not(:disabled, [data-disabled], :has(> .glass-chip__remove:is(:active, [data-press]))) {
+    .glass-chip.glass-chip--interactive:is(:active, [data-glass-press], :has(> .glass-chip__toggle[data-glass-press])):not(:disabled, [data-disabled], :has(> .glass-chip__remove:is(:active, [data-glass-press]))) {
         background-color: color-mix(in oklab, var(--_chip-face), var(--_chip-toward) var(--_chip-step));
     }
-    .glass-chip.glass-chip--interactive:is(:active, [data-press], :has(> .glass-chip__toggle[data-press])):not(:disabled, [data-disabled], :has(> .glass-chip__remove:is(:active, [data-press])), [data-state="on"], [data-state="indeterminate"]) {
+    .glass-chip.glass-chip--interactive:is(:active, [data-glass-press], :has(> .glass-chip__toggle[data-glass-press])):not(:disabled, [data-disabled], :has(> .glass-chip__remove:is(:active, [data-glass-press])), [data-state="on"], [data-state="indeterminate"]) {
         color: var(--foreground);
     }
 

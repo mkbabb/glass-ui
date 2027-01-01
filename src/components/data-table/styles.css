@@ -110,7 +110,7 @@
         > :first-child {
         --data-table-stuck-tint: var(--surface-tint-8);
     }
-    .data-table-viewport[data-scrolled-inline] > table > tbody > .data-table-row-interactive[data-press] > :first-child {
+    .data-table-viewport[data-scrolled-inline] > table > tbody > .data-table-row-interactive[data-glass-press] > :first-child {
         --data-table-stuck-tint: var(--surface-tint-15);
     }
 
@@ -313,7 +313,7 @@
         }
     }
 
-    .data-table-sort:is(:active, [data-press]) {
+    .data-table-sort:is(:active, [data-glass-press]) {
         color: var(--foreground);
         background-color: color-mix(
             in oklab,
@@ -375,7 +375,7 @@
     .data-table-row-interactive[data-state="selected"] {
         background: var(--surface-tint-8);
     }
-    .data-table-row-interactive[data-press] {
+    .data-table-row-interactive[data-glass-press] {
         background: var(--surface-tint-15);
     }
 

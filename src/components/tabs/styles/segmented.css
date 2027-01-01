@@ -537,7 +537,7 @@
     }
 
     /* A press takes the label the rest of the way to the ink it arrives in. */
-    .segmented-tabs.segmented-tabs .segmented-tab:not([data-active], .is-disabled):is(:active, [data-press]) {
+    .segmented-tabs.segmented-tabs .segmented-tab:not([data-active], .is-disabled):is(:active, [data-glass-press]) {
         color: var(--foreground);
     }
 
@@ -665,7 +665,7 @@
             color: color-mix(in oklab, var(--foreground) 70%, transparent);
         }
     }
-    .segmented-tabs--underline .segmented-tab:is(:active, [data-press]) {
+    .segmented-tabs--underline .segmented-tab:is(:active, [data-glass-press]) {
         color: var(--foreground);
     }
 }

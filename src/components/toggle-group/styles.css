@@ -224,7 +224,7 @@
         --control-surface-fill: transparent;
     }
 
-    .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
+    .toggle-group__item[data-state="on"]:is(:active, [data-glass-press]):not(:disabled) {
         --_on-step: var(--_on-hover, 4%);
         --control-surface-fill: transparent;
     }
@@ -234,7 +234,7 @@
     :where(.dark) .toggle-group__item[data-state="on"] {
         --_on-hover: 1%;
     }
-    :where(.dark) .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
+    :where(.dark) .toggle-group__item[data-state="on"]:is(:active, [data-glass-press]):not(:disabled) {
         --_on-ink: white;
     }
 

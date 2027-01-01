@@ -453,7 +453,7 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
 describe("G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal parity", () => {
     it("the shared press is a layer that fades, the same in either motion setting", () => {
         const base = decomment(BASE);
-        const press = braceBlock(base, base.indexOf("&:where(:active, [data-press])"));
+        const press = braceBlock(base, base.indexOf("&:where(:active, [data-glass-press])"));
         expect(press).toContain("opacity: 1;");
         expect(base).not.toMatch(/(?:^|[\s{;])scale\s*:/);
     });

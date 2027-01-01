@@ -30,7 +30,7 @@ const GONE =
 function shrinkOnPress(css: string): string[] {
     const out: string[] = [];
     for (const m of css.matchAll(
-        /([^{};]*(?::active|\[data-press\]|\[data-held\])[^{};]*)\{([^{}]*)/g,
+        /([^{};]*(?::active|\[data-glass-press\]|\[data-held\])[^{};]*)\{([^{}]*)/g,
     )) {
         const at =
             /(?:^|[;\s])(?:scale\s*:\s*|transform\s*:[^;]*scale\()\s*(0?\.\d+|var\(--scale-press[^)]*\))/.exec(
@@ -65,7 +65,7 @@ describe("the restraint rows", () => {
         ).toEqual([]);
         expect(shrinkOnPress(".a:active { scale: 0.96; }")).toHaveLength(1);
         expect(
-            shrinkOnPress(".a[data-press] { transform: scale(0.95); }"),
+            shrinkOnPress(".a[data-glass-press] { transform: scale(0.95); }"),
         ).toHaveLength(1);
         expect(shrinkOnPress('class="active:scale-95"')).toHaveLength(1);
     });
@@ -76,7 +76,7 @@ describe("the restraint rows", () => {
             /\.glass-corner-affordance \{[^}]*--_press: \d+%/,
         );
         const control = strip(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
-        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-press\]\)[^{]*/m)![0];
+        const pressed = control.match(/^\s*\.control-surface:is\(:active, \[data-glass-press\]\)[^{]*/m)![0];
         expect(pressed).toContain(":has(> input)");
     });
 
@@ -86,7 +86,7 @@ describe("the restraint rows", () => {
         for (const part of [".button", ".control-surface", ".glass-menu-row", ".glass-chip--interactive", ".glass-chip__remove", ".glass-corner-affordance", ".select-scroll-button", ".toast-action"])
             expect(parts).toContain(part);
         expect(base).toMatch(/&::before\s*\{[^}]*z-index: -1;[^}]*background-color: color-mix\(in oklab, var\(--_press-ink\)[^}]*opacity: 0;/);
-        expect(base).toMatch(/&:where\(:active, \[data-press\]\)[^{]*::before\s*\{\s*opacity: 1;/);
+        expect(base).toMatch(/&:where\(:active, \[data-glass-press\]\)[^{]*::before\s*\{\s*opacity: 1;/);
     });
 
     it("hangs a Chip's hover and press on the recipe's class, which a site's own control wears", () => {
@@ -96,6 +96,6 @@ describe("the restraint rows", () => {
         const steps = [...css.matchAll(/([^{}]*)\{[^{}]*var\(--_chip-step\)[^{}]*\}/g)].map((m) => m[1].trim());
         expect(steps).toHaveLength(2);
         for (const step of steps) expect(step).toMatch(/^\.glass-chip\.glass-chip--interactive:/);
-        expect(steps[1]).toContain("[data-press]");
+        expect(steps[1]).toContain("[data-glass-press]");
     });
 });

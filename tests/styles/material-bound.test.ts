@@ -181,7 +181,7 @@ describe("a tinted toggle's words hold 4.5:1 for every tint, hovered and pressed
         expect(darkPage.selector).toContain(":where(.dark)");
         expect(darkSeat.selector).toContain("[data-seats]");
         for (const arm of arms) expect(arm.step).toBeGreaterThan(0);
-        expect(toggles).toMatch(/:where\(\.dark\) \.toggle-group__item\[data-state="on"\]:is\(:active, \[data-press\]\):not\(:disabled\) \{\s*--_on-ink: white;/);
+        expect(toggles).toMatch(/:where\(\.dark\) \.toggle-group__item\[data-state="on"\]:is\(:active, \[data-glass-press\]\):not\(:disabled\) \{\s*--_on-ink: white;/);
     });
     it("light: on the page, and seated over black", () => {
         expect(worst(light, rgb(read(colours, "--card")))).toBeGreaterThanOrEqual(4.5);

@@ -256,7 +256,7 @@
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
-    .interactive-item:is(:active, [data-press]) {
+    .interactive-item:is(:active, [data-glass-press]) {
         background-color: color-mix(in srgb, var(--accent) 50%, transparent);
     }
     .interactive-item:disabled,
@@ -319,7 +319,7 @@
             transition: opacity var(--engage-control-engage-release) var(--ease-standard);
         }
 
-        &:where(:active, [data-press]):where(:not(:disabled, [data-disabled], [aria-disabled="true"]))::before {
+        &:where(:active, [data-glass-press]):where(:not(:disabled, [data-disabled], [aria-disabled="true"]))::before {
             opacity: 1;
         }
 

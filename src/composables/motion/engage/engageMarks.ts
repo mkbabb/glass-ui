@@ -1,9 +1,12 @@
 // The one owner of the three engagement attributes. A component says that it is held or
 // engaged and binds the value it gets; the press is read from the document.
 //
-//   data-press    the part under a primary press, by pointer or by key
-//   data-held     a control whose value the hand is holding
-//   data-engaged  a surface engaged for as long as it shows
+//   data-glass-press  the part under a primary press, by pointer or by key
+//   data-held         a control whose value the hand is holding
+//   data-engaged      a surface engaged for as long as it shows
+//
+// The press is written on a site's own markup too, any control that wears `data-engagement`,
+// so its name carries the library's prefix.
 
 /** `:data-held` for a control the hand holds. */
 export const heldMark = (held: boolean): true | undefined => held || undefined;
@@ -23,7 +26,7 @@ export function showPressOn(control: Element, part: () => Element | undefined): 
     shownOn.set(control, part);
 }
 
-const PRESS_ATTR = "data-press";
+const PRESS_ATTR = "data-glass-press";
 /** A press shows for at least this long, so a tap is seen. */
 const PRESS_FLOOR_MS = 120;
 const PRESSABLE =

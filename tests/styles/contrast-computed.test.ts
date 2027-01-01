@@ -1187,7 +1187,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             const held = (scheme: string) =>
                 css.match(
                     new RegExp(
-                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:is\\(:active, \\[data-press\\]\\):not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
+                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:is\\(:active, \\[data-glass-press\\]\\):not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
                     ),
                 )?.[1];
             expect(held("")).toContain(

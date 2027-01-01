@@ -150,7 +150,7 @@
     /* Under a press it keeps the hover's wash, which a touch has no hover to set, and the
        layer (`--_press`, utilities/base.css) steps past it. A field that wears the surface
        round its input (the Command's) takes text and not a press. */
-    .control-surface:is(:active, [data-press]):not(:disabled, [data-disabled], :has(> input)) {
+    .control-surface:is(:active, [data-glass-press]):not(:disabled, [data-disabled], :has(> input)) {
         --control-surface-fill: var(--control-surface-bg-hover);
     }
     /* A ToggleGroup item's word takes the full ink under a press, which the deeper fill
@@ -158,7 +158,7 @@
     .toggle-group__item.control-surface {
         --_press: 6%;
     }
-    .toggle-group__item.control-surface:is(:active, [data-press]):not(:disabled, [data-disabled], [data-state="on"]) {
+    .toggle-group__item.control-surface:is(:active, [data-glass-press]):not(:disabled, [data-disabled], [data-state="on"]) {
         color: var(--foreground);
     }
     /* ONE MARK: an item draws no frame, on or off. The rim is back under more contrast, and
@@ -232,7 +232,7 @@
         --glass-rim-top: 0 0 #0000;
         --glass-rim-bottom: 0 0 #0000;
     }
-    .dark .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+    .dark .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-glass-press]):not(:disabled) {
         color: white;
     }
     .dark .toggle-group__item.control-surface[data-shape="cell"] {
@@ -270,7 +270,7 @@
         border: 1px dashed transparent;
         background-color: color-mix(in oklab, currentColor var(--_press), transparent);
     }
-    .toggle-group__item[data-shape="cell"]:is(:active, [data-press]):not(:disabled)::after {
+    .toggle-group__item[data-shape="cell"]:is(:active, [data-glass-press]):not(:disabled)::after {
         opacity: 1;
     }
     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
@@ -282,7 +282,7 @@
         --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-hover), transparent);
         background-color: transparent;
     }
-    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-glass-press]):not(:disabled) {
         --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-hover), transparent);
         background-color: transparent;
     }

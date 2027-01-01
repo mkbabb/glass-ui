@@ -205,11 +205,11 @@
         --_press: calc(var(--fill-hover) * 200%);
     }
 
-    .card[role="option"]:is(:active, [data-press]) {
+    .card[role="option"]:is(:active, [data-glass-press]) {
         --card-fill: oklch(from var(--foreground) l c h / 0);
     }
 
-    .card[role="option"][data-selected="true"]:is(:active, [data-press]) {
+    .card[role="option"][data-selected="true"]:is(:active, [data-glass-press]) {
         --card-fill: oklch(from var(--foreground) l c h / var(--fill-selected));
     }
 

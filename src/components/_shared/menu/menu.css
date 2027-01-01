@@ -283,7 +283,7 @@
        utilities/base.css). Twice the tint leaves no room for a quieter ink,
        so while pressed every word on the row takes the row's own, and a fill of one takes the
        card's colour for its words. */
-    .glass-menu-row:is(:active, [data-press]):not([data-disabled]) {
+    .glass-menu-row:is(:active, [data-glass-press]):not([data-disabled]) {
         --muted-foreground: var(--accent-foreground);
         --destructive: var(--accent-foreground);
         --destructive-foreground: var(--card);
