@@ -101,10 +101,10 @@ describe("W2-E — the Slider's two focus registers agree on what focus means", 
         // box-shadow) stays beside it and no second focus arm restates the pair.
         const source = read(SLIDER);
         expect(source).toMatch(
-            /\.glass-slider:not\(\[data-variant="spectrum"\]\):has\(:focus-visible\) \.slider-track/,
+            /\.glass-slider:not\(\[data-variant="spectrum"\]\):where\(:not\(\[data-range\]\), \[data-thumbless\]\):has\(:focus-visible\)\s+\.slider-track/,
         );
         expect(source).not.toMatch(
-            /\.glass-slider\[data-invalid\]:has\(:focus-visible\) \.slider-track/,
+            /\.glass-slider\[data-invalid\]:has\(:focus-visible\)\s+\.slider-track/,
         );
         expect(source).toMatch(
             /\.glass-slider\[data-invalid\] \.slider-track\s*\{\s*box-shadow:\s*inset 0 0 0 1px var\(--destructive\);/,
@@ -114,7 +114,7 @@ describe("W2-E — the Slider's two focus registers agree on what focus means", 
     it("the ring is still the ONE house register (no second focus vocabulary)", () => {
         const source = read(SLIDER);
         const rules = [
-            ...source.matchAll(/:has\(:focus-visible\) \.slider-track\s*\{([\s\S]*?)\}/g),
+            ...source.matchAll(/:has\(:focus-visible\)\s+\.slider-track\s*\{([\s\S]*?)\}/g),
         ];
         expect(rules.length).toBe(1);
         for (const [, body] of rules) {

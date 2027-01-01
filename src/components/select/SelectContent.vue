@@ -158,7 +158,7 @@ watch(
         const anchor = (attrs.reference as Element | undefined) ?? restingTrigger();
         const at = anchor?.getBoundingClientRect();
         if (!at) return;
-        const most = Math.max(at.top, window.innerHeight - at.bottom) - (props.sideOffset ?? layer.gap.value) - OVERLAY_EDGE;
+        const most = Math.max(at.top - edges.value.top, window.innerHeight - at.bottom - edges.value.bottom) - (props.sideOffset ?? layer.gap.value);
         tall.value = (list()?.offsetHeight ?? 0) > most;
     },
     { flush: "post" },
@@ -188,6 +188,11 @@ const scrollButtons = computed(() => !sheet.value && !(narrow.value && room.fram
  * as the foot is for the plain sheet: a page that scrolls under an open list moves the
  * trigger, never the sheet. */
 const SHEET_GAP = 8;
+/** What a list at its trigger keeps clear of each edge. */
+const edges = computed(() => {
+    const own = props.collisionPadding ?? OVERLAY_EDGE;
+    return typeof own === "number" ? { top: own, right: own, bottom: own, left: own } : { top: 0, right: 0, bottom: 0, left: 0, ...own };
+});
 const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
     null,
 );
@@ -241,10 +246,9 @@ const viewportFoot = {
 
 // One object for each strip, so the popper places the list again only when it changes.
 const framedPadding = computed(() => ({
-    top: OVERLAY_EDGE + room.hidden.value.top,
-    right: OVERLAY_EDGE,
-    bottom: OVERLAY_EDGE + room.hidden.value.bottom,
-    left: OVERLAY_EDGE,
+    ...edges.value,
+    top: edges.value.top + room.hidden.value.top,
+    bottom: edges.value.bottom + room.hidden.value.bottom,
 }));
 /* reka's body lock stays off. It writes `overflow: hidden` onto `body`; under a root
  * whose overflow is not `visible` that turns `body` into the scroll container and drops

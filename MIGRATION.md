@@ -7,7 +7,7 @@ rename or import re-point per call site.
 
 ## 12.0.0
 
-From 11.7.0. There are no aliases: each removed name is gone, and each renamed one answers only to its new
+From 11.8.0. There are no aliases: each removed name is gone, and each renamed one answers only to its new
 name.
 
 ### Stylesheets: each part brings its own

@@ -1,8 +1,8 @@
-// A two-value range rings the end that has keyboard focus, beside the track's ring, and a
-// press leaves no ring on either end.
+// A two-value range rings the end that has keyboard focus, and a press leaves no ring on
+// either end. That the track takes none beside it is read in an engine
+// (slider.one-ring.browser.test.ts).
 //
-// With two thumbs the track's ring alone cannot say which end the keys move, so focus
-// passing from one end to the other changed nothing on screen. The root marks a range
+// The track's ring cannot say which end the keys move. The root marks a range
 // (`data-range`), and a range's focused thumb takes the house outline recipe, with a
 // forced-colours arm, since the thumb opts out of forced colours. happy-dom runs no
 // cascade, so the rules are read from the stylesheet and the hook from the mounted tree.

@@ -81,9 +81,22 @@ the new size.
 
 At the close, an origin that is gone or out of view leaves a Dialog to fade where it stands and a
 Sheet to slide to its edge. `:origin="null"` says nothing on the page opened it: a Dialog fades in
-place, a Sheet comes from its edge. Under Reduce Motion both fade in place. A Sheet with `detents`
-keeps its own opening. `DialogContent` and `SheetContent` emit `settle`, with `"open"` or
+place, a Sheet comes from its edge. Under Reduce Motion both fade in place. `DialogContent` and `SheetContent` emit `settle`, with `"open"` or
 `"closed"`, when the travel ends.
+
+A Sheet with `detents` grows too. It opens out of what was pressed to the stop it opens at, and
+goes back into it from whichever stop it is at, or from under a finger:
+
+```vue
+<Dialog v-model:open="open" :origin="() => filtersDock">
+    <SheetContent side="bottom" :detents="[0.46, 0.76]" v-model:detent="stop">…</SheetContent>
+</Dialog>
+```
+
+It can be dragged while it is still growing: what the finger pressed stays under it, and the rest
+goes on opening. Its close, Escape, a press outside and `open` set to false take it back into what
+was pressed. A drag down past the last stop takes it off by the foot, at the finger's speed. A
+Sheet that grows blurs the page with one plate, so it has no `glass-graded-halo` beside it.
 
 ## When the exit has finished
 

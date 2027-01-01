@@ -31,6 +31,8 @@ describe("a lowest rung lowered while the sheet leaves, then opened again mid-ex
             dragging: ref(false),
             snapTo: () => {},
             onPointerdown: () => {},
+            slides: () => false,
+            drop: () => {},
         };
         const spy = vi.spyOn(detentsModule, "useSheetSlide").mockReturnValue(stand);
         const open = ref(false);

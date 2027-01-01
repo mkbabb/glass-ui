@@ -24,6 +24,8 @@ export interface PlaySpringOptions {
     readonly format: (value: number) => string;
     /** The `SPRING_PRESETS` row the settle rides. */
     readonly row: SpringPresetName;
+    /** How many times the row's own time it takes, its curve the same. Default 1. */
+    readonly pace?: number;
     /** Where the body is drawn now. */
     readonly from: number;
     /** The rest it travels to. */
@@ -64,7 +66,7 @@ function reduced(): boolean {
 function sample(options: PlaySpringOptions): SpringKeyframes {
     const { row, from, to, property, velocity = 0 } = options;
     const preset = springPreset(row);
-    const response = preset.response * motionTempo();
+    const response = preset.response * (options.pace ?? 1) * motionTempo();
     // A length rests within half a pixel; a scale or an opacity within its row's band of
     // the motion's size (its travel, or the distance its speed alone would carry it).
     const size = Math.max(Math.abs(to - from), (Math.abs(velocity) * response) / (2 * Math.PI), 1e-3);
@@ -95,6 +97,9 @@ function keep(el: HTMLElement, property: SpringPlayProperty, value: string, anim
     for (const own of el.getAnimations?.() ?? [])
         if ((own as CSSTransition).transitionProperty === property) own.cancel();
 }
+
+/** Cancelled after its end was queued, a playback writes nothing: whoever cancelled it has the property now. */
+const dropped = (animation: Animation): boolean => animation.playState === "idle";
 
 /**
  * Play `row`'s spring on `el` from `from` to `to`, leaving at `velocity`. The animation
@@ -129,7 +134,11 @@ export function playSpring(el: HTMLElement, options: PlaySpringOptions): SpringP
         keep(el, property, format(value), animation);
     };
     void animation.finished.then(
-        () => end(held(kf.values[kf.values.length - 1]!)),
+        () => {
+            const value = held(kf.values[kf.values.length - 1]!);
+            if (dropped(animation)) left ??= value;
+            else end(value);
+        },
         () => {},
     );
     // A control held at its rest is still: its speed reads zero there, so a retarget sets
@@ -178,7 +187,10 @@ function fadeReduced(el: HTMLElement, options: PlaySpringOptions): SpringPlaybac
         keep(el, "opacity", format(value), animation);
     };
     void animation.finished.then(
-        () => end(to),
+        () => {
+            if (dropped(animation)) left ??= to;
+            else end(to);
+        },
         () => {},
     );
     const drawn = (): number =>
@@ -230,6 +242,7 @@ function dipReduced(
     const place = (): number => left ?? (Number(animation.currentTime ?? total) < out ? from : to);
     void animation.finished.then(
         () => {
+            if (dropped(animation)) return;
             left = to;
             keep(el, property, format(to), animation);
         },

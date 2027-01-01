@@ -14,6 +14,7 @@
 import { nextTick, onScopeDispose, shallowRef, type ShallowRef } from "vue";
 import { playSpring, type SpringPlayback } from "../../../composables/motion/spring/playSpring";
 import { arrival, FADE, lendGlass, smooth, type Point } from "./grow";
+import { FADE_STEP, paceOf } from "./grow-clock";
 import { readOrigin, resolveOrigin, type OriginBox, type OriginSource } from "./origin";
 
 /** How far each side of a box stands inside another, px: top, right, bottom, left. */
@@ -106,6 +107,11 @@ export interface AwayOptions {
     /** Whether what was pressed stays where it is: the plate rests beside it, so nothing would
      *  stand in its place. The plate comes up over it and leaves it there. */
     readonly stays?: (el: Element) => boolean;
+    /** The caller sizes the plate from a number of its own (a Sheet's stops): a new size while it
+     *  opens is no trip, and the cut goes on over it as it was. */
+    readonly sized?: () => boolean;
+    /** How strong the dim behind it is when whole, where that is not 1. */
+    readonly dim?: () => number | null;
     /** What the plate holds, which waits for its glass. */
     readonly words: () => Iterable<Element>;
     /** What dims behind it. */
@@ -138,6 +144,11 @@ export interface Away {
     /** The plate is laid out: set out, or take its new size if it is out. */
     laid(): void;
     close(): void;
+    /** The caller moves the plate itself, out past its edge (true) or back from there (false):
+     *  what was pressed comes back, or goes again. `end` once it is out. */
+    hand(out: boolean): void;
+    /** The caller has brought it back to rest. */
+    rested(): void;
     end(): void;
 }
 
@@ -155,6 +166,8 @@ export function useAway(o: AwayOptions): Away {
     /** The plate's box where it last rested, the length the fades' number started at. */
     let rest: Edges | null = null;
     let full = 1;
+    /** The clock of the trip (`grow-clock.ts`), one for its cut and its fades. */
+    let pace = 1;
     /** What was pressed, and where it stood, when it was last read. */
     let last: Element | null = null;
     let stood: Edges | null = null;
@@ -168,9 +181,14 @@ export function useAway(o: AwayOptions): Away {
     let view = "";
     /** The dim came in ahead of a plate whose body was late. */
     let early = false;
+    /** How strong the dim's fade was written for. */
+    let strength = 1;
+    /** The caller is bringing the plate back to rest (`hand`), so a landed cut is not the end. */
+    let led = false;
 
     /** What is kept away while the plate is out: the pressed element, unless it stays. */
     const taken = (source: unknown): Element | null => (source instanceof Element && !o.stays?.(source) ? source : null);
+    const whole = () => o.dim?.() ?? 1;
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const at = (t: Trip, n: number) => {
         const u = Math.min(1, Math.max(0, n / t.long));
@@ -201,6 +219,10 @@ export function useAway(o: AwayOptions): Away {
     }
     const longest = (a: Sides, b: Sides, x: Point, y: Point) =>
         Math.max(1, ...a.map((n, i) => Math.abs(n - b[i]!)), ...x.map((n, i) => Math.abs(n - y[i]!)));
+
+    /** How far the edges of what is seen go: top, right, bottom, left. */
+    const clockOf = ({ a, b, shiftA: [ax, ay], shiftB: [bx, by] }: Trip): number =>
+        paceOf(a[0] + ay - b[0] - by, a[1] - ax - b[1] + bx, a[2] - ay - b[2] + by, a[3] + ax - b[3] - bx);
 
     /** The trip between what was pressed and `b`, or null when it is not to be seen. */
     function fromOrigin(box: Edges, corner: number, b: Sides, shiftB: Point, rests: boolean): Trip | null {
@@ -234,7 +256,8 @@ export function useAway(o: AwayOptions): Away {
         const style = getComputedStyle(plate);
         const side = ["top", "right", "bottom", "left"].find((s) => Number.parseFloat(style.getPropertyValue(`border-${s}-width`)) > 0);
         const line = side && style.getPropertyValue(`border-${side}-color`);
-        plate.setAttribute("data-growing", side && style.overflow === "visible" ? "" : "clips");
+        const clips = style.overflow !== "visible" || /paint|content|strict/.test(style.contain);
+        plate.setAttribute("data-growing", side && !clips ? "" : "clips");
         if (!side || !line) return;
         edge = document.createElement("span");
         edge.className = "grow-line";
@@ -264,7 +287,7 @@ export function useAway(o: AwayOptions): Away {
         const [bx = "0px", by = "0px"] = getComputedStyle(plate).getPropertyValue("translate").replace("none", "").split(" ").filter(Boolean);
         const [w, h] = [t.laid.r - t.laid.l, t.laid.b - t.laid.t];
         const play = (el: HTMLElement, property: "translate" | "clip-path", format: (n: number) => string) =>
-            cuts.push(playSpring(el, { property, format, row: "dock", from, to, velocity, clamp: true, tolerance: 0.05 }));
+            cuts.push(playSpring(el, { property, format, row: "dock", pace, from, to, velocity, clamp: true, tolerance: 0.05 }));
         const [own, style] = [cornersOf(plate), getComputedStyle(plate)];
         const lines = ["top", "right", "bottom", "left"].map((s) => Number.parseFloat(style.getPropertyValue(`border-${s}-width`)) || 0);
         // A plate on the window's edge has square corners and no line there at rest. In flight it
@@ -328,7 +351,7 @@ export function useAway(o: AwayOptions): Away {
         const q = (n: number) => 1 - n / full;
         const play = (el: Element, format: (q: number) => number) => {
             if (!own.has(el)) own.set(el, (el as Styled).style.getPropertyValue("opacity"));
-            fades.push(playSpring(el as HTMLElement, { property: "opacity", format: (n) => format(q(n)).toFixed(4), row: "dock", from, to, velocity, clamp: true }));
+            fades.push(playSpring(el as HTMLElement, { property: "opacity", format: (n) => format(q(n)).toFixed(4), row: "dock", pace, from, to, velocity, clamp: true, tolerance: FADE_STEP }));
         };
         const now = q(from);
         const back = to > from;
@@ -346,9 +369,22 @@ export function useAway(o: AwayOptions): Away {
         // match it, a dark plate would let the page through for as long as the two are seen.
         if (origin || !slides) play(plate, arrives);
         for (const el of said) play(el, (x) => Math.min(1, wholes.get(el)! * says(x)));
-        for (const el of early && !back ? [] : (o.behind?.() ?? [])) if (el) play(el, slides ? (x) => Math.min(1, Math.max(0, x)) : dims);
+        for (const el of early && !back ? [] : (o.behind?.() ?? [])) if (el) play(el, (x) => whole() * (slides ? Math.min(1, Math.max(0, x)) : dims(x)));
+        strength = Math.max(whole(), 0.01);
         for (const f of was) f.animation.cancel();
         if (o.covers) watchCover();
+    }
+    /** The dim has a new strength on the way: its fade goes on by the same clock. */
+    function shade(): void {
+        const next = Math.max(whole(), 0.01);
+        if (next === strength) return;
+        const behind = [...(o.behind?.() ?? [])];
+        for (const { animation } of fades) {
+            const effect = animation.effect as KeyframeEffect;
+            if (behind.includes(effect.target))
+                effect.setKeyframes(effect.getKeyframes().map((key) => ({ offset: key.computedOffset, opacity: (Number(key.opacity) * next) / strength })));
+        }
+        strength = next;
     }
 
     let covered = false;
@@ -372,6 +408,14 @@ export function useAway(o: AwayOptions): Away {
         watching = requestAnimationFrame(look);
     }
 
+    /** Give an element its own opacity again. */
+    function undress(el: Element): void {
+        const { style } = el as Styled;
+        const was = own.get(el);
+        if (was) style.setProperty("opacity", was);
+        else style.removeProperty("opacity");
+        own.delete(el);
+    }
     /** Take every style of a trip off: the plate as it is laid. */
     function strip(): void {
         const plate = o.plate();
@@ -381,12 +425,9 @@ export function useAway(o: AwayOptions): Away {
         fades = [];
         plain = [];
         trip = null;
-        for (const [el, was] of own) {
-            const { style } = el as Styled;
-            if (was) style.setProperty("opacity", was);
-            else style.removeProperty("opacity");
-        }
-        own.clear();
+        for (const el of [...own.keys()]) undress(el);
+        // The dim has its caller's own strength, which may have changed on the way.
+        if (o.dim?.() != null) for (const el of o.behind?.() ?? []) (el as Styled | null)?.style.setProperty("opacity", String(whole()));
         wholes.clear();
         for (const el of [plate, ...(o.mates?.() ?? [])]) for (const name of ["translate", "clip-path"]) el?.style.removeProperty(name);
         plate?.style.removeProperty("min-block-size");
@@ -411,7 +452,8 @@ export function useAway(o: AwayOptions): Away {
             el.animate([{ opacity: from }, { opacity: value }], time);
         const start = on && plain.length === 0 && fades.length === 0 ? "0" : undefined;
         const next = [to(plate, on ? 1 : 0, start)];
-        for (const el of [...(o.mates?.() ?? []), ...(o.behind?.() ?? [])]) if (el) next.push(to(el, on ? 1 : 0, start));
+        for (const el of o.mates?.() ?? []) next.push(to(el, on ? 1 : 0, start));
+        for (const el of o.behind?.() ?? []) if (el) next.push(to(el, on ? whole() : 0, start));
         if (!on && origin?.isConnected) {
             const from = origin.hasAttribute("data-grow-lent") ? "0" : getComputedStyle(origin).opacity;
             lendGlass(origin, false);
@@ -431,7 +473,7 @@ export function useAway(o: AwayOptions): Away {
         lendGlass(slides ? null : origin, true);
         if (o.covers && !covered) o.covers((covered = true));
         strip();
-        o.landed?.();
+        if (!led) o.landed?.();
     }
     function gone(): void {
         const plate = o.plate();
@@ -495,7 +537,7 @@ export function useAway(o: AwayOptions): Away {
         strip();
         lendGlass(was, false);
         if (was?.isConnected) was.animate([{ opacity: faded! }, { opacity: ownOpacity }], FADE);
-        for (const [el, from] of dimmed) el?.animate([{ opacity: from! }, { opacity: 1 }], FADE);
+        for (const [el, from] of dimmed) el?.animate([{ opacity: from! }, { opacity: whole() }], FADE);
         early = true;
         origin = null;
         slides = false;
@@ -536,6 +578,8 @@ export function useAway(o: AwayOptions): Away {
         const shiftA: Point = o.target ? none : [stands.l - box.l, stands.t - box.t];
         const a = inside(seen, moved(box, shiftA));
         const t: Trip = { laid: box, a, b, shiftA, shiftB, long: longest(a, b, shiftA, shiftB), home: false, rests: true };
+        // In flight it goes on by the clock it set out with, as its fades do.
+        if (!now) pace = clockOf(t);
         carry(t, t.long, 0, Math.min(0, velocity), land);
     }
 
@@ -547,6 +591,14 @@ export function useAway(o: AwayOptions): Away {
         if (state !== "waits") {
             if (plain.length || !document.timeline || !rest) return;
             const v = cuts[0]?.state();
+            if (o.sized?.()) {
+                // Its sides keep their distance from the cut, so what a finger holds stays under it.
+                // No fade goes by the size, so none is played again.
+                if (!trip || !v) return;
+                rest = lay(plate);
+                carry({ ...trip, laid: rest }, v.value, 0, v.velocity, land);
+                return shade();
+            }
             if (o.target) {
                 // What is cut with the plate is laid: it joins the trip, or gives it a new end.
                 const b = home(rest);
@@ -570,7 +622,7 @@ export function useAway(o: AwayOptions): Away {
             // Its body is not there yet: the dim comes in, so the page shows that the press took.
             if (!early && document.timeline) {
                 early = true;
-                for (const el of o.behind?.() ?? []) el?.animate([{ opacity: 0 }, { opacity: 1 }], FADE);
+                for (const el of o.behind?.() ?? []) el?.animate([{ opacity: 0 }, { opacity: whole() }], FADE);
             }
             return;
         }
@@ -590,6 +642,7 @@ export function useAway(o: AwayOptions): Away {
             return still(true, land);
         }
         full = t.long;
+        pace = clockOf(t);
         dress(plate);
         fade(full, 0, 0);
         carry(t, t.long, 0, 0, land);
@@ -608,6 +661,7 @@ export function useAway(o: AwayOptions): Away {
         const flying = trip && cuts[0] ? { trip, ...cuts[0].state() } : null;
         const seen = fades[0]?.state();
         state = "closes";
+        led = false;
         if (reduced() || plain.length) return still(false, gone);
         // On its way out of what was pressed, it goes back by the same way.
         if (flying && seen && (flying.trip.home || slides) && flying.trip.rests) {
@@ -623,6 +677,7 @@ export function useAway(o: AwayOptions): Away {
         if (!t) return still(false, gone);
         const was = full;
         full = t.long;
+        pace = clockOf(t);
         if (!back) {
             // Its origin is gone: it leaves by its edge, and what was pressed comes back.
             slides = true;
@@ -635,8 +690,46 @@ export function useAway(o: AwayOptions): Away {
         fade(seen ? (seen.value / was) * full : 0, full, 0);
         carry(t, 0, t.long, 0, gone);
     }
+    function hand(out: boolean): void {
+        if (!o.plate() || !present.value) return;
+        run++;
+        cancelAnimationFrame(watching);
+        const el = origin;
+        if (el && !document.timeline) lendGlass(el, !out);
+        else if (el) {
+            const from = getComputedStyle(el).opacity;
+            if (own.has(el)) {
+                // While the plate opens, its fade is the first of them.
+                fades.shift()?.animation.cancel();
+                undress(el);
+            }
+            lendGlass(el, false);
+            const back = el.animate([{ opacity: from }, { opacity: out ? ownOpacity : 0 }], { duration: FADE, fill: "forwards" });
+            void back.finished.then(
+                () => {
+                    if (el === origin && (state === "opens" || state === "rests")) lendGlass(el, true);
+                    back.cancel();
+                },
+                () => {},
+            );
+        }
+        led = !out;
+        // A cut that is still opening goes on over the plate, whoever moves it.
+        if (out) return void (state = "closes");
+        const v = cuts[0]?.state();
+        state = trip && v && v.value > 1 ? "opens" : "rests";
+        if (state === "opens") carry(trip!, v!.value, 0, v!.velocity, land);
+        else strip();
+    }
+    function rested(): void {
+        if (!led) return;
+        led = false;
+        // With its cut still opening, that is the end (`land`).
+        if (state === "rests") o.landed?.();
+    }
     function end(): void {
         run++;
+        led = false;
         cancelAnimationFrame(watching);
         for (const p of [...cuts, ...fades]) p.animation.cancel();
         for (const a of plain) a.cancel();
@@ -647,5 +740,5 @@ export function useAway(o: AwayOptions): Away {
         present.value = false;
     }
     onScopeDispose(end);
-    return { present, begin, laid, close, end };
+    return { present, begin, laid, close, hand, rested, end };
 }

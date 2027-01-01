@@ -2,7 +2,7 @@
 
 ## 12.0.0 — not yet dated
 
-A major on 11.7.0: the look is 11.7.0's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
+A major on 11.8.0: the look is 11.8.0's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
 
 ### The dock
@@ -303,13 +303,12 @@ Known faults:
 - **`text-sm` and `text-xs` are Tailwind's again**, 14px and 12px. Glass's theme cleared both, so the classes did nothing and the text kept its parent's size.
 - **`--control-pill-h` is `--control-h-md`**, beside `--control-h-sm` and `--control-h-lg`. An element that wears `input-bar` is 40px tall, from 36.
 - **The scroll latch takes a `foot`**: the height of a bar stuck at the foot of the page, as `inset` is the top bar's. A unit under that bar is out of view. It is 0 by default.
-- **`PopoverContent` takes `collisionPadding`**, as `TooltipContent` does: how far it keeps from the screen's edges, one number or one a side. It is 16 by default, which is what it kept.
 
 ### Sheets
 
 - **`side` takes `start` and `end`** in place of `left` and `right`, so in a right-to-left page a
   Sheet comes from the other edge. The default is `end`, the right edge of a left-to-right page. A
-  Sheet opens, is dragged and closes as it did in 11.7.0.
+  Sheet opens, is dragged and closes as it did in 11.8.0.
 - **An overlay opened inside a web component keeps its look in a native popover or dialog.** Where
   the box is part of another component, or is the component itself, the overlay is drawn with the
   button that opened it, in the shadow tree where glass's stylesheet is. It lost its plate, or could
@@ -400,6 +399,45 @@ box holds it.
 - **Removed:** `--z-fullscreen` and `--z-index-fullscreen` (the `z-fullscreen` utility),
   `useSpringMount` with its types `SpringPreset`, `UseSpringMountOptions` and
   `SpringMountRef`, and the `vReveal` directive.
+## 11.8.0 — 2027-01-01
+
+A minor on 11.7.0. Nothing is removed or renamed.
+
+- **A bigger move takes longer.** What grows from what was pressed landed in 267 ms however far it went. Its time now
+  follows the edge that goes farthest: 227 ms up to 395px, 241 at 500, 267 at 756, 303 at 1250 and 334 from 1846px on,
+  and the way back follows the same rule. A plate that rests away from what was pressed is home in
+  seven tenths of that, as it was in seven tenths of 267. It holds for `grow` and `origin` on a `Popover`, a `DropdownMenu`, a `Select`, a
+  `Dialog`, a Sheet in it and an `ExpandableContainer`. What fades on the way keeps time with it, and a press in flight
+  still turns the plate round from where it is, at the speed it has. Reduce Motion is a fade of 150 ms, as before, and a
+  dock's own fold is as it was. `playSpring` takes a `pace`, how many times its spring's own time it takes.
+- **A Sheet with `detents` can grow from what was pressed.** Give its `Dialog` an `origin`, or `grow`, as for a Sheet
+  without stops. It opens out of that box to the stop it opens at and goes back into it from any stop, by its close,
+  Escape, a press outside or `open` set to false, and it emits `settle`. At rest the stops, the drag, the keyboard and
+  the scrim are as they were, and a finger can take it while it's still growing. A drag down past the last stop still
+  leaves by the foot, at the finger's speed. If the origin is gone at the close, the sheet slides to its edge. In 11.7
+  `origin` and `grow` did nothing on a Sheet with `detents`: if you set either and want the slide, take it off.
+- **A Sheet held still and let go stays.** A finger that moved fast, stopped and then lifted still threw a Sheet with
+  `detents` at its last speed, in some browsers right off the screen. After 80 ms without a move it goes to the nearest stop.
+- **Words don't jump when a panel is turned round in flight.** Pressed again on its way, a growing panel's fades
+  stepped by up to a fifth of their strength in one frame. They go on from where they are.
+- **A range rings one thing.** Reached with Tab, a range drew a ring round the handle and a second round the whole track,
+  and on a site whose track has square corners the second was a box. Only the handle is ringed now, at
+  rest, in the expanded view and under forced colours. A Slider with one value rings its track as before. So does a
+  range with `:knob="false"`, which draws no handle, and it still rings the end the keys move. A rule of yours that
+  took the track's outline off a range can go.
+- **A Slider has room over its track for a distribution: the `plot` slot is new.** What you put in it stands over the
+  band, and its left and right edges are the centres of the knobs at the track's two ends, so a bar at 50% is over a
+  knob at 50%. Set its height with `--slider-plot-height`, 2.5rem unless you do. It gets the Slider's `values`, on every
+  frame of a drag, so you can dim the bars outside them. Draw the least value at the left: it turns with the track under
+  `inverted` and right to left. A press on it does nothing and a screen reader skips it. It stays where it is while the
+  Slider is in use, clear of the grown track, and `valueText`'s readout stands above it. It's a horizontal Slider's:
+  `orientation="vertical"` and `variant="spectrum"` draw none.
+- **`collisionPadding` is a prop of `PopoverContent`, `DropdownMenuContent` and `SelectContent`**, as it was of
+  `TooltipContent`: how far the panel keeps from the window's edges, in px, one number or one per side. The default is
+  the 16 it was. A popover and a menu took it before, untyped; a Select dropped it. A popover or a menu with `grow`
+  lies over its trigger and keeps the trigger's own distance, up to 16px. A Select with `grow` lays its chosen row over
+  the value and keeps 16px, and none of the placement props moves it.
+
 ## 11.7.0 — 2026-12-31
 
 A small minor on 11.6.1. Nothing is removed or renamed.

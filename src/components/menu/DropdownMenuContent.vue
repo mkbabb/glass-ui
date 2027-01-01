@@ -62,7 +62,7 @@ const placementProps = computed(() =>
         ? {
               alignOffset: props.alignOffset,
               avoidCollisions: true,
-              collisionPadding: OVERLAY_EDGE,
+              collisionPadding: props.collisionPadding ?? OVERLAY_EDGE,
           }
         : placementOf(props, layer.gap.value),
 );

@@ -15,6 +15,10 @@
 // holds it, and on a rung change, where the box takes a new size. The engine on its own,
 // with no box handed to it, runs the same path through the scalar on the page's frames.
 //
+// A SHEET THAT GROWS out of what was pressed (`SheetSlide.grows`) has neither slide. The box
+// stands at its stop from the first frame and `_shared/overlay/grow-away.ts` uncovers it and
+// takes it back; the rungs, the drag and a release past the last of them stay the engine's.
+//
 // THE SCRIM'S FLOOR. Below it the scrim scales with the scalar down to 0, so it fades
 // in as the sheet comes in and out as it leaves. Coming in it is the lowest rung, until
 // the box first reaches it; leaving it is the lower of that rung and where the box
@@ -159,6 +163,10 @@ export interface SheetSlide {
     scrim: (t: number, floor: number) => number;
     /** A node in the tree the sheet is drawn in, where the fade's clock is read. */
     within?: () => Node | null;
+    /** The sheet opens out of what was pressed and closes into it, by its caller. */
+    grows?: () => boolean;
+    /** A sheet that grows, asked for again while it slid out, is back at its stop. */
+    arrived?: () => void;
 }
 
 /** The engine with the sheet's slide, and the scrim's floor: below it the scrim scales
@@ -166,6 +174,11 @@ export interface SheetSlide {
  *  the floor. */
 export interface SheetSlideReturn extends UseSheetDetentsReturn {
     floor: Readonly<Ref<number>>;
+    /** Whether this close, or this open, is the engine's own in a sheet that grows: a release
+     *  toward the edge, or a slide that is running. */
+    slides(): boolean;
+    /** A sheet that grows is back in what was pressed: let the box go. */
+    drop(): void;
 }
 
 /** Controls own their gestures; a drag never starts on one. A slider is a control
@@ -209,6 +222,8 @@ function onSelect(event: Event, sheet: EventTarget | null): boolean {
  *  of it the press is a tap: the sheet holds its rung and takes no pointer capture, so the
  *  click reaches what was pressed (a label, a row, a cell) under a mouse, a pen or a finger. */
 const DRAG_SLOP_PX = 6;
+/** A release this long after the finger's last move is one from still, ms. */
+const HELD_MS = 80;
 
 /** Toward-open is a sign on one axis; a `bottom` sheet opens as the pointer rises. */
 function axisCoord(side: SheetEdge, event: PointerEvent): number {
@@ -341,8 +356,9 @@ export function useSheetSlide(
         return spring;
     }
 
-    function onFrame(value: number) {
+    function onFrame(value: number, { settled }: SpringProgress) {
         t.value = value;
+        if (settled) arrive();
     }
     const steps = frameLoop(() => spring, onFrame);
 
@@ -529,6 +545,7 @@ export function useSheetSlide(
             t.value = at;
             const rung = seatedRung();
             if (Math.abs(rung - at) > 1e-3) settle(rung, "rung");
+            else arrive();
             return;
         }
         // The close's keyframes hold their last frame until they are lifted. The plate and
@@ -675,6 +692,48 @@ export function useSheetSlide(
         return fadeTo === 0 || (travel !== null && travel.to === 0);
     }
 
+    // A release toward the edge has asked the host to close.
+    let flung = false;
+    const moving = () => travel !== null || pending !== null || fadeTo !== null;
+    const slides = () => flung || moving();
+    const grows = () => sheet?.grows?.() ?? false;
+
+    // It is on its way back to a stop, by the slide, by the rung leg or by the fade.
+    let arriving = false;
+    function arrive() {
+        if (!arriving || dragging.value || moving()) return;
+        arriving = false;
+        sheet?.arrived?.();
+    }
+    const shown = () => {
+        opacity.value = null;
+        arrive();
+    };
+
+    /** A sheet that grows stands at its stop at once; one turned round on its way back goes on
+     *  to its stop from where it stands. */
+    function stand(rung: number) {
+        clearFade();
+        stopSlide();
+        seatFloor(0);
+        held.value = null;
+        if (t.value > 1e-4 && Math.abs(t.value - rung) > 1e-3) settle(rung, "rung");
+        else t.value = rung;
+    }
+
+    /** It holds where it stands while it goes back into what was pressed. */
+    function hold() {
+        steps.stop();
+        spring?.dispose();
+        spring = null;
+        leg = null;
+    }
+
+    function drop() {
+        gone();
+        seatFloor(lowest());
+    }
+
     /** The end of a faded close: the scalar goes to 0 and the mount is released. */
     function gone() {
         stopSlide();
@@ -728,12 +787,13 @@ export function useSheetSlide(
      * it fades in and out on its open and close.
      */
     function springBack() {
+        flung = false;
         const rung = seatedRung();
         const faded = fade(0, () => {
             if (!open.value) return gone();
             if (dragging.value) return clearFade();
             settle(rung, "rung");
-            if (!fade(1, () => (opacity.value = null))) clearFade();
+            if (!fade(1, shown)) clearFade();
         });
         if (faded) steps.stop();
         else settle(rung, "rung");
@@ -806,6 +866,7 @@ export function useSheetSlide(
     /** The press has moved past the slop: from here it is the sheet's drag, measured from
      *  the press, so the point pressed stays under the finger. */
     function beginDrag(event: PointerEvent) {
+        flung = false;
         takeOver();
         steps.stop();
         dragging.value = true;
@@ -844,6 +905,8 @@ export function useSheetSlide(
         releaseDrag();
         // A press that never moved past the slop was a tap: the sheet stays where it was.
         if (!dragged) return;
+        // A finger that stopped and was held there throws nothing: its last move's speed is old.
+        if (event.timeStamp - lastTime > HELD_MS) velocity = 0;
         // The throw coasts on the register that will catch it, tempo-scaled with it —
         // so a consumer who slows the library slows the fling by the same factor.
         const row = springPreset(LEG_PRESET.rung);
@@ -861,6 +924,7 @@ export function useSheetSlide(
         if (target === 0) {
             // The host answers the close: kept, the open edge runs the leave; refused, the
             // sheet springs back from where the finger left it to the rung it left.
+            flung = true;
             requestClose();
             if (open.value)
                 void nextTick(() => {
@@ -894,13 +958,16 @@ export function useSheetSlide(
                 tempo = motionTempo();
                 const rung = seatedRung();
                 if (rung > 0) detent.value = rung;
+                flung = false;
+                if (grows() && !moving()) return stand(rung);
+                arriving = grows();
                 // A reopen during the close turns from where the box is, at its size, and
                 // keeps the close's floor; a sheet that comes in from its edge takes the
                 // lowest rung for its floor.
                 const now = sliding();
                 if (!now && t.value <= 1e-4) seatFloor(lowest());
                 const at = now ? (held.value ?? rung) : rung;
-                if (fade(1, () => (opacity.value = null)) || at <= 0) {
+                if (fade(1, shown) || at <= 0) {
                     stopSlide();
                     steps.stop();
                     held.value = null;
@@ -911,8 +978,10 @@ export function useSheetSlide(
                 slide(1, now ? now.value / at : 0, now ? now.velocity / at : 0, at);
                 return;
             }
+            arriving = false;
             if (!present.value) return;
             releaseDrag();
+            if (grows() && !slides()) return hold();
             if (t.value === 0 && !travel && !pending && fadeTo === null) {
                 stopSlide();
                 clearFade();
@@ -976,5 +1045,5 @@ export function useSheetSlide(
         floorSpring = null;
     });
 
-    return { t, size, opacity, floor, present, dragging, snapTo, onPointerdown };
+    return { t, size, opacity, floor, present, dragging, snapTo, onPointerdown, slides, drop };
 }
