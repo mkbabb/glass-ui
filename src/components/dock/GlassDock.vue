@@ -273,10 +273,10 @@ const {
     statusEl,
     orientation,
     capsuleEl,
-    carry: useDockScroll(fullEl, () => orientation.value === "vertical"),
+    carry: { ...useDockScroll(fullEl, () => orientation.value === "vertical"), over: () => glass.again() },
 });
 /* What crosses a navigation run as its `aria-current` moves (run.css). */
-const choosing = useDockRunMark(fullEl, markEl, () => lens.follow());
+const { travels: choosing, ride } = useDockRunMark(fullEl, markEl, () => lens.follow());
 
 const isTransitioning = ref(false);
 const dockId = `glass-dock-${useId()}`;
@@ -375,6 +375,7 @@ const glass = useDockGlass({
     reduced: () => reducedMotion.value,
     moving: isTransitioning,
     port,
+    sent: ride,
 });
 watch(reducedMotion, (reduced) => reduced && glass.finish());
 const outerCurrentLayer = ref<string>(visualExpanded.value ? "full" : "summary");

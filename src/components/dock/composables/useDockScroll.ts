@@ -48,7 +48,13 @@ export function useDockScroll(run: Ref<HTMLElement | null>, vertical: () => bool
             if (stop) put(at(), "instant");
             end();
         },
-        seat: (to) => (end(), put(to, "instant")),
+        seat(to) {
+            const ran = stop !== null;
+            end();
+            put(to, "instant");
+            // Chromium adds what its smooth scroll did since the last frame to an offset written inside it.
+            if (ran) requestAnimationFrame(() => void (!stop && Math.abs(at() - to) >= 0.5 && put(to, "instant")));
+        },
         travels: () => stop !== null,
     };
 }

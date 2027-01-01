@@ -374,9 +374,9 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
     it("the anchor centres the seat in the port, and the occlusion reads its layout box", () => {
         const js = read(`${DOCK}/composables/useDockRun.ts`);
         const centre = /function centreFor[\s\S]*?\n {4}\}/.exec(js)?.[0] ?? "";
-        expect(centre).toMatch(/box\.left \+ box\.width \/ 2 - \(port\.left \+ port\.width \/ 2\)/);
-        expect(centre).toMatch(/box\.top \+ box\.height \/ 2 - \(port\.top \+ port\.height \/ 2\)/);
-        expect(centre).toMatch(/rtl \? \[-max, 0\] : \[0, max\]/);
+        expect(centre).toMatch(/\(start \+ end - laidLength\(run, v\)\) \/ 2/);
+        expect(centre).toMatch(/\[lo, hi\] = rangeOf\(run\)/);
+        expect(js).toMatch(/=== "rtl" \? \[-max, 0\] : \[0, max\]/);
         expect(js).not.toMatch(/scrollPaddingInlineStart/);
         const occluded = /function occluded[\s\S]*?\n {4}\}/.exec(js)?.[0] ?? "";
         expect(occluded).toMatch(/extentOf\(run, seat\)/);

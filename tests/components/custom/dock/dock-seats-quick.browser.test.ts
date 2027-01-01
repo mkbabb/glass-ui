@@ -4,7 +4,8 @@ import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildPage, launch } from "../../presentations/harness";
 
-type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]> } };
+type Step = { at: number; seats?: string[]; chosen?: string };
+type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]>; follow(steps: Step[]): Promise<{ step: number; off: number; mark: number; scrolled: number[] }> } };
 
 let browser: Browser;
 let page: Page;
@@ -72,4 +73,24 @@ it("a row that scrolls moves no seat as its seats change, and comes to rest on i
         return seat!.left + seat!.width / 2 - run!.left - run!.width / 2;
     });
     expect(Math.abs(off)).toBeLessThan(1.5);
+}, 30_000);
+
+const every = ["Inbox", "Drafts", "Plan", "Maps", "Notes", "Team", "Files", "People"];
+const but = (...names: string[]) => every.filter((name) => !names.includes(name));
+it.each<[string, string[], Step[]]>([
+    ["the last is chosen as two leave", every, [{ at: 0, seats: but("Notes", "Team"), chosen: "People" }]],
+    ["one is chosen 60 ms before two join", but("Inbox", "Drafts"), [{ at: 0, chosen: "Team" }, { at: 60, seats: every }]],
+    ["two join 60 ms before one is chosen", but("Inbox", "Drafts"), [{ at: 0, seats: every }, { at: 60, chosen: "Team" }]],
+    ["the last is chosen 60 ms before two leave", every, [{ at: 0, chosen: "People" }, { at: 60, seats: but("Notes", "Team") }]],
+    ["two leave 60 ms before the last is chosen", every, [{ at: 0, seats: but("Notes", "Team") }, { at: 60, chosen: "People" }]],
+])("a row that scrolls goes to its new seat in one travel: %s", async (_, from, steps) => {
+    const follow = (steps: Step[]) => page.evaluate((steps) => (window as unknown as Fixture).fixture.follow(steps), steps);
+    await follow([{ at: 0, seats: from, chosen: "Plan" }]);
+    const { step, off, mark, scrolled } = await follow(steps);
+    console.log(_, Math.round(step), off, mark, scrolled.map(Math.round).join(" "));
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(50);
+    expect(off).toBeLessThan(1.5);
+    // The chosen mark goes with its seat, and is on it as it lands.
+    expect(mark).toBeLessThan(2);
+    expect(threw).toEqual([]);
 }, 30_000);

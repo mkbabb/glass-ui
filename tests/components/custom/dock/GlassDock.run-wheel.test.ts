@@ -25,6 +25,10 @@ function mountRun(orientation: "vertical" | "horizontal") {
         Object.defineProperty(run, size, { configurable: true, get: () => content });
         Object.defineProperty(run, client, { configurable: true, get: () => port });
         Object.defineProperty(run, scroll, { configurable: true, get: () => pos, set: () => {} });
+        // The range is read from the seats as they are laid: the first and the last here span the content.
+        const seats = [...run.querySelectorAll("button")];
+        for (const [seat, at] of [[seats[0]!, 0], [seats.at(-1)!, content - 40]] as const)
+            seat.getBoundingClientRect = () => (orientation === "vertical" ? new DOMRect(0, at - pos, 40, 40) : new DOMRect(at - pos, 0, 40, 40));
     };
     const wheel = (delta: number) => {
         const event = new WheelEvent("wheel", {

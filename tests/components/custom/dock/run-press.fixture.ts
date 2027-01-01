@@ -38,6 +38,7 @@ export function mount(): void {
         },
         halt: stop,
         travels: () => false,
+        over: () => false,
         seat(to: number) {
             stop();
             if (run) run.scrollLeft = to;
