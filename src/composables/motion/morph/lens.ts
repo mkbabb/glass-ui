@@ -367,6 +367,9 @@ export function createLens(o: LensOptions): Lens {
         }
         const fades: Animation[] = [];
         const shifts: Animation[] = [];
+        // Laid over the lens's own shift, or as the row plays it where the lens has none. WebKit
+        // plays an added shift on the page's own clock, behind the row's.
+        const carried = getComputedStyle(lens).translate !== "none";
         for (const a of row.flatMap((el) => el.getAnimations())) {
             if (!(a.effect instanceof KeyframeEffect)) continue;
             const frames = a.effect.getKeyframes();
@@ -374,7 +377,7 @@ export function createLens(o: LensOptions): Lens {
                 if (!frames.every((f) => name in f)) continue;
                 const mine = lens.animate(
                     frames.map((f) => ({ [name]: f[name], offset: f.computedOffset, easing: f.easing })),
-                    { ...a.effect.getTiming(), fill: "both", composite: name === "translate" ? "add" : "replace" },
+                    { ...a.effect.getTiming(), fill: "both", composite: name === "translate" && (carried || shifts.length > 0) ? "add" : "replace" },
                 );
                 if (a.startTime !== null) mine.startTime = a.startTime;
                 (name === "opacity" ? fades : shifts).push(mine);
