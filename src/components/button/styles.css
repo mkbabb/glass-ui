@@ -265,6 +265,8 @@
     /* Its fill is light already, so it steps toward a lighter honey, by more. */
     .button[data-emphasis="primary"]:where(.dark *):where(:not([data-tone="destructive"])) {
         --_button-step-ink: oklch(from var(--glass-capsule-warm) 0.95 0.09 h);
+        /* and disabled, its words stay the dark ones: the page's pale ink is lost on honey. */
+        --_button-off-ink: var(--background);
         --_button-hover-step: 0.22;
         /* Its words are dark, so one that is on can step as far again from there. On any other
            Button that step would take the words under 4.5:1. */
@@ -597,7 +599,7 @@
         /* 0.6 of the page's ink: at the shared 0.5 a disabled label read 2.6 to 3.1:1 on
            a light card or page, under the 3:1 that keeps it visible; at 0.6 it reads 3.1
            and up, still well under the 10:1 of a live one. */
-        --button-ink: oklch(from var(--foreground) l 0 h / 0.6);
+        --button-ink: oklch(from var(--_button-off-ink, var(--foreground)) l 0 h / 0.6);
         cursor: not-allowed;
     }
 
