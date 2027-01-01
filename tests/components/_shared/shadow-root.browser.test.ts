@@ -162,6 +162,21 @@ describe.each(CELLS)("at $width px, dark $dark", ({ width, dark }) => {
         );
     });
 
+    // The box a site names for its overlays is known a render late, and the portal moves there. A
+    // popover that is moved closes.
+    it.each(["dialog", "sheet", "detented"] as const)("a %s mounted open with its box is shown", async (scene) => {
+        const seen = await open(scene, { width, dark, motion: "no-preference" }, async (page) => {
+            await page.evaluate(() => (window as unknown as Win).fixture.show());
+            await page.waitForTimeout(900);
+            return page.evaluate(() => {
+                const el = (window as unknown as Win).fixture.q('[data-slot$="-content"]')!;
+                const { width, height } = el.getBoundingClientRect();
+                return width > 100 && height > 100;
+            });
+        }, "together");
+        expect(seen).toBe(true);
+    }, 30_000);
+
     it("a reveal from a second trigger lets the shown plate leave over frames", async () => {
         const reads = await open("reveal", { width, dark, motion: "no-preference" }, async (page) => {
             await page.evaluate(() => (window as unknown as Win).fixture.q('[data-testid="a"]')!.click());

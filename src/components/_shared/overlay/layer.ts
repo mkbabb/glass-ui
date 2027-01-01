@@ -278,16 +278,19 @@ export function useOverlayLayer(o: {
        fills it, and gone once the overlay has left it. */
     let box: HTMLElement | null = null;
     let tidy = (): void => {};
-    function boxIn(parent: ParentNode): HTMLElement {
+    function boxIn({ parent, slot }: Home, raise: boolean): HTMLElement {
         // Reopened as it leaves: it is still in there.
         if (box?.isConnected && box.parentNode === parent) return box;
         const made = document.createElement("div");
-        made.dataset.slot = "overlay-layer";
-        made.setAttribute(OVERLAY_HOST, "");
-        made.setAttribute("popover", "manual");
-        Object.assign(made.style, LAYER_STYLE);
+        if (slot) made.slot = slot;
+        if (raise) {
+            made.dataset.slot = "overlay-layer";
+            made.setAttribute(OVERLAY_HOST, "");
+            made.setAttribute("popover", "manual");
+            Object.assign(made.style, LAYER_STYLE);
+        } else made.style.display = "contents";
         parent.append(made);
-        showOnTop(made);
+        if (raise) showOnTop(made);
         const emptied = new MutationObserver(() => tidyMade());
         const tidyMade = (): void => {
             if (box === made && o.open()) return;
@@ -324,10 +327,15 @@ export function useOverlayLayer(o: {
             (o.portal?.() ?? true) &&
             host &&
             !host.hasAttribute(OVERLAY_HOST);
+        const home = host && !kept ? homeOf(holds(host, from) ? from : written, host) : null;
         const over = parent?.element();
         const above = over ? Number.parseInt(getComputedStyle(over).zIndex, 10) : Number.NaN;
         place.value = {
-            to: native ? boxIn(kept ?? host) : kept ? undefined : (host ?? undefined),
+            to: native
+                ? boxIn(home ?? { parent: kept!, slot: "" }, true)
+                : home?.slot
+                  ? boxIn(home, false)
+                  : (home?.parent as HTMLElement | undefined),
             z: !parent
                 ? `var(${rule.z})`
                 : `max(var(${rule.z}), calc(${Number.isNaN(above) ? parent.z() : above} + 1))`,
@@ -419,6 +427,34 @@ export function useOverlayLayer(o: {
 function markForNextRead(event: Event): void {
     const get = (): boolean => Reflect.deleteProperty(event, "defaultPrevented");
     Object.defineProperty(event, "defaultPrevented", { configurable: true, get });
+}
+
+/** Where in a native box an overlay goes, and the slot it takes there. */
+interface Home {
+    parent: ParentNode;
+    slot: string;
+}
+
+/**
+ * The place in `box` an overlay opened from `from` goes to, in the tree `from` is styled in:
+ * a stylesheet reaches one tree, and an element with a shadow root draws only the children
+ * it has a slot for. That is `box` where the two share a tree. Where a shadow root lies
+ * between, it is the outermost node of the opener's tree still inside the box, and there the
+ * slot that draws the way down to the opener, so the overlay is drawn wherever the opener is.
+ * An opener that is itself that node is a control, so the overlay goes beside it, in its slot.
+ */
+function homeOf(from: Node | null, box: HTMLElement): Home {
+    const root = from?.getRootNode();
+    if (!from || root === box.getRootNode() || box.hasAttribute(OVERLAY_HOST))
+        return { parent: box, slot: "" };
+    let at = from;
+    let below = from;
+    for (let n: Node | null = from; n && n !== box; n = around(n))
+        if (n !== at && n.getRootNode() === root) [below, at] = [at, n];
+    return {
+        parent: (at === from ? from.parentNode : (at as Node & ParentNode)) ?? box,
+        slot: (below as Element).slot ?? "",
+    };
 }
 
 /** Whether `at` is a raised box that doesn't hold the overlay: a native popover or dialog, or

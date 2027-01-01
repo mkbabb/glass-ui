@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watch, type CSSProperties } from "vue";
+import { injectConfigProviderContext } from "reka-ui";
 import { OVERLAY_HOST } from "./contract";
 import { LAYER_STYLE, raises, showOnTop, TOP_LAYER, useRaised } from "./layer";
 
@@ -22,6 +23,8 @@ import { LAYER_STYLE, raises, showOnTop, TOP_LAYER, useRaised } from "./layer";
  */
 const props = defineProps<{
     raised: boolean;
+    /** The box its portal puts it in, where that isn't the site's own (`teleportTo`). */
+    to?: HTMLElement;
     /** The toasts: on top again each time another layer is raised. Takes no place itself. */
     last?: boolean;
 }>();
@@ -35,6 +38,10 @@ function seat(node: unknown): void {
 }
 const order = useRaised(() => props.raised && !props.last);
 onMounted(() => seat(el));
+// A portal that learns its box late moves what it holds, and the browser closes a popover that
+// is moved: a Dialog or a Sheet open from its first render went unseen. It is shown again there.
+const site = injectConfigProviderContext(null);
+watch([() => props.to, () => site?.teleportTo?.value], () => seat(el), { flush: "post" });
 watch(
     raises,
     () => {

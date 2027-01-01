@@ -19,7 +19,7 @@ defineProps<{
 
 <template>
     <DialogPortal :to="to" :force-mount="forceMount">
-        <OverlayLayer v-if="present" :raised="raised">
+        <OverlayLayer v-if="present" :raised="raised" :to="to">
             <slot />
         </OverlayLayer>
     </DialogPortal>
