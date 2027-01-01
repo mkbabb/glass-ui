@@ -3,6 +3,18 @@
 `@mkbabb/glass-ui/popover`: a panel placed against its trigger, opened by a press or, with
 `trigger="hover"`, by a hover.
 
+## Its width
+
+A panel is as wide as its content, up to 21rem. `--overlay-inline-cap` on `PopoverContent` is that
+limit, so one that needs more sets it, and it still stops at the window's room:
+
+```vue
+<PopoverContent class="[--overlay-inline-cap:42rem]">…</PopoverContent>
+```
+
+Content with no width of its own (a field or a grid at `width: 100%`) takes a width on
+`PopoverContent` as well.
+
 ## The edge
 
 `collisionPadding` on `PopoverContent` is how far the panel keeps from the screen's edges,

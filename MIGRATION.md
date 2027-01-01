@@ -7,8 +7,21 @@ rename or import re-point per call site.
 
 ## 12.0.0
 
-From 11.8.0. There are no aliases: each removed name is gone, and each renamed one answers only to its new
-name.
+From 11.8.1. There are no aliases: each removed name is gone, and each renamed one answers only to its new
+name. Most of them fail without a word, so search your code for each part's old names as you come to it.
+
+**From an older 11, read these sections first, oldest first.** They need nothing to build; they say what will
+look different, and how to keep it.
+
+| You are on | Read first |
+|---|---|
+| 11.6.1, 11.7 or 11.8 | nothing: 11.7 and 11.8 ask a site for no change, and have no section here |
+| 11.6.0 | 11.6.1 |
+| 11.5 | 11.6.0, 11.6.1 |
+| 11.4 | 11.5.0, where light glass and a dark Card turn nearly solid and the corners get rounder, then 11.6.0 and 11.6.1 |
+| 11.0 to 11.3 | 11.4.0, then as from 11.4 |
+
+Where one of them gives a name to set, look for that name here before you write it: some have left since.
 
 ### Stylesheets: each part brings its own
 
@@ -137,10 +150,18 @@ name.
   const { buttonVariants } = await import("@mkbabb/glass-ui/button");
   ```
 
+- **If you or a preset of yours cut the bundle with `manualChunks`, look for `Circular chunk` in
+  the build's output.** A part's script now runs its stylesheet, so a part that only a barrel names,
+  and that Rollup would have dropped, can tie two of your chunks in a circle. Types, build and unit
+  tests all pass, and the page can be blank, with `Cannot access 'x' before initialization` in the
+  console. In any file your first page loads, import each name from its own path and never from the
+  package root (`@mkbabb/glass-ui`). `supportsScrollTimeline` and `supportsViewTimeline`, which only
+  the root had, are in `/motion-core` now.
+
 - **Stylesheets reached by a `dist/` path have moved.** A part has one sheet,
   `dist/styles/<part>.css`, exported as `@mkbabb/glass-ui/styles/<part>`. Where a script renders the part, delete the
   old import: the script brings the sheet, and a second copy is only weight. The foundation's
-  own files keep their paths, but for the two under `styles/glass/` in the table. A test or a
+  own files keep their paths, but for those in the table. A test or a
   script that reads one of these files off the disk follows the same table, and one that
   matches the text allows for the compiled form: an attribute's value has no quotes
   (`[data-side=bottom]`), and spaces may differ.
@@ -150,11 +171,13 @@ name.
   | `components/<part>/styles.css` | `styles/<part>.css` |
   | `components/card/scroll.css` | in `styles/card.css` |
   | `components/dock/styles/index.css`, `components/dock/styles/controls.css`, and each file under them | `styles/dock.css` |
-  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css` | `styles/tabs.css`; the two `glass-drag-*` classes are in the foundation, `styles/utilities.css` |
+  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css` | `styles/tabs.css`; `glass-drag-grabbable` and `glass-drag-lift` are in the foundation, `styles/utilities.css` |
   | `styles/glass/lens.css` | `styles/lens.css` |
   | `components/deck/styles/index.css`, and each file under it | `styles/deck.css` |
   | `components/chip/accent-tone.css`, `styles/glass/glass-chip.css` | `styles/chip.css` |
   | `styles/glass/liquid-fill.css` | `styles/progress.css` |
+  | the `.menu__label` rule in `styles/glass/overlay-plate.css` | `styles/menu.css` |
+  | `styles/tokens/property-regs-specular.css`, `styles/glass/grasp.css` | gone, with the tokens they declared |
   | `components/text-mark/text-mark.css` | `styles/text-mark.css` |
   | `components/dark-mode-toggle/dark-mode-toggle.css` | `styles/dark-mode-toggle.css` |
   | `components/_shared/menu/menu.css` | `styles/menu.css` |
@@ -176,14 +199,21 @@ name.
   its URLs pointing at files that were not copied; there is nothing left to defer. A page whose
   `Content-Security-Policy` listed `data:` for fonts can drop it.
 - **The stand-in faces have new names.** `"Plus Jakarta Sans Fallback"` is
-  `"Plus Jakarta Sans Fallback SF"`, `"… Segoe"`, `"… Roboto"` and `"… Arial"`, one for each
-  platform. A font stack that names the old one reads `var(--font-stack-text)` instead.
+  `"Plus Jakarta Sans Fallback SF"` and three more that end in `Segoe`, `Roboto` and `Arial`, one
+  for each platform. A font stack that names the old one reads `var(--font-stack-text)` instead.
 
 ### Package
 
 - **`@mkbabb/glass-ui/sidebar` is removed.** Its helpers live in the library's demo
   (`demo/stories/navigation/sidebar/`). Copy the ones you use: `useSidebarState.ts`,
-  `useTreeIndex.ts` and `types.ts` stand alone together.
+  `useTreeIndex.ts` and `types.ts` stand alone together. It exported `useSidebarState`,
+  `useSidebarFollow`, `useScrollTracker`, `useScrollTo`, `useClickDelegate`, `useLazyLoader`,
+  `useTreeIndex`, `buildTreeIndex`, `isActive`, `isInActiveChain`, and the types
+  `UseSidebarStateOptions`, `GenericSidebarState`, `SidebarState`, `SidebarSection`,
+  `SidebarIndexEntry`, `SidebarFollowOptions`, `ScrollTrackerOptions`, `ScrollToOptions`,
+  `ClickDelegateOptions`, `LazyLoaderOptions`, `TreeNode` and `TreeIndexEntry`.
+- **The `@mkbabb/keyframes.js` peer is `^6.6.1`**, as it has been since 11.4.0. From 11.3 or earlier, raise it in
+  the same install, or npm stops with `ERESOLVE`.
 - **The peers change.** `tw-animate-css` is no longer a peer: glass uses none of it, so its
   import and its dependency can go unless your own markup wears `animate-in` and its kin.
   `@vueuse/core` is a required peer. The `vue` peer is `^3.5.25`. `typescript` is an optional
@@ -219,7 +249,7 @@ name.
   | `--hm-band` | `--mark-band` |
   | `.hm`, `.hm[data-shape="highlight"]` in a rule | `.mark-underline`, `.mark-highlight` |
   | `.hm` in a test | `.mark-underline`, once the mark is at rest (below) |
-  | `.hm-ink`, `.hm-reveal` | gone. The mark is a text decoration, not a path |
+  | `.hm-mark`, `.hm-ink`, `.hm-reveal`, `.hm-guide`, `--hm-h`, `--hm-i`, `--hm-lead`, `--hm-reserve`, `--hm-wipe` | gone. The mark is a text decoration, not a path |
 
   Four things to check where you swap it:
 
@@ -391,8 +421,7 @@ name.
   the colour of its words fades in over its fill and under those words, and nothing shrinks. The
   layer is glass's own, so a Button, a Select or a Chip you have painted yourself still answers:
   your `background`, the shorthand too, leaves the press where it is, and there is nothing to
-  write. While a part is pressed it carries `data-glass-press`, for at least 120 ms so a tap is seen.
-  A dock's seats answer by their own fill. The layer is the colour of the words, so a
+  write. A dock's seats answer by their own fill. The layer is the colour of the words, so a
   control under `color: transparent` or `display: contents` shows none.
 
 - **That layer is the part's `::before`.** If you draw something there, on a Button, a Select's
@@ -429,18 +458,19 @@ name.
   .mine:active { background-color: color-mix(in oklab, var(--foreground) 12%, transparent); }
   ```
 
-- **`data-glass-press` on a part of glass's reads as a press**, whatever its value.
-
 - **A control of your own built from `chipVariants({ interactive: true })` presses as a Chip
   does.** Take `tap-squish` off it and write nothing in its place. One that is chosen shows it by
   its band, which wants `data-selectable` beside its `data-state="on"`.
 
 - **`useLiquidPress` is removed from `@mkbabb/glass-ui/motion`**, with its types
-  `UseLiquidPressOptions` and `UseLiquidPressReturn`. Delete the call, its `handlers` and its
-  `pressStyle`, and give the element an `:active` fill as above.
+  `UseLiquidPressOptions` and `UseLiquidPressReturn` and the `--press-t` it wrote. Delete the call, its
+  `handlers` and its `pressStyle`, and give the element an `:active` fill as above. A box with controls in
+  it is `:active` while one of them is pressed, too: write
+  `.mine:active:not(:has(:is(button, a, input):active))` for the box alone.
 
-- **The light that followed the pointer is gone.** Its strength has been 0 since 11.5.0. Delete the
-  directive, the calls and any rule that set one of its tokens:
+- **The light that followed the pointer is gone**: `vSpecular`, `createSpecularWriter`,
+  `useSpecularTracking`, and the types `SpecularWriter` and `UseSpecularTracking`. Its strength has been 0
+  since 11.5.0. Delete the directive, the calls and any rule that set one of its tokens:
 
   ```diff
   - import { useSpecularTracking, vSpecular } from "@mkbabb/glass-ui";
@@ -450,23 +480,21 @@ name.
 
 | Removed | Write |
 |---|---|
-| `tap-squish` | nothing; an `:active` fill where the element had no other answer |
 | `--scale-press` | nothing; the literal `0.96` where you mean to keep a press scale of your own |
 | `--scale-press-sm` | nothing; the literal `0.97`, as above |
 | `--scale-press-dock` | nothing |
-| `useLiquidPress` | an `:active` fill |
-| `vSpecular`, `createSpecularWriter`, `useSpecularTracking`, and the types `SpecularWriter` and `UseSpecularTracking` | nothing |
 | `.glass-specular-track`, `styles/glass-specular-track.css` | nothing |
-| `--glass-specular-size`, `-x`, `-y` | nothing |
-| `--glass-specular-intensity-rest`, `-hover`, `-active` | nothing |
-| `--specular-x`, `--specular-y`, `--specular-intensity` | nothing |
+| `--glass-specular-size`, `--glass-specular-core`, `--glass-specular-disc` | nothing |
+| `--glass-specular-intensity-rest`, `--glass-specular-intensity-hover`, `--glass-specular-intensity-active` | nothing |
+| `--specular-x`, `--specular-y`, `--specular-intensity`, `--mouse-x`, `--mouse-y` | nothing |
 | `--dock-control-specular-size` | nothing |
+| `.glass-grasp-carrier`, `data-grasp`, `--glass-grasp-radius`, `--glass-grasp-rest-filter`, `--glass-saturate-grasp` | nothing: a held plate of yours that mounted the two carriers sets its own `backdrop-filter` |
 
 ### The press mark has the library's prefix
 
 `data-press` is `data-glass-press`. Glass still writes it, empty, on the part under a press and takes it
-off 120 ms after the press began or when it ends, whichever is later. `data-held` and `data-engaged` keep
-their names.
+off 120 ms after the press began or when it ends, whichever is later. On a part of glass's it reads as a
+press whatever its value. `data-held` and `data-engaged` keep their names.
 
 ```diff
 - .my-row [data-slot="button"][data-press] { … }
@@ -474,7 +502,7 @@ their names.
 ```
 
 Find each with `rg 'data-press\b(?!-)' -P`. A Button and a dock's seat wrote `data-press-armed` as well, a Button
-`data-pressing`, and neither is written now: read `data-glass-press` there. A `data-press` of your own needs no other name now.
+`data-pressing`, and neither is written now: read `data-glass-press` there. A `data-press` of your own can keep its name.
 
 ### Collapsible and Accordion
 
@@ -544,6 +572,7 @@ Find each with `rg 'data-press\b(?!-)' -P`. A Button and a dock's seat wrote `da
 | `--reka-accordion-content-height` | nothing, as above |
 | `--reka-accordion-content-width` | nothing, as above |
 | `--disclosure-content-size` | nothing |
+| `.configurator-layer-region` | `.disclosure-content-body`, in the section |
 
 ### Words on glass
 
@@ -609,6 +638,10 @@ Find each with `rg 'data-press\b(?!-)' -P`. A Button and a dock's seat wrote `da
   `--constellation-warp-zeta`. `ConstellationWarpConfig` is `{ spring }`, a spring preset's
   name, where it was `{ response, zeta }`. The default is `world`: still no overshoot, and a
   warp lands in about 0.45 s where it took 0.51.
+
+- **`Constellation`'s `backgroundInteractive` is removed.** Delete it, `background-interactive` in a template:
+  a field answers the page's pointer by `pointerReactive`, which is on unless you turn it off. It also kept
+  `warpOnClick` and `gravityWell` from taking a press, so where you set it beside one of those, delete that too.
 
 ### Fields and editors
 
@@ -676,7 +709,7 @@ Find each with `rg 'data-press\b(?!-)' -P`. A Button and a dock's seat wrote `da
 
   | Where your port | Write |
   |---|---|
-  | fills a plate to its edge, or has a neighbour closer than the feather | `margin-inline: 0` on an `x` port, `margin-block: 0` on a `y` port. Its content rests one feather further in |
+  | fills a plate to its edge, or has a neighbour closer than the feather | `margin-inline: 0` on an `x` port, `margin-block: 0` on a `y` port. The feathers' room is then inside the plate: its content rests one feather further in, a card that fits its content is two feathers taller, and a list in a card or a popover of a set height shows a row less. Take that much off the card's own padding, or off the feather: `--fade-scroll-width: 0.5rem` |
   | has a height or width of 100% (`h-full`, `w-full`) on the axis it scrolls, in a plate that clips | that margin of 0 and `box-sizing: border-box`; without both, the plate cuts the feather off |
   | stands in a plate that clips closer than the feather is wide, such as a `ConfiguratorLayer`'s body (8 px) | `--fade-scroll-width` on the port, set to that room: `0.5rem` |
   | sets padding of its own on the axis it scrolls | that padding on the content; or keep it at `--fade-scroll-width` or more, with the margin at 0. Over less, the feather stops where the padding does |
@@ -740,7 +773,7 @@ Find each with `rg 'data-press\b(?!-)' -P`. A Button and a dock's seat wrote `da
   |---|---|
   | `.scroll-reveal--inline`, `.scroll-cascade--inline`, `.scroll-cascade--columns` | `v-latch` on each unit |
   | `--scroll-cascade-rise` | `--scroll-reveal-rise` (6 px), the latch's rise |
-  | `--scroll-reveal-range-end`, `--scroll-cascade-range-end`, `--scroll-cascade-column-stagger` | delete them |
+  | `--scroll-reveal-range-end`, `--scroll-cascade-range-end`, `--scroll-cascade-column-stagger`, `--col` | delete them |
   | `--ease-scroll-spring` | `--spring-world`, the curve it named |
 
 ### Corners
@@ -761,6 +794,7 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
   | `--radius-badge`, `rounded-badge` | `min(var(--radius-control), var(--radius-pill))` |
   | `--radius-panel`, `rounded-panel` | `var(--radius-surface)`, `rounded-surface` |
   | `--radius-dialog`, `rounded-dialog` | `calc(var(--radius-surface) + var(--radius-mark))` |
+  | `--corner-shape-bigdock`, `.shape-card`, `.shape-pill`, `.shape-rounded` | nothing |
 
   **A line that set one of them does nothing now.** Where the role you set gives the same number,
   delete it. To give one part a corner of its own, put the class on the part
@@ -786,7 +820,8 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
   | `rounded` | 10 px | 4 px | `rounded-[10px]` |
   | `rounded-xs`, `--radius-xs` | 4 px | 2 px | `rounded-sm`, `4px` |
   | `rounded-lg`, `--radius-lg` | 10 px | 8 px | `rounded-[10px]`, `10px` |
-  | `rounded-sm`, `-md`, `-xl`, `-2xl`, `-3xl` | 4, 6, 12, 16 and 24 px | the same | |
+  | `rounded-sm`, `rounded-md`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, and `--radius-sm`, `--radius-md`, `--radius-xl`, `--radius-2xl`, `--radius-3xl` | 4, 6, 12, 16 and 24 px | the same | |
+  | those five, where `<html>` is not 16 px or `--ui-base-size` is set | on glass's base size | on `rem` | `@theme { --radius-sm: 4px; --radius-md: 6px; --radius-xl: 12px; --radius-2xl: 16px; --radius-3xl: 24px; }` |
   | `--shadow-sm` | clear | Tailwind's | `--glass-shadow-wash` |
   | `--shadow-md` | clear | Tailwind's | `--glass-shadow-quiet` |
   | `--shadow-lg` | clear | Tailwind's | `--glass-shadow-resting` |
@@ -801,7 +836,7 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 
   Setting one of these sizes no longer moves a glass part.
   `--shadow-md` on a `.switch` set
-  its thumb's shadow; that line is `--glass-shadow-quiet` now. A `--shadow-lg`, `-xl` or `-2xl` that you
+  its thumb's shadow; that line is `--glass-shadow-quiet` now. A `--shadow-lg`, `--shadow-xl` or `--shadow-2xl` that you
   set to give a Card, a menu or a Dialog its shadow back takes its name from the table.
 
 - **`Card` takes `pad` in place of `corner`.** The corner follows from it. The attribute is
@@ -814,15 +849,8 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 
 ### Options, tiles and strips
 
-| Removed | Write |
-|---|---|
-| `selected` on a `Card` | a `ToggleGroup` of tiles |
-| `--card-fill` | nothing; the tiles have their own fill |
-| `shape="cell"` on a `Chip` | `shape="cell"` on a `ToggleGroup` |
-| `glass-chip--cell` | nothing |
-
 - **`selected` is removed from `Card`**, with everything it brought: `role="option"`,
-  `tabindex="0"`, `aria-selected`, `data-selected`, the pointer, the fills and the press. A
+  `tabindex="0"`, `aria-selected`, `data-selected`, the pointer, the fills (`--card-fill`) and the press. A
   Card is never an option. Where a reader chooses one of a set, use a ToggleGroup of tiles,
   which has the roles, the arrow keys and the chosen look:
 
@@ -899,6 +927,9 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 - **`breakpoint`**, of SegmentedTabs' `responsive`, is removed. With `responsive` the strip
   is a Select while its own box is narrower than its tabs on one line, whatever the window's
   width. Take the option out and keep `responsive`. A strip that never had it is as it was.
+  Every tab is as wide as the widest, so eight short words and one long one ask for the room of nine
+  long ones. Where that folds a strip you want shown, set `grid-auto-columns: auto` on
+  `.segmented-tabs__port`.
 
   ```diff
   - <SegmentedTabs v-model="view" :options="views" :responsive="{ breakpoint: '900px' }" />
@@ -913,7 +944,19 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
   That box is a grid, and its columns are where its width comes from. Take a class that sets
   `display` (`flex`, `inline-flex`, `block`) off such a strip, and `min-w-0`. With the first it is
   always a Select, and with either the Select can lie over what stands beside it. `hidden` is
-  fine: to hide the strip at some widths write `max-md:hidden`, not `hidden md:flex`.
+  fine: to hide the strip at some widths write `max-md:hidden`, not `hidden md:flex`. `flex: none` on
+  it, beside a field that gives way, lays one over the other: give the strip an `inline-size`.
+
+  The Select is as wide as the tabs would be, up to its box, so a dock or a plate that hugs it is that
+  wide too. To hug the choice, at the widths where the tabs never fit:
+
+  ```css
+  /* .mine is the class you give the SegmentedTabs */
+  @media (max-width: 40rem) {
+      .mine[data-folded] { grid-template-columns: minmax(0, max-content); }
+      .mine[data-folded] > * { inline-size: auto; min-inline-size: 0; }
+  }
+  ```
 
   `desktopOptions` no longer goes with a window's width. The strip shows wherever it fits, on a
   phone too, and an option only the Select has can't be reached there. If a panel of yours opens
@@ -986,7 +1029,7 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
   read `--control-h-sm`, 36px, and reads this now; set `--control-h-md: var(--control-h-sm)` on
   a bar to keep its height.
 
-- **`text-sm` and `text-xs`** are no longer cleared by glass's theme, so `text-sm` is
+- **`text-sm` and `text-xs`** (`--text-sm`, `--text-xs`) are no longer cleared by glass's theme, so `text-sm` is
   Tailwind's 14px on a 20px line and `text-xs` its 12px on 16. Each did nothing before, and the
   text was its parent's size. Look at every element that wears one: keep it if you want that
   size, delete it if you liked the page as it was, or write `text-small` or `text-caption` for
@@ -1017,7 +1060,8 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
   | `[data-mode="static"]` | `:not([data-selectable], [data-removable], [data-action])` |
 
   A site that draws the recipe on its own element (`chipVariants`) writes the new attribute
-  there: `"data-mode": "selectable"` becomes `"data-selectable": ""`.
+  there: `"data-mode": "selectable"` becomes `"data-selectable": ""`. In a render function
+  `h(Chip, { mode: "selectable" })` becomes `h(Chip, { selectable: true })`.
 
 - **`@remove` comes after the Chip has faded**, about 0.12 s after the click. Take the item
   out of the list then, as before. Four things follow:
@@ -1037,7 +1081,7 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 
   A Chip still in its list a quarter of a second later comes back.
 
-- **`shape="pill"` is removed from `Chip`.** Delete it: `rounded`, the default, has had round ends
+- **`shape="pill"` is removed from `Chip`**, with the `glass-chip--pill` class. Delete it: `rounded`, the default, has had round ends
   since 11.5.0. Under a theme that squares its controls, set them on the Chip or on the row that
   holds it:
 
@@ -1102,7 +1146,13 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
   `hidePopover()` and `showPopover()` again. Safari before 17 and Firefox before 125 have no
   `showPopover`: test for it, and keep the layer's `z-index` for them. A layer that should be under a modal needs nothing.
   A selector that starts at `body >` no longer matches a Dialog's or a Sheet's content or
-  scrim: each sits one element deeper, in `[data-slot="overlay-layer"]`.
+  scrim: each sits one element deeper, in `[data-slot="overlay-layer"]`. Two that are open together are not
+  siblings any more, so a rule that joins them with `~` or `+` stops matching:
+
+  ```diff
+  - [data-slot="modal-scrim"] ~ [data-slot="modal-scrim"] { … }
+  + :has(> [data-slot="modal-scrim"]) ~ [data-slot="overlay-layer"] > [data-slot="modal-scrim"] { … }
+  ```
 - **A menu, list, popover or hint opened inside another box is drawn in that box**, not in
   `body`: a native modal `<dialog>`, a native popover, an element shown full screen, a modal
   Dialog or Sheet, or an enlarged `ExpandableContainer`. A Dialog or Sheet is drawn in a native
@@ -1127,7 +1177,9 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
     outside it go on to your page. To keep that key from the page as well, take it in a
     `document` listener of your own.
 
-  Code that claimed Escape so a shortcut would not run under an open Dialog can go.
+  Code that claimed Escape so a shortcut would not run under an open Dialog can go. A Sheet or a
+  Popover with a `Command` standing in it closes at the first Escape, where it took two: a test that
+  sends two sends one.
 - **A `:modal="false"` Dialog or Sheet stays open for a press in a native popover or dialog
   that was raised after it.** In 11 that press closed it. To close it there, set its `open` to
   `false` from the box's own `pointerdown`. A press in the box it was opened from closes it, as in 11.
@@ -1148,7 +1200,9 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 - **A Popover is as wide as its content.** It was `min(21rem, 100dvw - 24px)`; it is
   `max-content`, up to 21rem. Set a width on `PopoverContent` where the content has none of
   its own: a field or a grid at `width: 100%`, or a child with
-  `container-type: inline-size`, which gives its box no width.
+  `container-type: inline-size`, which gives its box no width. For one wider than 21rem set
+  `--overlay-inline-cap` on `PopoverContent`: `class="[--overlay-inline-cap:42rem]"`. One you set in 11 still
+  holds. It stops where the window's room does.
 - **The gap from a trigger.**
 
   | Overlay | 11 | 12.0.0 |
@@ -1182,9 +1236,9 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 ### Sheets
 
 - **`SheetContent`'s `side` takes `start` and `end`** in place of `left` and `right`. `top` and
-  `bottom` are unchanged and the default is `end`. vue-tsc names each `side="left"` and
-  `side="right"`. At run time an old value still puts the sheet at that edge of the window,
-  whatever the page's direction.
+  `bottom` are unchanged and the default is `end`. Once 12.0.0 is installed, vue-tsc names each old one,
+  with those a search for `side="right"` passes over (`:side="narrow ? 'bottom' : 'right'"`). At run time an
+  old value still puts the sheet at that edge of the window, whatever the page's direction.
 
   | 11 | 12.0.0 |
   |---|---|
@@ -1206,15 +1260,15 @@ The corners are 11.7.0's. A theme that sets `--radius-mark`, `--radius-control` 
 ### The dock
 
 The dock is drawn again, and most of what a site's CSS reached in it has a new name. A page with no dock
-skips this section. Nothing warns about a name left behind.
+skips this section.
 
 #### Do these first
 
-1. Search your code for `dock-plate`. It is now `dock-glass`, one layer under the whole dock. A rule that hid, faded or coloured the old plate does nothing until you rename it.
+1. Search your code for `dock-plate`. It is now `dock-glass`, one layer under the whole dock, and a rule that hid, faded or coloured the old plate does nothing until you rename it. If you have a class `dock-glass` of your own, rename that first: your rules would reach glass's layer.
 2. Take `shape` off every `GlassDock`. Every dock of one line is a capsule.
 3. Take any `view-transition-name`, `opacity` under 1, `filter`, `mask` or `clip-path` off the dock and everything that holds it, at rest. Any of them stops the blur, and the page reads sharp through the dock. For a bar that two pages share, see "Page changes".
 4. Put `aria-current="page"` on the seat of the page you are on. `active` alone writes `aria-pressed`, and the lens and the gliding mark look for `aria-current`.
-5. Search for the names in the "gone" rows below, in CSS and in script. Nothing warns about them.
+5. Search for the names in the "gone" rows below, in CSS and in script.
 6. Look at each menu, popover and select in a dock. It now grows from its trigger with nothing written; see "What opens from a dock".
 
 #### A bottom dock, before and after
@@ -1277,9 +1331,20 @@ it the trigger is a select's, as in 11.7.0, and in a `DropdownMenu` it throws
 A `Popover`, a `DropdownMenu` or a `Select` whose trigger stands in a dock grows from it, and goes back
 into it, with nothing written. `side` is then the way it grows and `align` the corner it shares, and the
 offsets aren't read. `:grow="false"` opens it beside its trigger, as 11.7.0 did. Outside a dock nothing
-changes: `grow` is asked for. A phone's sheet of a `Select` doesn't grow.
+changes: `grow` is asked for. A phone's sheet of a `Select` doesn't grow, and a `Dialog` grows by its
+`origin` or by `grow`, in a dock as anywhere.
 
-A `Dialog` grows by its `origin` or by `grow`, in a dock as anywhere.
+- **A menu that grows has a head**: the button's name on one line, and a close. The name is the button's
+  words, or its `aria-label` if it has one, so write a short label that reads well on the page. The menu is as
+  wide as that name asks, up to the window's room. If your menu's first row says the same words, take that row
+  out.
+- **Content with a `reference`** grows from that box, where it stands in the dock that holds the trigger. With
+  a `reference` anywhere else, or to the dock itself, it does not grow: it opens beside that box, and reads
+  your offsets.
+- **For its first half second a press on the button's own place is the button's**, since what grew lies over
+  it. It closes a menu, a popover or a select, and chooses nothing in it. On a Dialog, a Sheet or an enlarged
+  card that grew, it does nothing. A press elsewhere in the plate, a slide from the press that opened it, and a
+  key all count from the start. Delete a wait of your own; a test that presses there waits as long.
 
 #### A dock that opens into a panel
 
@@ -1290,7 +1355,7 @@ A round Menu button whose glass becomes the panel, and takes it back. Put the tr
   <Popover v-model:open="open">
     <DockTrigger for="popover" aria-label="Menu"><Menu /></DockTrigger>
     <PopoverContent side="bottom" align="end" aria-label="Menu" class="panel">
-      <header><h2>Menu</h2><Button variant="ghost" icon-only class="close" aria-label="Close menu" @click="open = false"><X /></Button></header>
+      <header><h2>Menu</h2><Button emphasis="quiet" icon-only class="close" aria-label="Close menu" @click="open = false"><X /></Button></header>
       <nav class="list">…</nav>
     </PopoverContent>
   </Popover>
@@ -1308,10 +1373,8 @@ A round Menu button whose glass becomes the panel, and takes it back. Put the tr
 .panel > .list { flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 8px; }
 ```
 
-- `side` is the way it grows and `align` the corner it shares: from a bottom corner `side="top"`, from a left one
-  `align="start"`. The two offsets aren't read.
-- A list of commands alone is a `DropdownMenu`, which does the same. It keeps a line with the button's
-  name and a close where the button was.
+- From a bottom corner write `side="top"`, and from a left one `align="start"`.
+- A list of commands alone is a `DropdownMenu`, which does the same and brings its own close.
 - A mark beside the dock that the panel covers shows its colour through the glass. Fade it while the panel is open:
   `.corner:has([aria-expanded="true"]) > .mark { opacity: 0; }`.
 - A site that wrote its own opening for 11.7.0 (a `clip-path` on `.menu-panel[data-state]`, and `opacity` on
@@ -1349,23 +1412,24 @@ the dock change the two.
 | a dock a hover opened folds after half the time you spent in it, 0.4 to 6 s | a hover or keyboard focus opened it: 2.4 s after both have left. A finger's tap, `collapse="open"` or `expand()` opened it: 6 s, which `--dock-linger` on the dock changes |
 | a tap or a click opened a dock and pinned it | a click still does: it stays open until a press outside, Escape or `collapse()`. A tap no longer pins it, and it folds as above |
 | slots `default`, `collapsed`, `persistent`, `persistent-end`, `capsule` | the same. `capsule` stands 12 px off, was 8 (`--dock-capsule-gap`); set under 10 px, a neck of glass joins the two at rest |
-| slot `search` | gone, with `useDockSearch` and the types `UseDockSearchOptions` and `UseDockSearchReturn` |
+| slot `search` | gone, with `useDockSearch`, the types `UseDockSearchOptions` and `UseDockSearchReturn`, and the classes `dock-search-field`, `dock-search-ghost`, `dock-search-result` and `dock-search-result-meta`. To keep a field over the row, put the row and the field in one grid cell in the default slot (`display: grid`, and `grid-area: 1 / 1` on both), set the row `inert` and clear while the field is open, and give the field a `min-inline-size` |
 | | slot `rim`, new: drawn over the glass and under the places |
-| | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line. A dock that folds with no `#collapsed` is then that glass alone |
+| | A `DockSeparator` as the last thing in `#persistent`, or the first in `#persistent-end`, now parts that end into glass of its own, folded too, and draws no line. To keep one glass, delete that separator. A dock that folds with no `#collapsed` is then that glass alone |
 | a folded dock with no `#collapsed`, `#persistent` or `#persistent-end` was an empty circle | it shows three dots |
 | `GlassDock` events | none, before or now. Its ref keeps eight: `expanded`, `isPinned`, `isHeld`, `isTransitioning`, `expand`, `collapse`, `keepOpen`, `release`. `graspHeld` is gone from it; `data-held` on the dock says the same |
+| `isTransitioning` was true while the dock folded or opened | it is true through every travel: a fold, an open, a seat added or taken, a word that changes its seat's width. Code that waited for it to end to know that an open had landed asks `expanded` too. A word you change in the row to measure it moves the seats and starts a travel: measure a copy outside the dock |
 | `Popover` `keep-dock-open` | gone: a popover, menu, select or sheet opened inside a dock holds it open by itself. One opened by a control you teleport in still needs `keepOpen()` and `release()`, or `DockOutlet` |
-| a press outside waited while `keepOpen()` held the dock | the press folds it; `keepOpen()` holds off the wait after a leave alone |
+| a press outside waited while `keepOpen()` held the dock | the press folds it; `keepOpen()` holds off the wait after a leave alone. To keep a dock open under a press outside (your own box stands beside it, say), bind `:collapse="false"` while it should stay. A dock with `false` takes no `collapse()` and no Escape, so when it may fold, and on an Escape you hear yourself, put your own value back and call `collapse()` on the next tick |
 | a dock that keyboard focus opened, and that folded by itself under a resting pointer, stayed folded when the pointer moved inside it | the move opens it again after `--dock-intent`. After Escape or `collapse()` it stays folded until the pointer leaves and comes back, or presses |
 | while a dock opened by a press, its capsule took presses | it takes none until the opening ends or the pointer moves 6 px, as after a hover; the press lands on the dock. A finger's long press is the exception |
 | `DockControl` `as`, `as-child` | not props any more. `as="a"` with an `href` still works; `as-child` does not |
-| `DockTrigger` `for="dropdown"` drew no arrow | in the dock's row it draws one, as a select does; hide `.dock-select-trigger__chevron` to be without it. A trigger's words are `--type-small`, as a place's are; a size of yours in `@layer components` or in no layer wins |
-| `DockSeparator` `anchor` | gone |
+| `DockTrigger` `for="dropdown"` drew no arrow | in the dock's row it draws one, as a select does; hide `.dock-select-trigger__chevron` to be without it. A trigger's words are `--type-small`, as a place's are; a size of yours in `@layer components` or in no layer wins. Each arrow is about 20 px: on a phone, look at a dock that only just fitted, since what no longer fits scrolls and the last seat is out of sight |
+| `DockSeparator` `anchor`, `data-dock-hairline`, `.dock-hairline` | gone |
 | `DockLayerGroup` `orientation`, `switcher-position`, `motion` | gone: it takes its dock's axis |
 | `DockBackgroundToggle` | gone: a `DockControl` with `:active` that calls your `pause()` and `resume()` |
 | `useDockContext`, `provideDockContext`, `DOCK_CONTEXT_KEY` | gone from `/dock`; `useOptionalDockContext` stays |
-| `useDockCtaReceive` from `/dock` | from `/motion` |
-| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`). One control never folds; two or more fold, and `#collapsed` is the icon then (above) |
+| `useDockCtaReceive`, `UseDockCtaReceiveOptions`, `UseDockCtaReceiveReturn`, `DockCtaReceivePreset` from `/dock` | from `/motion` |
+| | `ControlsDock`, new: a corner dock for up to six controls. `label`, `corner` (`bottom-end`), `within` (`viewport` or `parent`) |
 | | `DockOutlet`, new: `<DockOutlet to="my-dock" region="run">` puts a page's controls in the `GlassDock` with that `id` |
 
 A wrapper with `display: contents` is looked through: the places in it take the arrow keys and one Tab stop between them, so take out a roving script of your own. For a number on a seat, write `<span data-count>3</span>` in it and drop the CSS that placed yours.
@@ -1379,21 +1443,22 @@ A wrapper with `display: contents` is looked through: the places in it take the 
 | `.dock-controls > .dock-layers` | the same, but `.dock-controls` has a box now and is `position: relative` (it was `display: contents`). If you place the row against the dock yourself, make it `position: static` |
 | | the dock's own box lets a press through where no glass is |
 | `data-press-armed` on a seat under a press, and a seat that shrank to 0.96 | `data-glass-press`, as on every part; the seat deepens its fill and keeps its size |
-| `data-morphing` while it folds or opens | the same, always empty: the value `resize` is gone, and `data-fading` |
-| `--dock-expand-t`, `--dock-expanded-px`, `--dock-capsule-px`, `--dock-collapsed-px` | gone. What you scaled or faded by them stands at your fallback. Delete it: glass cuts and fades the row itself. To move a dock as it opens, write the place it should land (`.my-dock.expanded { translate: … }`) with no transition; its spring carries it |
+| `data-morphing` while it folds or opens | the same, always empty: the value `resize` is gone, and so are `data-fading`, `data-crossfading`, `--dock-morph-t` and `--dock-t` |
+| `--dock-expand-t`, `--dock-expanded-px`, `--dock-capsule-px`, `--dock-collapsed-px` | gone. What you scaled or faded by them stands at your fallback. Delete it: glass cuts and fades the row itself. To move a dock as it opens, write the place it should land (`.my-dock.expanded { translate: … }`) with no transition; its spring carries it. A percentage in that `translate` is the open dock's own width, so a landing that needed `--dock-expanded-px` takes `100%` |
 | `--glass-veil-dock`, `--dock-plate-expanded-tier`, `--dock-plate-collapsed-tier`, `--dock-surface-blur` | `--dock-strength`, on the dock (below) |
 | `--shadow-dock`, `--shadow-dock-override`, `--shadow-dock-collapsed` | nothing in a dock reads them: its glass is cut to its outline, which cuts a shadow too |
-| `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone |
-| `--dock-plate-*` (border, width, inset), `--glass-edge-dock-folded` | gone: one even line, `--glass-border-dock`, whose strength is `--glass-edge-dock` |
-| `--dock-active-*`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
+| `--radius-dock`, `--radius-dock-card`, `--dock-card-radius` | gone: a dock's corner is half one row's height |
+| `--dock-plate-expanded-border`, `--dock-plate-collapsed-border`, `--dock-plate-border-width`, `--dock-plate-inset-block`, `--dock-plate-inset-inline`, `--glass-edge-dock-folded` | gone: one even line, `--glass-border-dock`, whose strength is `--glass-edge-dock` |
+| `--dock-active-bg`, `--dock-active-color`, `--dock-active-shadow`, `--dock-active-border`, `--dock-active-scale`, `--dock-control-active-bg`, `--dock-selected-accent` | gone. `--seat-tone`, on a seat or the dock, is the hue of the chosen seat's icon; glass sets how light it is, and the fill and the word stay in the ink |
 | `--dock-control-hover-bg`, `--dock-control-press-bg`, `--dock-icon-hover-bg` | gone. `--dock-hover-step`, a share of the ink, 6.5 %, 5 % in dark |
-| `--dock-fg-on-aurora` | `--dock-ink`, for the chosen word and, at 70 %, for the others |
+| `--dock-fg-on-aurora` | `--dock-ink`, for the chosen word and, at 70 %, for the other places. A seat that acts, and a switch that is no place (_Vertical docks_), keep the full ink |
 | `--dock-control-radius` | gone: a seat's corner is half its height |
 | `--dock-tab-h`, `--dock-tab-min-height` | gone: a seat with words is as tall as `--dock-control-size` |
-| `--dock-trigger-padding-block`, `-inline` | `--dock-tab-padding-block`, `-inline` |
-| `--dock-icon-glyph`, half the seat | seven tenths: an icon alone in its seat. For the old size set `--dock-icon-glyph-ratio: 0.5`. Beside a word glass draws an icon 1.5em; if you size one there yourself, use that |
+| `--dock-trigger-padding-block`, `--dock-trigger-padding-inline` | `--dock-tab-padding-block`, `--dock-tab-padding-inline` |
+| `--dock-icon-glyph`, half the seat | seven tenths: an icon alone in its seat. For the old size set `--dock-icon-glyph-ratio: 0.5`. Beside a word glass draws an icon 1.5em; if you size one there yourself, use that. What a dock opens is drawn outside it and carries the dock's `--dock-icon-glyph`, so an icon you size by that name in a menu follows a ratio you set on the dock |
 | `--dock-open-seat`, `.dock-seat-label` | gone: the chosen seat no longer opens to its name |
-| `--dock-density-comfortable-*` (control-size, layer-height, padding, gap), `--dock-icon-padding`, `--dock-layer-gap` | the same. With no `-padding-inline` of yours, the ends take the block padding, 8 px, was 12 |
+| `--dock-density-comfortable-control-size`, `--dock-density-comfortable-layer-height`, `--dock-density-comfortable-padding-block`, `--dock-density-comfortable-padding-inline`, `--dock-density-comfortable-gap`, `--dock-icon-padding`, `--dock-layer-gap` | the same. With no `--dock-density-comfortable-padding-inline` of yours, the ends take the block padding, 8 px, was 12 |
+| a `compact` `DockControl` took its padding from `--dock-icon-padding` | it reads `--dock-compact-control-padding`, 4 px where you set none (in a dock it was 0), so a seat that holds a 44 px drawing of yours is 52 px wide. For a seat as wide as what it holds, set it to `0px` on the seat |
 
 #### The lens
 
@@ -1413,10 +1478,16 @@ Press the chosen place, or press any place and slide 6 px. The mark lifts 6 px p
 
 With a `#collapsed` face and no `#persistent`, `#persistent-end` or `rim`, it folds round the chosen place, where that place stands, and opens from it; the other icons fade where they are. Give `#collapsed` the chosen place's own icon and that icon never changes. The folded dock keeps its open length in your layout, and the page beside its glass takes the pointer. Opened by a key, it gives the focus to the chosen place.
 
+The chosen place is the seat with `aria-current`. Without one, a row of two or more seats that can all be pressed, with one of them on, is a set of places, and the one that is on is chosen. A row ends at a `DockSeparator`. Any other switch is a tool: a dock of tools folds to the seat its face shows, or to its first.
+
 #### The glass
 
 The page's card colour at 80 % in light and 78 % in dark, over a 10 px blur; what is left clear is lit a little in light and dimmed in dark. No colour, shadow or light of its own.
 
+- **`--dock-ink` is the ink of everything in the dock**: glass sets `--muted-foreground` and
+  `--focus-ring-color` from it there, so a value of yours for those two goes on the dock itself. If you check
+  its contrast, check it at 70 % too. An icon in a colour of your own stands on the dock's glass and not on the
+  page: check it there.
 - **A site may set, on the dock:** `--dock-strength` (0.8, 0.78; for dark, set it under `.dark`), `--dock-ink`, `--seat-tone`, `--dock-hover-step`, `--dock-capsule-gap`, the density names above. Glass's own rules are in `components.glass`, so a rule of yours in `components` or in no layer wins.
 - **Leave alone:** anything that starts `--_`.
 - **A slider or a progress bar in the dock:** the glass is near the card's own colour now, so an empty track you painted for the old grey dock may not show. Set `--glass-slider-track-background` on `.glass-dock` to about 14 % of the ink.
@@ -1430,52 +1501,26 @@ Put `data-route-chrome="my-bar"` on the dock or its wrapper and change pages thr
 
 Beside the rows above, nothing takes the place of these. Few sites set one, and a line that does can go:
 
-- a dock's corner and press: `--radius-dock`, `--radius-dock-card`, `--corner-shape-bigdock`,
-  `--scale-press-dock`, `--dock-resize-spring`;
 - a seat's ink under the pointer, `--btn-hover-color`: a hover fills the seat by `--dock-hover-step` and
   leaves its ink;
 - the dock's room, size and motion: `--dock-content-safe-inset`, `--dock-control-safe-inset`,
   `--dock-coarse-scale`, `--dock-size-scale`, `--dock-density-compact-padding-inline`,
-  `--dock-density-compact-trigger-padding-*`, `--dock-density-comfortable-trigger-padding-*`,
+  `--dock-density-compact-trigger-padding-block`, `--dock-density-compact-trigger-padding-inline`,
+  `--dock-density-comfortable-trigger-padding-block`, `--dock-density-comfortable-trigger-padding-inline`,
   `--dock-trigger-gap`, `--dock-trigger-min-height`, `--dock-motion-resize`, `--dock-motion-standard`,
-  `--dock-vertical-extend-length`;
+  `--dock-resize-spring`, `--dock-vertical-extend-length`;
 - its layers: `--dock-layer-switcher-active`, `--dock-layer-switcher-hover`,
-  `--dock-layer-switcher-glyph-active`, `--dock-layer-tab-radius`;
-- its search and its call-to-action seat: `--dock-search-*`, `--cta-seat-*`;
-- what glass wrote for itself as a dock moved: `--dock-cap-*`, `--dock-capsule-clip`,
-  `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-*`,
-  `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`, `--dock-press-t`, `--dock-region-shift`,
-  `--dock-run`, `--dock-run-*`, `--dock-seat`, `--dock-t`.
-
-### Every theme name and utility that leaves
-
-One row a name: these are the names Tailwind knew from `@mkbabb/glass-ui/styles`. The sections
-above say more.
-
-| Removed | Write |
-|---|---|
-| `--radius` | `10px`, or a role |
-| `--radius-xs` | your Tailwind's own, 2 px |
-| `--radius-sm` | your Tailwind's own, 4 px |
-| `--radius-md` | your Tailwind's own, 6 px |
-| `--radius-lg` | your Tailwind's own, 8 px |
-| `--radius-xl` | your Tailwind's own, 12 px |
-| `--radius-2xl` | your Tailwind's own, 16 px |
-| `--radius-3xl` | your Tailwind's own, 24 px |
-| `--radius-dock` | nothing; a dock's corner is half its height (_The dock_) |
-| `--radius-dock-card` | nothing, as above |
-| `--corner-shape-bigdock` | nothing |
-| `--radius-badge` | `min(var(--radius-control), var(--radius-pill))` |
-| `--radius-bar` | `min(var(--radius-control), 12px)` |
-| `--radius-button` | `min(var(--radius-control), calc(var(--touch-target) / 2))` |
-| `--radius-strip` | `min(var(--radius-control), var(--radius-pill))` |
-| `--radius-tab` | `--radius-control` |
-| `--radius-dialog` | `calc(var(--radius-surface) + var(--radius-mark))` |
-| `--radius-panel` | `--radius-surface` |
-| `--text-sm` | your Tailwind has its own, 14 px; or `text-small` |
-| `--text-xs` | your Tailwind has its own, 12 px; or `text-caption` |
-| `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
-| `--z-index-fullscreen` | 150, or `var(--z-modal)` |
+  `--dock-layer-switcher-glyph-active`, `--dock-layer-tab-radius`, and the class `switcher-end`;
+- its search: `--dock-search-field-gap`, `--dock-search-shrink-end`, `--dock-search-shrink-start`;
+- its call-to-action seat: `--cta-seat-ghost-opacity`, `--cta-seat-reveal-duration`;
+- what glass wrote for itself as a dock moved: `--dock-cap-cut`, `--dock-cap-rest`, `--dock-capsule-clip`,
+  `--dock-capsule-reach`, `--dock-cross`, `--dock-fade-window`, `--dock-live`, `--dock-morph-max-stretch`,
+  `--dock-morph-origin`, `--dock-open-pitches`, `--dock-pane-shift`, `--dock-pitch`,
+  `--dock-plate-collapse-inset`, `--dock-plate-collapse-inset-block`, `--dock-plate-cross-px`,
+  `--dock-press-t`, `--dock-region-shift`, `--dock-run`, `--dock-run-corner-cut`, `--dock-run-corner-rest`,
+  `--dock-run-cross-half`, `--dock-run-edge-end`, `--dock-run-edge-start`, `--dock-run-inset`,
+  `--dock-run-mark-h`, `--dock-run-mark-r`, `--dock-run-mark-w`, `--dock-run-mark-x`, `--dock-run-mark-y`,
+  `--dock-seat`.
 
 ## 11.6.1
 
@@ -1531,12 +1576,13 @@ glass's own. Pixel values are at a 16px root.
 
 | Token | 11.4 | 11.5.0 | To keep 11.4 |
 |---|---|---|---|
-| `--glass-veil-ink`, in light | `oklch(0.28 0.035 70)` | `var(--card)` | `--glass-veil-ink: oklch(0.28 0.035 70);`, with the base below |
+| `--glass-veil-ink`, in light | `oklch(0.28 0.035 70)` | `var(--card)` | `--glass-veil-ink: oklch(0.28 0.035 70);`, with the base below. On `.glass-floating` set it to `var(--card)` again, and `--glass-veil-tier: var(--glass-bound)`: a menu is nearly solid and would be brown, and a toast would be thin |
 | `--glass-veil-base`, in light | `0.14` | `0.972` | `--glass-veil-base: 0.14;` |
 | `--glass-bound` | (new) | `0.892` in light and `0.77` in dark, the least alpha at which glass's own words read over any ground | (new) |
 | `--card`, `--popover`, in light | `hsl(30 85% 96%)` | `hsl(30 85% 97%)` | set either |
 | `--ink-perimeter` | `0.48` | `0.55` | `--ink-perimeter: 0.48;`, and check a control's edge at 3:1 |
 | `--tier-featured`, `--tier-saved`, in light | `oklch(0.841 0.173 84.2)`, `oklch(0.676 0.176 252.3)` | `oklch(0.500 0.103 84.2)`, `oklch(0.500 0.150 252.3)` | set either |
+| a Card in dark, which shows most where your page is one colour and your `--card` another | the veil, the page's own colour | `var(--card)` at 97% | `.dark .card { --glass-veil: var(--glass-plate-resting) }` |
 | `--control-checked-bg`, both themes | `--primary` at 88% over the floating plate | `--primary` at 90% | set it |
 
 Set the first two inside a light-only rule (`:root:not(.dark)`), since a `.dark` page has an ink and
@@ -1552,14 +1598,24 @@ the new ink unless it sets that too.
   no value at the root now, so a rule of yours that reads it needs that fallback. A page that coloured
   its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead. A ToggleGroup item that is off has no fill: set the same name
   on the item for one.
+- **A secondary Button's plate**, the default one, is 14% of `--control-tint` on the card, in dark as in
+  light, where it was the quiet plate and let the page through. For the old one set
+  `--glass-capsule-fill: var(--glass-plate-quiet)` on the Button or round it.
 - **A primary Button's plate** is a honey in light, and in dark a brighter one with words in the page's colour. Your own
   `--glass-capsule-fill`, on the Button or round it, replaces it.
 - **A quiet Button's words in light** read `--muted-foreground-strong`, and so do the words of a
   ToggleGroup item that is off, in both themes. **Set `--muted-foreground-strong` wherever you set
   `--muted-foreground`**, in each theme and on each surface: with the first left at glass's own, quiet
   words and icons turn brown in light.
-- **Code that parses glass's plate.** `--glass-veil-ink` is `var(--card)` in light, and the rungs above
-  and beside the base are `min(…, var(--glass-bound))`. Resolve them on an element.
+- **Code that parses glass's plate**, or that works out an ink for words on it. `--glass-veil-ink` is
+  `var(--card)` in light, and the rungs above and beside the base are `min(…, var(--glass-bound))`.
+  Resolve them on an element. A menu or a popover is painted with the veil's ink at `--glass-bound`, in
+  light and in dark: on a page whose base you lowered, `--glass-plate-floating` is thin glass, and no menu is
+  painted with it. In dark a Card is `--card` at 97% and doesn't read the veil.
+- **A fill of yours made for thin glass may not show on the card**: a Slider's track set to
+  `--muted-medium`, a well that lifts toward the paper, a pale chip. Mix it from the page's ink,
+  `color-mix(in oklab, var(--foreground) 14%, transparent)`, or take your `--glass-slider-track-background`
+  out.
 
 ### Corners
 
@@ -1573,7 +1629,6 @@ the new ink unless it sets that too.
 | `--corner-shape-panel` | `superellipse(2)` | `round` | set it |
 | `--radius-button` | `var(--radius-control)` | the same, 22px at most | `--radius-button: 6px;` |
 | a Select's list, `--overlay-viewport-inset` | 4px | the plate's pad, 12px | set it to `4px` on the list |
-| a Card in dark | the veil, the page's own colour | `var(--card)` at 97% | `.dark .card { --glass-veil: var(--glass-plate-resting) }` |
 
 - **A `--radius-surface`, `--radius-control` or `--radius-stadium` of your own still wins.** One that you
   wrote to match 11.4's 6 and 10px squares your controls and cards: delete it.
@@ -1642,7 +1697,8 @@ the new ink unless it sets that too.
 - **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem. It is a
   flex row and no longer a grid, so `grid-template-columns` of your own needs `display: grid` beside it. In
   11.5.0 and 11.6.0 a LabeledSwitch stacked too; from 11.6.1 a Switch or a Checkbox that is
-  all the field holds stays on its name's line, at the line's end under 36rem.
+  all the field holds stays on its name's line, at the line's end under 36rem. From 12.0.0
+  `controlAlign="end"` keeps it at the line's end in a wider field too.
 - **A Button has a block padding**, 15% of its size: 6px above and below at 40px, where it had none. It
   adds nothing to one row, and words that wrap stand clear of the edge. It is added to a line or a tile
   of your own as well, 13px on a 44px Button: where a Button holds a part taller than itself, give the

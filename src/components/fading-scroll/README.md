@@ -55,7 +55,9 @@ The port reaches `--fade-scroll-width` past its place at each feathering end. Th
 inside a padded card, or in a column whose `gap` is at least as wide. Where the port fills a
 plate from edge to edge, or a neighbour stands closer than that, take the reach back on that
 side with a margin of 0. The feather then lies over the port's own padding, inside its place,
-and the content rests that much further in:
+and the content rests that much further in. That room is now the plate's: a card that fits its
+content is two feathers taller, and in one of a set height the port shows that much less. Take it
+off the card's own padding, or narrow the feather:
 
 ```vue
 <FadingScroll axis="y" class="my-0 flex-1 min-h-0">…</FadingScroll>
