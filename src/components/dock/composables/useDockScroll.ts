@@ -20,10 +20,16 @@ export function useDockScroll(run: Ref<HTMLElement | null>, vertical: () => bool
         stop?.();
         stop = null;
     }
+    /** Stop the glide where it is. */
+    function halt(): void {
+        if (stop) put(at(), "instant");
+        end();
+    }
     function aim(to: number, land: () => void): void {
         const el = run.value;
+        // Chosen back before the glide to another seat has moved: that one stops too.
+        if (!el || Math.abs(at() - to) < 0.5) return halt(), land();
         end();
-        if (!el || Math.abs(at() - to) < 0.5) return land();
         if (readReducedMotion()) {
             const dip = el.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "linear" });
             const half = window.setTimeout(() => put(to, "instant"), 75);
@@ -44,10 +50,7 @@ export function useDockScroll(run: Ref<HTMLElement | null>, vertical: () => bool
     onBeforeUnmount(end);
     return {
         aim,
-        halt: () => {
-            if (stop) put(at(), "instant");
-            end();
-        },
+        halt,
         seat(to) {
             end();
             put(to, "instant");

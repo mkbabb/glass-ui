@@ -96,6 +96,7 @@ it.each<[string, Which, string[], string, Step[]]>([
     ["two join well after a seat is renamed", "short", but("Plan", "Maps"), "Team", [{ at: 0, called: longer }, { at: 700, seats: every }]],
     ["three leave 40 ms after one is chosen, in a side dock", "tall", but("Maps"), "Notes", [{ at: 0, chosen: "Files" }, { at: 40, seats: ["Notes", "Team", "Files", "People"] }]],
     ["another is chosen 90 ms after the last, right to left", "rtl", every, "Plan", [{ at: 0, chosen: "People" }, { at: 90, chosen: "Maps" }]],
+    ["the last is chosen and the first again at once", "short", every, "Notes", [{ at: 0, chosen: "People" }, { at: 0, chosen: "Notes" }]],
     ["the seats take another order", "short", every, "Notes", [{ at: 0, seats: moved }]],
     ["the seats take another order, in a side dock", "tall", every, "Notes", [{ at: 0, seats: moved }]],
     ["a seat is renamed in the frame the seats land", "short", but("Plan", "Maps"), "Team", [{ at: 0, seats: every }, { at: 300, called: longer, lands: true }]],
