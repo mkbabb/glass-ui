@@ -37,6 +37,15 @@ it("keeps every travel and every width when a text beside it changes", async () 
             expect.soft([await ask("afloat()"), await ask("off('knob')")], `dragged to ${part}`).toEqual([true, 0]);
         }
         await page.mouse.up();
+
+        const tall = (await page.locator("#columns .slider-track").boundingBox())!;
+        await page.mouse.move(tall.x + tall.width / 2, tall.y + 0.25 * tall.height);
+        await page.mouse.down();
+        await page.mouse.move(tall.x + tall.width / 2, tall.y + 0.5 * tall.height, { steps: 4 });
+        await page.waitForTimeout(250);
+        const value = Number(await page.locator("#columns [role=slider]").getAttribute("aria-valuenow"));
+        expect.soft(Math.abs(value - 50), `dragged to its middle in text columns: ${value}`).toBeLessThan(3);
+        await page.mouse.up();
     } finally {
         await browser.close();
     }

@@ -70,6 +70,12 @@ export function mount(): void {
                 ]),
             ),
         ),
+        // Two text columns whose break falls where the slider stands.
+        h("div", { id: "columns", style: "position: absolute; inset: 20px auto auto 600px; inline-size: 400px; columns: 2; column-gap: 10px" }, [
+            picture(),
+            h(Slider, { "aria-label": "columns", modelValue: [80], orientation: "vertical" }),
+            h("p", "A paragraph of a few lines, which the page sets in two columns beside the slider. ".repeat(2)),
+        ]),
     ]).mount(document.body.appendChild(document.createElement("main")));
 }
 
