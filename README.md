@@ -372,7 +372,8 @@ with `detents` keep their own opening. See the [Dialog](./src/components/dialog/
 With `grow` a `Popover` or a `DropdownMenu` lies over its trigger: `side` is the way it grows, `align` the
 corner it shares, and it keeps the trigger's own distance from the window's edge, up to 16px. An `origin`
 changes none of them. A `Select` with `grow` lays its chosen row over the value and keeps 16px from the
-window's edges; it reads none of these props, and neither does a Select's phone sheet.
+window's edges. None of these props moves it, or a Select's phone sheet; on a phone `side-offset` and
+`:collision-padding` still count in whether a short list fits or takes the sheet.
 
 ## Closing a surface
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## 11.8.0 — the date is set at the tag
+
+A minor on 11.7.0. Nothing is removed or renamed.
+
+- **A bigger move takes longer.** What grows from what was pressed landed in 267 ms however far it went. Its time now
+  follows the edge that goes farthest: 227 ms up to 395px, 241 at 500, 267 at 756, 303 at 1250 and 334 from 1846px on,
+  and the way back follows the same rule. A plate that rests away from what was pressed is home in
+  seven tenths of that, as it was in seven tenths of 267. It holds for `grow` and `origin` on a `Popover`, a `DropdownMenu`, a `Select`, a
+  `Dialog`, a Sheet in it and an `ExpandableContainer`. What fades on the way keeps time with it, and a press in flight
+  still turns the plate round from where it is, at the speed it has. Reduce Motion is a fade of 150 ms, as before, and a
+  dock's own fold is as it was. `playSpring` takes a `pace`, how many times its spring's own time it takes.
+- **`collisionPadding` is a prop of `PopoverContent`, `DropdownMenuContent` and `SelectContent`**, as it was of
+  `TooltipContent`: how far the panel keeps from the window's edges, in px, one number or one per side. The default is
+  the 16 it was. A popover and a menu took it before, untyped; a Select dropped it. A popover or a menu with `grow`
+  lies over its trigger and keeps the trigger's own distance, up to 16px. A Select with `grow` lays its chosen row over
+  the value and keeps 16px, and none of the placement props moves it.
+
 ## 11.7.0 — 2026-12-31
 
 A small minor on 11.6.1. Nothing is removed or renamed.
