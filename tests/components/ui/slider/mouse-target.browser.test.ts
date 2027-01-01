@@ -1,6 +1,6 @@
 // A Slider takes a press at least 24 px across under a mouse and 44 under a finger, on its
 // band and on each thumb, and nothing it draws is larger: the band and the thumb keep their
-// sizes, and so does the box under a mouse. A mark a site draws in a thumb's `::after`
+// sizes, and so does the box, under either. A mark a site draws in a thumb's `::after`
 // stands where the site put it under either. Read by what the engine finds under a point,
 // and by a press past the small band's edge. Light and dark, at 1440 and 390, and at 390
 // under a finger, in the engine `GLASS_BROWSER` names.
@@ -87,7 +87,7 @@ describe("a Slider's target", () => {
                     expect(Object.keys(all)).toHaveLength(12);
                     for (const [name, slider] of Object.entries(all)) {
                         const drawn = DRAWN[name] ?? 12;
-                        expect(slider.box, `${name}: its box`).toBe(touch ? Math.max(floor, drawn) : drawn);
+                        expect(slider.box, `${name}: its box`).toBe(drawn);
                         expect(slider.band, `${name}: its band's target`).toBeGreaterThanOrEqual(floor - 0.5);
                         // A site's own mark there is the thumb's reach.
                         if (name === "marked") continue;
