@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { SheetContent } from "@glass/components/sheet";
 import "./presentations.fixture.css";
 
-export type Kind = "popover" | "origin" | "menu" | "select" | "dialog" | "sheet" | "expandable";
+export type Kind = "plain" | "popover" | "origin" | "menu" | "select" | "dialog" | "sheet" | "expandable";
 const open = reactive({ it: false });
 
 /** `size` is how tall a popover's content is, or how many rows a list has. */
@@ -18,6 +18,7 @@ function mount(kind: Kind, size: number): void {
     const tall = () => h("div", { style: `width:280px;height:${size}px` }, "What it holds");
     const rows = Array.from({ length: size }, (_, i) => `Row ${i + 1}`);
     const parts: Record<Kind, () => unknown> = {
+        plain: () => h(Popover, { open: open.it, ...model }, () => [button(PopoverTrigger), h(PopoverContent, { ariaLabel: "It", align: "start" }, () => h("button", "In it"))]),
         popover: () => h(Popover, { open: open.it, grow: true, ...model }, () => [button(PopoverTrigger), h(PopoverContent, { ariaLabel: "It", align: "start" }, tall)]),
         origin: () => h(Popover, { open: open.it, origin: new DOMRect(1200, 40, 44, 44), ...model }, () => [button(PopoverTrigger), h(PopoverContent, { ariaLabel: "It", align: "start" }, tall)]),
         menu: () => h(DropdownMenu, { open: open.it, grow: true, ...model }, () => [button(DropdownMenuTrigger), h(DropdownMenuContent, { align: "start" }, () => rows.map((r) => h(DropdownMenuItem, { key: r }, () => r)))]),
