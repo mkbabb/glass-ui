@@ -98,7 +98,7 @@ write in its place, and there are no aliases.
   `getBoundingClientRect()`, `clientWidth` and `clientHeight` take in the padding under the
   feathers, so script that brings an item to the port's edge leaves that room;
   `scrollIntoView()` does so by itself.
-- **A Command's list and a Select's long list feather over their own inset**, 12 px and 4 px,
+- **A Command's list and a Select's long list feather over their own inset**, 12 px in both,
   so the first and last rows are whole at rest. A Command's list with padding of its own
   feathers over that padding, up to 12 px.
 - **A bar that collapses on scroll turns once.** `useScrollChrome` sets `data-collapsed` on
