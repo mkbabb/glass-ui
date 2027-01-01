@@ -48,8 +48,11 @@ it("a seat sets out from where it is drawn, however soon the seats change again"
 }, 30_000);
 
 it("a row that scrolls comes to rest on its chosen seat, where that is laid and not where it was drawn", async () => {
-    await page.evaluate(() => (window as unknown as Fixture).fixture.turn(["Inbox", "Drafts", "Plan", "Maps", "Notes", "Team"]));
-    await page.waitForTimeout(1500);
+    const all = ["Plan", "Maps", "Notes", "Team"];
+    for (const next of [["Inbox", "Drafts", ...all], all, ["Inbox", ...all]]) {
+        await page.evaluate((next) => (window as unknown as Fixture).fixture.turn(next), next);
+        await page.waitForTimeout(1400);
+    }
     const off = await page.evaluate(() => {
         const [seat, run] = ["#short [data-place=Maps]", "#short .dock-run"].map((s) => document.querySelector(s)!.getBoundingClientRect());
         return seat!.left + seat!.width / 2 - run!.left - run!.width / 2;
