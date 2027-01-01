@@ -184,7 +184,10 @@ const leave = useLeaveFinished({
     open: () =>
         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
         false,
-    emit: () => emit("leaveFinished"),
+    emit: () => {
+        grow.left();
+        emit("leaveFinished");
+    },
 });
 
 /* THE CONTENT PLACES AGAINST ITS OWN TRIGGER. reka's trigger registers itself as the
@@ -264,11 +267,14 @@ function holdPage(plate: Element): () => void {
         document.removeEventListener("focusin", back, true);
     };
 }
-/* A plate that grows lies over the glass that holds its trigger, and is that glass. */
+/* A plate that grows lies over the glass that holds its trigger, and is that glass; one with an
+   `origin` rests where it is placed and grows from that. */
 const grow = useGrowHost({
     open: () => popoverRoot?.open.value ?? false,
     trigger: () => (props.reference ? undefined : popoverRoot?.triggerElement.value),
     side: () => props.side,
+    content: () => unrefElement(contentRef),
+    close: () => popoverRoot?.onOpenChange(false),
 });
 const contentRef = ref();
 let releasePage: (() => void) | undefined;
@@ -338,7 +344,7 @@ const layer = useOverlayLayer({
                 reference: leaving.reference.value,
                 ...attrs,
                 ...a11yAttrs,
-                ...(grow.on.value ? grow.host(contentAttrs) : contentAttrs),
+                ...grow.host(contentAttrs),
                 ...grow.placement.value,
                 ...leave.attrs,
                 inert: usesHoverRoot ? undefined : leaving.inert.value,

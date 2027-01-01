@@ -18,6 +18,15 @@ export interface DropdownMenuProps {
      *  the content is the way it grows and `align` the corner it shares; the two offsets are
      *  not read, and a dock around the trigger is held open. */
     grow?: boolean;
+    /**
+     * What the menu grows from and goes back into, in place of its trigger and with `grow` or
+     * without: an element, a rect in viewport coordinates, or a function that finds either. It
+     * still opens where its trigger or its anchor places it. It is read at the open and again at
+     * the close. The element is kept away while the plate covers the whole of it, and stays where
+     * it is when the plate rests beside it. One that is out of view leaves the menu to fade where it
+     * stands. `null` says nothing on the page opened it: a fade in place.
+     */
+    origin?: OriginSource;
 }
 
 export interface DropdownMenuEmits {
@@ -31,6 +40,7 @@ import { useDirection } from "../../composables/dom/useDirection";
 import { provideMenuFamily } from "./context";
 import { CLICK_MENU_FAMILY } from "./family-click";
 import { provideGrow } from "../_shared/overlay/grow";
+import type { OriginSource } from "../_shared/overlay/origin";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "DropdownMenu", inheritAttrs: false });
@@ -54,7 +64,7 @@ const direction = useDirection();
 /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
 provideMenuFamily(CLICK_MENU_FAMILY);
-provideGrow(() => props.grow);
+provideGrow(() => props.grow, () => props.origin);
 
 installPress();
 </script>

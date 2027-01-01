@@ -773,14 +773,9 @@
        true half extent is exact. The finite shapes keyframe from their literal rests,
        where no clamp is in play.
 
-       TWO RUNGS DOWN, ON THE SERIES — never a hand-picked number. The corner series is
-       4 · 10 · 16 · 24 · stadium, and every value below is that series by name:
-       stadium → 16 (`--radius-card`), card 24 → 10 (`--radius-lg`), rounded 16 → 4
-       (`--radius-xs`). Plain `border-radius` only: `corner-shape: squircle` measured
-       FALSE on real Safari 26.4, and this is a contract mark, not an enhancement.
-
-       MAGNITUDE, honestly: ~226.6px² of silhouette per edge (28·56 − 2(16² − π16²/4)
-       against π·28²/2), never the ~700 an earlier draft claimed. */
+       [2026-12-31 · 11.7.0] THE CUT IS THE REST. A dock is its own shape in every
+       state, so its ends no longer turn squarer while its run has more to show. The peek
+       is what says so. A host that wants the cue sets `--dock-cap-cut` on the dock. */
     .glass-dock {
         timeline-scope: --dock-run;
         /* THE CROSS EXTENT, `--dock-cross`: the plate's measured cross extent, and
@@ -792,14 +787,14 @@
             --dock-plate-cross-px,
             calc(var(--dock-layer-height) + 2 * var(--dock-padding-block))
         );
-        /* The rest corner and its two-rung drop, per shape. The stadium's rest is half
+        /* The rest corner, per shape. The stadium's rest is half
            the plate's cross extent (see above), bounded by `--radius-dock`: the token is
            the stadium (theme/radius.css), so the bound is inert by default, and a host
            that sets `--radius-dock: 1rem` gets the bar corner in every posture and
            through the morph, from this one length. The finite shapes name their own
            rest so the keyframe never has to guess at a box height. */
         --dock-cap-rest: min(var(--radius-dock), calc(var(--dock-cross) / 2));
-        --dock-cap-cut: var(--radius-card);
+        --dock-cap-cut: var(--dock-cap-rest);
     }
 
     /* A vertical dock's cross extent is its width: a control and the inline padding
@@ -813,12 +808,10 @@
 
     .glass-dock.shape-rounded {
         --dock-cap-rest: var(--radius-card);
-        --dock-cap-cut: var(--radius-xs);
     }
 
     .glass-dock.shape-card {
         --dock-cap-rest: var(--dock-card-radius, var(--radius-dock-card));
-        --dock-cap-cut: var(--radius-lg);
     }
 
     /* THE TIMELINE IS NAMED ONLY ON THE RUN THAT PAINTS. A collapsed dock's full pane
@@ -1082,7 +1075,7 @@
    `animation-direction: reverse`, which is what makes "flush = completeness" a single
    grammar rather than two mirrored authorings that can drift. `from` is the rest
    corner — half the plate's cross extent on the stadium, the literal rung on the
-   finite shapes — and `to` is two rungs down the 4·10·16·24·stadium series. Both endpoints arrive through
+   finite shapes — and `to` is the same corner unless a host sets its own. Both endpoints arrive through
    `--dock-cap-rest`/`--dock-cap-cut`, so retargeting a shape is a token line and never
    a keyframe edit. A capsule dock's plate (capsule.css) sets three private values: its
    leading arm leaves from the dock's own corner (a card's grows with the morph), its

@@ -4,7 +4,7 @@ import { unrefElement } from "@vueuse/core";
 import { injectDropdownMenuRootContext } from "reka-ui";
 import { provideRowList } from "../_shared/menu/rowList";
 import GrowPlate from "../_shared/overlay/GrowPlate.vue";
-import { useGrows } from "../_shared/overlay/grow";
+import { useGrowOrigin, useGrows } from "../_shared/overlay/grow";
 import { useGrowHost } from "../_shared/overlay/grow-host";
 import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
@@ -74,8 +74,9 @@ const menuRoot = family.injectRoot();
 /* A menu a dock seat opened closes when that dock collapses: the collapse owns the
    close, through the menu root's own open channel (O-102 (3)). */
 const grows = useGrows();
+const origin = useGrowOrigin();
 const dock = useDockParticipation({
-    hold: () => grows() && family.trigger === "click" && (menuRoot?.open.value ?? false),
+    hold: () => (grows() || origin() != null) && family.trigger === "click" && (menuRoot?.open.value ?? false),
     close: () => {
         if (menuRoot?.open.value) menuRoot.onOpenChange(false);
     },
@@ -102,7 +103,10 @@ const firm = computed(
 const leave = useLeaveFinished({
     kind: "menu",
     open: () => menuRoot?.open.value ?? false,
-    emit: () => emit("leaveFinished"),
+    emit: () => {
+        grow.left();
+        emit("leaveFinished");
+    },
 });
 /* A leaving menu holds where it is, takes nothing and returns focus itself
    (`_shared/overlay/leaving-popper.ts`); a context menu stands at a point already. */
@@ -113,6 +117,8 @@ const grow = useGrowHost({
     open: () => menuRoot?.open.value ?? false,
     trigger: () => (attrs.reference ? undefined : dropdownRoot?.triggerElement.value),
     side: () => props.side,
+    content: () => unrefElement(contentRef),
+    close: () => menuRoot?.onOpenChange(false),
 });
 const contentRef = ref();
 const leaving = useLeavingPopper({
@@ -157,7 +163,7 @@ const contentAttrs = computed(() =>
                 ...placementProps,
                 ...forwardedAttrs,
                 reference: leaving.reference.value,
-                ...(grow.on.value ? grow.host(contentAttrs) : contentAttrs),
+                ...grow.host(contentAttrs),
                 ...grow.placement.value,
                 ...leave.attrs,
             }"

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch, type HTMLAttributes, type StyleValue } from "vue";
 import { X } from "@lucide/vue";
-import { useGrowth, type GrowParts, type Lender } from "./grow";
+import { endHold, useGrowth, type GrowParts, type Lender } from "./grow";
+import { useTurnPress } from "./turn-press";
 
 /**
  * The inside of a content element whose plate grows from what was pressed (`grow.ts`): the
@@ -60,11 +61,7 @@ function go(open: boolean): void {
         waits.value = false;
     });
 }
-/** reka keeps a closing plate while its hold runs (`grow.css`); the trip's end is the hold's. */
-function leave(): void {
-    for (const a of plate!.value?.parentElement?.getAnimations() ?? [])
-        if ((a as CSSAnimation).animationName === "glass-reveal-hold") a.finish();
-}
+const leave = (): void => endHold(plate!.value?.parentElement);
 const words = props.trigger?.textContent?.trim() ?? "";
 const name = props.trigger?.getAttribute("aria-label") ?? words;
 const place = {
@@ -72,13 +69,6 @@ const place = {
     "--grow-height": `${props.lender?.box.height}px`,
     "--grow-glyph": `${props.trigger?.querySelector("svg")?.clientWidth || 20}px`,
 };
-/** Where the press now under way began: on the plate's own things, on the button's place while
- *  the plate moved, or (none) before the plate was there. */
-let press: "plate" | "button" | null = null;
-function onButton({ clientX: x, clientY: y }: MouseEvent): boolean {
-    const box = props.lender?.box;
-    return !!box && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
-}
 /** The line lies on the button, wherever the window let the plate stand: at its top or its foot,
  *  the close at the side the button is on (a button of words keeps its words, the close past them). */
 const [foot, end] = [ref(false), ref(true)];
@@ -88,29 +78,21 @@ function seat(): void {
     const right = box.left + box.right > own.left + own.right;
     end.value = words !== "" || right !== (getComputedStyle(plate.value!).direction === "rtl");
 }
-const down = (event: PointerEvent) => void (press = growth.moving() && onButton(event) ? "button" : "plate");
-/** The press that opened the plate ends over it, since it lies on its trigger, and that release is
- *  not a pick. Nor is any part of a press on the button's place in flight: it turns the plate round. */
-function drop(event: MouseEvent): void {
-    if (press === "plate" || (event.type === "click" && event.detail === 0)) return;
-    if (press === null && !onButton(event)) return;
-    event.stopPropagation();
-    event.preventDefault();
-    if (press === "button" && event.type === "click") {
-        press = null;
-        emit("shut");
-    }
-}
-onMounted(() => go(props.open));
+const { listen, stop, drop } = useTurnPress({ open: () => props.open, box: () => props.lender?.box, moving: growth.moving, shut: () => emit("shut") });
+onMounted(() => {
+    listen();
+    go(props.open);
+});
 watch(() => props.open, go, { flush: "post" });
 onBeforeUnmount(() => {
+    stop();
     cancelAnimationFrame(frame);
     growth.end();
 });
 </script>
 
 <template>
-    <div ref="plate" class="grow-plate" :data-waits="waits ? '' : undefined" @pointerdown.capture="down" @pointerup.capture="drop" @click.capture="drop">
+    <div ref="plate" class="grow-plate" :data-waits="waits ? '' : undefined" @pointerup.capture="drop" @click.capture="drop">
         <div ref="glass" class="glass-floating glass-overlay-plate grow-glass" :data-plate="props.body['data-plate']" aria-hidden="true"></div>
         <div ref="tell" class="glass-floating glass-overlay-plate grow-tell" :data-plate="props.body['data-plate']" aria-hidden="true"></div>
         <div ref="wash" class="grow-wash" aria-hidden="true"></div>

@@ -19,6 +19,10 @@
     }
     .grow-surface {
         outline: none;
+        /* Not placed yet: it sets out a frame later. */
+        &[data-waits] {
+            opacity: 0;
+        }
         &[data-state="closed"] {
             /* Longer than any trip back, at the page's own speed; the trip's end finishes it.
                The fade in place does not follow that speed, so a fast page keeps the 1.2s. */
@@ -170,9 +174,6 @@
     /* A list over its field (`select/grow.ts`): the value's copy stands for the chosen option. */
     .grow-surface[data-slot="select-content"] {
         max-block-size: calc(100dvh - 2rem);
-        &[data-waits] {
-            opacity: 0;
-        }
     }
     /* It stands where the value did, so it does not lift under the hand as the others do. */
     .grow-surface[data-slot="select-content"] [role="option"][data-state="checked"] {

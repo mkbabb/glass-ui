@@ -22,11 +22,17 @@
 import { inject, provide, type InjectionKey } from "vue";
 import { playSpring, type SpringPlayback, type SpringPlayProperty } from "../../../composables/motion/spring/playSpring";
 import { restingAnchor } from "./anchor";
-import { readOrigin, type OriginBox } from "./origin";
+import { readOrigin, type OriginBox, type OriginSource } from "./origin";
 
 const GROW_KEY: InjectionKey<() => boolean> = Symbol("glass-grow");
+const ORIGIN_KEY: InjectionKey<() => OriginSource | undefined> = Symbol("glass-grow-origin");
 /** Each root says whether its own plate grows, so a menu inside a grown panel keeps its own. */
-export const provideGrow = (on: () => boolean): void => provide(GROW_KEY, on);
+export function provideGrow(on: () => boolean, origin: () => OriginSource | undefined = () => undefined): void {
+    provide(GROW_KEY, on);
+    provide(ORIGIN_KEY, origin);
+}
+/** What its site says it grows from, in place of its trigger. */
+export const useGrowOrigin = (): (() => OriginSource | undefined) => inject(ORIGIN_KEY, () => undefined);
 export const useGrows = (): (() => boolean) => inject(GROW_KEY, () => false);
 
 /** The glass a plate is drawn as first. */
@@ -50,7 +56,7 @@ function lookOf(trigger: HTMLElement): Look {
     const marks = Array.from(trigger.querySelectorAll(MARKS), (mark) => getComputedStyle(mark).color);
     return [own.backgroundColor, own.color, before.backgroundColor, before.opacity, ...marks];
 }
-const under = (trigger: HTMLElement) => matchMedia("(hover: hover)").matches && trigger.matches(":hover");
+const under = (trigger: HTMLElement) => typeof matchMedia === "function" && matchMedia("(hover: hover)").matches && trigger.matches(":hover");
 
 /** What else a dock may hold: with any of these in it, the trigger grows alone. */
 const OTHERS = 'button, a[href], input, select, textarea, [tabindex="0"], img';
@@ -199,6 +205,13 @@ export function arrival(plate: HTMLElement, cuts: readonly SpringPlayback[]): Pr
     return plate.animate(null, { duration: Math.max(...there) }).finished;
 }
 
+/** reka keeps a closing plate while its hold runs (`grow.css`); the trip's end is the hold's. A
+ *  document with no Web Animations (a test's) holds nothing. */
+export function endHold(plate: Element | null | undefined): void {
+    for (const a of plate?.getAnimations?.() ?? [])
+        if ((a as CSSAnimation).animationName === "glass-reveal-hold") a.finish();
+}
+
 export interface Growth {
     /** Grow, or go on growing from where a close was turned round. */
     open(): void;
@@ -249,7 +262,7 @@ export function useGrowth(o: { parts: () => GrowParts; trigger: () => HTMLElemen
             held = null;
             // The glass turns with the words, in one frame: were either eased, they would pass
             // through one grey. So do the fills and inks in the plate that ease by themselves.
-            for (const a of plate.getAnimations({ subtree: true })) if (/color$|^fill$|^stroke$/.test((a as CSSTransition).transitionProperty ?? "")) a.finish();
+            for (const a of plate.getAnimations?.({ subtree: true }) ?? []) if (/color$|^fill$|^stroke$/.test((a as CSSTransition).transitionProperty ?? "")) a.finish();
         }
         dressed = key;
         let first = 0;

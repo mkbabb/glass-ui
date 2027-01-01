@@ -361,12 +361,14 @@ until you ask:
 | Part | Write | It grows from |
 |---|---|---|
 | `Popover`, `DropdownMenu`, `Select` | `grow` | its trigger; a Select lays the chosen option where the value stood |
+| `Popover`, `DropdownMenu` | `:origin="button"` | an element of yours, a rect, or a function that returns either; its trigger or its `reference` still places it |
 | `Dialog`, and a `SheetContent` in it | `grow` | its `DialogTrigger` |
 | | `:origin="row"` | a row, a card or a mark of yours; a rect; or a function that returns either |
 | `ExpandableContainer` | `:origin="card"` | the card, whose content moves into the enlarged plate |
 
 An `origin` is read at the open and again at the close. One that is gone or out of view leaves a
-Dialog to fade where it stands and a Sheet to slide to its edge. A Select's phone sheet and a Sheet
+Dialog, a Popover or a menu to fade where it stands and a Sheet to slide to its edge. A Popover or a menu that rests
+beside its `origin` leaves it in its place, and one that covers it keeps it away until the plate is back. A Select's phone sheet and a Sheet
 with `detents` keep their own opening. See the [Dialog](./src/components/dialog/README.md) and
 [ExpandableContainer](./src/components/expandable-container/README.md) pages.
 
