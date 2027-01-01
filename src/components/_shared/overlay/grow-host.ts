@@ -13,6 +13,8 @@ export function useGrowHost(o: {
     open: () => boolean;
     trigger: () => HTMLElement | null | undefined;
     side: () => string;
+    /** The class of the rung it was opened on (`useRung`). */
+    rung: () => string;
 }): {
     on: ComputedRef<boolean>;
     lender: Readonly<ShallowRef<Lender | null>>;
@@ -39,7 +41,7 @@ export function useGrowHost(o: {
         host: ({ class: _class, "data-reveal": _reveal, ...rest }) => ({
             ...rest,
             "data-seats": undefined,
-            class: "grow-surface z-popover",
+            class: `grow-surface ${o.rung()}`,
             style: undefined,
         }),
         body: (attrs, style) => ({

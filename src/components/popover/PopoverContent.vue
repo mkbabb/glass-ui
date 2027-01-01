@@ -24,6 +24,7 @@ import {
     useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
+    useRung,
     useRootScrollLock,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
@@ -202,12 +203,18 @@ const ownTrigger = computed<Element | undefined>(() => {
 });
 
 const dock = useDockParticipation();
+const contentRef = ref();
+const rung = useRung(
+    () => (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value),
+    () => unrefElement(contentRef),
+);
 /* The plate seats the controls it hosts (`data-seats`, glass/glass-capsule.css): a
    track, a field or a toggle item inside draws no plate of its own. */
 const contentAttrs = computed(() => ({
     ...overlayContentAttrs({
         role: "panel",
         slot: "popover-content",
+        rung: rung.value.class,
         dock: dock.portalAttrs.value,
         class: props.class,
     }),
@@ -270,8 +277,8 @@ const grow = useGrowHost({
     open: () => popoverRoot?.open.value ?? false,
     trigger: () => (props.reference ? undefined : popoverRoot?.triggerElement.value),
     side: () => props.side,
+    rung: () => rung.value.class,
 });
-const contentRef = ref();
 let releasePage: (() => void) | undefined;
 const release = () => {
     releasePage?.();
@@ -316,7 +323,7 @@ const onEscapeKeyDown = useLayerEscape({
     <component :is="PortalComp">
         <div
             v-if="outsideLayer || exitPress.blockOutside.value"
-            v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
+            v-bind="outsideAttrs(rung.z, dock.portalAttrs.value)"
         />
         <component
             data-engagement="presented"

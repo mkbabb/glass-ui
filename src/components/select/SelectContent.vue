@@ -17,7 +17,7 @@ export interface SelectContentEmits {
 </script>
 
 <script setup lang="ts">
-import { computed, shallowRef, useAttrs, useId, watch } from "vue";
+import { computed, ref, shallowRef, useAttrs, useId, watch } from "vue";
 import {
     injectSelectRootContext,
     SelectContent as RekaSelectContent,
@@ -34,6 +34,7 @@ import {
     useLayerEscape,
     useLeaveFinished,
     useOverlayOutside,
+    useRung,
 } from "../_shared/overlay";
 import { useGrows } from "../_shared/overlay/grow";
 import { useFramedRoom } from "./framedRoom";
@@ -110,6 +111,12 @@ watch(
  * (`data-form="framed"`), and scrolls inside itself. Every list in a frame opens toward the
  * side with room on the reader's screen (`framedRoom.ts`). */
 const list = () => document.getElementById(selectRoot?.contentId ?? "");
+const contentRef = ref();
+const rung = useRung(
+    () => selectRoot?.open.value,
+    // The ref says when the list is there: one open from its first render comes a render later.
+    () => contentRef.value && list(),
+);
 const room = useFramedRoom({
     open: () => selectRoot?.open.value ?? false,
     trigger: () => selectRoot?.triggerElement.value,
@@ -322,7 +329,7 @@ const onEscapeKeyDown = useLayerEscape({
 
 <template>
     <RekaSelectPortal>
-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+        <div v-if="outsideLayer" v-bind="outsideAttrs(rung.z, dock.portalAttrs.value)" />
         <!--
       THE PLATE IS PRECOMPILED, and it has to be. Every rule that decides how this
       listbox looks and how tall it may grow — the collision bound, the overlay
@@ -336,6 +343,7 @@ const onEscapeKeyDown = useLayerEscape({
       correct (one scroll port, never nested).
     -->
         <RekaSelectContent
+            ref="contentRef"
             v-bind="{
                 ...rootAttrs,
                 ...dock.portalAttrs.value,
@@ -353,7 +361,8 @@ const onEscapeKeyDown = useLayerEscape({
             :aria-labelledby="sheetName ? nameId : undefined"
             :class="
                 cn(
-                    'relative z-popover overflow-hidden text-popover-foreground',
+                    'relative overflow-hidden text-popover-foreground',
+                    rung.class,
                     grow.on.value ? 'grow-surface' : 'glass-reveal',
                     sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
                     'glass-floating glass-field-portal',

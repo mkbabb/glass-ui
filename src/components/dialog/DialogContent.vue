@@ -296,13 +296,9 @@ const scrimAlpha = computed(() =>
 const scrimForceMount = computed(() =>
     live.value ? present.value || dialogRoot.open.value : undefined,
 );
-// A modal plate takes its place in the modal order for as long as its scrim is present,
+// The plate takes its place in the modal order while it is present, with a scrim or without,
 // so a dialog opened from another one stands above it wherever either was declared.
-const layer = useModalLayer(
-    () =>
-        dialogRoot.modal.value &&
-        (dialogRoot.open.value || (live.value && present.value)),
-);
+const layer = useModalLayer(() => dialogRoot.open.value || (live.value && present.value));
 
 // Focus handoff — the closing plate keeps a mounted-but-inert Presence beyond reka's
 // logical close, stranding focus on `<body>` for the exit window. Hand it to the trigger

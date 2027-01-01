@@ -192,6 +192,13 @@
         display: none;
     }
 
+    /* A plate whose surface another has covered, or whose rung changed after it was placed
+       (`useRung`, _shared/overlay/modal-layers.ts): reka's own reading stays inline, and it
+       writes that again each time it places the plate. */
+    [data-reka-popper-content-wrapper][data-rung] {
+        z-index: var(--_rung) !important;
+    }
+
     /* A HINT TAKES NO POINTER unless it must (`data-hoverable`, TooltipContent.vue): one
        whose text reaches the cap above, so its tail scrolls, and one that covers another
        hint's trigger. Its popper wrapper takes none either. `!important` beats the

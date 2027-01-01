@@ -20,6 +20,7 @@ import {
     useLeaveFinished,
     useModalShortcutBarrier,
     useOverlayOutside,
+    useRung,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
 import { useMenuFamily } from "./context";
@@ -124,8 +125,13 @@ const grow = useGrowHost({
     open: () => menuRoot?.open.value ?? false,
     trigger: () => (attrs.reference ? undefined : dropdownRoot?.triggerElement.value),
     side: () => props.side,
+    rung: () => rung.value.class,
 });
 const contentRef = ref();
+const rung = useRung(
+    () => menuRoot?.open.value,
+    () => unrefElement(contentRef),
+);
 const leaving = useLeavingPopper({
     open: () => menuRoot?.open.value ?? false,
     // Against the trigger at rest, so a press does not move the menu.
@@ -145,6 +151,7 @@ const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "menu",
         slot: "menu-content",
+        rung: rung.value.class,
         dock: dock.portalAttrs.value,
         class: props.class,
     }),
@@ -153,7 +160,7 @@ const contentAttrs = computed(() =>
 
 <template>
     <component :is="PortalComp">
-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+        <div v-if="outsideLayer" v-bind="outsideAttrs(rung.z, dock.portalAttrs.value)" />
         <component
             :is="ContentComp"
             v-bind="{
