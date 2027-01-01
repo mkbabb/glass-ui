@@ -256,7 +256,8 @@
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
-    .interactive-item:is(:active, [data-glass-press]) {
+    /* At no weight of its own, so a row's own fill wins whichever sheet loads last. */
+    .interactive-item:where(:active, [data-glass-press]) {
         background-color: color-mix(in srgb, var(--accent) 50%, transparent);
     }
     .interactive-item:disabled,

@@ -153,7 +153,7 @@ const leave = useLeaveFinished({
                 // floating glass.
                 'text-foreground',
                 {
-                    'feedback-tone [&_svg]:text-(--_tone-mark)': tone !== 'neutral',
+                    'feedback-tone [&_svg:not(.glass-corner-affordance_svg)]:text-(--_tone-mark)': tone !== 'neutral',
                     'feedback-tone-destructive': tone === 'destructive',
                     'feedback-tone-success': tone === 'success',
                     'feedback-tone-warning': tone === 'warning',
