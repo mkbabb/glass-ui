@@ -89,7 +89,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     let rest: Scene | null = null;
     let travel: Travel | null = null;
     let fades: Animation[] = [];
-    /** The fades of seats that join or leave, which play through another change of the seats. */
+    /** The fades of seats that join or leave, or come as the dock opens, which play through another
+     *  change of the seats. */
     let passing: Animation[] = [];
     /** Undo for each inline style written for the travel. */
     let undo: Array<() => void> = [];
@@ -531,13 +532,14 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             const half = open || reduced ? 0 : travel.when((r) => last.every((x, i) => Math.abs(r("glass")[i]! - x) <= Math.abs(first[i]! - x) / 2));
             const [enter, leave] = open ? [o.run.value, o.summary.value] : [o.summary.value, o.run.value];
             const op = (el: HTMLElement | null) => (el && shown?.get(el)) || 0;
+            const list = open ? passing : fades;
             if (still.on()) tradeSeats(open, reduced, travel, half, shown);
-            else if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90);
+            else if (leave && !leave.matches(".is-press-keepalive")) fade(leave, op(leave), 0, half, 90, list);
             // The seat's own icon is the folded face, and is there throughout.
-            if (still.on() && open && !still.kept()) fade(leave!, op(leave), 0, 0, 90);
-            if (enter && !(still.on() && (open || still.kept()))) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120);
+            if (still.on() && open && !still.kept()) fade(leave!, op(leave), 0, 0, 90, list);
+            if (enter && !(still.on() && (open || still.kept()))) fade(enter, op(enter), 1, half + 45, reduced ? 105 : 120, list);
             const region = o.capsule.value;
-            if (region) fade(region, op(region), open ? 1 : 0, open ? (reduced ? 60 : 70) : 0, open && !reduced ? 110 : 90);
+            if (region) fade(region, op(region), open ? 1 : 0, open ? (reduced ? 60 : 70) : 0, open && !reduced ? 110 : 90, list);
         }
         // Folded, another place was chosen: its icon comes in where it stands, and the last goes out.
         if (chosen && !swaps) {
@@ -565,7 +567,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             const covered = !open && rest!.pieces.get("glass")![k]! <= b[k]! && b[k + 2]! <= rest!.pieces.get("glass")![k + 2]!;
             const [delay, duration] = open ? [at, 120] : [covered ? half : Math.max(0, at - 90), 90];
             // Open, it comes to the strength it rests at.
-            fades.push(s.animate(open ? [{ opacity: from, offset: 0 }] : [{ opacity: from }, { opacity: 0 }], { delay, duration, easing: reduced ? REDUCED.easing : FADE, fill: "both" }));
+            (open ? passing : fades).push(s.animate(open ? [{ opacity: from, offset: 0 }] : [{ opacity: from }, { opacity: 0 }], { delay, duration, easing: reduced ? REDUCED.easing : FADE, fill: "both" }));
         }
     }
 
@@ -650,7 +652,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (!rest || !root?.isConnected || o.expanded() !== posture) return;
         shownAt = o.port.shown();
         if (travel) {
-            if (root.hasAttribute("data-morphing")) settled.push(change);
+            if (root.hasAttribute("data-morphing") && !posture) settled.push(change);
             else go();
             return;
         }

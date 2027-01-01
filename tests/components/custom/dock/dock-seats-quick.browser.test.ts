@@ -117,6 +117,7 @@ it.each<[string, Which, string[], string, Step[]]>([
 
 it.each<[string, Step[], Step[]]>([
     ["another was chosen folded", [{ at: 0, chosen: "Files" }], [{ at: 0, open: true }]],
+    ["two leave on the way", [], [{ at: 0, open: true }, { at: 260, seats: but("Inbox", "Maps") }]],
 ])("a side dock that opens moves no seat in one frame: %s", async (_, folded, steps) => {
     await follow([{ at: 0, seats: every, chosen: "Notes", called: {}, open: true }], "fold");
     await follow([{ at: 0, open: false }, ...folded.map((step) => ({ ...step, at: 700 }))], "fold");
