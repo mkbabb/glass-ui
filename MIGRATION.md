@@ -475,8 +475,9 @@ their names.
 + .my-row [data-slot="button"][data-glass-press] { … }
 ```
 
-Find each with `rg 'data-press\b(?!-)' -P`: `data-press-armed` is another mark, and keeps its name. A
-`data-press` of your own needs no other name now.
+Find each with `rg 'data-press\b(?!-)' -P`: `data-press-armed` is another mark, and keeps its name
+on a dock's seat. A Button wrote that one and `data-pressing` as well, and writes neither now: read
+`data-glass-press` there. A `data-press` of your own needs no other name now.
 
 ### Collapsible and Accordion
 
@@ -568,10 +569,6 @@ Find each with `rg 'data-press\b(?!-)' -P`: `data-press-armed` is another mark, 
 
 - **`--glass-well-tone` has no value on the root.** `.glass-well` sets it, at 8%, as before; set it on
   the element that wears the class.
-
-- **Glass inside glass draws no filter of its own.** What stands directly in a wash, quiet, resting,
-  floating or overlay plate, or in a Card, takes `--_glass-sample: none`. A piece that has to blur the
-  page is mounted beside the plate. Your own `backdrop-filter` is untouched.
 
 - **A toned Alert's or Toast's glyph no longer reads `--tone` as it stands.** In light it is that tone at
   a lightness of 0.5 or under. To colour the glyph yourself, set a `color` on the `svg`.

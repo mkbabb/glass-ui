@@ -44,7 +44,7 @@ it.each(["no-preference", "reduce"] as const)("a press shows on a site's own gro
                     const alpha = /[/,]\s*([\d.]+)\)$/.exec(layer.backgroundColor)?.[1];
                     return {
                         shown: layer.opacity === "1",
-                        tint: Number(alpha) > 0.04 && Number(alpha) < 0.2,
+                        tint: Number(alpha) > 0.04 && Number(alpha) < 0.3,
                         under: layer.zIndex,
                         wide: Math.round(parseFloat(layer.width) + 2 * parseFloat(layer.borderLeftWidth)) === Math.round(control.getBoundingClientRect().width),
                         corner: layer.borderTopLeftRadius === getComputedStyle(control).borderTopLeftRadius,

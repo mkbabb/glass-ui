@@ -52,11 +52,12 @@
         --button-quiet-ink: var(--muted-foreground);
         --button-ink: var(--_button-plate-ink, var(--button-tone));
         --button-edge: transparent;
-        /* The glass plate's hover step toward the foreground, and the layer a press lays over
-           it, which takes the plate as far again. */
-        --_button-hover-step: 12%;
+        /* The glass plate's hover step toward the foreground, as a share of it, and the layer a
+           press lays over the hovered plate. The layer is worked out from the step, so a press
+           moves the plate as far past its hover as the hover moved it, whatever the step. */
+        --_button-hover-step: 0.12;
         --_button-step-ink: var(--foreground);
-        --_press: 14%;
+        --_press: calc(var(--_button-hover-step) / (1 - var(--_button-hover-step)) * 100%);
         --_press-ink: var(--_button-step-ink);
         /* 1 while the Button is on or open: a hover and a press step from there. */
         --_button-lit: 0;
@@ -218,7 +219,7 @@
     }
 
     .button:where(:not([data-tone="destructive"], .dark *)) {
-        --_button-hover-step: 17%;
+        --_button-hover-step: 0.17;
     }
 
     /* The secondary is a share of the warm tint (`--control-tint`) on the Button's own plate,
@@ -264,7 +265,10 @@
     /* Its fill is light already, so it steps toward a lighter honey, by more. */
     .button[data-emphasis="primary"]:where(.dark *):where(:not([data-tone="destructive"])) {
         --_button-step-ink: oklch(from var(--glass-capsule-warm) 0.95 0.09 h);
-        --_button-hover-step: 22%;
+        --_button-hover-step: 0.22;
+        /* Its words are dark, so one that is on can step as far again from there. On any other
+           Button that step would take the words under 4.5:1. */
+        --_press: calc(var(--_button-hover-step) / (1 - (var(--_button-lit) + 1) * var(--_button-hover-step)) * 100%);
     }
 
     /* ── Tone TINTS; it never replaces ────────────────────────────────────────
@@ -320,8 +324,7 @@
 
     :where(.dark) .button {
         --_button-ink-end: white;
-        --_button-hover-step: 8%;
-        --_press: 9%;
+        --_button-hover-step: 0.08;
         --_button-hover-rung: 0;
     }
 
@@ -375,7 +378,7 @@
         background-color: color-mix(
             in oklab,
             var(--glass-capsule-rest),
-            var(--_button-step-ink) var(--_button-hover-step)
+            var(--_button-step-ink) calc(var(--_button-hover-step) * 100%)
         );
     }
 
@@ -399,7 +402,7 @@
             background-color: color-mix(
                 in oklab,
                 var(--glass-capsule-rest),
-                var(--_button-step-ink) calc((var(--_button-lit) + 1) * var(--_button-hover-step))
+                var(--_button-step-ink) calc((var(--_button-lit) + 1) * var(--_button-hover-step) * 100%)
             );
         }
 
@@ -503,8 +506,8 @@
         );
     }
 
-    /* The glass arms hold the hover's step under a press, and the layer takes as much again: a
-       smaller step reads 1.6 to 2.4 in oklab past a hover, under what an eye takes for a press. */
+    /* The glass arms hold the hover's step under a press, and the layer takes as much again, 3.8
+       and up in oklab: a step of 1.6 to 2.4 is under what an eye takes for a press. */
     .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is(:active, [data-glass-press]):not(
             :disabled,
             [aria-disabled="true"]
@@ -513,7 +516,7 @@
         background-color: color-mix(
             in oklab,
             var(--glass-capsule-rest),
-            var(--_button-step-ink) calc((var(--_button-lit) + 1) * var(--_button-hover-step))
+            var(--_button-step-ink) calc((var(--_button-lit) + 1) * var(--_button-hover-step) * 100%)
         );
     }
 

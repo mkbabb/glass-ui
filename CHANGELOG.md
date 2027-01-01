@@ -73,7 +73,7 @@ write in its place, and there are no aliases.
 - **Removed:** `useLiquidPress` with its two types, `tap-squish`, `--scale-press` and
   `--scale-press-sm`. `--scale-press-dock` is still declared, at 0.96, for the dock's seats, and
   `--scale-hover` is as it was.
-- A page that imports `/button` alone loads 9,581 bytes gzipped, from 13,607 before the press moved
+- A page that imports `/button` alone loads 9,594 bytes gzipped, from 13,607 before the press moved
   out of script.
 - **The light that followed the pointer is removed**: `vSpecular`, `createSpecularWriter`,
   `useSpecularTracking`, `.glass-specular-track`, the `--glass-specular-*` tokens and
@@ -116,9 +116,7 @@ write in its place, and there are no aliases.
   page. It read 4.2:1, and a red one 3.9:1.
 - **An enlargeable figure's button** reads 3:1 over any picture, and so does the edge of a valid
   `.input-pill` in light. One in error keeps its solid fill in dark.
-- **A plate has one filter.** A Card, a rung or a Button inside a Card, a menu or a popover no longer
-  blurs the plate it stands in, and a field, a Select's button and a toggle no longer blur behind their
-  solid fill. Neither drew anything you could see.
+- **A field and a Select's button have no blur behind their solid fill.** It drew nothing you could see.
 
 ### Names that did nothing
 
