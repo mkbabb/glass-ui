@@ -4,9 +4,9 @@ import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { buildPage, engineName, launch } from "../../presentations/harness";
 
-type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string> };
-type Which = "short" | "rtl" | "tall";
-type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]>; follow(steps: Step[], which?: Which): Promise<{ step: number; off: number; cut: number; mark: number; scrolled: number[] }> } };
+type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string>; open?: boolean; lands?: boolean; room?: number };
+type Which = "short" | "rtl" | "tall" | "fold";
+type Fixture = { fixture: { mount(): void; turn(next: string[]): Promise<number[]>; follow(steps: Step[], which?: Which): Promise<{ step: number; off: number; cut: number; mark: number; longer: number; scrolled: number[] }> } };
 
 let browser: Browser;
 let page: Page;
@@ -80,6 +80,7 @@ const every = ["Inbox", "Drafts", "Plan", "Maps", "Notes", "Team", "Files", "Peo
 const but = (...names: string[]) => every.filter((name) => !names.includes(name));
 const follow = (steps: Step[], which: Which) => page.evaluate(([steps, which]) => (window as unknown as Fixture).fixture.follow(steps, which), [steps, which] as const);
 const longer = { Drafts: "Drafts and more" };
+const moved = ["Inbox", "Drafts", "Plan", "Notes", "Team", "Maps", "Files", "People"];
 const turned = [{ at: 0, chosen: "Team" }, { at: 90, seats: every }, { at: 90, chosen: "Inbox" }];
 it.each<[string, Which, string[], string, Step[]]>([
     ["the last is chosen as two leave", "short", every, "Plan", [{ at: 0, seats: but("Notes", "Team"), chosen: "People" }]],
@@ -94,17 +95,57 @@ it.each<[string, Which, string[], string, Step[]]>([
     ["a seat is renamed 100 ms after one is chosen", "rtl", every, "Inbox", [{ at: 0, chosen: "Team" }, { at: 100, called: longer }]],
     ["two join well after a seat is renamed", "short", but("Plan", "Maps"), "Team", [{ at: 0, called: longer }, { at: 700, seats: every }]],
     ["three leave 40 ms after one is chosen, in a side dock", "tall", but("Maps"), "Notes", [{ at: 0, chosen: "Files" }, { at: 40, seats: ["Notes", "Team", "Files", "People"] }]],
+    ["another is chosen 90 ms after the last, right to left", "rtl", every, "Plan", [{ at: 0, chosen: "People" }, { at: 90, chosen: "Maps" }]],
+    ["the last is chosen and the first again at once", "short", every, "Notes", [{ at: 0, chosen: "People" }, { at: 0, chosen: "Notes" }]],
+    ["the seats take another order", "short", every, "Notes", [{ at: 0, seats: moved }]],
+    ["the seats take another order, in a side dock", "tall", every, "Notes", [{ at: 0, seats: moved }]],
+    ["a seat is renamed in the frame the seats land", "short", but("Plan", "Maps"), "Team", [{ at: 0, seats: every }, { at: 300, called: longer, lands: true }]],
+    ["a seat is renamed at rest", "short", every, "Team", [{ at: 300, called: longer }]],
 ])("a row that scrolls goes to its new seat in one travel: %s", async (_, which, from, first, steps) => {
     await follow([{ at: 0, seats: from, chosen: first, called: {} }], which);
-    const { step, off, cut, mark, scrolled } = await follow(steps, which);
-    console.log(_, Math.round(step), off, cut, mark, scrolled.map(Math.round).join(" "));
-    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : 50);
+    const { step, off, cut, mark, longer, scrolled } = await follow(steps, which);
+    console.log(_, Math.round(step), off, cut, mark, longer, scrolled.map(Math.round).join(" "));
+    // With no seat changed the travel is the browser's own glide. WebKit's, turned back, is read still for two or
+    // three frames and then where it had got to: 40 px on, or 72 on a busy machine.
+    const glides = !steps.some((step) => step.seats || step.called);
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : glides && engineName === "webkit" ? 100 : 50);
     // A side dock that shows two places has no middle one: its chosen place rests half a place from it.
     expect(off).toBeLessThan(which === "tall" ? 24.5 : 1.5);
     expect(cut).toBeLessThan(1);
     // The chosen mark goes with its seat, and is on it as it lands.
     if (steps.some((step) => step.chosen)) expect(mark).toBeLessThan(2);
+    // The mark makes the row no longer, where no seat does.
+    if (glides) expect(longer).toBe(0);
     expect(threw).toEqual([]);
+}, 30_000);
+
+it.each<[string, Step[], Step[]]>([
+    ["another was chosen folded", [{ at: 0, chosen: "Files" }], [{ at: 0, open: true }]],
+    ["two leave on the way", [], [{ at: 0, open: true }, { at: 260, seats: but("Inbox", "Maps") }]],
+])("a side dock that opens moves no seat in one frame: %s", async (_, folded, steps) => {
+    await follow([{ at: 0, seats: every, chosen: "Notes", called: {}, open: true }], "fold");
+    await follow([{ at: 0, open: false }, ...folded.map((step) => ({ ...step, at: 700 }))], "fold");
+    const { step, cut, scrolled } = await follow(steps, "fold");
+    console.log(_, Math.round(step), cut, scrolled.join(" "));
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(30);
+    expect(cut).toBeLessThan(1);
+    await follow([{ at: 0, open: false }], "fold");
+}, 30_000);
+
+it.each<[string, Step]>([
+    ["one seat joins first", { at: 0, seats: ["Budget", ...every] }],
+    ["it has less height", { at: 0, room: 200 }],
+])("a side dock that has opened keeps its chosen seat whole: %s", async (_, change) => {
+    await follow([{ at: 0, seats: every, chosen: "Inbox", called: {}, room: 260, open: true }], "fold");
+    // Folded on its first seats, it opens with the chosen one at its foot, and rests there.
+    await follow([{ at: 0, open: false }, { at: 700, chosen: "Notes" }], "fold");
+    const before = await follow([{ at: 0, open: true }], "fold");
+    const { step, cut, scrolled } = await follow([change], "fold");
+    console.log(_, before.scrolled.join(" "), Math.round(step), cut, scrolled.join(" "));
+    expect(before.cut).toBeLessThan(1);
+    expect(cut).toBeLessThan(1);
+    expect(threw).toEqual([]);
+    await follow([{ at: 0, open: false, room: 260 }], "fold");
 }, 30_000);
 
 const onRun = (which: Which) => page.locator(`#${which} .dock-run`).boundingBox().then((b) => [b!.x + b!.width / 2, b!.y + b!.height / 2] as const);

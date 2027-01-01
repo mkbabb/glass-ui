@@ -26,9 +26,14 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
   250 px, and again as they landed when the chosen seat changed with them. Its seats travel from where they were, the
   chosen mark with its seat, and a side dock's do the same.
 - **The last place of a row that scrolls is whole when it is chosen.** The row went to its end, then back by 25 px,
-  which cut it.
+  which cut it. Another place chosen and the first again within a frame left the row at the other.
 - **A place that is renamed in a row that scrolls moves the ones beside it there, not in one frame.** Renamed as the
   row travelled, it could leave the row up to 69 px off the chosen place.
+- **Places put in another order travel there.** In a side dock, and between words of one length, they changed places in
+  one frame.
+- **A side dock that opens moves no place in one frame.** Where another was chosen while it was folded, it jumped by a
+  place as it landed. It stays where it is now, with the chosen place whole. Places that leave as it opens move the rest
+  by their own travel.
 - **A wheel or a finger just before a dock's seats change throws no row.** It jumped by up to 236 px. Lifted, a finger
   that held the row lets it go to the chosen place at once.
 - **A side dock whose rows hold words keeps one row's round corner.** It was drawn as an oval and cut the words.

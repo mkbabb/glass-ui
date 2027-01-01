@@ -584,15 +584,23 @@
 
     /* A CHOICE. Each seat paints its own mark (controls/seat.css). While a choice moves, the
        leaving seat's fill is a drop that slides to the chosen one, under their icons
-       (useDockRunMark): a window and the fill in it, both moved by translate. */
+       (useDockRunMark): a window and the fill in it, both moved by translate. It is drawn out of an
+       empty box at the run's start. `contain: layout` makes what stands out of that box ink, which a
+       scroll length does not count, so the drop makes the run no longer wherever it is. */
     .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark {
         position: absolute;
+        top: 0;
+        left: 0;
         z-index: -1;
-        overflow: clip;
-        border-radius: var(--radius-stadium);
+        contain: layout;
         pointer-events: none;
     }
-    .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark::before {
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark > span {
+        position: absolute;
+        overflow: clip;
+        border-radius: var(--radius-stadium);
+    }
+    .glass-dock :where(.dock-layers) > .dock-run > .dock-run-mark > span::before {
         content: "";
         position: absolute;
         inset: 0;

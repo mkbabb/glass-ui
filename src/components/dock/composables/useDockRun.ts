@@ -38,9 +38,9 @@
 // changing or easing. Each is read where the carrier writes the run's reading
 // (useDockBody.ts) or where the run's or a seat's box changes, and the offset is written at
 // once, before the frame paints: the seat stays where the eye is, and nothing travels. A run
-// resting on another seat, or with no current seat, holds the seat it rests on the same way,
-// and a run at its far end holds that end. An engine re-snaps a `mandatory` port after a
-// layout change, and not every engine keeps the seat: one keeps the rest's place among the
+// resting on another seat, or with no current seat, holds the seat it rests on the same way
+// while the current one stays whole, and a run at its far end holds that end. An engine
+// re-snaps a `mandatory` port after a layout change, and not every engine keeps the seat: one keeps the rest's place among the
 // run's distinct snap positions, and the first seats, which cannot be centred, share one, so
 // a seat near the start that changed length moved the whole run by a seat in one frame.
 // Where that re-snap reaches the run before the hold, the hold answers it there.
@@ -471,8 +471,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /** The seat the running glide centres. */
     let glideSeat: HTMLElement | null = null;
     /** The offset the run last saw at rest or in its own travel (the engine's focus
-     *  scroll). */
+     *  scroll), and how far it could scroll then. */
     let seenPos = 0;
+    let seenMax = 0;
 
     /** The offset the seats travel over while the glass carries them: written as they set out, and
      *  kept until they land. Null where none is: no travel, or a hand has the run. */
@@ -602,9 +603,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /**
      * The snap goes back to the engine once nothing holds it: not while the glass carries the seats,
      * since a seat's snap position is where it is drawn. The engine snaps in its own scroll length,
-     * which the chosen mark lengthens as it travels past the last seat, and which it keeps from the
-     * seats' travel for a frame or more: given back then, the snap took the run off its end. So it
-     * goes back in the first frame with no mark in which the engine reads the seats' own length.
+     * which it keeps from the seats' travel for a frame or more: given back then, the snap took the
+     * run off its end. So it goes back in the first frame in which the engine reads the seats' own length.
      */
     function handBack(run: HTMLElement): void {
         if (handing || !snapHeld(run)) return;
@@ -613,7 +613,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             void requestAnimationFrame(() =>
                 window.setTimeout(() => {
                     const free = !carried() && !settling && !holding() && glideSeat === null;
-                    const long = run.querySelector(":scope > .dock-run-mark") !== null || Math.abs(engineMax(run) - lengthOf(run)) > 2;
+                    const long = Math.abs(engineMax(run) - lengthOf(run)) > 2;
                     if (free && long && frames > 0 && run.isConnected) return next(frames - 1);
                     handing = false;
                     if (free) holdSnap(run, false);
@@ -663,6 +663,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             return;
         }
         const pos = scrollPos(run);
+        [seenPos, seenMax] = [pos, engineMax(run)];
         const max = lengthOf(run);
         const rests = (seat: HTMLElement | null): seat is HTMLElement =>
             seat !== null && Math.abs(centreFor(run, seat) - pos) < 1;
@@ -706,7 +707,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         // Every other scroll (the carrier's travel, a hand's, a wheel's) is where the run stands.
         const shown = seenPos;
-        if (run) seenPos = scrollPos(run);
+        if (run && engineMax(run) === seenMax) seenPos = scrollPos(run);
+        else if (run) {
+            // The run's length changed, and the engine moved the offset by it (its snap; right to left,
+            // its own glide): no reader has seen it there, and the glass is yet to carry the seats.
+            seenMax = engineMax(run);
+            readRestSoon();
+        }
         const seat = restingSeat();
         const at = run && seat ? centreFor(run, seat) : NaN;
         if (run && Math.abs(at - scrollPos(run)) < 1) restAt = at;
@@ -840,17 +847,26 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     /**
-     * THE HOLD. The run's geometry changed under a resting run: the seat it rests on comes
-     * back to the centre at once, or the far end it rests at stays its end. Until the run
-     * has rested since it last travelled, that is its current seat, unless the reader moved
-     * the run away from it. Not while a hand, a settle, a glide or the carrier owns the run,
-     * which goes to that seat's new rest itself, nor while the glass carries the seats (`setOut`).
+     * The seat the run is to keep as its geometry changes: the one it rests on, while that leaves the
+     * current seat whole. Otherwise the current seat, unless the reader moved the run away from it. A
+     * side dock that opened rests on the seat in its middle, and its current one can stand at its edge.
+     */
+    function keptSeatOf(run: HTMLElement): HTMLElement | null {
+        const [rest, home] = [restingSeat(), homeSeatOf(run)];
+        return rest && !(home && occluded(run, home, false, centreFor(run, rest))) ? rest : home;
+    }
+
+    /**
+     * THE HOLD. The run's geometry changed under a resting run: the seat it keeps comes
+     * back to the centre at once, or the far end it rests at stays its end. Not while a hand, a
+     * settle, a glide or the carrier owns the run, which goes to that seat's new rest itself, nor
+     * while the glass carries the seats (`setOut`).
      * True when it held.
      */
     function hold(): boolean {
         const run = runEl.value;
         if (!run || !open || owned() || carried() || !isPort(run)) return false;
-        const seat = restingSeat() ?? homeSeatOf(run);
+        const seat = keptSeatOf(run);
         if (!seat) return false;
         const to = centreFor(run, seat);
         if (seat === resting) restAt = to;
@@ -862,7 +878,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /**
      * THE SEATS SET OUT. The offset goes, once, where the run is to rest: on the seat a glide was on
-     * its way to, or the one it rests on or is to hold, or where the reader left it, within its range.
+     * its way to, or the one it keeps, or where the reader left it, within its range.
      * The seats' travel is the glide from there, so a glide and a settle end here. A hand keeps the run
      * where it is, and the run settles as it lifts.
      */
@@ -876,7 +892,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         settling = holding();
         stand = null;
         if (settling || !port) return;
-        const on = seat ?? restingSeat() ?? homeSeatOf(run);
+        const on = seat ?? keptSeatOf(run);
         const [lo, hi] = rangeOf(run);
         stand = on ? centreFor(run, on) : Math.min(Math.max(scrollPos(run), lo), hi);
         if (on) [resting, restAt] = [on, stand];
@@ -928,12 +944,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         holdSnap(run, false);
         // A side dock opens from its chosen seat, which does not move: its run stays where the
-        // fold left it, unless that hides the seat.
+        // fold left it, unless that hides the seat, and rests there, on the seat in its middle.
         const seat = stands ? currentSeatOf(run) : null;
         if (stands && !(seat && occluded(run, seat, false))) {
             declared = declaredSeatOf(run);
             strayed = false;
-            restSoon();
+            resting = nearestSeat(run);
+            if (resting) restAt = centreFor(run, resting);
+            readRestSoon();
             return;
         }
         centreCurrent(shown, true);

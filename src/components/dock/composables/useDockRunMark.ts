@@ -4,10 +4,10 @@
 // fast, and hands the fill back when it lands. The chosen seat's word turns as the drop's front
 // reaches its centre.
 //
-// The drop is one inert element (`.dock-run-mark`) in the run's scrolled content, so it scrolls
-// with the seats, and it is in the page only while it travels. It moves by `translate`, played
-// by the browser (playTravel): a capsule seen through a capsule, so its ends stay round at any
-// length. Both seats hold their own fill clear until it lands.
+// The drop is in one inert element (`.dock-run-mark`) in the run's scrolled content, so it scrolls
+// with the seats and adds no length to them, and it is in the page only while it travels. It moves
+// by `translate`, played by the browser (playTravel): a capsule seen through a capsule, so its ends
+// stay round at any length. Both seats hold their own fill clear until it lands.
 import { nextTick, onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
 import { DOCK_SEAT_ATTR } from "../constants";
 import { dropOf, playTravel, shift, type Travel } from "../../../composables/motion/morph/playTravel";
