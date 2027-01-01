@@ -11,15 +11,18 @@ import { joinCrowd } from "./crowd";
  * control itself would take the control's baseline away. Its own tag, so a site's
  * `.my-button > span` finds the site's spans and not this.
  *
- * The area stops at the edge of a neighbour it would lie over (`crowd.ts`).
+ * The area stops at the edge of a neighbour it would lie over (`crowd.ts`). With `shared` its
+ * limits are written on the control, for a control whose own parts draw a target too (a
+ * Slider's thumbs).
  */
 export const HitArea = defineComponent({
     name: "HitArea",
-    setup() {
+    props: { shared: Boolean },
+    setup(props) {
         const area = shallowRef<HTMLElement | null>(null);
         let leave: (() => void) | undefined;
         onMounted(() => (leave = area.value ? joinCrowd(area.value) : undefined));
         onBeforeUnmount(() => leave?.());
-        return () => h("glass-hit", { ref: area, "aria-hidden": "true" });
+        return () => h("glass-hit", { ref: area, "aria-hidden": "true", "data-shared": props.shared ? "" : undefined });
     },
 });

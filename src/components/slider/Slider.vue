@@ -51,6 +51,7 @@ import { useDockHold } from "../dock/composables/useDockHold";
 import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
 import { resolveValueMarks } from "../_shared/field/valueDomain";
 import { deepActive } from "../_shared/focus";
+import { HitArea } from "../_shared/hit/HitArea";
 import { useHoldToken } from "../_shared/overlay";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { fitWords, resolveStops, wordPitch, type SliderStop } from "./stops";
@@ -1297,7 +1298,7 @@ function onReachMove(event: PointerEvent): void {
     if (!root || !popoverOpen(bodyRef.value)) return;
     if (event.target === shellRef.value) {
         if (!rootTopmost(event)) root.setAttribute("data-reach-off", "");
-    } else if (event.target === root) {
+    } else if (event.target === root || (event.target as Element).localName === "glass-hit") {
         root.removeAttribute("data-reach-off");
     }
 }
@@ -1983,6 +1984,7 @@ try {
         data-engagement="held"
         v-slot="{ modelValue: values }"
         data-slot="slider"
+        data-control-target
         ref="sliderRootRef"
         class="glass-slider"
         :class="props.class"
@@ -2019,6 +2021,8 @@ try {
         @focusin="onFocusIn"
         @keydown.capture="onKeyDownCapture"
     >
+        <!-- First, so the body and its thumbs lie over it. -->
+        <HitArea shared />
         <!-- The two ends' names, referenced by each thumb's `aria-labelledby` after the
              group's own label (hidden nodes still name: accname computes from the text of
              a referenced node whether or not it renders). -->

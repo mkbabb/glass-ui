@@ -114,32 +114,28 @@
    stay below them.
    THE INVARIANT THIS EXISTS TO KEEP: no track or thumb declaration may use a
    percentage on the cross axis. reka gives the thumb `position: absolute` as a sibling
-   of the track, so its containing block is the ROOT — and the root's cross axis is
-   owned by the coarse-pointer floor below. A `height: 100%` thumb therefore resolves
-   against the inflated root and overhangs its own capsule by 10px on every touch
-   device. `.slider-range { height: 100% }` is exempt: its containing block is the
+   of the track, so its containing block is the ROOT's, which a site may make taller than
+   the band. A `height: 100%` thumb would then overhang its own capsule. `.slider-range { height: 100% }` is exempt: its containing block is the
    track. */
 .glass-slider[data-variant="spectrum"] {
     --slider-track-height: calc(var(--slider-thumb-size, 1rem) * 1.5);
 }
 
-/* The coarse-pointer OPERABLE TARGET floor. The target a pointer acquires is the
-   TRACK, not a thumb glyph — the scrubber paints no glyph at all and the spectrum's
-   glyph is a handle on a track draggable along its whole length. So the floor rides
-   the ROOT's own box: the root paints nothing and centres its children, the track keeps
-   its authored 12/20/28px, and the acquired region is the element reka binds its
-   pointer handler to. `max()` is self-limiting, so it can never shrink a target.
-   The floor sets the SHORT axis only, the block size of a horizontal slider and the
-   inline size of a vertical one: the length is the site's, so a `min-w-*` it sets
-   holds.
+/* THE TARGET. A pointer takes the whole TRACK, not a thumb alone: the scrubber paints no
+   glyph, and the spectrum's is a handle on a track draggable along its whole length.
+   ON TOUCH the target is `--touch-target`, 44px, by the hit area every glass control has
+   (`_shared/hit`): an area round the band, in the root and so reka's own, that ends at a
+   neighbour's edge and adds nothing to the page. The box keeps the band's height on every
+   pointer, so a slider takes the same room on a phone as on a desk.
    EVERY THUMB IS A TARGET OF ITS OWN, the floor wide and as tall as the box, and it
    paints nothing: the thumb's own `::after`, so a press on it is the thumb's and grabs
    it where it is rather than moving it to the finger. It reaches `p·(floor − H)` before
    the thumb and `(1 − p)·(floor − H)` after it, so it is centred on the thumb mid-travel
    and, at either end of the travel, ends at the box's own end: a slider adds no width to
-   its page. The ends of a range reach toward each other the same way, so two ends set
-   close share some of their targets; there the press is the nearer end's (Slider.vue,
-   `nearestThumb`).
+   its page. Across the track it ends where the hit area does (`--_hit-*`, which the
+   slider's area writes on the root). The ends of a range reach toward each other the same
+   way, so two ends set close share some of their targets; there the press is the nearer
+   end's (Slider.vue, `nearestThumb`).
    UNDER A MOUSE THE FLOOR IS 24PX (WCAG 2.5.8) and only the targets take it: the box keeps
    the band's height, so nothing beside the slider moves, and the band's own reach (the
    root's `::before`) and each thumb's run past it, unseen.
@@ -154,7 +150,7 @@
     );
 }
 
-/* The band's own reach, under a mouse alone: on touch the box itself is the target. */
+/* The band's own reach, under a mouse alone: on touch the hit area is. */
 @media not (pointer: coarse) {
     :where(.glass-slider)::before {
         content: "";
@@ -169,14 +165,16 @@
     }
 }
 
-/* Each thumb's reach, for either pointer: the floor alone tells them apart. */
+/* Each thumb's reach, for either pointer: the floor tells them apart, and the hit area's limits
+   are written on touch alone. */
 :where(.glass-slider .slider-thumb)::after {
-    --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    --slider-reach-across: calc(-0.5 * var(--slider-end-slop));
     --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
     --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
     content: "";
     position: absolute;
-    inset-block: var(--slider-reach-across);
+    top: calc(max(var(--slider-reach-across), var(--_hit-top, -100vmax)) - var(--slider-thumb-edge, 0px));
+    bottom: calc(max(var(--slider-reach-across), var(--_hit-bottom, -100vmax)) - var(--slider-thumb-edge, 0px));
     inset-inline: var(--slider-reach-back) var(--slider-reach-on);
 }
 
@@ -186,7 +184,8 @@
 
 :where(.glass-slider[data-orientation="vertical"] .slider-thumb)::after {
     inset-block: var(--slider-reach-on) var(--slider-reach-back);
-    inset-inline: var(--slider-reach-across);
+    left: calc(max(var(--slider-reach-across), var(--_hit-left, -100vmax)) - var(--slider-thumb-edge, 0px));
+    right: calc(max(var(--slider-reach-across), var(--_hit-right, -100vmax)) - var(--slider-thumb-edge, 0px));
 }
 
 :where(.glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb)::after {
@@ -195,18 +194,19 @@
 
 @media (pointer: coarse) {
     .glass-slider {
-        --slider-target-floor: max(
-            var(--slider-track-height, 0.375rem),
-            var(--slider-touch-target, 2.75rem)
-        );
+        --slider-target-floor: max(var(--slider-track-height, 0.375rem), var(--touch-target, 2.75rem));
     }
 
-    .glass-slider:not([data-orientation="vertical"]) {
-        min-block-size: var(--slider-target-floor);
+    /* In a LabeledField the line is the target's height: the box is the band's, and the target
+       would end at the next field, or where a box cuts what is in it. */
+    .labeled-field-control .glass-slider:not([data-orientation="vertical"]) {
+        margin-block: max(0px, (var(--touch-target) - var(--slider-track-height, 0.375rem)) / 2);
     }
 
-    .glass-slider[data-orientation="vertical"] {
-        min-inline-size: var(--slider-target-floor);
+    /* The target runs past the slider's box, and layout containment keeps what does out of
+       every scroller's size. */
+    .glass-slider > .slider-body .slider-thumb {
+        contain: layout;
     }
 }
 

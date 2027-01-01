@@ -57,6 +57,13 @@ function isOnTop(other: Element, x: number, y: number): boolean {
     return !at || other.contains(at) || (at.contains(other) && getComputedStyle(other).pointerEvents === "none");
 }
 
+/** A label that names this control hands it its press, and one that names nothing takes none. */
+const isOwnLabel = (el: Element, control: Element): boolean => {
+    if (el.localName !== "label") return false;
+    const named = (el as HTMLLabelElement).control;
+    return !named || control.contains(named);
+};
+
 /** Whether a finger could press `el` at all: one that is hidden or `inert` limits nothing. */
 const isLive = (el: Element) => getComputedStyle(el).visibility !== "hidden" && !el.closest("[inert]");
 
@@ -136,7 +143,7 @@ function measure(some: Iterable<HTMLElement>): void {
             // A control standing on this one, or one this stands on, is not beside it.
             const under = b.left <= box.left && b.right >= box.right && b.top <= box.top && b.bottom >= box.bottom;
             const within = b.left >= box.left && b.right <= box.right && b.top >= box.top && b.bottom <= box.bottom;
-            if (under || within || !isLive(el)) continue;
+            if (under || within || isOwnLabel(el, control) || !isLive(el)) continue;
             // Asked 2px into the neighbour, since a strip under a pixel is not hit reliably.
             const x = toward((l + r) / 2, b.left + b.width / 2);
             const y = toward((t + d) / 2, b.top + b.height / 2);
@@ -148,12 +155,14 @@ function measure(some: Iterable<HTMLElement>): void {
             limit[side] = Math.min(limit[side]!, Math.max(0, gaps[side]! - 1) / scale);
         }
     }
-    for (const [area, limit] of limits)
+    for (const [area, limit] of limits) {
+        const holder = (area.hasAttribute("data-shared") && area.parentElement) || area;
         SIDES.forEach((side, i) => {
             const name = `--_hit-${side}`;
             const value = Number.isFinite(limit[i]) ? `${-limit[i]!}px` : "";
-            if (area.style.getPropertyValue(name) !== value) area.style.setProperty(name, value);
+            if (holder.style.getPropertyValue(name) !== value) holder.style.setProperty(name, value);
         });
+    }
 }
 
 /** Once a run of changes (an opening panel, a scroll) has settled, and not on each of its frames. */
@@ -200,8 +209,13 @@ function watch(area: HTMLElement): void {
     const control = area.parentElement;
     if (!sizes || !views || !control) return;
     views.observe(control);
-    sizes.observe(control);
-    if (control.parentElement) sizes.observe(control.parentElement);
+    // In a task of its own: a control can arrive inside another observer's delivery (a tab strip
+    // that folds to its Select), and a box around it observed there is reported as a loop.
+    setTimeout(() => {
+        if (!areas.has(area)) return;
+        sizes?.observe(control);
+        if (control.parentElement) sizes?.observe(control.parentElement);
+    });
 }
 
 function start(): void {

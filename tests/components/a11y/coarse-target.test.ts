@@ -1,15 +1,13 @@
 // BK row #31 (W-A11Y) — the A11Y family's `G-COARSE-TARGET` seat, W2-F's half.
 //
-// The Slider's coarse floor is the 44px touch target. On a coarse pointer its box is
-// that long on its short axis, and every thumb takes a target of its own inside the
-// box, the floor wide: the thumb's own `::after`, so a press on it is that thumb's and
+// The Slider's coarse target is the shared touch area, 44px (`_shared/hit`), round a box
+// that keeps the band's height, and every thumb takes a target of its own, as wide: the thumb's own `::after`, so a press on it is that thumb's and
 // grabs it where it is. Where the two ends of a range sit close their targets share
 // some ground, and a press there is the nearer end's (Slider.vue).
 // The rungs it raises, derived here from the authored bytes: sm 12px, md 20px, lg 28px,
 // all under 44.
 //
-// The floor's own token is DECLARED with the other target floors in
-// `src/styles/tokens/sizing.css`, held below against the `var()` fallback that reads it.
+// The floor is `--touch-target`, every glass control's. The slider has no token of its own.
 
 // [2026-08-05 · BK #41 W-SORTABLE] THE A6 ARM, seats +0. CWT-2 §5's fold ruling gives
 // this seat sortable's G-6 ("every handle ≥32×32 fine, ≥44×44 coarse") along with the
@@ -58,77 +56,33 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         expect(rungHeights()).toEqual({ sm: 12, md: 20, lg: 28 });
     });
 
-    it("a coarse-pointer floor exists, and it is scoped to coarse pointers", () => {
-        const media = live.match(
-            /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
-        );
-        expect(media, `${SLIDER} declares a (pointer: coarse) block`).not.toBeNull();
-        expect(media![1]).toMatch(/\.glass-slider\s*\{/);
-        expect(media![1]).toMatch(/min-block-size:/);
+    const coarse = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1]!;
+
+    it("the slider takes the shared touch area, first in the root so its thumbs lie over it", () => {
+        const sfc = readFileSync("src/components/slider/Slider.vue", "utf8");
+        const root = sfc.slice(sfc.indexOf("<SliderRoot"), sfc.indexOf("</SliderRoot>"));
+        expect(root).toMatch(/\sdata-control-target\s/);
+        expect(root.indexOf("<HitArea shared />")).toBeGreaterThan(0);
+        expect(root.indexOf("<HitArea shared />")).toBeLessThan(root.indexOf('class="slider-body"'));
     });
 
-    it("the floor is SELF-LIMITING — max(), so lg is a no-op and nothing shrinks", () => {
-        const rule = live.match(
-            /@media \(pointer: coarse\)[\s\S]*?\.glass-slider\s*\{([\s\S]*?)\}/,
-        );
-        expect(rule).not.toBeNull();
-        const declaration = rule![1];
-        expect(declaration).toMatch(/--slider-target-floor:\s*max\(/);
-        // one arm is the rung's own height, the other the floor token
-        expect(declaration).toMatch(/var\(--slider-track-height/);
-        expect(declaration).toMatch(/var\(--slider-touch-target,\s*2\.75rem\)/);
+    it("the box keeps the band's height on touch", () => {
+        expect(coarse).not.toMatch(/(?:min-|max-)?(?:block|inline)-size:|(?<![-\w])(?:min-)?(?:height|width):/);
     });
 
-    it("the SHORT axis is floored, and only it — the narrow one swaps with the orientation", () => {
-        // `[data-orientation="vertical"]` puts the 12/20/28px rung on the INLINE
-        // axis (`width: var(--slider-track-height)`), so the floor follows it there. The
-        // length is the site's: a floor on it replaced a site's `min-w-*` and ran a
-        // Filters body wider than the phone.
-        expect(live).toMatch(
-            /\.glass-slider\[data-orientation="vertical"\]\s*\{[^}]*width:\s*var\(--slider-track-height/,
+    it("the floor is the shared target, and no token of the slider's own", () => {
+        expect(coarse).toMatch(
+            /--slider-target-floor:\s*max\(var\(--slider-track-height, 0\.375rem\), var\(--touch-target, 2\.75rem\)\)/,
         );
-        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
-        expect(media).toMatch(
-            /\.glass-slider:not\(\[data-orientation="vertical"\]\)\s*\{\s*min-block-size:\s*var\(--slider-target-floor\);\s*\}/,
-        );
-        expect(media).toMatch(
-            /\.glass-slider\[data-orientation="vertical"\]\s*\{\s*min-inline-size:\s*var\(--slider-target-floor\);\s*\}/,
-        );
-        expect(media.match(/min-(block|inline)-size/g)).toHaveLength(2);
+        expect(readFileSync(SIZING, "utf8") + source).not.toContain("--slider-touch-target");
+        for (const height of Object.values(rungHeights())) expect(height).toBeLessThan(TARGET_FLOOR_PX);
     });
 
-    it("the floor token defaults to the 44px target", () => {
-        const fallback = live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/);
-        expect(fallback).not.toBeNull();
-        expect(Number(fallback![1]) * 16).toBe(TARGET_FLOOR_PX);
-    });
-
-    it("the floor token is DECLARED, and the fallback literal says the same thing", () => {
-        // A `var(--x, 1.5rem)` whose `--x` is declared nowhere is a literal wearing a
-        // token's name: nothing can retune it and the fallback IS the value. The
-        // declaration lives with the other target floors (`--touch-target`,
-        // `--dock-touch-target`) rather than on `.glass-slider`, so a consumer can
-        // still override it from any ancestor scope. The fallback stays only as long
-        // as it agrees with the declaration — a divergent pair is the masking class.
-        const declared = readFileSync(SIZING, "utf8").match(
-            /--slider-touch-target:\s*max\(([\d.]+)rem, 44px\)/,
-        );
-        expect(declared, `${SIZING} declares --slider-touch-target`).not.toBeNull();
-        expect(Number(declared![1]) * 16).toBe(TARGET_FLOOR_PX);
-        const fallback = live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/)!;
-        expect(Number(fallback[1])).toBe(Number(declared![1]));
-    });
-
-    it("every rung clears the floor once the coarse rule applies", () => {
-        const fallback = Number(
-            live.match(/var\(--slider-touch-target,\s*([\d.]+)rem\)/)![1],
-        ) * 16;
-        for (const [size, height] of Object.entries(rungHeights())) {
-            expect(
-                Math.max(height, fallback),
-                `${size} rung resolves to ${Math.max(height, fallback)}px`,
-            ).toBeGreaterThanOrEqual(TARGET_FLOOR_PX);
-        }
+    it("a thumb's target ends where the slider's area does", () => {
+        // one rule for either pointer: the limits are written on touch alone
+        for (const side of ["top", "right", "bottom", "left"])
+            expect(live).toMatch(new RegExp(`${side}: calc\\(max\\(var\\(--slider-reach-across\\), var\\(--_hit-${side}, -100vmax\\)\\)`));
+        expect(coarse).toMatch(/\.slider-thumb\s*\{\s*contain: layout;/);
     });
 
     it("every thumb is its own target, inside the box, and gives way to a site's mark", () => {
@@ -146,9 +100,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         }
         expect(rules[0]![2]).toMatch(/--slider-reach-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\)/);
         expect(rules[0]![2]).toMatch(/--slider-reach-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\)/);
-        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
-        expect(media).not.toMatch(/::after/);
-        expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
+        expect(coarse).not.toMatch(/::after/);
     });
 
     it("under a mouse the floor is 24 px, taken by the targets and never by the box", () => {

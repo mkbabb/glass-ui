@@ -308,13 +308,6 @@
        `--dock-touch-target`, kept distinct so the two floors retune independently. */
     --touch-target: max(2.75rem, 44px); /* never under 44px, whatever the base size */
 
-    /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
-       slider's box is this long on its short axis, and each end of a range takes a
-       target this wide inside it (`slider/styles.css`). That file `max()`es it against
-       the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
-       shrink one. */
-    --slider-touch-target: max(2.75rem, 44px); /* 44px */
-
     /* The Slider's size rungs per `data-size`. The track height is the band's one
        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's
        ring) are all that tall, so a thumb is resized by its track height. The thumb

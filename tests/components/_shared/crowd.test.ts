@@ -78,6 +78,26 @@ describe("a touch area beside a neighbour", () => {
         expect(limits(clear)).toEqual(["", "", "", ""]);
     });
 
+    it("isn't stopped by a label that names it, or one that names nothing, and is by another's", () => {
+        const label = (y: number, htmlFor?: string) => {
+            const el = document.createElement("label");
+            if (htmlFor) el.htmlFor = htmlFor;
+            el.getBoundingClientRect = () => new DOMRect(0, y, 200, 20);
+            document.body.append(el);
+        };
+        const own = control([0, 40, 200, 12]);
+        own.id = "own";
+        label(16, "own");
+        label(56);
+        const other = control([400, 0, 28, 28]);
+        other.id = "other";
+        settle();
+        expect(limits(own)).toEqual(["", "", "", ""]);
+        label(56, "other");
+        window.dispatchEvent(touch(30, 46));
+        expect(limits(own)).toEqual(["", "", "-3px", ""]);
+    });
+
     it("gives the reach back when the neighbour leaves", () => {
         const one = control([0, 0, 28, 28]);
         const two = control([32, 0, 28, 28]);

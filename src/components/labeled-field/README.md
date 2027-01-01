@@ -35,6 +35,9 @@ label, tooltip trigger, or trailing action.
 controls. They share the same `label`, `description`, `requirement`, state, layout, and error
 contract and add no visual taxonomy of their own.
 
+On touch a field holds 44px for a slider's line, where the slider itself is its band's height, so
+its target is whole under the label and above the next field.
+
 There is no `LabeledSelect`: an `items` array is a preset, not a composition, and it was the one
 import that made this subpath drag the whole overlay chain behind it. Compose `<LabeledField>` with
 `<Select>` — the slot hands you every id the anatomy owns, and the demo keeps a ~30-line worked

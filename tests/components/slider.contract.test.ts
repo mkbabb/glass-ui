@@ -25,9 +25,9 @@ describe("Slider", () => {
             "data-variant": "spectrum",
             "data-size": "lg",
         });
-        // The slider's coarse floor is its own, on its short axis (styles.css): the
-        // shared control floor would also set its length.
-        expect(wrapper.attributes("data-control-target")).toBeUndefined();
+        // It takes the shared touch area, which is an element, so its box is the band's.
+        expect(wrapper.attributes("data-control-target")).toBe("");
+        expect(wrapper.element.querySelector(":scope > glass-hit")).not.toBeNull();
     });
 
     it("links label, invalid state, and description to every semantic thumb", () => {
