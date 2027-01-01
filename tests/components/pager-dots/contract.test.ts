@@ -11,7 +11,7 @@ import PagerDots from "@glass/components/pager-dots/PagerDots.vue";
 const BoundaryPager = defineComponent({
     components: { PagerDots },
     data: () => ({ active: 7, count: 10 }),
-    template: `<PagerDots v-model:active="active" :count="count" :window-fit="5" pattern="tabs" />`,
+    template: `<PagerDots v-model:active="active" :count="count" pattern="tabs" />`,
 });
 
 // [2026-08-08 · #40 W-PAGER completion · STRUCK IN PLACE] The `PagerDots SVG resources`
@@ -127,7 +127,6 @@ describe("PagerDots group register (the deck presentation pattern)", () => {
             props: {
                 count: 8,
                 active: 3,
-                windowFit: 5,
                 pattern: "group",
                 ring: false,
                 ariaLabel: "Slides",

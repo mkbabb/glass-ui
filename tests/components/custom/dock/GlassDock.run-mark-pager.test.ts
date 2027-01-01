@@ -97,7 +97,7 @@ describe("PagerDots in a dock", () => {
         expect(rail).not.toMatch(/min-inline-size:\s*max-content/);
         for (const sel of ["goo-dot", "pager-dot"]) {
             const cell = sfc.match(new RegExp(`\\n\\s*\\.${sel}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
-            expect(cell).toMatch(/flex:\s*0 1 var\(--pager-hit-cell\)/);
+            expect(cell).toMatch(/flex:\s*1 1 0/);
             expect(cell).toMatch(/min-inline-size:\s*0/);
         }
     });

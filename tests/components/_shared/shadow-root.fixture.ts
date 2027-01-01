@@ -126,7 +126,8 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
         case "pager":
             return h(PagerDots, {
                 count: 12,
-                windowFit: 5,
+                // Room for five dots.
+                style: "max-inline-size: 160px",
                 active: active.value,
                 "onUpdate:active": (v: number) => (active.value = v),
             });

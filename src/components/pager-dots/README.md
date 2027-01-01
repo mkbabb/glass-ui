@@ -46,6 +46,24 @@ is the *settled* centre even while the bed is mid-FLIP.
 
 ## The window, and its two policies
 
+The rail draws as many dots as its seat holds, windowed round the active one: it asks for
+the room of every dot, takes what it is given, and measures that. A seat sized by its
+content (`inline-size: max-content` or `fit-content`, an `auto` grid column in one, a
+floating or `absolute` box with no width) gives it all it asks for, so every dot is drawn
+there and the seat is as wide as they need: put a `max-inline-size` on the rail. Where the seat's length falls between two counts the dots share it
+out, a little further apart. The end dot is half size where more follow. Each dot's name
+carries the count ("Go to slide 3 of 20"), so a windowed rail still says how long it is.
+To show five dots at most, whatever the seat and the pointer:
+
+```css
+.my-pager {
+    max-inline-size: calc(5 * (var(--pager-hit-cell) + var(--pager-rail-gap)) - var(--pager-rail-gap) + 2 * var(--space-atom));
+}
+```
+
+The last term is the plate's padding; leave it out with `:ring="false"`.
+A vertical rail does the same by its height.
+
 Keyboard and programmatic steps **recentre**. A pointer activation **nudges**: the
 minimum slide that keeps the activated index one cell inside the edge, so the
 touched dot never moves out from under the pointer. When the window does slide,
@@ -84,7 +102,7 @@ that one has no room. The name opens on a mouse hover and on keyboard focus. On 
 screen a tap selects the dot and shows no name, and a long press shows the name while the
 finger stays down; lifting the finger after it selects nothing. A key always selects. The
 tooltip keeps a 16 px gutter from the screen's edge. Without `slideLabel` a dot is
-"Go to slide 3" and the rail renders no tooltip.
+"Go to slide 3 of 8" and the rail renders no tooltip.
 
 ## The number
 
@@ -93,8 +111,8 @@ It receives `active` (0-based, as `v-model:active`) and `count`, changes on the 
 the dots take, and is hidden from assistive tech, since the rail already says where it is.
 The rail also renders the slot once more, unseen, at the last step, so the number's room
 is its widest from the start and a step that adds a digit moves nothing. Keep the slot
-free of ids. When the rail has less room than its cells, the dots shrink and the number
-keeps its size.
+free of ids. When the rail has less room than its dots need, it draws fewer of them and
+the number keeps its size.
 
 ```vue
 <PagerDots v-model:active="at" :count="18">
@@ -111,7 +129,7 @@ that retints the pips sets `--pager-text-ink` beside them.
 
 ## Props
 
-`count` · `v-model:active` · `orientation` · `windowFit` · `ring` · `pattern`
+`count` · `v-model:active` · `orientation` · `ring` · `pattern`
 (`"group"` default — `"tabs"` is only correct with real `panelIds`) · `panelIds` ·
 `slideLabel` · `announce` · `ariaLabel`.
 

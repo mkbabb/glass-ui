@@ -8,12 +8,8 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
 import StoryCode from "../../chassis/code/StoryCode.vue";
 import PagerDotsStage from "./pager-dots.stage.vue";
 
-// Twenty pages run in a window of seven.
-const COUNTS = [
-    { count: 3, windowFit: undefined },
-    { count: 7, windowFit: undefined },
-    { count: 20, windowFit: 7 },
-] as const;
+// Forty pages take more than the row, so the rail shows the ones it holds.
+const COUNTS = [3, 7, 40] as const;
 const active = ref<number[]>([0, 3, 9]);
 
 const snippet = `<script setup lang="ts">
@@ -40,12 +36,11 @@ const page = ref(0);
             <StoryVariants>
                 <StoryVariantRow label="Counts">
                     <PagerDots
-                        v-for="(row, i) in COUNTS"
-                        :key="row.count"
+                        v-for="(count, i) in COUNTS"
+                        :key="count"
                         v-model:active="active[i]"
-                        :count="row.count"
-                        :window-fit="row.windowFit"
-                        :aria-label="`${row.count} pages`"
+                        :count="count"
+                        :aria-label="`${count} pages`"
                     />
                 </StoryVariantRow>
             </StoryVariants>

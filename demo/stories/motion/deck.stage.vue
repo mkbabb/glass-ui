@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Deck's stage: six slides that turn in place, paged by the arrows, the dots, or the
-// keys while the deck has focus. A coarse pointer shows fewer dots so the row fits.
-import { computed, onMounted, ref } from "vue";
+// keys while the deck has focus.
+import { computed, ref } from "vue";
 import { ChevronLeft, ChevronRight } from "@lucide/vue";
 import { DeckSlide, DeckStage, useDeck, useDeckKeyboard } from "@glass/components/deck";
 import { PagerDots } from "@glass/components/pager-dots";
@@ -25,10 +25,6 @@ const index = computed({
     set: (i: number) => deck.go(i),
 });
 
-const fit = ref(6);
-onMounted(() => {
-    if (matchMedia("(pointer: coarse)").matches) fit.value = 4;
-});
 </script>
 
 <template>
@@ -59,7 +55,6 @@ onMounted(() => {
             <PagerDots
                 v-model:active="index"
                 :count="deck.total.value"
-                :window-fit="fit"
                 :ring="false"
                 :announce="false"
                 :slide-label="(i: number) => slides[i]?.title ?? ''"

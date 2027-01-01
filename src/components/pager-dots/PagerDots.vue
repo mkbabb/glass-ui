@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { FunctionalComponent, HTMLAttributes } from "vue";
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { isRtl } from "../../composables/dom/useDirection";
+import { useResizeObserver } from "../../composables/dom/useResizeObserver";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
@@ -44,11 +45,6 @@ export interface PagerDotsProps {
     count: number;
     /** Rail layout axis. Default horizontal. */
     orientation?: "horizontal" | "vertical";
-    /**
-     * When set, window the rail to `fit` dots around the active dot. Off
-     * (undefined) → show every dot.
-     */
-    windowFit?: number;
     /** Encapsulate the rail in the glass pager pill chassis. Default true. */
     ring?: boolean;
     /**
@@ -68,7 +64,7 @@ export interface PagerDotsProps {
      * Name each member by what its dot opens. With it each dot is called
      * "Materials, 3 of 8" and shows that name in a glass tooltip on hover, on keyboard
      * focus and on a long press, and the rail announces "Slide 3 of 8: Materials";
-     * without it a dot is "Go to slide 3" and the rail announces "Slide 3 of 8".
+     * without it a dot is "Go to slide 3 of 8" and the rail announces "Slide 3 of 8".
      */
     slideLabel?: (index: number) => string;
     /** Announce the step in an owned polite region. Default true. Inside a Carousel or a
@@ -142,6 +138,26 @@ function setBedDot(i: number, el: Element | null): void {
 
 const vertical = computed(() => props.orientation === "vertical");
 
+// ── HOW MANY DOTS THE SEAT HOLDS ────────────────────────────────────────────
+// The track asks for the room of every dot and takes what its seat has, whatever number
+// it shows (`.pager-track`), so its width is the whole reading, and drawing fewer dots
+// never changes it. A cell and a gap are read off the track's own style, in px. Every dot
+// is drawn until there is a layout to read.
+const trackEl = ref<HTMLElement | null>(null);
+const fit = ref(Infinity);
+function readSeat(): void {
+    const track = trackEl.value;
+    const room = vertical.value ? track?.clientHeight : track?.clientWidth;
+    if (!track || !room) return;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.rowGap) || 0;
+    const cell = parseFloat(vertical.value ? style.gridTemplateColumns : style.gridTemplateRows) || 0;
+    // Half a pixel of slack: the track's length is read in whole pixels.
+    if (cell) fit.value = Math.max(1, Math.floor((room + gap + 0.5) / (cell + gap)));
+}
+onMounted(readSeat);
+useResizeObserver(trackEl, readSeat, { rafBatch: false });
+
 // ── THE WINDOW, AND ITS TWO POLICIES ────────────────────────────────────────
 // A recentring window and a pointer are incompatible: recentring on a pointer
 // activation slid the touched dot ninety pixels out from under the finger that
@@ -153,17 +169,10 @@ const windowStart = ref(0);
 const nextPolicy = ref<SequenceWindowPolicy>("recentre");
 
 const win = computed(() =>
-    props.windowFit && props.windowFit > 0
-        ? sequenceWindow(count.value, activeIndex.value, props.windowFit, {
-              from: windowStart.value,
-              policy: nextPolicy.value,
-          })
-        : {
-              shown: Array.from({ length: count.value }, (_, i) => i),
-              start: 0,
-              clippedStart: false,
-              clippedEnd: false,
-          },
+    sequenceWindow(count.value, activeIndex.value, fit.value, {
+        from: windowStart.value,
+        policy: nextPolicy.value,
+    }),
 );
 const shown = computed(() => win.value.shown);
 
@@ -206,12 +215,13 @@ function flipBed(delta: number): void {
 }
 
 watch(
-    () => win.value.start,
-    (next, prev) => {
+    () => [win.value.start, fit.value] as const,
+    ([next, room], [prev, roomBefore]) => {
         windowStart.value = next;
         nextPolicy.value = "recentre";
-        // A pip's new cell is `next − prev` cells back from where it was drawn.
-        void nextTick(() => flipBed(next - (prev ?? next)));
+        // A pip's new cell is `next − prev` cells back from where it was drawn. A seat that
+        // changed size moved the rail itself, so there the pips are drawn where they stand.
+        if (room === roomBefore) void nextTick(() => flipBed(next - prev));
     },
 );
 
@@ -272,7 +282,7 @@ const named = computed(() => typeof props.slideLabel === "function");
 function dotLabel(i: number): string {
     return named.value
         ? `${props.slideLabel!(i)}, ${i + 1} of ${count.value}`
-        : `Go to slide ${i + 1}`;
+        : `Go to slide ${i + 1} of ${count.value}`;
 }
 
 const NAME_PRESS_MS = 500;
@@ -443,7 +453,7 @@ installPress();
     >
         <!-- THE TRACK — the dots' own box. The three layers below measure inside it, so
              the number after it takes room in the pill without moving a pip. -->
-        <div class="pager-track">
+        <div ref="trackEl" class="pager-track" :style="{ '--_pager-count': count }">
             <!-- THE BED LAYER — N crisp pips, never filtered. It mirrors the button
                  grid off the SAME gap token, so a bed pip centre IS a dot centre. -->
             <div class="pager-bed-layer" aria-hidden="true">
@@ -475,53 +485,55 @@ installPress();
             <!-- With `slideLabel` each dot names its slide in a Tooltip: on hover, on a focus the
                  keyboard gave it, and on a touch or pen press held half a second. Without it the
                  wrappers render nothing of their own. -->
-            <component :is="named ? TooltipProvider : Bare">
-                <component
-                    :is="named ? Tooltip : Bare"
-                    v-for="(i, k) in shown"
-                    :key="i"
-                    :open="nameIndex === i"
-                    @update:open="setNameOpen(i, $event)"
-                >
-                    <component :is="named ? TooltipTrigger : Bare" as-child>
-                        <button
-                            data-engagement="chosen"
-                            :ref="(el) => setDot(i, el as Element | null)"
-                            type="button"
-                            :role="pattern === 'group' ? undefined : 'tab'"
-                            :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
-                            :aria-controls="
-                                pattern === 'group' ? undefined : panelIds?.[i] || undefined
-                            "
-                            :aria-current="
-                                pattern === 'group' && i === activeIndex ? 'true' : undefined
-                            "
-                            :aria-label="dotLabel(i)"
-                            :tabindex="rovingTabindex(i)"
-                            :data-active="i === activeIndex ? '' : undefined"
-                            :data-edge="
-                                (k === 0 && win.clippedStart) ||
-                                (k === shown.length - 1 && win.clippedEnd)
-                                    ? ''
-                                    : undefined
-                            "
-                            data-slot="pager-dot"
-                            class="pager-dot focus-ring"
-                            @click="press(i, $event)"
-                            @pointerenter="hoverIndex = i"
-                            @pointerleave="hoverIndex === i && (hoverIndex = null)"
-                            @pointerdown="onDotDown(i, $event)"
-                            @pointermove="onDotMove"
-                            @pointerup="onDotEnd"
-                            @pointercancel="onDotEnd"
-                            @contextmenu="onDotContextMenu"
-                        />
+            <div class="pager-hits">
+                <component :is="named ? TooltipProvider : Bare">
+                    <component
+                        :is="named ? Tooltip : Bare"
+                        v-for="(i, k) in shown"
+                        :key="i"
+                        :open="nameIndex === i"
+                        @update:open="setNameOpen(i, $event)"
+                    >
+                        <component :is="named ? TooltipTrigger : Bare" as-child>
+                            <button
+                                data-engagement="chosen"
+                                :ref="(el) => setDot(i, el as Element | null)"
+                                type="button"
+                                :role="pattern === 'group' ? undefined : 'tab'"
+                                :aria-selected="pattern === 'group' ? undefined : i === activeIndex"
+                                :aria-controls="
+                                    pattern === 'group' ? undefined : panelIds?.[i] || undefined
+                                "
+                                :aria-current="
+                                    pattern === 'group' && i === activeIndex ? 'true' : undefined
+                                "
+                                :aria-label="dotLabel(i)"
+                                :tabindex="rovingTabindex(i)"
+                                :data-active="i === activeIndex ? '' : undefined"
+                                :data-edge="
+                                    (k === 0 && win.clippedStart) ||
+                                    (k === shown.length - 1 && win.clippedEnd)
+                                        ? ''
+                                        : undefined
+                                "
+                                data-slot="pager-dot"
+                                class="pager-dot focus-ring"
+                                @click="press(i, $event)"
+                                @pointerenter="hoverIndex = i"
+                                @pointerleave="hoverIndex === i && (hoverIndex = null)"
+                                @pointerdown="onDotDown(i, $event)"
+                                @pointermove="onDotMove"
+                                @pointerup="onDotEnd"
+                                @pointercancel="onDotEnd"
+                                @contextmenu="onDotContextMenu"
+                            />
+                        </component>
+                        <TooltipContent v-if="named" :side="vertical ? 'left' : 'top'">{{
+                            slideLabel!(i)
+                        }}</TooltipContent>
                     </component>
-                    <TooltipContent v-if="named" :side="vertical ? 'left' : 'top'">{{
-                        slideLabel!(i)
-                    }}</TooltipContent>
                 </component>
-            </component>
+            </div>
         </div>
 
         <!-- The number, and under it the same slot at its last step, unseen: the two share
@@ -586,19 +598,49 @@ installPress();
         position: relative;
     }
 
-    /* THE TRACK — the dots' box: the bed and the worm are inset to it, and the
-       buttons are its flow. It shrinks as the cells do (no floor at its content), so
-       a rail given less room than its cells still fits the box it is given. */
+    /* THE RAIL IS NEVER LARGER THAN ITS SEAT. In a row that gives its members less than
+       they ask for, the rail gives way and its neighbours keep their sizes: it can draw
+       fewer dots, and they can't. */
+    .pager-dots {
+        max-inline-size: 100%;
+        min-inline-size: 0;
+        flex-shrink: 9999;
+    }
+    .pager-dots[data-orientation="vertical"] {
+        max-block-size: 100%;
+        min-block-size: 0;
+    }
+
+    /* THE TRACK — the dots' box: the bed, the worm and the buttons are inset to it. Its one
+       column is the room of every dot and no less than one, so it asks for them all, takes
+       what its seat has, and its size says how many fit (`readSeat`). The dots it draws
+       are not in its flow and never change it. */
     .pager-track {
         position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--pager-rail-gap);
+        display: grid;
+        --_pager-room: calc(
+            var(--_pager-count) * (var(--pager-hit-cell) + var(--pager-rail-gap)) - var(--pager-rail-gap)
+        );
+        grid-template-columns: minmax(min(var(--pager-hit-cell), var(--_pager-room)), var(--_pager-room));
+        grid-template-rows: var(--pager-hit-cell);
+        row-gap: var(--pager-rail-gap);
         min-inline-size: 0;
         min-block-size: 0;
     }
     .pager-dots[data-orientation="vertical"] .pager-track {
+        grid-template-columns: var(--pager-hit-cell);
+        grid-template-rows: minmax(min(var(--pager-hit-cell), var(--_pager-room)), var(--_pager-room));
+    }
+
+    .pager-hits {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--pager-rail-gap);
+    }
+    .pager-dots[data-orientation="vertical"] .pager-hits {
         flex-direction: column;
     }
 
@@ -642,14 +684,12 @@ installPress();
         flex-direction: column;
     }
 
-    /* THE BED AND THE TARGETS SIZE BY ONE RULE. Both rows are the rail's flex rows on
-       the one gap, each cell `--pager-hit-cell` at rest and shrinking alike when the
-       rail's parent gives it less room than its cells, so a pip's centre stays its
-       target's centre and the rail stays inside the box it is given. A bed that kept
-       its cells while the targets shrank set the taps off their pips and ran the end
-       pips past the rail. */
+    /* THE BED AND THE TARGETS SIZE BY ONE RULE. Both rows are the track's length on the
+       one gap, and their cells share it out: `--pager-hit-cell` where every dot fits, and
+       a little more where the seat's length falls between two counts. So a pip's centre
+       is its target's centre, and the end dots stand at the ends of the pill. */
     .goo-dot {
-        flex: 0 1 var(--pager-hit-cell);
+        flex: 1 1 0;
         min-inline-size: 0;
         min-block-size: 0;
         width: var(--pager-hit-cell);
@@ -747,7 +787,7 @@ installPress();
     .pager-dot {
         position: relative;
         z-index: 1;
-        flex: 0 1 var(--pager-hit-cell);
+        flex: 1 1 0;
         min-inline-size: 0;
         min-block-size: 0;
         /* target ≡ cell, so the inset is identically zero and does not exist */

@@ -1,5 +1,5 @@
 // PagerDots names its dots from `slideLabel`, in a glass Tooltip. Without the prop the
-// rail is what it was: "Go to slide n" and no tooltip nodes. With it, a touch or pen
+// rail is what it was: "Go to slide n of N" and no tooltip nodes. With it, a touch or pen
 // press held for half a second shows the name while the finger stays down, and the lift
 // that follows selects nothing; a tap selects and shows nothing. The hover and the
 // keyboard-focus paths are reka's, read in a browser.
@@ -40,9 +40,9 @@ describe("PagerDots without slideLabel", () => {
         const w = mountRail();
         const dots = w.findAll('[data-slot="pager-dot"]');
         expect(dots.map((d) => d.attributes("aria-label"))).toEqual([
-            "Go to slide 1",
-            "Go to slide 2",
-            "Go to slide 3",
+            "Go to slide 1 of 3",
+            "Go to slide 2 of 3",
+            "Go to slide 3 of 3",
         ]);
         expect(dots[0]!.attributes("data-state")).toBeUndefined();
     });

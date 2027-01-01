@@ -37,7 +37,7 @@ const next = () => (page.value = (page.value + 1) % PAGES);
                 </div>
             </ScenePage>
         </template>
-        <template #default="{ narrow }">
+        <template #default>
             <Transition name="fade" mode="out-in">
                 <div v-if="form === 'dots'" key="dots" class="scene-swap">
                     <GlassDock
@@ -52,7 +52,6 @@ const next = () => (page.value = (page.value + 1) % PAGES);
                             v-model:active="page"
                             :count="PAGES"
                             :ring="false"
-                            :window-fit="narrow ? 3 : undefined"
                             aria-label="Pages"
                             class="pager-dots"
                         />

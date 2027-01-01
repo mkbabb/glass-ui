@@ -247,7 +247,7 @@ describe.each(CELLS)("at $width px, dark $dark", ({ width, dark }) => {
         it("a PagerDots dot that leaves the window hands focus to the active dot", async () => {
             const where = await open("pager", still, async (page) => {
                 await page.evaluate(() =>
-                    (window as unknown as Win).fixture.q('[aria-label="Go to slide 2"]')!.focus(),
+                    (window as unknown as Win).fixture.q('[aria-label="Go to slide 2 of 12"]')!.focus(),
                 );
                 await page.evaluate(() => (window as unknown as Win).fixture.setActive(11));
                 await page.waitForTimeout(400);
@@ -258,7 +258,7 @@ describe.each(CELLS)("at $width px, dark $dark", ({ width, dark }) => {
                     return { label: at?.getAttribute("aria-label") ?? f.focused() };
                 });
             });
-            expect(where.label).toBe("Go to slide 12");
+            expect(where.label).toBe("Go to slide 12 of 12");
         }, 30_000);
 
         it("a Dialog closed by Escape returns focus to its trigger", async () => {
