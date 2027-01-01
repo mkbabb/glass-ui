@@ -23,7 +23,7 @@ function mount(kind: Kind, size: number): void {
         menu: () => h(DropdownMenu, { open: open.it, grow: true, ...model }, () => [button(DropdownMenuTrigger), h(DropdownMenuContent, { align: "start" }, () => rows.map((r) => h(DropdownMenuItem, { key: r }, () => r)))]),
         select: () => h(Select, { open: open.it, grow: true, defaultValue: "Row 1", ...model }, () => [h(SelectTrigger, { style: "width:200px" }, () => h(SelectValue)), h(SelectContent, null, () => rows.map((r) => h(SelectItem, { key: r, value: r }, () => r)))]),
         dialog: () => h(Dialog, { open: open.it, grow: true, ...model }, () => [button(DialogTrigger), h(DialogContent, null, () => [h(DialogTitle, () => "It"), tall()])]),
-        sheet: () => h(Dialog, { open: open.it, grow: true, ...model }, () => [button(DialogTrigger), h(SheetContent, { side: "right" }, () => [h(DialogTitle, () => "It"), tall()])]),
+        sheet: () => h(Dialog, { open: open.it, grow: true, ...model }, () => [button(DialogTrigger), h(SheetContent, { side: "end" }, () => [h(DialogTitle, () => "It"), tall()])]),
         expandable: () => h("div", { id: "card", style: "width:300px;height:200px;background:#eee" }, h(ExpandableContainer, { open: open.it, origin: () => document.getElementById("card"), ...model }, () => "A figure")),
     };
     createApp(() => h("div", { style: "position:absolute;left:24px;top:24px" }, parts[kind]() as any)).mount(document.body.appendChild(document.createElement("main")));
