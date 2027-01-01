@@ -1,8 +1,8 @@
 # Changelog
 
-## 12.0.0-dock.6
+## 12.0.0-dock.6 — 2026-12-31
 
-The date is set at the tag. The new dock with everything 11.6.1 has: 12.0.0-dock.1 to dock.5 stood on
+The new dock with everything 11.6.1 has: 12.0.0-dock.1 to dock.5 stood on
 11.4.2, and what 11.5.0, 11.6.0 and 11.6.1 changed is in this one, below. MIGRATION.md's section for
 this version moves a site from 11.6.1.
 
