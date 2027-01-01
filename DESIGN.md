@@ -456,15 +456,14 @@ The value.js consumer migration (three `--radius-input`/`rounded-input` readers 
 
 ### Elevation scale
 
-One shadow a glass tier, declared in `src/styles/tokens/glass-fx.css`. Tailwind's `--shadow-sm` to
-`--shadow-2xl` are Tailwind's, and no part of glass reads one.
+Nothing in glass casts a soft shadow. Each tier has a name, declared in
+`src/styles/tokens/glass-fx.css`, and each is clear, `0 0 #0000`, until a site sets one: never
+`none`, which voids a list. Tailwind's `--shadow-sm` to `--shadow-2xl` are Tailwind's, and no part of
+glass reads one.
 
 ```
---glass-shadow-wash:     0 2px 8px        color-mix(in srgb, var(--shadow-color)  6%, transparent);
---glass-shadow-quiet:    0 4px 16px       color-mix(in srgb, var(--shadow-color)  8%, transparent);
---glass-shadow-resting:  0 4px 20px       color-mix(in srgb, var(--shadow-color) 12%, transparent);
---glass-shadow-floating: 0 8px 24px       color-mix(in srgb, var(--shadow-color) 14%, transparent);
---glass-shadow-overlay:  0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+--glass-shadow-wash, --glass-shadow-quiet, --glass-shadow-resting,
+--glass-shadow-floating, --glass-shadow-overlay, --glass-shadow-capsule: 0 0 #0000;
 ```
 
 ### Uniform-cast shadow (offset 0)

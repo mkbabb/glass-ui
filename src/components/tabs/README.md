@@ -222,13 +222,14 @@ edit. A consumer row that wants the same colour-only hover writes
   `:responsive` axis). Do not re-fork the breakpoint/collapse logic in the SFC.
 - `useTabLens`: a press on the selected tab, or a slide of 6 px from any tab, lifts the pill's mark:
   it stands 6 px past the strip, shows its words 1.15 times larger, follows the hand and lands on the
-  nearest tab. In a strip that pans, the selected tab alone gives it. `:lens="false"` leaves a strip that is pressed and takes no drag.
+  nearest tab. In a strip that pans, the selected tab alone gives it. `:lens="false"` leaves a strip
+  that is pressed and takes no drag.
 - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
   not hand-roll a second keyboard handler.
 
-A tab is chosen by a press or by the arrow keys. The strip takes no drag: a swipe over
-one that overflows pans it.
+A tab is chosen by a press, by the arrow keys or by the lens. A swipe over a strip that
+overflows pans it, but for one that starts on the selected tab.
 
 ---
 
