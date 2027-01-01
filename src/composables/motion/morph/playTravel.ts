@@ -30,6 +30,8 @@ export interface Travel {
     drop(key: unknown): { at: number[]; v: number[] } | undefined;
     /** The first moment, in ms from the start, at which `test` holds. */
     when(test: (read: Read) => boolean): number;
+    /** A part stands at its end from here on, and its own course is over. */
+    end(el: Element): void;
     readonly animations: readonly Animation[];
     cancel(): void;
 }
@@ -52,7 +54,7 @@ export function dropOf(read: Read, key: unknown): number[] {
     });
 }
 
-export function playTravel(courses: ReadonlyMap<unknown, Course>, parts: readonly Part[], reduced?: Share): Travel {
+export function playTravel(courses: Map<unknown, Course>, parts: readonly Part[], reduced?: Share): Travel {
     const response = SPRING.response * motionTempo();
     const omega = (2 * Math.PI) / response;
     let size = 1;
@@ -117,6 +119,10 @@ export function playTravel(courses: ReadonlyMap<unknown, Course>, parts: readonl
         when(test) {
             for (let t = 0; t < ms; t += 4) if (test(reader(t))) return t;
             return ms;
+        },
+        end(el) {
+            courses.delete(el);
+            parts.forEach((part, i) => part.el === el && animations[i]!.finish());
         },
         animations,
         cancel: () => animations.forEach((a) => a.cancel()),

@@ -33,8 +33,8 @@ export async function turn(next: string[]): Promise<number[]> {
 type Step = { at: number; seats?: string[]; chosen?: string; called?: Record<string, string>; open?: boolean; lands?: boolean; room?: number };
 /** Makes each change at its moment, one after another, and reads the dock in every painted frame until well after it
  *  lands: the longest step of a seat that stays, in a 60th of a second, its offsets, how far off its rest the chosen one ends and
- *  how much of it is cut, how far off its seat the mark is in the last frame it is drawn, and how much longer than at rest
- *  the row could scroll on the way, whenever the page read it. */
+ *  how much of it is cut, how far off its seat the mark is in the last frame it is drawn, and how much further the
+ *  mark lets the row scroll on the way, whenever the page reads it. */
 export async function follow(steps: Step[], which: Which = "short"): Promise<{ step: number; off: number; cut: number; mark: number; longer: number; scrolled: number[] }> {
     const run = document.querySelector<HTMLElement>(`#${which} .dock-run`)!;
     const side = which === "tall" || which === "fold";
@@ -43,10 +43,20 @@ export async function follow(steps: Step[], which: Which = "short"): Promise<{ s
     const t0 = performance.now();
     const out = { step: 0, off: 0, cut: 0, mark: NaN, longer: 0, scrolled: [run[pos]] };
     const long = () => (side ? run.scrollHeight - run.clientHeight : run.scrollWidth - run.clientWidth);
+    /** How much of that is the mark's doing. */
+    const byMark = () => {
+        const mark = run.querySelector<HTMLElement>(".dock-run-mark");
+        if (!mark) return 0;
+        // Each length is of a layout made for it: WebKit keeps the last one while the seats travel.
+        mark.style.display = "none";
+        const without = long();
+        mark.style.display = "";
+        return long() - without;
+    };
     const read = Element.prototype.getBoundingClientRect;
     Element.prototype.getBoundingClientRect = function () {
         const box = read.call(this);
-        if (run.contains(this)) out.longer = Math.max(out.longer, long());
+        if (run.contains(this)) out.longer = Math.max(out.longer, byMark());
         return box;
     };
     const due = [...steps];
@@ -81,7 +91,6 @@ export async function follow(steps: Step[], which: Which = "short"): Promise<{ s
     const [seat, port] = [run.querySelector("[aria-current]")!, run].map((el) => el.getBoundingClientRect());
     const off = (seat![from] + seat![to] - port![from] - port![to]) / 2;
     const max = long();
-    out.longer -= max;
     const [lo, hi] = which === "rtl" ? [-max, 0] : [0, max];
     out.off = Math.abs(Math.min(hi, Math.max(lo, run[pos] + off)) - run[pos]);
     out.cut = Math.max(0, port![from] - seat![from], seat![to] - port![to]);

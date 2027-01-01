@@ -1,8 +1,8 @@
 // A choice in a navigation run. Each seat paints its own mark by its `aria-current` (RouterLink
 // sets it); this draws what crosses between them. The leaving seat hands its fill to a drop of
-// the same box and colour, which slides under the icons to the chosen seat, longer while it is
-// fast, and hands the fill back when it lands. The chosen seat's word turns as the drop's front
-// reaches its centre.
+// the same box and colour, which slides under the icons to the chosen seat and hands the fill back
+// when it lands: a circle between two icons, and between two words from one's width to the other's.
+// The chosen seat's word turns as the drop's front reaches its centre.
 //
 // The drop is in one inert element (`.dock-run-mark`) in the run's scrolled content, so it scrolls
 // with the seats and adds no length to them, and it is in the page only while it travels. It moves
@@ -10,7 +10,7 @@
 // stay round at any length. Both seats hold their own fill clear until it lands.
 import { nextTick, onMounted, onUnmounted, readonly, ref, type Ref } from "vue";
 import { DOCK_SEAT_ATTR } from "../constants";
-import { dropOf, playTravel, shift, type Travel } from "../../../composables/motion/morph/playTravel";
+import { playTravel, shift, type Travel } from "../../../composables/motion/morph/playTravel";
 import { readReducedMotion } from "../../../composables/motion/core/useReducedMotion";
 
 /** False for the run's mark, the one child of the run that is not a seat. */
@@ -51,7 +51,7 @@ function boxIn(run: HTMLElement, seat: HTMLElement): number[] {
 }
 
 /** The travel the glass carries a seat by (useDockGlass), and how far it has the seat off its place now. */
-function rideOf(run: HTMLElement, seat: HTMLElement): { by: Animation | undefined; off: number[] } {
+export function rideOf(run: HTMLElement, seat: HTMLElement): { by: Animation | undefined; off: number[] } {
     for (let el: HTMLElement | null = seat; el && el !== run; el = el.parentElement) {
         const by = el.getAnimations().find((a) => (a.effect as KeyframeEffect).getKeyframes().some((k) => "translate" in k));
         if (!by) continue;
@@ -59,6 +59,15 @@ function rideOf(run: HTMLElement, seat: HTMLElement): { by: Animation | undefine
         return { by, off: [x, y, x, y] };
     }
     return { by: undefined, off: [0, 0, 0, 0] };
+}
+
+/** Play that travel on what goes with the seat, on top of its own. */
+export function rideWith(el: HTMLElement, by: Animation | undefined): Animation | undefined {
+    if (!by) return undefined;
+    const effect = by.effect as KeyframeEffect;
+    const ride = el.animate(effect.getKeyframes(), { ...effect.getTiming(), composite: "add" } as KeyframeAnimationOptions);
+    ride.startTime = by.startTime;
+    return ride;
 }
 
 /** What a seat's fill is, or will be once its transition ends. */
@@ -97,8 +106,7 @@ export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLE
         laid = boxIn(run, to).map((x, i) => x - off[i]!);
         Object.assign(mark.style, { left: `${laid[0]}px`, top: `${laid[1]}px` });
         rides?.cancel();
-        rides = by && mark.animate((by.effect as KeyframeEffect).getKeyframes(), { ...(by.effect as KeyframeEffect).getTiming(), composite: "add" } as KeyframeAnimationOptions);
-        if (rides) rides.startTime = by!.startTime;
+        rides = rideWith(mark, by);
     }
     /** The mark's box as it is drawn, in the run's content. */
     function drawn(mark: HTMLElement, drop: number[]): number[] {
@@ -121,7 +129,7 @@ export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLE
             seat = next;
             return stop();
         }
-        const now = travel?.drop("mark");
+        const now = travel?.now("mark");
         seat = next;
         if (!next || !shows(next) || (!now && !shows(last)) || readReducedMotion() || !document.timeline) return stop();
         // From where it is drawn on the screen: the run's offset can be written before it sets out.
@@ -139,19 +147,16 @@ export function useDockRunMark(runEl: Ref<HTMLElement | null>, markEl: Ref<HTMLE
         const box = boxIn(run, next);
         const to = [0, 0, box[2]! - box[0]!, box[3]! - box[1]!];
         const from = seen.map((x, i) => x + scrolled()[i % 2]! - box[i % 2]!);
-        // Longer along its way for the stretch and a turned spring's spare, never across it.
+        // Longer along its way for a turned spring's spare, never across it.
         const [w, h] = [0, 1].map((k) => Math.max(from[k + 2]! - from[k]!, to[k + 2]! - to[k]!) + (Math.abs(to[k]! - from[k]!) > 1 ? 44 : 0)) as [number, number];
         Object.assign(mark.style, { width: `${w}px`, height: `${h}px` });
         travel?.cancel();
         const mine = (travel = playTravel(new Map([["mark", { from, to, v: now?.v }]]), [
-            { el: mark, at: (r) => shift(dropOf(r, "mark")[0]!, dropOf(r, "mark")[1]!) },
+            { el: mark, at: (r) => shift(r("mark")[0]!, r("mark")[1]!) },
             {
                 el: mark,
                 pseudo: "::before",
-                at: (r) => {
-                    const d = dropOf(r, "mark");
-                    return shift(d[2]! - d[0]! - w, d[3]! - d[1]! - h);
-                },
+                at: (r) => shift(r("mark")[2]! - r("mark")[0]! - w, r("mark")[3]! - r("mark")[1]! - h),
             },
         ]));
         board(run, mark, next);

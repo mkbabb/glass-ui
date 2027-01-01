@@ -12,7 +12,7 @@ export interface FitReading {
 /** The run's boxes, through any wrapper that has none of its own (a group of places). A seat that fades
  *  where it stood is none: counted, it made a row that fits a scroll port, and the row scrolled under
  *  its seats as they travelled. */
-function boxesOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
+export function boxesOf(el: Element, out: HTMLElement[] = []): HTMLElement[] {
     for (const c of el.children) {
         if (!(c instanceof HTMLElement) || !isRunSeat(c) || c.hasAttribute("data-dock-leaving")) continue;
         if (c.offsetParent !== null) out.push(c);
@@ -54,7 +54,7 @@ export function readFit(root: HTMLElement, run: HTMLElement, vertical: boolean):
     for (const c of boxesOf(run)) {
         const start = vertical ? c.offsetTop : c.offsetLeft;
         const length = vertical ? c.offsetHeight : c.offsetWidth;
-        if (n++ === 1) pitch = start - first;
+        if (n++ === 1) pitch = Math.abs(start - first);
         first = Math.min(first, start);
         last = Math.max(last, start + length);
         if (size < 0) size = length;
