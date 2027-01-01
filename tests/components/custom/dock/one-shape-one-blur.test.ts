@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
+const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const sheet = (path: string) =>
-    readFileSync(fileURLToPath(new URL(`../../../../src/components/dock/styles/${path}`, import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    readFileSync(at("../../../../src/components/dock/styles/") + path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("a dock", () => {
     it("has the same corner at a scrolling end as at rest, in each of its shapes", () => {
