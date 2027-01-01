@@ -431,6 +431,8 @@ function judgeGrown(film: Film, kind: Growth) {
         gone: goneIdx >= 0,
         painted: goneIdx < 0 ? after.length : goneIdx,
         exit: goneIdx < 0 ? Infinity : Math.round(after[goneIdx].t - film.mark),
+        /** When its box stands on what was pressed, to half a hundredth of the way. */
+        home: Math.round((leaving.find((f) => f.t >= film.mark && trip.out(f) < 0.005)?.t ?? Infinity) - film.mark),
         share: +worstFrameShare(series, 1).toFixed(3),
         fastest: trip.fastest,
         landing: trip.landing,
@@ -482,8 +484,10 @@ for (const c of exitCases) {
             await info.attach("exit", { body: JSON.stringify(read), contentType: "application/json" });
             expectGrown(read);
             const at = JSON.stringify(read);
-            expect(read.exit, `it is home within the growth's clock ${at}`).toBeLessThanOrEqual(read.landing + HOLE);
-            expect(read.entrance, `it is out within the same clock ${at}`).toBeLessThanOrEqual(read.landing + HOLE);
+            expect(read.home, `it is home within the growth's clock ${at}`).toBeLessThanOrEqual(read.landing);
+            // The last half pixel, and the engine's word that the trip is over.
+            expect(read.exit - read.home, `it is taken away once it is home ${at}`).toBeLessThanOrEqual(100);
+            expect(read.entrance, `it is out within the same clock ${at}`).toBeLessThanOrEqual(read.landing);
             return;
         }
         const { rest } = exitOf(film);
