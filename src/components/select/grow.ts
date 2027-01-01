@@ -83,8 +83,10 @@ export function useSelectGrow(o: {
         for (const el of held) el.removeAttribute("data-grow-copied");
         held = [];
     }
-    /** Lay a copy of the value over the option that says the same. */
+    /** Lay a copy of the value over the option that says the same. Under Reduce Motion nothing
+     *  travels, so there is none: the option fades with its list, and the field keeps its words. */
     function hold(option: HTMLElement): void {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return drop();
         const [words, plate] = [value(), o.list()];
         const wrapper = plate?.parentElement;
         if (!words || !wrapper) return;

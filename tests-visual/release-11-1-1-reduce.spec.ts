@@ -14,7 +14,8 @@
 //            mounted its opacity is within 0.02 of the plate's, and on the way out it
 //            is mounted on every frame the plate is, so it leaves at the plate's last
 //            painted value, neither before the plate nor after it; the rows of a menu a
-//            dock opened are read against its plate the same way
+//            dock opened are read against its plate the same way; a Select's field shows its
+//            words whole on every frame, and no copy of them is laid over the page
 //   fold     a collapsible dock unfolds and folds by cross-fading its two faces, the
 //            box landing at once
 //   mark     a navigation run's selected plate moves to a new seat by a cross-fade:
@@ -159,6 +160,8 @@ type Surface = {
     /** A layer filmed with the plate that fades as it does: a glass Sheet's frost, and the
      *  rows of a menu a dock opened, whose glass is a plate of its own. */
     with?: { layer: string; name: string };
+    /** A Select's field: its words stand in it throughout. */
+    field?: string;
 };
 
 const tap = (sel: string) => (page: Page, project: string) => pressOn(page, project, sel);
@@ -176,8 +179,9 @@ const surfaces: Surface[] = [
         enter: tap('[data-testid="x-menu"]'),
         leave: escape,
     },
-    { name: "dock Select", says: true, content: '[data-testid="x-select-content"]', enter: tap('[data-testid="x-select"]'), leave: escape },
-    { name: "plain Select", says: true, content: '[data-testid="x-plain-select-content"]', enter: tap('[data-testid="x-plain-select"]'), leave: escape },
+    { name: "dock Select", says: true, field: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]', enter: tap('[data-testid="x-select"]'), leave: escape },
+    { name: "dock Select picked from", says: true, field: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]', enter: tap('[data-testid="x-select"]'), leave: tap('[data-testid="x-opt-Gradient"]') },
+    { name: "plain Select", says: true, field: '[data-testid="x-plain-select"]', content: '[data-testid="x-plain-select-content"]', enter: tap('[data-testid="x-plain-select"]'), leave: escape },
     {
         name: "Tooltip",
         content: '[data-testid="x-tooltip-content"]',
@@ -215,7 +219,7 @@ for (const s of surfaces) {
         await open(page, EXITS);
         const sel = s.film ?? s.content;
         const companion = s.with?.layer ?? "";
-        await startFilm(page, sel, companion);
+        await startFilm(page, sel, companion, s.field);
         await markFilm(page);
         await s.enter(page, project);
         const inFilm = await stopFilm(page, 700);
@@ -226,7 +230,7 @@ for (const s of surfaces) {
             w.__said = [];
             window.addEventListener("leave-finished", () => w.__said.push(performance.now()));
         });
-        await startFilm(page, sel, companion);
+        await startFilm(page, sel, companion, s.field);
         await markFilm(page);
         await s.leave(page, project);
         const outFilm = await stopFilm(page, 900);
@@ -249,6 +253,13 @@ for (const s of surfaces) {
             expect(layer.in.first, `in: the ${s.with!.name} enters from 0.02 or less ${at}`).toBeLessThanOrEqual(0.02);
             expect(layer.out.bare, `out: the ${s.with!.name} is mounted on every frame its plate is, so it leaves at the plate's last painted value ${at}`).toBe(0);
         }
+        if (s.field)
+            for (const [dir, film] of [["in", inFilm], ["out", outFilm]] as const) {
+                const words = film.frames.map((f) => [Math.round(f.t - film.mark), +(f.pressed?.said ?? 0).toFixed(3), f.words ? 1 : 0]);
+                const seen = JSON.stringify(words);
+                expect(Math.min(...words.map((w) => w[1])), `${dir}: the field shows its words on every frame ${seen}`).toBeGreaterThanOrEqual(0.98);
+                expect(words.some((w) => w[2]), `${dir}: no copy of them stands over the page ${seen}`).toBe(false);
+            }
         if (s.says) {
             expect(leave.length, `one leave-finished event ${at}`).toBe(1);
             expect(leave[0], `it comes at or after the last seen frame ${at}`).toBeGreaterThanOrEqual(0);

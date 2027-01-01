@@ -56,8 +56,9 @@ export type Frame = {
     /** A list's chosen words on their way: the copy that stands for them over the plate, and
      *  the words in the field it goes home to. */
     words?: { copy: Box; home: Box | null };
-    /** What was pressed, where the film was told of it: its box and its effective opacity. */
-    pressed?: { box: Box; op: number };
+    /** What was pressed, where the film was told of it: its box, its effective opacity, and how
+     *  strongly the words it shows are seen. */
+    pressed?: { box: Box; op: number; said: number };
 };
 
 export type Film = {
@@ -158,7 +159,8 @@ export async function startFilm(page: Page, selector: string, also = "", from = 
             const own = copy && from ? [...document.querySelectorAll<HTMLElement>(`${from} *`)].filter((n) => n.textContent?.trim() === copy.textContent?.trim() && n.offsetWidth > 1) : [];
             const words = copy ? { copy: text(copy), home: own.length ? text(own[own.length - 1]) : null } : undefined;
             const source = from ? document.querySelector(from) : null;
-            const pressed = source ? { box: boxOf(source.getBoundingClientRect()), op: effective(source) } : undefined;
+            const said = [...(source?.querySelectorAll<HTMLElement>("*") ?? [])].filter((n) => !n.childElementCount && n.textContent?.trim() && n.offsetWidth > 1);
+            const pressed = source ? { box: boxOf(source.getBoundingClientRect()), op: effective(source), said: Math.max(0, ...said.map(effective)) } : undefined;
             if (!el) film.frames.push({ t, present: false, alsoOp, pressed });
             else {
                 const r = el.getBoundingClientRect();
