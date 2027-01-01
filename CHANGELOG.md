@@ -5,6 +5,13 @@
 A major on 11.8.1: the look is 11.8.1's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to
 write in its place, and there are no aliases.
 
+### Since 12.0.0-rc.2
+
+- **A dock's Select whose field draws its own words sends the chosen word home to them.** With `SelectValue` kept for
+  screen readers (`class="sr-only"`) the word landed 40 px beside the field's and 8 px below it, so it was seen twice as
+  the list closed. The list opens over those words too.
+- **A chosen dock seat's mark fades in 150 ms under Reduce Motion**, as the one it leaves does. It took 200.
+
 ### Since 12.0.0-rc.1
 
 Nine sites were moved to rc.1 in copies. This is what they found, cured, and two names more that leave.

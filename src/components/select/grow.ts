@@ -17,6 +17,9 @@ function wordsOf(el: Element): DOMRect {
     return box.width > 0 ? box : el.getBoundingClientRect();
 }
 
+/** Whether an element is seen: `sr-only` leaves it a pixel. */
+const drawn = (el: HTMLElement): boolean => el.offsetWidth > 1 && el.offsetHeight > 1;
+
 /**
  * A LIST THAT GROWS FROM ITS FIELD (`grow` on the Select; `_shared/overlay/grow-away.ts`). The
  * list lies over the field, the chosen option where the value stood, and goes back into the
@@ -53,7 +56,15 @@ export function useSelectGrow(o: {
         const id = option?.getAttribute("aria-labelledby");
         return (id && option?.querySelector<HTMLElement>(`#${CSS.escape(id)}`)) || null;
     };
-    const value = () => (root?.valueElement?.value as HTMLElement | undefined) ?? null;
+    /** The value as it is seen. A site may draw it with words of its own and keep glass's for a
+     *  screen reader alone (`sr-only`): then it is the words in the field that say the same. */
+    const value = () => {
+        const own = (root?.valueElement?.value as HTMLElement | undefined) ?? null;
+        if (!own || !document.timeline || drawn(own)) return own;
+        const says = own.textContent?.trim();
+        const same = [...(field()?.querySelectorAll<HTMLElement>("*") ?? [])].filter((el) => el.textContent?.trim() === says && !el.contains(own) && drawn(el));
+        return same.at(-1) ?? null;
+    };
     /** Where the value stands once the field is let go: a press has the field a little smaller. */
     const atRest = (el: Element) => {
         const [words, trigger] = [wordsOf(el), field()!];
@@ -133,7 +144,8 @@ export function useSelectGrow(o: {
         const keep = (n: number, most: number) => Math.max(EDGE, Math.min(n, most));
         const rtl = getComputedStyle(trigger).direction === "rtl";
         const inset = rtl ? own.right - at.right : at.left - own.left;
-        const lead = rtl ? box.right - to.right : to.left - box.left;
+        // With no words to meet, the list's own edge lies on the field's.
+        const lead = !words ? inset : rtl ? box.right - to.right : to.left - box.left;
         const out = Math.max(0, inset - lead);
         const width = Math.max(plate.offsetWidth, box.width + out);
         const x = keep(rtl ? box.right + out - width : box.left - out, document.documentElement.clientWidth - EDGE - width);
@@ -152,7 +164,7 @@ export function useSelectGrow(o: {
             // The list rests on a whole pixel, or off the field where the window has no room: it
             // sets out from where the value stands all the same.
             const at = wordsOf(mark);
-            gap = [to.left - at.left, to.top + to.height / 2 - at.top - at.height / 2];
+            if (words) gap = [to.left - at.left, to.top + to.height / 2 - at.top - at.height / 2];
             hold(mark);
         }
         waits.value = false;
