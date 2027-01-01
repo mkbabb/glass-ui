@@ -64,7 +64,7 @@
             )
         );
         background: var(--glass-capsule-rest);
-        backdrop-filter: var(--_glass-sample, var(--glass-blur-floating));
+        backdrop-filter: var(--glass-blur-floating);
         /* One even hairline and no shadow. No light is painted on the capsule: the
            rim's two layers are clear unless a site sets them. */
         /* The capsule reads the CAPSULE shadow name, clear unless a site sets it. */
@@ -88,7 +88,7 @@
         /* A well is drawn in the warm tint: the light plate is the card, and a card on a card sinks
            nothing. In dark the quiet plate is an ink already. */
         background: color-mix(in oklab, var(--control-tint) 9%, transparent);
-        backdrop-filter: var(--_glass-sample, var(--glass-blur-quiet));
+        backdrop-filter: var(--glass-blur-quiet);
         box-shadow:
             var(--glass-rim-top),
             var(--glass-rim-bottom),
