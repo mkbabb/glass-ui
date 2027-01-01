@@ -17,7 +17,7 @@ import { useScrollLatch as fromCore, vLatch as vLatchFromCore } from "@glass/com
 
 // An 800 px viewport under a 56 px stuck bar: the edge observer's rectangle is 56..800,
 // the line observer's band 120..600 (64 px under the bar, a quarter of 800 off the foot).
-const RULES: LatchRules = { inset: 56, line: 64, upward: true };
+const RULES: LatchRules = { inset: 56, foot: 0, line: 64, upward: true };
 const EDGE = { observer: "edge", rootTop: 56, rootBottom: 800, rootFoot: 800 } as const;
 const LINE = { observer: "line", rootTop: 120, rootBottom: 600, rootFoot: 800 } as const;
 
@@ -64,6 +64,35 @@ describe("latchNext: the first reading", () => {
 
     it("comes from the edge observer alone", () => {
         expect(latchNext(fresh, line(300, 200), RULES)).toBeNull();
+    });
+});
+
+describe("latchNext: over a bar stuck at the foot", () => {
+    // The same root with a bar 80 px tall at its foot: the edge's rectangle ends at 720.
+    const FOOT: LatchRules = { ...RULES, foot: 80 };
+    const above = (top: number, height: number, foot = 80): LatchSignal => {
+        const shown = Math.max(0, Math.min(top + height, 800 - foot) - Math.max(top, 56));
+        return { ...EDGE, rootBottom: 800 - foot, rootFoot: 800 - foot, top, bottom: top + height, intersecting: shown > 0, ratio: shown / height };
+    };
+
+    it("counts the quarter that brings a unit in from the bar's top, and its room too", () => {
+        expect(latchNext(outBelow, above(720 - 49, 200), FOOT)).toBeNull();
+        expect(latchNext(outBelow, above(720 - 50, 200), FOOT)).toEqual({ state: "in", from: "end", first: false, room: 50 });
+    });
+
+    it("sends a unit out once it is wholly under the bar, and reads one there as out", () => {
+        expect(latchNext(shown, above(720 - 1, 60), FOOT)).toBeNull();
+        expect(latchNext(shown, above(730, 60), FOOT)).toEqual({ state: "out", from: "end", first: false, room: 0 });
+        expect(latchNext(fresh, above(730, 60), FOOT)?.state).toBe("out");
+        // With no bar the same unit is in view.
+        expect(latchNext(shown, edge(730, 60), RULES)).toBeNull();
+    });
+
+    it("brings nothing in from under a bar taller than the band's quarter, and any of it above", () => {
+        const tall: LatchRules = { ...RULES, foot: 240 };
+        const under: LatchSignal = { ...LINE, rootFoot: 560, top: 580, bottom: 900, intersecting: true, ratio: 0.1 };
+        expect(latchNext(outBelow, under, tall)).toBeNull();
+        expect(latchNext(outBelow, above(550, 400, 240), tall)).toEqual({ state: "in", from: "end", first: false, room: 10 });
     });
 });
 
@@ -248,6 +277,25 @@ describe("useScrollLatch", () => {
         deliver(edgeObserver!, [entry(units[1]!, 700, 200, edgeObserver!)]);
         await frame();
         expect(seen).toEqual([]);
+        scope.stop();
+    });
+
+    it("takes a foot off the edge observer's rectangle, and makes both again when it changes", async () => {
+        const root = document.body.appendChild(document.createElement("section"));
+        const foot = ref(0);
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        scope.run(() => {
+            useScrollLatch({ root, foot }).observe(root.appendChild(document.createElement("div")), () => {});
+        });
+        foot.value = 64;
+        await nextTick();
+        expect(TestIntersectionObserver.instances.slice(before).map((o) => o.options?.rootMargin)).toEqual([
+            "0px 0px 0px 0px",
+            "-64px 0px -25% 0px",
+            "0px 0px -64px 0px",
+            "-64px 0px -25% 0px",
+        ]);
         scope.stop();
     });
 

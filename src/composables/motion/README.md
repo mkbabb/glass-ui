@@ -44,8 +44,9 @@ the top:
 <script setup>
 import { useScrollLatch, vLatch } from "@mkbabb/glass-ui/motion-core";
 
-// The page's top bar, 56 px tall: units under it are out of view.
-useScrollLatch({ inset: 56 });
+// The page's top bar, 56 px tall, and a phone's bar at the foot, 64: units under them are
+// out of view.
+useScrollLatch({ inset: 56, foot: 64 });
 </script>
 
 <template>
@@ -59,6 +60,10 @@ useScrollLatch({ inset: 56 });
   the bar (`line`). It goes out once it is wholly out of view by either edge.
   With `upward: false` only the foot sends a unit out, so a page read back up finds its
   units in.
+- `foot` is the height of a bar stuck at the root's foot, as `inset` is the top bar's:
+  a unit under it is out of view, and the quarter that brings a unit in is counted above
+  it. It is 0 by default, and takes a ref, so a bar that comes and goes passes its height
+  while it stands.
 - `rise` (the default) moves 6 px (`--scroll-reveal-rise`) from the edge it comes in by,
   with a fade, over 120 ms; siblings that come in together follow 40 ms apart, the sixth
   and later together. `fade` is opacity alone over 200 ms. The way out fades where the
@@ -96,7 +101,7 @@ useScrollLatch({ inset: 56 });
   with its siblings. The hold writes no attribute and reads no style.
 - The options belong to the scroll root. Each call sets the ones it passes, over those
   another call set, until its component unmounts; then the root goes back to what the
-  calls still mounted set. A shell can set `inset` and a page `upward: false`.
+  calls still mounted set. A shell can set `inset` and `foot`, and a page `upward: false`.
 - For a scrolling box rather than the page, `useScrollLatch({ root: boxRef, inset })` in
   the component that owns the box; the units inside it find it.
 - The motion is a Web Animation on the unit, so the unit's own `transition` list (a

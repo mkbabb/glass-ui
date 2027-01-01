@@ -10,6 +10,9 @@
 //   It goes out once it is wholly out of the root below the inset, by either edge. With
 //   `upward: false` only the foot sends it out, and a unit met again on the way up is
 //   already in.
+//   `foot`, the height of a bar stuck at the root's foot, takes that much off the foot as
+//   `inset` does off the top: a unit under the bar is out of view. A quarter of the root's
+//   height is still counted from the root's own foot.
 //   At the first reading a unit anywhere in the root, under the inset too, is in at
 //   once, and any other is out, waiting for its arrival.
 //   A unit that takes the focus while it is out comes in where it is, and a unit that
@@ -18,15 +21,15 @@
 //
 // TWO OBSERVERS A ROOT. An IntersectionObserver holds one root margin, and these lines
 // need two, so a root keeps two, each shared by every unit in it. The EDGE observer
-// (its top margin the inset; ratios 0 and a quarter) sends a unit out at 0 and brings
+// (its margins the inset and the foot; ratios 0 and a quarter) sends a unit out at 0 and brings
 // one in from the foot at a quarter of itself; a unit that straddles its top waits for
 // the line. The LINE observer (its top margin the inset and the line, its bottom margin
 // a quarter of the root) brings a unit in as it meets that band: from the top at the
 // line, from the foot at a quarter of the root's height. Its exits change nothing. The
 // two report in separate callbacks, so a frame's flips are told together on the next
 // frame, with each sibling's place among those that came in with it. In a
-// root too short for the band (under (inset + line) / 0.75 tall) a unit comes in as
-// soon as any of it shows below the inset. No scroll listener runs, and nothing is read
+// root too short for the band (under (inset + line) / 0.75 tall, or under four times the
+// foot) a unit comes in as soon as any of it shows between the two bars. No scroll listener runs, and nothing is read
 // or written on a frame where no unit flips. A root hears `focusin` while it has units.
 //
 // Each `observe` is a unit of its own, with its own state and listener, so an element
@@ -51,6 +54,8 @@ export interface ScrollLatchOptions {
     root?: MaybeRefOrGetter<Element | null | undefined>;
     /** The height of a bar stuck at the root's top, in px. Default 0. */
     inset?: MaybeRefOrGetter<number>;
+    /** The height of a bar stuck at the root's foot, in px. Default 0. */
+    foot?: MaybeRefOrGetter<number>;
     /** How far under the inset a unit comes before it comes in from the top, in px.
      *  Default 64. */
     line?: MaybeRefOrGetter<number>;
@@ -91,8 +96,8 @@ const QUARTER = 0.25;
 const DEFAULT_LINE = 64;
 
 /** What one observer read of one unit, in viewport px: the unit's top and bottom, the
- *  top and bottom of that observer's root rectangle, its margins applied, and the foot of
- *  the root itself. */
+ *  top and bottom of that observer's root rectangle, its margins applied, and the root's
+ *  foot less the bar stuck there. */
 export interface LatchSignal {
     readonly observer: "edge" | "line";
     readonly intersecting: boolean;
@@ -112,6 +117,7 @@ export interface LatchUnit {
 
 export interface LatchRules {
     readonly inset: number;
+    readonly foot: number;
     readonly line: number;
     readonly upward: boolean;
 }
@@ -124,7 +130,7 @@ export interface LatchStep {
 }
 
 /** The edge a unit straddles or lies past: the line under the inset, for either observer,
- *  or the root's foot. Anywhere else, as after a jump, it keeps the edge it went out by,
+ *  or the root's foot, less its bar. Anywhere else, as after a jump, it keeps the edge it went out by,
  *  the one it travels back from. */
 function sideOf(signal: LatchSignal, was: ScrollLatchEdge, insetLine: number): ScrollLatchEdge {
     if (signal.top < insetLine) return "start";
@@ -148,7 +154,9 @@ export function latchNext(unit: LatchUnit, signal: LatchSignal, rules: LatchRule
         first: false,
         room: Math.max(0, side === "start" ? signal.bottom - insetLine : signal.rootFoot - signal.top),
     });
-    if (signal.observer === "line") return unit.state === "out" && signal.intersecting ? come() : null;
+    // The band can reach under a tall foot bar: a unit there shows nothing yet.
+    if (signal.observer === "line")
+        return unit.state === "out" && signal.intersecting && signal.top < signal.rootFoot ? come() : null;
     if (unit.state === null) {
         // A unit that only touches the root's edge shows nothing of itself.
         const seen = signal.intersecting && signal.ratio > 0;
@@ -161,8 +169,8 @@ export function latchNext(unit: LatchUnit, signal: LatchSignal, rules: LatchRule
         return { state: "out", from: side, first: false, room: 0 };
     }
     if (unit.state !== "out") return null;
-    const height = signal.rootBottom - signal.rootTop + rules.inset;
-    const banded = rules.inset + rules.line < (1 - QUARTER) * height;
+    const height = signal.rootBottom - signal.rootTop + rules.inset + rules.foot;
+    const banded = rules.inset + rules.line < (1 - QUARTER) * height && rules.foot < QUARTER * height;
     return !banded || (signal.top >= signal.rootTop && signal.ratio >= QUARTER) ? come() : null;
 }
 
@@ -201,7 +209,7 @@ export function reportLatchError(error: unknown): void {
         });
 }
 
-const DEFAULTS: LatchRules = { inset: 0, line: DEFAULT_LINE, upward: true };
+const DEFAULTS: LatchRules = { inset: 0, foot: 0, line: DEFAULT_LINE, upward: true };
 
 /** One root's latch: its units and its two observers, which exist while it has units. */
 class LatchRoot implements ScrollLatch {
@@ -225,9 +233,9 @@ class LatchRoot implements ScrollLatch {
         const was = this.rules;
         const next: LatchRules = Object.assign({}, DEFAULTS, ...this.settings.values());
         this.rules = next;
-        // A new inset or line is a new pair of margins, so the observers are made again and
+        // A new inset, foot or line is a new pair of margins, so the observers are made again and
         // read every unit afresh against them; the units' states stand.
-        if (this.edge && (was.inset !== next.inset || was.line !== next.line)) {
+        if (this.edge && (was.inset !== next.inset || was.foot !== next.foot || was.line !== next.line)) {
             this.disconnect();
             this.connect();
             for (const el of this.units.keys()) this.watch(el);
@@ -262,10 +270,10 @@ class LatchRoot implements ScrollLatch {
     }
 
     private connect(): void {
-        const { inset, line } = this.rules;
+        const { inset, foot, line } = this.rules;
         this.edge = new IntersectionObserver((entries) => this.read("edge", entries), {
             root: this.root,
-            rootMargin: `${-inset}px 0px 0px 0px`,
+            rootMargin: `${-inset}px 0px ${-foot}px 0px`,
             threshold: [0, QUARTER],
         });
         this.band = new IntersectionObserver((entries) => this.read("line", entries), {
@@ -338,10 +346,10 @@ class LatchRoot implements ScrollLatch {
                 rootBottom,
                 // The band's foot sits a quarter of the root, H, above the root's, and the
                 // band is 0.75 H less the inset and the line tall: a third of the band's
-                // height with the two is H / 4.
+                // height with the two is H / 4. The bar at the foot comes off that.
                 rootFoot:
                     observer === "line"
-                        ? rootBottom + (rootBottom - rootTop + this.rules.inset + this.rules.line) / 3
+                        ? rootBottom + (rootBottom - rootTop + this.rules.inset + this.rules.line) / 3 - this.rules.foot
                         : rootBottom,
             };
             const focused = (): boolean => entry.target.matches(":focus-within");
@@ -425,14 +433,16 @@ export function latchFor(el: Element): ScrollLatch {
  */
 export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
     const owner = {};
-    const sets = options.inset !== undefined || options.line !== undefined || options.upward !== undefined;
+    const sets = [options.inset, options.foot, options.line, options.upward].some((option) => option !== undefined);
     // Only the options passed, so a call that sets one keeps what another call set.
     const setting = (): Partial<LatchRules> => {
         const inset = toValue(options.inset);
+        const foot = toValue(options.foot);
         const line = toValue(options.line);
         const upward = toValue(options.upward);
         return {
             ...(inset != null && { inset: Math.max(0, inset) }),
+            ...(foot != null && { foot: Math.max(0, foot) }),
             ...(line != null && { line: Math.max(0, line) }),
             ...(upward != null && { upward }),
         };
