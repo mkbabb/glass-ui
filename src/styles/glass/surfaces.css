@@ -22,7 +22,7 @@
            glass/veil.css); its tier is declared beside every other rung's, in
            glass/veil.css. */
         @apply glass-plate;
-        backdrop-filter: var(--glass-blur-resting);
+        backdrop-filter: var(--_glass-sample, var(--glass-blur-resting));
         /* The card border feeds its focus-elevation ink into the
            accent-composed `--glass-border-accent` (ladder.css rim group); byte-
            identical at 0% strength. The focus rung still re-points `--card-focus-

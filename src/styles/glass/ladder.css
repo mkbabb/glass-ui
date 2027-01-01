@@ -72,7 +72,7 @@
             backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        backdrop-filter: var(--glass-blur-wash);
+        backdrop-filter: var(--_glass-sample, var(--glass-blur-wash));
         /* The rung border ink feeds the accent-composed
            `--glass-border-accent` (rim group above); byte-identical at 0%. */
         --glass-border-rung: var(--glass-border-wash);
@@ -94,7 +94,7 @@
             backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        backdrop-filter: var(--glass-blur-quiet);
+        backdrop-filter: var(--_glass-sample, var(--glass-blur-quiet));
         --glass-border-rung: var(--glass-border-quiet);
         border: 1px solid var(--glass-border-accent);
         box-shadow: var(--glass-material-rim), var(--glass-shadow-quiet);
@@ -110,7 +110,7 @@
             backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        backdrop-filter: var(--glass-blur-resting);
+        backdrop-filter: var(--_glass-sample, var(--glass-blur-resting));
         --glass-border-rung: var(--glass-border-resting);
         border: 1px solid var(--glass-border-accent);
         box-shadow: var(--glass-material-rim), var(--glass-shadow-resting);
@@ -138,7 +138,7 @@
             backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        backdrop-filter: var(--glass-blur-floating);
+        backdrop-filter: var(--_glass-sample, var(--glass-blur-floating));
         --glass-border-rung: var(--glass-border-floating);
         border: 1px solid var(--glass-border-accent);
         box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
@@ -157,7 +157,7 @@
             backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        backdrop-filter: var(--glass-blur-overlay);
+        backdrop-filter: var(--_glass-sample, var(--glass-blur-overlay));
         --glass-border-rung: var(--glass-border-overlay);
         border: 1px solid var(--glass-border-accent);
         box-shadow: var(--glass-material-rim), var(--glass-shadow-overlay);

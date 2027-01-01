@@ -379,7 +379,7 @@ name.
 
   ```css
   .mine > * { transition: color var(--duration-fast) var(--ease-standard); }
-  .mine[data-press] > * { color: var(--foreground); }
+  .mine[data-glass-press] > * { color: var(--foreground); }
   ```
 
 - **`.glass-capsule-hover` is removed.** No part outside the dock wears it, and it paints
@@ -391,8 +391,9 @@ name.
   the colour of its words fades in over its fill and under those words, and nothing shrinks. The
   layer is glass's own, so a Button, a Select or a Chip you have painted yourself still answers:
   your `background`, the shorthand too, leaves the press where it is, and there is nothing to
-  write. While a part is pressed it carries `data-press`, for at least 120 ms so a tap is seen.
-  A dock's seats keep their own press. A control with clear words shows none.
+  write. While a part is pressed it carries `data-glass-press`, for at least 120 ms so a tap is seen.
+  A dock's seats keep their own press. The layer is the colour of the words, so a
+  control under `color: transparent` or `display: contents` shows none.
 
 - **That layer is the part's `::before`.** If you draw something there, on a Button, a Select's
   button, a Toggle, a Chip, a row or an Accordion's header, glass's place, size and clear opacity
@@ -428,7 +429,7 @@ name.
   .mine:active { background-color: color-mix(in oklab, var(--foreground) 12%, transparent); }
   ```
 
-- **`data-press` on a part of glass's reads as a press**, whatever its value.
+- **`data-glass-press` on a part of glass's reads as a press**, whatever its value.
 
 - **A control of your own built from `chipVariants({ interactive: true })` presses as a Chip
   does.** Take `tap-squish` off it and write nothing in its place. One that is chosen shows it by
@@ -462,6 +463,20 @@ name.
 | `--glass-specular-intensity-rest`, `-hover`, `-active` | nothing |
 | `--specular-x`, `--specular-y`, `--specular-intensity` | nothing |
 | `--dock-control-specular-size` | nothing |
+
+### The press mark has the library's prefix
+
+`data-press` is `data-glass-press`. Glass still writes it, empty, on the part under a press and takes it
+off 120 ms after the press began or when it ends, whichever is later. `data-held` and `data-engaged` keep
+their names.
+
+```diff
+- .my-row [data-slot="button"][data-press] { … }
++ .my-row [data-slot="button"][data-glass-press] { … }
+```
+
+Find each with `rg 'data-press\b(?!-)' -P`: `data-press-armed` is another mark, and keeps its name. A
+`data-press` of your own needs no other name now.
 
 ### Collapsible and Accordion
 
@@ -531,6 +546,35 @@ name.
 | `--reka-accordion-content-height` | nothing, as above |
 | `--reka-accordion-content-width` | nothing, as above |
 | `--disclosure-content-size` | nothing |
+
+### Words on glass
+
+- **A fill made of `--primary` or `--info` in a dark menu, popover or hint is lifted with the word**, as
+  one of `--destructive` was, to a lightness of 0.8, and one of any of the five on the row you are on,
+  to 0.87. Its words have to be the matching token, `--primary-foreground` and its like, which goes
+  dark with it. White on such a fill reads about 2:1:
+
+  ```diff
+  - .badge { background: var(--primary); color: white; }
+  + .badge { background: var(--primary); color: var(--primary-foreground); }
+  ```
+
+- **While a row is held**, all five colours are the row's own ink and all five `-foreground` tokens the
+  card's colour. A colour of your own set on the word is left alone.
+
+- **`--control-surface-blur` is removed.** A field's fill is opaque, so the blur behind it showed
+  nothing. If you gave fields a see-through fill by `--control-surface-bg` and want the page blurred
+  behind them, write the filter on your own class: `backdrop-filter: blur(14px) saturate(1.5)`.
+
+- **`--glass-well-tone` has no value on the root.** `.glass-well` sets it, at 8%, as before; set it on
+  the element that wears the class.
+
+- **Glass inside glass draws no filter of its own.** What stands directly in a wash, quiet, resting,
+  floating or overlay plate, or in a Card, takes `--_glass-sample: none`. A piece that has to blur the
+  page is mounted beside the plate. Your own `backdrop-filter` is untouched.
+
+- **A toned Alert's or Toast's glyph no longer reads `--tone` as it stands.** In light it is that tone at
+  a lightness of 0.5 or under. To colour the glyph yourself, set a `color` on the `svg`.
 
 ### Motion
 

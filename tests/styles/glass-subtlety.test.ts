@@ -335,7 +335,7 @@ describe("glass material — the structural invariants", () => {
         }
         for (const rung of ["wash", "quiet", "resting", "floating", "overlay"]) {
             const rule = new RegExp(
-                `\\.glass-${rung}\\s*\\{[^}]*backdrop-filter:\\s*var\\(--glass-blur-${rung}\\)`,
+                `\\.glass-${rung}\\s*\\{[^}]*backdrop-filter:\\s*var\\(--_glass-sample, var\\(--glass-blur-${rung}\\)\\)`,
             );
             expect(
                 stripComments(glassCss("src/styles/glass/ladder.css")),

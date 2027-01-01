@@ -141,4 +141,16 @@
         --glass-grasp-radius: var(--glass-blur-overlay-radius);
         --glass-grasp-rest-filter: var(--glass-blur-overlay);
     }
+
+    /* ONE FILTER TO A PLATE. A plate that blurs the page is the whole backdrop of what stands
+       in it, so a second filter there sees the plate's own paint and no page. Every rung, the
+       Card, the Button's capsule and its track read this switch and sample nothing inside one.
+       The Configurator's shell and a Sheet hold no filter of their own, so their children keep
+       theirs. */
+    :where(.glass-wash, .glass-quiet, .glass-resting, .glass-card, .glass-floating, .glass-overlay):where(
+            :not(.configurator-shell, [data-slot="sheet-content"])
+        )
+        > * {
+        --_glass-sample: none;
+    }
 }

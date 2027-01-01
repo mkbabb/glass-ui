@@ -77,6 +77,12 @@ write in its place, and there are no aliases.
   `useSpecularTracking`, `.glass-specular-track`, the `--glass-specular-*` tokens and
   `--dock-control-specular-size`. Its strength has been 0 since 11.5.0, so nothing looks different.
 
+### The press mark
+
+- **`data-press` is `data-glass-press`.** Glass writes it on the part under a press, on your own markup
+  too where it wears `data-engagement`, and a page that used `data-press` for a mark of its own had its
+  rules land on every held Button. The value and the times are as they were.
+
 ### Collapsible and Accordion
 
 - **One engine opens and closes them, and a Configurator's sections with them.** A press part-way
@@ -89,6 +95,28 @@ write in its place, and there are no aliases.
   10.0.0.
 - A region with `force-mount` stays closed once it has closed.
 - The `--reka-*-content-height` and `-width` variables are no longer written.
+
+### Words on glass
+
+- **Coloured words hold on a menu's rows.** In dark, `--primary`, `--destructive`, `--info`, `--success`
+  and `--warning` are lifted in their own hue on the row you are on, in a menu, a Select's list and a
+  Command, whatever the list stands on. `--primary` and `--info` are lifted in a menu, a popover and a
+  hint as well, where only the red was. On 11.6.1 `--primary` read 3.9:1 in a dark menu over a white
+  page and 3.1:1 on the row you were on. Each reads 4.5:1 or more now. In light they are as they were, and
+  `--success`, `--warning` and `--info` are for marks there: they read 3.4:1 on a card.
+- **A Badge or a fill on a row takes its words with it.** Where a row moves one of the five colours it
+  moves the matching `-foreground` too, on the same clock. A held row took the red to the colour of the
+  row's words and left the words on a red Badge behind.
+- **An Alert's and a Toast's glyph reads 3:1 in light.** The success, warning and info glyphs read 2.8
+  to 2.9:1 on a toned Toast over a white page. Each is a step darker; the wash and the rim stay. A
+  toned Toast's close mark is in its disc's own ink: it took the tone, at 1.4:1 for a dark success.
+- **A quiet Button that is on keeps its words while it is held**, 4.5:1 in a dark popover over a white
+  page. It read 4.2:1, and a red one 3.9:1.
+- **An enlargeable figure's button** reads 3:1 over any picture, and so does the edge of a valid
+  `.input-pill` in light. One in error keeps its solid fill in dark.
+- **A plate has one filter.** A Card, a rung or a Button inside a Card, a menu or a popover no longer
+  blurs the plate it stands in, and a field, a Select's button and a toggle no longer blur behind their
+  solid fill. Neither drew anything you could see.
 
 ### Names that did nothing
 
