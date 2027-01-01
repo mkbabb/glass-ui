@@ -1,5 +1,16 @@
 # Changelog
 
+## 11.7.0 — the date is set at the tag
+
+A small minor on 11.6.1. Nothing is removed or renamed.
+
+- **A dock keeps its shape while its row scrolls.** Its ends turned squarer, 28px to 20 on a capsule, wherever the
+  row had more to show. To have that back, set `--dock-cap-cut: var(--radius-card)` on the dock. A rule of your own
+  that set it to `--dock-cap-rest` can go.
+- **A chosen icon in a dock has one mark.** The button blurred the page a second time behind its whole box, 40px
+  round a fill of 32, and the blur showed as a ring. The dock's own glass is the one blur now. A rule of your
+  own that took `backdrop-filter` off it can go.
+
 ## 11.6.1 — 2026-12-31
 
 A patch on 11.6.0: a list that opened under its Dialog, two things 11.5.0 broke in a site's own page, and a dark
