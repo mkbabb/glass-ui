@@ -127,11 +127,14 @@ const toLch = (c: Rgb): Lch => {
     ];
 };
 const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-/** The most a mark steps under a hand: the press, light and dark. */
-const presses = [/--_on-step: var\(--_on-press, ([\d.]+)%\)/, /--_on-press: ([\d.]+)%/].map((re) => Number(re.exec(toggles)?.[1]) / 100);
-const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
+/** What a hand adds to a mark: the hover's step of the tint, light and dark, then the press's
+ *  layer in the words' own ink (glass/control-surfaces.css), which are white in dark. */
+const hovers = [/--_on-step: var\(--_on-hover, ([\d.]+)%\)/, /--_on-hover: ([\d.]+)%/].map((re) => Number(re.exec(toggles)?.[1]) / 100);
+const surfaces = readFileSync("src/styles/glass/control-surfaces.css", "utf8");
+const layer = Number(/\.toggle-group__item\.control-surface \{\s*--_press: ([\d.]+)%/.exec(surfaces)![1]) / 100;
+const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink: oklch[^{}]*)\}/g)].map(([, selector, body]) => {
     const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
-    return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 13) / 100, step: presses[lSide === "min" ? 0 : 1]! };
+    return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 13) / 100, step: hovers[lSide === "min" ? 0 : 1]! };
 });
 const [light, darkPage, darkSeat] = arms;
 const steps = [0, 51, 102, 153, 204, 255];
@@ -140,16 +143,23 @@ const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
     const [l, c, h] = toLch(tint);
     return rgb(`oklch(${(arm.lSide === "min" ? Math.min : Math.max)(l, arm.l)} ${Math.min(c, arm.c).toFixed(6)} ${h.toFixed(4)})`);
 };
-/** The lowest contrast of any tint's words on its pressed fill over `ground`. */
+/** The lowest contrast of any tint's words over `ground`, on its hovered fill and pressed. */
 const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
-    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + arm.step, ground))));
+    Math.min(
+        ...tints.flatMap((t) => {
+            const fill = over(t, arm.fill + arm.step, ground);
+            const pressed: Rgb = arm.lSide === "max" ? [1, 1, 1] : words(arm, t);
+            return [contrast(words(arm, t), fill), contrast(pressed, over(pressed, layer, fill))];
+        }),
+    );
 
-describe("a tinted toggle's words hold 4.5:1 for every tint, pressed", () => {
+describe("a tinted toggle's words hold 4.5:1 for every tint, hovered and pressed", () => {
     it("declares three arms: light, dark, and seated in dark", () => {
         expect(arms).toHaveLength(3);
         expect(darkPage.selector).toContain(":where(.dark)");
         expect(darkSeat.selector).toContain("[data-seats]");
         for (const arm of arms) expect(arm.step).toBeGreaterThan(0);
+        expect(toggles).toMatch(/:where\(\.dark\) \.toggle-group__item\[data-state="on"\]:is\(:active, \[data-press\]\):not\(:disabled\) \{\s*--_on-ink: white;/);
     });
     it("light: on the page, and seated over black", () => {
         expect(worst(light, rgb(read(colours, "--card")))).toBeGreaterThanOrEqual(4.5);

@@ -21,7 +21,7 @@
 // (NOT a source-string grep — a render that paints the skin but still collapses would
 // pass a grep; the live readback is the precept-valid form). A NORMAL-mode (forcedColors
 // off) arm confirms the skin is INERT outside WHC (the tier panes keep their glass
-// border, the `::before` specular is not display:none) — the non-regression guard.
+// border and draw no layer of light) — the non-regression guard.
 //
 // At ≥3 viewports (375×667, 1280×800, 1440×900). Fail-CLOSED: a collapsed WHC render
 // reds the readback, exit non-zero (never SKIP-with-EXIT=0).
@@ -59,8 +59,8 @@ interface LadderReadout {
     borderWidth: string;
     /** The resolved background (floating/overlay → opaque Canvas under WHC). */
     background: string;
-    /** Whether the decorative `::before` specular is display:none under WHC. */
-    beforeHidden: boolean;
+    /** Whether the pane draws nothing in its `::before`: no plate carries a light there. */
+    beforeEmpty: boolean;
     /** Whether the forced-colors media query is active in this readback context. */
     fcMQ: boolean;
 }
@@ -86,7 +86,7 @@ async function readLadder(page: Page, kind: string): Promise<LadderReadout> {
             borderStyle: cs.borderTopStyle,
             borderWidth: cs.borderTopWidth,
             background: cs.backgroundColor,
-            beforeHidden: beforeCS.display === "none",
+            beforeEmpty: beforeCS.content === "none" || beforeCS.display === "none",
             fcMQ: matchMedia("(forced-colors: active)").matches,
         };
         document.getElementById(FIXTURE_ID)?.remove();
@@ -147,10 +147,10 @@ test.describe("forced-colors-skin (π lane — the WHC structure-survival readba
                     parseFloat(r.borderWidth),
                     `.${kind} resolved border-width "${r.borderWidth}" under WHC — a zero-width edge does not paint`,
                 ).toBeGreaterThan(0);
-                // The decorative specular `::before` is yielded under WHC.
+                // No layer of the pane's own is painted over the user's palette.
                 expect(
-                    r.beforeHidden,
-                    `.${kind}::before is NOT display:none under WHC (fcMQ=${r.fcMQ}) — the decorative specular ghost survives (it should yield to the user palette)`,
+                    r.beforeEmpty,
+                    `.${kind}::before draws a layer under WHC (fcMQ=${r.fcMQ})`,
                 ).toBe(true);
             }
 
@@ -190,15 +190,14 @@ test.describe("forced-colors-skin (π lane — the normal-mode non-regression gu
         await page.setViewportSize({ width: 1280, height: 800 });
         await page.goto(GLASS_SCENE.path, { waitUntil: "networkidle" });
 
-        // Outside WHC the decorative specular `::before` is NOT display:none (the W09
-        // catch-light is untouched) and the tier panes keep their normal glass border —
-        // proving the @media (forced-colors: active) arm adds ZERO normal-mode change.
+        // Outside WHC the pane keeps its translucent fill, and draws no light over it.
         for (const kind of LADDER) {
             const r = await readLadder(page, kind);
             expect(
-                r.beforeHidden,
-                `.${kind}::before is display:none OUTSIDE forced-colors — the WHC skin leaked into the normal render (the W09 specular catch-light was suppressed)`,
-            ).toBe(false);
+                r.beforeEmpty,
+                `.${kind}::before draws a layer outside forced-colors`,
+            ).toBe(true);
+            expect(r.fcMQ, "forced colours are off here").toBe(false);
         }
     });
 });

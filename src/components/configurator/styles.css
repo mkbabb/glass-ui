@@ -251,6 +251,17 @@
             );
         }
     }
+
+    /* The press of both, outside the hover's guard: it is the answer on touch. */
+    :is([data-slot="configurator-reset"], .configurator-layer-trigger):is(:active, [data-press]) {
+        background: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--fill-hover) * 100%),
+            transparent
+        );
+        color: var(--foreground);
+    }
+
     .configurator-layer-body[data-dividers] > * + * {
         border-color: var(--configurator-divider);
     }

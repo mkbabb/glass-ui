@@ -75,13 +75,6 @@ const SURFACES = [
         clock: "--spring-dock-duration",
         note: "the dock V↔H / expand-collapse morph (DOCK register)",
     },
-    {
-        name: "button-press",
-        route: "/display/buttons",
-        register: "smooth",
-        clock: "--spring-smooth-duration",
-        note: "the button press-squish (SETTLE register)",
-    },
 ] as const;
 
 async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {

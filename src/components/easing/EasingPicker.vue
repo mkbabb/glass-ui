@@ -457,17 +457,8 @@ onUnmounted(() => {
             >
                 <!-- the leaders, truthful: each stops where its handle paints -->
                 <line v-for="(pin, index) in handlePins" :key="'leader' + index" :x1="leaderAnchors[index]!.x" :y1="leaderAnchors[index]!.y" :x2="pin.x" :y2="pin.y" class="stroke-muted-foreground/50" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" />
-                <!-- THE PRESS ANSWER. `.tap-squish` is composed, not re-derived: the
-                     `--scale-press` rung, the `--spring-press` clock and the
-                     transform-origin all arrive from the one house register. Two
-                     things are this lane's to add. `transform-box: fill-box` — an SVG
-                     element transforms about the VIEW BOX by default, so the utility's
-                     `center center` would squish the handle toward the middle of the
-                     plot instead of its own centre. And `data-press-armed`, the house
-                     marker for "JS owns the scale": a pointer-captured drag suppresses
-                     `:active` outright, so the CSS leg would be a mechanism that never
-                     fires — the drag state IS the press truth here. PRM keeps the
-                     press but drops the travel: the scale lands on one frame. -->
+                <!-- A held handle answers in tone: a pointer-captured drag suppresses
+                     `:active`, so the drag state is the press here. -->
                 <circle
                     v-for="(pin, index) in handlePins"
                     :key="'handle' + index"
@@ -475,16 +466,14 @@ onUnmounted(() => {
                     :cy="pin.y"
                     r="0.04"
                     :class="[
-                        'focus-ring tap-squish fill-foreground stroke-background',
-                        '[transform-box:fill-box] motion-reduce:transition-none',
+                        'focus-ring stroke-background transition-[fill,outline-color] duration-(--duration-fast)',
                         dragIndex === index
-                            ? 'cursor-grabbing scale-(--scale-press)'
-                            : 'cursor-grab',
+                            ? 'cursor-grabbing fill-foreground/70'
+                            : 'cursor-grab fill-foreground',
                     ]"
                     stroke-width="2"
                     vector-effect="non-scaling-stroke"
                     data-engagement="dragged"
-                    data-press-armed=""
                     :data-pressed="dragIndex === index ? '' : undefined"
                     role="slider"
                     tabindex="0"

@@ -53,7 +53,7 @@ export * from "../dissolve/dissolveGrammar";
 // volume-preserving squish (the reconcile of the tabs-indicator reciprocal-stretch +
 // the metaball `sa`/`1/sa` squash). Owns no spring/rAF/element — imports `vue` only,
 // so it is engine-FREE + vueuse-FREE and ships on the `/motion-core` surface AND the
-// root barrel. ≥2 consumers: useLiquidPress, useDragMorph, usePagerWorm (the pager-dots worm), and Timeline
+// root barrel. ≥2 consumers: the dock's press, useDragMorph, usePagerWorm (the pager-dots worm), and Timeline
 // (the meniscus cap + the mark swell, one cap for both).
 export * from "../spring/useLiquidFlex";
 // Shared viz-pointer-physics field (pointer position +
@@ -105,7 +105,7 @@ export { vLatch, type ScrollLatchKind } from "../scroll/vLatch";
 // cap AT the consuming element off the live `--motion-weight`, NEVER a :root calc
 // token). Engine-FREE + vueuse-FREE (no `vue`, no `@mkbabb/keyframes.js`) — ships
 // on the `/motion-core` surface alongside the squish primitives it serves. The
-// `--stretch` write-sites (useLiquidPress and the drag primitives)
+// `--stretch` write-sites (the dock's press and the drag primitives)
 // read the cap through `effectiveCap` + fold the velocity boost via
 // `writeVelocityWeight`.
 export * from "./writeVelocityWeight";

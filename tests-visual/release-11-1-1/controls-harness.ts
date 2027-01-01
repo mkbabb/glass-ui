@@ -1,8 +1,8 @@
 // The small controls the 11.1.1 state-change cells read: SegmentedTabs at a compact and
-// at a wide strip (the wide one is past 20rem, so it takes the bar shape), a ToggleGroup
-// with word labels at their own width, and a `scale-on-hover` tile. Imports are relative
-// to `src/`, so the file mounts unchanged on an older tree.
-import "./controls-harness.css";
+// at a wide strip (the wide one is past 20rem, so it takes the bar shape), and a
+// ToggleGroup with word labels at their own width. Imports are relative to
+// `src/`, so the file mounts unchanged on an older tree.
+import "../../demo/demo.css";
 import { createApp, h, ref } from "vue";
 
 import SegmentedTabs from "../../src/components/tabs/SegmentedTabs.vue";
@@ -51,15 +51,6 @@ createApp({
                     ["Underline", "Bold", "Strikethrough"].map((w) =>
                         h(ToggleGroupItem, { value: w, "data-testid": `c-toggle-${w}` }, () => w),
                     ),
-            ),
-            h(
-                "button",
-                {
-                    class: "scale-on-hover",
-                    "data-testid": "c-lift",
-                    style: "padding:12px 18px;background:#fff;color:#000;border-radius:12px;font:14px sans-serif",
-                },
-                "Lift",
             ),
         ]),
 }).mount("#app");

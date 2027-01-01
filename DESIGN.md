@@ -88,25 +88,17 @@ The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the pat
 
 **Spring selection rule — "if the user's finger touched a pixel, use a spring."** A press-release is `snappy` (the user demanded the motion). A sheet entrance is `bouncy` (the surface arrived to greet). A pane swap is `smooth` (sustained, no overshoot). System-driven time-bound motion (progress bars, auto-advancing carousels, scripted onboarding) uses `--ease-standard`, not a spring — those are observer motions, not driver motions. When unsure, default to `snappy`: it is the iOS workhorse.
 
-### §L3 — Tap Choreography
+### §L3 — The press is tone
 
-Every interactive primitive squishes on press. Tap-squish is `transform: scale()`, not opacity, not bg-tint — opacity flips and bg-tints are interactive-rest indicators, not press feedback. No primitive may ship a press-feedback that is NOT squish-press. A held slider is outside this rule: it shows its press in its ink, never in its shape, so its fill's end stays at the thumb (the slider keep-dock-open contract below).
+Hover, press and selection are three depths of one tint on one box. A press writes `data-press` on the control and lays one layer over the hover's wash, under the words and in their ink (`--_press`, `styles/utilities/base.css`), so it shows on a ground the site has set; the control keeps its shape. No press outside the dock shrinks or moves anything, and no highlight follows the pointer.
 
-**Canonical rung — 0.96.** The single canonical press-scale is `0.96` (the iOS `.regular` control rung). Consumers reach for `--scale-press` and get the canonical squish. The substrate ships two adjacent rungs for outlier cases, but the default — and the rung every primitive should pick unless it has a documented reason — is `0.96`:
+- **It answers at once.** The mark lands on `pointerdown`, or on Enter and Space, and leaves when the pointer lifts, goes or is cancelled.
+- **It never cuts.** The tone crosses on the control's own colour clock, under both motion preferences.
+- **A held button takes its own ink.** Where the deeper wash would cost the label its contrast, the control's token for the pressed state is the one that is set, and the label still reads at 4.5:1.
+- **On and pressed are told apart.** A control that is already on takes a deeper step again for hover and for press.
+- **A state that lasts is one step of the plate.** A glass Button holds it while it is on, is the current page or holds something open, and a pointer and a press step from there.
 
-- `--scale-press` (0.96) — **canonical**. The single rung consumers reach for.
-- `--scale-press-btn` (0.97; aliased `--scale-press-sm`) — slightly softer; legacy button + slider rung kept for back-compat.
-- `--scale-press-dock` (0.92) — deeper; dock-control rung that compensates for the smaller hit target.
-
-**The choreography.** A tap is a three-phase sequence, all carried by tokens:
-
-1. **Press (`:active`).** Surface scales to `--scale-press` (0.96) immediately. Touch-point illumination optional: a radial-gradient white at 0.15 α, ~60px radius, centered on touch — the iOS "your finger landed here" cue. Hold-without-release ≥ 1s engages shimmer (1.5s loop, 0.08 α sweep).
-2. **Release.** Spring carries the return: `--spring-snappy` on a `scale(0.96 → 1)` keyframe. Duration ~`response: 0.35s`, `dampingFraction: 0.8`. The ~7% overshoot reads as the surface "popping" back, not just untransforming.
-3. **Settle.** Spring damps to rest; no residual transform. Hover state (if applicable) resumes from rest, not from the press transform.
-
-The `useTouchGate` composable mediates the pointer / touch event distinction so the squish fires on touchstart (immediate) on touch devices and on pointerdown (with hover-aware delay) on hover devices. The `useSpringOrchestrator` composable carries the release.
-
-**Tap-squish is universal.** Buttons squish. Dock controls squish (deeper, per `--scale-press-dock`). Cards that opt into interactivity squish. Custom chips squish. A primitive that wants press feedback consumes the squish-press recipe; it does not invent a new press metaphor. A slider does not squish: while it is held its fill and its thumb take a wash of the page's text colour at `--fill-selected`, easing in and out on the press spring, or at once under reduced motion, and neither changes shape.
+The dock is the exception: its seats shrink to `--scale-press-dock` (0.96) on the press spring. A slider is held rather than pressed: its fill and its thumb take a wash of the page's text colour at `--fill-selected`, and the expanded track belongs to the slider's own contract below.
 
 ### §L4 — Motion Tiers
 
@@ -118,7 +110,7 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
 
 | #   | Principle                    | iOS-27 embodiment                                                                          | Glass-ui substrate (live)                                                                                                      |
 | --- | ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | **Squash & stretch**         | press → scale 0.96, bounce back; vol-preserving X·Y squish on move                         | `--scale-press` + `--spring-snappy` (§L3); `useLiquidFlex` (X·Y≈1)                                                             |
+| 1   | **Squash & stretch**         | a dock seat gives under the finger; a dragged drop stretches as it moves                    | `--scale-press-dock` (§L3); `useLiquidFlex` (X·Y≈1)                                                                            |
 | 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
 | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
 | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
@@ -148,7 +140,7 @@ Each bracket disables a specific subsystem rather than degrading the entire voca
 | User preference                | Subsystem disabled                | Glass-ui behavior                                                                                                                                                                                                                                        |
 | ------------------------------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `prefers-reduced-transparency` | Transparency / blur               | Surface α → 1.0; `backdrop-filter` → none; grain → 0; rim → solid border. Glass becomes opaque tinted surface; legibility floor guaranteed.                                                                                                              |
-| `prefers-reduced-motion`       | Springs + morphs + ambient motion | Springs → `--ease-standard` (no overshoot); rubber-band → cross-fade; `<Aurora>` pauses via `useIntersectionPause` siblings; tilt-gyro and shimmer off; tap-squish duration → instant or replaced with subtle opacity cue.                               |
+| `prefers-reduced-motion`       | Springs + morphs + ambient motion | Springs → `--ease-standard` (no overshoot); rubber-band → cross-fade; `<Aurora>` pauses via `useIntersectionPause` siblings; tilt-gyro and shimmer off; a press is a tone in both modes.                               |
 | `prefers-contrast: more`       | Vibrancy + thin rim               | Rim opacity → 1.0; rim width × 2; text color → max contrast (`--text-strong` floor); vibrancy / saturation boost off; contrast ratio guaranteed against the worst-case underlying content (WCAG 4.5:1 against any backdrop pixel, not just the midtone). |
 
 **Worst-case contrast.** The contrast requirement on glass surfaces is NOT against the midtone backdrop — it is against the **worst-case** underlying content. A glass surface over `<Aurora>` must hold WCAG 4.5:1 against the brightest pixel Aurora can paint AND against the darkest. The §Glass Surfaces accessibility fallback rules + the §Default Color Palette text-color tokens encode this floor; primitives composing glass over kinetic backdrops must verify the floor at consumer build-time (Playwright-MCP visual contrast probe is the canonical verification path).
@@ -492,7 +484,7 @@ The cartoon shadow is not just an elevation token — it is the **visual half of
 
 > A _warm-tinted_ (technicolor-color) cartoon cast — re-pointing the cartoon family off the neutral `--shadow-color`/`--foreground` toward a warm or chromatic ink — is a deliberate token decision deferred to the `cartoon-shadow` greenfield (`docs/tranches/BD/greenfield/cartoon-shadow/`), not asserted here.
 
-**The cast is a MOVING cast, and the consumer drives it.** No component emits the cast child, so a surface that wants the punch authors it: `<span class="cartoon-cast" aria-hidden="true" />` inside the surface's own box, with `--cartoon-press-t` driven from `useLiquidPress({ pressVar: "--cartoon-press-t" })` on the `./motion` subpath. `.cartoon-cast` (`glass/glass-atom.css`) reads that scalar for `--cast-travel` and `--cast-spread`; it is the only press scalar the cast register knows, and nothing in the library writes it.
+**The cast is a MOVING cast, and the consumer drives it.** No component emits the cast child, so a surface that wants the punch authors it: `<span class="cartoon-cast" aria-hidden="true" />` inside the surface's own box, with `--cartoon-press-t` written from 0 to 1 by the surface's own script. `.cartoon-cast` (`glass/glass-atom.css`) reads that scalar for `--cast-travel` and `--cast-spread`; it is the only press scalar the cast register knows, and nothing in the library writes it.
 
 The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon-cast` (`glass/liquid-enter.css`) carries the entry lag on the cel register's own clock, so a cast child inside a `.liquid-enter.is-cel` subtree animates on entry whether or not anything presses it. The travel stays compositor-only and PRM resolves to a static cast. `@utility cartoon-surface` is the plate's decoration — border plus cast, no interaction engine.
 
@@ -572,14 +564,14 @@ frosted panel" should reach for `<Surface>` (or `<Card>` for structured card
 anatomy) without a tier override. `content`, `elevated`, `functional`, and
 `overlay` resolve to `quiet`, `resting`, `floating`, and `overlay`; an explicit
 `tier` is the precise override. `deep` resolves truthfully to floating glass.
-Shadow, grain, and `off | subtle | full` specular are Surface-owned facilities.
+Shadow and grain are Surface-owned facilities.
 The class chain is
 `Surface.vue` → `.glass-resting` → `src/styles/glass.css`; grain is an
 independent opt-in through the `grain` prop.
 
 ### Surface, Card, and command ownership
 
-`Surface` owns material role, tier, depth, shadow, grain, and specular paint.
+`Surface` owns material role, tier, depth, shadow and grain.
 `Card` is a semantic content group over Surface: it owns only `sm | md` anatomy
 spacing, header/content/footer structure, and optional selection or static
 decoration. Card does not infer interactivity from its rendered element. Put an
@@ -610,7 +602,7 @@ Every interactive element implements the four-state contract plus focus and togg
 | ----------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Rest                          | Default appearance                 | —                                                                                                                                               |
 | Hover                         | Scale up, or bg tint               | `--scale-hover` (1.08) · `--scale-hover-dock` (1.1)                                                                                             |
-| Active / pressed              | Scale down                         | `--scale-press` (0.96, the canonical iOS rung — see §L3) · `--scale-press-btn` (0.97; aliases `--scale-press-sm`) · `--scale-press-dock` (0.92) |
+| Active / pressed              | A deeper step of the same tint     | `data-press` on the control (§L3); `--scale-press-dock` (0.96) inside the dock |
 | Disabled                      | Reduced opacity, no pointer events | `--opacity-disabled` (0.50)                                                                                                                     |
 | Focus-visible                 | An outline outside the edge        | `--focus-ring-width` of `--focus-ring-color`, `--focus-ring-offset` clear of the edge                                                           |
 | `aria-pressed` / `.is-active` | Tinted bg, full-opacity text       | Component-scoped                                                                                                                                |
@@ -618,45 +610,12 @@ Every interactive element implements the four-state contract plus focus and togg
 ### Composable base classes
 
 - `.interactive-item`—bg-tint four-state (50% accent) + focus ring
-- `.active-scale`—atomic `:active { transform: scale(0.97) }`
 - `.disabled-base`—atomic `:disabled { opacity + pointer-events }`
 - `.focus-ring`—atomic `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color) }` at `--focus-ring-offset`
 
-### Press-scale tokens
+### The press scale
 
-Three press amplitudes ship — one canonical and two outliers. I name
-the canon at §L3 (the iOS `.regular` control rung); the table below
-records the substrate values the canon resolves to.
-
-- **`--scale-press` (0.96)** — **canonical Liquid Glass press.** The
-  single rung every primitive should reach for unless it has a
-  documented reason. This is the iOS `.regular` control rung; §L3
-  ratifies it as the universal tap-squish target and routes the
-  `.tap-squish` utility through this token. Buttons, sliders, cards,
-  chips, list rows — anything that wants press feedback consumes
-  `var(--scale-press)`.
-- **`--scale-press-sm` (0.97; aliased as `--scale-press-btn`)** —
-  sub-canonical, slightly softer. The legacy button + slider recipes
-  consume the `-btn` alias; this exists for surfaces where the full
-  0.96 squish reads as too dramatic (small inline controls, dense
-  toolbar rungs). New surfaces should NOT reach for `-sm` without
-  cause — default to `--scale-press` per §L3.
-- **`--scale-press-dock` (0.92)** — deeper press for the dock-control
-  register; compensates for the smaller hit target so the squish reads
-  at the same perceptual weight as the canonical 0.96 rung on a larger
-  surface.
-
-The P.W4 4-rung `--scale-press-{xs,sm,md,lg}` ladder was retired at
-Q.W4 Lane D: the `xs`/`md`/`lg` rungs were minted as preemptive
-consumer-facing substrate for a words/frontend `active:scale-[X.XX]`
-absorption that never landed — a fleet-wide grep found zero
-`var(--scale-press-{xs,md,lg})` consumers. Substrate-without-consumer
-is binary (N invariant 23); the unused rungs are gone.
-
-The AL-W10 SLIM reconciliation (audit G-W1-2 / G-W1-4 F-2) lifted
-`--scale-press` from 0.95 → 0.96 so the token value matches the §L3
-canonical rung; the older "generic pressed scale" framing here is
-retired in favour of the explicit canon-vs-outlier distinction above.
+`--scale-press-dock` (0.96) is the one press scale, and the dock's seats are its only readers (§L3).
 
 ---
 
@@ -955,7 +914,7 @@ The native default `type="button"` prevents accidental form submission; explicit
 `type="submit"` retains normal form semantics.
 
 Primary and secondary neutral commands compose the shared glass material,
-specular, focus-ring, and spring-press primitives. Quiet and text emphasis remove
+and focus-ring primitives, and show a press as a deeper tint (§L3). Quiet and text emphasis remove
 the plate while retaining the same target floor and interaction contract. Tone
 changes intent paint; it does not mint a second variant or surface axis.
 
@@ -998,7 +957,7 @@ paired with `<Badge variant="outline" size="md">`. The `outline` variant supplie
 
 - Color `var(--muted-foreground)`
 - Hover: 85% bg lighten, 20% foreground border, 15% foreground color, `transform: scale(1.08)`
-- Active: `transform: scale(0.95)`
+- Active: a deeper step of the hover tint (§L3)
 - Focus-visible: the `.focus-ring` outline
 - Disabled: 50% opacity, `cursor: not-allowed`
 - `.is-active` / `[aria-pressed="true"]`: 10% foreground bg, 25% foreground border
@@ -1050,7 +1009,7 @@ used by ToggleGroup lives at
 | Component             | Shape                                                                             | Hover                                     | Use                                               |
 | --------------------- | --------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------- |
 | `GlassDock`           | Pill container, height ≈ 55 px                                                    | —                                         | Outer dock surface                                |
-| `DockIconButton`      | Fixed square `--size-icon-btn` (40 × 40 px); `compact` prop auto-sizes to content | Bg darken + `--scale-hover-dock` (1.1)    | Icon-only buttons inside a dock                   |
+| `DockIconButton`      | Fixed square `--size-icon-btn` (40 × 40 px); `compact` prop auto-sizes to content | Bg darken                                  | Icon-only buttons inside a dock                   |
 | `DockSelectTrigger`   | Variable width, text + chevron                                                    | Bg darken only (no scale—anchors popover) | `<Select>` triggers inside a dock                 |
 | `DockDropdownTrigger` | Variable width, text + icon + chevron                                             | Bg darken + scale (1.1)                   | `<DropdownMenu>` triggers inside a dock           |
 | `DockLayer`           | Grid cell, fades in/out by slot key                                               | —                                         | Layer-active switching                            |
@@ -1566,7 +1525,6 @@ Library-tier composables decompose into three rough registers. The first exposes
 | `useStaggerReveal`                         | orchestration      | IntersectionObserver-gated entrance choreography for grids and lists.                                                                                                                                                                    |
 | `useAnimatedNumber`                        | motion (`/motion`) | Hysteresis-smoothed live numeric tracking via keyframes.js `SmoothProgress`.                                                                                                                                                             |
 | `useAnimatedNumberMap`                     | motion (`/motion`) | N-up `useAnimatedNumber` fan-out behind a `Record<K, ComputedRef<number \| null>>`. Replaces hand-rolled per-key smoother arrays where consumers can't run the composable inside a `v-for`.                                              |
-| `useLiquidPress`                           | motion (`/motion`) | Complete pointer/keyboard press lifecycle with one interruptible spring drive.                                                                                                                                                           |
 | `useElementMorph`                          | motion (`/motion`) | Shared compositor-only geometry writer over keyframes.js managed playback.                                                                                                                                                               |
 | `useRAFLoop`                               | orchestration (`/motion-core`) | Lifecycle-safe rAF loop with start/stop/dispose + per-frame timing.                                                                                                                                                             |
 | `useScrollProgress`                        | orchestration (`/motion-core`) | Scroll-position-driven progress ref.                                                                                                                                                                                           |
@@ -1593,7 +1551,7 @@ heavy peers explicitly and bundlers shake them when unused:
 | Subpath                                                        | Heavy peer             | Symbols                                                                                                                                                                                                                                                                                                                            | Closure ref                                     |
 | -------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
 | `@mkbabb/glass-ui/forms` + `/dark` + `/keyboard` + `/carousel` | `@vueuse/core`         | `Input`, `Textarea`, `Combobox*`, `useGlobalDark`, `useKeyboardShortcuts`, `registerShortcut`, `formatCombo`, `useCarousel`, `Carousel*`                                                                                                                                                                                           | L.W1 Lane C (vueuse SCC trap closure, v1.0)     |
-| `@mkbabb/glass-ui/motion`                                      | `@mkbabb/keyframes.js` | Glass-owned Vue motion bindings including `useSpring`, `useLiquidPress`, `useElementMorph`, `useAnimatedNumber`, and `SPRING_PRESETS`; engine classes are imported directly from keyframes.js | BI.W-P023/P027/P028 |
+| `@mkbabb/glass-ui/motion`                                      | `@mkbabb/keyframes.js` | Glass-owned Vue motion bindings including `useSpring`, `useElementMorph`, `useAnimatedNumber`, and `SPRING_PRESETS`; engine classes are imported directly from keyframes.js | BI.W-P023/P027/P028 |
 
 Acceptance bar for adding a new heavy-peer subpath: (a) the peer's
 transitive footprint is ≥ ~30 KB gz in the consumer's entry chunk, AND

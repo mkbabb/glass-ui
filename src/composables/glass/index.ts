@@ -1,20 +1,3 @@
-// The DRY pointer-anchored moving-specular write seam (the single source
-// Card.vue + DockControl.vue share; PRM-aware; the material-group recipe maps
-// the host `--mouse-x/y` write onto its typed specular channel).
-// `createSpecularWriter` is the single-source position-
-// write core (rAF-coalesce + cached-PRM + cleanup); both `useSpecularTracking` (the
-// Vue `:style`-ref delivery) and `vSpecular` (the tier-root auto-arm directive) wrap
-// it. `vSpecular` is the zero-wiring delivery published on the `/glass` barrel so a
-// NET-NEW interactive glass surface auto-arms the gleam with `v-specular`.
-export {
-    useSpecularTracking,
-    createSpecularWriter,
-} from "./useSpecularTracking";
-export type {
-    UseSpecularTracking,
-    SpecularWriter,
-} from "./useSpecularTracking";
-export { vSpecular } from "./vSpecular";
 // The Canvas2D lifecycle substrate (park/freeze/dispose parallel to
 // the WebGL substrate). Published on `/canvas` under the ONE contract
 // name `useCanvas2D`, plus `resolveCanvasColor` (the shared

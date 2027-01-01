@@ -1,4 +1,4 @@
-/* tokens/glass-fx.css — §8 glass EFFECT knobs: grain/specular/edge-light, the adaptive
+/* tokens/glass-fx.css — §8 glass EFFECT knobs: grain/edge-light, the adaptive
    tint-source + backdrop-luma bucket, the decorative fringe/curvature/chart-palette, and
    the per-tier shadow/spine/under-shadow/overlay-scrim recipes. @import-ed by tokens.css
    IMMEDIATELY AFTER glass.css, whose §8 ladder and control-REST register this partial
@@ -118,15 +118,6 @@
        edge come from? — is answered by the medium: `saturate()` on a real radius delivers
        the field's own chroma through the plate, so a painted fringe is a second,
        fictional source. */
-
-    /* The `::before` light's radius (glass/material.css): the moving light on a surface
-       armed with `.glass-specular-track`, and the still state light on a rung or glass
-       Button that holds a state (the dock family sets its own, dock/styles/controls.css).
-       The ONE knob BOUNDING its geometry as a percentage of the plate so it can NEVER
-       become a whole-surface disc — an unbounded implicit `circle at …` runs its stops
-       to 55–75% of the half-diagonal, a wash on a small tile. 36% reads as a tracked
-       edge glint. */
-    --glass-specular-size: 36%;
 
     /* A sheen at a plate's top centre. No part of glass draws it, and its strength is 0. */
     --glass-curvature-intensity: 0;

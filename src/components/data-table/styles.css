@@ -110,6 +110,9 @@
         > :first-child {
         --data-table-stuck-tint: var(--surface-tint-8);
     }
+    .data-table-viewport[data-scrolled-inline] > table > tbody > .data-table-row-interactive[data-press] > :first-child {
+        --data-table-stuck-tint: var(--surface-tint-15);
+    }
 
     /* A row header reads as the cell it is; only its semantics change. */
     .data-table-row-header {
@@ -310,6 +313,15 @@
         }
     }
 
+    .data-table-sort:is(:active, [data-press]) {
+        color: var(--foreground);
+        background-color: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--fill-hover) * 100%),
+            transparent
+        );
+    }
+
     .data-table-sort > span {
         flex: 1 1 auto;
     }
@@ -362,6 +374,9 @@
     .data-table-row-interactive:hover,
     .data-table-row-interactive[data-state="selected"] {
         background: var(--surface-tint-8);
+    }
+    .data-table-row-interactive[data-press] {
+        background: var(--surface-tint-15);
     }
 
     /* A selected card is marked inside its edge: the border in the ring's ink and a 2 px

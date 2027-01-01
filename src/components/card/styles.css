@@ -154,9 +154,7 @@
             border-color var(--engage-control-engage-release) var(--ease-standard),
             background-color var(--duration-fast) var(--ease-standard),
             backdrop-filter var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard),
-            /* the SPATIAL leg rides the press spring, never the light clock */
-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* The ring is an `outline`: a `box-shadow` ring loses to
@@ -181,9 +179,7 @@
        latched, painting a card as permanently pointed-at. */
     @media (hover: hover) {
         /* The ATTACK channel. `transition` is a shorthand, so the whole coherent
-           list is restated rather than duration-patched — a bare
-           `transition-duration` here would drag the SPATIAL press leg onto the
-           light clock, and the two channels are not interchangeable. */
+           list is restated. */
         .card[role="option"]:hover {
             --card-fill: oklch(from var(--foreground) l c h / var(--fill-hover));
             transition:
@@ -191,8 +187,7 @@
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 background-color var(--duration-fast) var(--ease-standard),
-                backdrop-filter var(--duration-fast) var(--ease-standard),
-                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+                backdrop-filter var(--duration-fast) var(--ease-standard);
         }
 
         /* Both at once is the register's own DERIVATION (§1.3: hover + selected =
@@ -204,27 +199,18 @@
         }
     }
 
-    /* Press is the SHIPPED vocabulary — `--scale-press-sm` (0.97) on the spatial
-       spring leg, the same rung the button and slider recipes consume. No
-       literal, no composable, no per-atom press token. */
-    .card[role="option"]:active {
-        scale: var(--scale-press-sm);
+    /* A press lays its layer (`--_press`, utilities/base.css) over the fill the card rests on,
+       selected or not, two hover rungs past it. */
+    .card[role="option"] {
+        --_press: calc(var(--fill-hover) * 200%);
     }
 
-    /* Under reduced motion a press keeps the card's size, where the scale would land at
-       once, and shows as a fill step: the card takes one hover rung past its hovered
-       fill, selected or not. */
-    @media (prefers-reduced-motion: reduce) {
-        .card[role="option"]:active {
-            scale: 1;
-            --card-fill: oklch(from var(--foreground) l c h / calc(var(--fill-hover) * 2));
-        }
+    .card[role="option"]:is(:active, [data-press]) {
+        --card-fill: oklch(from var(--foreground) l c h / 0);
+    }
 
-        .card[role="option"][data-selected="true"]:active {
-            --card-fill: oklch(
-                from var(--foreground) l c h / calc(var(--fill-hover) * 2 + var(--fill-selected))
-            );
-        }
+    .card[role="option"][data-selected="true"]:is(:active, [data-press]) {
+        --card-fill: oklch(from var(--foreground) l c h / var(--fill-selected));
     }
 
     /* ── ANATOMY ─────────────────────────────────────────────────────────────── */

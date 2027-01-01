@@ -113,16 +113,11 @@ in real user units **2851** — no reveal at all — against the wipe's **0** cl
 **2107** half, **2998** open. A wipe is also the truer reading for a curve plot: it
 travels along the axis the curve is a function of.
 
-The handles answer a press with the house `.tap-squish` register — `--scale-press` on
-the `--spring-press` clock, plus `grab`/`grabbing`. Two lane-local additions: SVG
-elements transform about the view box, so the handle carries
-`transform-box: fill-box` to squish about its own centre, and it stamps the house's
-`data-press-armed` because a pointer-captured drag suppresses `:active` outright — the
-drag state, not the CSS pseudo-class, is the press truth here.
+A handle that is held is a step fainter, with `grab` and `grabbing`, at one size. A pointer-captured
+drag suppresses `:active`, so the drag state is the press here.
 
-Under `prefers-reduced-motion: reduce` both collapse to **one frame**: the sweep is
-never armed (the finished plot arrives on the frame the curve changes, with no
-un-drawn state to see) and the press keeps its scale but drops the interpolation.
+Under `prefers-reduced-motion: reduce` the sweep is never armed: the finished plot arrives on the
+frame the curve changes, with no un-drawn state to see.
 
 ## Preview authority
 

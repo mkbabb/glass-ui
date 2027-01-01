@@ -61,28 +61,18 @@ describe("Button — the command contract", () => {
         expect(button.attributes("aria-label")).toBe("Delete item");
     });
 
-    it("hands pointer and keyboard feedback to one hydrated press owner", async () => {
-        vi.useFakeTimers();
-        const wrapper = mount(Button, { slots: { default: "Save" } });
+    it("writes no style of its own under a press, which the sheet shows as tone", async () => {
+        const wrapper = mount(Button, { slots: { default: "Save" }, attachTo: document.body });
         const button = wrapper.get("button");
-
-        try {
-            expect(button.attributes("data-press-armed")).toBe("");
-            await button.trigger("keydown", { key: "Enter" });
-            await vi.advanceTimersByTimeAsync(400);
-            const drawn = () => Number.parseFloat((button.element as HTMLElement).style.scale || "1");
-            expect(drawn()).toBeLessThan(0.975);
-            // The press is the scale and the `:active` tone: it writes no custom property.
-            expect(button.attributes("style") ?? "").not.toContain("--");
-
-            await button.trigger("blur");
-            await vi.advanceTimersByTimeAsync(600);
-            expect(drawn()).toBeGreaterThan(0.997);
-            expect(button.attributes("style") ?? "").not.toContain("--");
-        } finally {
-            wrapper.unmount();
-            vi.useRealTimers();
+        await button.trigger("keydown", { key: "Enter" });
+        expect(button.attributes("data-press")).toBe("");
+        expect(button.attributes("style")).toBeUndefined();
+        wrapper.unmount();
+        // Each arm says how far the press layer steps (utilities/base.css).
+        for (const arm of [".button", '.button\\[data-emphasis="quiet"\\]', '.button\\[data-emphasis="text"\\]']) {
+            expect(live(STYLES)).toMatch(new RegExp(`${arm} \\{[^}]*--_press: `));
         }
+        expect(live(STYLES)).not.toMatch(/(?:^|[\s{;])(?:scale|transform)\s*:/);
     });
 
     it("normalizes native disabled Booleanish values", async () => {
@@ -150,7 +140,6 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
                 slots: { default: "Save" },
             }).classes();
             expect(classes).toContain("glass-capsule");
-            expect(classes).not.toContain("glass-specular-track");
             for (const rung of [
                 "glass-wash",
                 "glass-quiet",
@@ -304,8 +293,7 @@ describe("Button §5 STATE — three states that differ", () => {
     it("the surface cross-fade survives reduced motion", () => {
         // HEAD zeroed the WHOLE list under PRM on a component that declared no
         // transition of its own, so the rule existed only to clobber the composed
-        // surface legs that `base.css`'s own doctrine says survive PRM. The press's
-        // reduced-motion rule re-points its fill and leaves the list alone; the other
+        // surface legs that `base.css`'s own doctrine says survive PRM. The one rule left
         // eases the in-flight mark's slot (the next case).
         const css = live(STYLES);
         const prm = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)/g)].map((m) => {
@@ -317,13 +305,10 @@ describe("Button §5 STATE — three states that differ", () => {
             }
             return css.slice(open);
         });
-        expect(prm).toHaveLength(2);
-        const press = prm.filter((block) => /--_button-hover-step/.test(block));
-        expect(press).toHaveLength(1);
-        expect(press[0]).not.toMatch(/transition/);
+        expect(prm).toHaveLength(1);
         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
         expect(base![1]).toMatch(/transition:[\s\S]*background-color/);
-        expect(base![1]).toMatch(/scale var\(--transition-liquid-spatial-duration\)/);
+        expect(base![1]).not.toMatch(/scale/);
     });
 
     it("under reduced motion the mark's slot eases its width and fades, in the reduced-motion layer", () => {

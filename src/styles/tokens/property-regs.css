@@ -1,7 +1,5 @@
-/* tokens/property-regs.css — §18 Houdini @property registrations + §11b the
-   pointer-anchored moving-specular magnitude cohort. LAST in the tokens.css cascade:
-   registrations plus the cohort that reads them. Same :root cascade context as its
-   siblings.
+/* tokens/property-regs.css — §18 Houdini @property registrations. LAST in the tokens.css
+   cascade.
 
    Typed custom properties register so transitions interpolate VALUES (percentage /
    length / angle) rather than the textual representation. The unregistered fallback is
@@ -9,32 +7,12 @@
    the cross-fade collapses to that value and re-paints at the new state.
 
    THE ONE RULE THAT DECIDES `inherits`. A PER-SURFACE live channel is
-   `inherits: false` — a hovered parent must not push its specular, veil centre or
+   `inherits: false` — a hovered parent must not push its veil centre or
    velocity onto a child, and a per-frame write must invalidate exactly one element
    rather than a whole subtree. A CASCADING SCALAR (`--glass-level`, `--ui-scale`,
    `--motion-weight`, `--motion-tempo`, `--glass-depth`, `--glass-definition`) is
    `inherits: true`, so a host retunes a sub-tree from any ancestor with no
    prop-drilling. Every registration below is one or the other, deliberately. */
-
-/* §11b POINTER-ANCHORED MOVING SPECULAR — a masked radial-gradient catch-light rides
-   the surface at (--specular-x, --specular-y), driven by the consumer's pointer-tracked
-   --mouse-x/--mouse-y write. Registered so the position INTERPOLATES between pointer
-   samples; a bare unregistered var() snaps. --specular-intensity is the alpha
-   multiplier, rising on hover/active and settling to its rest floor on leave. The
-   consumption (the masked radial + the reduced-motion static bracket) lives in
-   glass-specular-track.css. */
-
-@property --specular-x {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 50%;
-}
-
-@property --specular-y {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 50%;
-}
 
 /* The FOCUS-VEIL centre (glass/focus-veil.css): the viewport-space centre the veil's
    two mask ramps are built around. Registration is what makes the centre INTERPOLATE —
@@ -50,12 +28,6 @@
     syntax: "<percentage>";
     inherits: false;
     initial-value: 50%;
-}
-
-@property --specular-intensity {
-    syntax: "<number>";
-    inherits: false;
-    initial-value: 0;
 }
 
 /* The LIVE velocity channel. `useLiquidFlex` writes this per-frame off the saturating
@@ -112,19 +84,18 @@
 }
 
 /* The per-INSTANCE CHROMATIC-RIM tint. `--glass-accent` is a complete `<color>` (a
-   consumer DATA hue) that OKLab-tints a glass surface's RIM — the
-   `--glass-material-rim` inset ring and the per-rung `--glass-border-*` — and the
-   `::before` specular catch-light CORE. A data-keyed colored hover is therefore a
-   one-line seam on the instance, not a hand-threaded `border-color` plus an inline
-   catch-light per consumer.
+   consumer DATA hue) that OKLab-tints a glass surface's RIM: the
+   `--glass-material-rim` inset ring and the per-rung `--glass-border-*`. A data-keyed
+   colored hover is therefore a one-line seam on the instance, not a hand-threaded
+   `border-color` per consumer.
 
    DISTINCT, not a fork, of `--glass-veil-ink` (the whole-plate legibility darken): the
-   accent is the RIM+GLINT chromatic decoration axis and it NEVER tints the plate
+   accent is the RIM chromatic decoration axis and it NEVER tints the plate
    background. Three disjoint glass axes: LEVEL (opacity+blur) · TINT (whole-plate
-   legibility) · ACCENT (per-instance chromatic rim+glint).
+   legibility) · ACCENT (per-instance chromatic rim).
 
    `transparent` / `0%` are the NEUTRAL IDENTITY, so an unset surface paints the plain
-   warm-ink rim and warm-cream catch-light: `color-mix(in oklab, X, <accent> 0%)` ≡ X.
+   warm-ink rim: `color-mix(in oklab, X, <accent> 0%)` ≡ X.
    The consumer-set ceiling is a WHISPER at the rim, not a flooded plate (~40-55% reads
    the hue while the warm core and the AA legibility survive). A malformed override
    CLAMPS to the initial value — the typed fail-safe. */

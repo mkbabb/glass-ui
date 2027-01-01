@@ -1,4 +1,5 @@
-// useLiquidPress: the ONE interruptible, coupled spring-press.
+// useLiquidPress: the dock's interruptible, coupled spring-press. Every other part shows a
+// press as tone, so this is the dock's own and no entry publishes it.
 //
 // useLiquidPress projects one interruptible spring onto both the reciprocal scale and
 // the surface brightness/specular drive:
@@ -18,11 +19,11 @@
 //     pressed control keeps its size and the press var, stepped to 1, shows the press by
 //     colour alone.
 //   • COMPOSITOR-ONLY — `pressStyle` writes `scale` + the `--press-t` custom property
-//     only; never a layout property. The CSS `.tap-squish` `:active` scale remains the
+//     only; never a layout property. The dock's CSS `:active` scale remains the
 //     no-JS/SSR floor; the JS reciprocal deform is the enhancement.
 //
-// Consumers configure this wrapper rather than composing its spring and reciprocal-flex
-// leaves themselves. It ships on `/motion` only because the spring is keyframes-backed.
+// The dock configures this wrapper rather than composing its spring and reciprocal-flex
+// leaves itself.
 
 import {
     computed,
@@ -50,8 +51,7 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
      * The uniform press SHRINK depth — the contraction the press scale reaches at
      * `t=1` (the iOS uniform shrink the reciprocal squish deforms AROUND). The X axis
      * reads `shrink·stretch`, the Y axis `shrink/stretch` (the volume preserved on the
-     * travel axis). Default 0.03 (the button `--scale-press-sm` 0.97 magnitude — the
-     * JS path AGREES with the CSS `.tap-squish active:scale` floor). A calmer surface
+     * travel axis). Default 0.03 (0.97 at full press). A calmer surface
      * (the dock control's no-overshoot tap register) passes a smaller depth.
      */
     shrinkDepth?: number;
@@ -329,8 +329,7 @@ export function useLiquidPress(
         // The uniform press shrink couples WITH the reciprocal squish: X reads
         // `shrink·stretch`, Y reads `shrink/stretch` (volume preserved on the travel
         // axis). The shrink rides the consumer's press-scale magnitude (default 0.03 →
-        // 0.97 at full press) so the JS path AGREES with the CSS `.tap-squish` floor — the
-        // JS is the ENHANCEMENT (the reciprocal deform), not a competing shrink.
+        // 0.97 at full press).
         const shrink = 1 - t * shrinkDepth;
         const scaleX = (restX * shrink * stretch).toFixed(4);
         const scaleY = ((restY * shrink) / stretch).toFixed(4);

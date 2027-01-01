@@ -1184,11 +1184,10 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         // page's ink, in light the page's ink 45% toward black.
         it("a held destructive glass Button's words take the ink set for the held plate", () => {
             const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
-            const reduce = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
             const held = (scheme: string) =>
-                reduce.match(
+                css.match(
                     new RegExp(
-                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:active:not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
+                        `\\.button\\[data-tone="destructive"\\]:is\\( \\[data-emphasis="primary"\\], \\[data-emphasis="secondary"\\] \\)${scheme}:is\\(:active, \\[data-press\\]\\):not\\(:disabled, \\[aria-disabled="true"\\]\\) \\{([^}]*)\\}`,
                     ),
                 )?.[1];
             expect(held("")).toContain(

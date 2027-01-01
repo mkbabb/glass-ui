@@ -173,10 +173,10 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
         );
         const press = blockOf(
             dialogCss(),
-            /:where\(\[data-slot="dialog-close"\]\):active::before\s*\{([^}]*)\}/,
+            /:where\(\[data-slot="dialog-close"\]\):is\(:active, \[data-press\]\)::before\s*\{([^}]*)\}/,
         );
         expect(declOf(hover, "background")).not.toBe(declOf(press, "background"));
-        expect(declOf(hover, "scale")).not.toBe(declOf(press, "scale"));
+        expect(press).not.toContain("scale");
 
         const focus = blockOf(
             dialogCss(),

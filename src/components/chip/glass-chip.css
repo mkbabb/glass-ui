@@ -228,11 +228,19 @@
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
     }
 
+    /* The whole Chip is its press target, so the layer of its press is there too. */
     .glass-chip__toggle::before {
         content: "";
         position: absolute;
         inset: 0;
+        z-index: -1;
         border-radius: inherit;
+        background-color: color-mix(in oklab, var(--_press-ink) var(--_press), transparent);
+        opacity: 0;
+        transition: opacity var(--engage-control-engage-release) var(--ease-standard);
+    }
+    .glass-chip__toggle:is(:active, [data-press]):not(:disabled)::before {
+        opacity: 1;
     }
 
     /* Its ring goes round the whole Chip. */
@@ -248,6 +256,7 @@
     }
 
     .glass-chip__remove {
+        --_press: 15.5%;
         position: relative;
         display: inline-grid;
         flex: none;
@@ -265,14 +274,16 @@
     }
 
     /* An interactive Chip answers the hand by its fill, as a glass Button does: one step
-       toward the ink under a pointer, two under a press, and the words take the firmer
-       ink. A chosen one steps its band the same way, but in dark toward the page: its word
+       toward the ink under a pointer, as far again by a layer under a press (`--_press`,
+       utilities/base.css), and the words take the firmer ink. A chosen one steps its band the same way, but in dark toward the page: its word
        is light there, and a lighter band took it under 4.5:1. The step is one mix on the
        fill's colour, on the capsule's clock. */
     .glass-chip--interactive {
         --_chip-step: 12%;
         --_chip-face: var(--glass-capsule-rest);
         --_chip-toward: var(--foreground);
+        --_press: 14%;
+        --_press-ink: var(--_chip-toward);
         transition-duration:
             var(--engage-control-engage-release), var(--engage-control-engage-release),
             var(--engage-control-engage-release), var(--duration-control),
@@ -280,12 +291,14 @@
     }
     .dark .glass-chip--interactive {
         --_chip-step: 8%;
+        --_press: 9%;
     }
     .glass-chip--interactive[data-selectable]:is([data-state="on"], [data-state="indeterminate"]) {
         --_chip-face: var(--accent-band);
     }
     .dark .glass-chip--interactive[data-selectable]:is([data-state="on"], [data-state="indeterminate"]) {
         --_chip-step: 10%;
+        --_press: 11%;
         --_chip-toward: var(--background);
     }
     @media (hover: hover) {
@@ -296,14 +309,10 @@
             color: var(--muted-foreground-strong);
         }
     }
-    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled]) {
-        background-color: color-mix(
-            in oklab,
-            var(--_chip-face),
-            var(--_chip-toward) calc(2 * var(--_chip-step))
-        );
+    .glass-chip.glass-chip--interactive:is(:active, [data-press], :has(> .glass-chip__toggle[data-press])):not(:disabled, [data-disabled], :has(> .glass-chip__remove:is(:active, [data-press]))) {
+        background-color: color-mix(in oklab, var(--_chip-face), var(--_chip-toward) var(--_chip-step));
     }
-    .glass-chip.glass-chip--interactive:active:not(:disabled, [data-disabled], [data-state="on"], [data-state="indeterminate"]) {
+    .glass-chip.glass-chip--interactive:is(:active, [data-press], :has(> .glass-chip__toggle[data-press])):not(:disabled, [data-disabled], :has(> .glass-chip__remove:is(:active, [data-press])), [data-state="on"], [data-state="indeterminate"]) {
         color: var(--foreground);
     }
 

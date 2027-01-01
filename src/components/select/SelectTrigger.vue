@@ -120,7 +120,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
-                'tap-squish focus-ring flex not-disabled:cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                'focus-ring flex not-disabled:cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
                 props.class,
             )
         "

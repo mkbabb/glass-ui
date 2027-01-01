@@ -49,6 +49,13 @@ describe("the press mark", () => {
         expect(marked()).toEqual([]);
     });
 
+    it("lifts when a native drag takes the pointer, which sends no release", () => {
+        point("pointerdown", el("act"));
+        point("dragstart", el("act"));
+        vi.advanceTimersByTime(130);
+        expect(marked()).toEqual([]);
+    });
+
     it("marks nothing for a disabled or a static part, a second pointer or another button", () => {
         point("pointerdown", el("off"));
         point("pointerdown", el("still"));

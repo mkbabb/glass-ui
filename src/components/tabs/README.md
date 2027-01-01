@@ -65,7 +65,7 @@ stops; everything else changes state without moving.
 | Track | Static. Its background never changes. |
 | Labels | The leaving label fades to the muted ink and the arriving label to `--foreground`, a stroke heavier in the same width, on `--duration-fast` with `--ease-standard` and no delay. |
 | Hover (inactive tab) | Colour only: the label goes to `--foreground`. No scale, no lift. |
-| Press | No squish. The indicator starting to move is the acknowledgement. |
+| Press | No squish. An inactive tab's label takes `--foreground` in full, and the indicator starts to move. |
 | Focus | The house focus ring, instant. |
 | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
 | Phone (`:responsive`) | The `<Select>` form, unchanged. |

@@ -147,7 +147,7 @@ test.describe("BI.W-SHADOW-GRAMMAR — the pill crescent is gone; the card stamp
                 // SG-π1 — the punch WEIGHT reads: a soft radius-following drop is present.
                 expect(
                     soft.length,
-                    `${mode} ${variant}: the pill cast carries no SOFT drop layer — the re-landed punch weight (soft --shadow-lg drop + press-squish + specular) must read (raw='${r!.raw}')`,
+                    `${mode} ${variant}: the pill cast carries no SOFT drop layer — the re-landed punch weight (soft --shadow-lg drop) must read (raw='${r!.raw}')`,
                 ).toBeGreaterThanOrEqual(1);
             }
 

@@ -64,11 +64,8 @@ describe("W-CONTROL-BIT — the binary triad", () => {
     /* G-BIT-ONE — one answer per law, and the structural half of the press cure.
      * Born-RED at HEAD: 3 press grammars · 3 focus deliveries · 4 invalid grammars ·
      * 3 disabled arms · 3 forced-colors blocks · 2 host-targeting shorthands. The
-     * host clause is the load-bearing one: `.tap-squish` is the declared press
-     * register, and a `transition` shorthand on the HOST replaces its property list
-     * wholesale, so the checkbox's 4-leg shorthand with no `scale` leg landed the
-     * squish in 0ms. Face, mark and thumb are different elements — a clobber is
-     * impossible by construction rather than by discipline. */
+     * host clause is the load-bearing one: face, mark and thumb are different elements
+     * with their own transitions, so none can clobber another's. */
     it("declares each control law exactly once, and no transition targets a host", () => {
         const register = code(REGISTER);
         const shells = SHELL_SHEETS.map(code).join("\n");
@@ -302,7 +299,6 @@ describe("W-CONTROL-BIT — the binary triad", () => {
         ];
         for (const root of roots) {
             expect(root.classList.contains("control-bit")).toBe(true);
-            expect(root.classList.contains("tap-squish")).toBe(true);
             expect(root.querySelectorAll(".control-bit__face")).toHaveLength(1);
         }
     });

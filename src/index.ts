@@ -36,7 +36,7 @@
 //   Carousel, CarouselContent,                 @mkbabb/glass-ui/carousel      @vueuse/core
 //   CarouselItem, CarouselPager,
 //   useCarousel, CarouselApi
-//   useSpring, useLiquidPress,                 @mkbabb/glass-ui/motion        @mkbabb/keyframes.js
+//   useSpring,                                 @mkbabb/glass-ui/motion        @mkbabb/keyframes.js
 //   useAnimatedNumber, useAnimatedNumberMap,
 //   DAMPING, SNAP_THRESHOLD
 //   useScrollProgress, useRAFLoop,             @mkbabb/glass-ui/motion-core   (none — keyframes-FREE + vueuse-FREE)
@@ -483,11 +483,8 @@ export {
     type UseViewportReadyOptions,
 } from "./composables/dom";
 export {
-    createSpecularWriter,
     resolveCanvasColor,
     useCanvas2D,
-    useSpecularTracking,
-    vSpecular,
     type Canvas2DFrame,
     type Canvas2DHandle,
     type Canvas2DOptions,
@@ -498,8 +495,6 @@ export {
     // shared door serves all four rather than four copies on four component barrels.
     type GpuBackend,
     type RendererStatus,
-    type SpecularWriter,
-    type UseSpecularTracking,
 } from "./composables/glass";
 
 // The View-Transitions motion substrate. Dependency-free (no `vue`, no

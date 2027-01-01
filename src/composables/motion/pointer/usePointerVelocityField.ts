@@ -12,8 +12,8 @@
 // one step per renderer frame, never on a private loop). Forking a second rAF here
 // would break the one-loop/offscreen-pause discipline (an offscreen-parked
 // renderer would still run this composable's loop). The raw pointer POSITION is the
-// only event-driven write (a `pointermove` listener, the createSpecularWriter
-// precedent); the velocity + acceleration are DERIVED in `tick`, never measured by
+// only event-driven write (a `pointermove`
+// listener); the velocity + acceleration are DERIVED in `tick`, never measured by
 // a private loop.
 //
 // THE DERIVED CHAIN (position → velocity → acceleration). Each `tick(delta)`:
@@ -28,7 +28,7 @@
 // a 120Hz and a 60Hz renderer read the same physical velocity).
 //
 // PRM = tick(0) FREEZE (deterministic). Under `prefers-reduced-motion: reduce` the
-// field FREEZES: the pointer-position write is skipped (the createSpecularWriter PRM
+// field FREEZES: the pointer-position write is skipped (the PRM
 // gate) AND `tick` advances with an effective `tempo`/`delta` of 0 — the velocity +
 // acceleration + burst snap to zero and stay there (no live velocity). The viz reads
 // a still field; the dynamics are off. The PRM signal comes from the SINGLE shared

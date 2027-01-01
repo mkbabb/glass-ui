@@ -122,8 +122,6 @@ anti-taffy bounds. NO live control (the proportion fence).
 |---|---|---|---|---|
 | button hover | `--scale-hover-btn` | 1.05 | ≤1.10 (sub-perceptual) | consumer override / affordance-map |
 | generic hover | `--scale-hover` | 1.08 | ≤1.10 | override |
-| press | `--scale-press` | 0.96 | ∈ [0.94,0.98] (no collapse) | override |
-| press (sm/btn) | `--scale-press-sm` | 0.97 | ∈ [0.94,0.98] | override |
 
 ## Kind 5 — REVEAL/MORPH drive
 
@@ -132,7 +130,7 @@ them is kind 1.
 
 | drive | token | default | range | re-tune |
 |---|---|---|---|---|
-| cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver — `useLiquidPress({ pressVar: "--cartoon-press-t" })` |
+| cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver |
 | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
 | dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |
 | reveal blur | `--glass-reveal-blur` | per-register: overlay 6px / menu 2px / tooltip 0px / transient 8px | [0,8px] | per-instance |

@@ -37,7 +37,7 @@ const forwardedProps = useForwardProps(delegatedProps);
         data-engagement="chosen"
         data-slot="radio-group-item"
         v-bind="forwardedProps"
-        :class="cn('control-bit tap-squish', props.class)"
+        :class="cn('control-bit', props.class)"
     >
         <span class="control-bit__face" aria-hidden="true">
             <RadioGroupIndicator

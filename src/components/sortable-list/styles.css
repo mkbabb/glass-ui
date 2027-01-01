@@ -19,14 +19,10 @@
        ladder. The frame's inline padding is the row's inline padding — declared once,
        on the plate, so the seam runs between the frame's own edges (the iOS grouped
        inset) instead of being drawn twice at two different insets. */
-    /* THE LIFT SWELL, DERIVED — the press rung mirrored about unity. `--scale-press`
-       (0.96) is the canonical iOS press; a lift is that same acknowledgement read in
-       the other direction, so the swell is `2 − press` exactly and MOVES when the rung
-       moves. Typing 1.04 anywhere would be a second figure for a rung that already has
-       a token. Declared on BOTH roots because the ghost is body-appended and inherits
-       nothing from the list it came from — one derivation, two scopes, zero copies. */
+    /* THE LIFT SWELL, the one place the figure is written. Declared on BOTH roots because
+       the ghost is body-appended and inherits nothing from the list it came from. */
     :where(.sortable-list, .sortable-ghost) {
-        --sortable-lift: calc(2 - var(--scale-press));
+        --sortable-lift: 1.04;
     }
 
     .sortable-list {
@@ -204,8 +200,8 @@
         outline-offset: 2px;
         transition:
             color var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard),
-            scale var(--spring-press-duration) var(--spring-press);
+            background-color var(--duration-fast) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* The grip a bare handle shows. */
@@ -220,17 +216,10 @@
         }
     }
 
+    /* A press shows as a fill behind the glyph. */
     .sortable-handle:active {
-        scale: var(--scale-press);
-    }
-
-    /* Under reduced motion a press keeps the grip's size, where the scale would land at
-       once, and shows as a fill behind its glyph. */
-    @media (prefers-reduced-motion: reduce) {
-        .sortable-handle:active {
-            scale: 1;
-            background-color: oklch(from var(--foreground) l c h / var(--fill-selected));
-        }
+        color: var(--foreground);
+        background-color: oklch(from var(--foreground) l c h / var(--fill-selected));
     }
 
     /* The ONE house focus register — never a second ring minted beside it. */

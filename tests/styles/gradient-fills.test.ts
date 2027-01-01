@@ -107,7 +107,6 @@ const LISTED: Record<string, readonly [number, string]> = {
     "components/configurator/styles.css": [1, "a loading preset's sweep"],
     "components/scroll-progress-rim/ScrollProgressRim.vue": [1, "the rim's spectrum"],
     "components/skeleton/Skeleton.vue": [1, "the skeleton's shimmer"],
-    "styles/glass/material.css": [1, "the pointer's light, at no strength until a site sets one"],
     "styles/glass/track-flow.css": [2, "a track's running light"],
     "styles/tokens/glass-fx.css": [1, "the glass's curvature, at strength 0; no part reads it"],
 };

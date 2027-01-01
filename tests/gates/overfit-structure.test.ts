@@ -283,10 +283,10 @@ describe("gate:G-OVERFIT — EXPORT-REACH arm (the TS twin of orphan-css-partial
         const published = publishedSurface();
         expect(published.has("DEFAULT_FOURIER_CONFIG")).toBe(true);
         expect(published.has("FOURIER_QUANTUM_FINE")).toBe(false);
-        // `export *` still hoovers — that is what it means. `useLiquidPress` is named
+        // `export *` still hoovers — that is what it means. `useSpring` is named
         // nowhere on the `/motion` barrel; it reaches the surface through that barrel's
-        // `export * from "./spring/useLiquidPress"` alone.
-        expect(published.has("useLiquidPress")).toBe(true);
+        // `export * from "./spring/useSpring"` alone.
+        expect(published.has("useSpring")).toBe(true);
     });
 
     it("self-test bite — a BARREL re-export does not rescue a leak", () => {

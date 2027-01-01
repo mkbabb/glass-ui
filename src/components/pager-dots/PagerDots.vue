@@ -767,7 +767,7 @@ installPress();
        before this: the hover token was declared and README-promised with zero rules
        to read it, and the press squish scaled a childless transparent box. The pip is
        what a reader sees, so the pip is what responds — one step brighter and one
-       step larger under the pointer, and it gives under the press. */
+       step larger under the pointer, and nearly the full ink under a press. */
     @media (hover: hover) {
         .goo-dot[data-hover]::before {
             background: var(--pager-dot-hover);
@@ -775,7 +775,7 @@ installPress();
         }
     }
     .goo-dot[data-press]::before {
-        scale: 0.97;
+        background: color-mix(in srgb, var(--foreground) 88%, transparent);
     }
 
     /* COARSE POINTERS get the 44px floor (A6). The painted pip does not grow — the

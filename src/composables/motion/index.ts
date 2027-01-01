@@ -17,12 +17,6 @@
 // exactly ONE entry.
 export * from "./core/constants";
 export * from "./spring/useSpring";
-// Single interruptible, coupled spring-press. Composes the
-// private spring driver (the velocity-continuous re-seat) + `useLiquidFlex`
-// (the volume-preserving reciprocal squish) + a `--press-t` drive write into one
-// `pressStyle` object. Button, Card, and dock controls consume it. Keyframes-bearing →
-// ships on `/motion` ONLY, never the root barrel (the SCC-trap discipline).
-export * from "./spring/useLiquidPress";
 // Pull/drag-to-morph-squish primitive. Composes the
 // UNCONSUMED kf `Draggable` (pointer-capture follow + velocity-window + snap-aware
 // fling) + `SpringProgress` + `useLiquidFlex` `"tanh"` velocity-squish into ONE

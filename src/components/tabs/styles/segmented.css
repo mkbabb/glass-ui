@@ -536,6 +536,11 @@
         }
     }
 
+    /* A press takes the label the rest of the way to the ink it arrives in. */
+    .segmented-tabs.segmented-tabs .segmented-tab:not([data-active], .is-disabled):is(:active, [data-press]) {
+        color: var(--foreground);
+    }
+
     .segmented-tab.is-disabled {
         opacity: 0.4;
         cursor: not-allowed;
@@ -659,5 +664,8 @@
         .segmented-tabs--underline .segmented-tab:hover {
             color: color-mix(in oklab, var(--foreground) 70%, transparent);
         }
+    }
+    .segmented-tabs--underline .segmented-tab:is(:active, [data-press]) {
+        color: var(--foreground);
     }
 }

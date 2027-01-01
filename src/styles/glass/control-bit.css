@@ -11,7 +11,7 @@
    THE SHAPE (§3.1) — the host is the SEAT, the face is the PAINT, the mark is the
    STATE:
 
-     <XRoot class="control-bit tap-squish" data-invalid=…>
+     <XRoot class="control-bit" data-invalid=…>
        <span class="control-bit__face" aria-hidden="true">
          <XIndicator force-mount class="control-bit__mark" aria-hidden="true">…
        </span>
@@ -50,14 +50,8 @@
    compositor layer per control. The bit reads by INK and FILL. This is a declaration
    removal, not a mask.
 
-   NO TRANSITION TARGETS THE HOST (ADJ-4 / G-BIT-ONE). `.tap-squish`
-   (utilities/base.css) is the library's declared press register and its own
-   doc-block names the exact cascade bug the checkbox re-committed: a 4-leg
-   `transition` shorthand on the host with no `scale` leg CLOBBERS the utility's, so
-   the squish landed in 0ms. The structural cure is not a longer shorthand — it is
-   that face, mark and thumb are DIFFERENT ELEMENTS with their own transitions, so a
-   clobber is impossible. Composing `.tap-squish` is the shell's job; declaring press
-   timing is nobody's but the register that owns it.
+   NO TRANSITION TARGETS THE HOST (ADJ-4 / G-BIT-ONE). Face, mark and thumb are
+   different elements with their own transitions, and the press is the face's fill.
 
    TOKENS MINTED: NONE. This register consumes `--ink-perimeter` / `--fill-hover` /
    `--fill-selected` (tokens/color-radius.css §1.2-1.3, landed by #68), the
@@ -292,8 +286,7 @@
         /* The ring at rest (`.focus-ring`), on the face that carries it. */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
-        /* Longhand legs on the FACE element. The host declares none, so no shorthand
-           anywhere in this lane can clobber `.tap-squish`'s scale leg. */
+        /* The legs of the FACE element. The host declares none. */
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
@@ -302,13 +295,10 @@
 
     /* ENGAGEMENT (D8) — the lane shipped ZERO hover rules across all three members
        (`grep hover` → 0), the exact inverse of the 39 UNGUARDED hovers K13 convicts
-       elsewhere. Both rungs answer on FILL rather than on scale, and that is a
-       derivation, not a preference: `--lq-stretch-x` on a 20px object is 1.2px and
-       4% of a 20px painted face is 0.8px, so a bit is below the scale channel's
-       legible floor and the fill channel is the only one that can carry the answer.
+       elsewhere. Both rungs answer on FILL.
        Guarded on `(hover: hover)` (K13/G7) — an unguarded hover latches on tap and
-       paints a control as permanently pointed-at; `.tap-squish` is the coarse
-       pointer's answer and every shell composes it. Both rungs mix ON TOP of the
+       paints a control as permanently pointed-at. The press is the coarse
+       pointer's answer. Both rungs mix ON TOP of the
        current fill, so the checked arm engages without losing its state. */
     @media (hover: hover) {
         .control-bit:not(:disabled, [data-disabled]):hover .control-bit__face {
@@ -320,7 +310,7 @@
         }
     }
 
-    .control-bit:not(:disabled, [data-disabled]):active .control-bit__face {
+    .control-bit:not(:disabled, [data-disabled]):is(:active, [data-press]) .control-bit__face {
         background-color: color-mix(
             in oklab,
             var(--foreground) calc(var(--fill-selected) * 100%),

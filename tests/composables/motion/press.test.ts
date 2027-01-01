@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { nextTick, ref } from "vue";
-import { useLiquidPress } from "@glass/composables/motion";
+import { useLiquidPress } from "@glass/composables/motion/spring/useLiquidPress";
 import { mountComposable } from "../../utils/mountComposable";
 
 describe("useLiquidPress", () => {

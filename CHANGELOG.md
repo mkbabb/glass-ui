@@ -45,8 +45,8 @@ write in its place, and there are no aliases.
 - **A focus ring is an outline everywhere.** The library's last two shadow rings, the demo's
   title and its skip link, now draw as every part has since 11.5.0: 2 px of the ring's
   colour, 2 px clear of the edge.
-- **A Button's press writes no custom property.** It draws the scale and the `:active` tone it
-  drew before.
+- **A Button's press writes no custom property and no style.** It is a step of tone (below), and
+  `--glass-btn-press-t` is gone.
 - **The Configurator's stage gives way to its controls.** In one column the controls keep three
   control rows, or 40% of a short Configurator, and scroll in it. The stage takes the rest. In a
   short Configurator the stage used to hold 288 px and push the controls out of it. The controls
@@ -56,6 +56,39 @@ write in its place, and there are no aliases.
 - **The constellation's warp rides a named spring**, `world`, in place of two numbers. It lands in
   about 0.45 s where it took 0.51, and still does not overshoot.
 - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
+
+### The press
+
+- **A press is tone.** A Button, a menu's row, a Chip, a toggle's item, a Select's button, a table's
+  header, an Accordion's header, a Toast's action and a selectable Card lay one thin layer over their
+  fill and under their words, and keep their size. In 11.6.1 a Button, a Card, a Checkbox, a Radio and
+  a Switch shrank. The layer is glass's own, so a control whose background a site has set answers too.
+  By pointer, finger or key it fades in and out, and it shows for at least 120 ms on a tap. Under Reduce Motion it
+  is the same. A dock's seats keep the press they had.
+- **Parts that showed nothing under a finger answer now**: a Select's button and its two scroll ends,
+  a Toast's close, a Chip's remove button, a tab, a table's sort header and a row that can be chosen.
+  A control you build from `chipVariants({ interactive: true })` presses as a Chip does.
+- **A press lets go in WebKit when it turns into a drag.** A control whose words were part of a
+  selection stayed pressed until the next press, since WebKit sends no release for a drag.
+- **Removed:** `useLiquidPress` with its two types, `tap-squish`, `--scale-press` and
+  `--scale-press-sm`. `--scale-press-dock` is still declared, at 0.96, for the dock's seats, and
+  `--scale-hover` is as it was.
+- **The light that followed the pointer is removed**: `vSpecular`, `createSpecularWriter`,
+  `useSpecularTracking`, `.glass-specular-track`, the `--glass-specular-*` tokens and
+  `--dock-control-specular-size`. Its strength has been 0 since 11.5.0, so nothing looks different.
+
+### Collapsible and Accordion
+
+- **One engine opens and closes them, and a Configurator's sections with them.** A press part-way
+  turns the motion round from where it stands; it used to jump to the far end and start again.
+  Nothing is measured.
+- **`CollapsibleContent` holds its slot in a box of its own**, as an AccordionContent does, and its
+  `class` lands there, with the scope of your `<style scoped>`. MIGRATION.md has the selectors
+  that change.
+- **A scoped rule for an AccordionContent's class applies again.** It has matched nothing since
+  10.0.0.
+- A region with `force-mount` stays closed once it has closed.
+- The `--reka-*-content-height` and `-width` variables are no longer written.
 
 ### Names that did nothing
 

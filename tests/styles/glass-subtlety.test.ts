@@ -375,7 +375,6 @@ describe("glass material — the structural invariants", () => {
         const cast = [...`${shadow}${fx}${dark}`.matchAll(/--(?:shadow-(?:soft|elevated|dock|dock-collapsed)|glass-under-shadow-\w+|glass-shadow-\w+):\s*([^;]+);/g)];
         expect(cast.length).toBeGreaterThanOrEqual(13);
         for (const [, value] of cast) expect(value).toBe("0 0 #0000");
-        expect(stripComments(read("src/styles/tokens/property-regs-specular.css"))).not.toMatch(/--glass-specular-intensity-(?:hover|active): 0\./);
 
         // The struck legs stay struck. Each was a separate white source on the same box.
         for (const dead of [

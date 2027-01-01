@@ -242,9 +242,8 @@
         }
     }
 
-    :where([data-slot="dialog-close"]):active::before {
+    :where([data-slot="dialog-close"]):is(:active, [data-press])::before {
         background: color-mix(in oklab, var(--foreground) 12%, transparent);
-        scale: var(--scale-press);
     }
 
     /* A real focus indicator. The shipped `outline: 3px none` painted nothing and left a

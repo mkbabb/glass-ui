@@ -18,7 +18,7 @@
  * order. See docs/precepts/design-idioms.md §cohesion-aware partials. The
  * partial cascade order is BINDING — light-dark after the master partials
  * (overrides them), dark-arm after light-dark, property-regs last
- * (registrations + the specular magnitude cohort that reads them).
+ * (the registrations).
  */
 
 /* CSS @import rules must precede every other rule. The partials @import in
@@ -59,8 +59,3 @@
    writers → cascade-order-invariant). */
 @import "./tokens/dark-arm-glass.css";
 @import "./tokens/property-regs.css";
-/* The §11b moving-specular :root/.dark magnitude cohort + the
-   interaction/scroll DRIVE @property registrations, a partial held under
-   the 500-line bound; @import-ed IMMEDIATELY AFTER it (order-invariant @property
-   registrations + the sole-writer specular :root/.dark cohort → byte-isomorphic). */
-@import "./tokens/property-regs-specular.css";

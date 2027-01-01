@@ -200,9 +200,7 @@ for (const scheme of ["light", "dark"] as const) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AY.W-DELTA0.3 — the W52 own-surface liquid-glass re-capture (the D19 overhaul).
-// The glass-material surface is the SUBJECT. Capture rest + hover; read the
-// bounded-gleam default-off discipline (::before specular opacity rest=0, hover≈0.1)
-// + --glass-specular-size: 22%.
+// The glass-material surface is the SUBJECT. Capture it at rest.
 // ─────────────────────────────────────────────────────────────────────────────
 for (const scheme of ["light", "dark"] as const) {
     for (const vp of VIEWPORTS) {
@@ -215,48 +213,3 @@ for (const scheme of ["light", "dark"] as const) {
         });
     }
 }
-
-// The W52 paired-π specular readback — rest=0 / hover≈0.1, --glass-specular-size 22%.
-test("W52 specular readback (rest 0 / hover ≈0.1; --glass-specular-size 22%)", async ({
-    page,
-}) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await goto(page, "/substrates/glass-material");
-    await page.waitForTimeout(500);
-
-    // Find a glass surface carrying the ::before specular (the glass-card / glass-btn).
-    const sel = ".glass-card, .glass-btn, [data-slot='card'], .glass-material";
-    const target = page.locator(sel).first();
-    await target.scrollIntoViewIfNeeded().catch(() => {});
-
-    const readSpecular = async () =>
-        page.evaluate((s) => {
-            const el = document.querySelector<HTMLElement>(s);
-            if (!el) return { found: false };
-            const before = getComputedStyle(el, "::before");
-            const root = getComputedStyle(document.documentElement);
-            return {
-                found: true,
-                beforeOpacity: before.opacity,
-                specularSize:
-                    root.getPropertyValue("--glass-specular-size").trim() || null,
-            };
-        }, sel);
-
-    const rest = await readSpecular();
-    // hover the target
-    await target.hover().catch(() => {});
-    await page.waitForTimeout(450);
-    const hover = await readSpecular();
-
-    const readback = {
-        engine: "chromium 148 (Chrome 148-class)",
-        surface: sel,
-        rest: { beforeSpecularOpacity: rest.beforeOpacity ?? null },
-        hover: { beforeSpecularOpacity: hover.beforeOpacity ?? null },
-        glassSpecularSize: rest.specularSize,
-        note: "the D19 bounded-gleam default-off discipline: the ::before edge specular is dormant at rest and wakes a whisper on hover; --glass-specular-size is the bounded circle (22%), not the unbounded plate. Source-locked by proof:liquid-glass-material.",
-    };
-    writeFileSync(`${OUT}/W52-readback.json`, JSON.stringify(readback, null, 2) + "\n");
-    console.log("W52 readback:", JSON.stringify(readback));
-});

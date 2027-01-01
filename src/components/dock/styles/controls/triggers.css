@@ -99,7 +99,7 @@
     }
 
     /* Under reduced motion a press darkens the trigger and does not shrink it, as
-       `.tap-squish` does: there the scale would land at once. */
+       a press does elsewhere: there the scale would land at once. */
     @media (prefers-reduced-motion: reduce) {
         .dock-trigger:active:not([aria-disabled="true"]) {
             scale: 1;

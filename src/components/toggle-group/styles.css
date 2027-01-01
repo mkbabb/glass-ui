@@ -55,7 +55,7 @@
 
     /* THE ITEM DECLARES GEOMETRY AND TYPE ONLY. Fill, border and blur are
        `.control-surface`'s; the resting rim is `.glass-control-edge`'s; the hover is
-       the control surface's fill step; nothing scales on press; the focus ring is
+       the control surface's fill step, and so is the press; the focus ring is
        `.focus-ring`'s `outline`. This file authors ZERO border values and ZERO
        backdrop-filter, by construction — that is what G-TOGGLE-REGISTER asserts. */
     .toggle-group__item {
@@ -169,8 +169,8 @@
     }
 
     /* ONE MARK. An item that is on is a flat tint and its word in the full ink, a stroke
-       heavier: 20 % of the warm tint in light, 24 under a pointer and 28 under a press; 13 and
-       14 in dark. The tint alone stands 1.35 to 1.43:1 off its ground, which not every eye sees, so
+       heavier: 20 % of the warm tint in light and 24 under a pointer, 13 and 14 in dark, and a press
+       lays the register's layer over that (utilities/base.css). The tint alone stands 1.35 to 1.43:1 off its ground, which not every eye sees, so
        the weight is not optional. No line is added: under `prefers-contrast: more` and forced
        colours the rim is back, at 3:1 (glass/control-surfaces.css).
 
@@ -182,7 +182,7 @@
 
        THE FILL IS THE BACKGROUND COLOUR, so a site's own `background-color` on a pressed item
        replaces it. The register's hover wash, an image over the fill, stays clear on an item
-       that is on. An item that is off takes that wash: 6.5 % under a pointer, 10 under a press
+       that is on. An item that is off takes that wash under a pointer
        (glass/control-surfaces.css). */
     .toggle-group__item[data-state="on"] {
         --_on-fill: 20%;
@@ -224,15 +224,18 @@
         --control-surface-fill: transparent;
     }
 
-    .toggle-group__item[data-state="on"]:active:not(:disabled) {
-        --_on-step: var(--_on-press, 8%);
+    .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
+        --_on-step: var(--_on-hover, 4%);
+        --control-surface-fill: transparent;
     }
 
     /* In dark the mark steps 1 % and no more: at 15 % its word falls under 4.5:1 over a white
-       ground. */
+       ground. Under a press, which goes further, the word is white. */
     :where(.dark) .toggle-group__item[data-state="on"] {
         --_on-hover: 1%;
-        --_on-press: 1%;
+    }
+    :where(.dark) .toggle-group__item[data-state="on"]:is(:active, [data-press]):not(:disabled) {
+        --_on-ink: white;
     }
 
     .toggle-group__item:disabled {

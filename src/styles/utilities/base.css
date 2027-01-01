@@ -2,8 +2,8 @@
    The @layer components FORM/INTERACTION half — the @property fade pair (read by
    the .fading-scroll rules in base-misc.css), section-description, labeled-field
    (incl. the width-contract + error region), popover-content, scrollbar,
-   focus-ring, hairline-accent, interactive-item, tap-squish.
-   the post-tap-squish tail (status-dot → kbd, incl. the
+   focus-ring, hairline-accent, interactive-item.
+   the tail (status-dot → kbd, incl. the
    fading-scroll recipe) lives in the adjacent base-misc.css partial so each stays
    under the no-god-module 500-line bound. The two adjacent same-`@layer
    components` blocks compose identically — the dist is byte-isomorphic.
@@ -166,7 +166,7 @@
         box-shadow: var(--border-hairline);
     }
 
-    /* ── Interactive item (hover bg + focus ring + active scale) ── */
+    /* ── Interactive item (hover and press fill + focus ring) ── */
     /* THE LIGHT LEGS RIDE THE ENGAGEMENT ENVELOPE, NEVER A GENERIC DURATION.
        `control-engage` is the envelope row whose rider IS this surface ("the engagement
        wash and bloom on a control surface, cooling well after the finger leaves"), so
@@ -199,13 +199,11 @@
        A CO-COMPOSED CLASS CAN STILL RESET THIS LIST. `transition` is a shorthand: a
        class composed alongside this one, in the same layer at equal-or-higher
        specificity, REPLACES the whole property list rather than merging with it. Every
-       such recipe therefore carries the coherent set — `.tap-squish` / `.button` below,
-       and `.glass-menu-row` (components/_shared/menu/menu.css), which writes its
+       such recipe therefore carries the coherent set, as `.glass-menu-row`
+       does (components/_shared/menu/menu.css), which writes its
        class twice so that it wins whichever sheet loads last. A leg added here and not
        there does not paint on the six menu/command rows that compose both. */
     .interactive-item {
-        /* identity base */
-        scale: 1;
         /* A row is pressed like a control, so it reads the control role, bounded by the
            relay (theme/radius.css): never rounder than the plate that holds it less that
            plate's pad, so a theme that rounds its controls cannot round a row past its
@@ -232,26 +230,13 @@
             color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard),
-            /* The SPATIAL scale leg rides the
-               spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
-               weight is now the vocabulary, not a per-site --motion-weight opt-in;
-               was the bare `--ease-standard` bezier). `.motion-calm` opts back out. */
-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+            outline-color var(--duration-instant) var(--ease-standard);
     }
     /* G7 HOVER GUARD — "hover does not exist on a coarse pointer, or it is a bug on
        mobile, which is first-class". On touch `:hover` latches on tap and STAYS
        latched until something else is tapped, so an unguarded hover rung paints a
        control as permanently pointed-at.
-       THE TOUCH ANSWER IS THE CONSUMER'S, AND THE GUARD MAY NOT INVENT ONE. Where a
-       consumer composes `.tap-squish`, its press rung is that answer and is deliberately
-       left outside the guard. Where it does not, the consumer owes its own: none of the
-       six shipped rows that compose `.interactive-item` compose `.tap-squish` — they
-       compose `.glass-menu-row`, whose touch answer is reka's `[data-highlighted]`
-       (set AND cleared on pointer interaction, so it cannot latch), guarded on this same
-       law at components/_shared/menu/menu.css. An `.interactive-item` consumer with
-       neither has NO coarse-pointer acknowledgement; that rung is the component rows'
-       to land, and the library-wide census stays visibly RED until they do. */
+       The press below is outside the guard: it is the answer on touch. */
     @media (hover: hover) {
         .interactive-item:hover {
             background-color: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -261,8 +246,7 @@
                 color var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
-                outline-color var(--duration-instant) var(--ease-standard),
-                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+                outline-color var(--duration-instant) var(--ease-standard);
         }
     }
     /* The same inversion, for the same reason: `.interactive-item` declares its own
@@ -272,13 +256,8 @@
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         outline-offset: 2px;
     }
-    .interactive-item:active {
-        /* Fold the residual literal press scale onto the canonical
-           `--scale-press*` cohort (`0.98` is the last per-atom press
-           literal, folded here). `--scale-press-sm` (0.97) is
-           the soft press rung the button + slider recipes consume — ONE press
-           vocabulary, no per-atom literal. The 0.98→0.97 delta is sub-perceptual. */
-        scale: var(--scale-press-sm);
+    .interactive-item:is(:active, [data-press]) {
+        background-color: color-mix(in srgb, var(--accent) 50%, transparent);
     }
     .interactive-item:disabled,
     .interactive-item[data-disabled] {
@@ -287,82 +266,68 @@
         cursor: not-allowed;
     }
 
-    /* ── Tap-squish — universal press-state choreography ──
-       This class composes onto every interactive surface that wants the iOS tap-
-       squish idiom; the press scales to `--scale-press` (0.96, the
-       canonical iOS `.regular` control rung). I keep this as a single
-       canonical rung — NOT a 3-rung ladder. The one outlier I leave
-       alone is the button `0.97` (`--scale-press-sm`), which consumes
-       that rung by name. The dock control now
-       tracks the canonical `--scale-press` (0.96) too (
-       press canon — NOT a deeper `0.92`; ONE source).
+    /* A PRESS IS ONE LAYER, over a control's fill and under its words and icon, in the ink of
+       those words. It is glass's own and not a step of the fill, so a press shows on whatever
+       ground a site gives the control, set by the `background` shorthand or not. It fills the
+       control's border box: it takes the same border, clear, and the same corner, so it draws
+       no edge of its own. While pressed a part holds its hover's fill, and `--_press` is how
+       far the layer steps past it: from the hover's fill to the selected one, unless a part
+       names its own. A part sets that by its state and never by the press, so the layer only
+       fades.
+       A `metal-*` edge draws in `::before` itself, so a control that wears one takes no layer.
+       Every rule here weighs nothing, so a part keeps its own `position`. A site that draws in
+       `::before` takes the press's place, and starts its rule from `all: unset`. */
+    :where(
+        .button,
+        .control-surface:not(:has(> input), [data-shape="cell"]),
+        .interactive-item,
+        .glass-menu-row,
+        .glass-chip--interactive:not([data-removable]),
+        .glass-chip__remove,
+        .glass-corner-affordance,
+        .select-scroll-button,
+        .disclosure-group-trigger,
+        .toast-action,
+        .card[role="option"],
+        .configurator-layer-trigger,
+        .configurator-preset-chip,
+        [data-slot="configurator-reset"],
+        .data-table-sort,
+        .expandable-container [data-part="trigger"]
+    ):where(:not([class*="metal-"])) {
+        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-hover)) * 100%);
+        --_press-ink: currentColor;
+        position: relative;
+        isolation: isolate;
 
-       doctrine — the `scale` register is the ONE button/interactive scale
-       register `--spring-press`, reached through `--transition-liquid-spatial`
-       and asserted by the gate across `.button`/`.tap-squish`. The row lands
-       DEAD by construction (LAW 0): a press's liveliness is the squish and the
-       light that answers it, never a positional rebound — so press and hover
-       read as one motion language on the SAME spring.
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            box-sizing: content-box;
+            width: 100%;
+            height: 100%;
+            border: inherit;
+            border-color: transparent;
+            border-radius: inherit;
+            translate: -50% -50%;
+            pointer-events: none;
+            background-color: color-mix(in oklab, var(--_press-ink) var(--_press), transparent);
+            opacity: 0;
+            transition: opacity var(--engage-control-engage-release) var(--ease-standard);
+        }
 
-       The transition lists the SURFACE legs (bg/border/box-shadow/color/
-       opacity) on the bezier `--ease-standard` alongside the spring `scale`
-       leg — the same coherent set `.button` carries. This is load-bearing:
-       `.tap-squish` and `.button` are co-composed on the button base and
-       this `transition` shorthand must not clobber the Button's
-       surface legs down to a scale-only animation (the cascade bug that left
-       every button transitioning ONLY `scale` — the live-readback RED). With
-       both classes carrying the full set, whichever wins the surface cross-
-       fade survives. On a non-button press surface the extra legs are inert
-       unless that prop changes, in which case a smooth cross-fade is the
-       desired interactive read anyway.
+        &:where(:active, [data-press]):where(:not(:disabled, [data-disabled], [aria-disabled="true"]))::before {
+            opacity: 1;
+        }
 
-       Under PRM I retire the press transform entirely and lean on the
-       consumer's own hover/active bg-tint cascade to acknowledge the
-       press. */
-    .tap-squish {
-        /* identity base */
-        scale: 1;
-        /* The surface legs are the LIGHT channel and read its register's clock
-           (`control-engage` RELEASE, the cooling), never a generic duration.
-           WHAT THIS DOES NOT BUY, STATED SO NOBODY READS IT AS BOUGHT: `.tap-squish`
-           declares no `:active` light clock of its own, so the clock governing a
-           press-time colour change here is this base rule's — the RELEASE leg, which by
-           `LADDER_EXIT_LAW.light` is deliberately the SLOWER of the two and therefore
-           sits OUTSIDE `ACKNOWLEDGE_WINDOW_MS` (150ms). Under PRM, where the press
-           transform retires (the ruling four paragraphs up) and the cross-fade is the
-           whole acknowledgement, that is the constraint that binds: the press's answer
-           is a release-clocked fade, not an attack-clocked one. Closing it means giving
-           the press rung its OWN `:active` light rule on the press envelope
-           (`press-drain`, whose attack is the fastest in the register) — that is the
-           press row's cut, and this row's own bracket forbids rewiring `press-drain`
-           here. What the re-point does buy is the POINTER path: the attack clock on the
-           `:hover` rule above, inside the window. */
-        transition:
-            background-color var(--engage-control-engage-release) var(--ease-standard),
-            border-color var(--engage-control-engage-release) var(--ease-standard),
-            box-shadow var(--engage-control-engage-release) var(--ease-standard),
-            color var(--engage-control-engage-release) var(--ease-standard),
-            opacity var(--engage-control-engage-release) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard),
-            /* The scale leg reads the shared
-               `--transition-liquid-spatial` vocabulary token (it resolves to
-               `--spring-press`) on that row's OWN clock — the clock fence: a spring
-               replayed over a foreign span is the curve compressed. `.motion-calm`
-               opts the press out of overshoot in lockstep with the atoms above. */
-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
-        transform-origin: center center;
-    }
-    .tap-squish:not([data-press-armed]):active {
-        scale: var(--scale-press);
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .tap-squish:not([data-press-armed]):active,
-        .interactive-item:active {
-            /* Reset to the longhand identity (not `transform: none`) so the
-               press scale is neutralized under PRM. A menu row shows its press by
-               its fill there (components/_shared/menu/menu.css). */
-            scale: 1;
+        /* Under forced colours a fill paints as the page and a clear border does not stay clear. */
+        @media (forced-colors: active) {
+            &::before {
+                content: none;
+            }
         }
     }
-
 }

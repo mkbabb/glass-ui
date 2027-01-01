@@ -2,8 +2,8 @@
 // ToggleGroup (PLAN §4.2 "Reader act": no scale on hover or press).
 //
 // On the v10.1.1 tag `.glass-capsule-hover:hover` scales to 1.015 on the cartoon-punch
-// curve, and a pressed ToggleGroupItem squishes to 0.96 (`.tap-squish`). Each cell fails
-// there and passes here.
+// curve, and a pressed ToggleGroupItem shrinks to 0.96. Each cell fails there and passes
+// here.
 import { expect, test, type Page } from "@playwright/test";
 
 async function open(page: Page): Promise<void> {

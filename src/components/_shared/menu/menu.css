@@ -21,10 +21,13 @@
        describe the row as "the quiet tier"; it never resolved a tier.) The fill is an
        ACCENT TINT, the warm amber at the selected fill's alpha: a plate colour over the
        menu's own plate paints nothing in light and next to nothing in dark, and a plain
-       ink wash reads as a grey bar. A pressed row takes the tint at twice the alpha. */
+       ink wash reads as a grey bar. A pressed row takes the tint twice. */
     .glass-menu-row {
         --menu-row-bg: oklch(from var(--section-color-5) l c h / var(--fill-selected));
         --menu-row-lift: -1px;
+        /* The tint again, over the highlight, is twice the tint (`--_press`, utilities/base.css). */
+        --_press: 13.6%;
+        --_press-ink: var(--section-color-5);
         /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
            rows stand edge to edge, so a hit area around a shorter one would lie over its
            neighbours and take their presses. */
@@ -47,16 +50,11 @@
            `transition` is a SHORTHAND: it RESETS the property list. On every row that
            composes both classes (rowClass.ts, the four DropdownMenu items, CommandItem)
            this list is the one that paints, and any leg missing here is a leg with zero
-           frames whatever base.css declares. Carrying the coherent set is the same cure
-           `.button`/`.tap-squish` already carry against the same trap (see base.css
-           §tap-squish, the live-readback RED that left every button transitioning only
-           `scale`): both classes hold the full set, so whichever wins the cascade the
-           surface still cross-fades.
+           frames whatever base.css declares.
            The clocks are the ladder's and are not minted here: the LIGHT legs ride
            `control-engage`'s RELEASE (the cooling — its ATTACK belongs to the hover rule
-           below, because a transition reads its clock from the state it lands IN), the
-           lift rides the dock spring it has always ridden, and `scale` rides the shared
-           spatial vocabulary `.interactive-item:active` writes into. */
+           below, because a transition reads its clock from the state it lands IN), and the
+           lift rides the dock spring. */
         transition:
             --_row-muted var(--engage-control-engage-release) var(--ease-standard),
             --_row-red var(--engage-control-engage-release) var(--ease-standard),
@@ -65,8 +63,7 @@
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
-            translate var(--spring-dock-duration) var(--spring-dock),
-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+            translate var(--spring-dock-duration) var(--spring-dock);
     }
 
     /* The NON-POINTER engaged states. Keyboard highlight changes paint without
@@ -85,8 +82,7 @@
             border-color var(--engage-control-engage-attack) var(--ease-standard),
             box-shadow var(--engage-control-engage-attack) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
-            translate var(--spring-dock-duration) var(--spring-dock),
-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+            translate var(--spring-dock-duration) var(--spring-dock);
     }
 
     /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
@@ -146,8 +142,8 @@
        stays latched until something else is tapped, so an unguarded hover rung paints a
        tapped row as permanently pointed-at. The touch answer here is `[data-highlighted]`
        above — reka sets and CLEARS it on pointer interaction, so a touch still gets the
-       fill and never keeps it. (It is NOT `.tap-squish:active`: not one of the six rows
-       that compose `.interactive-item` composes `.tap-squish`.) The lift is pointer-only
+       fill and never keeps it.
+       The lift is pointer-only
        by the same law, and lives here rather than in the group above so a keyboard
        highlight never moves the row. */
     @media (hover: hover) {
@@ -165,18 +161,27 @@
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
                 outline-color var(--duration-instant) var(--ease-standard),
-                translate var(--spring-dock-duration) var(--spring-dock),
-                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+                translate var(--spring-dock-duration) var(--spring-dock);
         }
+    }
+
+    /* THE PRESS IS TONE. The row takes twice its highlight's tint while pressed, by finger,
+       pointer or key: the highlight, and as much again by the layer (`--_press`,
+       utilities/base.css). Twice the tint leaves no room for a quieter ink,
+       so while pressed every word on the row takes the row's own. */
+    .glass-menu-row:is(:active, [data-press]):not([data-disabled]) {
+        --muted-foreground: var(--accent-foreground);
+        --destructive: var(--accent-foreground);
+        background: var(--menu-row-bg);
+        color: var(--accent-foreground);
     }
 
     @media (prefers-reduced-motion: reduce) {
         .glass-menu-row.glass-menu-row {
             /* PRM retires the SPATIAL legs and KEEPS the light. A bare `transition: none`
                kills both, which erases the state report along with the motion — suppressing
-               motion may not remove the acknowledgement. Same direction `.tap-squish`'s own
-               PRM arm takes: the transform retires, the light answers. The lift is
-               neutralized by its token, so the spatial legs are simply not listed. */
+               motion may not remove the acknowledgement. The lift is neutralized
+               by its token, so the spatial leg is not listed. */
             --menu-row-lift: 0px;
             transition:
                 --_row-muted var(--engage-control-engage-release) var(--ease-standard),
@@ -185,16 +190,6 @@
                 color var(--engage-control-engage-release) var(--ease-standard),
                 border-color var(--engage-control-engage-release) var(--ease-standard),
                 box-shadow var(--engage-control-engage-release) var(--ease-standard);
-        }
-
-        /* The press keeps the row's size here (`.interactive-item`), so it shows as a
-           fill step: the row takes twice its highlight's tint while pressed,
-           under a finger as under a pointer. Twice the tint leaves no room for a quieter
-           ink, so while pressed every word on the row takes the row's own. */
-        .glass-menu-row:active:not([data-disabled]) {
-            --muted-foreground: var(--accent-foreground);
-            --destructive: var(--accent-foreground);
-            background: oklch(from var(--section-color-5) l c h / calc(2 * var(--fill-selected)));
         }
     }
 }

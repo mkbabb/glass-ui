@@ -7,9 +7,7 @@
    Canonical hover-transform utility consuming the `--scale-hover` token
    (tokens.css §11). Promoted from consumer-side `hover:scale-105`
    recipe — 13 sites in keyframes.js demo + 9 sites in words/frontend
-   per O11/d L3 + O11/a I4. Single-token recipe (no ladder); the dual
-   `--scale-press-{xs..lg}` ladder discussion is the press-axis cohort
-   (O-N-7), not hover. Consumers reach the utility via
+   per O11/d L3 + O11/a I4. Single-token recipe (no ladder). Consumers reach the utility via
    `class="scale-on-hover"`; transition + easing bind to the canonical
    `--duration-fast` + `--ease-standard` tokens. */
 @utility scale-on-hover {
@@ -45,7 +43,7 @@
    drags the colour/border/shadow VISIBLY behind the press (the §F "super laggy"
    read). The bezier `--ease-standard` STAYS (a colour cross-fade
    on a spring wobbles — §6 binding); the property list stays SURFACE-ONLY (no
-   `transform` leg — the press-squish is `.tap-squish`/`useLiquidPress`'s spring
+   `transform` leg — a press is tone, and the dock's squish its own spring
    job, the canonical split). One token re-times the whole 12-consumer control
    family.
 

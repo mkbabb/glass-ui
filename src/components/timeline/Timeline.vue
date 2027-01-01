@@ -3,7 +3,6 @@ import { computed, ref, watch } from "vue";
 import { useHydrating } from "../../composables/dom/useHydrating";
 import { springPreset } from "../../composables/motion/spring/springPresets";
 import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useSpring } from "../../composables/motion/spring/useSpring";
 import { isRtl } from "../../composables/dom/useDirection";
 import { HitArea } from "../_shared/hit/HitArea";
@@ -238,24 +237,6 @@ function onSelect(seg: TimelineSegment): void {
     emit("select", { key: seg.key, segment: seg });
 }
 
-// ── PRESS: the public register, ONE instance ──────────────────────────────────
-//
-// One pointer presses one mark, so one spring serves the whole list; the style
-// binds only on the mark that owns the live press. N instances would be N
-// springs idling for one gesture.
-const press = useLiquidPress({ shrinkDepth: 0.04, squish: false });
-const pressed = ref<number | null>(null);
-
-function onMarkDown(event: PointerEvent, i: number): void {
-    pressed.value = i;
-    press.handlers.onPointerdown(event);
-}
-
-function endPress(): void {
-    pressed.value = null;
-    press.handlers.onPointerup();
-}
-
 // ── #detail: the effective span, direction-aware ──────────────────────────────
 const hovered = ref<string | null>(null);
 
@@ -360,16 +341,12 @@ installPress();
                     :aria-label="`${seg.label}: ${stateOf(seg)}`"
                     :aria-current="seg.key === props.current ? 'step' : undefined"
                     :tabindex="i === roving ? 0 : -1"
-                    :style="pressed === i ? press.pressStyle.value : undefined"
                     @click="onSelect(seg)"
                     @keydown="onMarkKeydown($event, i)"
                     @focus="roving = i; onMarkEnter(seg)"
                     @blur="onMarkLeave(seg)"
                     @pointerenter="onMarkEnter(seg)"
-                    @pointerleave="onMarkLeave(seg); endPress()"
-                    @pointerdown="onMarkDown($event, i)"
-                    @pointerup="endPress()"
-                    @pointercancel="endPress()"
+                    @pointerleave="onMarkLeave(seg)"
                 >
                     <span
                         class="tl__disc"
@@ -697,6 +674,19 @@ installPress();
         .tl__mark[data-state="completed"]:hover .tl__disc {
             background: var(--tl-accent);
         }
+    }
+
+    /* A press steps the disc's fill past the hover's, by pointer or by key. */
+    .tl__mark:is(:active, [data-press]) .tl__disc {
+        background: color-mix(
+            in oklab,
+            var(--tl-accent) calc(2 * var(--fill-selected) * 100%),
+            var(--card)
+        );
+    }
+
+    .tl__mark[data-state="completed"]:is(:active, [data-press]) .tl__disc {
+        background: color-mix(in oklab, var(--tl-accent), var(--foreground) 20%);
     }
 
     /* ── #detail ───────────────────────────────────────────────────────────────────

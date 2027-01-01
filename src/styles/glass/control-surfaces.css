@@ -153,11 +153,18 @@
     .control-surface:hover:not(:disabled, [data-disabled]) {
         --control-surface-fill: var(--control-surface-bg-hover);
     }
-    /* A ToggleGroup item steps again under a press, and its word takes the full ink, which
-       the deeper fill needs in dark. The other parts that wear this surface open something,
-       and answer a press by opening. */
-    .toggle-group__item.control-surface:active:not(:disabled, [data-disabled], [data-state="on"]) {
-        --control-surface-fill: color-mix(in oklab, var(--control-tint) 12%, transparent);
+    /* Under a press it keeps the hover's wash, which a touch has no hover to set, and the
+       layer (`--_press`, utilities/base.css) steps past it. A field that wears the surface
+       round its input (the Command's) takes text and not a press. */
+    .control-surface:is(:active, [data-press]):not(:disabled, [data-disabled], :has(> input)) {
+        --control-surface-fill: var(--control-surface-bg-hover);
+    }
+    /* A ToggleGroup item's word takes the full ink under a press, which the deeper fill
+       needs in dark. */
+    .toggle-group__item.control-surface {
+        --_press: 6%;
+    }
+    .toggle-group__item.control-surface:is(:active, [data-press]):not(:disabled, [data-disabled], [data-state="on"]) {
         color: var(--foreground);
     }
     /* ONE MARK: an item draws no frame, on or off, and no blur of its own, which would draw a
@@ -217,10 +224,10 @@
             var(--foreground) calc(var(--ink-perimeter) * 100%),
             transparent
         );
+        isolation: isolate;
         --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--control-tint)));
         --_tile-mark: 20%;
         --_tile-mark-hover: 24%;
-        --_tile-mark-press: 28%;
         --_tile-ink: oklch(from var(--_tile-tone) min(l, 0.42) c h / 1);
         /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
         --muted-foreground: var(--on-glass-muted-strong);
@@ -235,11 +242,13 @@
         --glass-rim-bottom: 0 0 #0000;
         backdrop-filter: none;
     }
+    .dark .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+        color: white;
+    }
     .dark .toggle-group__item.control-surface[data-shape="cell"] {
         --_tile-ink: oklch(from var(--_tile-tone) max(l, 0.8) c h / 1);
         --_tile-mark: 13%;
         --_tile-mark-hover: 14%;
-        --_tile-mark-press: 14%;
     }
     .toggle-group__item[data-shape="cell"]::before,
     .toggle-group__item[data-shape="cell"]::after {
@@ -260,8 +269,19 @@
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard);
     }
+    /* The second layer is the press, over the tile's whole box, under the words and in their
+       ink; on a disabled tile it is the dashes instead. */
+    .toggle-group__item[data-shape="cell"]:not(:disabled)::after {
+        inset: -1px;
+        border-radius: min(var(--radius-control), var(--radius-pill));
+    }
     .toggle-group__item[data-shape="cell"]::after {
-        border: 1px dashed var(--_tile-edge);
+        z-index: -1;
+        border: 1px dashed transparent;
+        background-color: color-mix(in oklab, currentColor var(--_press), transparent);
+    }
+    .toggle-group__item[data-shape="cell"]:is(:active, [data-press]):not(:disabled)::after {
+        opacity: 1;
     }
     .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
         --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark), transparent);
@@ -272,8 +292,9 @@
         --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-hover), transparent);
         background-color: transparent;
     }
-    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):active:not(:disabled) {
-        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-press), transparent);
+    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):is(:active, [data-press]):not(:disabled) {
+        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) var(--_tile-mark-hover), transparent);
+        background-color: transparent;
     }
     @media (prefers-contrast: more) {
         .toggle-group__item.control-surface[data-shape="cell"] {
@@ -295,11 +316,16 @@
         --_tile-ink: var(--_tile-edge);
     }
     .toggle-group__item[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"])::after {
+        border-color: var(--_tile-edge);
+        background-color: transparent;
         opacity: 1;
     }
     @media (forced-colors: active) {
         .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
             border-color: Highlight;
+        }
+        .toggle-group__item[data-shape="cell"]:not(:disabled)::after {
+            content: none;
         }
         .toggle-group__item[data-shape="cell"]:disabled {
             border-color: GrayText;

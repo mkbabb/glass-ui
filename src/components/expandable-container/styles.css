@@ -131,6 +131,7 @@
 
     .expandable-container [data-part="trigger"] {
         position: absolute;
+        --_press: 12%;
         inset-block-start: 0.5rem;
         z-index: 1;
         display: inline-grid;
@@ -150,6 +151,7 @@
         outline-offset: 2px;
         transition:
             color var(--duration-fast) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
     }
 
@@ -162,6 +164,10 @@
     }
 
     .expandable-container [data-part="trigger"]:hover {
+        color: var(--foreground);
+    }
+
+    .expandable-container [data-part="trigger"]:is(:active, [data-press]) {
         color: var(--foreground);
     }
 
@@ -209,6 +215,7 @@
         .expandable-container [data-part="trigger"] {
             --_transition-reduced:
                 color var(--duration-control) var(--ease-standard),
+                background-color var(--duration-control) var(--ease-standard),
                 outline-color var(--duration-instant) var(--ease-standard);
         }
 

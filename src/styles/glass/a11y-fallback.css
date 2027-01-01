@@ -156,24 +156,6 @@
             background: Canvas;
         }
 
-        /* The decorative catch-light (`::before`: the opt-in `.glass-specular-track`,
-           and the state light on a rung, dock control or glass Button) paints nothing
-           meaningful once chroma collapses — yield it entirely. */
-        .glass-specular-track::before,
-        :is(
-                .glass-wash,
-                .glass-quiet,
-                .glass-resting,
-                .glass-floating,
-                .glass-overlay,
-                .dock-icon-button,
-                .dock-tab-button,
-                .dock-select-trigger,
-                .dock-dropdown-trigger,
-                :where(.button.glass-capsule)
-            )::before {
-            display: none;
-        }
     }
 
 }

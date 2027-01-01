@@ -42,3 +42,7 @@ independent from geometry:
 An unplated glyph is ordinary DOM. Interactive icon-only chips need an accessible
 name on their actual button. Use ToggleGroup or SegmentedTabs when the owner requires
 exclusive selection or roving focus rather than coordinating independent chips by hand.
+
+`chipVariants` is the recipe without the part. With `interactive: true` a control of your own
+takes the Chip's hover and press; a chosen one writes `data-selectable` and `data-state="on"` for
+the band.

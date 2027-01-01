@@ -49,9 +49,7 @@ export const semanticTokens = {
     interaction: [
         "--touch-target", "--focus-ring-width", "--focus-ring-color",
         "--focus-ring-offset",
-        "--opacity-disabled", "--scale-hover", "--scale-press",
-        "--glass-specular-intensity-rest", "--glass-specular-intensity-hover",
-        "--glass-specular-intensity-active",
+        "--opacity-disabled", "--scale-hover",
     ],
 } as const satisfies Record<TokenDomain, readonly `--${string}`[]>;
 

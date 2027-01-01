@@ -48,9 +48,7 @@ export const ACTIVATION_SLOP_PX = 8;
 
 /**
  * The lift SWELL is not here, and that is deliberate: it is `--sortable-lift` in
- * `styles.css`, derived as the press rung mirrored about unity (`2 − --scale-press`).
- * A swell typed into JS would be a second figure for a rung that already has a token,
- * and it would not move when the rung moves.
+ * `styles.css`. A swell typed into JS would be a second figure for it.
  */
 
 /** The tilt ceiling, in degrees. The pre-existing constant; nothing raises it. */

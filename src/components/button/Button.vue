@@ -2,11 +2,11 @@
 // BK #80 W-BUTTON — the command. KEEP + RE-SEAT (CWT-3 §LANE button §1).
 //
 // ONE MATERIAL OWNER. The host composes `.glass-capsule` (the ONE backdrop owner),
-// whose rim is its light; no gleam follows the pointer. A pressed or expanded glass
-// Button keeps the still, centred state light (glass/material.css). It never composes
-// a ladder rung and a capsule at once: two plate classes on one element is two
-// materials arguing, and the loser's border/shadow/backdrop die on the cascade with
-// nobody able to read which one paints.
+// whose rim is its light. A hover and an on toggle are fill steps (styles.css) and a press
+// is a layer over them (utilities/base.css); the box never moves. It never composes a ladder
+// rung and a capsule at once: two plate classes on one element is two materials arguing, and
+// the loser's border/shadow/backdrop die on the cascade with nobody able to read which one
+// paints.
 //
 // THREE STATES THAT DIFFER. `loading` and `disabled` are not the same fact and no
 // longer paint the same: a loading command is FOCUSABLE, reports `aria-busy`, shows
@@ -21,8 +21,6 @@ import {
     watch,
     watchEffect,
     type ButtonHTMLAttributes,
-    type CSSProperties,
-    type ComponentPublicInstance,
     type HTMLAttributes,
 } from "vue";
 import { Primitive } from "reka-ui";
@@ -31,8 +29,6 @@ import { cn } from "../_shared/class-names";
 import type { PrimitiveProps } from "../_shared/primitive";
 import { HitArea } from "../_shared/hit/HitArea";
 import DotRing from "../_shared/feedback/DotRing.vue";
-import { asElement } from "../../composables/motion/core/asElement";
-import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
@@ -108,22 +104,9 @@ const hostAttrs = computed(() => ({
         !nativeButton.value && activationBlocked.value ? "true" : undefined,
 }));
 
-const hostEl = ref<HTMLElement | null>(null);
-function captureHost(value: Element | ComponentPublicInstance | null): void {
-    hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
-}
-
-// A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
-const press = useLiquidPress({
-    el: hostEl,
-    disabled: () => activationBlocked.value,
-    pressVar: null,
-    squish: false,
-});
-const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
 const hostClass = computed(() =>
     cn(
-        "button tap-squish focus-ring",
+        "button focus-ring",
         glassMaterial.value && "glass-capsule",
         props.emphasis === "primary" && "glass-deep",
         props.class,
@@ -174,7 +157,6 @@ installPress();
 <template>
     <Primitive
         data-engagement="pressed"
-        :ref="captureHost"
         :as="as"
         :as-child="asChild"
         data-slot="button"
@@ -184,21 +166,10 @@ installPress();
         :data-icon-only="iconOnly || undefined"
         data-control-target=""
         :data-loading="loading || undefined"
-        :data-press-armed="press.armed ? '' : undefined"
-        :data-pressing="hostStyle.scale ? '' : undefined"
         :aria-busy="loading || undefined"
         v-bind="hostAttrs"
         :class="hostClass"
-        :style="hostStyle"
         @click="guardDisabledActivation"
-        @pointerdown="press.handlers.onPointerdown"
-        @pointerup="press.handlers.onPointerup"
-        @pointercancel="press.handlers.onPointercancel"
-        @pointerleave="press.handlers.onPointerleave"
-        @pointerenter="press.handlers.onPointerenter"
-        @keydown="press.handlers.onKeydown"
-        @keyup="press.handlers.onKeyup"
-        @blur="press.handlers.onBlur"
     >
         <!-- The library's one work-in-flight mark (`DotRing`), in a slot that opens
              and closes with it under the register's <Transition> (`styles.css`): the

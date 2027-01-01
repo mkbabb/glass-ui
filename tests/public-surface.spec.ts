@@ -257,7 +257,6 @@ const rootRuntimeExports = [
     "blobPullMapping",
     "cn",
     "constellationWellMapping",
-    "createSpecularWriter",
     "createTokenColorCache",
     "fuzzyMatch",
     "provideConfiguratorSize",
@@ -280,12 +279,10 @@ const rootRuntimeExports = [
     "useResizeObserver",
     "useRootScrollLock",
     "useRoutePointer",
-    "useSpecularTracking",
     "useToast",
     "useTokenColor",
     "useUserInvalidAria",
     "useViewportReady",
-    "vSpecular",
 ] as const;
 
 const subpathRuntimeExports = [

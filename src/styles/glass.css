@@ -15,19 +15,12 @@
  * glass panel is a violation (the blur stacks muddy, the rim doubles, the read
  * collapses) — the inner PANEL should read as a flat tier. CONTROL-on-plate is
  * sanctioned as a material composition, not as a second backdrop read: the
- * control keeps its translucent fill, rim, specular, and interaction while it
+ * control keeps its translucent fill, rim, and interaction while it
  * reuses the enclosing plate's filtered field. A standalone control still owns
  * its blur. Bottom line: one backdrop sample per visual plate; nested cells do
  * not allocate another filtered backing.
  *
- * ── iOS-spring-on-controls cross-ref (C/M cross-ref) ────────────────
- * The momentum-gated press squish (the control's "lift up on touch, quiet at
- * rest" register — scale toward `--scale-press-dock` / `--scale-press-sm`) is
- * the SPRING half of one Liquid Glass behaviour the rim/specular folds here are
- * the MATERIAL half of. The spring wiring is OWNED by the dock-motion arm
- * (velocity continuity) and the slider arm; it is cross-
- * referenced here and authored there, not re-derived. See
- * `src/components/dock/README.md` for the canonical discipline.
+ * A press on a control shows in its fill. See `src/components/dock/README.md` for the canonical discipline.
  *
  * ── Thin @import ROOT (cohesion-aware carve) ───────────────────────────────
  * The glass rule body is split across cohesive `glass/*.css` partials (each

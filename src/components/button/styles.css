@@ -30,7 +30,7 @@
    does not transpose — a pad that halved under 768px while the stadium held set the
    label into the curve. The text arm keeps the bare residue; the icon arm keeps no pad.
    Fills read `--fill-hover` / `--fill-selected`, the edge
-   reads `--ink-perimeter`, the press reads `--scale-press-sm`, the tone reads
+   reads `--ink-perimeter`, the tone reads
    `--feedback-tone-strength` — the same knob a destructive ~~Alert~~ Toast reads
    [2026-08-08 · BK #33: Alert stopped composing `.feedback-tone` under R-3 and now
    spends its tone on ink alone, so Toast is the register's one remaining plate
@@ -52,9 +52,12 @@
         --button-quiet-ink: var(--muted-foreground);
         --button-ink: var(--_button-plate-ink, var(--button-tone));
         --button-edge: transparent;
-        /* The glass plate's hover step toward the foreground; a press doubles it. */
+        /* The glass plate's hover step toward the foreground, and the layer a press lays over
+           it, which takes the plate as far again. */
         --_button-hover-step: 12%;
         --_button-step-ink: var(--foreground);
+        --_press: 14%;
+        --_press-ink: var(--_button-step-ink);
         /* 1 while the Button is on or open: a hover and a press step from there. */
         --_button-lit: 0;
         /* Alpha a light plate gains while hovered, on top of that step. The plate is the
@@ -66,8 +69,7 @@
         --_button-tone-weight: 1;
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
            the words, the edge, the lift and its opacity on the control clock and the ring
-           on its own, so a hover, a press, a toggle and a disabled state fade there. No
-           scale. */
+           on its own, so a hover, a press, a toggle and a disabled state fade there. */
         --_transition-reduced:
             opacity var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
@@ -106,24 +108,13 @@
         appearance: none;
         touch-action: manipulation;
         user-select: none;
-        scale: 1;
-        --scale-press: var(--scale-press-sm);
-        /* THE MERGED LIST, AUTHORED RATHER THAN ACCIDENTAL. `transition` is a
-           shorthand, and `.tap-squish` (utilities) declares one at (0,1,0) too, so the
-           later import replaces the whole list. `.button` is imported after it, so it
-           declares the coherent set ONCE and wins deliberately, mirroring `.tap-squish`'s
-           legs so a library-wide re-point of either clock flows through here unchanged.
-           Deleting the `scale` leg from the loser (the other candidate cure) resurrects
-           nothing — it leaves `scale` with no transition on every `.tap-squish` consumer
-           in the library. */
         transition:
             background-color var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             color var(--engage-control-engage-release) var(--ease-standard),
             opacity var(--engage-control-engage-release) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard),
-            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+            outline-color var(--duration-instant) var(--ease-standard);
     }
 
     /* An Avatar, an icon or a picture stands in the block pad, so it grows no Button of one row.
@@ -138,14 +129,6 @@
        ToggleGroup item that is off does. In dark the plain one reads 4.9:1 and up. */
     .button:where(:not(.dark *)) {
         --button-quiet-ink: var(--muted-foreground-strong);
-    }
-
-    /* While script writes a press's `scale`, on every frame, the scale leg leaves the
-       list: with it the paint chased the spring and trailed the release. The press starts
-       from the scale the Button is drawn at, and the leg is back the frame script stops,
-       so a site's own `scale` eases in and out around a press. */
-    .button[data-pressing] {
-        transition-property: background-color, border-color, box-shadow, color, opacity, outline-color;
     }
 
     /* A glass Button is a positioned box, so a part placed absolutely inside it
@@ -338,6 +321,7 @@
     :where(.dark) .button {
         --_button-ink-end: white;
         --_button-hover-step: 8%;
+        --_press: 9%;
         --_button-hover-rung: 0;
     }
 
@@ -436,24 +420,27 @@
         }
     }
 
-    /* The press answers on EVERY carrier, not only the glass ones: the glass arms take
-       the squish (and under reduced motion the fill step below), the quiet arm steps its
-       fill from the transient rung to the persistent one, the text arm gains the
-       transient fill under its accent. One drive, three carriers. A held quiet Button's
-       words take the ink a hover gives them, which a touch has no hover to set. */
-    .button[data-emphasis="quiet"]:active:not(:disabled, [aria-disabled="true"]) {
+    /* A press is a layer over the fill (`--_press`, utilities/base.css), by pointer or by key
+       (`data-press`, composables/motion/engage/engageMarks.ts), and under it a Button holds
+       its hover's fill and ink, which a touch has no hover to set. A site that paints a Button
+       itself keeps the press. The layer takes a glass plate as far again as its hover did, a
+       quiet Button from the transient fill to the persistent one, and a text one to the
+       transient one. */
+    .button[data-emphasis="quiet"] {
+        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-hover)) * 100%);
+        --_press-ink: var(--button-tone);
+    }
+
+    .button[data-emphasis="text"] {
+        --_press: calc(var(--fill-hover) * 100%);
+        --_press-ink: var(--button-accent);
+    }
+
+    .button[data-emphasis="quiet"]:is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
         --button-ink: var(--_button-tone-ink, var(--button-tone));
         background: color-mix(
             in oklab,
-            var(--button-tone) calc(var(--fill-selected) * 100%),
-            transparent
-        );
-    }
-
-    .button[data-emphasis="text"]:active:not(:disabled, [aria-disabled="true"]) {
-        background: color-mix(
-            in oklab,
-            var(--button-accent) calc(var(--fill-hover) * 100%),
+            var(--button-tone) calc(var(--fill-hover) * 100%),
             transparent
         );
     }
@@ -466,6 +453,7 @@
        forced colours the fill paints as the page, and the on mark is the 2px Highlight
        edge every pressed control takes (styles/accessibility.css). */
     .button[data-emphasis="quiet"][aria-pressed="true"]:not([data-loading]) {
+        --_press: calc((var(--fill-selected) - var(--fill-hover)) / (1 - var(--fill-selected) - var(--fill-hover)) * 100%);
         background: color-mix(
             in oklab,
             var(--button-tone) calc(var(--fill-selected) * 100%),
@@ -495,55 +483,51 @@
         }
     }
 
-    .button[data-emphasis="quiet"][aria-pressed="true"]:active:not(
+    .button[data-emphasis="quiet"][aria-pressed="true"]:is(:active, [data-press]):not(
             :disabled,
             [aria-disabled="true"],
             [data-loading]
         ) {
         background: color-mix(
             in oklab,
-            var(--button-tone) calc(2 * var(--fill-selected) * 100%),
+            var(--button-tone) calc((var(--fill-selected) + var(--fill-hover)) * 100%),
             transparent
         );
     }
 
-    /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
-       scale there), so the glass arms show it as a fill step past the hover, twice the
-       hover's: a coarse pointer has no hover, and a smaller step reads 1.6 to 2.4 in
-       oklab past one, under what an eye takes for a press. */
-    @media (prefers-reduced-motion: reduce) {
-        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
-                :disabled,
-                [aria-disabled="true"]
-            ) {
-            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--_button-hover-rung));
-            background-color: color-mix(
-                in oklab,
-                var(--glass-capsule-rest),
-                var(--_button-step-ink) calc((var(--_button-lit) + 2) * var(--_button-hover-step))
-            );
-        }
+    /* The glass arms hold the hover's step under a press, and the layer takes as much again: a
+       smaller step reads 1.6 to 2.4 in oklab past a hover, under what an eye takes for a press. */
+    .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):is(:active, [data-press]):not(
+            :disabled,
+            [aria-disabled="true"]
+        ) {
+        --glass-veil-rung: calc(var(--glass-veil-rest) + var(--_button-hover-rung));
+        background-color: color-mix(
+            in oklab,
+            var(--glass-capsule-rest),
+            var(--_button-step-ink) calc((var(--_button-lit) + 1) * var(--_button-hover-step))
+        );
+    }
 
-        /* A destructive glass Button's words step with its plate. Held down, the words at
-           the hover's ink read 4.0:1 on the stepped plate in dark and 4.1:1 on a light
-           card, so they take an ink measured on that plate: in dark the red 85% of the way
-           to the page's ink, in light the page's ink 45% of the way to black. Both read
-           4.7:1 and up held down on the page, a card and a glass pane. The step tweens
-           on the colour leg, and on a coarse pointer, which has no hover, it is the only
-           one the words take. */
-        .button[data-tone="destructive"]:is(
-                [data-emphasis="primary"],
-                [data-emphasis="secondary"]
-            ):active:not(:disabled, [aria-disabled="true"]) {
-            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);
-        }
+    /* A destructive glass Button's words step with its plate. Held down, the words at
+       the hover's ink read 4.0:1 on the stepped plate in dark and 4.1:1 on a light
+       card, so they take an ink measured on that plate: in dark the red 85% of the way
+       to the page's ink, in light the page's ink 45% of the way to black. Both read
+       4.7:1 and up held down on the page, a card and a glass pane. The step tweens
+       on the colour leg, and on a coarse pointer, which has no hover, it is the only
+       one the words take. */
+    .button[data-tone="destructive"]:is(
+            [data-emphasis="primary"],
+            [data-emphasis="secondary"]
+        ):is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
+        --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);
+    }
 
-        .button[data-tone="destructive"]:is(
-                [data-emphasis="primary"],
-                [data-emphasis="secondary"]
-            ):not(.dark *):active:not(:disabled, [aria-disabled="true"]) {
-            --_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);
-        }
+    .button[data-tone="destructive"]:is(
+            [data-emphasis="primary"],
+            [data-emphasis="secondary"]
+        ):not(.dark *):is(:active, [data-press]):not(:disabled, [aria-disabled="true"]) {
+        --_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);
     }
 
     /* A secondary or red Button that is on takes its firmest words, since a pointer and a press

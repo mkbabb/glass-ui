@@ -8,7 +8,6 @@ import {
     SPRING_PRESETS,
     springPreset,
     useSpring,
-    useLiquidPress,
     useElementMorph,
 } from "@mkbabb/glass-ui/motion";
 ```

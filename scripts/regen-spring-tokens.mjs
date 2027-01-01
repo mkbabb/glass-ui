@@ -313,8 +313,7 @@ export function generateArrivalDurationBlock() {
 
 // BG.W-LIQUID-WEIGHT-DEFAULT (F5.2) — the interactive-spatial transition DEFAULT.
 //
-// `--transition-liquid-spatial` is the curve the base interactive-atom recipes
-// (`.interactive-item` / `.tap-squish` / the `btn-interactive` @utility) read on their
+// `--transition-liquid-spatial` is the curve a small part's own change reads (a checked mark, a tab's lens) on its
 // SPATIAL (scale/translate/rotate) leg, so weight is a property of the transition
 // VOCABULARY — not a per-site `--motion-weight` checklist. It is spring-DERIVED: an
 // alias to the canon interactive scale register (the §6 motion canon's ONE

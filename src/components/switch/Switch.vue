@@ -74,7 +74,7 @@ const { invalid } = useFormParticipation<boolean>({
         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
         :model-value="checked"
         :disabled="props.disabled || fieldsetDisabled"
-        :class="cn('switch control-bit tap-squish', props.class)"
+        :class="cn('switch control-bit', props.class)"
         @update:model-value="set($event as boolean)"
     >
         <span class="control-bit__face" aria-hidden="true">

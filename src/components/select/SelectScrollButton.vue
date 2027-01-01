@@ -33,7 +33,7 @@ const forwardedAttrs = computed(() => fixedHostAttrs(attrs));
 
 const rootClass = computed(() =>
     cn(
-        "flex min-h-11 cursor-default items-center justify-center",
+        "select-scroll-button flex min-h-11 cursor-default items-center justify-center",
         props.class,
     ),
 );

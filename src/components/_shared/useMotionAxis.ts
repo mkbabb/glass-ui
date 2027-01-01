@@ -13,7 +13,7 @@
 //              zero-delta at default, the no-op floor: no `data-motion` attr, no
 //              `--motion-weight` write).
 //   reduced  — `armed === false` (JS gesture physics degrade to their CSS floor:
-//              press = the `.tap-squish` `:active` carve; drag = discrete snap, no
+//              press = its tone; drag = discrete snap, no
 //              squish — the SAME visual state PRM produces, no second degrade path).
 //              Binds `data-motion="reduced"` (the F5.2 two-door calm selector hooks
 //              it; the attribute and CSS recipe form one contract).

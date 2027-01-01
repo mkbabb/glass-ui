@@ -386,17 +386,13 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
     });
 
     it("the shared interactive seat no longer runs its light on a generic duration", () => {
-        // THE DEFECT THIS ROW CURED, held as a regression lock. `.interactive-item` and
-        // `.tap-squish` are the two recipes most of the library composes; both ran
-        // every light leg on `--duration-fast` (0.2s) while publishing a 150ms
-        // acknowledge budget, so the shared answer sat outside its own budget
-        // everywhere it painted.
+        // `.interactive-item` is the recipe most of the library's rows compose. A light leg
+        // on `--duration-fast` (0.2s) sits outside the 150ms acknowledge budget it
+        // publishes.
         const base = decomment(BASE);
-        for (const rule of [".interactive-item {", ".tap-squish {"]) {
-            const block = braceBlock(base, base.indexOf(rule));
-            expect(block).toContain("--engage-control-engage-release");
-            expect(block).not.toContain("background-color var(--duration-fast)");
-        }
+        const block = braceBlock(base, base.indexOf(".interactive-item {"));
+        expect(block).toContain("--engage-control-engage-release");
+        expect(block).not.toContain("background-color var(--duration-fast)");
     });
 
     it("the asymmetry is carried by which rule owns which clock", () => {
@@ -455,33 +451,11 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
 });
 
 describe("G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal parity", () => {
-    it("the shared press rung retires its transform and keeps its light", () => {
-        // TERMINAL PARITY, precisely: under PRM the press still ARRIVES at its pressed
-        // state — the acknowledgement becomes the light channel alone rather than the
-        // squish. The bound that actually holds here is stated at the recipe: the press
-        // has no `:active` light clock of its own, so its answer runs on the RELEASE
-        // leg, which is deliberately OUTSIDE the acknowledge window. Wiring the press
-        // envelope to close that is the press row's cut, not this one's.
+    it("the shared press is a layer that fades, the same in either motion setting", () => {
         const base = decomment(BASE);
-        const prm = braceBlock(base, base.indexOf("@media (prefers-reduced-motion: reduce)"));
-        expect(prm).toContain(".tap-squish:not([data-press-armed]):active");
-        expect(prm).toContain("scale: 1;");
-    });
-
-    it("the PRM arm retires the SPATIAL leg and nothing else", () => {
-        // A PRM arm that also reset a light property, or the transition itself, would
-        // leave a reduced-motion user with NO acknowledgement at all — suppressing
-        // motion may not remove the state report. (The no-resurrection direction is
-        // gated separately by `prm-no-resurrection.test.ts`; this is no-erasure.)
-        //
-        // The slice is BRACE-MATCHED, not run to EOF, and the assertion is one that can
-        // actually fire: `not.toContain("background-color: none")` names a string that
-        // is not valid CSS and appears nowhere, so it holds for every possible file.
-        const base = decomment(BASE);
-        const prm = braceBlock(base, base.indexOf("@media (prefers-reduced-motion: reduce)"));
-        const touched = [...prm.matchAll(/(?:^|[{;])\s*([a-z][a-z-]*)\s*:/g)].map((m) => m[1]);
-        expect(touched.length).toBeGreaterThan(0);
-        for (const property of touched) expect(property).toBe("scale");
+        const press = braceBlock(base, base.indexOf("&:where(:active, [data-press])"));
+        expect(press).toContain("opacity: 1;");
+        expect(base).not.toMatch(/(?:^|[\s{;])scale\s*:/);
     });
 
     it("the pointer-fine rung is guarded at BOTH shared seats, by containment", () => {
@@ -494,8 +468,7 @@ describe("G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal 
 
         // The menu row is the rule that actually paints the hover fill and lift on all
         // six consumers (0-3-0, later import). Left unguarded, the coarse-pointer latch
-        // the base.css guard exists to prevent stays fully live, and NONE of the six
-        // composes `.tap-squish`, so the press rung is not their touch answer either.
+        // the base.css guard exists to prevent stays fully live.
         const menu = decomment(MENU);
         const menuGuard = braceBlock(menu, menu.indexOf("@media (hover: hover)"));
         expect(menuGuard).toContain(".glass-menu-row:hover");

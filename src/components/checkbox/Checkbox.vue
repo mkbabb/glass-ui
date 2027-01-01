@@ -65,7 +65,7 @@ const { invalid } = useFormParticipation<CheckedState>({
         :model-value="value"
         :disabled="props.disabled || fieldsetDisabled"
         data-slot="checkbox"
-        class="checkbox control-bit tap-squish"
+        class="checkbox control-bit"
         :class="props.class"
         @update:model-value="set($event as CheckedState)"
     >

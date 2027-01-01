@@ -68,17 +68,4 @@
        SWITCHER (`DockLayerGroup.vue:270`, with `.glass-drag-grabbable` at :230) and its
        rules live in `src/styles/utilities/drag.css`. That is the switcher's drag,
        not dock-item drag, and it is out of this strike's scope and out of the fence. */
-
-    /* The dock controls are ~40px tiles, a fraction of a card's plate, so the global
-       36% specular radius would fill the tile. The still state light a selected or
-       expanded control carries (glass/material.css) reads the tighter
-       `--dock-control-specular-size` (22%, tokens/sizing.css) instead. */
-    :where(
-        .dock-icon-button,
-        .dock-tab-button,
-        .dock-select-trigger,
-        .dock-dropdown-trigger
-    ) {
-        --glass-specular-size: var(--dock-control-specular-size, 22%);
-    }
 }

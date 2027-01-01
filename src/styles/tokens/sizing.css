@@ -245,10 +245,6 @@
     --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 12%, transparent);
     --dock-control-active-bg: color-mix(in oklab, var(--foreground) 16%, transparent);
 
-    /* A 40px dock tile is a fraction of a card's plate, so the global 36% specular
-       would fill it. The state light on a selected tile reads 22% instead. */
-    --dock-control-specular-size: 22%;
-
     /* The layer switcher is a HAIRLINE register, not a fused tinted gutter: the
        switcher box paints no fill, and `--dock-hairline` is the only visible switcher
        edge. The hover/active affordance stays a translucent GLASS tint — the accent
@@ -292,7 +288,7 @@
         0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
 
     /* The press DARKEN — a tier BELOW resting, read on `:active` alongside the
-       scale-press so a press lands a brief glass-darken rather than scaling alone. */
+       scale-press so the dock's press lands a brief glass-darken rather than scaling alone. */
     --dock-control-press-bg: color-mix(in oklab, var(--foreground) 18%, transparent);
 
     /* Dock touch-target floor. The base tracks the desktop default; the

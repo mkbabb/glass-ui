@@ -800,26 +800,17 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
         reduced.unmount();
     });
 
-    it("answers a press on the house register rather than a minted rung", () => {
+    it("answers a press in tone, at one size", () => {
         const wrapper = mountPicker();
         const handle = wrapper.get('[data-slot="easing-handles"] [role="slider"]');
-        // The register is COMPOSED: `--scale-press` on the `--spring-press` clock and
-        // the transform-origin all arrive from `.tap-squish`.
-        expect(handle.classes()).toContain("tap-squish");
-        // An SVG element transforms about the VIEW BOX by default, so `.tap-squish`'s
-        // `center center` would squish the handle toward the middle of the plot.
-        expect(handle.classes()).toContain("[transform-box:fill-box]");
-        // A pointer-captured drag suppresses `:active`, so the house's "JS owns the
-        // scale" marker is stamped and the drag state is the press truth.
-        expect(handle.attributes("data-press-armed")).toBe("");
+        // A pointer-captured drag suppresses `:active`, so the drag state is the press.
         expect(handle.classes()).toContain("cursor-grab");
+        expect(handle.classes()).toContain("fill-foreground");
         wrapper.unmount();
 
         const picker = source("EasingPicker.vue");
-        expect(picker).toContain("scale-(--scale-press)");
-        expect(picker).toContain("cursor-grabbing");
-        // No lane-local press depth: the rung is reached by name or not at all.
-        expect(picker).not.toMatch(/scale-\[[\d.]+\]/);
+        expect(picker).toContain("cursor-grabbing fill-foreground/70");
+        expect(picker).not.toMatch(/['" ]scale-/);
     });
 });
 

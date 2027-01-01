@@ -1,20 +1,10 @@
-// BB.W-BUTTON-GLASS — the lit glass button: more glass AND more legible at once,
-// springs alive under the press, the gleam tracks. The π BINDING readback.
-//
-// The device-free source gate (proof:button-glass) asserts the SOURCE truths (the
-// hover/active fills re-pointed onto the element-level oklab tint, the useSpringPress→
-// useLiquidFlex squish composed, the useSpecularTracking leaf consumed, the
-// .glass-refract opt-in, the calm-CTA fence). This spec is the BINDING VISUAL TRUTH
-// (BB inv-4) — the source-green/visually-broken gap the AZ close-class forbids. It
-// proves, on the real demo in BOTH modes:
+// The glass Button, painted, on the demo in both modes:
 //
 //   (a) AA-OVER-BRIGHT — a hovered/active glass button over a SYNTHETIC-WHITE worst-
 //       case plate (with the declared `--glass-backdrop: light` bucket — the standalone
 //       button self-darken path) resolves a foreground/background contrast ≥ 4.5:1 (the
 //       AA floor — the "both at once" proven: glassmorphism up, legibility up). The
 //       lit fill carries the W55 darken because the oklab-tinted pair reaches it.
-//   (c) GLEAM TRACKS — a pointermove writes `--mouse-x`/`--mouse-y` off the centred
-//       50% (the dead-centre static fallback fixed — the gleam slides toward the pointer).
 //   (d) REFRACT DEGRADE — a `:liquid` button paints a real backdrop-filter blur base
 //       (the off-Chromium floor — never a broken `url()` ref that erases the surface).
 //   (e) CALM-CTA — at /display/buttons there are ZERO `✦` sparkle glyphs + ZERO
@@ -126,45 +116,6 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
                 fullPage: true,
             });
         }
-    });
-
-    test("(c) GLEAM TRACKS — a pointermove writes --mouse-x/--mouse-y off the centred 50%", async ({
-        page,
-    }) => {
-        await page.goto(BUTTONS_ROUTE);
-        await page.waitForLoadState("networkidle");
-        await setScheme(page, "light");
-
-        const btn = page
-            .locator('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]')
-            .first();
-        if ((await btn.count()) > 0) {
-            const box = await btn.first().boundingBox();
-            if (box) {
-                // Move toward the left edge (≠ centre) and read the host write.
-                await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.3);
-                await page.waitForTimeout(60);
-                const mouse = await btn.first().evaluate((el) => {
-                    const s = (el as HTMLElement).style;
-                    return {
-                        x: s.getPropertyValue("--mouse-x"),
-                        y: s.getPropertyValue("--mouse-y"),
-                    };
-                });
-                // the leaf wrote a non-centred position (the gleam tracks, not frozen at 50%).
-                if (mouse.x) {
-                    const x = parseFloat(mouse.x);
-                    expect(
-                        Number.isNaN(x) ? 50 : x,
-                        `--mouse-x (${mouse.x}) moved off the centred 50% fallback`,
-                    ).toBeLessThan(50);
-                }
-            }
-        }
-        await page.screenshot({
-            path: resolve(VISUAL_DIR, "W-BUTTON-GLASS-gleam-light.png"),
-            fullPage: true,
-        });
     });
 
     test("(d) REFRACT DEGRADE — the glass button paints a real blur base (no broken ref)", async ({

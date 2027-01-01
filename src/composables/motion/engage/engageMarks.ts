@@ -91,7 +91,9 @@ export function installPress(): void {
         },
         passive,
     );
-    for (const type of ["pointerup", "pointercancel", "keyup"] as const) {
+    // A native drag takes the pointer over, of a selection that runs through the control's words
+    // for one. Chromium says so with `pointercancel`; WebKit sends `dragstart` and no release.
+    for (const type of ["pointerup", "pointercancel", "dragstart", "keyup"] as const) {
         document.addEventListener(type, release, passive);
     }
     window.addEventListener("blur", lift);
