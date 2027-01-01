@@ -686,14 +686,18 @@ watch([contentAnchorEl, edge], ([anchor, at], _, onCleanup) => {
     window.addEventListener("resize", readNextFrame);
     view?.addEventListener("resize", readNextFrame);
     view?.addEventListener("scroll", readNextFrame);
-    const crossing = new IntersectionObserver(readOpen, { rootMargin: EDGE_STRIP[at] });
-    crossing.observe(el);
+    // jsdom, where a site's own tests open a sheet, has no IntersectionObserver.
+    const crossing =
+        typeof IntersectionObserver === "undefined"
+            ? null
+            : new IntersectionObserver(readOpen, { rootMargin: EDGE_STRIP[at] });
+    crossing?.observe(el);
     onCleanup(() => {
         cancelAnimationFrame(frame);
         window.removeEventListener("resize", readNextFrame);
         view?.removeEventListener("resize", readNextFrame);
         view?.removeEventListener("scroll", readNextFrame);
-        crossing.disconnect();
+        crossing?.disconnect();
     });
 });
 

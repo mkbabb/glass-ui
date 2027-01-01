@@ -39,3 +39,17 @@ it.each(["end", "bottom"] as const)("a %s Sheet mounted open under Reduce Motion
     expect(thrown).toEqual([]);
     w.unmount();
 });
+
+it("a Sheet opens where there is no IntersectionObserver, as in a site's tests in jsdom", async () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warns = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const w = mount(
+        { render: () => h(Dialog, { open: true }, () => h(SheetContent, null, () => h(DialogTitle, () => "Layers"))) },
+        { attachTo: document.body, global: { stubs: { teleport: false } } },
+    );
+    for (let i = 0; i < 4; i++) await nextTick();
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
+    expect([...errors.mock.calls, ...warns.mock.calls].flat().map(String).filter((m) => /IntersectionObserver|Unhandled error/.test(m))).toEqual([]);
+    w.unmount();
+});
