@@ -105,17 +105,14 @@ it.each<[string, Which, string[], string, Step[]]>([
     await follow([{ at: 0, seats: from, chosen: first, called: {} }], which);
     const { step, off, cut, mark, longer, scrolled } = await follow(steps, which);
     console.log(_, Math.round(step), off, cut, mark, longer, scrolled.map(Math.round).join(" "));
-    // With no seat changed the travel is the browser's own glide. WebKit's, turned back, is read still for two or
-    // three frames and then where it had got to: 40 px on, or 72 on a busy machine.
-    const glides = !steps.some((step) => step.seats || step.called);
-    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : glides && engineName === "webkit" ? 100 : 50);
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : 50);
     // A side dock that shows two places has no middle one: its chosen place rests half a place from it.
     expect(off).toBeLessThan(which === "tall" ? 24.5 : 1.5);
     expect(cut).toBeLessThan(1);
     // The chosen mark goes with its seat, and is on it as it lands.
     if (steps.some((step) => step.chosen)) expect(mark).toBeLessThan(2);
-    // The mark makes the row no longer, where no seat does.
-    if (glides) expect(longer).toBe(0);
+    // The mark makes the row no longer.
+    expect(longer).toBe(0);
     expect(threw).toEqual([]);
 }, 30_000);
 
@@ -132,15 +129,22 @@ it.each<[string, Step[], Step[]]>([
     await follow([{ at: 0, open: false }], "fold");
 }, 30_000);
 
-it.each<[string, Step]>([
+it.each<[string, Step, boolean?]>([
     ["one seat joins first", { at: 0, seats: ["Budget", ...every] }],
+    ["the same, after a wheel against its start", { at: 0, seats: ["Budget", ...every] }, true],
     ["it has less height", { at: 0, room: 200 }],
-])("a side dock that has opened keeps its chosen seat whole: %s", async (_, change) => {
+])("a side dock that has opened keeps its chosen seat whole: %s", async (_, change, wheels) => {
     await follow([{ at: 0, seats: every, chosen: "Inbox", called: {}, room: 260, open: true }], "fold");
     // Folded on its first seats, it opens with the chosen one at its foot, and rests there.
     await follow([{ at: 0, open: false }, { at: 700, chosen: "Notes" }], "fold");
     const before = await follow([{ at: 0, open: true }], "fold");
+    if (wheels) {
+        await page.mouse.move(...(await onRun("fold")));
+        await page.mouse.wheel(0, -40);
+        await page.waitForTimeout(250);
+    }
     const { step, cut, scrolled } = await follow([change], "fold");
+    await page.mouse.move(700, 800);
     console.log(_, before.scrolled.join(" "), Math.round(step), cut, scrolled.join(" "));
     expect(before.cut).toBeLessThan(1);
     expect(cut).toBeLessThan(1);

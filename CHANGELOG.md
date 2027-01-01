@@ -18,6 +18,20 @@ Nine sites were moved to rc.1 in copies. This is what they found, cured, and two
   which cut it. Another place chosen and the first again within a frame left the row at the other.
 - **A place that is renamed in a row that scrolls moves the ones beside it there, not in one frame.** Renamed as the
   row travelled, it could leave the row up to 69 px off the chosen place.
+- **A dock's row and its chosen plate move as one.** Press a place two along in a row that scrolls and both go on the
+  dock's spring and land together, in about a quarter of a second. The row used to be there in 0.1s with the plate behind it. A
+  finger, a wheel or a second choice on the way takes the row from where it is drawn.
+- **The plate is a circle all the way between two icons.** It stretched to a pill. Between words it goes from one's
+  width to the other's.
+- **A row longer than its dock rolls in as the dock opens**, from further along it, so you see that there is more. Not
+  under Reduce Motion, nor where every place shows.
+- **A lifted plate stays inside the dock**, 52px in a dock of 60, with no line round it and no stretch. It stood 6px past it with a
+  bright line.
+- **The chosen place's icon is a little larger and the others a little smaller**: 1.06 and 0.9 of their size, and one
+  gives to 0.94 under a finger. `--dock-sign-chosen`, `--dock-sign-rest` and `--dock-sign-press` set them.
+- **A row of icons right to left shows whole places.** It was cut at its edge.
+- **A wheel against the end of a side dock moves nothing and changes nothing.** A place that joined afterwards could
+  cut the chosen one.
 - **Places put in another order travel there.** In a side dock, and between words of one length, they changed places in
   one frame.
 - **A side dock that opens moves no place in one frame.** Where another was chosen while it was folded, it jumped by a
@@ -77,8 +91,8 @@ The dock is drawn again. MIGRATION.md's _The dock_ moves a site, and lists every
   gets, on the browser's own animation clock; the dock's box takes its new size once. Turned round
   part way, it goes on from where it is drawn. The capsule parts from the dock through a neck and
   joins it the same way, and its icons fade where they stand.
-- **The lens.** Press the chosen place, or press any place and slide: the mark lifts 6px past the
-  bar, shows what it covers 1.15 times larger, follows the hand and presses the place it lands on,
+- **The lens.** Press the chosen place, or press any place and slide: the mark grows a
+  little inside the dock, shows what it covers 1.15 times larger, follows the hand and presses the place it lands on,
   once. It is on by default; `:lens="false"` turns it off. It needs `aria-current` on the seat of
   the page you are on.
 - **The chosen seat** is a soft fill of the ink. Its word and icon take the full ink and a heavier

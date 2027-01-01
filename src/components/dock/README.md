@@ -176,8 +176,10 @@ the page) and when the dock changes size, unless the reader has scrolled away fr
 The run takes no room at its ends: at either end it rests flush on its end seat, whole,
 with no empty glass beside it. A key brings the seat it focuses to the middle, as does a
 press on a seat the run cuts, and a swipe or a wheel stops on the seat nearest the
-middle, or flush at an end. With no current seat it opens at its start. The run glides on
-the dock spring.
+middle, or flush at an end. With no current seat it opens at its start. The seats travel on
+the dock spring with the chosen mark, and both land together: the offset is written once, as
+they set out. As the dock opens, a run longer than its room comes in from as much as its own
+length further along and rolls to its rest, so it shows that it goes on.
 
 Where the run's seats are all one size and do not fit, it shows a whole number of them
 and the dock is only as long as what it shows, so no empty glass sits beside an end seat.
@@ -284,10 +286,13 @@ orientations. To move a dock as it opens, write the place it lands on its `expan
 - A navigation run marks its destination with `aria-current` (a `RouterLink` sets it) on
   a seat: a child of the run, or a declared seat (`data-glass-dock-seat`, which
   `DockControl` carries) anywhere in the run, or an element inside one.
-  The dock then carries one soft mark between controls on the dock spring, a drop that
-  stretches along its way and settles; a control inside its own scrolling strip keeps its own selected fill,
+  The dock then carries one soft mark between controls on the dock spring, a circle between
+  two icons and as wide as its word between words; a control inside its own scrolling strip keeps its own selected fill,
   and a composite that is not a declared seat, such as `PagerDots`, keeps its own
   marker on its current item.
+- An icon that is a place is drawn at `--dock-sign-rest` (0.9) of its size, the chosen one at
+  `--dock-sign-chosen` (1.06), and one under a finger at `--dock-sign-press` (0.94) of that.
+  The seat's box keeps its size. Set all three to 1 for icons of one size.
 - A word toggle, whose state shows in no glyph, passes `active` beside `aria-pressed`, so it
   is marked while on.
 - A `ScrollProgressRim edge="border"` in the `persistent` slot draws progress on the

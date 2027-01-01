@@ -48,6 +48,9 @@ export interface LensOptions {
     copies: () => HTMLElement[];
     vertical: () => boolean;
     on: () => boolean;
+    /** It stays inside the bar, half its room clear of the edge, and as long as the place it is on.
+     *  Without it, it stands out past the bar and is longer while it is fast. */
+    inside?: boolean;
     /** Whether the lens is drawn at rest, or only while it is up. */
     rests: boolean;
     /** The row's own scroller, while it hides something. */
@@ -71,6 +74,8 @@ export interface Lens {
     idle(): boolean;
     attach(host: HTMLElement): () => void;
     stop(): void;
+    /** The row's scroller was scrolled by script: the lens goes with it in this frame. */
+    carry(): void;
     /** What holds it is unmounted: a lens in the air stays as it is drawn, and goes with that. */
     unmount(): void;
 }
@@ -229,7 +234,7 @@ export function createLens(o: LensOptions): Lens {
         const b = bar.getBoundingClientRect();
         high = (i ? rects[0]!.width : rects[0]!.height) / z;
         const gap = Math.max(0, Math.min(i ? all[0]! - b.left : all[1]! - b.top, i ? b.right - all[2]! : b.bottom - all[3]!) / z);
-        grow = lifts ? Math.min(gap + OUT, room(lens, all, z)) : 0;
+        grow = lifts ? Math.min(o.inside ? gap / 2 : gap + OUT, room(lens, all, z)) : 0;
         const styles = getComputedStyle(lens);
         const left = (Number.parseFloat(styles.left) || 0) + (all[0]! - was.left) / z - grow;
         const top = (Number.parseFloat(styles.top) || 0) + (all[1]! - was.top) / z - grow;
@@ -266,10 +271,11 @@ export function createLens(o: LensOptions): Lens {
         return Math.max(0, least / z);
     }
 
+    const drawnAt = (t: Travel | null) => (o.inside ? t?.now("lens") : t?.drop("lens"));
     /** Take it out of the air where it is drawn, and lay it again with `lifts` room. */
     function take(lifts = true): Box | null {
         const now = travel?.now("lens");
-        const drop = travel?.drop("lens");
+        const drop = drawnAt(travel);
         const [i, was] = [k(), boxes[0]];
         let [at, v] = [box, [0, 0, 0, 0]];
         if (travel && now && drop) {
@@ -412,7 +418,7 @@ export function createLens(o: LensOptions): Lens {
             // The stretch it had in the hand goes as the flight's own comes.
             ["trail", { from: [trail], to: [0] }],
         ]);
-        const drawn = (r: Read): [Box, number] => [stretched(dropOf(r, "lens"), r("trail")[0]!), r("lift")[0]! / 100];
+        const drawn = (r: Read): [Box, number] => [stretched(o.inside ? r("lens") : dropOf(r, "lens"), r("trail")[0]!), r("lift")[0]! / 100];
         const run = (travel = playTravel(courses, [
             ...parts().map((el, n) => ({ el, at: (r: Read) => stand(...drawn(r))[n]! })),
             ...cut.flatMap((el, n) => (boxes[n] ? [{ el, at: (r: Read) => ({ maskSize: beside(boxes[n]!, ...drawn(r)) }) }] : [])),
@@ -566,7 +572,7 @@ export function createLens(o: LensOptions): Lens {
         port.scrollBy({ [i ? "top" : "left"]: between(-PAN, over, PAN), behavior: "instant" });
         carry();
         const left = over - (hand.scrolled - was);
-        return hand.scrolled === was ? 0 : Math.sign(over) * Math.max(0, Math.abs(left) - OUT);
+        return hand.scrolled === was ? 0 : Math.sign(over) * Math.max(0, Math.abs(left) - (o.inside ? 0 : OUT));
     }
     function frame(now: number): void {
         raf = 0;
@@ -595,7 +601,7 @@ export function createLens(o: LensOptions): Lens {
         c -= pan(boxAt(c));
         box = boxAt(c);
         // The rear edge keeps a clock of its own behind the centre.
-        trail = calm ? 0 : between(-LONGER, c - (before + (c - before) * (1 - Math.exp(-ms / LAG))), LONGER);
+        trail = calm || o.inside ? 0 : between(-LONGER, c - (before + (c - before) * (1 - Math.exp(-ms / LAG))), LONGER);
         if (Math.abs(trail) < 0.05) trail = 0;
         draw();
         const done = hand.off === 0 && trail === 0 && (calm || lift === 1) && Math.abs(reach() - mid(box)) < 0.05;
@@ -618,7 +624,7 @@ export function createLens(o: LensOptions): Lens {
         const lens = o.lens();
         if (!lens) return;
         // On the lens where it is drawn, else on a place of a row that shows them all.
-        const live = up || o.rests ? travel?.drop("lens")?.at ?? box : null;
+        const live = up || o.rests ? drawnAt(travel)?.at ?? box : null;
         let inside: boolean;
         if (live) {
             const r = lens.getBoundingClientRect();
@@ -752,6 +758,7 @@ export function createLens(o: LensOptions): Lens {
         rest: () => void nextTick(rest),
         follow,
         idle: () => !hand && !travel && !waits && !leaves,
+        carry,
         attach(host) {
             host.addEventListener("pointerdown", onDown);
             host.addEventListener("dragstart", onDrag);

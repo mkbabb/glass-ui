@@ -13,7 +13,6 @@
 // The dock is laid out where it lands on the first frame. What is read is read there, and the
 // browser plays the rest; at the landing every style written here comes off.
 import { onBeforeUnmount, onMounted, type Ref } from "vue";
-import { OUT } from "../../../composables/motion/morph/lens";
 import { playTravel, REDUCED, shift, type Course, type Part, type Read, type Share, type Travel } from "../../../composables/motion/morph/playTravel";
 import { DOCK_PIECE_SELECTOR, DOCK_SEAT_ATTR } from "../constants";
 import { createDockStill } from "./dockStill";
@@ -62,8 +61,11 @@ export interface DockGlass {
     /** After it: travel there. */
     go(): void;
     /** The run goes to another seat, or a seat's length changed (`sized`): true where the seats
-     *  travel, and now travel there. */
+     *  now travel there. */
     again(sized?: boolean): boolean;
+    /** A hand takes the run: seats on their way to another offset stop where they are drawn, and
+     *  the offset is the one that lays them there. */
+    halt(): void;
     onSettle(cb: () => void): void;
     /** Land now: the reader asked for less motion while it travelled. */
     finish(): void;
@@ -97,6 +99,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     let ghosts: HTMLElement[] = [];
     let armed: Map<HTMLElement, number> | null = null;
     let posture = o.expanded();
+    /** The travel moves the seats and nothing else. */
+    let alone = false;
     /** How far the run was scrolled as the reader last saw it, read before a change is laid. */
     let shownAt = 0;
     let settled: Array<() => void> = [];
@@ -420,6 +424,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const k = axis();
         const courses = new Map<unknown, Course>();
         const parts: Part[] = [];
+        /** A part that goes as its own course does. */
+        const ride = (el: HTMLElement, end: Box): void => void parts.push({ el, at: (r) => shift(r(el)[0]! - end[0], r(el)[1]! - end[1]) });
         const course = (key: unknown, from: { at: readonly number[]; v?: readonly number[] }, end: readonly number[]): void => void courses.set(key, { from: from.at, to: end, v: from.v });
 
         // THE GLASS: every end on the spring, and one outline round where they are.
@@ -431,7 +437,6 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const reach = (i: number, pick: (...x: number[]) => number) => pick(...all.flatMap((key) => [courses.get(key)!.from[i]!, courses.get(key)!.to[i]!]));
         const [l, t] = [reach(0, Math.min) - ROOM, reach(1, Math.min) - ROOM];
         const base = boxOf(root);
-        write(layer, { inset: "auto", left: `${l - base[0]}px`, top: `${t - base[1]}px`, width: `${reach(2, Math.max) + ROOM - l}px`, height: `${reach(3, Math.max) + ROOM - t}px` });
         const cuts = new WeakMap<Read, [string, string]>();
         const cutAt = (r: Read) => {
             if (!cuts.has(r)) cuts.set(r, cut(all.map((key) => r(key) as Box), lined ? r("corner")[0]! : ROUND, l, t));
@@ -477,7 +482,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 if (!from) fade(el, 0, 1, 70, 110);
             } else {
                 course(el, from ?? { at: end }, end);
-                parts.push({ el, at: (r) => shift(r(el)[0]! - end[0], r(el)[1]! - end[1]) });
+                ride(el, end);
                 if (!from) fade(el, 0, 1, 0, 120);
             }
         }
@@ -495,9 +500,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             }
             return b;
         };
-        // A lens in the air stands out past the bar, and lands as the glass does.
-        course("over", { at: [frame.querySelector(".glass-lens[data-drawn]") ? OUT : 0] }, [0]);
-        parts.push({ el: frame, at: (r) => inside(lane(r).map((x, i) => x + (i < 2 ? -1 : 1) * r("over")[0]!), laid, r) });
+        parts.push({ el: frame, at: (r) => inside(lane(r), laid, r) });
         // The face that leaves stands where it was drawn; the other is laid where it lands. A side
         // dock's faces both stand where they are laid.
         for (const el of still.on() ? [] : [o.run.value, o.summary.value]) {
@@ -511,14 +514,26 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 courses.set(el, { from: from.at, to: from.at });
             } else if (active && end) {
                 course(el, !swaps && !reduced && from ? from : { at: end }, end);
-                if (!swaps) parts.push({ el, at: (r) => shift(r(el)[0]! - end[0], r(el)[1]! - end[1]) });
+                if (!swaps) ride(el, end);
             }
         }
         // A side dock's run is where it is laid throughout, and its seats are drawn from there.
         const laidRun = o.run.value && to.boxes.get(o.run.value);
         if (laidRun && !courses.has(o.run.value)) courses.set(o.run.value, { from: laidRun, to: laidRun });
+        // Another place chosen moves the seats alone: glass that stands is not drawn again in every frame.
+        alone = !swaps && !reduced && [...courses.values()].every((c) => c.from.every((x, i) => Math.abs(x - c.to[i]!) < 0.5 && Math.abs(c.v?.[i] ?? 0) < 1));
+        if (alone) parts.length = 0;
+        else write(layer, { inset: "auto", left: `${l - base[0]}px`, top: `${t - base[1]}px`, width: `${reach(2, Math.max) + ROOM - l}px`, height: `${reach(3, Math.max) + ROOM - t}px` });
         // The seats of an open run: what stays glides, what joins or leaves fades where it stands.
         if (open && !swaps) changeSeats(was, to, boxWas, course, parts, reduced);
+        // A row longer than its room comes in from further along it as the dock opens, and shows that it goes on.
+        const past = open && swaps && !reduced && !still.on() && !shown?.get(o.run.value!) ? o.port.further() : 0;
+        if (past)
+            for (const s of to.seats) {
+                const end = to.boxes.get(s)!;
+                course(s, { at: end.map((x, i) => (i % 2 === k ? x - past : x)) }, end);
+                ride(s, end);
+            }
 
         root.toggleAttribute("data-morphing", swaps || root.hasAttribute("data-morphing"));
         root.setAttribute("data-carried", "");
@@ -614,7 +629,17 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         }
     }
 
-    /** The landing: every style comes off, and the glass is drawn where the dock is laid. */
+    /** The travel is over: what it put in goes, and the glass is drawn where the dock is laid. */
+    function landed(): void {
+        for (const f of passing.splice(0)) f.cancel();
+        for (const g of ghosts.splice(0)) g.remove();
+        o.root.value?.removeAttribute("data-morphing");
+        o.root.value?.removeAttribute("data-carried");
+        o.moving.value = false;
+        if (standing()) still.bringIn();
+        if (o.root.value?.isConnected) rest = read();
+        for (const cb of settled.splice(0)) cb();
+    }
     function land(): void {
         const mine = travel!;
         void Promise.all([...mine.animations, ...fades, ...passing].map((a) => a.finished)).then(
@@ -626,14 +651,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                     return go();
                 }
                 release();
-                for (const f of passing.splice(0)) f.cancel();
-                for (const g of ghosts.splice(0)) g.remove();
-                o.root.value?.removeAttribute("data-morphing");
-                o.root.value?.removeAttribute("data-carried");
-                o.moving.value = false;
-                if (standing()) still.bringIn();
-                if (o.root.value?.isConnected) rest = read();
-                for (const cb of settled.splice(0)) cb();
+                landed();
             },
             () => {},
         );
@@ -672,18 +690,34 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (rest === was) go();
     }
 
-    /** The run goes to another seat while its seats travel: they set out from where they are drawn for
-     *  where that leaves them, with a change of theirs made in the same patch. Under Reduce Motion the
-     *  run goes there itself. `sized`: a seat's length may have changed, at rest or not, and where it
-     *  has they set out the same way. Neither while the dock opens or folds. */
+    /** The run goes to another seat: its seats set out from where they are drawn for where that leaves
+     *  them, with a change of theirs made in the same patch. Under Reduce Motion the run goes there
+     *  itself. `sized`: a seat's length may have changed, and where it has they set out the same way,
+     *  but for a dock that opens or folds. */
     function again(sized = false): boolean {
-        if (!rest || !posture || !o.expanded() || o.root.value!.hasAttribute("data-morphing")) return false;
-        if (sized ? signature(measure()) === signature(rest) : !travel || o.reduced()) return false;
+        if (!rest || !posture || !o.expanded()) return false;
+        if (sized ? o.root.value!.hasAttribute("data-morphing") || signature(measure()) === signature(rest) : !document.timeline || o.reduced()) return false;
         const changed = mo?.takeRecords().length;
         shownAt = o.port.shown();
         go();
         if (changed) watchAgain();
         return true;
+    }
+    function halt(): void {
+        const run = o.run.value;
+        if (!alone || !travel || !rest?.seats.size || !run || passing.length) return;
+        const k = axis();
+        const ways = [...rest.seats].map((s) => {
+            const at = rest!.boxes.get(s)![k]!;
+            return (travel!.now(s)?.at[k] ?? at) - at;
+        });
+        // Places that change their order go each its own way.
+        if (ways.some((x) => Math.abs(x - ways[0]!) > 0.5)) return;
+        release();
+        run[k ? "scrollTop" : "scrollLeft"] = rest.port - ways[0]!;
+        landed();
+        o.port.taken();
+        o.sent();
     }
 
     let ro: ResizeObserver | null = null;
@@ -751,5 +785,5 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
 
     const finish = (): void => [...(travel?.animations ?? []), ...fades, ...passing].forEach((a) => a.finish());
 
-    return { arm, go, again, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
+    return { arm, go, again, halt, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
 }

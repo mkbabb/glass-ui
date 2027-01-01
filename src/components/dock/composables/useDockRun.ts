@@ -65,12 +65,12 @@ export interface UseDockRunOptions {
     capsuleEl?: Ref<HTMLElement | null>;
     /**
      * The run's offset has one writer, the dock's carrier, and the run
-     * says only where it goes and when it holds. `aim` carries the offset to `to` and calls
-     * `land`; `halt` stops it where it paints; `seat` puts it at `to` with no travel;
-     * `travels` says it carries the offset now. While the glass carries the seats, `over` has it
-     * set them out anew for the seat the run now goes to, and is true: the offset is written
-     * once, at its rest, and the seats' own travel is the glide. `over(true)` does so where a
-     * seat's length has changed, carried or not. With no carrier (the composable alone), the
+     * says only where it goes and when it holds. `over` has the glass carry the seats to the one
+     * the run now goes to, and is true: the offset is written once, at its rest, and the seats'
+     * own travel is the glide. `over(true)` does so where a seat's length has changed. Where it is
+     * false (Reduce Motion, a page that plays no animation) `aim` takes the offset to `to` and
+     * calls `land`, and `travels` says it is on its way. `halt` stops either where it paints;
+     * `seat` puts the offset at `to` with no travel. With no carrier (the composable alone), the
      * offset is written at its destination.
      */
     carry?: {
@@ -91,6 +91,8 @@ export interface DockPort {
     rest: (sets: boolean) => void;
     /** The seats are drawn where they were, over the offset as it is now. */
     taken: () => void;
+    /** How much further the run goes past its rest on the current seat, its own length at most; less than 0 where it goes on only the other way. */
+    further: () => number;
 }
 
 export interface UseDockRunReturn {
@@ -374,7 +376,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function pitchOf(run: HTMLElement): number {
         const seats = seatsOf(run);
         if (seats.length < 2) return 0;
-        return extentOf(run, seats[1]!)[0] - extentOf(run, seats[0]!)[0];
+        return Math.abs(extentOf(run, seats[1]!)[0] - extentOf(run, seats[0]!)[0]);
     }
 
     /**
@@ -501,7 +503,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /** End the glide where it is. `hand` gives the snap back; a finger or a wheel that
      *  stopped it keeps the snap held until the run settles (`settle`). */
     function stopGlide(hand = true): void {
-        if (glideSeat) carry?.halt();
+        carry?.halt();
         dropGlide();
         if (hand) holdSnap(runEl.value, false);
     }
@@ -886,7 +888,6 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         holdSnap(run, true);
         const seat = glideSeat && restsOn(glideSeat) ? glideSeat : null;
         const port = isPort(run);
-        if (!port) carry?.halt();
         dropGlide();
         window.clearTimeout(settleTimer);
         settling = holding();
@@ -963,8 +964,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function grip(run: HTMLElement): void {
         const first = !holding();
         if (glideSeat || snapHeld(run)) {
-            stopGlide(false);
             settling = true;
+            stopGlide(false);
             stand = null;
         }
         // Read after the halt is written: the hand's start is where the run then shows.
@@ -1020,8 +1021,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     function onPointerDown(event: PointerEvent): void {
         const run = runEl.value;
-        if (!run || event.pointerType === "touch" || event.button !== 0 || pressing) return;
+        if (!run || event.button !== 0 || pressing) return;
         grip(run);
+        // A finger holds it from its `touchstart`.
+        if (event.pointerType === "touch") return;
         pressing = true;
         for (const type of PRESS_ENDS) window.addEventListener(type, onPressEnd, true);
     }
@@ -1263,19 +1266,20 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (!run || event.ctrlKey) return;
         const delta = vertical() ? event.deltaY : event.deltaX;
         if (delta === 0) return;
-        const pos = scrollPos(run);
         // Right to left a wheel's positive delta still moves the run toward the larger offset.
         const [lo, hi] = rangeOf(run);
         if (lo === hi) return;
-        strayed = true;
         // A wheel on the run's own axis takes it over from a glide: the glide stops where it
         // is, the wheel travels, and the run settles on a seat once it is still.
         if (glideSeat || snapHeld(run)) {
+            settling = true;
             stopGlide(false);
             stand = null;
             settleSoon();
         }
+        const pos = scrollPos(run);
         if ((delta > 0 && pos >= hi - 0.5) || (delta < 0 && pos <= lo + 0.5)) event.preventDefault();
+        else strayed = true;
     }
 
     let mo: MutationObserver | null = null;
@@ -1485,6 +1489,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         },
         taken: () => {
             if (runEl.value) seenPos = scrollPos(runEl.value);
+        },
+        further: () => {
+            const run = runEl.value;
+            const seat = run && (currentSeatOf(run) ?? firstSeatOf(run));
+            if (!seat || !isPort(run)) return 0;
+            const [to, [lo, hi]] = [centreFor(run, seat), rangeOf(run)];
+            const ends = [hi - to, lo - to];
+            const way = (lo < 0 ? ends.reverse() : ends).find((x) => Math.abs(x) >= 1) ?? 0;
+            const port = vertical() ? run.clientHeight : run.clientWidth;
+            return Math.max(-port, Math.min(port, way));
         },
     };
     return { reach, syncRoving, toolbar, controls, port };

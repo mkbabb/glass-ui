@@ -263,6 +263,7 @@ useDockPlaces(dockEl);
    the port scrolls, and the common ancestor the cut-cap timeline scopes to. Reach,
    roving tabindex and the announcement all read the SAME seat list, so they live in
    one composable rather than three that must agree. */
+const scroll = useDockScroll(fullEl, () => orientation.value === "vertical");
 const {
     toolbar,
     controls: controlCount,
@@ -273,7 +274,7 @@ const {
     statusEl,
     orientation,
     capsuleEl,
-    carry: { ...useDockScroll(fullEl, () => orientation.value === "vertical"), over: (sized) => glass.again(sized) },
+    carry: { ...scroll, halt: () => (scroll.halt(), glass.halt()), over: (sized) => glass.again(sized) },
 });
 /* What crosses a navigation run as its `aria-current` moves (run.css). */
 const { travels: choosing, ride } = useDockRunMark(fullEl, markEl, () => lens.follow());
@@ -375,7 +376,7 @@ const glass = useDockGlass({
     reduced: () => reducedMotion.value,
     moving: isTransitioning,
     port,
-    sent: ride,
+    sent: () => (ride(), lens.ride()),
 });
 watch(reducedMotion, (reduced) => reduced && glass.finish());
 const outerCurrentLayer = ref<string>(visualExpanded.value ? "full" : "summary");

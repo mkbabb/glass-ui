@@ -607,10 +607,13 @@
         border-radius: inherit;
     }
 
-    /* THE LENS (useDockLens, _shared/lens.css) is that mark in a hand. While it is drawn no
-       seat shows a mark or an answer to a pointer, and the run takes no snap. */
+    /* THE LENS (useDockLens, _shared/lens.css) is that mark in a hand, a little larger inside the
+       dock and with no line. While it is drawn no seat shows a mark or an answer to a pointer, and
+       the run takes no snap. */
     .glass-dock .dock-layers > .glass-lens {
         z-index: 2;
+        --_lens-fill: var(--_mark-fill);
+        --_lens-edge: 0%;
     }
     /* A lens that lands under the pointer lands in the tone the seat will answer with. */
     @media (hover: hover) {

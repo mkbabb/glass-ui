@@ -8,6 +8,7 @@
 import { onBeforeUnmount, onMounted, type Ref } from "vue";
 import { copyOf, createLens, lensNode, type Lens } from "../../../composables/motion/morph/lens";
 import { CURRENT, placesBeside, SEATS } from "./dockPlaces";
+import { rideOf, rideWith } from "./useDockRunMark";
 
 /** How long a site may take to show the page it was asked for, ms. */
 const PATIENCE = 1500;
@@ -21,7 +22,7 @@ export interface UseDockLensOptions {
     held: (held: boolean) => void;
 }
 
-export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"> {
+export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"> & { ride: () => void } {
     let node: HTMLElement | null = null;
     let current: HTMLElement | null = null;
     let copies: HTMLElement[] = [];
@@ -71,6 +72,7 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
         copies: () => copies,
         vertical: o.vertical,
         on: o.on,
+        inside: true,
         rests: false,
         pans() {
             for (let el = current?.parentElement ?? null; el && el !== o.root.value; el = el.parentElement) {
@@ -87,12 +89,23 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
             const run = o.run.value;
             run?.setAttribute("data-lensed", now ? "" : "goes");
             if (now) return;
+            rides?.cancel();
             // The seat has its mark back in the frame the lens goes: its style is worked out here
             // with no transition, so none is left to start.
             if (current) void getComputedStyle(current).color;
             run?.removeAttribute("data-lensed");
         },
     });
+
+    let rides: Animation | undefined;
+    /** The seats have set out for another offset, and a lens over them goes too. */
+    function ride(): void {
+        const run = o.run.value;
+        if (!run || !current || !node?.hasAttribute("data-drawn")) return;
+        lens.carry();
+        rides?.cancel();
+        rides = rideWith(node, rideOf(run, current).by);
+    }
 
     let off = (): void => {};
     onMounted(() => {
@@ -118,5 +131,5 @@ export function useDockLens(o: UseDockLensOptions): Pick<Lens, "follow" | "idle"
         lens.stop();
         if (still) remove();
     });
-    return lens;
+    return { ...lens, ride };
 }
