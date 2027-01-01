@@ -8,6 +8,7 @@ import { useHydrating } from "../../composables/dom/useHydrating";
 import type { Trigger } from "../_shared/axes";
 import { useDockParticipation } from "../_shared/overlay";
 import { provideGrow } from "../_shared/overlay/grow";
+import type { OriginSource } from "../_shared/overlay/origin";
 import { providePopoverUnion } from "./popoverContext";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
@@ -57,6 +58,15 @@ export interface PopoverProps {
      * read, and a dock around the trigger is held open. A hover preview does not grow.
      */
     grow?: boolean;
+    /**
+     * What the popover grows from and goes back into, in place of its trigger and with `grow` or
+     * without: an element, a rect in viewport coordinates, or a function that finds either. It
+     * still opens where its trigger or its anchor places it. It is read at the open and again at
+     * the close. The element is kept away while the plate covers the whole of it, and stays where
+     * it is when the plate rests beside it. One that is out of view leaves the popover to fade where it
+     * stands. `null` says nothing on the page opened it: a fade in place. A hover preview does not grow.
+     */
+    origin?: OriginSource;
 }
 
 export interface PopoverEmits {
@@ -101,7 +111,10 @@ const usesHoverRoot = computed(
     () => props.trigger === "hover" && (hydrating.value || !isCoarsePointer),
 );
 
-provideGrow(() => props.grow && !usesHoverRoot.value);
+provideGrow(
+    () => props.grow && !usesHoverRoot.value,
+    () => (usesHoverRoot.value ? undefined : props.origin),
+);
 providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
 
 /* THE KEEP-OPEN TOKEN IS THE CONTRACT'S, not this component's. What stood here
@@ -113,7 +126,7 @@ providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
    collapse owns the WHEN; the root owns the HOW, because the root is the one place
    that holds the open state for both arms, controlled and uncontrolled alike. */
 useDockParticipation({
-    hold: () => resolvedOpen.value && (props.keepDockOpen || props.grow),
+    hold: () => resolvedOpen.value && (props.keepDockOpen || props.grow || props.origin != null),
     close: () => {
         if (resolvedOpen.value) updateOpen(false);
     },

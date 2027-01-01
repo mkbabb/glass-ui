@@ -103,6 +103,9 @@ export interface AwayOptions {
     /** The plate, laid out where it rests. */
     readonly plate: () => HTMLElement | null;
     readonly origin: () => OriginSource | undefined;
+    /** Whether what was pressed stays where it is: the plate rests beside it, so nothing would
+     *  stand in its place. The plate comes up over it and leaves it there. */
+    readonly stays?: (el: Element) => boolean;
     /** What the plate holds, which waits for its glass. */
     readonly words: () => Iterable<Element>;
     /** What dims behind it. */
@@ -152,7 +155,8 @@ export function useAway(o: AwayOptions): Away {
     /** The plate's box where it last rested, the length the fades' number started at. */
     let rest: Edges | null = null;
     let full = 1;
-    /** Where what was pressed stood when it was last read. */
+    /** What was pressed, and where it stood, when it was last read. */
+    let last: Element | null = null;
     let stood: Edges | null = null;
     let state: "waits" | "opens" | "rests" | "closes" = "waits";
     let slides = false;
@@ -165,6 +169,8 @@ export function useAway(o: AwayOptions): Away {
     /** The dim came in ahead of a plate whose body was late. */
     let early = false;
 
+    /** What is kept away while the plate is out: the pressed element, unless it stays. */
+    const taken = (source: unknown): Element | null => (source instanceof Element && !o.stays?.(source) ? source : null);
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const at = (t: Trip, n: number) => {
         const u = Math.min(1, Math.max(0, n / t.long));
@@ -204,11 +210,13 @@ export function useAway(o: AwayOptions): Away {
         const from = read && shown(el, read);
         if (!from) return null;
         stood = edgesOf(read);
+        last = el;
         // An element drawn anew is the one kept away from now on.
-        if (el !== origin) {
+        const away = taken(source);
+        if (away !== origin) {
             const out = origin?.hasAttribute("data-grow-lent");
             lendGlass(origin, false);
-            origin = el;
+            origin = away;
             if (out) lendGlass(origin, true);
         }
         const first = firstBox(from, box, corner);
@@ -431,7 +439,7 @@ export function useAway(o: AwayOptions): Away {
         if (o.covers && covered) o.covers((covered = false));
         lendGlass(origin, false);
         strip();
-        origin = null;
+        origin = last = null;
         rest = stood = null;
         state = "waits";
         early = false;
@@ -448,11 +456,11 @@ export function useAway(o: AwayOptions): Away {
         void nextTick(() => {
             if (!present.value || state !== "opens" || !o.plate()) return;
             const source = resolveOrigin(o.origin());
-            const next = source instanceof Element ? source : null;
+            const next = taken(source);
             const read = readOrigin(source);
             const box = read && edgesOf(read);
             // Another thing: not the one it was going back into, and not that one drawn anew.
-            const other = !!box && !!stood && (!next || next !== origin) && inside(box, stood).some((n) => Math.abs(n) > 1);
+            const other = !!box && !!stood && (!(source instanceof Element) || source !== last) && inside(box, stood).some((n) => Math.abs(n) > 1);
             if (other && !o.target && !reduced()) return anew();
             if (next && next !== origin) {
                 lendGlass(origin, false);
@@ -573,7 +581,7 @@ export function useAway(o: AwayOptions): Away {
         rest = lay(plate);
         const corner = cornerOf(plate);
         const source = resolveOrigin(o.origin());
-        origin = source instanceof Element ? source : null;
+        origin = taken(source);
         if (origin) ownOpacity = Number(getComputedStyle(origin).opacity) || 1;
         const t = fromOrigin(rest, corner, home(rest), none, true) ?? edgeTrip(plate, rest);
         slides = !!t && !t.home;

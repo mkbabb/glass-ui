@@ -22,11 +22,17 @@
 import { inject, provide, type InjectionKey } from "vue";
 import { playSpring, type SpringPlayback, type SpringPlayProperty } from "../../../composables/motion/spring/playSpring";
 import { restingAnchor } from "./anchor";
-import { readOrigin, type OriginBox } from "./origin";
+import { readOrigin, type OriginBox, type OriginSource } from "./origin";
 
 const GROW_KEY: InjectionKey<() => boolean> = Symbol("glass-grow");
+const ORIGIN_KEY: InjectionKey<() => OriginSource | undefined> = Symbol("glass-grow-origin");
 /** Each root says whether its own plate grows, so a menu inside a grown panel keeps its own. */
-export const provideGrow = (on: () => boolean): void => provide(GROW_KEY, on);
+export function provideGrow(on: () => boolean, origin: () => OriginSource | undefined = () => undefined): void {
+    provide(GROW_KEY, on);
+    provide(ORIGIN_KEY, origin);
+}
+/** What its site says it grows from, in place of its trigger. */
+export const useGrowOrigin = (): (() => OriginSource | undefined) => inject(ORIGIN_KEY, () => undefined);
 export const useGrows = (): (() => boolean) => inject(GROW_KEY, () => false);
 
 /** The glass a plate is drawn as first. */

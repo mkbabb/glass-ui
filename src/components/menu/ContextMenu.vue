@@ -21,6 +21,7 @@ import { ContextMenuRoot as RekaContextMenuRoot } from "reka-ui";
 import { useDirection } from "../../composables/dom/useDirection";
 import { provideMenuFamily } from "./context";
 import { CONTEXT_MENU_FAMILY } from "./family-context";
+import { provideGrow } from "../_shared/overlay/grow";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "ContextMenu", inheritAttrs: false });
@@ -38,6 +39,8 @@ const direction = useDirection();
    The parts are the shared menu family; this root hands them reka's ContextMenu
    primitives. */
 provideMenuFamily(CONTEXT_MENU_FAMILY);
+// It opens at a point, whatever the panel it is in grows from.
+provideGrow(() => false);
 
 installPress();
 </script>
