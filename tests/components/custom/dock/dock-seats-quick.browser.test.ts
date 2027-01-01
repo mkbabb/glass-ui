@@ -105,14 +105,17 @@ it.each<[string, Which, string[], string, Step[]]>([
     await follow([{ at: 0, seats: from, chosen: first, called: {} }], which);
     const { step, off, cut, mark, longer, scrolled } = await follow(steps, which);
     console.log(_, Math.round(step), off, cut, mark, longer, scrolled.map(Math.round).join(" "));
-    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : 50);
+    // With no seat changed the travel is the browser's own glide. WebKit's, turned back, is read still for two or
+    // three frames and then where it had got to: 40 px on, or 72 on a busy machine.
+    const glides = !steps.some((step) => step.seats || step.called);
+    expect(step, JSON.stringify(scrolled)).toBeLessThan(which === "tall" ? 40 : glides && engineName === "webkit" ? 100 : 50);
     // A side dock that shows two places has no middle one: its chosen place rests half a place from it.
     expect(off).toBeLessThan(which === "tall" ? 24.5 : 1.5);
     expect(cut).toBeLessThan(1);
     // The chosen mark goes with its seat, and is on it as it lands.
     if (steps.some((step) => step.chosen)) expect(mark).toBeLessThan(2);
     // The mark makes the row no longer, where no seat does.
-    if (!steps.some((step) => step.seats || step.called)) expect(longer).toBe(0);
+    if (glides) expect(longer).toBe(0);
     expect(threw).toEqual([]);
 }, 30_000);
 

@@ -39,8 +39,8 @@
 // (useDockBody.ts) or where the run's or a seat's box changes, and the offset is written at
 // once, before the frame paints: the seat stays where the eye is, and nothing travels. A run
 // resting on another seat, or with no current seat, holds the seat it rests on the same way
-// while the current one stays whole, and a run at its far end holds that end. An engine re-snaps a `mandatory` port after a
-// layout change, and not every engine keeps the seat: one keeps the rest's place among the
+// while the current one stays whole, and a run at its far end holds that end. An engine
+// re-snaps a `mandatory` port after a layout change, and not every engine keeps the seat: one keeps the rest's place among the
 // run's distinct snap positions, and the first seats, which cannot be centred, share one, so
 // a seat near the start that changed length moved the whole run by a seat in one frame.
 // Where that re-snap reaches the run before the hold, the hold answers it there.
@@ -858,8 +858,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /**
      * THE HOLD. The run's geometry changed under a resting run: the seat it keeps comes
-     * back to the centre at once, or the far end it rests at stays its end. Not while a hand, a settle, a glide or the carrier owns the run,
-     * which goes to that seat's new rest itself, nor while the glass carries the seats (`setOut`).
+     * back to the centre at once, or the far end it rests at stays its end. Not while a hand, a
+     * settle, a glide or the carrier owns the run, which goes to that seat's new rest itself, nor
+     * while the glass carries the seats (`setOut`).
      * True when it held.
      */
     function hold(): boolean {
