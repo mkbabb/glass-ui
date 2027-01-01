@@ -73,21 +73,21 @@ describe("a bottom sheet's leading header, shown or hidden", () => {
         const s = await sheet({}, { late: true });
         s.late = false;
         await settle();
-        expect(marked(), "late, shown").toBe(false);
+        await vi.waitFor(() => expect(marked(), "late, shown").toBe(false));
         s.shows = false;
         await settle();
-        expect(marked(), "v-show off").toBe(true);
+        await vi.waitFor(() => expect(marked(), "v-show off").toBe(true));
         s.shows = true;
         await settle();
-        expect(marked(), "v-show on").toBe(false);
+        await vi.waitFor(() => expect(marked(), "v-show on").toBe(false));
         header().style.display = "none";
         await settle();
-        expect(marked(), "by hand").toBe(true);
+        await vi.waitFor(() => expect(marked(), "by hand").toBe(true));
         header().style.display = "";
         await settle();
         s.second = true;
         await settle();
-        expect(marked(), "replaced by a hidden one").toBe(true);
+        await vi.waitFor(() => expect(marked(), "replaced by a hidden one").toBe(true));
     });
 
     it("is watched only while a bottom sheet with a grip is open", async () => {

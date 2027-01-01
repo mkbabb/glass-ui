@@ -280,7 +280,7 @@ const rootAttrs = computed(() => ({
           : {
                 ...placementOf(props, layer.gap.value),
                 prioritizePosition: room.tight.value,
-                ...(room.framed.value ? { collisionPadding: framedPadding.value } : {}),
+                collisionPadding: room.framed.value ? framedPadding.value : edges.value,
             }),
     reference: leaving.reference.value,
     inert: leaving.inert.value,
