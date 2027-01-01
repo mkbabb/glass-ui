@@ -1,5 +1,15 @@
 # Changelog
 
+## 11.8.1 — 2027-01-01
+
+One cure on 11.8.0. Nothing is removed or renamed.
+
+- **A second press on a popover's button closes it in Safari.** With a mouse, Safari gives a pressed button no focus: it
+  goes to the nearest thing above the button that takes some, a page's `main` with a `tabindex` for one. A `Popover` with
+  something focusable in it took that for a press outside, closed, and the click opened it again. The focus a press on
+  the button moves is now the button's own, as the press is. A handler of your own on `interact-outside` that kept such a
+  panel open can go.
+
 ## 11.8.0 — 2027-01-01
 
 A minor on 11.7.0. Nothing is removed or renamed.
