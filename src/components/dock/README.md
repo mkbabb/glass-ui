@@ -75,7 +75,7 @@ It lies inside the seat's top end corner, over a word at its top edge, and takes
 its icon keep their sizes.
 
 **A pager in the row.** `PagerDots` draws the dots the row has room for, windowed round the current one, and
-the seats beside it stay whole. The row scrolls once the rail is down to one dot.
+the seats beside it stay whole. The row scrolls once the pager is down to one dot.
 
 **Places in a wrapper.** A wrapper with `display: contents` is looked through: the places in it count in the
 run's fit, take the arrow keys and carry the mark. A wrapper with a box of its own is one place, unless it is a
