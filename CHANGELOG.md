@@ -11,6 +11,7 @@ A small minor on 11.6.1. Nothing is removed or renamed.
   stays in its place, and the plate rises over it and leaves it there. An `origin` that's out of view when the plate
   closes leaves it to fade where it stands. Make the button the `PopoverTrigger` and give the tray as the content's
   `reference`, and a second press on the button closes the panel, in flight or at rest. `:origin="null"` fades it in place. A hover preview doesn't grow.
+  `/popover` and `/menu` are each 3.8 KB larger gzipped for it: the code a `Dialog`, a Sheet and a `Select` already load.
 - **`grow` opens and closes in a test that has no Web Animations.** In a DOM without `getAnimations()` (jsdom,
   happy-dom) a `Popover`, a `DropdownMenu` or a `Select` with `grow` threw as it closed or stayed on the page, and threw
   as it opened where `matchMedia` was missing too. They now open and close there at once, with no motion.
