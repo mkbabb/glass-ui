@@ -1142,12 +1142,13 @@ for (const release of ["at speed", "at rest"] as const) {
 //            Accordion or a Collapsible reversed mid-motion runs to its far end before it
 //            turns, as on 11.1.0 (its turn moved to 11.1.2); one cell guards its reopen.
 
-/** Evaluates one computed inset() length against the box side it is a share of. */
+/** Evaluates one computed inset() length against the box side it is a share of. An engine writes
+ *  a length near 0 with an exponent (`7.6e-06px`). */
 function insetPx(expr: string, ref: number): number {
     const js = expr
         .replace(/calc\(/g, "(")
-        .replace(/(-?[\d.]+)%/g, (_, n) => `(${n}*${ref}/100)`)
-        .replace(/(-?[\d.]+)px/g, "($1)");
+        .replace(/(-?[\d.]+(?:e[-+]?\d+)?)%/g, (_, n) => `(${n}*${ref}/100)`)
+        .replace(/(-?[\d.]+(?:e[-+]?\d+)?)px/g, "($1)");
     // eslint-disable-next-line no-new-func
     return Number(new Function(`return ${js}`)());
 }

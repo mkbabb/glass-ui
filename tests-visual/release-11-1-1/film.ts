@@ -119,7 +119,7 @@ export async function startFilm(page: Page, selector: string, also = "", from = 
             return o;
         };
         const boxOf = (r: DOMRect) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom });
-        const px = (text: string) => (text.match(/-?[\d.]+(?=px)/g) ?? []).map(Number);
+        const px = (text: string) => (text.match(/-?[\d.]+(?:e[-+]?\d+)?(?=px)/g) ?? []).map(Number);
         const grownOf = (el: HTMLElement) => {
             if (!el.matches(".grow-surface")) return undefined;
             const plate = el.querySelector<HTMLElement>(":scope > .grow-plate");
