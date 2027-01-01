@@ -211,11 +211,25 @@ export function showOnTop(box: HTMLElement): void {
     for (const [el, value] of marked) el.setAttribute("autofocus", value);
 }
 
+/** What is opened from a dock is drawn outside it, where the sizes the dock sets do not reach: its
+ *  icons' go with it. */
+const DOCK_SIZES = ["--dock-icon-glyph", "--dock-control-glyph-size"];
+function dockSizes(from: Element | null | undefined): Record<string, string> {
+    const dock = from?.closest(".glass-dock, [data-glass-dock-portal]");
+    if (!dock) return {};
+    const style = getComputedStyle(dock);
+    return Object.fromEntries(DOCK_SIZES.map((name) => [name, style.getPropertyValue(name).trim()]).filter(([, size]) => size));
+}
+
 const AROUND: InjectionKey<Around | null> = Symbol("glass-overlay-around");
 
 export interface OverlayLayer {
     /** The `z-index` it stands at. */
     z: ComputedRef<string>;
+    /** The sizes of the dock it was opened from. */
+    dock: ComputedRef<Record<string, string>>;
+    /** Those, and its place for the stylesheet, `--overlay-z`. */
+    style: ComputedRef<Record<string, string>>;
     /** The box its portal goes to; undefined for the site's own (`teleportTo`, or `body`). */
     to: ComputedRef<HTMLElement | undefined>;
     /** The gap to its trigger, in px, for a popper given no `sideOffset`. */
@@ -266,9 +280,10 @@ export function useOverlayLayer(o: {
         const el = o.element();
         return typeof Element !== "undefined" && el instanceof Element ? el : null;
     };
-    const place = shallowRef<{ to?: HTMLElement; z: string; gap: number }>({
+    const place = shallowRef<{ to?: HTMLElement; z: string; gap: number; dock: Record<string, string> }>({
         z: `var(${rule.z})`,
         gap: 0,
+        dock: {},
     });
     const overModal = shallowRef(false);
     const fromRaised = shallowRef(false);
@@ -340,6 +355,7 @@ export function useOverlayLayer(o: {
                 ? `var(${rule.z})`
                 : `max(var(${rule.z}), calc(${Number.isNaN(above) ? parent.z() : above} + 1))`,
             gap: gapOf(o.role, from instanceof Element ? from : from?.parentElement),
+            dock: dockSizes(from instanceof Element ? from : from?.parentElement),
         };
     }
 
@@ -397,6 +413,8 @@ export function useOverlayLayer(o: {
     });
     return {
         z: computed(() => place.value.z),
+        dock: computed(() => place.value.dock),
+        style: computed(() => ({ "--overlay-z": place.value.z, ...place.value.dock })),
         to: computed(() => place.value.to),
         gap: computed(() => place.value.gap),
         onEscapeKeyDown: (event) => {

@@ -743,6 +743,7 @@ const CONGEAL_TIER =
     "calc(var(--glass-veil-crown) + (var(--glass-veil-sheet) - var(--glass-veil-crown)) * clamp(0, var(--detent-t), 1))";
 
 const contentStyle = computed<CSSProperties>(() => ({
+    ...layer.dock.value,
     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
     "--radius-ctx": "calc(var(--radius-surface) + var(--radius-mark))",
     "--radius-inset": "var(--pad-room)",

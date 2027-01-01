@@ -168,7 +168,7 @@ const contentAttrs = computed(() =>
             }"
             :data-plate="firm && !grow.on.value ? 'firm' : undefined"
             :inert="leaving.inert.value"
-            :style="{ '--overlay-z': layer.z.value }"
+            :style="layer.style.value"
             ref="contentRef"
             @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"

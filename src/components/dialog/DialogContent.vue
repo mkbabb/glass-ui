@@ -484,6 +484,7 @@ const exitPress = useExitPress(
 // The plate publishes its corner (dialog/styles.css draws it) and its pad, as the sheet's
 // does, so a nested surface derives a corner concentric with it, down to the relay's floor.
 const contentStyle = computed<CSSProperties>(() => ({
+    ...layer.dock.value,
     "--glass-veil-tier": "var(--glass-veil-dialog)",
     "--radius-ctx": "calc(var(--radius-surface) + var(--radius-mark))",
     "--radius-inset": "var(--pad-room)",

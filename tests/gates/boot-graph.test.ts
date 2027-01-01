@@ -326,7 +326,11 @@ const MAX_MODULEPRELOADS = 68;
 //    MEASURED on a fresh `dist-demo/`: 62 + 1 = 63 files / 629,466 B. 11.8.0's clock, its growing
 //    sheet and its `collisionPadding` are in parts the demo's shell loads at boot.
 //    SO: the byte ceiling is rebound to 617 KiB = 631,808 B, 2,342 B over the graph.
-const MAX_EAGER_JS_BYTES = 617 * 1024;
+// ── [2027-01-01 · 12.0.0-rc.2, the dock's and the overlays' cures] 617 -> 620 KiB.
+//    MEASURED on a fresh `dist-demo/`: 62 + 1 = 63 files / 633,065 B. The reading of a dock's
+//    places, the second press and a list's growing from its reference are in parts the shell loads.
+//    SO: the byte ceiling is rebound to 620 KiB = 634,880 B, 1,815 B over the graph.
+const MAX_EAGER_JS_BYTES = 620 * 1024;
 
 export interface BootGraphViolation {
     file: string;

@@ -341,7 +341,7 @@ const layer = useOverlayLayer({
                 ...leave.attrs,
                 inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
-            :style="{ '--overlay-z': layer.z.value }"
+            :style="layer.style.value"
             @escape-key-down="layer.onEscapeKeyDown"
             @keydown="usesHoverRoot || loopTab($event)"
             @pointer-down-outside="onPointerDownOutside"

@@ -87,7 +87,7 @@ const contentAttrs = computed(() =>
             :align-offset="alignOffset"
             :avoid-collisions="true"
             :collision-padding="OVERLAY_EDGE"
-            :style="{ '--overlay-z': layer.z.value }"
+            :style="layer.style.value"
             :data-plate="firm ? 'firm' : undefined"
             :inert="menuRoot?.open.value ? undefined : ''"
             @escape-key-down="layer.onEscapeKeyDown"

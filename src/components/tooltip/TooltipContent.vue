@@ -216,7 +216,7 @@ const contentAttrs = computed(() =>
                 'data-hoverable': hoverable ? '' : undefined,
             }"
             ref="contentRef"
-            :style="{ '--overlay-z': layer.z.value }"
+            :style="layer.style.value"
             @placed="onPlaced"
             @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
