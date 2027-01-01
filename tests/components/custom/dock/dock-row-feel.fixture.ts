@@ -17,6 +17,8 @@ export interface Frame {
     at: Record<string, number>;
     plate: [number, number] | null;
     offset: number;
+    /** Read as the press is made, in the same frame as the one before it. */
+    pressed?: boolean;
 }
 /** What is drawn in every frame for `ms`, the one before `change` first. `holds`: the moment the page presses the row, by a mouse. */
 export async function film(change: { chosen?: string; open?: boolean; seats?: string[] }, ms = 700, holds?: number): Promise<Frame[]> {
@@ -48,6 +50,7 @@ export async function film(change: { chosen?: string; open?: boolean; seats?: st
             holds = undefined;
             run.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "mouse", button: 0, pointerId: 9 }));
             look();
+            frames.at(-1)!.pressed = true;
         }
     }
     run.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerType: "mouse", button: 0, pointerId: 9 }));

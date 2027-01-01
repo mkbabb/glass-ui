@@ -44,7 +44,7 @@ it("the row and the plate go to the next places on one clock, and the plate is a
 it("a press on the row on its way stops it where it is drawn", async () => {
     await choose("b");
     const frames = await film({ chosen: "f" }, 500, 70);
-    const at = frames.findIndex((f, i) => i > 0 && f.t - frames[i - 1]!.t < 4 && f.offset !== frames[i - 1]!.offset);
+    const at = frames.findIndex((f) => f.pressed);
     expect(at).toBeGreaterThan(0);
     const [before, after] = [frames[at - 1]!, frames[at]!];
     expect(Math.abs(after.at.f! - before.at.f!)).toBeLessThan(6);
