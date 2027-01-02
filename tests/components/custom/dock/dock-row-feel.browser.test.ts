@@ -304,6 +304,23 @@ it("a place pressed after a press on the page, as the dock folds from it, is pre
     await film({ open: true });
 }, 30_000);
 
+it("a place held as the dock folds and another joins before it stays under the hand and is pressed", async () => {
+    await choose("a");
+    await pressed();
+    const x = (await page.locator("#row .dock-run [data-place=b]").boundingBox())!.x;
+    await page.mouse.move(x + 22, 86);
+    await page.mouse.down();
+    await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ open: false, seats: ["h", "a", "b", "c", "d", "e", "f", "g"] }, 1));
+    await page.waitForTimeout(50);
+    const at = (await page.locator("#row .dock-run [data-place=b]").boundingBox())!.x;
+    await page.mouse.up();
+    await page.waitForTimeout(600);
+    expect(Math.abs(at - x)).toBeLessThan(2);
+    expect(await pressed()).toBe("b");
+    await page.mouse.move(380, 690);
+    await film({ open: true, seats: ["a", "b", "c", "d", "e", "f", "g"] });
+}, 30_000);
+
 it("the plate goes on as the dock folds under it, though the row stood still", async () => {
     await choose("a");
     const frames = (await film({ chosen: "b", folds: 40 }, 200)).filter((f) => f.t > 40 && f.seen > 0.05);

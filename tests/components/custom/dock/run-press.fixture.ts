@@ -37,6 +37,7 @@ export function mount(): void {
             frame = requestAnimationFrame(step);
         },
         halt: stop,
+        stand: () => {},
         resume: () => {},
         travels: () => false,
         over: () => false,
