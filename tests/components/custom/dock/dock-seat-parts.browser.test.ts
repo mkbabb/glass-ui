@@ -99,6 +99,14 @@ it("a dock and its plate go with a box in it that grows in every frame, and sets
     expect(after).toBeLessThan(60);
 }, 30_000);
 
+it("a word renamed beside a box that grows travels, each time", async () => {
+    await mount("box");
+    const { went, step } = await page.evaluate(() => (window as unknown as Fixture).fixture.renamed());
+    expect(went[0]).toBeGreaterThan(50);
+    expect(went[1]).toBeLessThan(-50);
+    expect(step).toBeLessThan(30);
+}, 30_000);
+
 it("a place pressed while the dock folds, as it can still be seen, is pressed", async () => {
     await mount("folds");
     // A dock turned back goes on closing for some frames, but not over a place that is held.

@@ -17,6 +17,7 @@ const dock = (slots: Record<string, () => VNodeChild>, style?: string) => h("div
 const count = (n: number) => h("span", { "data-count": "" }, n);
 
 const chosen = ref("a");
+const word = ref("Day");
 /** The places pressed on the dock that folds, in order. */
 export const pressed: string[] = [];
 const folding = ref<InstanceType<typeof GlassDock>>();
@@ -68,7 +69,7 @@ const PAGES = {
                 collapsed: icon,
             }),
         ]),
-    box: () => dock({ default: () => [...["a", "b"].map((n) => h(DockControl, { key: n, "data-place": n, "aria-label": n, "aria-current": n === chosen.value ? "page" : undefined }, icon)), h("div", { id: "box", style: "width: 60px; height: 40px" })] }),
+    box: () => dock({ default: () => [...["a", "b"].map((n) => h(DockControl, { key: n, "data-place": n, "aria-label": n, "aria-current": n === chosen.value ? "page" : undefined }, icon)), h(DockControl, { key: "word", shape: "tab" }, () => word.value), h("div", { id: "box", style: "width: 60px; height: 40px" })] }),
 };
 
 let app: App | undefined;
@@ -135,6 +136,28 @@ export async function grows(ms = 500): Promise<{ sets: number; frames: number; o
     }
     Element.prototype.animate = animate;
     return read;
+}
+
+/** A box grows for 1.2 s, written in every frame, and the word beside it is renamed twice meanwhile: how far the glass's end goes each time, and its longest step in one frame, px. */
+export async function renamed(): Promise<{ went: number[]; step: number }> {
+    word.value = "Day";
+    await new Promise((ok) => setTimeout(ok, 500));
+    const [glass, box] = ["#dock .dock-glass", "#box"].map((s) => document.querySelector<HTMLElement>(s)!) as [HTMLElement, HTMLElement];
+    const end = () => glass.getBoundingClientRect().left + Math.max(...getComputedStyle(glass).clipPath.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 0));
+    const stood = [end()];
+    let [last, step] = [stood[0]!, 0];
+    const t0 = performance.now();
+    for (let t = 0; t < 1800; t = performance.now() - t0) {
+        if (t < 1200) box.style.height = `${40 + t / 8}px`;
+        if (t > 300 && stood.length === 1) (word.value = "Every year and month"), stood.push(0);
+        if (t > 750 && stood.length === 2) (stood[1] = last), (word.value = "Day"), stood.push(0);
+        await new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));
+        const now = end();
+        step = Math.max(step, Math.abs(now - last));
+        last = now;
+    }
+    stood[2] = last;
+    return { went: [stood[1]! - stood[0]!, stood[2]! - stood[1]!], step };
 }
 
 /** The dock folds, a mouse opens it again in the middle, and the first place is pressed in the same frame: how far the glass goes on over that place while the button is down, px. */
