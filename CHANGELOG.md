@@ -1,6 +1,6 @@
 # Changelog
 
-## 12.0.1
+## 12.0.1 — 2027-01-02
 
 A patch on 12.0.0: the dock's row under a hand that is quicker than it. No name changes.
 
