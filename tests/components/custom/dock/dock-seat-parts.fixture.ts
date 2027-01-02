@@ -68,7 +68,7 @@ const PAGES = {
                 collapsed: icon,
             }),
         ]),
-    box: () => dock({ default: () => [h(DockControl, { "aria-label": "a" }, icon), h("div", { id: "box", style: "width: 60px; height: 40px" })] }),
+    box: () => dock({ default: () => [...["a", "b"].map((n) => h(DockControl, { key: n, "data-place": n, "aria-label": n, "aria-current": n === chosen.value ? "page" : undefined }, icon)), h("div", { id: "box", style: "width: 60px; height: 40px" })] }),
 };
 
 let app: App | undefined;
@@ -106,8 +106,10 @@ export function counted(): { on: number; apart: number }[] {
     });
 }
 
-/** The box grows from 40 to 200 px in `ms`, written in every frame: the frames in which the glass set out, of how many, how far its top is from the dock's, and how long the dock went on. */
-export async function grows(ms = 500): Promise<{ sets: number; frames: number; off: number; after: number }> {
+/** The box grows from 40 to 200 px in `ms`, written in every frame, and the second place is chosen half way: the frames in which the glass set out, of how many, how far its foot is from the dock's, how far the chosen plate is off its row, and how long the dock went on. */
+export async function grows(ms = 500): Promise<{ sets: number; frames: number; off: number; plate: number; after: number }> {
+    chosen.value = "a";
+    await new Promise((ok) => setTimeout(ok, 400));
     const [root, glass, box] = ["#dock", "#dock .dock-glass", "#box"].map((s) => document.querySelector<HTMLElement>(s)!) as [HTMLElement, HTMLElement, HTMLElement];
     const { animate } = Element.prototype;
     let set = false;
@@ -115,18 +117,21 @@ export async function grows(ms = 500): Promise<{ sets: number; frames: number; o
         set ||= this === glass;
         return animate.apply(this, args);
     };
-    const read = { sets: 0, frames: 0, off: 0, after: 0 };
+    const read = { sets: 0, frames: 0, off: 0, plate: 0, after: 0 };
     const t0 = performance.now();
     for (let t = 0; t < ms || (root.hasAttribute("data-carried") && t < ms + 2000); t = performance.now() - t0) {
         if (t < ms) {
             box.style.height = `${40 + 160 * (t / ms) ** 2}px`;
             read.frames++;
+            if (t > ms / 2) chosen.value = "b";
         } else read.after = t - ms;
         set = false;
         await new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));
         if (set) read.sets++;
         const ys = getComputedStyle(glass).clipPath.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2);
         read.off = Math.max(read.off, Math.abs(glass.getBoundingClientRect().top + Math.max(...ys) - root.getBoundingClientRect().bottom));
+        const [plate, place] = ["#dock .dock-run-mark > span", "#dock .dock-run [data-place=b]"].map((s) => document.querySelector(s)?.getBoundingClientRect().top);
+        if (plate !== undefined) read.plate = Math.max(read.plate, Math.abs(plate - place!));
     }
     Element.prototype.animate = animate;
     return read;

@@ -52,7 +52,7 @@ export interface UseDockGlassOptions {
     moving: Ref<boolean>;
     /** The run's offset, which rests anew where its seats change (useDockRun.ts). */
     port: DockPort;
-    /** The seats have set out: what glides between them goes with them. */
+    /** The seats have set out, or are followed: what glides between them goes with them. */
     sent: () => void;
 }
 export interface DockGlass {
@@ -560,7 +560,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         // It has come to where it is laid, and the rest is followed with no travel.
         if (grows && !passing.length && [...courses.values()].every((c) => c.from.every((x, i) => Math.abs(x - c.to[i]!) < 0.5 && Math.abs(c.v?.[i] ?? 0) < 30))) {
             release();
-            return landed();
+            landed();
+            return o.sent();
         }
 
         root.toggleAttribute("data-morphing", swaps || root.hasAttribute("data-morphing"));
@@ -734,6 +735,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const order = [...was.seats];
         rest = a === b || grows || (signature(now) === signature(was) && [...now.seats].every((s, i) => s === order[i])) ? now : was;
         if (rest === was) go();
+        else if (grows) o.sent();
     }
 
     /** The run goes to another seat: its seats set out from where they are drawn for where that leaves
@@ -747,8 +749,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         shownAt = o.port.shown();
         const grows = sized && !changed && growing();
         // At rest it is followed.
-        if (grows && !travel) rest = read();
-        else go(grows);
+        if (grows && !travel) {
+            rest = read();
+            o.sent();
+        } else go(grows);
         if (changed) watchAgain();
         return true;
     }

@@ -89,12 +89,13 @@ it("a place that takes focus from a script or a press is the Tab stop", async ()
     expect(await stops()).toEqual(["c"]);
 }, 30_000);
 
-it("a dock goes with a box in it that grows in every frame, and sets out no more than it has to", async () => {
+it("a dock and its plate go with a box in it that grows in every frame, and sets out no more than it has to", async () => {
     await mount("box");
-    const { sets, frames, off, after } = await page.evaluate(() => (window as unknown as Fixture).fixture.grows());
+    const { sets, frames, off, plate, after } = await page.evaluate(() => (window as unknown as Fixture).fixture.grows());
     expect(frames).toBeGreaterThan(12);
     expect(sets / frames).toBeLessThan(0.7);
     expect(off).toBeLessThan(8);
+    expect(plate).toBeLessThan(2);
     expect(after).toBeLessThan(60);
 }, 30_000);
 
@@ -102,7 +103,7 @@ it("a place pressed while the dock folds, as it can still be seen, is pressed", 
     await mount("folds");
     const lost: string[] = [];
     let hits = 0;
-    for (const ms of [5, 10, 15, 20, 25, 30]) {
+    for (const ms of [5, 15, 20, 24, 26, 28, 30, 32]) {
         const box = (await page.locator("#dock .dock-run [data-place=a]").boundingBox())!;
         await page.evaluate(() => {
             const { fixture } = window as unknown as Fixture;
