@@ -714,11 +714,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             if (!was) continue;
             const is = boxOf(el);
             for (const i of [0, 1]) {
-                if (Math.abs(is[i + 2]! - is[i]! - was[i + 2]! + was[i]!) < 0.05) continue;
+                const by = Math.abs(is[i + 2]! - is[i]! - was[i + 2]! + was[i]!);
+                if (by < 0.05) continue;
                 const last = runs[i]!.get(el);
                 const since = now - (last?.at ?? -Infinity);
-                // Twice in one frame is once.
-                const times = since > 100 ? 1 : last!.times + (since > 4 ? 1 : 0);
+                // Twice in one frame is once. A step as long as a word is no growth, however soon the next comes.
+                const times = since > 100 || by > 24 ? 1 : last!.times + (since > 4 ? 1 : 0);
                 runs[i]!.set(el, { times, at: now });
                 fewest = Math.min(fewest, times);
                 if (times > 2) grewAt = now;

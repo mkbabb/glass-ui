@@ -107,6 +107,13 @@ it("a word renamed beside a box that grows travels, each time", async () => {
     expect(step).toBeLessThan(30);
 }, 30_000);
 
+it("a word that changes every 60 ms travels each time, as no box does", async () => {
+    await mount("box");
+    const { went, step } = await page.evaluate(() => (window as unknown as Fixture).fixture.stepped());
+    expect(went).toBeGreaterThan(10);
+    expect(step).toBeLessThan(30);
+}, 30_000);
+
 it("a place pressed while the dock folds, as it can still be seen, is pressed", async () => {
     await mount("folds");
     // A dock turned back goes on closing for some frames, but not over a place that is held.

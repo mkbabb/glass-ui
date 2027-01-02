@@ -160,6 +160,26 @@ export async function renamed(): Promise<{ went: number[]; step: number }> {
     return { went: [stood[1]! - stood[0]!, stood[2]! - stood[1]!], step };
 }
 
+/** The word changes every 60 ms, as a held key steps through names, and no box grows: how far the glass's end goes in all, and its longest step in one frame, px. */
+export async function stepped(): Promise<{ went: number; step: number }> {
+    word.value = "Day";
+    await new Promise((ok) => setTimeout(ok, 500));
+    const glass = document.querySelector<HTMLElement>("#dock .dock-glass")!;
+    const end = () => glass.getBoundingClientRect().left + Math.max(...getComputedStyle(glass).clipPath.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 0));
+    const stood = end();
+    let [last, step, went, at] = [stood, 0, 0, 0];
+    const t0 = performance.now();
+    for (let t = 0; t < 1500; t = performance.now() - t0) {
+        if (t < 1000 && t >= at) (word.value = word.value === "Day" ? "Every year and month" : "Day"), (at += 60);
+        await new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));
+        const now = end();
+        step = Math.max(step, Math.abs(now - last));
+        went = Math.max(went, Math.abs(now - stood));
+        last = now;
+    }
+    return { went, step };
+}
+
 /** The dock folds, a mouse opens it again in the middle, and the first place is pressed in the same frame: how far the glass goes on over that place while the button is down, px. */
 export async function turnedBack(): Promise<number> {
     const [glass, place] = ["#dock .dock-glass", "#dock .dock-run [data-place=a]"].map((s) => document.querySelector(s)!) as [Element, Element];
