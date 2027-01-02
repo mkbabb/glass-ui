@@ -187,7 +187,36 @@ it("a place pressed as more places join a row on its way is pressed", async () =
     }
     expect(hits).toBeGreaterThan(0);
     await page.mouse.move(380, 690);
+
+    // The places that join go with the ones beside them: as far from the last in every frame as at rest.
+    await choose("a");
+    const apart = (await film({ chosen: "e", joins: 50 })).filter((f) => f.at.h !== undefined).map((f) => f.at.h! - f.at.g!);
+    await film({ seats: ["a", "b", "c", "d", "e", "f", "g"] });
+    expect(apart.length).toBeGreaterThan(5);
+    expect(Math.max(...apart) - Math.min(...apart)).toBeLessThan(1);
 }, 30_000);
+
+it("under Reduce Motion a press just after a place has left the row leaves no travel waiting", async () => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const waiting: string[] = [];
+    for (const from of ["e", "g"])
+        for (const ms of [0, 10, 20, 30]) {
+            await choose("a");
+            await page.evaluate((from) => void (window as unknown as Fixture).fixture.film({ chosen: from }, 1), from);
+            await page.waitForTimeout(50);
+            await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ seats: ["a", "b", "c", "e", "f", "g"] }, 1));
+            await page.waitForTimeout(ms);
+            await press(await seen(0), 30);
+            await page.waitForTimeout(700);
+            if (await page.evaluate(() => document.querySelector("#row")!.hasAttribute("data-carried"))) waiting.push(`${from} ${ms}`);
+            await film({ open: false });
+            await film({ open: true, seats: ["a", "b", "c", "d", "e", "f", "g"] });
+        }
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await pressed();
+    await page.mouse.move(380, 690);
+    expect(waiting).toEqual([]);
+}, 60_000);
 
 it("a place pressed as one comes into the middle of a row on its way is pressed, by a mouse and by a finger, and the row rests on its choice", async () => {
     let hits = 0;
@@ -217,22 +246,23 @@ it("a mouse that stands at the folded dock's edge as it opens presses no place i
     const stand = (how: string) => page.evaluate((how) => (document.querySelector<HTMLElement>("#row")!.parentElement!.style.justifyContent = how), how);
     await stand("center");
     let hits = 0;
-    // The folded dock is 60 px round the middle of its 190.
-    for (const x of [92, 146])
-        for (const ms of [200, 230]) {
-            await choose("a");
-            await pressed();
-            await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ open: false }, 1));
-            await page.waitForTimeout(ms);
-            await page.mouse.move(x, 86);
-            await page.waitForFunction(() => !document.querySelector("#row")!.classList.contains("collapsed"), null, { polling: 8, timeout: 2000 });
-            await page.waitForTimeout(60);
-            if (await press(x, 40)) hits++;
-            await page.waitForTimeout(500);
-            expect(await pressed(), `${x} ${ms}`).toBe("");
-            await page.mouse.move(380, 690);
-            await film({ open: true });
-        }
+    // The folded dock is 60 px round the middle of its 190. Once more with a dock in one of its places.
+    for (const [x, ms, inner] of [[92, 200], [92, 230], [146, 200], [146, 230], [92, 200, true], [92, 230, true], [146, 200, true], [146, 230, true]] as const) {
+        await page.evaluate((on) => (window as unknown as Fixture).fixture.nest(on), !!inner);
+        await choose("a");
+        await pressed();
+        await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ open: false }, 1));
+        await page.waitForTimeout(ms);
+        await page.mouse.move(x, 86);
+        await page.waitForFunction(() => !document.querySelector("#row")!.classList.contains("collapsed"), null, { polling: 8, timeout: 2000 });
+        await page.waitForTimeout(60);
+        if (await press(x, 40)) hits++;
+        await page.waitForTimeout(500);
+        expect(await pressed(), `${x} ${ms} ${inner}`).toBe("");
+        await page.mouse.move(380, 690);
+        await film({ open: true });
+    }
+    await page.evaluate(() => (window as unknown as Fixture).fixture.nest(false));
     await stand("");
     expect(hits).toBeGreaterThan(0);
 }, 30_000);

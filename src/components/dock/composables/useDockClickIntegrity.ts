@@ -229,7 +229,7 @@ export function useDockClickIntegrity(
     /** The pointer is on the folded dock, its face and the padding round it, and no longer sees the run there. */
     function onFolded(): boolean {
         const root = rootEl.value;
-        const [face, run] = [".dock-layer--summary", ".dock-layer--full"].map((s) => root?.querySelector(s));
+        const [face, run] = [".dock-layer--summary", ".dock-layer--full"].map((s) => [...(root?.querySelectorAll(s) ?? [])].find((el) => el.closest(".glass-dock") === root));
         if (!root || !face || !run || !pointerAt) return false;
         const seen = (el: Element): number => Number(getComputedStyle(el).opacity);
         if (seen(face) < 0.5 && seen(run) >= 0.25) return false;

@@ -10,8 +10,11 @@ const seats = ref(["a", "b", "c", "d", "e", "f", "g"]);
 const chosen = ref("a");
 /** The places pressed, in order. */
 export const pressed: string[] = [];
+/** The second place is a dock of its own, which stays open. */
+const nested = ref(false);
+export const nest = (on: boolean): void => void (nested.value = on);
 const dock = ref<InstanceType<typeof GlassDock>>();
-const place = (name: string) => h(DockControl, { key: name, "aria-label": name, "data-place": name, "aria-current": name === chosen.value ? "page" : undefined, onClick: () => (pressed.push(name), (chosen.value = name)) }, icon);
+const place = (name: string) => nested.value && name === "b" ? h(GlassDock, { key: "inner", collapse: false, "aria-label": "Inner" }, { default: () => [h(DockControl, { "aria-label": "In" }, icon)], collapsed: icon }) : h(DockControl, { key: name, "aria-label": name, "data-place": name, "aria-current": name === chosen.value ? "page" : undefined, onClick: () => (pressed.push(name), (chosen.value = name)) }, icon);
 
 /** One painted frame: the time, each place's start from the row's, the plate's start and length, the offset. */
 export interface Frame {

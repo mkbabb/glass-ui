@@ -724,8 +724,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         // How far the offset can go that way.
         const room = by > 0 ? boxes.get(run)![k]! - Math.min(...seats.map((s) => boxes.get(s)![k]!)) : Math.max(...seats.map((s) => boxes.get(s)![k + 2]!)) - boxes.get(run)![k + 2]!;
         const apart = ghosts.length > 0 || Math.abs(by) > Math.max(0, room) + 1 || ways.some((w) => Math.abs(w - by) > 0.5);
-        if (apart && !hand) return;
-        if (apart || (hand && Math.abs(off(run)) > 0.5)) {
+        // Under Reduce Motion nothing takes a held travel on again, and its seats are where they will be.
+        const holds = hand && !o.reduced();
+        if (apart && !holds) return;
+        if (apart || (holds && Math.abs(off(run)) > 0.5)) {
             travel.hold();
             return o.sent();
         }
