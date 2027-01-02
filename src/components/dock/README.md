@@ -71,8 +71,8 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
 
 **A count on a seat.** Put the number in an element with `data-count` inside the seat and say it in the
 seat's name: `<DockControl aria-label="Filters, 3 on"><Funnel /><span data-count>3</span></DockControl>`.
-It lies inside the seat's top end corner, over a word at its top edge, and takes no width, so the seat and
-its icon keep their sizes.
+It takes no width, so the seat and its icon keep their sizes. It lies over the icon's end corner, clear of a
+word beside it, and on a seat with a word alone it stands on the word's end.
 
 **A pager in the row.** `PagerDots` draws the dots the row has room for, windowed round the current one, and
 the seats beside it stay whole. The row scrolls once the pager is down to one dot.

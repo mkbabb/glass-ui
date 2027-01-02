@@ -4,6 +4,13 @@
  *   the plate  its `::before`, the dock's ink, faint, for a pointer (a hover, a press, an open
  *              menu, focus). A marked seat answers by its fill instead, which deepens.
  * The keyboard's ring lies on the seat's own edge, in its word's colour. @import-ed in `@layer components.glass`. */
+/* A seat's own text size, for the count in it, which is set smaller. */
+@property --_em {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 14px;
+}
+
 @layer components.glass {
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger) {
         --_ink: var(--dock-ink, var(--foreground));
@@ -182,14 +189,15 @@
     }
     /* A COUNT worn on a seat (`data-count` on the element that holds it): out of the seat's row, so
        the seat and its icon keep their sizes whatever the number. In the dock's two colours, turned
-       round. It lies inside the seat's own round shape: a scrolled row's end, the lens and the mask
-       under it each cut what stands past that. Beside an icon its end touches the curve at the corner;
-       over a word it is at the top edge, above the letters. */
+       round. It lies over the icon's end corner, and a longer number grows away from the word beside
+       it; with no icon it stands on the word's end. */
     :is(.dock-icon-button, .dock-tab-button, .dock-trigger) > [data-count] {
-        --_count: 0.875rem;
+        --_count: min(0.875rem, 0.42 * var(--dock-control-size, 2.5rem));
+        /* The corner of a circle: its radius less the count's, by one less the sine of 45 degrees. */
+        --_corner: calc(0.1465 * (var(--dock-control-size, 2.5rem) - var(--_count)));
         position: absolute;
-        inset-block-start: 1px;
-        inset-inline-end: calc(0.23 * var(--dock-control-size, 2.5rem));
+        inset-block-start: var(--_corner);
+        inset-inline-end: var(--_corner);
         box-sizing: border-box;
         min-inline-size: var(--_count);
         block-size: var(--_count);
@@ -205,11 +213,15 @@
         -webkit-text-stroke: 0;
         pointer-events: none;
     }
-    /* The corner of a circle: its radius less the count's, by one less the sine of 45 degrees. */
-    .dock-icon-button > [data-count] {
-        --_corner: calc(0.1465 * (var(--dock-control-size, 2.5rem) - var(--_count)));
-        inset-block-start: var(--_corner);
-        inset-inline-end: var(--_corner);
+    /* Past the icon by 3 px, which is less than the gap before the word. */
+    :is(.dock-tab-button, .dock-trigger) > :is(svg, img, picture):first-child:not(.dock-select-trigger__chevron) ~ [data-count] {
+        inset-inline-end: calc(100% - var(--dock-tab-padding-inline, 0.75rem) - 1.5 * var(--_em) - 3px);
+    }
+    /* A capital's height over the middle of the line. It is held by its foot, so a larger count grows
+       up from the word. */
+    :is(.dock-tab-button, .dock-trigger):not(:has(> :is(svg, img, picture):first-child:not(.dock-select-trigger__chevron))) > [data-count] {
+        inset-block: auto calc(50% + 0.44 * var(--_em));
+        inset-inline-end: calc(0.27 * var(--dock-control-size, 2.5rem));
     }
     .dock-icon-button--compact {
         width: var(--dock-compact-control-size, auto);
@@ -221,9 +233,12 @@
     .dock-trigger {
         gap: var(--icon-label-gap);
         min-height: var(--dock-control-size, auto);
-        padding: var(--dock-tab-padding-block, 0.375rem) var(--dock-tab-padding-inline, 0.75rem);
+        /* The line holds every accent and tail, so a word cut short at its end loses none; the pad
+           gives the room back, and the seat is as high as on a line of 1. */
+        padding: max(0px, var(--dock-tab-padding-block, 0.375rem) - 3px) var(--dock-tab-padding-inline, 0.75rem);
         font-size: var(--type-small);
-        line-height: 1;
+        line-height: calc(1em + 6px);
+        --_em: 1em;
     }
     .dock-tab-button[data-tier="primary"]:not(.glass-dock *) {
         min-height: 4rem;
