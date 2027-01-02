@@ -45,7 +45,7 @@
 // even while the morph is in flight: it activates its seat once, like a press at rest.
 // Two readings say so. A flip a press caused (a click or tap on the folded face) has no
 // stationary pointer to race, so every later press is a new one; nor has a fold the pointer
-// turned back from beside its folded face, where it saw the run. A flip the hover dwell
+// turned back from beside the folded dock, or while it saw the run. A flip the hover dwell
 // caused races only a press at the pointer's flip position: one the pointer travelled
 // more than `REAIM_PX` from there to make was re-aimed.
 //
@@ -221,17 +221,21 @@ export function useDockClickIntegrity(
         flipped = true;
         flipAt = pointerAt;
         // The flip runs in the watcher flush after the click that caused it.
-        flipByPress = now() - lastClickAt < 100 || (morphInFlight() && !onFoldedFace());
+        flipByPress = now() - lastClickAt < 100 || (morphInFlight() && !onFolded());
         markRace(!pointerAtTouch && rootEl.value?.hasAttribute("data-capsule") === true);
         settleDeadline = now() + MORPH_SETTLE_MS;
     }
 
-    /** The pointer is on the folded face, and that face is what it sees there. */
-    function onFoldedFace(): boolean {
-        const face = rootEl.value?.querySelector(".dock-layer--summary");
-        if (!face || !pointerAt || Number(getComputedStyle(face).opacity) < 0.5) return false;
+    /** The pointer is on the folded dock, its face and the padding round it, and no longer sees the run there. */
+    function onFolded(): boolean {
+        const root = rootEl.value;
+        const [face, run] = [".dock-layer--summary", ".dock-layer--full"].map((s) => root?.querySelector(s));
+        if (!root || !face || !run || !pointerAt) return false;
+        const seen = (el: Element): number => Number(getComputedStyle(el).opacity);
+        if (seen(face) < 0.5 && seen(run) >= 0.25) return false;
+        const pad = Number.parseFloat(getComputedStyle(root).paddingLeft) || 0;
         const { left, top, right, bottom } = face.getBoundingClientRect();
-        return pointerAt.x >= left && pointerAt.x <= right && pointerAt.y >= top && pointerAt.y <= bottom;
+        return pointerAt.x >= left - pad && pointerAt.x <= right + pad && pointerAt.y >= top - pad && pointerAt.y <= bottom + pad;
     }
 
     function now(): number {
