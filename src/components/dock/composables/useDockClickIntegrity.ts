@@ -44,7 +44,8 @@
 // made after the flip by intent was aimed at the arriving layout, so it is not the race
 // even while the morph is in flight: it activates its seat once, like a press at rest.
 // Two readings say so. A flip a press caused (a click or tap on the folded face) has no
-// stationary pointer to race, so every later press is a new one. A flip the hover dwell
+// stationary pointer to race, so every later press is a new one; nor has a fold the pointer
+// turned back from beside its folded face, where it saw the run. A flip the hover dwell
 // caused races only a press at the pointer's flip position: one the pointer travelled
 // more than `REAIM_PX` from there to make was re-aimed.
 //
@@ -220,9 +221,17 @@ export function useDockClickIntegrity(
         flipped = true;
         flipAt = pointerAt;
         // The flip runs in the watcher flush after the click that caused it.
-        flipByPress = now() - lastClickAt < 100;
+        flipByPress = now() - lastClickAt < 100 || (morphInFlight() && !onFoldedFace());
         markRace(!pointerAtTouch && rootEl.value?.hasAttribute("data-capsule") === true);
         settleDeadline = now() + MORPH_SETTLE_MS;
+    }
+
+    /** The pointer is on the folded face, and that face is what it sees there. */
+    function onFoldedFace(): boolean {
+        const face = rootEl.value?.querySelector(".dock-layer--summary");
+        if (!face || !pointerAt || Number(getComputedStyle(face).opacity) < 0.5) return false;
+        const { left, top, right, bottom } = face.getBoundingClientRect();
+        return pointerAt.x >= left && pointerAt.x <= right && pointerAt.y >= top && pointerAt.y <= bottom;
     }
 
     function now(): number {
