@@ -149,7 +149,8 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             expect(await foldsWithin(page, 1600), "the dock stays open through the second turn").toBe(false);
             expect(await dark(page), "the second press turns the theme back").toBe(false);
         });
-    });
+        // It waits 3.7 s by its own clock, which left a slow start of WebKit's page under 1 s of the usual limit.
+    }, 15_000);
 
     it.each([
         ["shadow", "Escape"],
