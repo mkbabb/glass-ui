@@ -1163,9 +1163,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // the lattice's and then fights the spring for the same scroll offset.
         // `preventScroll` refuses that, and reach owns the travel.
         if (!capsule()?.contains(seat)) reach(seat, true, true);
-        writeStop(seat, 0);
         seat.focus({ preventScroll: true });
-        syncRoving();
+    }
+
+    /** Focus on a seat makes it its row's stop, whatever brought it there. */
+    function onFocusin(event: FocusEvent): void {
+        const run = runEl.value;
+        if (!run) return;
+        const on = (seat: HTMLElement) => seat.contains(event.target as Node);
+        const seats = [...faceRows(run).map(declaredSeatsOf), rovingSet(run)].find((row) => row.some(on));
+        if (seats) rove(seats);
     }
 
     function onKeydown(event: KeyboardEvent): void {
@@ -1209,11 +1216,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (to < 0 || to >= seats.length) return;
         event.preventDefault();
         if (!row) moveTo(seats, to);
-        else {
-            writeStop(seats[to]!, 0);
-            seats[to]!.focus({ preventScroll: true });
-            syncRow(row);
-        }
+        else seats[to]!.focus({ preventScroll: true });
     }
 
     /**
@@ -1377,10 +1380,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /** The capsule region's keys and seat set: bound while it is rendered. */
     function watchCapsule(region: HTMLElement | null, was: HTMLElement | null): void {
         was?.removeEventListener("keydown", onKeydown);
+        was?.removeEventListener("focusin", onFocusin);
         capsuleMo?.disconnect();
         capsuleMo = null;
         if (!region) return;
         region.addEventListener("keydown", onKeydown);
+        region.addEventListener("focusin", onFocusin);
         capsuleMo = new MutationObserver((records) => {
             if (records.some((record) => feedsRun(region, record))) syncRoving();
         });
@@ -1399,6 +1404,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         run.addEventListener("keydown", onKeydown);
+        run.addEventListener("focusin", onFocusin);
         run.addEventListener("wheel", onWheel, { passive: false });
         run.addEventListener("click", onActivate, { capture: true });
         run.addEventListener("focusin", onActivate, { capture: true });
@@ -1471,6 +1477,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     onUnmounted(() => {
         const run = runEl.value;
         run?.removeEventListener("keydown", onKeydown);
+        run?.removeEventListener("focusin", onFocusin);
         run?.removeEventListener("wheel", onWheel);
         run?.removeEventListener("click", onActivate, { capture: true });
         run?.removeEventListener("focusin", onActivate, { capture: true });
