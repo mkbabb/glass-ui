@@ -363,7 +363,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (document.timeline) root.setAttribute("data-carried", "");
     }
 
-    function go(): void {
+    /** `grows`: what changed is a length that changes in every frame (`growing`). */
+    function go(grows = false): void {
         const root = o.root.value;
         const layer = o.glass.value;
         // Before the first read, and in a document that plays no animations (a test's), the
@@ -405,7 +406,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             was = { ...was, boxes: new Map([...was.boxes].map(([el, b]) => [el, was.seats.has(el) ? slid(b) : b])) };
         }
         const deepOf = (s: Scene) => (s.pieces.get("glass")![3 - axis()]! - s.pieces.get("glass")![1 - axis()]!) / 2;
-        const cornerWas = travel?.now("corner")?.at ?? [was.corner === ROUND ? deepOf(was) : was.corner];
+        const cornerOf = (s: Scene) => (s.corner === ROUND ? deepOf(s) : s.corner);
+        const cornerWas = travel?.now("corner") ?? { at: [cornerOf(was)] };
         const shown = armed;
         armed = null;
         release();
@@ -420,6 +422,13 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             for (const now of [...piecesWas.values(), ...boxWas.values()]) now.at = here(now.at);
             was = { ...was, pieces: new Map([...was.pieces].map(([key, b]) => [key, here(b)])), boxes: new Map([...was.boxes].map(([el, b]) => [el, here(b)])) };
         }
+        // What grows by itself is followed as it is laid, and what was on its way goes on from there.
+        if (grows) {
+            const on = (now: { at: Box }, from: Box, end: Box | undefined) => void (end && (now.at = now.at.map((x, i) => x + end[i]! - from[i]!) as Box));
+            for (const [key, now] of piecesWas) on(now, was.pieces.get(key)!, to.pieces.get(key));
+            for (const [el, now] of boxWas) on(now, was.boxes.get(el)!, to.boxes.get(el));
+            cornerWas.at[0]! += cornerOf(to) - cornerOf(was);
+        }
         const k = axis();
         const courses = new Map<unknown, Course>();
         const parts: Part[] = [];
@@ -431,7 +440,7 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const all = order(was, to);
         const at = all.indexOf("glass");
         for (const key of all) course(key, piecesWas.get(key) ?? { at: beside(was, all, key) }, to.pieces.get(key) ?? beside(to, all, key));
-        course("corner", { at: cornerWas }, [to.corner === ROUND ? deepOf(to) : to.corner]);
+        course("corner", cornerWas, [cornerOf(to)]);
         const lined = was.corner !== ROUND || to.corner !== ROUND;
         const reach = (i: number, pick: (...x: number[]) => number) => pick(...all.flatMap((key) => [courses.get(key)!.from[i]!, courses.get(key)!.to[i]!]));
         const [l, t] = [reach(0, Math.min) - ROOM, reach(1, Math.min) - ROOM];
@@ -538,6 +547,12 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 to.seats.add(s);
                 if (Math.hypot(from.at[0]! - end[0], from.at[1]! - end[1]) > 0.5) ride(s, end);
             }
+
+        // It has come to where it is laid, and the rest is followed with no travel.
+        if (grows && !passing.length && [...courses.values()].every((c) => c.from.every((x, i) => Math.abs(x - c.to[i]!) < 0.5 && Math.abs(c.v?.[i] ?? 0) < 30))) {
+            release();
+            return landed();
+        }
 
         root.toggleAttribute("data-morphing", swaps || root.hasAttribute("data-morphing"));
         root.setAttribute("data-carried", "");
@@ -673,13 +688,26 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     };
     const signature = (s: Scene): string =>
         [o.start.value, o.end.value, o.capsule.value, o.expanded() ? null : o.summary.value, ...s.seats].map((el) => (el ? lengths(s, el) : "")).join("|") + s.seats.size;
+    /** Whether a length of the dock's content changes frame by frame: the third change within a tenth
+     *  of a second of the one before, of the seats that were there. */
+    let [changes, changedAt] = [0, -Infinity];
+    function growing(): boolean {
+        const now = performance.now();
+        const seats = o.run.value && posture ? boxesOf(o.run.value) : [];
+        const order = [...rest!.seats];
+        if (seats.length !== order.length || seats.some((s, i) => s !== order[i]) || now - changedAt > 100) changes = 0;
+        // Twice in one frame is once.
+        if (now - changedAt > 4) changes++;
+        changedAt = now;
+        return changes > 2;
+    }
     function change(): void {
         const root = o.root.value;
         if (!rest || !root?.isConnected || o.expanded() !== posture) return;
         shownAt = o.port.shown();
         if (travel) {
-            if (root.hasAttribute("data-morphing") && !posture) settled.push(change);
-            else go();
+            if (!root.hasAttribute("data-morphing") || posture) go(growing());
+            else if (!settled.includes(change)) settled.push(change);
             return;
         }
         const was = rest;
@@ -691,10 +719,11 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
             else rest = read();
             return;
         }
+        const grows = growing();
         const now = read();
         const [a, , b] = was.pieces.get("glass")!.slice(axis());
         const order = [...was.seats];
-        rest = a === b || (signature(now) === signature(was) && [...now.seats].every((s, i) => s === order[i])) ? now : was;
+        rest = a === b || grows || (signature(now) === signature(was) && [...now.seats].every((s, i) => s === order[i])) ? now : was;
         if (rest === was) go();
     }
 
@@ -707,7 +736,10 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (sized ? o.root.value!.hasAttribute("data-morphing") || signature(measure()) === signature(rest) : !document.timeline || o.reduced()) return false;
         const changed = mo?.takeRecords().length;
         shownAt = o.port.shown();
-        go();
+        const grows = sized && !changed && growing();
+        // At rest it is followed.
+        if (grows && !travel) rest = read();
+        else go(grows);
         if (changed) watchAgain();
         return true;
     }
