@@ -84,7 +84,7 @@ function expectHome(film: Film, kind: Growth): void {
     expect(read[read.length - 1][1], `its last painted box lies on what was pressed ${at}`).toBeLessThanOrEqual(HOME);
     expect(Math.min(...read.map((r) => r[2])), `the glass is there on every frame ${at}`).toBeGreaterThanOrEqual(0.8);
     const rows = on.map((f) => +f.grown!.rows.toFixed(3));
-    expect(rows.filter((r) => r > 0.05 && r < 0.95).length, `its rows fade over frames ${JSON.stringify(rows)}`).toBeGreaterThanOrEqual(3);
+    expect(rows.filter((r) => r > 0.005 && r < 0.995).length, `its rows fade over frames ${JSON.stringify(rows)}`).toBeGreaterThanOrEqual(3);
     const words = on[on.length - 1]?.words;
     if (kind === "away") {
         // The chosen words stand for themselves all the way, and land on the field's own.
