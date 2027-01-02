@@ -9,6 +9,8 @@ A patch on 12.0.0: the dock's row under a hand that is quicker than it. No name 
   the pointer, its neighbour was pressed or none, and the row could rest away from its chosen place. Places that join a row
   on its way travel with it. Where every place of a row that fits moves by the same length, as with a place put in before the
   first, the new one comes in with them too.
+  Where places go different ways, as with one put in the middle, taken away or moved, the dock stands under the press and goes
+  on once it is heard.
 - **A mouse that presses the row on its way and lifts off the dock leaves it to go on to its chosen place.** The press gave
   the place under it focus, and the row went to that place when the button lifted.
 - **A place pressed just after a press on the page is pressed.** The press on the page folds an open dock, and the pointer

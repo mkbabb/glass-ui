@@ -69,13 +69,15 @@ export interface UseDockRunOptions {
      * the run now goes to, and is true: the offset is written once, at its rest, and the seats'
      * own travel is the glide. `over(true)` does so where a seat's length has changed. Where it is
      * false (Reduce Motion, a page that plays no animation) `aim` takes the offset to `to` and
-     * calls `land`, and `travels` says it is on its way. `halt` stops either where it paints;
+     * calls `land`, and `travels` says it is on its way. `halt` stops either where it paints, for a
+     * `hand` even where the seats go different ways, and those go on at `resume`;
      * `seat` puts the offset at `to` with no travel. With no carrier (the composable alone), the
      * offset is written at its destination.
      */
     carry?: {
         aim: (to: number, land: () => void) => void;
-        halt: () => void;
+        halt: (hand?: boolean) => void;
+        resume: () => void;
         seat: (to: number) => void;
         travels: () => boolean;
         over: (sized?: boolean) => boolean;
@@ -612,6 +614,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const seat = nearestSeat(run);
         if (homing) centreCurrent(true);
         else if (seat && Math.abs(centreFor(run, seat) - scrollPos(run)) >= 0.5) glideTowards(run, seat);
+        carry?.resume();
         handBack(run);
     }
 
@@ -976,7 +979,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         homing = false;
         if (!glideSeat && !snapHeld(run)) return false;
         settling = true;
-        stopGlide(false);
+        carry?.halt(true);
+        dropGlide();
+        stand = null;
         return true;
     }
 
@@ -1017,7 +1022,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // click has come: Chromium looks for what a tap hit without the travel a lift has just begun.
         homing = !moved && !!currentSeatOf(run);
         if (settling && !glideSeat) settleSoon();
-        else handBack(run);
+        else {
+            carry?.resume();
+            handBack(run);
+        }
     }
 
     function onTouchStart(): void {
@@ -1230,7 +1238,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      *
      * A focus the engine marks visible (a key's) reaches with its ring's room. The focus a held
      * button gives reaches for nothing and says nothing: the click does, and a press that leaves the
-     * dock has none.
+     * dock has none. Nor does the one a tap gives a run it stopped, which comes before its click.
      * [2026-12-07 · 11.2.2] ~~A focus reaches only when the engine marks it visible~~: a
      * script's focus after a press reached nothing; the held run now keeps the press.
      *
@@ -1242,8 +1250,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         readRestSoon();
-        if (event.type === "focusin" && pressing) return;
-        const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
+        const focus = event.type === "focusin";
+        const ring = focus && (event.target as Element).matches?.(":focus-visible") === true;
+        if (focus && (pressing || (settling && homing && !ring))) return;
         const seat = seatHolding(run, event.target as Node);
         if (!seat) return;
         if (event.type === "focusin") {

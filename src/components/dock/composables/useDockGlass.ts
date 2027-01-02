@@ -63,9 +63,13 @@ export interface DockGlass {
     /** The run goes to another seat, or a seat's length changed (`sized`): true where the seats
      *  now travel there. */
     again(sized?: boolean): boolean;
-    /** A hand takes the run: seats on their way to another offset stop where they are drawn, and
-     *  the offset is the one that lays them there. */
-    halt(): void;
+    /** The run stops: seats on their way to another offset stop where they are drawn, and the
+     *  offset is the one that lays them there. Where no one offset does, as with a place put in the
+     *  middle, they go on, but for a `hand` that takes the run: under it the dock stands as it is
+     *  drawn, until `resume`. */
+    halt(hand?: boolean): void;
+    /** The hand has let go: what stood under it goes on to its place. */
+    resume(): void;
     onSettle(cb: () => void): void;
     /** Land now: the reader asked for less motion while it travelled. */
     finish(): void;
@@ -707,23 +711,36 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (changed) watchAgain();
         return true;
     }
-    function halt(): void {
+    function halt(hand = false): void {
         const run = o.run.value;
-        if (!posture || !travel || !rest?.seats.size || !run || ghosts.length) return;
+        if (!posture || !travel || !rest?.seats.size || !run || travel.held) return;
         const k = axis();
-        const off = (el: HTMLElement) => travel!.now(el)!.at[k]! - rest!.boxes.get(el)![k]!;
+        const { boxes } = rest;
+        const off = (el: HTMLElement) => travel!.now(el)!.at[k]! - boxes.get(el)![k]!;
+        const seats = [...rest.seats];
         // How far each is from its place in the row, which can be on its way itself.
-        const ways = [...rest.seats].map((s) => (travel!.now(s) ? off(s) - off(run) : 0));
-        // Places that change their order go each its own way.
-        if (ways.some((x) => Math.abs(x - ways[0]!) > 0.5)) return;
+        const ways = seats.map((s) => (travel!.now(s) ? off(s) - off(run) : 0));
+        const by = ways[0]!;
+        // How far the offset can go that way.
+        const room = by > 0 ? boxes.get(run)![k]! - Math.min(...seats.map((s) => boxes.get(s)![k]!)) : Math.max(...seats.map((s) => boxes.get(s)![k + 2]!)) - boxes.get(run)![k + 2]!;
+        if (ghosts.length || Math.abs(by) > Math.max(0, room) + 1 || ways.some((w) => Math.abs(w - by) > 0.5)) {
+            if (!hand) return;
+            travel.hold();
+            return o.sent();
+        }
         // The glass, where it moves too, goes on.
         const over = alone && !passing.length;
         if (over) release();
-        else for (const s of rest.seats) travel.end(s);
-        run[along()] -= ways[0]!;
+        else for (const s of seats) travel.end(s);
+        run[along()] -= by;
         if (over) landed();
         o.port.taken();
         o.sent();
+    }
+    function resume(): void {
+        if (!travel?.held) return;
+        shownAt = o.port.shown();
+        go();
     }
 
     let ro: ResizeObserver | null = null;
@@ -791,5 +808,5 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
 
     const finish = (): void => [...(travel?.animations ?? []), ...fades, ...passing].forEach((a) => a.finish());
 
-    return { arm, go, again, halt, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
+    return { arm, go, again, halt, resume, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
 }

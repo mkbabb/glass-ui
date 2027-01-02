@@ -67,6 +67,8 @@ export function rideWith(el: HTMLElement, by: Animation | undefined): Animation 
     const effect = by.effect as KeyframeEffect;
     const ride = el.animate(effect.getKeyframes(), { ...effect.getTiming(), composite: "add" } as KeyframeAnimationOptions);
     ride.startTime = by.startTime;
+    // One that stands under a hand has no start, and what goes with it stands there too.
+    if (by.startTime === null) ride.currentTime = by.currentTime;
     return ride;
 }
 

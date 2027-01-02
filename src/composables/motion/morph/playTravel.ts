@@ -32,6 +32,9 @@ export interface Travel {
     when(test: (read: Read) => boolean): number;
     /** A part stands at its end from here on, and its own course is over. */
     end(el: Element): void;
+    /** All of it stands where it is drawn, for a hand that took it. */
+    hold(): void;
+    readonly held: boolean;
     readonly animations: readonly Animation[];
     cancel(): void;
 }
@@ -106,11 +109,12 @@ export function playTravel(courses: Map<unknown, Course>, parts: readonly Part[]
         run.startTime = start;
         return run;
     });
+    let held = false;
     const clock = (): number => Number(animations[0]?.currentTime ?? ms);
     return {
         now(key) {
             const course = courses.get(key);
-            return course && { at: place(course, clock()), v: reduced ? course.from.map(() => 0) : speed(course, clock()) };
+            return course && { at: place(course, clock()), v: reduced || held ? course.from.map(() => 0) : speed(course, clock()) };
         },
         drop(key) {
             const read = reader(clock());
@@ -123,6 +127,18 @@ export function playTravel(courses: Map<unknown, Course>, parts: readonly Part[]
         end(el) {
             courses.delete(el);
             parts.forEach((part, i) => part.el === el && animations[i]!.finish());
+        },
+        hold() {
+            const at = clock();
+            held = true;
+            for (const a of animations) {
+                a.pause();
+                // At once: a pause alone waits for the next frame, and stands where that one is.
+                a.currentTime = at;
+            }
+        },
+        get held() {
+            return held;
         },
         animations,
         cancel: () => animations.forEach((a) => a.cancel()),
