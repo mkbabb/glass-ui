@@ -1228,21 +1228,21 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * needs no cooperation from the seats, and it works for a seat a consumer authored
      * five components deep.
      *
-     * A focus the engine marks visible (a key's) reaches with its ring's room. A pointer's
-     * focus lands on the press's down, while the button holds the run (`onPointerDown`), so
-     * it waits for the lift, and the click lands on the seat that was pressed.
+     * A focus the engine marks visible (a key's) reaches with its ring's room. The focus a held
+     * button gives reaches for nothing and says nothing: the click does, and a press that leaves the
+     * dock has none.
      * [2026-12-07 · 11.2.2] ~~A focus reaches only when the engine marks it visible~~: a
      * script's focus after a press reached nothing; the held run now keeps the press.
      *
      * A dock inside a seat of this one names its own seats, so this run reaches for it and
      * stays quiet: for a press there, and for the focus that dock hands its folded face when
-     * the press is on this one. The focus a held button gives is quiet too: its click names
-     * the seat.
+     * the press is on this one.
      */
     function onActivate(event: Event): void {
         const run = runEl.value;
         if (!run) return;
         readRestSoon();
+        if (event.type === "focusin" && pressing) return;
         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
         const seat = seatHolding(run, event.target as Node);
         if (!seat) return;
@@ -1253,8 +1253,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             engineScroll(run);
         }
         const dock = event.composedPath().find((el) => el instanceof Element && el.matches(".glass-dock"));
-        const quiet = dock !== run.closest(".glass-dock") || (event.type === "focusin" && pressing);
-        reach(seat, ring, false, quiet);
+        reach(seat, ring, false, dock !== run.closest(".glass-dock"));
     }
 
     /**
