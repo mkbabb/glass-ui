@@ -354,6 +354,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 armed.set(el, el.getClientRects().length > 0 && visibility !== "hidden" ? Number(opacity) : 0);
             }
         if (still.on() && o.run.value) for (const s of leavesOf(o.run.value, null)) armed.set(s, seen(s));
+        // The face that leaves keeps its box through the patch (layers.css): without one for a moment, Chromium
+        // ends what plays on its `::before`, a chosen mark on its way with it.
+        if (document.timeline) root.setAttribute("data-carried", "");
     }
 
     function go(): void {
