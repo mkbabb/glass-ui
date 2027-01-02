@@ -1,5 +1,24 @@
 # Changelog
 
+## 12.0.2
+
+A patch on 12.0.1, from a site that moved nearly every page to 12: counts, words and focus on a dock's seats. No name changes.
+
+- **A count on a seat with a word covers none of its letters.** With an icon, `data-count` lies over the icon's end corner, as
+  it does on a seat of an icon alone. With a word alone it stands on the word's end. A longer number, or a larger one that a site
+  sets, grows away from the word. A site that moved the count itself can drop that rule.
+- **A word cut short in a seat keeps its tails and accents.** "Every year" in a dock's Select lost the foot of its "y". Words
+  stand where they did and no seat is taller. At a small `--dock-scale`, a seat with an icon and a word was up to 5 px taller
+  than its row; it is as high as the row now, and so is the dock.
+- **The place that has focus is the Tab stop, however focus came to it.** Only the arrows, Home and End moved the stop; a
+  script's `focus()` and a press do too.
+- **A dock goes with a box in it that grows by itself.** A box whose height or width a site writes in every frame set the
+  dock out anew each time, and the glass trailed it by up to 50 px and arrived 360 ms late. The glass goes with the box now, and
+  a travel that was under way goes on to where the dock has got to.
+- **A place pressed as the dock folds is pressed while it can be seen.** A dock that a mouse turned back in the middle of its
+  fold went on closing for a moment, over the place under the press. It stands under the press now and then opens. Where
+  another place joined the row in the moment the dock folded, the places jumped aside under the hand; they stay where they are.
+
 ## 12.0.1 — 2027-01-02
 
 A patch on 12.0.0: the dock's row under a hand that is quicker than it. No name changes.
