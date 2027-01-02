@@ -70,13 +70,15 @@ export interface UseDockRunOptions {
      * own travel is the glide. `over(true)` does so where a seat's length has changed. Where it is
      * false (Reduce Motion, a page that plays no animation) `aim` takes the offset to `to` and
      * calls `land`, and `travels` says it is on its way. `halt` stops either where it paints, for a
-     * `hand` even where the seats go different ways, and those go on at `resume`;
+     * `hand` even where the seats go different ways, and those go on at `resume`; `stand` has a
+     * dock that still closes as it opens again stand under a press, until `resume`;
      * `seat` puts the offset at `to` with no travel. With no carrier (the composable alone), the
      * offset is written at its destination.
      */
     carry?: {
         aim: (to: number, land: () => void) => void;
         halt: (hand?: boolean) => void;
+        stand: () => void;
         resume: () => void;
         seat: (to: number) => void;
         travels: () => boolean;
@@ -990,6 +992,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      *  press is never carried out from under its pointer. */
     function grip(run: HTMLElement, press?: PointerEvent): void {
         const first = !holding();
+        if (press) carry?.stand();
         if (takeOver(run)) {
             // A browser can round the offset the run stopped at, and a press at a seat's edge stays on its seat.
             const seat = press && seatHolding(run, press.target as Node);

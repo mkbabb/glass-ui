@@ -68,6 +68,9 @@ export interface DockGlass {
      *  middle or a row that moves itself, they go on, but for a `hand` that takes the run: under it the dock stands as it is
      *  drawn, until `resume`. */
     halt(hand?: boolean): void;
+    /** A hand presses: a dock that opens again in the middle of its fold closes a little further first, over
+     *  the place under the hand, so it stands as it is drawn, until `resume`. */
+    stand(): void;
     /** The hand has let go: what stood under it goes on to its place. */
     resume(): void;
     onSettle(cb: () => void): void;
@@ -536,6 +539,11 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         if (open && !swaps) changeSeats(was, to, boxWas, course, parts, reduced);
         // As the dock opens, a row longer than its room comes in from further along it, and shows that it goes
         // on. One that can be seen as the dock folds, or as a fold turns back, goes on from where it is drawn.
+        // Places that change in the patch that folds the dock stand where they were drawn, and what joins them waits.
+        const seatsNow = !open && swaps && !reduced && port && !still.on() ? boxesOf(port) : [];
+        const before = [...was.seats];
+        const mixed = seatsNow.length > 0 && (seatsNow.length !== before.length || seatsNow.some((s, i) => s !== before[i]));
+        if (mixed) for (const s of seatsNow) if (!was.seats.has(s)) write(s, { visibility: "hidden" });
         const past = open && swaps && !reduced && !still.on() && !shown?.get(port!) ? o.port.further() : 0;
         if (swaps && !reduced && port && courses.has(port))
             for (const s of open ? to.seats : was.seats) {
@@ -545,7 +553,8 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
                 course(s, from, end);
                 to.boxes.set(s, end);
                 to.seats.add(s);
-                if (Math.hypot(from.at[0]! - end[0], from.at[1]! - end[1]) > 0.5) ride(s, end);
+                const at = mixed ? boxOf(s) : end;
+                if (Math.hypot(from.at[0]! - at[0], from.at[1]! - at[1]) > 0.5) ride(s, at);
             }
 
         // It has come to where it is laid, and the rest is followed with no travel.
@@ -772,6 +781,13 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         o.port.taken();
         o.sent();
     }
+    function standUnder(): void {
+        if (!posture || !travel || travel.held || o.reduced()) return;
+        const { v } = travel.now("glass")!;
+        if (v[axis()]! <= 0 && v[axis() + 2]! >= 0) return;
+        travel.hold();
+        o.sent();
+    }
     function resume(): void {
         if (!travel?.held) return;
         shownAt = o.port.shown();
@@ -843,5 +859,5 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
 
     const finish = (): void => [...(travel?.animations ?? []), ...fades, ...passing].forEach((a) => a.finish());
 
-    return { arm, go, again, halt, resume, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
+    return { arm, go, again, halt, stand: standUnder, resume, finish, onSettle: (cb) => void (travel ? settled.push(cb) : cb()) };
 }

@@ -274,7 +274,7 @@ const {
     statusEl,
     orientation,
     capsuleEl,
-    carry: { ...scroll, halt: (hand) => (scroll.halt(), glass.halt(hand)), resume: () => glass.resume(), over: (sized) => glass.again(sized) },
+    carry: { ...scroll, halt: (hand) => (scroll.halt(), glass.halt(hand)), stand: () => glass.stand(), resume: () => glass.resume(), over: (sized) => glass.again(sized) },
 });
 /* What crosses a navigation run as its `aria-current` moves (run.css). */
 const { travels: choosing, ride } = useDockRunMark(fullEl, markEl, () => lens.follow());
