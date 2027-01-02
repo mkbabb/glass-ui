@@ -596,20 +596,24 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const near = (a: Box, b: Box) => Math.abs(a[0] - runFrom[0] - b[0] + runTo[0]) < 1 && Math.abs(a[1] - runFrom[1] - b[1] + runTo[1]) < 1;
         const left = [...was.seats].filter((s) => !s.isConnected);
         const joined = [...to.seats].filter((s) => !was.seats.has(s));
+        const wayOf = (at: readonly number[], end: Box, row: readonly number[] = runFrom): Point => [at[0]! - row[0]! - end[0] + runTo[0], at[1]! - row[1]! - end[1] + runTo[1]];
+        // A row that goes on as one takes the seats that join it along.
+        const stays = [...to.seats].filter((s) => boxWas.has(s));
+        const ways = stays.map((s) => wayOf(boxWas.get(s)!.at, to.boxes.get(s)!));
+        const mate = ways.every((w) => Math.hypot(w[0] - ways[0]![0], w[1] - ways[0]![1]) < 0.5) ? stays[0] : undefined;
         for (const s of to.seats) {
-            const from = boxWas.get(s);
             const end = to.boxes.get(s)!;
-            if (!from || joined.includes(s)) continue;
-            const at: Point = [from.at[0] - runFrom[0], from.at[1] - runFrom[1]];
-            const rel: Point = [end[0] - runTo[0], end[1] - runTo[1]];
-            if (Math.hypot(at[0] - rel[0], at[1] - rel[1]) < 0.5) continue;
+            const from = boxWas.get(s) ?? (mate && !reduced ? { at: end.map((x, i) => x + boxWas.get(mate)!.at[i % 2]! - to.boxes.get(mate)![i % 2]!), v: boxWas.get(mate)!.v } : undefined);
+            if (!from) continue;
+            const way = wayOf(from.at, end);
+            if (Math.hypot(...way) < 0.5) continue;
             if (reduced) {
-                dip(s, at[0] - rel[0], at[1] - rel[1], 0.5);
+                dip(s, ...way, 0.5);
                 continue;
             }
             // In the dock's frame, as every length is: the next change reads it there (`where`).
             course(s, from, end);
-            parts.push({ el: s, at: (r) => shift(r(s)[0]! - end[0] - r(run)[0]! + runTo[0], r(s)[1]! - end[1] - r(run)[1]! + runTo[1]) });
+            parts.push({ el: s, at: (r) => shift(...wayOf(r(s), end, r(run))) });
         }
         // What takes the place of what left changes in place.
         for (const s of joined) if (!left.some((l) => near(was.boxes.get(l)!, to.boxes.get(s)!))) fade(s, 0, 1, 0, 120, passing);
