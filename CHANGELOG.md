@@ -1,5 +1,23 @@
 # Changelog
 
+## 12.0.1
+
+A patch on 12.0.0: the dock's row under a hand that is quicker than it. No name changes.
+
+- **A place pressed just after more places join the row is the one that is pressed.** Places added while the row was on its
+  way to a new choice stood still as the others travelled, and a press could not stop a row that went two ways: the place left
+  the pointer, its neighbour was pressed or none, and the row could rest away from its chosen place. Places that join a row
+  on its way travel with it. Where every place of a row that fits moves by the same length, as with a place put in before the
+  first, the new one comes in with them too.
+- **A mouse that presses the row on its way and lifts off the dock leaves it to go on to its chosen place.** The press gave
+  the place under it focus, and the row went to that place when the button lifted.
+- **A place pressed just after a press on the page is pressed.** The press on the page folds an open dock, and the pointer
+  coming back opens it again. The dock then held the next click back, as it does for a pointer that stood on the folded face.
+- **The chosen place's plate stays as the dock folds.** In Chrome and Edge, a place chosen and the dock folded while the plate
+  was on its way took the plate out in one frame, where the row itself had not moved.
+- **Half way between two places, an icon goes on across the lifted plate's edge.** It was drawn larger inside the plate than
+  outside, so a part of it was missing at the edge. It is larger on its place and its own size between two; so are words.
+
 ## 12.0.0 — 2027-01-01
 
 A major on 11.8.2: the look is 11.8.2's but for the dock. Every name it removes has a line in MIGRATION.md's 12.0.0 section with what to

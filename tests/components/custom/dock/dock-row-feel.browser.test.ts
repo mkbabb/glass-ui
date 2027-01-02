@@ -144,6 +144,108 @@ it("a lifted plate stays inside the dock, with no line round it", async () => {
     expect(read.line).toBe("0");
 }, 30_000);
 
+/** The middle of a place that can be seen now, the first or the last, in the row `#row`. */
+const seen = (k: 0 | -1) =>
+    page.evaluate((k) => {
+        const port = document.querySelector("#row .dock-run")!.getBoundingClientRect();
+        const mids = [...document.querySelectorAll("#row .dock-run [data-place]")].map((el) => el.getBoundingClientRect()).map((b) => (b.left + b.right) / 2);
+        return mids.filter((x) => x > port.left + 6 && x < port.right - 6).sort((a, b) => a - b).at(k)!;
+    }, k);
+/** Press there with the mouse for `ms`, and lift, off the dock where it `leaves`: the place that was under it. */
+async function press(x: number, ms = 60, leaves = false): Promise<string | undefined> {
+    await page.evaluate(() => {
+        const on = window as unknown as { hit?: string };
+        on.hit = undefined;
+        addEventListener("pointerdown", (e) => (on.hit = (e.target as Element).closest<HTMLElement>("[data-place]")?.dataset.place), { capture: true, once: true });
+    });
+    await page.mouse.move(x, 86);
+    await page.mouse.down();
+    await page.waitForTimeout(ms);
+    if (leaves) await page.mouse.move(x, 300, { steps: 8 });
+    await page.mouse.up();
+    return page.evaluate(() => (window as unknown as { hit?: string }).hit);
+}
+const pressed = () => page.evaluate(() => (window as unknown as Fixture).fixture.pressed.splice(0).join());
+
+it("a place pressed as more places join a row on its way is pressed", async () => {
+    for (const ms of [20, 35, 50]) {
+        await choose("a");
+        await pressed();
+        await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ chosen: "e", joins: 50 }, 1));
+        await page.waitForTimeout(50 + ms);
+        const hit = await press(await seen(0));
+        await page.waitForTimeout(500);
+        expect(hit, `${ms}`).toBeTruthy();
+        expect(await pressed(), `${ms}`).toBe(hit);
+        await film({ seats: ["a", "b", "c", "d", "e", "f", "g"] });
+    }
+    await page.mouse.move(380, 690);
+}, 30_000);
+
+it("a mouse that presses a row on its way and leaves the dock lets it go on to its chosen place", async () => {
+    let hits = 0;
+    for (const ms of [40, 60, 80, 100]) {
+        await choose("a");
+        await pressed();
+        await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ chosen: "f" }, 1));
+        await page.waitForTimeout(ms);
+        // On the place the row's near end cuts, which a press used to bring in whole.
+        const edge = await page.evaluate(() => document.querySelector("#row .dock-run")!.getBoundingClientRect().left + 10);
+        if (await press(edge, 60, true)) hits++;
+        await page.waitForTimeout(600);
+        const cut = await page.evaluate(() => {
+            const [port, place] = ["#row .dock-run", "#row .dock-run [data-place=f]"].map((s) => document.querySelector(s)!.getBoundingClientRect());
+            return Math.max(port!.left - place!.left, place!.right - port!.right);
+        });
+        expect(await pressed()).toBe("");
+        expect(cut, `${ms}`).toBeLessThan(1);
+    }
+    expect(hits).toBeGreaterThan(0);
+    await page.mouse.move(380, 690);
+}, 30_000);
+
+it("a place pressed after a press on the page, as the dock folds from it, is pressed", async () => {
+    await choose("a");
+    await pressed();
+    await page.mouse.move(380, 690);
+    await page.mouse.down();
+    await page.mouse.up();
+    await page.waitForTimeout(40);
+    const hit = await press(await seen(0));
+    await page.waitForTimeout(700);
+    expect(hit).toBeTruthy();
+    expect(await pressed()).toBe(hit);
+    await page.mouse.move(380, 690);
+    await film({ open: true });
+}, 30_000);
+
+it("the plate goes on as the dock folds under it, though the row stood still", async () => {
+    await choose("a");
+    const frames = (await film({ chosen: "b", folds: 40 }, 200)).filter((f) => f.t > 40 && f.seen > 0.05);
+    expect(frames.length).toBeGreaterThan(2);
+    for (const f of frames) expect(Math.abs((f.plate?.[1] ?? 0) - 44), `${f.t}`).toBeLessThan(0.5);
+    await film({ open: true });
+}, 30_000);
+
+it("half way between two places, what the lifted plate's edge crosses stands where the place does", async () => {
+    await choose("d");
+    const seat = (await page.locator("#row .dock-run [data-place=d]").boundingBox())!;
+    await page.mouse.move(seat.x + 22, seat.y + 22);
+    await page.waitForTimeout(100);
+    await page.mouse.down();
+    await page.mouse.move(seat.x + 22 + 26, seat.y + 22, { steps: 6 });
+    await page.waitForTimeout(500);
+    const off = await page.evaluate(() => {
+        const mid = (el: Element) => ((b) => (b.left + b.right) / 2)(el.getBoundingClientRect());
+        const copies = document.querySelectorAll("#row .glass-lens__seat svg");
+        return [...document.querySelectorAll("#row .dock-run [data-place] svg")].map((el, i) => Math.abs(mid(el) - mid(copies[i]!))).slice(3, 5);
+    });
+    await page.mouse.up();
+    await page.mouse.move(380, 690);
+    await page.waitForTimeout(500);
+    for (const px of off) expect(px).toBeLessThan(1);
+}, 30_000);
+
 it("the chosen place's sign is larger and the others' smaller, in seats of one size", async () => {
     await choose("b");
     const read = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("#row .dock-run [data-place]")].map((el) => [el.offsetWidth, el.getBoundingClientRect().width, getComputedStyle(el.querySelector("svg")!).scale]));
