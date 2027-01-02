@@ -65,7 +65,7 @@ export interface DockGlass {
     again(sized?: boolean): boolean;
     /** The run stops: seats on their way to another offset stop where they are drawn, and the
      *  offset is the one that lays them there. Where no one offset does, as with a place put in the
-     *  middle, they go on, but for a `hand` that takes the run: under it the dock stands as it is
+     *  middle or a row that moves itself, they go on, but for a `hand` that takes the run: under it the dock stands as it is
      *  drawn, until `resume`. */
     halt(hand?: boolean): void;
     /** The hand has let go: what stood under it goes on to its place. */
@@ -723,8 +723,9 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
         const by = ways[0]!;
         // How far the offset can go that way.
         const room = by > 0 ? boxes.get(run)![k]! - Math.min(...seats.map((s) => boxes.get(s)![k]!)) : Math.max(...seats.map((s) => boxes.get(s)![k + 2]!)) - boxes.get(run)![k + 2]!;
-        if (ghosts.length || Math.abs(by) > Math.max(0, room) + 1 || ways.some((w) => Math.abs(w - by) > 0.5)) {
-            if (!hand) return;
+        const apart = ghosts.length > 0 || Math.abs(by) > Math.max(0, room) + 1 || ways.some((w) => Math.abs(w - by) > 0.5);
+        if (apart && !hand) return;
+        if (apart || (hand && Math.abs(off(run)) > 0.5)) {
             travel.hold();
             return o.sent();
         }
