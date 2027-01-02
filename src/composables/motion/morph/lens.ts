@@ -138,12 +138,21 @@ export function createLens(o: LensOptions): Lens {
         const [row, edge] = far.children;
         return [near, far, row as HTMLElement, edge!.firstElementChild as HTMLElement];
     };
-    /** Every part, for a lens drawn at `b` and lifted by `l`. */
+    /** The two places a centre is between, and how far it is from the first to the second, 0 to 1. */
+    function spanAt(c: number): [Box, Box, number] {
+        const order = [...boxes].sort((a, b) => mid(a) - mid(b));
+        const n = Math.max(1, order.findIndex((b) => mid(b) >= c));
+        const [a, b] = [order[n - 1]!, order[n] ?? order[n - 1]!];
+        return [a, b, mid(b) > mid(a) ? between(0, (c - mid(a)) / (mid(b) - mid(a)), 1) : 0];
+    }
+    /** Every part, for a lens drawn at `b` and lifted by `l`. One that stays inside its bar is too small
+     *  for two places made larger, so half way between them they have their own size, and what its edge
+     *  crosses goes on whole past it. */
     function stand(b: Box, l: number): Keyframe[] {
         const i = k();
         const at = (u: number, v: number): string => (i ? `${px(v)} ${px(u)}` : `${px(u)} ${px(v)}`);
         const s = 1 + (2 * grow * l) / high;
-        const m = 1 + LARGER * l;
+        const m = 1 + LARGER * l * (o.inside ? (1 + Math.cos(2 * Math.PI * spanAt(mid(b))[2])) / 2 : 1);
         const [u, v] = [b[i]! - grow * l, b[1 - i]! - grow * l];
         const length = (size(b) + 2 * grow * l) / s;
         const [cu, cv] = [mid(b), (b[1 - i]! + b[3 - i]!) / 2];
@@ -547,10 +556,7 @@ export function createLens(o: LensOptions): Lens {
 
     /** The lens's box about a centre: as long as the places it is between. */
     function boxAt(c: number): Box {
-        const order = [...boxes].sort((a, b) => mid(a) - mid(b));
-        const n = Math.max(1, order.findIndex((b) => mid(b) >= c));
-        const [a, b] = [order[n - 1]!, order[n] ?? order[n - 1]!];
-        const p = mid(b) > mid(a) ? between(0, (c - mid(a)) / (mid(b) - mid(a)), 1) : 0;
+        const [a, b, p] = spanAt(c);
         const half = (size(a) * (1 - p) + size(b) * p) / 2;
         const out = [...a];
         [out[k()], out[k() + 2]] = [c - half, c + half];
