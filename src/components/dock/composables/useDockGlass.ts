@@ -698,18 +698,33 @@ export function useDockGlass(o: UseDockGlassOptions): DockGlass {
     };
     const signature = (s: Scene): string =>
         [o.start.value, o.end.value, o.capsule.value, o.expanded() ? null : o.summary.value, ...s.seats].map((el) => (el ? lengths(s, el) : "")).join("|") + s.seats.size;
-    /** Whether a length of the dock's content changes frame by frame: the third change within a tenth
-     *  of a second of the one before, of the seats that were there. */
-    let [changes, changedAt] = [0, -Infinity];
+    /** How often in a row each part's width and its height have changed, a tenth of a second apart at most. */
+    const runs = [0, 1].map(() => new WeakMap<HTMLElement, { times: number; at: number }>());
+    let grewAt = -Infinity;
+    /** Whether what changed is a length that changes frame by frame: each that did, for the third
+     *  time or more. A word renamed beside a box that grows is a change of its own, and travels. */
     function growing(): boolean {
         const now = performance.now();
         const seats = o.run.value && posture ? boxesOf(o.run.value) : [];
         const order = [...rest!.seats];
-        if (seats.length !== order.length || seats.some((s, i) => s !== order[i]) || now - changedAt > 100) changes = 0;
-        // Twice in one frame is once.
-        if (now - changedAt > 4) changes++;
-        changedAt = now;
-        return changes > 2;
+        if (seats.length !== order.length || seats.some((s, i) => s !== order[i])) return false;
+        let fewest = Infinity;
+        for (const el of [o.start.value, o.end.value, o.capsule.value, posture ? null : o.summary.value, ...seats]) {
+            const was = el && rest!.boxes.get(el);
+            if (!was) continue;
+            const is = boxOf(el);
+            for (const i of [0, 1]) {
+                if (Math.abs(is[i + 2]! - is[i]! - was[i + 2]! + was[i]!) < 0.05) continue;
+                const last = runs[i]!.get(el);
+                const since = now - (last?.at ?? -Infinity);
+                // Twice in one frame is once.
+                const times = since > 100 ? 1 : last!.times + (since > 4 ? 1 : 0);
+                runs[i]!.set(el, { times, at: now });
+                fewest = Math.min(fewest, times);
+                if (times > 2) grewAt = now;
+            }
+        }
+        return fewest > 2 && now - grewAt <= 100;
     }
     function change(): void {
         const root = o.root.value;
