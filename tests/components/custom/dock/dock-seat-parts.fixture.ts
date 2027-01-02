@@ -2,7 +2,7 @@
 // that are cut short; places that take focus from a script; and a box in a dock whose height is written in every frame.
 
 import "../../presentations/presentations.fixture.css";
-import { createApp, h, ref, type App, type VNodeChild } from "vue";
+import { createApp, h, nextTick, ref, type App, type VNodeChild } from "vue";
 import { DockControl, GlassDock } from "@glass/components/dock";
 import { DockTrigger } from "@glass/components/dock/trigger";
 import { Button } from "@glass/components/button";
@@ -135,4 +135,26 @@ export async function grows(ms = 500): Promise<{ sets: number; frames: number; o
     }
     Element.prototype.animate = animate;
     return read;
+}
+
+/** The dock folds, a mouse opens it again in the middle, and the first place is pressed in the same frame: how far the glass goes on over that place while the button is down, px. */
+export async function turnedBack(): Promise<number> {
+    const [glass, place] = ["#dock .dock-glass", "#dock .dock-run [data-place=a]"].map((s) => document.querySelector(s)!) as [Element, Element];
+    const edge = () => glass.getBoundingClientRect().left + Math.min(...getComputedStyle(glass).clipPath.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 0));
+    const frame = () => new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));
+    const open = edge();
+    fold(true);
+    while (edge() < open + 6) await frame();
+    fold(false);
+    await nextTick();
+    const hand = (type: string) => place.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: "mouse", button: 0, pointerId: 9 }));
+    hand("pointerdown");
+    const from = edge();
+    let on = 0;
+    for (let i = 0; i < 4; i++) {
+        await frame();
+        on = Math.max(on, edge() - from);
+    }
+    hand("pointerup");
+    return on;
 }

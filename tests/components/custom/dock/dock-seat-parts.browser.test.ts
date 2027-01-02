@@ -101,10 +101,12 @@ it("a dock and its plate go with a box in it that grows in every frame, and sets
 
 it("a place pressed while the dock folds, as it can still be seen, is pressed", async () => {
     await mount("folds");
+    // A dock turned back goes on closing for some frames, but not over a place that is held.
+    expect(await page.evaluate(() => (window as unknown as Fixture).fixture.turnedBack())).toBeLessThan(0.5);
+    await page.waitForTimeout(500);
     const lost: string[] = [];
     let hits = 0;
-    // Once the closing glass is so near the middle of the place, and so long after the fold (WebKit, by its slower frames).
-    for (const [px, ms] of [[17, 0], [16, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [99, 26], [99, 28], [99, 30], [99, 32], [99, 34]] as const) {
+    for (const px of [26, 16, 15, 14, 13, 12, 11, 10]) {
         const box = (await page.locator("#dock .dock-run [data-place=a]").boundingBox())!;
         await page.evaluate(([px, x]) => {
             const { fixture } = window as unknown as Fixture;
@@ -118,7 +120,6 @@ it("a place pressed while the dock folds, as it can still be seen, is pressed", 
                 setTimeout(wait);
             });
         }, [px, box.x + 22] as const);
-        await page.waitForTimeout(ms);
         await page.mouse.move(box.x + 22, box.y + 22);
         await page.mouse.down();
         await page.waitForTimeout(50);
@@ -126,7 +127,7 @@ it("a place pressed while the dock folds, as it can still be seen, is pressed", 
         await page.waitForTimeout(500);
         const [hit, got] = await page.evaluate(() => [(window as unknown as { hit?: string }).hit ?? "", (window as unknown as Fixture).fixture.pressed.join()]);
         if (hit) hits++;
-        if (got !== hit) lost.push(`${px} ${ms}: ${hit} > ${got}`);
+        if (got !== hit) lost.push(`${px}: ${hit} > ${got}`);
         await page.mouse.move(900, 600);
         await page.evaluate(() => (window as unknown as Fixture).fixture.fold(false));
         await page.waitForTimeout(500);
