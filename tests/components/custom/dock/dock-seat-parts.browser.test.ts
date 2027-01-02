@@ -103,14 +103,21 @@ it("a place pressed while the dock folds, as it can still be seen, is pressed", 
     await mount("folds");
     const lost: string[] = [];
     let hits = 0;
-    for (const ms of [5, 15, 20, 24, 26, 28, 30, 32]) {
+    // Once the closing glass is so near the middle of the place, and so long after the fold (WebKit, by its slower frames).
+    for (const [px, ms] of [[17, 0], [16, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [99, 26], [99, 28], [99, 30], [99, 32], [99, 34]] as const) {
         const box = (await page.locator("#dock .dock-run [data-place=a]").boundingBox())!;
-        await page.evaluate(() => {
+        await page.evaluate(([px, x]) => {
             const { fixture } = window as unknown as Fixture;
             fixture.pressed.length = 0;
             addEventListener("pointerdown", (e) => ((window as unknown as { hit?: string }).hit = (e.target as Element).closest<HTMLElement>("[data-place]")?.dataset.place), { capture: true, once: true });
             fixture.fold(true);
-        });
+            const glass = document.querySelector("#dock .dock-glass")!;
+            const edge = () => glass.getBoundingClientRect().left + Math.min(...getComputedStyle(glass).clipPath.match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 0));
+            return new Promise<void>((ok) => {
+                const wait = () => (edge() >= x - px ? ok() : void setTimeout(wait));
+                setTimeout(wait);
+            });
+        }, [px, box.x + 22] as const);
         await page.waitForTimeout(ms);
         await page.mouse.move(box.x + 22, box.y + 22);
         await page.mouse.down();
@@ -119,11 +126,11 @@ it("a place pressed while the dock folds, as it can still be seen, is pressed", 
         await page.waitForTimeout(500);
         const [hit, got] = await page.evaluate(() => [(window as unknown as { hit?: string }).hit ?? "", (window as unknown as Fixture).fixture.pressed.join()]);
         if (hit) hits++;
-        if (got !== hit) lost.push(`${ms}: ${hit} > ${got}`);
+        if (got !== hit) lost.push(`${px} ${ms}: ${hit} > ${got}`);
         await page.mouse.move(900, 600);
         await page.evaluate(() => (window as unknown as Fixture).fixture.fold(false));
         await page.waitForTimeout(500);
     }
     expect(lost).toEqual([]);
     expect(hits).toBeGreaterThan(0);
-}, 30_000);
+}, 60_000);
