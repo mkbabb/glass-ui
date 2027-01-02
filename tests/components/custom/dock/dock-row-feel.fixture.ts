@@ -25,8 +25,8 @@ export interface Frame {
     /** Read as the press is made, in the same frame as the one before it. */
     pressed?: boolean;
 }
-/** What is drawn in every frame for `ms`, the one before `change` first. `folds`: the moment the dock folds. `joins`: the moment two more places join. `holds`: the moment the page presses the row, by a mouse. */
-export async function film(change: { chosen?: string; open?: boolean; seats?: string[]; folds?: number; joins?: number }, ms = 700, holds?: number): Promise<Frame[]> {
+/** What is drawn in every frame for `ms`, the one before `change` first. `folds`: the moment the dock folds. `joins`: the moment two more places join; `slips`: the moment one comes in after the third. `holds`: the moment the page presses the row, by a mouse. */
+export async function film(change: { chosen?: string; open?: boolean; seats?: string[]; folds?: number; joins?: number; slips?: number }, ms = 700, holds?: number): Promise<Frame[]> {
     const run = document.querySelector<HTMLElement>("#row .dock-run")!;
     const frames: Frame[] = [];
     const t0 = performance.now();
@@ -51,6 +51,7 @@ export async function film(change: { chosen?: string; open?: boolean; seats?: st
     if (change.open !== undefined) change.open ? dock.value!.expand() : dock.value!.collapse();
     if (change.folds !== undefined) setTimeout(() => dock.value!.collapse(), change.folds);
     if (change.joins !== undefined) setTimeout(() => (seats.value = [...seats.value, "h", "i"]), change.joins);
+    if (change.slips !== undefined) setTimeout(() => (seats.value = seats.value.toSpliced(3, 0, "h")), change.slips);
     await nextTick();
     while (performance.now() - t0 < ms) {
         await new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok)));

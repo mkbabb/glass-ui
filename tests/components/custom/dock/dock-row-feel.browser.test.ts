@@ -182,6 +182,53 @@ it("a place pressed as more places join a row on its way is pressed", async () =
     await page.mouse.move(380, 690);
 }, 30_000);
 
+it("a place pressed as one comes into the middle of a row on its way is pressed, by a mouse and by a finger, and the row rests on its choice", async () => {
+    for (const [ms, finger] of [[20, false], [50, false], [20, true], [50, true]] as const) {
+        await choose("a");
+        await pressed();
+        await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ chosen: "f", slips: 50 }, 1));
+        await page.waitForTimeout(50 + ms);
+        const x = await seen(0);
+        if (finger) await page.evaluate(() => addEventListener("pointerdown", (e) => ((window as unknown as { hit?: string }).hit = (e.target as Element).closest<HTMLElement>("[data-place]")?.dataset.place), { capture: true, once: true }));
+        if (finger) await page.touchscreen.tap(x, 86);
+        const hit = finger ? await page.evaluate(() => (window as unknown as { hit?: string }).hit) : await press(x);
+        await page.waitForTimeout(700);
+        expect(hit, `${ms} ${finger}`).toBeTruthy();
+        expect(await pressed(), `${ms} ${finger}`).toBe(hit);
+        const cut = await page.evaluate((name) => {
+            const [port, place] = ["#row .dock-run", `#row .dock-run [data-place=${name}]`].map((s) => document.querySelector(s)!.getBoundingClientRect());
+            return Math.max(port!.left - place!.left, place!.right - port!.right);
+        }, hit);
+        expect(cut, `${ms} ${finger}`).toBeLessThan(1);
+        await film({ seats: ["a", "b", "c", "d", "e", "f", "g"] });
+    }
+    await page.mouse.move(380, 690);
+}, 30_000);
+
+it("a mouse that stands at the folded dock's edge as it opens presses no place it has not seen", async () => {
+    const stand = (how: string) => page.evaluate((how) => (document.querySelector<HTMLElement>("#row")!.parentElement!.style.justifyContent = how), how);
+    await stand("center");
+    let hits = 0;
+    // The folded dock is 60 px round the middle of its 190.
+    for (const x of [92, 146])
+        for (const ms of [200, 230]) {
+            await choose("a");
+            await pressed();
+            await page.evaluate(() => void (window as unknown as Fixture).fixture.film({ open: false }, 1));
+            await page.waitForTimeout(ms);
+            await page.mouse.move(x, 86);
+            await page.waitForFunction(() => !document.querySelector("#row")!.classList.contains("collapsed"), null, { polling: 8 });
+            await page.waitForTimeout(60);
+            if (await press(x, 40)) hits++;
+            await page.waitForTimeout(500);
+            expect(await pressed(), `${x} ${ms}`).toBe("");
+            await page.mouse.move(380, 690);
+            await film({ open: true });
+        }
+    await stand("");
+    expect(hits).toBeGreaterThan(0);
+}, 30_000);
+
 it("a mouse that presses a row on its way and leaves the dock lets it go on to its chosen place", async () => {
     let hits = 0;
     for (const ms of [40, 60, 80, 100]) {
