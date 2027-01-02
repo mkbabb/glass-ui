@@ -1,6 +1,6 @@
 # Changelog
 
-## 12.0.2
+## 12.0.2 — 2027-01-02
 
 A patch on 12.0.1, from a site that moved nearly every page to 12: counts, words and focus on a dock's seats. No name changes.
 
